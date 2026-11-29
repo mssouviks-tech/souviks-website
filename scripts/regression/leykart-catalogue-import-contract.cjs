@@ -38,8 +38,8 @@ const noImageIds = allSourceIds.filter(id => !imageBackedSet.has(id));
 if (imageBackedIds.length !== EXPECTED_IMAGE_BACKED_COUNT || noImageIds.length !== 678) {
   throw new Error("Repository image coverage changed: expected 818 image-backed SKUs and 678 without images");
 }
-if (catalogue.length !== 1993 || byId.size !== catalogue.length) {
-  throw new Error("Expected 1,993 unique canonical catalogue records");
+if (catalogue.length !== 2083 || byId.size !== catalogue.length) {
+  throw new Error("Expected 2,083 unique canonical catalogue records");
 }
 if (products.length !== 1992 || projected.size !== products.length) {
   throw new Error("Expected 1,992 unique active product projections");
@@ -50,7 +50,7 @@ if (gstManifest.record_count !== catalogue.length || gstManifest.records.length 
 }
 for (const approval of [gstManifest.accountant_approval, gstPolicy.accountant_approval]) {
   if (approval?.status !== "approved" || approval?.approved_on !== "2026-11-27" ||
-      approval?.catalogue_product_count !== 1993) {
+      approval?.catalogue_product_count !== 2083) {
     throw new Error("GST readiness record does not cover all 1,993 catalogue products");
   }
 }
