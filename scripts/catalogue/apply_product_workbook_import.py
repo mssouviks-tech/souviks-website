@@ -81,13 +81,11 @@ def read_import_rows() -> tuple[list[dict], list[Path]]:
 
 def make_new_product(row: dict, products: list[dict]) -> dict:
     product_id = str(row["id"])
-    raw_image_folder = str(row.get("image_folder") or product_id).strip().replace("\\", "/")
-    image_folder = raw_image_folder.rstrip("/").split("/")[-1]
-    if image_folder != product_id:
-        raise ValueError(
-            f"{product_id}: image folder must resolve to its assigned SKU ID, got {raw_image_folder!r}"
-        )
-    image_dir = ROOT / "assets" / "images" / "products" / product_id
+    # SKU IDs were renumbered after products were removed from the middle.
+    # Workbook folder names may still point to the prior ID; always derive the
+    # canonical asset folder from the current product ID.
+    image_folder = product_id
+    image_dir = ROOT / "assets" / "images" / "products" / image_folder
     gallery = sorted(
         path.name
         for path in image_dir.glob("*.webp")
