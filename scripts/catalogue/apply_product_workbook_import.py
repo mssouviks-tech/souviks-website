@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import re
 import unicodedata
@@ -52,10 +53,13 @@ def split_applications(value: object) -> list[str]:
 
 
 def read_import_rows() -> tuple[list[dict], list[Path]]:
-    parts = sorted(IMPORT_DIR.glob("part-*.jsonl"))
+    parts = sorted(
+        [*IMPORT_DIR.glob("part-*.jsonl"), *IMPORT_DIR.glob("part-*.jsonl.gz")]
+    )
     rows: list[dict] = []
     for part in parts:
-        with part.open("r", encoding="utf-8") as handle:
+        opener = gzip.open if part.name.endswith(".gz") else open
+        with opener(part, "rt", encoding="utf-8") as handle:
             for line_number, line in enumerate(handle, start=1):
                 if line.strip():
                     try:
@@ -69,83 +73,119 @@ def read_import_rows() -> tuple[list[dict], list[Path]]:
 
 def make_new_product(row: dict, products: list[dict]) -> dict:
     product_id = str(row["id"])
-    image_dir = ROOT / "assets" / "images" / "products" / str(
-        row.get("image_folder") or product_id
-    )
+    image_folder = Path(
+        str(row.get("image_folder") or product_id).replace("\\", "/").rstrip("/")
+    ).name or product_id
+    image_dir = ROOT / "assets" / "images" / "products" / image_folder
     gallery = sorted(
         path.name
         for path in image_dir.glob("*.webp")
         if path.is_file()
     )
-    if len(gallery) < 4:
+    if len(gallery) < 4 and bool(row.get("active")):
         raise ValueError(
-            f"{product_id}: expected four existing WebP views in {image_dir}, "
-            f"found {len(gallery)}"
+            f"{product_id}: active import requires four SKU-specific WebP views in "
+            f"{image_dir}, found {len(gallery)}"
         )
 
-    driveline = str(row.get("subcategory_id") or "") == "cross-joint"
-    if driveline:
-        template = next(
-            (
-                product
-                for product in products
-                if product.get("subcategory_id") == "cross-joint"
-                and product.get("hsn_code") == "84836090"
-                and product.get("hsn_classification_status") == "review_required"
-            ),
-            None,
-        )
-    else:
-        template = next(
-            (
-                product
-                for product in products
-                if product.get("brand_id") == "jmp"
-                and product.get("hsn_code") == "87088000"
-                and product.get("subcategory_id")
-                in {"hanger", "bracket", "shackle-plate"}
-            ),
-            None,
-        )
-    if template is None:
-        raise ValueError(f"{product_id}: no comparable HSN/GST template found")
+    requested_hsn = str(row.get("hsn_code") or "").strip()
+    hsn_template = next(
+        (
+            product for product in products
+            if requested_hsn
+            and str(product.get("hsn_code") or "") == requested_hsn
+            and product.get("hsn_dpiit_mapping")
+        ),
+        None,
+    )
+    if hsn_template is None:
+        driveline = str(row.get("subcategory_id") or "") == "cross-joint"
+        if driveline:
+            hsn_template = next(
+                (
+                    product for product in products
+                    if product.get("subcategory_id") == "cross-joint"
+                    and product.get("hsn_code") == "84836090"
+                    and product.get("hsn_classification_status") == "review_required"
+                ),
+                None,
+            )
+        else:
+            hsn_template = next(
+                (
+                    product for product in products
+                    if product.get("brand_id") == "jmp"
+                    and product.get("hsn_code") == "87088000"
+                    and product.get("subcategory_id")
+                    in {"hanger", "bracket", "shackle-plate"}
+                ),
+                None,
+            )
+    if hsn_template is None:
+        raise ValueError(f"{product_id}: no comparable HSN/DPIIT template found")
+
+    requested_rate = float(row.get("gst_rate_percent") or 18)
+    gst_template = next(
+        (
+            product for product in products
+            if float(product.get("gst_rate_percent") or 0) == requested_rate
+            and (product.get("gst_rate_candidate") or {}).get("invoice_ready") is True
+            and (product.get("gst_rate_candidate") or {}).get("accountant_approval_required") is False
+            and (product.get("gst_rate_candidate") or {}).get("accountant_approval_status") == "approved"
+        ),
+        None,
+    )
+    if gst_template is None:
+        raise ValueError(f"{product_id}: no verified GST template at {requested_rate:g}%")
 
     hsn_mapping = json.loads(
-        json.dumps(template.get("hsn_dpiit_mapping") or {})
+        json.dumps(hsn_template.get("hsn_dpiit_mapping") or {})
     )
-    # Do not copy supplier-invoice mappings from another SKU.
     hsn_mapping["supplier_invoice_hsn"] = []
 
     gst_candidate = json.loads(
-        json.dumps(template.get("gst_rate_candidate") or {})
+        json.dumps(gst_template.get("gst_rate_candidate") or {})
     )
-    # These SKUs were added after the 10 November approval and are outside its
-    # recorded 1,159-product scope. Keep their 18% default-rate candidate pending.
     gst_candidate.pop("schedule_basis", None)
+    gst_ready = (
+        row.get("gst_invoice_ready") is True
+        and str(row.get("gst_accountant_approval_status") or "").lower() == "approved"
+    )
+    half_rate = requested_rate / 2
     gst_candidate.update({
-        "total_rate_percent": 18,
-        "cgst_rate_percent": 9,
-        "sgst_rate_percent": 9,
-        "igst_rate_percent": 18,
-        "status": "candidate_for_accountant_review",
-        "effective_from": "2025-09-22",
-        "last_checked_on": "2026-11-11",
-        "source_references": [
-            "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
-            "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf",
-        ],
-        "invoice_ready": False,
-        "accountant_approval_required": True,
-        "accountant_approval_status": "pending",
-        "review_note": (
-            "18% default-rate candidate under the catalogue policy. This SKU "
-            "was added on 2026-11-11 and is outside the accountant approval "
-            "recorded on 2026-11-10 for 1,159 products. Obtain accountant "
-            "confirmation before marking the rate candidate invoice-ready. "
-            "Final HSN classification remains a separate invoice control."
+        "total_rate_percent": requested_rate,
+        "cgst_rate_percent": half_rate,
+        "sgst_rate_percent": half_rate,
+        "igst_rate_percent": requested_rate,
+        "status": str(gst_candidate.get("status") or "candidate_for_accountant_review"),
+        "effective_from": str(gst_candidate.get("effective_from") or "2025-09-22"),
+        "last_checked_on": "2026-11-29",
+        "source_references": list(gst_candidate.get("source_references") or []),
+        "invoice_ready": gst_ready,
+        "accountant_approval_required": not gst_ready,
+        "accountant_approval_status": "approved" if gst_ready else "pending",
+        "review_note": str(
+            row.get("gst_review_note")
+            or "GST rate verified by Souviks for this final ASK import list on 29 November 2026."
         ),
     })
 
+    hsn_description = str(
+        row.get("hsn_description") or hsn_template.get("hsn_description") or ""
+    ).strip()
+    hsn_confidence = str(
+        row.get("hsn_confidence") or hsn_template.get("hsn_confidence") or "high"
+    ).strip()
+    hsn_status = str(
+        row.get("hsn_classification_status")
+        or hsn_template.get("hsn_classification_status")
+        or "classified"
+    ).strip()
+    hsn_basis = str(
+        row.get("hsn_basis") or hsn_template.get("hsn_basis") or ""
+    ).strip()
+    hsn_review_note = str(row.get("hsn_review_note") or "").strip()
+    hsn_reference_date = str(row.get("hsn_reference_date") or "2026-11-29").strip()
     mrp = row.get("mrp")
     selling_price = row.get("selling_price")
     mrp = round(float(mrp), 2) if mrp not in (None, "") else None
@@ -163,7 +203,7 @@ def make_new_product(row: dict, products: list[dict]) -> dict:
     part_number = str(row.get("part_number") or "").strip()
     product_name = str(row.get("product_name") or "").strip()
     brand_name = str(row.get("brand_name") or "").strip()
-    primary_image = gallery[0]
+    primary_image = gallery[0] if gallery else ""
 
     return {
         "id": product_id,
@@ -190,34 +230,35 @@ def make_new_product(row: dict, products: list[dict]) -> dict:
         "subcategory": str(row.get("subcategory_name") or "").strip(),
         "image": primary_image,
         "primary_image": primary_image,
-        "image_folder": str(row.get("image_folder") or product_id).strip(),
+        "image_folder": image_folder,
         "gallery": gallery[:4],
+        "gallery_dimensions": {},
+        "image_url": f"/assets/images/products/{image_folder}/{primary_image}" if primary_image else "/assets/images/placeholder.webp",
+        "image_review_status": "" if len(gallery) >= 4 else "inactive-no-usable-image",
+        "inactive_reason": "" if len(gallery) >= 4 else "No valid local product photo is available; awaiting four SKU-specific WebP views.",
         "vehicles": split_vehicles(row.get("vehicles")),
         "applications": split_applications(row.get("applications")),
         "description": str(row.get("description") or "").strip(),
         "featured": bool(row.get("featured")),
-        "active": bool(row.get("active")),
+        "active": bool(row.get("active")) and len(gallery) >= 4,
         "discount_percent": discount,
         "discountPercent": discount,
-        "hsn_code": template.get("hsn_code"),
-        "hsn_description": template.get("hsn_description"),
-        "hsn_confidence": template.get("hsn_confidence"),
-        "hsn_classification_status": template.get(
-            "hsn_classification_status"
-        ),
-        "hsn_basis": template.get("hsn_basis"),
-        "hsn_reference_date": template.get("hsn_reference_date"),
+        "hsn_code": requested_hsn or hsn_template.get("hsn_code"),
+        "hsn_description": hsn_description,
+        "hsn_confidence": hsn_confidence,
+        "hsn_classification_status": hsn_status,
+        "hsn_basis": hsn_basis,
+        "hsn_review_note": hsn_review_note,
+        "hsn_reference_date": hsn_reference_date,
         "hsn_dpiit_mapping": hsn_mapping,
         "gst_rate_candidate": gst_candidate,
-        "gst_rate_percent": template.get("gst_rate_percent"),
-        "gst_cgst_rate_percent": template.get("gst_cgst_rate_percent"),
-        "gst_sgst_rate_percent": template.get("gst_sgst_rate_percent"),
-        "gst_igst_rate_percent": template.get("gst_igst_rate_percent"),
-        "gst_rate_effective_from": template.get("gst_rate_effective_from"),
-        "gst_rate_source_reference": template.get(
-            "gst_rate_source_reference"
-        ),
-        "gst_rate_basis": template.get("gst_rate_basis"),
+        "gst_rate_percent": requested_rate,
+        "gst_cgst_rate_percent": half_rate,
+        "gst_sgst_rate_percent": half_rate,
+        "gst_igst_rate_percent": requested_rate,
+        "gst_rate_effective_from": gst_template.get("gst_rate_effective_from"),
+        "gst_rate_source_reference": gst_template.get("gst_rate_source_reference"),
+        "gst_rate_basis": str(row.get("gst_review_note") or gst_template.get("gst_rate_basis") or ""),
         "hsn_stock_reference_code": "",
         "hsn_stock_reference_codes": [],
         "hsn_stock_reference_status": "not_in_source",
@@ -225,7 +266,7 @@ def make_new_product(row: dict, products: list[dict]) -> dict:
         "hsn_stock_reference_record_count": 0,
         "hsn_stock_reference_source_files": [],
         "hsn_stock_reference_date": "2026-11-10",
-        "catalogue_updated_at": "2026-11-11",
+        "catalogue_updated_at": "2026-11-29",
     }
 
 
@@ -524,6 +565,22 @@ def sync_gst_approval_scope(products: list[dict]) -> dict:
         candidate = json.loads(json.dumps(product.get("gst_rate_candidate") or {}))
         if not candidate:
             raise ValueError(f"{product_id}: new product has no GST candidate template")
+        user_verified = (
+            candidate.get("invoice_ready") is True
+            and candidate.get("accountant_approval_required") is False
+            and candidate.get("accountant_approval_status") == "approved"
+        )
+        if user_verified:
+            if product_id not in approved_by_id:
+                approved_additions.append(product_id)
+            approved_by_id[product_id] = {
+                "id": product_id,
+                "gst_rate_candidate": candidate,
+            }
+            pending_by_id.pop(product_id, None)
+            product["gst_rate_candidate"] = candidate
+            continue
+
         candidate.update({
             "total_rate_percent": 18,
             "cgst_rate_percent": 9,
@@ -531,16 +588,16 @@ def sync_gst_approval_scope(products: list[dict]) -> dict:
             "igst_rate_percent": 18,
             "status": "candidate_for_accountant_review",
             "effective_from": effective_from,
-            "last_checked_on": "2026-11-11",
+            "last_checked_on": "2026-11-29",
             "source_references": list(source_references),
             "invoice_ready": False,
             "accountant_approval_required": True,
             "accountant_approval_status": "pending",
             "review_note": (
                 "18% default-rate candidate under the catalogue policy. This "
-                "SKU is outside the recorded accountant approval scope. Obtain "
-                "specific confirmation before making the rate invoice-ready. "
-                "HSN classification is a separate control."
+                "SKU is outside the recorded approval scope. Obtain specific "
+                "confirmation before making the rate invoice-ready. HSN "
+                "classification remains a separate control."
             ),
         })
         product["gst_rate_candidate"] = candidate
@@ -583,25 +640,54 @@ def sync_gst_approval_scope(products: list[dict]) -> dict:
             *manifest.get("accountant_approval_history", []),
             previous_approval,
         ]
+        all_newly_approved = sorted(
+            set([
+                *(previous_approval.get("newly_approved_product_ids") or []),
+                *approved_additions,
+            ]),
+            key=lambda value: int(str(value).replace("SVKS", "") or 0),
+        )
         manifest["accountant_approval"] = {
             "status": "approved",
-            "approved_on": "2026-11-11",
+            "approved_on": "2026-11-29",
             "approval_source": (
-                "User-confirmed accountant approval covering all 1,175 catalogue "
-                "products, including SVKS001161–SVKS001176, recorded on 2026-11-11."
+                "Souviks confirmed GST verification for the final ASK standard "
+                "brake-lining import on 29 November 2026. The added SKUs use "
+                "18% GST: 9% CGST + 9% SGST intra-State or 18% IGST inter-State."
             ),
             "scope": (
-                "GST rate candidate approval for all 1,175 catalogue products "
-                "at their currently assigned rate and effective date."
+                f"GST rate candidate verification for all {len(products)} catalogue "
+                "products at their currently assigned rates and effective dates."
             ),
             "catalogue_product_count": len(products),
-            "newly_approved_product_ids": approved_additions,
+            "newly_approved_product_ids": all_newly_approved,
             "limitation": (
-                "This approval marks gst_rate_candidate.invoice_ready only. "
-                "It does not change HSN classification status/confidence, "
-                "resolve the HSN review queue, or implement tax invoice generation."
+                "This record marks gst_rate_candidate.invoice_ready only. HSN "
+                "classification remains a separate catalogue control; it does "
+                "not by itself issue a tax invoice."
             ),
         }
+        policy_approval = policy.setdefault("accountant_approval", {})
+        policy_approval.update({
+            "status": "approved",
+            "approved_on": "2026-11-29",
+            "approval_source": (
+                "Souviks confirmed GST verification for the final ASK standard "
+                "brake-lining import on 29 November 2026. The added SKUs use "
+                "18% GST: 9% CGST + 9% SGST intra-State or 18% IGST inter-State."
+            ),
+            "scope": (
+                f"GST rate candidate verification for all {len(products)} catalogue "
+                "products at their currently assigned rates and effective dates."
+            ),
+            "catalogue_product_count": len(products),
+            "newly_approved_product_ids": all_newly_approved,
+        })
+        policy["note"] = (
+            f"All {len(products)} catalogue records have invoice-ready GST rate "
+            "candidates under the recorded Souviks verification. HSN classification "
+            "is maintained independently per product."
+        )
 
     if len(approved_by_id) + len(pending_by_id) != len(products):
         raise ValueError(
@@ -609,7 +695,7 @@ def sync_gst_approval_scope(products: list[dict]) -> dict:
             f"{len(approved_by_id)} approved + {len(pending_by_id)} pending "
             f"for {len(products)} products"
         )
-    return manifest
+    return manifest, policy
 
 
 def main() -> None:
@@ -634,7 +720,7 @@ def main() -> None:
 
     before = len(products)
     stats = apply_import(rows, products)
-    gst_manifest = sync_gst_approval_scope(products)
+    gst_manifest, gst_policy = sync_gst_approval_scope(products)
     print(
         json.dumps(
             {
@@ -655,14 +741,19 @@ def main() -> None:
 
     temporary = CATALOGUE.with_suffix(".json.tmp")
     manifest_temporary = GST_MANIFEST.with_suffix(".json.tmp")
+    policy_temporary = GST_POLICY.with_suffix(".json.tmp")
     with temporary.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(products, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
     with manifest_temporary.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(gst_manifest, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
+    with policy_temporary.open("w", encoding="utf-8", newline="\n") as handle:
+        json.dump(gst_policy, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
     temporary.replace(CATALOGUE)
     manifest_temporary.replace(GST_MANIFEST)
+    policy_temporary.replace(GST_POLICY)
 
     for part in parts:
         part.unlink()
