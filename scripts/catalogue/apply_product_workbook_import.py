@@ -94,14 +94,15 @@ def make_new_product(row: dict, products: list[dict]) -> dict:
         if path.is_file()
     )
     is_active = row.get("active") is True
-    if len(gallery) < 4:
-        if is_active:
-            raise ValueError(
-                f"{product_id}: an active product requires four existing WebP views in {image_dir}; "
-                f"found {len(gallery)}"
-            )
-        # Inactive rows may be staged before imagery arrives. Do not retain a
-        # partial gallery because it would create broken image references later.
+    if is_active and len(gallery) < 4:
+        raise ValueError(
+            f"{product_id}: an active product requires four existing WebP views in {image_dir}; "
+            f"found {len(gallery)}"
+        )
+    # This workbook explicitly says product imagery is missing and publication
+    # is blocked. Ignore any stale files under a newly reassigned SKU folder;
+    # only an explicit image-complete activation should attach a gallery.
+    if not is_active:
         gallery = []
 
     driveline = str(row.get("subcategory_id") or "") == "cross-joint"
@@ -262,15 +263,10 @@ def make_new_product(row: dict, products: list[dict]) -> dict:
         "hsn_basis": hsn_basis,
         "hsn_review_note": hsn_review_note,
         "hsn_reference_date": str(row.get("hsn_reference_date") or template.get("hsn_reference_date") or ""),
+        # Supplier-invoice reconciliation is separate evidence. The workbook
+        # contains a supplier-declared HSN, not an invoice-level HSN match.
         "hsn_supplier_invoice_code": "",
         "hsn_supplier_invoice_codes": [],
-        "hsn_supplier_invoice_match_status": "unmatched",
-        "hsn_supplier_invoice_match_methods": [],
-        "hsn_supplier_invoice_source_names": [],
-        "hsn_supplier_invoice_external_ids": [],
-        "hsn_supplier_invoice_source_file": "",
-        "hsn_supplier_invoice_match_date": "",
-        "hsn_supplier_invoice_candidate_alignment": "not_compared",
         "hsn_dpiit_mapping": hsn_mapping,
         "gst_rate_candidate": gst_candidate,
         "gst_rate_percent": gst_rate,
@@ -288,8 +284,8 @@ def make_new_product(row: dict, products: list[dict]) -> dict:
         "hsn_stock_reference_alignment": "not_in_source",
         "hsn_stock_reference_record_count": 0,
         "hsn_stock_reference_source_files": [],
-        "hsn_stock_reference_date": "2026-11-10",
-        "catalogue_updated_at": "2026-11-11",
+        "hsn_stock_reference_date": "2026-11-29",
+        "catalogue_updated_at": "2026-11-29",
     }
 
 
