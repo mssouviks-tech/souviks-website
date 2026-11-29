@@ -21,6 +21,11 @@ const SOURCE_NEW_COUNT = 1496;
 const EXPECTED_IMAGE_BACKED_COUNT = 818;
 const FIRST_ID = 1177;
 const LAST_ID = 2672;
+// Four IDs at the end of the original Leykart source range had no committed
+// catalogue/image record and were subsequently assigned to the ASK batch.
+const ASK_REASSIGNED_IDS = new Set(
+  Array.from({ length: 4 }, (_, index) => "SVKS" + String(2669 + index).padStart(6, "0"))
+);
 const productImageRoot = path.join(root, "assets/images/products");
 const thumbnailRoot = path.join(root, "assets/images/product-thumbnails");
 const imageBackedIds = fs.readdirSync(productImageRoot, { withFileTypes: true })
@@ -33,20 +38,28 @@ const imageBackedSet = new Set(imageBackedIds);
 const allSourceIds = Array.from({ length: SOURCE_NEW_COUNT }, (_, index) =>
   "SVKS" + String(FIRST_ID + index).padStart(6, "0")
 );
-const noImageIds = allSourceIds.filter(id => !imageBackedSet.has(id));
-
-if (imageBackedIds.length !== EXPECTED_IMAGE_BACKED_COUNT || noImageIds.length !== 678) {
-  throw new Error("Repository image coverage changed: expected 818 image-backed SKUs and 678 without images");
+const collidingImageIds = [...ASK_REASSIGNED_IDS].filter(id => imageBackedSet.has(id));
+if (collidingImageIds.length) {
+  throw new Error("ASK-reassigned SKU IDs still contain committed Leykart images: " + collidingImageIds.join(", "));
 }
-if (catalogue.length !== 1993 || byId.size !== catalogue.length) {
-  throw new Error("Expected 1,993 unique canonical catalogue records");
+const noImageIds = allSourceIds.filter(id =>
+  !ASK_REASSIGNED_IDS.has(id) && !imageBackedSet.has(id)
+);
+
+if (imageBackedIds.length !== EXPECTED_IMAGE_BACKED_COUNT || noImageIds.length !== 674) {
+  throw new Error("Repository image coverage changed: expected 818 image-backed Leykart SKUs and 674 unreassigned image-less source IDs");
+}
+if (catalogue.length !== 2083 || byId.size !== catalogue.length) {
+  throw new Error("Expected 2,083 unique canonical catalogue records including the 90 inactive ASK products");
 }
 if (products.length !== 1992 || projected.size !== products.length) {
   throw new Error("Expected 1,992 unique active product projections");
 }
-if (gstManifest.record_count !== catalogue.length || gstManifest.records.length !== catalogue.length ||
-    (gstManifest.pending_records || []).length !== 0) {
-  throw new Error("GST manifest must cover all catalogue records with no pending SKUs");
+const pendingGstRecords = gstManifest.pending_records || [];
+if (gstManifest.record_count !== 1993 || gstManifest.records.length !== 1993 ||
+    pendingGstRecords.length !== 90 ||
+    gstManifest.records.length + pendingGstRecords.length !== catalogue.length) {
+  throw new Error("GST manifest must preserve 1,993 previously approved records and keep 90 ASK additions pending");
 }
 for (const approval of [gstManifest.accountant_approval, gstPolicy.accountant_approval]) {
   if (approval?.status !== "approved" || approval?.approved_on !== "2026-11-27" ||
@@ -56,7 +69,11 @@ for (const approval of [gstManifest.accountant_approval, gstPolicy.accountant_ap
 }
 
 const newProducts = catalogue
-  .filter(product => numericSku(product.id) >= FIRST_ID && numericSku(product.id) <= LAST_ID)
+  .filter(product =>
+    numericSku(product.id) >= FIRST_ID &&
+    numericSku(product.id) <= LAST_ID &&
+    !ASK_REASSIGNED_IDS.has(String(product.id))
+  )
   .sort((a, b) => sortSku(a.id, b.id));
 if (newProducts.length !== EXPECTED_IMAGE_BACKED_COUNT ||
     JSON.stringify(newProducts.map(product => product.id)) !== JSON.stringify(imageBackedIds)) {
