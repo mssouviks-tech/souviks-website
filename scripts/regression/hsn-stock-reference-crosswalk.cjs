@@ -147,7 +147,9 @@ for (const id of imageBackedIds) {
 console.log("Odoo stock HSN crosswalk passed", {
   catalogue_records: catalogue.length, public_products: products.length, image_backed_leykart_skus: imageBackedIds.length,
   unique_website_hsn_references: 796, conflicting_website_skus: 22,
-  not_in_source_website_products: 1265,\n  pending_ask_products: askIds.length, mapped_stock_source_rows: uniqueSourceRows,
+  not_in_source_website_products: 1265,
+  pending_ask_products: askIds.length,
+  mapped_stock_source_rows: uniqueSourceRows,
   conflict_stock_source_rows: conflictSourceRows, unmapped_stock_source_rows: 162,
   stock_reference_mapped_or_conflict_skus: mappedIds.size,
   newly_added_skus_gst_approved: 16
