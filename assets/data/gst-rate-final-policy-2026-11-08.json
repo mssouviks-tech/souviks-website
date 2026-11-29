@@ -69,7 +69,7 @@
       "basis": "Ventilated brake disc fitment is Tata Intra; not a specified tractor brake assembly."
     }
   ],
-  "note": "All 1,993 catalogue records have invoice-ready GST rate candidates. The default is 18% total and the one specified tractor clutch-assembly exception remains 5%. The user-confirmed 27 November 2026 Leykart update extends readiness to 818 image-backed HCV/haulage/tipper SKUs. HSN code verification remains a separate catalogue control. This approval does not itself issue tax invoices.",
+  "note": "The 1,993 products within the recorded 27 November approval have invoice-ready GST rate candidates. Later additions are tracked separately as pending and are not invoice-ready until specifically approved. The default rate remains 18% total and the one specified tractor clutch-assembly exception remains 5%. HSN code verification is a separate catalogue control. This approval does not itself issue tax invoices.",
   "tractor_general_rate_review": [
     {
       "id": "SVKS001121",
@@ -90,7 +90,7 @@
     "status": "approved",
     "approved_on": "2026-11-27",
     "approval_source": "User-confirmed GST-ready instruction for all 818 image-backed Leykart products, recorded on 2026-11-27. The 18% default rate is applied with 9% CGST + 9% SGST intra-State or 18% IGST inter-State.",
-    "scope": "GST rate candidate approval for all 1,993 catalogue products at their assigned rates; the 818 image-backed Leykart additions use the 18% default.",
+    "scope": "GST rate candidate approval remains limited to the 1,993 products in the recorded 27 November 2026 approval. Later additions are outside that approval scope until separately approved.",
     "catalogue_product_count": 1993,
     "newly_approved_product_ids": [
       "SVKS001177",
@@ -947,6 +947,19 @@
         "SVKS001176"
       ],
       "limitation": "This approval marks gst_rate_candidate.invoice_ready only. It does not change HSN classification status/confidence, resolve the HSN review queue, or implement tax invoice generation."
+    }
+  ],
+  "subsequent_pending_batches": [
+    {
+      "batch": "ASK FRAS-LE standard brake linings",
+      "source_workbook": "ASK_STD_New_Products_Technical_Details_Matched.xlsx",
+      "product_count": 90,
+      "first_product_id": "SVKS002669",
+      "last_product_id": "SVKS002758",
+      "gst_rate_percent_candidate": 18,
+      "accountant_approval_status": "pending",
+      "invoice_ready": false,
+      "source_note": "The source workbook states that 18% is a candidate only and accountant approval is pending."
     }
   ]
 }
