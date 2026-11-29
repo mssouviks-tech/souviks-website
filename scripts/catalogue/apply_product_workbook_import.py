@@ -591,7 +591,7 @@ def sync_gst_approval_scope(products: list[dict]) -> dict:
             "igst_rate_percent": 18,
             "status": "candidate_for_accountant_review",
             "effective_from": effective_from,
-            "last_checked_on": "2026-11-11",
+            "last_checked_on": "2026-11-29",
             "source_references": list(source_references),
             "invoice_ready": False,
             "accountant_approval_required": True,
