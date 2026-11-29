@@ -88,7 +88,7 @@ assert.equal(conflictSourceRows, 44);
 assert.equal(uniqueSourceRows + conflictSourceRows + manifest.unmapped_source_record_count, manifest.source_record_count);
 assert.equal(catalogue.filter((p) => p.hsn_stock_reference_status === "unique_consistent").length, 796);
 assert.equal(catalogue.filter((p) => p.hsn_stock_reference_status === "conflict").length, 22);
-assert.equal(catalogue.filter((p) => p.hsn_stock_reference_status === "not_in_source").length, 1175);
+assert.equal(catalogue.filter((p) => p.hsn_stock_reference_status === "not_in_source").length, 1265);
 for (const productId of Array.from({ length: 16 }, (_, index) => `SVKS${String(1161 + index).padStart(6, "0")}`)) {
   const product = byId.get(productId);
   assert.ok(product, `missing new catalogue SKU ${productId}`);
@@ -104,6 +104,28 @@ for (const productId of Array.from({ length: 16 }, (_, index) => `SVKS${String(1
   assert.equal(product.gst_rate_candidate?.invoice_ready, true, `new SKU GST rate must be approved ${productId}`);
   assert.equal(product.gst_rate_candidate?.accountant_approval_required, false, `new SKU must not remain pending accountant GST approval ${productId}`);
   assert.equal(product.gst_rate_candidate?.accountant_approval_status, "approved", `new SKU accountant GST approval status mismatch ${productId}`);
+}
+const askIds = Array.from({ length: 90 }, (_, index) => `SVKS${String(2669 + index).padStart(6, "0")}`);
+for (const id of askIds) {
+  const product = byId.get(id);
+  assert.ok(product, `missing ASK catalogue SKU ${id}`);
+  assert.equal(product.active, false, `ASK SKU must remain inactive without verified product images ${id}`);
+  assert.equal(publicById.get(id), undefined, `inactive ASK SKU must not be publicly projected ${id}`);
+  assert.equal(product.image_folder, id, `ASK image folder must follow current SKU ID ${id}`);
+  assert.deepEqual(product.gallery, [], `ASK gallery must remain empty until genuine SKU images exist ${id}`);
+  assert.equal(product.hsn_code, "68138100", `ASK supplier-declared HSN mismatch ${id}`);
+  assert.equal(product.hsn_classification_status, "review_required", `ASK HSN must remain review-required ${id}`);
+  assert.equal(product.hsn_confidence, "low", `ASK supplier-declared HSN must remain low-confidence ${id}`);
+  assert.equal(product.hsn_stock_reference_code, "");
+  assert.deepEqual(product.hsn_stock_reference_codes, []);
+  assert.equal(product.hsn_stock_reference_status, "not_in_source");
+  assert.equal(product.hsn_stock_reference_alignment, "not_in_source");
+  assert.equal(product.hsn_stock_reference_record_count, 0);
+  assert.equal(product.supplier_technical_details?.supplier_part_number, product.part_number);
+  assert.equal(product.gst_rate_percent, 18);
+  assert.equal(product.gst_rate_candidate?.invoice_ready, false, `ASK GST must remain pending accountant approval ${id}`);
+  assert.equal(product.gst_rate_candidate?.accountant_approval_required, true, `ASK GST approval must remain required ${id}`);
+  assert.equal(product.gst_rate_candidate?.accountant_approval_status, "pending");
 }
 const imageBackedIds = fs.readdirSync("assets/images/products", { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && /^SVKS\d{6}$/.test(entry.name))
@@ -125,7 +147,7 @@ for (const id of imageBackedIds) {
 console.log("Odoo stock HSN crosswalk passed", {
   catalogue_records: catalogue.length, public_products: products.length, image_backed_leykart_skus: imageBackedIds.length,
   unique_website_hsn_references: 796, conflicting_website_skus: 22,
-  not_in_source_website_products: 357, mapped_stock_source_rows: uniqueSourceRows,
+  not_in_source_website_products: 1265,\n  pending_ask_products: askIds.length, mapped_stock_source_rows: uniqueSourceRows,
   conflict_stock_source_rows: conflictSourceRows, unmapped_stock_source_rows: 162,
   stock_reference_mapped_or_conflict_skus: mappedIds.size,
   newly_added_skus_gst_approved: 16
