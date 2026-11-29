@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import gzip
 import json
 import re
 import unicodedata
@@ -52,36 +54,55 @@ def split_applications(value: object) -> list[str]:
 
 
 def read_import_rows() -> tuple[list[dict], list[Path]]:
-    parts = sorted(IMPORT_DIR.glob("part-*.jsonl"))
+    parts = sorted([
+        *IMPORT_DIR.glob("part-*.jsonl"),
+        *IMPORT_DIR.glob("part-*.jsonl.b64"),
+    ])
     rows: list[dict] = []
     for part in parts:
-        with part.open("r", encoding="utf-8") as handle:
-            for line_number, line in enumerate(handle, start=1):
-                if line.strip():
-                    try:
-                        rows.append(json.loads(line))
-                    except json.JSONDecodeError as exc:
-                        raise ValueError(
-                            f"Invalid JSON in {part.name}:{line_number}: {exc}"
-                        ) from exc
+        if part.name.endswith(".jsonl.b64"):
+            try:
+                payload = base64.b64decode(part.read_text(encoding="ascii").strip(), validate=True)
+                source_text = gzip.decompress(payload).decode("utf-8")
+            except (OSError, ValueError, UnicodeDecodeError, gzip.BadGzipFile) as exc:
+                raise ValueError(f"Invalid compressed JSONL import {part.name}: {exc}") from exc
+        else:
+            source_text = part.read_text(encoding="utf-8")
+        for line_number, line in enumerate(source_text.splitlines(), start=1):
+            if line.strip():
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError as exc:
+                    raise ValueError(
+                        f"Invalid JSON in {part.name}:{line_number}: {exc}"
+                    ) from exc
     return rows, parts
 
 
 def make_new_product(row: dict, products: list[dict]) -> dict:
     product_id = str(row["id"])
-    image_dir = ROOT / "assets" / "images" / "products" / str(
-        row.get("image_folder") or product_id
-    )
+    raw_image_folder = str(row.get("image_folder") or product_id).strip().replace("\\", "/")
+    image_folder = raw_image_folder.rstrip("/").split("/")[-1]
+    if image_folder != product_id:
+        raise ValueError(
+            f"{product_id}: image folder must resolve to its assigned SKU ID, got {raw_image_folder!r}"
+        )
+    image_dir = ROOT / "assets" / "images" / "products" / product_id
     gallery = sorted(
         path.name
         for path in image_dir.glob("*.webp")
         if path.is_file()
     )
+    is_active = row.get("active") is True
     if len(gallery) < 4:
-        raise ValueError(
-            f"{product_id}: expected four existing WebP views in {image_dir}, "
-            f"found {len(gallery)}"
-        )
+        if is_active:
+            raise ValueError(
+                f"{product_id}: an active product requires four existing WebP views in {image_dir}; "
+                f"found {len(gallery)}"
+            )
+        # Inactive rows may be staged before imagery arrives. Do not retain a
+        # partial gallery because it would create broken image references later.
+        gallery = []
 
     driveline = str(row.get("subcategory_id") or "") == "cross-joint"
     if driveline:
@@ -163,7 +184,40 @@ def make_new_product(row: dict, products: list[dict]) -> dict:
     part_number = str(row.get("part_number") or "").strip()
     product_name = str(row.get("product_name") or "").strip()
     brand_name = str(row.get("brand_name") or "").strip()
-    primary_image = gallery[0]
+    primary_image = gallery[0] if gallery else ""
+    supplier_technical_details = row.get("supplier_technical_details")
+    if not isinstance(supplier_technical_details, dict):
+        supplier_technical_details = {}
+    import_metadata = row.get("import_metadata")
+    if not isinstance(import_metadata, dict):
+        import_metadata = {}
+
+    declared_hsn = str(row.get("hsn_code") or "").strip()
+    if declared_hsn:
+        hsn_description = (
+            f"Supplier-declared HSN {declared_hsn}; tariff description pending independent verification."
+        )
+        hsn_confidence = "low"
+        hsn_classification_status = "review_required"
+        hsn_basis = (
+            f"The supplier price-list header declares HSN {declared_hsn}. "
+            "The source workbook records this as a supplier declaration only; "
+            "it does not establish an independently verified tariff classification."
+        )
+        hsn_review_note = (
+            f"Reconcile supplier-declared HSN {declared_hsn} against the supplier invoice "
+            "and confirm the tariff classification before invoice use."
+        )
+    else:
+        hsn_description = template.get("hsn_description")
+        hsn_confidence = template.get("hsn_confidence")
+        hsn_classification_status = template.get("hsn_classification_status")
+        hsn_basis = template.get("hsn_basis")
+        hsn_review_note = template.get("hsn_review_note")
+
+    gst_rate = int(row.get("gst_rate_percent") or template.get("gst_rate_percent") or 18)
+    if gst_rate not in {5, 18}:
+        raise ValueError(f"{product_id}: unsupported GST candidate rate {gst_rate}")
 
     return {
         "id": product_id,
@@ -190,8 +244,10 @@ def make_new_product(row: dict, products: list[dict]) -> dict:
         "subcategory": str(row.get("subcategory_name") or "").strip(),
         "image": primary_image,
         "primary_image": primary_image,
-        "image_folder": str(row.get("image_folder") or product_id).strip(),
+        "image_folder": product_id,
         "gallery": gallery[:4],
+        "supplier_technical_details": supplier_technical_details,
+        "import_metadata": import_metadata,
         "vehicles": split_vehicles(row.get("vehicles")),
         "applications": split_applications(row.get("applications")),
         "description": str(row.get("description") or "").strip(),
@@ -200,19 +256,27 @@ def make_new_product(row: dict, products: list[dict]) -> dict:
         "discount_percent": discount,
         "discountPercent": discount,
         "hsn_code": template.get("hsn_code"),
-        "hsn_description": template.get("hsn_description"),
-        "hsn_confidence": template.get("hsn_confidence"),
-        "hsn_classification_status": template.get(
-            "hsn_classification_status"
-        ),
-        "hsn_basis": template.get("hsn_basis"),
-        "hsn_reference_date": template.get("hsn_reference_date"),
+        "hsn_description": hsn_description,
+        "hsn_confidence": hsn_confidence,
+        "hsn_classification_status": hsn_classification_status,
+        "hsn_basis": hsn_basis,
+        "hsn_review_note": hsn_review_note,
+        "hsn_reference_date": str(row.get("hsn_reference_date") or template.get("hsn_reference_date") or ""),
+        "hsn_supplier_invoice_code": "",
+        "hsn_supplier_invoice_codes": [],
+        "hsn_supplier_invoice_match_status": "unmatched",
+        "hsn_supplier_invoice_match_methods": [],
+        "hsn_supplier_invoice_source_names": [],
+        "hsn_supplier_invoice_external_ids": [],
+        "hsn_supplier_invoice_source_file": "",
+        "hsn_supplier_invoice_match_date": "",
+        "hsn_supplier_invoice_candidate_alignment": "not_compared",
         "hsn_dpiit_mapping": hsn_mapping,
         "gst_rate_candidate": gst_candidate,
-        "gst_rate_percent": template.get("gst_rate_percent"),
-        "gst_cgst_rate_percent": template.get("gst_cgst_rate_percent"),
-        "gst_sgst_rate_percent": template.get("gst_sgst_rate_percent"),
-        "gst_igst_rate_percent": template.get("gst_igst_rate_percent"),
+        "gst_rate_percent": gst_rate,
+        "gst_cgst_rate_percent": gst_rate / 2,
+        "gst_sgst_rate_percent": gst_rate / 2,
+        "gst_igst_rate_percent": gst_rate,
         "gst_rate_effective_from": template.get("gst_rate_effective_from"),
         "gst_rate_source_reference": template.get(
             "gst_rate_source_reference"
@@ -578,30 +642,27 @@ def sync_gst_approval_scope(products: list[dict]) -> dict:
     )
 
     if approved_additions:
-        previous_approval = manifest.get("accountant_approval") or {}
-        manifest["accountant_approval_history"] = [
-            *manifest.get("accountant_approval_history", []),
-            previous_approval,
-        ]
-        manifest["accountant_approval"] = {
-            "status": "approved",
-            "approved_on": "2026-11-11",
-            "approval_source": (
-                "User-confirmed accountant approval covering all 1,175 catalogue "
-                "products, including SVKS001161–SVKS001176, recorded on 2026-11-11."
-            ),
-            "scope": (
-                "GST rate candidate approval for all 1,175 catalogue products "
-                "at their currently assigned rate and effective date."
-            ),
-            "catalogue_product_count": len(products),
-            "newly_approved_product_ids": approved_additions,
-            "limitation": (
-                "This approval marks gst_rate_candidate.invoice_ready only. "
-                "It does not change HSN classification status/confidence, "
-                "resolve the HSN review queue, or implement tax invoice generation."
-            ),
-        }
+        raise ValueError(
+            "The existing 27 November GST approval does not cover newly introduced "
+            "SKUs. Do not widen the approved scope without separate accountant evidence: "
+            + ", ".join(approved_additions[:10])
+        )
+
+    approval = manifest.get("accountant_approval") or {}
+    if (
+        approval.get("status") != "approved"
+        or approval.get("approved_on") != policy.get("accountant_approval", {}).get("approved_on")
+        or approval.get("catalogue_product_count") != len(approved_by_id)
+    ):
+        raise ValueError(
+            "GST approval snapshot must remain limited to its recorded approved product count"
+        )
+    approval["scope"] = (
+        f"GST rate candidate approval remains limited to the {len(approved_by_id)} "
+        "products in the recorded 27 November 2026 approval. Later additions remain "
+        "in pending_records until separately approved."
+    )
+    manifest["accountant_approval"] = approval
 
     if len(approved_by_id) + len(pending_by_id) != len(products):
         raise ValueError(
