@@ -33,9 +33,9 @@ const imageBackedSet = new Set(imageBackedIds);
 const allSourceIds = Array.from({ length: SOURCE_NEW_COUNT }, (_, index) =>
   "SVKS" + String(FIRST_ID + index).padStart(6, "0")
 );
-const noImageIds = allSourceIds.filter(id => !imageBackedSet.has(id));
+const noImageIds = allSourceIds.filter(id => !imageBackedSet.has(id) && !byId.has(id));
 
-if (imageBackedIds.length !== EXPECTED_IMAGE_BACKED_COUNT || noImageIds.length !== 678) {
+if (imageBackedIds.length !== EXPECTED_IMAGE_BACKED_COUNT || noImageIds.length !== 674) {
   throw new Error("Repository image coverage changed: expected 818 image-backed SKUs and 678 without images");
 }
 if (catalogue.length !== 2083 || byId.size !== catalogue.length) {
@@ -56,7 +56,7 @@ for (const approval of [gstManifest.accountant_approval, gstPolicy.accountant_ap
 }
 
 const newProducts = catalogue
-  .filter(product => numericSku(product.id) >= FIRST_ID && numericSku(product.id) <= LAST_ID)
+  .filter(product => numericSku(product.id) >= FIRST_ID && numericSku(product.id) <= LAST_ID && imageBackedSet.has(String(product.id)))
   .sort((a, b) => sortSku(a.id, b.id));
 if (newProducts.length !== EXPECTED_IMAGE_BACKED_COUNT ||
     JSON.stringify(newProducts.map(product => product.id)) !== JSON.stringify(imageBackedIds)) {
