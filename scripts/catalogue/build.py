@@ -495,7 +495,7 @@ def reconcile_catalogue_projections():
         not isinstance(accountant_approval, dict)
         or accountant_approval.get("status") != "approved"
         or accountant_approval.get("approved_on") != "2026-11-27"
-        or accountant_approval.get("catalogue_product_count") != len(catalogue_by_id)
+        or accountant_approval.get("catalogue_product_count") != len(gst_rate_override_ids)
         or not text(accountant_approval.get("approval_source"))
         or not text(accountant_approval.get("scope"))
         or not text(accountant_approval.get("limitation"))
@@ -529,7 +529,7 @@ def reconcile_catalogue_projections():
         or not isinstance(gst_rate_policy.get("accountant_approval"), dict)
         or gst_rate_policy["accountant_approval"].get("status") != "approved"
         or gst_rate_policy["accountant_approval"].get("approved_on") != "2026-11-27"
-        or gst_rate_policy["accountant_approval"].get("catalogue_product_count") != len(catalogue_by_id)
+        or gst_rate_policy["accountant_approval"].get("catalogue_product_count") != len(gst_rate_override_ids)
     ):
         raise SystemExit("Final GST rate policy has an unsupported schema/default rate")
 

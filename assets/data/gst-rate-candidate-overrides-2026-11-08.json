@@ -24,7 +24,7 @@
     "latest_amendment": "Notification No. 02/2026-Central Tax (Rate), G.S.R. 921(E), 27 October 2026, effective 1 November 2026",
     "latest_amendment_reference": "https://egazette.servantsofknowledge.in/details/in.gazette.central.e.2026-10-27.277454/"
   },
-  "note": "All 1,993 catalogue products have approved, invoice-ready GST rate candidates. The default is 18% total and the one evidence-backed tractor clutch assembly exception remains 5%. The 27 November 2026 confirmation adds 818 image-backed Leykart HCV/haulage/tipper SKUs at 18%. HSN code verification is separate from the GST rate record; this approval does not itself issue tax invoices.",
+  "note": "All 1993 products in the recorded approval scope have accountant-approved GST rate candidates at their assigned rates. New products outside the dated approval remain separately pending. HSN classification status/confidence remains independent.",
   "records": [
     {
       "id": "SVKS000001",
@@ -47185,7 +47185,7 @@
     "status": "approved",
     "approved_on": "2026-11-27",
     "approval_source": "User-confirmed GST-ready instruction for all 818 image-backed Leykart products, recorded on 2026-11-27. The 18% default rate is applied with 9% CGST + 9% SGST intra-State or 18% IGST inter-State.",
-    "scope": "GST rate candidate approval for all 1,993 catalogue products at their assigned rates; the 818 image-backed Leykart additions use the 18% default.",
+    "scope": "GST rate candidate approval remains limited to the 1993 products in the recorded 27 November 2026 approval. Later additions remain in pending_records until separately approved.",
     "catalogue_product_count": 1993,
     "newly_approved_product_ids": [
       "SVKS001177",
@@ -48009,7 +48009,1988 @@
     ],
     "limitation": "This approval marks gst_rate_candidate.invoice_ready. HSN code verification for the Leykart additions was separately confirmed by Souviks; tariff descriptions were not inferred. This record does not itself issue tax invoices."
   },
-  "pending_records": [],
+  "pending_records": [
+    {
+      "id": "SVKS002669",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002670",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002671",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002672",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002673",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002674",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002675",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002676",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002677",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002678",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002679",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002680",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002681",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002682",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002683",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002684",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002685",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002686",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002687",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002688",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002689",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002690",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002691",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002692",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002693",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002694",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002695",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002696",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002697",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002698",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002699",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002700",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002701",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002702",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002703",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002704",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002705",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002706",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002707",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002708",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002709",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002710",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002711",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002712",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002713",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002714",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002715",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002716",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002717",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002718",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002719",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002720",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002721",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002722",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002723",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002724",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002725",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002726",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002727",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002728",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002729",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002730",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002731",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002732",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002733",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002734",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002735",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002736",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002737",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002738",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002739",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002740",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002741",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002742",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002743",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002744",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002745",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002746",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002747",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002748",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002749",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002750",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002751",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002752",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002753",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002754",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002755",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002756",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002757",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    },
+    {
+      "id": "SVKS002758",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-11-29",
+        "review_note": "18% default-rate candidate under the catalogue policy. This SKU is outside the recorded accountant approval scope. Obtain specific confirmation before making the rate invoice-ready. HSN classification is a separate control.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
+    }
+  ],
   "accountant_approval_history": [
     {
       "status": "approved",

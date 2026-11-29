@@ -554,13 +554,15 @@ def main() -> None:
         str(manifest.get("source_research", "")).rstrip(".")
         + "; expanded with Souviks-confirmed Leykart catalogue GST readiness on 2026-11-27."
     )
+    pending_gst_count = len(manifest["pending_records"])
     manifest["note"] = (
-        f"All {len(catalogue):,} catalogue products have approved, invoice-ready GST rate "
-        "candidates. The default is 18% total and the one evidence-backed tractor clutch "
-        "assembly exception remains 5%. The 27 November 2026 confirmation adds "
-        f"{len(new_ids):,} image-backed Leykart HCV/haulage/tipper SKUs at 18%. "
-        "HSN code verification is separate from "
-        "the GST rate record; this approval does not itself issue tax invoices."
+        f"The {len(gst_by_id):,} products within the recorded accountant approval "
+        "scope have invoice-ready GST rate candidates. The default is 18% total and "
+        "the one evidence-backed tractor clutch assembly exception remains 5%. "
+        f"The 27 November 2026 confirmation covers {len(new_ids):,} image-backed "
+        "Leykart HCV/haulage/tipper SKUs at 18%. "
+        f"{pending_gst_count:,} later products remain pending separate accountant approval. "
+        "HSN code verification is separate; this approval does not itself issue tax invoices."
     )
     previous_manifest_approval = manifest.get("accountant_approval") or {}
     manifest_history = manifest.setdefault("accountant_approval_history", [])
@@ -570,7 +572,7 @@ def main() -> None:
             for item in manifest_history
         ):
             manifest_history.append(previous_manifest_approval)
-    manifest["accountant_approval"] = approval_record(len(catalogue), new_ids, previous_manifest_approval)
+    manifest["accountant_approval"] = approval_record(len(gst_by_id), new_ids, previous_manifest_approval)
 
     previous_policy_approval = policy.get("accountant_approval") or {}
     policy_history = policy.setdefault("accountant_approval_history", [])
@@ -580,13 +582,14 @@ def main() -> None:
             for item in policy_history
         ):
             policy_history.append(previous_policy_approval)
-    policy["accountant_approval"] = approval_record(len(catalogue), new_ids, previous_policy_approval)
+    policy["accountant_approval"] = approval_record(len(gst_by_id), new_ids, previous_policy_approval)
     policy["note"] = (
-        f"All {len(catalogue):,} catalogue records have invoice-ready GST rate candidates. "
-        "The default is 18% total and the one specified tractor clutch-assembly exception "
-        "remains 5%. The user-confirmed 27 November 2026 Leykart update extends readiness "
-        f"to {len(new_ids):,} image-backed HCV/haulage/tipper SKUs. HSN code verification remains a separate "
-        "catalogue control. This approval does not itself issue tax invoices."
+        f"The {len(gst_by_id):,} products within the recorded 27 November 2026 approval "
+        "have invoice-ready GST rate candidates. The default is 18% total and the one "
+        "specified tractor clutch-assembly exception remains 5%. The Leykart update "
+        f"covers {len(new_ids):,} image-backed HCV/haulage/tipper SKUs. "
+        f"{pending_gst_count:,} later products remain outside the accountant-approved scope. "
+        "HSN code verification is a separate catalogue control. This approval does not itself issue tax invoices."
     )
 
     # Keep the documented tractor-use GST boundary review tied to the exact
