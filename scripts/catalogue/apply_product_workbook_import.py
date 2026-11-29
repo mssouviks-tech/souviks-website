@@ -141,8 +141,8 @@ def make_new_product(row: dict, products: list[dict]) -> dict:
     gst_candidate = json.loads(
         json.dumps(template.get("gst_rate_candidate") or {})
     )
-    # These SKUs were added after the 10 November approval and are outside its
-    # recorded 1,159-product scope. Keep their 18% default-rate candidate pending.
+    # These SKUs were added after the 27 November approval and are outside its
+    # recorded 1,993-product scope. Keep their 18% default-rate candidate pending.
     gst_candidate.pop("schedule_basis", None)
     gst_candidate.update({
         "total_rate_percent": 18,
@@ -151,7 +151,7 @@ def make_new_product(row: dict, products: list[dict]) -> dict:
         "igst_rate_percent": 18,
         "status": "candidate_for_accountant_review",
         "effective_from": "2025-09-22",
-        "last_checked_on": "2026-11-11",
+        "last_checked_on": "2026-11-29",
         "source_references": [
             "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
             "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf",
@@ -256,7 +256,7 @@ def make_new_product(row: dict, products: list[dict]) -> dict:
         "active": bool(row.get("active")),
         "discount_percent": discount,
         "discountPercent": discount,
-        "hsn_code": template.get("hsn_code"),
+        "hsn_code": declared_hsn or template.get("hsn_code"),
         "hsn_description": hsn_description,
         "hsn_confidence": hsn_confidence,
         "hsn_classification_status": hsn_classification_status,
