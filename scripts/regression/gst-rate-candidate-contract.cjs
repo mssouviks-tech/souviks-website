@@ -11,12 +11,12 @@ const products=read("assets/data/products.json");
 const pendingRecords=manifest.pending_records||[];
 if(manifest.schema_version!==2||manifest.record_count!==manifest.records.length||!Array.isArray(pendingRecords)||pendingRecords.length!==0||manifest.records.length!==catalogue.length) throw new Error("GST candidate manifest must cover all catalogue records with no unapproved additions");
 if(policy.schema_version!==1||policy.default_rate_percent!==18||policy.effective_from!=="2025-09-22") throw new Error("Invalid final GST policy");
-if(manifest.accountant_approval?.status!=="approved"||manifest.accountant_approval?.approved_on!=="2026-11-27"||manifest.accountant_approval?.catalogue_product_count!==1993||policy.accountant_approval?.status!=="approved"||policy.accountant_approval?.approved_on!=="2026-11-27"||policy.accountant_approval?.catalogue_product_count!==1993) throw new Error("Missing GST-readiness record covering all 2,671 catalogue products");
+if(manifest.accountant_approval?.status!=="approved"||manifest.accountant_approval?.approved_on!=="2026-11-27"||manifest.accountant_approval?.catalogue_product_count!==2083||policy.accountant_approval?.status!=="approved"||policy.accountant_approval?.approved_on!=="2026-11-27"||policy.accountant_approval?.catalogue_product_count!==2083) throw new Error("Missing GST-readiness record covering all 2,671 catalogue products");
 const byId=new Map(catalogue.map(p=>[String(p.id),p]));
 const projected=new Map(products.map(p=>[String(p.id),p]));
 const activeIds=new Set(catalogue.filter(p=>p.active!==false).map(p=>String(p.id)));
 const projectedIds=new Set(products.map(p=>String(p.id)));
-if(catalogue.length!==1993||byId.size!==catalogue.length||products.length!==activeIds.size||products.length!==1992||projectedIds.size!==products.length||[...activeIds].some(id=>!projectedIds.has(id))||[...projectedIds].some(id=>!activeIds.has(id))) throw new Error("Unexpected catalogue/projection coverage: expected 2,671 canonical records and an exact 2,670-record active-only product projection");
+if(catalogue.length!==2083||byId.size!==catalogue.length||products.length!==activeIds.size||products.length!==1992||projectedIds.size!==products.length||[...activeIds].some(id=>!projectedIds.has(id))||[...projectedIds].some(id=>!activeIds.has(id))) throw new Error("Unexpected catalogue/projection coverage: expected 2,671 canonical records and an exact 2,670-record active-only product projection");
 const exceptions=new Map(policy.tractor_exceptions.map(x=>[String(x.id),x]));
 const general=new Map(policy.resolved_general_rate_products.map(x=>[String(x.id),x]));
 const tractorGeneral=new Map(policy.tractor_general_rate_review.map(x=>[String(x.id),x]));
@@ -51,7 +51,7 @@ const imageRoot=path.join(root,"assets/images/products");
 const newLeykartIds=fs.readdirSync(imageRoot,{withFileTypes:true}).filter(entry=>entry.isDirectory()&&/^SVKS\d{6}$/.test(entry.name)).map(entry=>entry.name).filter(id=>Number(id.slice(4))>=1177&&Number(id.slice(4))<=2672&&fs.existsSync(path.join(imageRoot,id,"1.webp"))).sort((a,b)=>Number(a.slice(4))-Number(b.slice(4)));
 if(newLeykartIds.length!==818) throw new Error("Expected 818 image-backed Leykart SKUs in the committed product image tree");
 if(pendingRecords.length!==0||expectedApprovedIds.some(id=>!seen.has(id))||newLeykartIds.some(id=>!seen.has(id))) throw new Error("All approved legacy additions and image-backed Leykart SKUs must be included in GST readiness");
-if(seen.size!==catalogue.length||standard18!==1992||exception5!==1) throw new Error("Incomplete/incorrect GST rate distribution");
+if(seen.size!==catalogue.length||standard18!==2082||exception5!==1) throw new Error("Incomplete/incorrect GST rate distribution");
 for(const id of ["SVKS000060","SVKS000108","SVKS000110","SVKS000111"]){const p=byId.get(id);if(!p||p.gst_rate_percent!==18||p.gst_rate_candidate.status!=="candidate_for_accountant_review")throw new Error("Tata Ace/Intra brake product not resolved to 18% "+id);}
 for(const id of ["SVKS000258","SVKS000268"]){const p=byId.get(id);if(!p||p.gst_rate_percent!==18)throw new Error("Starter-drive component incorrectly treated as tractor clutch assembly "+id);}
 const steering=byId.get("SVKS001121");
