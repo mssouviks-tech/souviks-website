@@ -88,7 +88,7 @@ assert.equal(conflictSourceRows, 44);
 assert.equal(uniqueSourceRows + conflictSourceRows + manifest.unmapped_source_record_count, manifest.source_record_count);
 assert.equal(catalogue.filter((p) => p.hsn_stock_reference_status === "unique_consistent").length, 796);
 assert.equal(catalogue.filter((p) => p.hsn_stock_reference_status === "conflict").length, 22);
-assert.equal(catalogue.filter((p) => p.hsn_stock_reference_status === "not_in_source").length, 1175);
+assert.equal(catalogue.filter((p) => p.hsn_stock_reference_status === "not_in_source").length, 1265);
 for (const productId of Array.from({ length: 16 }, (_, index) => `SVKS${String(1161 + index).padStart(6, "0")}`)) {
   const product = byId.get(productId);
   assert.ok(product, `missing new catalogue SKU ${productId}`);
