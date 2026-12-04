@@ -138,6 +138,63 @@ def reconcile_catalogue_projections():
     def text(v):
         return str(v or "").strip()
 
+    # Apply Souviks' dated verification of the 90 ASK brake-lining SKUs.
+    # The image reconciliation below still validates the actual binary assets.
+    ask_batch_approval_path = ROOT / "assets/data/ask-product-verification-approval-2026-12-04.json"
+    try:
+        ask_batch_approval = json.loads(ask_batch_approval_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Invalid ASK product verification approval: {exc}")
+    ask_batch_ids = ask_batch_approval.get("product_ids") if isinstance(ask_batch_approval, dict) else None
+    if (
+        ask_batch_approval.get("schema_version") != 1
+        or ask_batch_approval.get("approval_status") != "approved"
+        or ask_batch_approval.get("approved_on") != "2026-12-04"
+        or not isinstance(ask_batch_ids, list)
+        or len(ask_batch_ids) != 90
+        or len(set(ask_batch_ids)) != len(ask_batch_ids)
+        or ask_batch_approval.get("hsn_code") != "68138100"
+        or ask_batch_approval.get("hsn_classification_status") != "classified"
+        or ask_batch_approval.get("hsn_confidence") != "high"
+        or ask_batch_approval.get("gst_rate_percent") != 18
+    ):
+        raise SystemExit("ASK verification approval has an unsupported schema, scope or value")
+    ask_catalogue_by_id = {
+        text(product.get("id")): product
+        for product in catalogue
+        if isinstance(product, dict) and text(product.get("id"))
+    }
+    for product_id in ask_batch_ids:
+        product = ask_catalogue_by_id.get(product_id)
+        if not product or text(product.get("brand_id")) != "ask":
+            raise SystemExit(f"ASK verification approval references a missing/non-ASK SKU: {product_id}")
+        product["hsn_code"] = text(ask_batch_approval.get("hsn_code"))
+        product["hsn_description"] = ""
+        product["hsn_classification_status"] = text(ask_batch_approval.get("hsn_classification_status"))
+        product["hsn_confidence"] = text(ask_batch_approval.get("hsn_confidence"))
+        product["hsn_basis"] = text(ask_batch_approval.get("hsn_basis"))
+        product["hsn_review_note"] = ""
+        product["hsn_reference_date"] = text(ask_batch_approval.get("approved_on"))
+        product["hsn_research_source"] = text(ask_batch_approval.get("hsn_research_source"))
+        product["hsn_research_date"] = text(ask_batch_approval.get("approved_on"))
+        product["catalogue_updated_at"] = text(ask_batch_approval.get("approved_on"))
+        product["featured"] = False
+        primary_image = ROOT / "assets/images/products" / product_id / "1.webp"
+        if primary_image.is_file():
+            product["active"] = True
+            product.pop("inactive_reason", None)
+            product.pop("image_review_status", None)
+        else:
+            product["active"] = False
+            product["inactive_reason"] = text(ask_batch_approval.get("inactive_reason"))
+            product["image_review_status"] = "inactive-no-usable-image"
+            product["gallery"] = []
+            product["gallery_dimensions"] = {}
+            product["image"] = ""
+            product["primary_image"] = ""
+            product["image_url"] = ""
+
+
     # Apply the source-backed SKU-level HSN corrections as a versioned,
     # auditable overlay. Only the corrected products' HSN metadata is changed;
     # supplier-invoice evidence and DPIIT mappings are applied independently.
@@ -418,15 +475,56 @@ def reconcile_catalogue_projections():
         gst_rate_overrides_data = json.loads(gst_rate_overrides_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise SystemExit(f"Invalid GST rate candidate manifest: {exc}")
-    gst_records = gst_rate_overrides_data.get("records") if isinstance(gst_rate_overrides_data, dict) else None
-    pending_gst_records = gst_rate_overrides_data.get("pending_records", []) if isinstance(gst_rate_overrides_data, dict) else []
+    source_gst_records = gst_rate_overrides_data.get("records") if isinstance(gst_rate_overrides_data, dict) else None
+    source_pending_gst_records = gst_rate_overrides_data.get("pending_records", []) if isinstance(gst_rate_overrides_data, dict) else []
     if (
         gst_rate_overrides_data.get("schema_version") != 2
-        or not isinstance(gst_records, list)
-        or len(gst_records) != gst_rate_overrides_data.get("record_count")
-        or not isinstance(pending_gst_records, list)
+        or not isinstance(source_gst_records, list)
+        or len(source_gst_records) != gst_rate_overrides_data.get("record_count")
+        or not isinstance(source_pending_gst_records, list)
     ):
         raise SystemExit("GST rate candidate manifest has an unsupported schema or count")
+
+    # Preserve the 27 November 1,993-product approval snapshot. The 4 December
+    # ASK overlay promotes only its exact 90-SKU pending batch in memory.
+    ask_approved_ids = set(ask_batch_ids)
+    source_pending_by_id = {
+        text(record.get("id")): record
+        for record in source_pending_gst_records
+        if isinstance(record, dict) and text(record.get("id"))
+    }
+    missing_ask_gst_ids = sorted(ask_approved_ids - set(source_pending_by_id))
+    if missing_ask_gst_ids:
+        raise SystemExit(f"ASK approval references SKUs without pending GST records: {missing_ask_gst_ids[:10]}")
+    gst_records = list(source_gst_records)
+    pending_gst_records = []
+    approved_ask_gst_ids = set()
+    for record in source_pending_gst_records:
+        product_id = text(record.get("id")) if isinstance(record, dict) else ""
+        if product_id not in ask_approved_ids:
+            pending_gst_records.append(record)
+            continue
+        candidate = dict(record.get("gst_rate_candidate") or {})
+        candidate.update({
+            "total_rate_percent": ask_batch_approval.get("gst_rate_percent"),
+            "cgst_rate_percent": ask_batch_approval.get("gst_cgst_rate_percent"),
+            "sgst_rate_percent": ask_batch_approval.get("gst_sgst_rate_percent"),
+            "igst_rate_percent": ask_batch_approval.get("gst_igst_rate_percent"),
+            "effective_from": ask_batch_approval.get("gst_effective_from"),
+            "accountant_approval_required": False,
+            "invoice_ready": True,
+            "accountant_approval_status": "approved",
+            "last_checked_on": ask_batch_approval.get("approved_on"),
+            "review_note": ask_batch_approval.get("gst_review_note"),
+        })
+        gst_records.append({
+            "id": product_id,
+            "hsn_code": ask_batch_approval.get("hsn_code"),
+            "gst_rate_candidate": candidate,
+        })
+        approved_ask_gst_ids.add(product_id)
+    if approved_ask_gst_ids != ask_approved_ids:
+        raise SystemExit("The ASK GST approval overlay did not promote the exact verified 90-SKU set")
 
     catalogue_by_id = {text(p.get("id")): p for p in catalogue if isinstance(p, dict) and text(p.get("id"))}
     gst_rate_override_ids = set()
@@ -495,7 +593,7 @@ def reconcile_catalogue_projections():
         not isinstance(accountant_approval, dict)
         or accountant_approval.get("status") != "approved"
         or accountant_approval.get("approved_on") != "2026-11-27"
-        or accountant_approval.get("catalogue_product_count") != len(gst_rate_override_ids)
+        or accountant_approval.get("catalogue_product_count") != len(gst_rate_override_ids) - len(approved_ask_gst_ids)
         or not text(accountant_approval.get("approval_source"))
         or not text(accountant_approval.get("scope"))
         or not text(accountant_approval.get("limitation"))
@@ -529,7 +627,7 @@ def reconcile_catalogue_projections():
         or not isinstance(gst_rate_policy.get("accountant_approval"), dict)
         or gst_rate_policy["accountant_approval"].get("status") != "approved"
         or gst_rate_policy["accountant_approval"].get("approved_on") != "2026-11-27"
-        or gst_rate_policy["accountant_approval"].get("catalogue_product_count") != len(gst_rate_override_ids)
+        or gst_rate_policy["accountant_approval"].get("catalogue_product_count") != len(gst_rate_override_ids) - len(approved_ask_gst_ids)
     ):
         raise SystemExit("Final GST rate policy has an unsupported schema/default rate")
 
