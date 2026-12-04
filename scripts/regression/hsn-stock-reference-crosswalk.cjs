@@ -113,7 +113,11 @@ for (const id of askIds) {
   assert.equal(product.active, false, `ASK SKU must remain inactive without verified product images ${id}`);
   assert.equal(publicById.get(id), undefined, `inactive ASK SKU must not be publicly projected ${id}`);
   assert.equal(product.image_folder, id, `ASK image folder must follow current SKU ID ${id}`);
-  assert.deepEqual(product.gallery, [], `ASK gallery must remain empty until genuine SKU images exist ${id}`);
+  assert.ok(Array.isArray(product.gallery) && product.gallery.length <= 4, `ASK staged gallery must contain at most four public-view candidates ${id}`);
+  for (const filename of product.gallery) {
+    assert.match(filename, /^\\d+\\.webp$/i, `invalid staged ASK image filename ${id}/${filename}`);
+    assert.ok(fs.existsSync(`assets/images/products/${id}/${filename}`), `missing staged ASK image ${id}/${filename}`);
+  }
   assert.equal(product.hsn_code, "68138100", `ASK supplier-declared HSN mismatch ${id}`);
   assert.equal(product.hsn_classification_status, "review_required", `ASK HSN must remain review-required ${id}`);
   assert.equal(product.hsn_confidence, "low", `ASK supplier-declared HSN must remain low-confidence ${id}`);
