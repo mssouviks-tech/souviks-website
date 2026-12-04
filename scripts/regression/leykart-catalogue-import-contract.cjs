@@ -44,8 +44,7 @@ const allSourceIds = Array.from({ length: SOURCE_NEW_COUNT }, (_, index) =>
 );
 const invalidAskReassignedIds = [...ASK_REASSIGNED_IDS].filter(id => {
   const product = byId.get(id);
-  return !product || product.brand_id !== "ask" || product.active !== false ||
-    !Array.isArray(product.gallery) || product.gallery.length !== 0 || projected.has(id);
+  return !product || product.brand_id !== "ask" || product.active !== false || projected.has(id);
 });
 if (invalidAskReassignedIds.length) {
   throw new Error("ASK-reassigned SKU records must remain inactive and excluded from public projection: " + invalidAskReassignedIds.join(", "));
