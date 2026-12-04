@@ -59,7 +59,7 @@ if(expectedApprovedIds.some(id=>!seen.has(id))||newLeykartIds.some(id=>!seen.has
 for(const id of expectedPendingIds){
  const record=pendingById.get(id),p=byId.get(id),candidate=record?.gst_rate_candidate;
  if(!p||p.active!==false||p.hsn_code!=="68138100"||p.hsn_classification_status!=="review_required"||p.hsn_confidence!=="low"||p.gst_rate_percent!==18||p.gst_cgst_rate_percent!==9||p.gst_sgst_rate_percent!==9||p.gst_igst_rate_percent!==18) throw new Error("ASK SKU must retain supplier-declared HSN, inactive status and 18% candidate rate "+id);
- if(p.image_folder!==id||!Array.isArray(p.gallery)||p.gallery.length!==0||!p.supplier_technical_details||p.supplier_technical_details.supplier_part_number!==p.part_number) throw new Error("ASK SKU image/technical detail mapping mismatch "+id);
+ if(p.image_folder!==id||!Array.isArray(p.gallery)||p.gallery.length>4||p.gallery.some(name=>typeof name!=="string"||!fs.existsSync(path.join(root,"assets/images/products",id,name)))||projected.has(id)||!p.supplier_technical_details||p.supplier_technical_details.supplier_part_number!==p.part_number) throw new Error("ASK SKU staged image/technical detail mapping mismatch "+id);
  if(!candidate||candidate.total_rate_percent!==18||candidate.cgst_rate_percent!==9||candidate.sgst_rate_percent!==9||candidate.igst_rate_percent!==18||candidate.invoice_ready!==false||candidate.accountant_approval_required!==true||candidate.accountant_approval_status!=="pending"||candidate.status!=="candidate_for_accountant_review") throw new Error("ASK GST candidate must remain accountant-pending "+id);
 }
 if(seen.size!==manifest.records.length||standard18!==1992||exception5!==1) throw new Error("Incomplete/incorrect approved GST rate distribution");
