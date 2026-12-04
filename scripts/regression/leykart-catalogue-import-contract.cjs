@@ -32,15 +32,23 @@ const imageBackedIds = fs.readdirSync(productImageRoot, { withFileTypes: true })
   .filter(entry => entry.isDirectory() && /^SVKS\d{6}$/.test(entry.name))
   .map(entry => entry.name)
   .filter(id => numericSku(id) >= FIRST_ID && numericSku(id) <= LAST_ID)
+  // These IDs are now ASK products. Their staged ASK images must not be
+  // misclassified as Leykart catalogue images merely because the SKU numbers
+  // overlap the original Leykart source range.
+  .filter(id => !ASK_REASSIGNED_IDS.has(id))
   .filter(id => fs.existsSync(path.join(productImageRoot, id, "1.webp")))
   .sort(sortSku);
 const imageBackedSet = new Set(imageBackedIds);
 const allSourceIds = Array.from({ length: SOURCE_NEW_COUNT }, (_, index) =>
   "SVKS" + String(FIRST_ID + index).padStart(6, "0")
 );
-const collidingImageIds = [...ASK_REASSIGNED_IDS].filter(id => imageBackedSet.has(id));
-if (collidingImageIds.length) {
-  throw new Error("ASK-reassigned SKU IDs still contain committed Leykart images: " + collidingImageIds.join(", "));
+const invalidAskReassignedIds = [...ASK_REASSIGNED_IDS].filter(id => {
+  const product = byId.get(id);
+  return !product || product.brand_id !== "ask" || product.active !== false ||
+    !Array.isArray(product.gallery) || product.gallery.length !== 0 || projected.has(id);
+});
+if (invalidAskReassignedIds.length) {
+  throw new Error("ASK-reassigned SKU records must remain inactive and excluded from public projection: " + invalidAskReassignedIds.join(", "));
 }
 const noImageIds = allSourceIds.filter(id =>
   !ASK_REASSIGNED_IDS.has(id) && !imageBackedSet.has(id)
