@@ -6,6 +6,7 @@ const zlib = require("node:zlib");
 const manifest = JSON.parse(zlib.gunzipSync(fs.readFileSync("assets/data/hsn-stock-reference-crosswalk-2026-11-10.json.gz")).toString("utf8"));
 const catalogue = JSON.parse(fs.readFileSync("assets/data/catalogue-index.json", "utf8"));
 const products = JSON.parse(fs.readFileSync("assets/data/products.json", "utf8"));
+const askApproval = JSON.parse(fs.readFileSync("assets/data/ask-product-verification-approval-2026-12-04.json", "utf8"));
 const byId = new Map(catalogue.map((p) => [String(p.id), p]));
 const publicById = new Map(products.map((p) => [String(p.id), p]));
 const activeIds = new Set(catalogue.filter((p) => p.active !== false).map((p) => String(p.id)));
@@ -105,22 +106,36 @@ for (const productId of Array.from({ length: 16 }, (_, index) => `SVKS${String(1
   assert.equal(product.gst_rate_candidate?.accountant_approval_required, false, `new SKU must not remain pending accountant GST approval ${productId}`);
   assert.equal(product.gst_rate_candidate?.accountant_approval_status, "approved", `new SKU accountant GST approval status mismatch ${productId}`);
 }
-const askIds = Array.from({ length: 90 }, (_, index) => `SVKS${String(2669 + index).padStart(6, "0")}`);
+const askIds = Array.from({ length: 90 }, (_, index) => "SVKS" + String(2669 + index).padStart(6, "0"));
 const askIdSet = new Set(askIds);
+if (askApproval.schema_version !== 1 || askApproval.approval_status !== "approved" ||
+    askApproval.approved_on !== "2026-12-04" || askApproval.product_ids.length !== 90 ||
+    askApproval.hsn_code !== "68138100") {
+  throw new Error("Missing dated ASK HSN verification approval");
+}
+const askImageBackedIds = askIds.filter((id) => fs.existsSync("assets/images/products/" + id + "/1.webp"));
+assert.equal(askImageBackedIds.length, 76, "verified ASK image-backed SKU count");
 for (const id of askIds) {
   const product = byId.get(id);
-  assert.ok(product, `missing ASK catalogue SKU ${id}`);
-  assert.equal(product.active, false, `ASK SKU must remain inactive without verified product images ${id}`);
-  assert.equal(publicById.get(id), undefined, `inactive ASK SKU must not be publicly projected ${id}`);
-  assert.equal(product.image_folder, id, `ASK image folder must follow current SKU ID ${id}`);
-  assert.ok(Array.isArray(product.gallery) && product.gallery.length <= 4, `ASK staged gallery must contain at most four public-view candidates ${id}`);
-  for (const filename of product.gallery) {
-    assert.match(filename, /^\\d+\\.webp$/i, `invalid staged ASK image filename ${id}/${filename}`);
-    assert.ok(fs.existsSync(`assets/images/products/${id}/${filename}`), `missing staged ASK image ${id}/${filename}`);
+  assert.ok(product, "missing ASK catalogue SKU " + id);
+  const hasImage = fs.existsSync("assets/images/products/" + id + "/1.webp");
+  const projected = publicById.get(id);
+  assert.equal(product.active, hasImage, "ASK active status must follow primary-image coverage " + id);
+  assert.equal(Boolean(projected), hasImage, "ASK public projection must follow active image-backed status " + id);
+  assert.equal(product.image_folder, id, "ASK image folder must follow current SKU ID " + id);
+  assert.ok(Array.isArray(product.gallery) && product.gallery.length <= (hasImage ? 4 : 0), "ASK gallery size mismatch " + id);
+  if (hasImage) {
+    assert.ok(product.gallery.includes("1.webp"), "ASK primary image missing from gallery " + id);
+  } else {
+    assert.deepEqual(product.gallery, [], "image-missing ASK SKU must have no public gallery " + id);
   }
-  assert.equal(product.hsn_code, "68138100", `ASK supplier-declared HSN mismatch ${id}`);
-  assert.equal(product.hsn_classification_status, "review_required", `ASK HSN must remain review-required ${id}`);
-  assert.equal(product.hsn_confidence, "low", `ASK supplier-declared HSN must remain low-confidence ${id}`);
+  for (const filename of product.gallery) {
+    assert.match(filename, /^\d+\.webp$/i, "invalid staged ASK image filename " + id + "/" + filename);
+    assert.ok(fs.existsSync("assets/images/products/" + id + "/" + filename), "missing staged ASK image " + id + "/" + filename);
+  }
+  assert.equal(product.hsn_code, "68138100", "ASK HSN mismatch " + id);
+  assert.equal(product.hsn_classification_status, "classified", "ASK HSN must be verified " + id);
+  assert.equal(product.hsn_confidence, "high", "ASK HSN confidence mismatch " + id);
   assert.equal(product.hsn_stock_reference_code, "");
   assert.deepEqual(product.hsn_stock_reference_codes, []);
   assert.equal(product.hsn_stock_reference_status, "not_in_source");
@@ -128,9 +143,9 @@ for (const id of askIds) {
   assert.equal(product.hsn_stock_reference_record_count, 0);
   assert.equal(product.supplier_technical_details?.supplier_part_number, product.part_number);
   assert.equal(product.gst_rate_percent, 18);
-  assert.equal(product.gst_rate_candidate?.invoice_ready, false, `ASK GST must remain pending accountant approval ${id}`);
-  assert.equal(product.gst_rate_candidate?.accountant_approval_required, true, `ASK GST approval must remain required ${id}`);
-  assert.equal(product.gst_rate_candidate?.accountant_approval_status, "pending");
+  assert.equal(product.gst_rate_candidate?.invoice_ready, true, "ASK GST approval missing " + id);
+  assert.equal(product.gst_rate_candidate?.accountant_approval_required, false, "ASK GST approval still required " + id);
+  assert.equal(product.gst_rate_candidate?.accountant_approval_status, "approved");
 }
 const imageBackedIds = fs.readdirSync("assets/images/products", { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && /^SVKS\d{6}$/.test(entry.name))
