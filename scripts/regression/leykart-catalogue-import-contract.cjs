@@ -13,6 +13,7 @@ const products = read("assets/data/products.json");
 const brands = read("assets/data/brands.json");
 const categories = read("assets/data/categories.json");
 const gstManifest = read("assets/data/gst-rate-candidate-overrides-2026-11-08.json");
+const askApproval = read("assets/data/ask-product-verification-approval-2026-12-04.json");
 const gstPolicy = read("assets/data/gst-rate-final-policy-2026-11-08.json");
 const byId = new Map(catalogue.map(product => [String(product.id), product]));
 const projected = new Map(products.map(product => [String(product.id), product]));
@@ -44,7 +45,10 @@ const allSourceIds = Array.from({ length: SOURCE_NEW_COUNT }, (_, index) =>
 );
 const invalidAskReassignedIds = [...ASK_REASSIGNED_IDS].filter(id => {
   const product = byId.get(id);
-  return !product || product.brand_id !== "ask" || product.active !== false || projected.has(id);
+  const hasImage = fs.existsSync(path.join(productImageRoot, id, "1.webp"));
+  return !product || product.brand_id !== "ask" || product.active !== hasImage ||
+    projected.has(id) !== hasImage || product.hsn_classification_status !== "classified" ||
+    product.hsn_confidence !== "high" || product.gst_rate_candidate?.invoice_ready !== true;
 });
 if (invalidAskReassignedIds.length) {
   throw new Error("ASK-reassigned SKU records must remain inactive and excluded from public projection: " + invalidAskReassignedIds.join(", "));
@@ -57,15 +61,17 @@ if (imageBackedIds.length !== EXPECTED_IMAGE_BACKED_COUNT || noImageIds.length !
   throw new Error("Repository image coverage changed: expected 818 image-backed Leykart SKUs and 674 unreassigned image-less source IDs");
 }
 if (catalogue.length !== 2083 || byId.size !== catalogue.length) {
-  throw new Error("Expected 2,083 unique canonical catalogue records including the 90 inactive ASK products");
+  throw new Error("Expected 2,083 unique canonical catalogue records including the 90 ASK products in the dated verification ledger");
 }
-if (products.length !== 1992 || projected.size !== products.length) {
-  throw new Error("Expected 1,992 unique active product projections");
+if (products.length !== 2068 || projected.size !== products.length) {
+  throw new Error("Expected 2,068 unique active product projections");
 }
 const pendingGstRecords = gstManifest.pending_records || [];
 if (gstManifest.record_count !== 1993 || gstManifest.records.length !== 1993 ||
     pendingGstRecords.length !== 90 ||
-    gstManifest.records.length + pendingGstRecords.length !== catalogue.length) {
+    gstManifest.records.length + pendingGstRecords.length !== catalogue.length ||
+    askApproval.schema_version !== 1 || askApproval.approval_status !== "approved" ||
+    askApproval.approved_on !== "2026-12-04" || askApproval.product_ids.length !== 90) {
   throw new Error("GST manifest must preserve 1,993 previously approved records and keep 90 ASK additions pending");
 }
 for (const approval of [gstManifest.accountant_approval, gstPolicy.accountant_approval]) {
