@@ -31,6 +31,8 @@ concurrency:
 
 jobs:
   validate:
+    # Draft product-correction PRs defer the full release gate; mark ready for final consolidated validation.
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     # The full catalogue candidate is larger than the main pre-merge catalogue; allow a complete build and regression pass.
     timeout-minutes: 180
