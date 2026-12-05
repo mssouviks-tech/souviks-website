@@ -58,7 +58,12 @@ if(expectedApprovedIds.some(id=>!seen.has(id))||newLeykartIds.some(id=>!seen.has
 for(const id of expectedPendingIds){
  const record=pendingById.get(id),p=byId.get(id),candidate=record?.gst_rate_candidate;
  if(!p||p.active!==false||p.hsn_code!=="68138100"||p.hsn_classification_status!=="review_required"||p.hsn_confidence!=="low"||p.gst_rate_percent!==18||p.gst_cgst_rate_percent!==9||p.gst_sgst_rate_percent!==9||p.gst_igst_rate_percent!==18) throw new Error("ASK SKU must retain supplier-declared HSN, inactive status and 18% candidate rate "+id);
- if(p.image_folder!==id||!Array.isArray(p.gallery)||p.gallery.length!==0||!p.supplier_technical_details||p.supplier_technical_details.supplier_part_number!==p.part_number) throw new Error("ASK SKU image/technical detail mapping mismatch "+id);
+ const gallery=Array.isArray(p.gallery)?p.gallery:null;
+ const validGallery=gallery!==null&&gallery.length<=4&&new Set(gallery).size===gallery.length&&gallery.every(name=>typeof name==="string"&&name===path.basename(name)&&/^[1-4]\\.webp$/i.test(name)&&fs.existsSync(path.join(imageRoot,id,name)))&&(!gallery.length||(p.image===gallery[0]&&p.primary_image===gallery[0]));
+ // New ASK image assets may be present even while the SKU is held pending GST/HSN approval.
+ // Their files can be referenced internally, but pending records must stay inactive
+ // and must never enter the public products projection.
+ if(p.image_folder!==id||!validGallery||!p.supplier_technical_details||p.supplier_technical_details.supplier_part_number!==p.part_number||p.active!==false||projected.has(id)) throw new Error("ASK SKU image/supplier mapping or publication-state mismatch "+id);
  if(!candidate||candidate.total_rate_percent!==18||candidate.cgst_rate_percent!==9||candidate.sgst_rate_percent!==9||candidate.igst_rate_percent!==18||candidate.invoice_ready!==false||candidate.accountant_approval_required!==true||candidate.accountant_approval_status!=="pending"||candidate.status!=="candidate_for_accountant_review") throw new Error("ASK GST candidate must remain accountant-pending "+id);
 }
 if(seen.size!==manifest.records.length||standard18!==1992||exception5!==1) throw new Error("Incomplete/incorrect approved GST rate distribution");
