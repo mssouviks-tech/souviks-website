@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "approved_on": "2026-12-05",
+  "source": "ASK standard brake-lining technical-details workbook and current catalogue fitment audit",
+  "note": "Normalize the two displaced MAN references, remove the MAN reference from the Tata 407 Turbo / Leyland Partner LCV row suppressed from public vehicle compatibility, and canonicalize Ashok Leyland U-Truck aliases.",
+  "product_vehicle_overrides": {
+    "SVKS002676": [
+      "Tata 1618",
+      "4329",
+      "3718",
+      "3118"
+    ],
+    "SVKS002692": [
+      "Ashok Leyland U-Truck"
+    ],
+    "SVKS002740": [
+      "Ashok Leyland U-Truck"
+    ],
+    "SVKS002747": [
+      "Man 19496"
+    ],
+    "SVKS002748": [
+      "Man 19488"
+    ],
+    "SVKS002749": []
+  }
+}
