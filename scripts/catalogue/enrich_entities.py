@@ -86,6 +86,31 @@ LABELS = {
 def clean(v):
     return str(v or "").strip()
 
+
+def normalize_vehicle_applications(catalogue):
+    """Split compound fitment labels and deduplicate vehicle values per SKU."""
+    changed = 0
+    for product in catalogue:
+        if not isinstance(product, dict):
+            continue
+        raw_values = product.get("vehicles") or []
+        if isinstance(raw_values, str):
+            raw_values = [raw_values]
+        if not isinstance(raw_values, list):
+            continue
+
+        normalized = []
+        for raw_value in raw_values:
+            for value in re.split(r";", clean(raw_value)):
+                label = clean(value)
+                if label and label not in normalized:
+                    normalized.append(label)
+
+        if normalized != raw_values:
+            product["vehicles"] = normalized
+            changed += 1
+    return changed
+
 def esc(v):
     return html.escape(clean(v), quote=True)
 
@@ -1281,7 +1306,11 @@ def main():
             if not isinstance(values, list) or any(not clean(value) for value in values):
                 raise ValueError(f"{product_id}: vehicle compatibility override must be a list of non-empty labels.")
             by_id[product_id]["vehicles"] = list(dict.fromkeys(clean(value) for value in values))
-        catalogue_path.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    normalized_fitments = normalize_vehicle_applications(catalogue)
+    catalogue_path.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if normalized_fitments:
+        print(f"Vehicle fitments normalized: {normalized_fitments} products.")
     brands = json.loads((ROOT / "assets/data/brands.json").read_text(encoding="utf-8"))
     categories = json.loads((ROOT / "assets/data/categories.json").read_text(encoding="utf-8"))
     vehicles = json.loads((ROOT / "assets/data/vehicles.json").read_text(encoding="utf-8"))
