@@ -256,8 +256,7 @@ def update_about_metric(source: str, language: str, metric: str, value: int) -> 
         r'(<div class="stat-number">\s*)\d[\d,]*'
         + r'(\s*</div>\s*<div class="stat-label">\s*'
         + re.escape(label)
-        + r'\s*</div>)'
-        ,
+        + r'\s*</div>)',
         re.I,
     )
     updated, count = pattern.subn(
