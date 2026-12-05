@@ -289,8 +289,8 @@ def sync_product_compatibility_buttons(catalogue, vehicles):
         if isinstance(product, dict) and clean(product.get("id"))
     }
     grid_pattern = re.compile(
-        r'(<div\\b(?=[^>]*class=["\\'][^"\\']*\\bpdp-vehicle-grid\\b[^"\\']*["\\'])[^>]*>)'
-        r'.*?(</div>\\s*</section>)',
+        r'(<div\b(?=[^>]*class=["\'][^"\']*\bpdp-vehicle-grid\b[^"\']*["\'])[^>]*>)'
+        r'.*?(</div>\s*</section>)',
         flags=re.I | re.S,
     )
     changed = 0
@@ -301,7 +301,7 @@ def sync_product_compatibility_buttons(catalogue, vehicles):
         for path in directory.glob("*.html"):
             page = path.read_text(encoding="utf-8")
             data_match = re.search(
-                r'window\\.SOUVIKS_PRODUCT_PAGE_DATA\\s*=\\s*(\\{.*?\\});',
+                r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
                 page,
                 flags=re.S,
             )
