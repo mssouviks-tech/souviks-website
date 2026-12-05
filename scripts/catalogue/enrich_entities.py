@@ -123,6 +123,25 @@ def arr_products(products, field):
         values.extend(clean(v) for v in vals if clean(v))
     return values
 
+def prune_featured_products(item, products):
+    """Keep curated featured IDs only while they remain assigned to this entity."""
+    featured = item.get("featured_products")
+    if not isinstance(featured, list):
+        return
+    valid_ids = {
+        clean(product.get("id"))
+        for product in products
+        if clean(product.get("id"))
+    }
+    seen = set()
+    retained = []
+    for value in featured:
+        product_id = clean(value)
+        if product_id and product_id in valid_ids and product_id not in seen:
+            retained.append(product_id)
+            seen.add(product_id)
+    item["featured_products"] = retained[:8]
+
 def top(values, limit=8):
     return [x for x, _ in Counter(values).most_common(limit)]
 
@@ -771,6 +790,7 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
             item["subcategories"] = sorted(set(clean(p.get("subcategory_id")) for p in products if clean(p.get("subcategory_id"))))
             item["vehicles"] = sorted(set(arr_products(products, "vehicles")))
             item["products"] = [clean(p.get("id")) for p in products if clean(p.get("id"))]
+            prune_featured_products(item, products)
             meta = OFFICIAL_BRANDS.get(item_id)
             if meta:
                 item["website"], item["country"] = meta["website"], meta["country"]
@@ -834,6 +854,7 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
             item["manufacturer"]["name"] = manufacturer_map.get(prefix, prefix)
             item["product_count"] = len(products)
             item["products"] = [clean(p.get("id")) for p in products if clean(p.get("id"))]
+            prune_featured_products(item, products)
             cat_pairs, brand_pairs = {}, {}
             for p in products:
                 if clean(p.get("category_id")):
@@ -852,6 +873,7 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
             products = [p for p in catalogue if p.get("active") is not False and clean(p.get("category_id")) == item_id]
             item["product_count"] = len(products)
             item["products"] = [clean(p.get("id")) for p in products if clean(p.get("id"))]
+            prune_featured_products(item, products)
             sub_pairs, brand_pairs, vehicle_names = {}, {}, set()
             for p in products:
                 if clean(p.get("subcategory_id")):

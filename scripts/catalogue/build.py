@@ -756,6 +756,7 @@ def reconcile_catalogue_projections():
         "SVKS000686": "fleetguard-fa0016700-154-90x49-20mm-spicer-transmission-tml-3118-4018-al-4018-amw-2518-eicher-mega-40-40-patti-type",
         "SVKS000947": "texspin-tx-6638sc-clutch-release-bearing-ashok-leyland-31ton",
         "SVKS000998": "texspin-tx-6647sc-clutch-release-bearing-ashok-leyland-1616",
+        "SVKS000047": "sbam495-10-inch-center-bolt-5-8-leyland-u-truck",
     }
 
     slug_seen = set()
@@ -975,11 +976,22 @@ def reconcile_catalogue_projections():
                 normalized = {"name": name, "value_mm": value, "source": source}
                 previous = current_by_name.get(name)
                 if previous is not None:
-                    if previous.get("value_mm") != value:
-                        raise SystemExit(
-                            f"Conflicting dimension value for {pid} / {name}: "
-                            f"{previous.get('value_mm')!r} != {value!r}"
-                        )
+                    if previous.get("value_mm") != value or previous.get("source") != source:
+                        if record.get("reconcile_existing_specs") is not True:
+                            if previous.get("value_mm") != value:
+                                raise SystemExit(
+                                    f"Conflicting dimension value for {pid} / {name}: "
+                                    f"{previous.get('value_mm')!r} != {value!r}"
+                                )
+                            continue
+                        # A source-backed manifest record may explicitly supersede
+                        # an older projected measurement after supplier reconciliation.
+                        merged_specs = [
+                            normalized if isinstance(candidate, dict) and text(candidate.get("name")) == name else candidate
+                            for candidate in merged_specs
+                        ]
+                        current_by_name[name] = normalized
+                        dimensions_changed = True
                     continue
                 merged_specs.append(normalized)
                 current_by_name[name] = normalized
@@ -1281,6 +1293,9 @@ def reconcile_catalogue_projections():
                         f"{list_field} update contains an empty value for catalogue product {pid}"
                     )
                 current[list_field] = normalized
+
+            if text(override.get("updated_at")):
+                current["catalogue_updated_at"] = text(override.get("updated_at"))
 
             price_updated = False
             for price_field in ("mrp", "selling_price"):
