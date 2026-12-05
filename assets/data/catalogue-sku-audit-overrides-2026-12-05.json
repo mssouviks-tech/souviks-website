@@ -551,6 +551,13 @@
         "applications": [
           "Clutch Transmission System",
           "Manufacturer fitment evidence (Valeo Clutches 2024 catalogue; exact OE reference 272425000235): clutch set for Tata Intra V30 1.5 L diesel, 215 mm, Valeo application 843662. The OE 272425200235 is the matching disc and 272425400235 is the matching cover. This corrects the old catalogue title “Dia 275” and its standalone-disc classification. Source: https://ammanauto.co.in/assets/BROUCHER/OEM/Valeo_Clutch.pdf"
+        ],
+        "dimension_specs_mm": [
+          {
+            "name": "Nominal clutch/pressure-plate diameter",
+            "value_mm": 215,
+            "source": "Valeo Clutches 2024 catalogue; exact OE reference 272425000235; Intra V30 1.5 L diesel, application 843662"
+          }
         ]
       }
     },
