@@ -2231,12 +2231,9 @@ def reconcile_catalogue_projections():
             )
 
             vehicle_cards = "".join(
-                '<div class="pdp-vehicle-card"><div class="pdp-vehicle-image">'
-                f'<img src="/assets/images/placeholder.webp" alt="{html_module.escape(vehicle, quote=True)}" width="1200" height="1200">'
-                '</div><div class="pdp-vehicle-content">'
-                f'<h4>{html_module.escape(vehicle, quote=False)}</h4></div></div>'
+                f'<span class="pdp-vehicle-button" data-vehicle-name="{html_module.escape(vehicle, quote=True)}">{html_module.escape(vehicle, quote=False)}</span>'
                 for vehicle in vehicles
-            ) or '<p class="pdp-empty-state">Confirm vehicle application before ordering.</p>'
+            ) or '<span class="pdp-vehicle-empty">Confirm vehicle application before ordering.</span>'
             page = re.sub(
                 r'(<div\s+class=["\']pdp-vehicle-grid["\']\s*>).*?(</div>\s*</section>)',
                 lambda match: match.group(1) + vehicle_cards + match.group(2),
@@ -3163,13 +3160,11 @@ def sync_static_product_images():
                 vehicle_cards = (
                     '<div class="pdp-vehicle-grid">'
                     + ''.join(
-                        '<div class="pdp-vehicle-card"><div class="pdp-vehicle-content">'
-                        f'<h4>{html_module.escape(vehicle, quote=False)}</h4>'
-                        '</div></div>'
+                        f'<span class="pdp-vehicle-button" data-vehicle-name="{html_module.escape(vehicle, quote=True)}">{html_module.escape(vehicle, quote=False)}</span>'
                         for vehicle in vehicle_names
                     )
                     + '</div>'
-                ) if vehicle_names else '<p class="pdp-empty-state">Confirm vehicle application before ordering.</p>'
+                ) if vehicle_names else '<span class="pdp-vehicle-empty">Confirm vehicle application before ordering.</span>'
                 text = re.sub(
                     r'(<div\s+class=["\']pdp-vehicle-grid["\']\s*>).*?(</div>\s*</section>)',
                     lambda m: m.group(1) + vehicle_cards + m.group(2),
