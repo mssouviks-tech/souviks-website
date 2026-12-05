@@ -1175,7 +1175,11 @@ def validate_generated_html_and_routes(records_by_kind, errors: list[str]) -> di
                     "ids": ids,
                     "robots": "noindex" in robots_from_html(raw),
                 }
-            baseline = signatures["en"]
+            baseline = signatures.get("en") or next(iter(signatures.values()), None)
+            if baseline is None:
+                # Required-page errors were already recorded; do not abort the
+                # release audit when every localized page is absent.
+                continue
             for language, signature in signatures.items():
                 if signature["ids"] != baseline["ids"]:
                     errors.append(
