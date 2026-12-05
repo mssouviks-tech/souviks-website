@@ -48,7 +48,7 @@ def registered_vehicle_aliases() -> dict[str, str]:
         canonical = str(row.get("model") or row.get("name") or row.get("id") or "").strip()
         if not canonical:
             continue
-        for alias in (row.get("id"), row.get("name"), row.get("model")):
+        for alias in (row.get("id"), row.get("name"), row.get("model"), *(row.get("aliases") or [])):
             key = normal(alias)
             if key:
                 aliases[key] = canonical
