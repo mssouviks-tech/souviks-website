@@ -3820,7 +3820,9 @@
           "value_mm": 16,
           "source": "GS Auto International Ltd. Handy Price List, 5 May 2025, code SBAM495: 16 mm / 5/8 in.; corroborated by the 22 September 2025 GS price list."
         }
-      ]
+      ],
+      "reconcile_existing_specs": true,
+      "reconciliation_note": "Supersedes the previous 14-inch/355.6 mm catalogue projection after GS Auto supplier-list reconciliation of SBAM495 as 16 × 250 mm / 10 in. for Leyland U-Truck."
     },
     {
       "id": "SVKS000078",
