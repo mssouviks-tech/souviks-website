@@ -515,11 +515,11 @@
     {
       "id": "SVKS000094",
       "fields": {
-        "description": "The Tata Genuine Parts 272425000134 200 mm Clutch Disc and Cover Assembly combines the friction disc with its pressure cover. Together, these components transmit engine torque when the clutch is engaged and release the driveline for gear changes.",
+        "description": "The Tata Genuine Parts 272425000134 200 mm Clutch Disc and Cover Assembly combines the friction disc with its pressure cover. The matched assembly transmits engine torque when engaged and releases the driveline for gear changes; Tata's Super Ace Euro-II catalogue lists the 200 mm set for Super Ace and Venture applications.",
         "vehicles": [],
         "applications": [
           "Clutch Transmission System",
-          "Fitment reconciliation (Tata Genuine Clutch Reckoner, exact reference 272425000134): identifies a 200 mm disc-and-cover assembly for Super Ace/Venture 475/1.4L, not the previously tagged Ace/Magic vehicles. The accessible copy is hosted by a reseller; keep chassis/gearbox fitment unconfirmed until Tata dealer or pack-label verification. Source: https://3.imimg.com/data3/PU/CD/MY-6342005/tata-genuine-clutche.pdf"
+          "Manufacturer fitment evidence (Tata Genuine Clutch Reckoner and Super Ace Euro-II DLE parts catalogue, exact OE reference 272425000134): 200 mm clutch disc-and-cover assembly for Super Ace/Venture. The Tata catalogue separately lists the matching 200 mm disc as 272425200147 and cover as 272425400140. Controlled vehicle records do not currently contain Super Ace or Venture, so no vehicle-page tag is published. Sources: https://3.imimg.com/data3/PU/CD/MY-6342005/tata-genuine-clutche.pdf ; https://www.tatamotors.co.id/old/wp-content/uploads/2017/03/SUPER-ACE-DLE.pdf"
         ]
       }
     },
