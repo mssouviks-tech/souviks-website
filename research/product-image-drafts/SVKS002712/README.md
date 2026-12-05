@@ -1,16 +1,15 @@
 # Product image research draft — SVKS002712
 
-Status: **REVIEW ONLY — NOT APPROVED FOR PUBLIC CATALOGUE**
+Status: **RESEARCH ONLY — NO IMAGE FILE COMMITTED — NOT APPROVED FOR PUBLIC CATALOGUE**
 
 Product: ASK Xtra Life non-asbestos brake lining with rivets (TTS/1, front axle)
 Catalogue SKU: SVKS002712
 Catalogue part reference: AFF/XL/TTS/1 (STD.)
 
-## Image provenance
-- This is an original AI-generated catalogue representation created for Souviks.
-- It is not an OEM/manufacturer photograph and is not copied from a supplier website.
-- It is not a dimensional drawing and must not be used to verify a lining's profile or hole coordinates.
-- The product should remain unpublished until the exact physical pattern is checked against an ASK supplier drawing or physical sample.
+## Image research
+An original AI-generated single-view visual was created in the working session as a preliminary visual concept. It is not part of this branch or repository yet.
+
+The visual must not be treated as an OEM/manufacturer photograph, dimensional drawing, verified product profile, or proof of exact hole-centre coordinates. It is not approved for public display. The current draft also does not meet the four-view product image standard.
 
 ## Research basis
 A MyMotoCo listing for ASK FRAS-LE AFF/XL/TTS/1STD identifies:
@@ -23,11 +22,9 @@ A MyMotoCo listing for ASK FRAS-LE AFF/XL/TTS/1STD identifies:
 
 Source: https://mymotoco.com/spare-parts/braking/ask-fras-le-brake-liner-front-tt-tp-sm1-standard-scam/
 
-## Image treatment
-- Native generated image resolution retained; no upscaling.
-- WebP output.
-- Low-opacity repeating SOUVIKS / souviks.co.in watermark added.
-- This draft contains only one view. It does not satisfy the four-view product image standard yet.
-
 ## Release gate
-Do not move this file into `assets/images/products/SVKS002712/` or link it to the public catalogue until the profile, hole-centre layout, and complete four-view set are verified.
+Before creating or publishing the product image:
+1. Verify the lining profile and hole-centre layout against an ASK supplier drawing or physical sample.
+2. Produce the four catalogue views without upscaling.
+3. Apply the approved Souviks watermark consistently.
+4. Keep the SKU inactive until the image and fitment evidence are approved.
