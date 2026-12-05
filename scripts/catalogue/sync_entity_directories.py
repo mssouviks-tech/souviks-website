@@ -253,10 +253,11 @@ def update_about_metric(source: str, language: str, metric: str, value: int) -> 
     if not label:
         raise ValueError(f"Unsupported About metric: {language}/{metric}")
     pattern = re.compile(
-        r'(<div class="stat-number">\\s*)\\d[\\d,]*'
-        + r'(\\s*</div>\\s*<div class="stat-label">\\s*'
+        r'(<div class="stat-number">\s*)\d[\d,]*'
+        + r'(\s*</div>\s*<div class="stat-label">\s*'
         + re.escape(label)
-        + r'\\s*</div>)',
+        + r'\s*</div>)'
+        ,
         re.I,
     )
     updated, count = pattern.subn(
@@ -267,7 +268,6 @@ def update_about_metric(source: str, language: str, metric: str, value: int) -> 
     if count != 1:
         raise ValueError(f"Could not update About-page {metric} counter for {language}.")
     return updated
-
 
 def update_home_brand_cards(source: str, brands_by_slug: dict[str, dict], language: str) -> str:
     pattern = re.compile(
