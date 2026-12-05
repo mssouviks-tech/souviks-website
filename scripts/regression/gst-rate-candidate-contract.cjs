@@ -59,7 +59,7 @@ for(const id of expectedPendingIds){
  const record=pendingById.get(id),p=byId.get(id),candidate=record?.gst_rate_candidate;
  if(!p||p.active!==false||p.hsn_code!=="68138100"||p.hsn_classification_status!=="review_required"||p.hsn_confidence!=="low"||p.gst_rate_percent!==18||p.gst_cgst_rate_percent!==9||p.gst_sgst_rate_percent!==9||p.gst_igst_rate_percent!==18) throw new Error("ASK SKU must retain supplier-declared HSN, inactive status and 18% candidate rate "+id);
  const gallery=Array.isArray(p.gallery)?p.gallery:null;
- const validGallery=gallery!==null&&gallery.length<=4&&new Set(gallery).size===gallery.length&&gallery.every(name=>typeof name==="string"&&name===path.basename(name)&&/^[1-4]\\.webp$/i.test(name)&&fs.existsSync(path.join(imageRoot,id,name)))&&(!gallery.length||(p.image===gallery[0]&&p.primary_image===gallery[0]));
+ const validGallery=gallery!==null&&gallery.length<=4&&new Set(gallery).size===gallery.length&&gallery.every(name=>typeof name==="string"&&name===path.basename(name)&&/^[1-4]\.webp$/i.test(name)&&fs.existsSync(path.join(imageRoot,id,name)))&&(!gallery.length||(p.image===gallery[0]&&p.primary_image===gallery[0]));
  // New ASK image assets may be present even while the SKU is held pending GST/HSN approval.
  // Their files can be referenced internally, but pending records must stay inactive
  // and must never enter the public products projection.
