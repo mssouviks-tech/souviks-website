@@ -20,7 +20,7 @@ REDIRECTS = ROOT / "_redirects"
 
 ALLOWED_FIELDS = {
     "slug", "product_name", "name", "description", "applications", "vehicles",
-    "subcategory_id", "subcategory_name", "subcategory",
+    "subcategory_id", "subcategory_name", "subcategory", "dimension_specs_mm",
 }
 PROTECTED_FIELDS = {
     "mrp", "selling_price", "discount_percent", "discountPercent",
@@ -129,7 +129,7 @@ def main() -> int:
                 raise SystemExit(f"Invalid named dimension for {product_id}")
         record["product_name"] = product_name
         record["specs"] = specs
-        record["dimensions_source"] = "manufacturer_catalogue_cross_reference"
+        record["dimensions_label"] = "Manufacturer-confirmed clutch set specification (mm); not shipping-carton dimensions"
     if dimension_updates:
         write_json(DIMENSIONS, dimensions)
 
