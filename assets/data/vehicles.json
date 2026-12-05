@@ -22,8 +22,8 @@
     "cutout": "/assets/images/vehicles/TATA_SIGNA/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_SIGNA/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 111 active spare parts for Tata Signa, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Bearings, Clutch Parts, Electricals, Filters and more and common replacement areas such as U Bolt, Shackle Plate, Clutch Release Bearing, Center Bearing, Leaf Spring and more; listed brands include JMP, Nirmal, Texspin, JAI, KFL.",
-    "short_description": "Tata Signa: 111 active parts mapped across Suspension & Steering, Bearings, Clutch Parts, Electricals and more.",
+    "description": "Souviks lists 110 active spare parts for Tata Signa, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Bearings, Clutch Parts, Electricals, Brakes and more and common replacement areas such as U Bolt, Shackle Plate, Clutch Release Bearing, Center Bearing, Leaf Spring and more; listed brands include JMP, Nirmal, Texspin, JAI, KFL.",
+    "short_description": "Tata Signa: 110 active parts mapped across Suspension & Steering, Bearings, Clutch Parts, Electricals and more.",
     "categories": [
       {
         "id": "air-system",
@@ -157,7 +157,6 @@
       }
     ],
     "featured_products": [
-      "SVKS000001",
       "SVKS000065",
       "SVKS000129",
       "SVKS000134",
@@ -167,7 +166,6 @@
       "SVKS000209"
     ],
     "products": [
-      "SVKS000001",
       "SVKS000065",
       "SVKS000129",
       "SVKS000134",
@@ -279,12 +277,12 @@
       "SVKS001163",
       "SVKS001164"
     ],
-    "product_count": 111,
+    "product_count": 110,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Tata Signa Parts | Souviks",
-      "description": "Souviks lists 111 active spare parts for Tata Signa, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Bearings, Clutch Parts, Electricals, Filters and more and common replacement areas such as U Bolt, Shackle Plate, Clutch Release Bearing, Center Bearing, Leaf Spring and more; listed brands include JMP, Nirmal, Texspin, JAI, KFL.",
+      "description": "Souviks lists 110 active spare parts for Tata Signa, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Bearings, Clutch Parts, Electricals, Brakes and more and common replacement areas such as U Bolt, Shackle Plate, Clutch Release Bearing, Center Bearing, Leaf Spring and more; listed brands include JMP, Nirmal, Texspin, JAI, KFL.",
       "keywords": [
         "Tata Signa",
         "commercial vehicle spare parts",
@@ -319,8 +317,8 @@
     "cutout": "/assets/images/vehicles/TATA_LPT/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_LPT/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 330 active spare parts for Tata LPT, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Filters, Bearings, Electricals and more and common replacement areas such as Cross Joint, Spring Pin, U Bolt, Flange, Leaf Spring and more; listed brands include RKI, JAI, Nirmal, Tata Genuine Parts, Harish.",
-    "short_description": "Tata LPT: 330 active parts mapped across Suspension & Steering, Clutch Parts, Filters, Bearings and more.",
+    "description": "Souviks lists 328 active spare parts for Tata LPT, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Filters, Bearings, Electricals and more and common replacement areas such as Cross Joint, Spring Pin, U Bolt, Flange, Leaf Spring and more; listed brands include RKI, JAI, Nirmal, Tata Genuine Parts, Harish.",
+    "short_description": "Tata LPT: 328 active parts mapped across Suspension & Steering, Clutch Parts, Filters, Bearings and more.",
     "categories": [
       {
         "id": "air-system",
@@ -546,8 +544,6 @@
       }
     ],
     "featured_products": [
-      "SVKS000001",
-      "SVKS000047",
       "SVKS000065",
       "SVKS000090",
       "SVKS000091",
@@ -556,8 +552,6 @@
       "SVKS000126"
     ],
     "products": [
-      "SVKS000001",
-      "SVKS000047",
       "SVKS000065",
       "SVKS000090",
       "SVKS000091",
@@ -887,12 +881,12 @@
       "SVKS001164",
       "SVKS001165"
     ],
-    "product_count": 330,
+    "product_count": 328,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Tata LPT Parts | Souviks",
-      "description": "Souviks lists 330 active spare parts for Tata LPT, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Filters, Bearings, Electricals and more and common replacement areas such as Cross Joint, Spring Pin, U Bolt, Flange, Leaf Spring and more; listed brands include RKI, JAI, Nirmal, Tata Genuine Parts, Harish.",
+      "description": "Souviks lists 328 active spare parts for Tata LPT, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Filters, Bearings, Electricals and more and common replacement areas such as Cross Joint, Spring Pin, U Bolt, Flange, Leaf Spring and more; listed brands include RKI, JAI, Nirmal, Tata Genuine Parts, Harish.",
       "keywords": [
         "Tata LPT",
         "commercial vehicle spare parts",
@@ -927,8 +921,8 @@
     "cutout": "/assets/images/vehicles/ASHOK_LEYLAND_2516/transparent-cutout.png",
     "hero": "/assets/images/vehicles/ASHOK_LEYLAND_2516/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 225 active spare parts for Ashok Leyland 2516, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Filters, Brakes, Electricals, Engine Components and more and common replacement areas such as Spring Pin, Timing Belt, Cross Joint, Brake Slack Adjuster, Clutch Release Bearing and more; listed brands include Leyparts, Texspin, JAI, Harish, RKI.",
-    "short_description": "Ashok Leyland 2516: 225 active parts mapped across Suspension & Steering, Filters, Brakes, Electricals and more.",
+    "description": "Souviks lists 224 active spare parts for Ashok Leyland 2516, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Filters, Brakes, Electricals, Engine Components and more and common replacement areas such as Spring Pin, Timing Belt, Cross Joint, Brake Slack Adjuster, Clutch Release Bearing and more; listed brands include Leyparts, Texspin, JAI, Harish, RKI.",
+    "short_description": "Ashok Leyland 2516: 224 active parts mapped across Suspension & Steering, Filters, Brakes, Electricals and more.",
     "categories": [
       {
         "id": "air-system",
@@ -1134,7 +1128,6 @@
       }
     ],
     "featured_products": [
-      "SVKS000001",
       "SVKS000065",
       "SVKS000090",
       "SVKS000091",
@@ -1144,7 +1137,6 @@
       "SVKS000130"
     ],
     "products": [
-      "SVKS000001",
       "SVKS000065",
       "SVKS000090",
       "SVKS000091",
@@ -1370,12 +1362,12 @@
       "SVKS001173",
       "SVKS001175"
     ],
-    "product_count": 225,
+    "product_count": 224,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Ashok Leyland 2516 Parts | Souviks",
-      "description": "Souviks lists 225 active spare parts for Ashok Leyland 2516, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Filters, Brakes, Electricals, Engine Components and more and common replacement areas such as Spring Pin, Timing Belt, Cross Joint, Brake Slack Adjuster, Clutch Release Bearing and more; listed brands include Leyparts, Texspin, JAI, Harish, RKI.",
+      "description": "Souviks lists 224 active spare parts for Ashok Leyland 2516, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Filters, Brakes, Electricals, Engine Components and more and common replacement areas such as Spring Pin, Timing Belt, Cross Joint, Brake Slack Adjuster, Clutch Release Bearing and more; listed brands include Leyparts, Texspin, JAI, Harish, RKI.",
       "keywords": [
         "Ashok Leyland 2516",
         "commercial vehicle spare parts",
@@ -1410,8 +1402,8 @@
     "cutout": "/assets/images/vehicles/EICHER_PRO_SERIES/transparent-cutout.png",
     "hero": "/assets/images/vehicles/EICHER_PRO_SERIES/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 58 active spare parts for Eicher Pro Series, a Eicher application. Current catalogue coverage includes Suspension & Steering, Filters, Air System, Electricals, Bearings and more and common replacement areas such as Air Repair Kit, Bracket, Spring Leaf Side Washer, Oil Filter, Clutch Release Bearing and more; listed brands include JMP, UnoMinda, Texspin, Harish, Bosch.",
-    "short_description": "Eicher Pro Series: 58 active parts mapped across Suspension & Steering, Filters, Air System, Electricals and more.",
+    "description": "Souviks lists 57 active spare parts for Eicher Pro Series, a Eicher application. Current catalogue coverage includes Suspension & Steering, Filters, Air System, Electricals, Bearings and more and common replacement areas such as Air Repair Kit, Bracket, Spring Leaf Side Washer, Oil Filter, Clutch Release Bearing and more; listed brands include JMP, UnoMinda, Texspin, Harish, Bosch.",
+    "short_description": "Eicher Pro Series: 57 active parts mapped across Suspension & Steering, Filters, Air System, Electricals and more.",
     "categories": [
       {
         "id": "air-system",
@@ -1521,7 +1513,6 @@
       }
     ],
     "featured_products": [
-      "SVKS000001",
       "SVKS000090",
       "SVKS000126",
       "SVKS000128",
@@ -1531,7 +1522,6 @@
       "SVKS000235"
     ],
     "products": [
-      "SVKS000001",
       "SVKS000090",
       "SVKS000126",
       "SVKS000128",
@@ -1590,12 +1580,12 @@
       "SVKS002685",
       "SVKS002734"
     ],
-    "product_count": 58,
+    "product_count": 57,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Eicher Pro Series Parts | Souviks",
-      "description": "Souviks lists 58 active spare parts for Eicher Pro Series, a Eicher application. Current catalogue coverage includes Suspension & Steering, Filters, Air System, Electricals, Bearings and more and common replacement areas such as Air Repair Kit, Bracket, Spring Leaf Side Washer, Oil Filter, Clutch Release Bearing and more; listed brands include JMP, UnoMinda, Texspin, Harish, Bosch.",
+      "description": "Souviks lists 57 active spare parts for Eicher Pro Series, a Eicher application. Current catalogue coverage includes Suspension & Steering, Filters, Air System, Electricals, Bearings and more and common replacement areas such as Air Repair Kit, Bracket, Spring Leaf Side Washer, Oil Filter, Clutch Release Bearing and more; listed brands include JMP, UnoMinda, Texspin, Harish, Bosch.",
       "keywords": [
         "Eicher Pro Series",
         "commercial vehicle spare parts",
@@ -1630,8 +1620,8 @@
     "cutout": "/assets/images/vehicles/EICHER_1110/transparent-cutout.png",
     "hero": "/assets/images/vehicles/EICHER_1110/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 15 active spare parts for Eicher 1110, a Eicher application. Current catalogue coverage includes Suspension & Steering, Filters, Electricals, Bearings, Fasteners & Hardware and more and common replacement areas such as Center Bolt, Spring Leaf Side Washer, Center Bearing, Filter Repair Kit, Washer and more; listed brands include Harish, GS, Texspin, Fleetguard, Delphi-TVS.",
-    "short_description": "Eicher 1110: 15 active parts mapped across Suspension & Steering, Filters, Electricals, Bearings and more.",
+    "description": "Souviks lists 14 active spare parts for Eicher 1110, a Eicher application. Current catalogue coverage includes Suspension & Steering, Filters, Electricals, Bearings, Fasteners & Hardware and more and common replacement areas such as Center Bolt, Spring Leaf Side Washer, Center Bearing, Washer, Air Filter and more; listed brands include Harish, GS, Texspin, Delphi-TVS, Anupam.",
+    "short_description": "Eicher 1110: 14 active parts mapped across Suspension & Steering, Filters, Electricals, Bearings and more.",
     "categories": [
       {
         "id": "air-system",
@@ -1668,10 +1658,6 @@
         "name": "Delphi-TVS"
       },
       {
-        "id": "fleetguard",
-        "name": "Fleetguard"
-      },
-      {
         "id": "gs",
         "name": "GS"
       },
@@ -1701,7 +1687,6 @@
       }
     ],
     "featured_products": [
-      "SVKS000001",
       "SVKS000090",
       "SVKS000126",
       "SVKS000132",
@@ -1711,7 +1696,6 @@
       "SVKS000302"
     ],
     "products": [
-      "SVKS000001",
       "SVKS000090",
       "SVKS000126",
       "SVKS000132",
@@ -1727,12 +1711,12 @@
       "SVKS000990",
       "SVKS001049"
     ],
-    "product_count": 15,
+    "product_count": 14,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Eicher 1110 Parts | Souviks",
-      "description": "Souviks lists 15 active spare parts for Eicher 1110, a Eicher application. Current catalogue coverage includes Suspension & Steering, Filters, Electricals, Bearings, Fasteners & Hardware and more and common replacement areas such as Center Bolt, Spring Leaf Side Washer, Center Bearing, Filter Repair Kit, Washer and more; listed brands include Harish, GS, Texspin, Fleetguard, Delphi-TVS.",
+      "description": "Souviks lists 14 active spare parts for Eicher 1110, a Eicher application. Current catalogue coverage includes Suspension & Steering, Filters, Electricals, Bearings, Fasteners & Hardware and more and common replacement areas such as Center Bolt, Spring Leaf Side Washer, Center Bearing, Washer, Air Filter and more; listed brands include Harish, GS, Texspin, Delphi-TVS, Anupam.",
       "keywords": [
         "Eicher 1110",
         "commercial vehicle spare parts",
@@ -1767,8 +1751,8 @@
     "cutout": "/assets/images/vehicles/UNIVERSAL/transparent-cutout.png",
     "hero": "/assets/images/vehicles/UNIVERSAL/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 243 active spare parts for Universal, a Multi-brand / Universal application. Current catalogue coverage includes Fasteners & Hardware, Air System, Electricals, Lubricants, Bearings and more and common replacement areas such as Air Repair Kit, Washer, Bolt, Bulb, Engine Oil and more; listed brands include TVS Girling, Rider, UnoMinda, Bosch, Texspin.",
-    "short_description": "Universal: 243 active parts mapped across Fasteners & Hardware, Air System, Electricals, Lubricants and more.",
+    "description": "Souviks lists 197 active spare parts for Universal, a Multi-brand / Universal application. Current catalogue coverage includes Fasteners & Hardware, Electricals, Air System, Lubricants, Bearings and more and common replacement areas such as Air Repair Kit, Washer, Bulb, Bolt, Engine Oil and more; listed brands include TVS Girling, Rider, UnoMinda, Bosch, Texspin.",
+    "short_description": "Universal: 197 active parts mapped across Fasteners & Hardware, Electricals, Air System, Lubricants and more.",
     "categories": [
       {
         "id": "air-system",
@@ -1977,65 +1961,10 @@
         "name": "Varroc"
       }
     ],
-    "featured_products": [
-      "SVKS000002",
-      "SVKS000003",
-      "SVKS000004",
-      "SVKS000005",
-      "SVKS000006",
-      "SVKS000007",
-      "SVKS000008",
-      "SVKS000009"
-    ],
+    "featured_products": [],
     "products": [
-      "SVKS000002",
-      "SVKS000003",
-      "SVKS000004",
-      "SVKS000005",
-      "SVKS000006",
-      "SVKS000007",
-      "SVKS000008",
-      "SVKS000009",
-      "SVKS000010",
-      "SVKS000011",
-      "SVKS000012",
-      "SVKS000013",
-      "SVKS000014",
-      "SVKS000015",
-      "SVKS000016",
-      "SVKS000017",
-      "SVKS000018",
-      "SVKS000019",
-      "SVKS000020",
-      "SVKS000021",
-      "SVKS000022",
-      "SVKS000023",
-      "SVKS000024",
-      "SVKS000025",
-      "SVKS000026",
-      "SVKS000027",
-      "SVKS000028",
-      "SVKS000029",
       "SVKS000030",
       "SVKS000031",
-      "SVKS000032",
-      "SVKS000033",
-      "SVKS000034",
-      "SVKS000035",
-      "SVKS000036",
-      "SVKS000037",
-      "SVKS000038",
-      "SVKS000039",
-      "SVKS000040",
-      "SVKS000041",
-      "SVKS000042",
-      "SVKS000043",
-      "SVKS000044",
-      "SVKS000045",
-      "SVKS000046",
-      "SVKS000048",
-      "SVKS000049",
-      "SVKS000050",
       "SVKS000051",
       "SVKS000052",
       "SVKS000053",
@@ -2232,12 +2161,12 @@
       "SVKS001149",
       "SVKS001150"
     ],
-    "product_count": 243,
+    "product_count": 197,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Universal Parts | Souviks",
-      "description": "Souviks lists 243 active spare parts for Universal, a Multi-brand / Universal application. Current catalogue coverage includes Fasteners & Hardware, Air System, Electricals, Lubricants, Bearings and more and common replacement areas such as Air Repair Kit, Washer, Bolt, Bulb, Engine Oil and more; listed brands include TVS Girling, Rider, UnoMinda, Bosch, Texspin.",
+      "description": "Souviks lists 197 active spare parts for Universal, a Multi-brand / Universal application. Current catalogue coverage includes Fasteners & Hardware, Electricals, Air System, Lubricants, Bearings and more and common replacement areas such as Air Repair Kit, Washer, Bulb, Bolt, Engine Oil and more; listed brands include TVS Girling, Rider, UnoMinda, Bosch, Texspin.",
       "keywords": [
         "Universal",
         "commercial vehicle spare parts",
@@ -5156,8 +5085,8 @@
     "cutout": "/assets/images/vehicles/ASHOK_LEYLAND_U_TRUCK/transparent-cutout.png",
     "hero": "/assets/images/vehicles/ASHOK_LEYLAND_U_TRUCK/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 33 active spare parts for Ashok Leyland U-Truck, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Brakes, Electricals, Filters, Bearings and more and common replacement areas such as Slip Yoke, Shackle Plate, Leaf Spring, Air Spring, Stub Shaft and more; listed brands include JMP, RKI, Toyo, TVS Girling, Nirmal.",
-    "short_description": "Ashok Leyland U-Truck: 33 active parts mapped across Suspension & Steering, Brakes, Electricals, Filters and more.",
+    "description": "Souviks lists 34 active spare parts for Ashok Leyland U-Truck, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Brakes, Electricals, Filters, Bearings and more and common replacement areas such as Slip Yoke, Shackle Plate, Leaf Spring, Air Spring, Stub Shaft and more; listed brands include JMP, RKI, Toyo, TVS Girling, Nirmal.",
+    "short_description": "Ashok Leyland U-Truck: 34 active parts mapped across Suspension & Steering, Brakes, Electricals, Filters and more.",
     "categories": [
       {
         "id": "air-system",
@@ -5196,6 +5125,10 @@
       {
         "id": "ask",
         "name": "ASK"
+      },
+      {
+        "id": "gs",
+        "name": "GS"
       },
       {
         "id": "jmp",
@@ -5261,6 +5194,7 @@
       "SVKS000882"
     ],
     "products": [
+      "SVKS000047",
       "SVKS000300",
       "SVKS000337",
       "SVKS000338",
@@ -5295,12 +5229,12 @@
       "SVKS002692",
       "SVKS002740"
     ],
-    "product_count": 33,
+    "product_count": 34,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Ashok Leyland U-Truck Parts | Souviks",
-      "description": "Souviks lists 33 active spare parts for Ashok Leyland U-Truck, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Brakes, Electricals, Filters, Bearings and more and common replacement areas such as Slip Yoke, Shackle Plate, Leaf Spring, Air Spring, Stub Shaft and more; listed brands include JMP, RKI, Toyo, TVS Girling, Nirmal.",
+      "description": "Souviks lists 34 active spare parts for Ashok Leyland U-Truck, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Brakes, Electricals, Filters, Bearings and more and common replacement areas such as Slip Yoke, Shackle Plate, Leaf Spring, Air Spring, Stub Shaft and more; listed brands include JMP, RKI, Toyo, TVS Girling, Nirmal.",
       "keywords": [
         "Ashok Leyland U-Truck",
         "commercial vehicle spare parts",
