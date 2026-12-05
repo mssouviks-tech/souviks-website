@@ -3807,18 +3807,18 @@
     {
       "id": "SVKS000047",
       "part_number": "SBAM 495",
-      "product_name": "14\" Center Bolt 5/8",
+      "product_name": "10\" Center Bolt 5/8",
       "dimensions_label": "Named component or fitment specifications (mm); not shipping-carton dimensions",
       "specs": [
         {
           "name": "Nominal centre-bolt length",
-          "value_mm": 355.6,
-          "source": "product_name; inch converted to millimetres at 25.4 mm/in"
+          "value_mm": 250,
+          "source": "GS Auto International Ltd. Handy Price List, 5 May 2025, code SBAM495: 16 × 250 mm / 10 in., Leyland U-Truck; corroborated by the 22 September 2025 GS price list."
         },
         {
           "name": "Nominal centre-bolt diameter",
-          "value_mm": 15.88,
-          "source": "product_name; inch fraction converted to millimetres at 25.4 mm/in"
+          "value_mm": 16,
+          "source": "GS Auto International Ltd. Handy Price List, 5 May 2025, code SBAM495: 16 mm / 5/8 in.; corroborated by the 22 September 2025 GS price list."
         }
       ]
     },
