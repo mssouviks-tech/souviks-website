@@ -28,17 +28,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000001/1.webp",
-    "vehicles": [
-      "Tata Signa",
-      "Tata LPT",
-      "Ashok Leyland 2516",
-      "Eicher Pro Series",
-      "Eicher 1110"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Fleetguard LF19662 Filter Assy. Kit captures dirt and other solid contaminants from diesel fuel before they can reach precision fuel-system components. Vehicle applications include Tata Signa, Tata LPT and Ashok Leyland 2516.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "The Fleetguard Filter Assy. Kit is an engine-service filtration assembly intended to replace the matching unit in its specified filtration circuit. A correctly matched assembly helps maintain the designed filtration path and protect downstream components from contamination. The exact filter medium and fluid circuit are not confirmed by the references currently available for this record: Fleetguard/Tata material found for FS19662 describes a fuel-water separator, but does not establish that the recorded LF19662 reference is the same product. Verify the complete label, element and filter-head configuration before ordering; do not infer fuel-system fitment or interchangeability.",
     "image_folder": "SVKS000001",
     "gallery": [
       "1.webp",
@@ -49,11 +43,9 @@
     "gallery_dimensions": {},
     "card_image_url": "/assets/images/product-thumbnails/SVKS000001/1.webp",
     "applications": [
-      "Fuel filtration system",
-      "diesel engine protection",
-      "periodic service replacement.",
-      "Vehicle fitment evidence (Souviks Tata and Eicher commercial-vehicle brochures; exact part-number match): Tata Signa, Tata LPT, Eicher Pro Series and Eicher 1110.",
-      "Reference reconciliation required (Fleetguard HCV filter catalogue / Tata-HCV price list): the cited catalogue uses FS19662 for a fuel-water-separator assembly serving Tata 1612–4018 all-TC BS III/IV applications; it does not list LF19662. This SKU is recorded as LF19662. Do not infer that the two references are interchangeable or publish the existing vehicle tags as supplier-confirmed until the full part marking and assembly are checked."
+      "Engine filtration assembly service replacement",
+      "Identification and application confirmation required before supply",
+      "Reference limitation: available Fleetguard/Tata catalogue material identifies FS19662 separately as a fuel-water separator; it does not verify LF19662 or establish interchangeability. Confirm the full product marking, element and head assembly before assigning a fluid circuit or vehicle fitment."
     ],
     "updated_at": "2026-10-30T18:45:00+05:30",
     "hsn_code": "84219900",
@@ -174,13 +166,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000002/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 mm Benjo Washer sits between a fastener and the mating surface to distribute clamping load and protect the joint from local surface damage.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 10 mm Benjo (banjo) Washer is a sealing washer used at a compatible banjo-bolt connection in a fluid line. It compresses against the mating faces to help seal the joint and reduce leakage. Check the inside diameter, outside diameter and thickness against the original washer before replacement.",
     "image_folder": "SVKS000002",
     "gallery": [
       "1.webp",
@@ -321,13 +311,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000003/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 mm Mounting Washer sits between a fastener and the mating surface to distribute clamping load and protect the joint from local surface damage.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 10 mm Mounting Washer is fitted beneath a compatible nut or bolt head in a mounting joint. It spreads clamping force over a wider contact area and helps protect the mounting surface from local damage. Match the bore, outside diameter and thickness to the specified fastener and joint.",
     "image_folder": "SVKS000003",
     "gallery": [
       "1.webp",
@@ -468,13 +456,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000004/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 mm Spring Washer sits between a fastener and the mating surface to distribute clamping load and protect the joint from local surface damage.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 10 mm Spring Washer is a split spring washer used in a compatible bolted joint. Its split profile provides a spring-bearing surface beneath the fastener in assemblies designed for this washer type. Confirm the size and specified locking arrangement against the original joint before replacement.",
     "image_folder": "SVKS000004",
     "gallery": [
       "1.webp",
@@ -615,13 +601,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000005/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 mm Steel Washer sits between a fastener and the mating surface to distribute clamping load and protect the joint from local surface damage.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 10 mm Steel Washer is a flat steel washer used with a matching bolt or nut in fastening and mounting joints. It distributes clamping load and provides a bearing face that helps protect the adjoining surface. Check the bore, outside diameter and thickness against the original specification.",
     "image_folder": "SVKS000005",
     "gallery": [
       "1.webp",
@@ -762,13 +746,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000006/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 x 1.5 Nut engages a matching bolt or stud to clamp and retain joined components.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M10 × 1.5 Nut is a metric hex nut for a bolt or stud with a 10 mm nominal thread diameter and 1.5 mm pitch. It secures compatible threaded joints in vehicle, chassis and workshop assemblies. Confirm thread pitch, nut height, grade and seating style before installation.",
     "image_folder": "SVKS000006",
     "gallery": [
       "1.webp",
@@ -914,13 +896,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000007/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 x 1.5 x 30 bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M10 × 1.5 × 30 mm Bolt is a metric hex fastener for securing compatible brackets and mechanical assemblies. Its M10 thread and 1.5 mm pitch must match the mating nut or tapped hole, while the listed 30 mm length must suit the joint stack. Verify the required strength grade and head profile before fitting.",
     "image_folder": "SVKS000007",
     "gallery": [
       "1.webp",
@@ -1071,13 +1051,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000008/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 x 1.5 x 35 bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M10 × 1.5 × 35 mm Bolt is a metric hex fastener for securing compatible brackets and mechanical assemblies. Its M10 thread and 1.5 mm pitch must match the mating nut or tapped hole, while the listed 35 mm length must suit the joint stack. Verify the required strength grade and head profile before fitting.",
     "image_folder": "SVKS000008",
     "gallery": [
       "1.webp",
@@ -1202,13 +1180,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000009/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 x 1.5 x 45 bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M10 × 1.5 × 45 mm Bolt is a metric hex fastener for securing compatible brackets and mechanical assemblies. Its M10 thread and 1.5 mm pitch must match the mating nut or tapped hole, while the listed 45 mm length must suit the joint stack. Verify the required strength grade and head profile before fitting.",
     "image_folder": "SVKS000009",
     "gallery": [
       "1.webp",
@@ -1333,13 +1309,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000010/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 x 1.5 x 50 bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M10 × 1.5 × 50 mm Bolt is a metric hex fastener for securing compatible brackets and mechanical assemblies. Its M10 thread and 1.5 mm pitch must match the mating nut or tapped hole, while the listed 50 mm length must suit the joint stack. Verify the required strength grade and head profile before fitting.",
     "image_folder": "SVKS000010",
     "gallery": [
       "1.webp",
@@ -1490,13 +1464,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000011/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 x 1.5 x 60 bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M10 × 1.5 × 60 mm Bolt is a metric hex fastener for securing compatible brackets and mechanical assemblies. Its M10 thread and 1.5 mm pitch must match the mating nut or tapped hole, while the listed 60 mm length must suit the joint stack. Verify the required strength grade and head profile before fitting.",
     "image_folder": "SVKS000011",
     "gallery": [
       "1.webp",
@@ -1647,13 +1619,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000012/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 x 10 mm Union joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 10 × 10 mm Union is a pneumatic-line connector listed for matching 10 mm interfaces. It is used to join compatible air-line connections in commercial-vehicle brake-air and auxiliary pneumatic circuits, maintaining continuity through the line. Confirm both connection profiles, thread standard and pressure rating against the original fitting.",
     "image_folder": "SVKS000012",
     "gallery": [
       "1.webp",
@@ -1775,7 +1745,8 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": null,
-    "price_history_since": null
+    "price_history_since": null,
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000012/1.webp"
   },
   {
     "id": "SVKS000013",
@@ -1803,13 +1774,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000013/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 x 12 mm Union joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 10 × 12 mm Union is a pneumatic-line connector listed for a 10 mm and 12 mm interface combination. It joins compatible air-line connections in commercial-vehicle brake-air and auxiliary pneumatic circuits. Check the end dimensions, connection profile, thread standard and working-pressure rating before replacement.",
     "image_folder": "SVKS000013",
     "gallery": [
       "1.webp",
@@ -1955,13 +1924,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000014/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10 x 15 mm Union joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 10 × 15 mm Union is a pneumatic-line connector listed for a 10 mm and 15 mm interface combination. It is used to join compatible line connections in commercial-vehicle brake-air and auxiliary pneumatic circuits. Match the end dimensions, connection profile, thread standard and pressure rating to the original fitting.",
     "image_folder": "SVKS000014",
     "gallery": [
       "1.webp",
@@ -2107,13 +2074,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000015/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 10\" Center Bolt LH passes through the aligned leaves of a spring pack to locate the leaves relative to one another and help retain their position during assembly.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 10-inch LH Centre Bolt is a locating fastener used in a leaf-spring pack to align and retain the spring leaves during assembly. The correct centre-bolt length and LH version help maintain the specified spring-pack arrangement. Confirm diameter, thread, head profile and LH designation against the original assembly before fitting.",
     "image_folder": "SVKS000015",
     "gallery": [
       "1.webp",
@@ -2254,13 +2219,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000016/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Rider 10mm PU connector socket PVC Straight joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "Rider 10 mm PU Connector Socket, PVC Straight is a straight push-to-connect fitting for compatible 10 mm polyurethane pneumatic tubing. It joins an air line without changing its direction and is used in brake-air or auxiliary pneumatic circuits. Check tube outside diameter, port or thread type and working-pressure rating before installation.",
     "image_folder": "SVKS000016",
     "gallery": [
       "1.webp",
@@ -2400,13 +2363,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000017/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Rider 10mm PU connector socket PVC T Type joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "Rider 10 mm PU Connector Socket, PVC T Type is a push-to-connect branch fitting for compatible 10 mm polyurethane pneumatic tubing. Its T-shaped body connects a branch line to the main air circuit for routing compressed air. Confirm tube outside diameter, port or thread type and pressure rating for all connections.",
     "image_folder": "SVKS000017",
     "gallery": [
       "1.webp",
@@ -2546,13 +2507,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000018/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Rider 10mm PU connector socket Steel Straight joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "Rider 10 mm PU Connector Socket, Steel Straight is a straight push-to-connect fitting for compatible 10 mm polyurethane pneumatic tubing. The steel connector joins a pneumatic line while keeping the flow path straight, making it suitable for correctly specified air circuits. Verify tube outside diameter, connection type and pressure rating before fitment.",
     "image_folder": "SVKS000018",
     "gallery": [
       "1.webp",
@@ -2692,13 +2651,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000019/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Rider 11mm PU connector socket PVC Straight joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "Rider 11 mm PU Connector Socket, PVC Straight is a straight push-to-connect fitting for compatible 11 mm polyurethane pneumatic tubing. It joins an air line without changing its direction and supports routing in brake-air or auxiliary pneumatic circuits. Confirm the tube outside diameter, port or thread type and working-pressure rating before installation.",
     "image_folder": "SVKS000019",
     "gallery": [
       "1.webp",
@@ -2838,13 +2795,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000020/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 mm Benjo Washer sits between a fastener and the mating surface to distribute clamping load and protect the joint from local surface damage.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 12 mm Benjo (banjo) Washer is a sealing washer used at a compatible banjo-bolt connection in a fluid line. It compresses against the mating faces to help seal the joint and reduce leakage. Check the inside diameter, outside diameter and thickness against the original washer before replacement.",
     "image_folder": "SVKS000020",
     "gallery": [
       "1.webp",
@@ -2985,13 +2940,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000021/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 mm Mounting Washer sits between a fastener and the mating surface to distribute clamping load and protect the joint from local surface damage.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 12 mm Mounting Washer is fitted beneath a compatible nut or bolt head in a mounting joint. It spreads clamping force over a wider contact area and helps protect the mounting surface from local damage. Match the bore, outside diameter and thickness to the specified fastener and joint.",
     "image_folder": "SVKS000021",
     "gallery": [
       "1.webp",
@@ -3132,13 +3085,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000022/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 mm Spring Washer sits between a fastener and the mating surface to distribute clamping load and protect the joint from local surface damage.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 12 mm Spring Washer is a split spring washer used in a compatible bolted joint. Its spring profile maintains contact pressure beneath the fastener and can help resist loosening when this washer type is specified for the assembly. Confirm the size and locking arrangement required by the original joint.",
     "image_folder": "SVKS000022",
     "gallery": [
       "1.webp",
@@ -3279,13 +3230,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000023/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 mm Steel Washer sits between a fastener and the mating surface to distribute clamping load and protect the joint from local surface damage.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 12 mm Steel Washer is a flat steel washer used with a matching bolt or nut in fastening and mounting joints. It distributes clamping load and provides a bearing face that helps protect the adjoining surface. Check the bore, outside diameter and thickness against the original specification.",
     "image_folder": "SVKS000023",
     "gallery": [
       "1.webp",
@@ -3426,13 +3375,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000024/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 x 1.5 lock nut threads onto a matching bolt or stud to secure the joint; the locking or castellated form helps resist unwanted loosening according to its design.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M12 × 1.5 Nylon-Insert Lock Nut is a metric hex nut with a nylon insert that adds prevailing resistance to rotation on a matching bolt or stud. It is used where the specified bolted joint requires resistance to loosening under service vibration. Match the thread pitch, nut size and locking type to the original fastener.",
     "image_folder": "SVKS000024",
     "gallery": [
       "1.webp",
@@ -3579,13 +3526,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000025/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 x 1.5 nut engages a matching bolt or stud to clamp and retain joined components.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M12 × 1.5 Nut is a metric hex nut for a bolt or stud with a 12 mm nominal thread diameter and 1.5 mm pitch. It secures compatible threaded joints in vehicle, chassis and workshop assemblies. Confirm thread pitch, nut height, grade and seating style before installation.",
     "image_folder": "SVKS000025",
     "gallery": [
       "1.webp",
@@ -3701,13 +3646,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000026/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 x 1.5 x 35 bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M12 × 1.5 × 35 mm Bolt is a metric hex fastener for securing compatible brackets and mechanical assemblies. Its M12 thread and 1.5 mm pitch must match the mating nut or tapped hole, while the listed 35 mm length must suit the joint stack. Verify the required strength grade and head profile before fitting.",
     "image_folder": "SVKS000026",
     "gallery": [
       "1.webp",
@@ -3828,13 +3771,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000027/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 x 1.5 x 45 bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M12 × 1.5 × 45 mm Bolt is a metric hex fastener for securing compatible brackets and mechanical assemblies. Its M12 thread and 1.5 mm pitch must match the mating nut or tapped hole, while the listed 45 mm length must suit the joint stack. Verify the required strength grade and head profile before fitting.",
     "image_folder": "SVKS000027",
     "gallery": [
       "1.webp",
@@ -3985,13 +3926,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000028/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 x 1.5 x 45 crown bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M12 × 1.5 × 45 mm Crown Bolt is a metric fastener with a crown-style head profile for the joint in which that head form is specified. It secures compatible components using an M12 thread with 1.5 mm pitch. Check the head seating surface, thread engagement, length and strength grade against the original bolt.",
     "image_folder": "SVKS000028",
     "gallery": [
       "1.webp",
@@ -4112,13 +4051,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000029/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 x 1.5 x 50 bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M12 × 1.5 × 50 mm Bolt is a metric hex fastener for securing compatible brackets and mechanical assemblies. Its M12 thread and 1.5 mm pitch must match the mating nut or tapped hole, while the listed 50 mm length must suit the joint stack. Verify the required strength grade and head profile before fitting.",
     "image_folder": "SVKS000029",
     "gallery": [
       "1.webp",
@@ -4274,8 +4211,8 @@
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "Genuine Roots Vibrosonic electromagnetic horn engineered for commercial vehicles. Produces a powerful, clear warning tone with high durability for continuous road operation.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "Roots Vibrosonic 12V Horn (Part No. 12V/VSU0128) is a dual-tone electric warning horn for vehicle fitment. The 12V model produces distinct high and low tones to provide an audible road warning; Roots lists the Vibrosonic family as universal-fit, with 395 Hz and 325 Hz tones and a sound-pressure level of 120 ± 5 dB(A). Check the vehicle supply voltage, mounting and electrical connections before installation.",
     "image_folder": "SVKS000030",
     "gallery": [
       "1.webp",
@@ -4415,8 +4352,8 @@
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "Genuine Roots Wind Tone horn designed to provide a distinct dual-tone acoustic warning for commercial and passenger vehicles. Weather-resistant construction for long service life.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "Roots Wind Tone 12V Horn (Part No. 12V/WNUO12S) is a dual-tone electric fanfare horn supplied as a high- and low-tone pair. The 12V version uses 500 Hz and 420 Hz tones, with a rated sound-pressure level of 113 ± 5 dB(A) for the pair; Roots describes the Windtone family as universal-fit. Confirm voltage, mounting space, wiring and relay requirements before installation.",
     "image_folder": "SVKS000031",
     "gallery": [
       "1.webp",
@@ -4550,13 +4487,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000032/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 x 1.5 x 60 bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M12 × 1.5 × 60 mm Bolt is a metric hex fastener for securing compatible brackets and mechanical assemblies. Its M12 thread and 1.5 mm pitch must match the mating nut or tapped hole, while the listed 60 mm length must suit the joint stack. Verify the required strength grade and head profile before fitting.",
     "image_folder": "SVKS000032",
     "gallery": [
       "1.webp",
@@ -4710,13 +4645,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000033/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 x 12 mm Union joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 12 × 12 mm Union is a pneumatic-line connector listed for matching 12 mm interfaces. It is used to join compatible air-line connections in commercial-vehicle brake-air and auxiliary pneumatic circuits, maintaining continuity through the line. Confirm both connection profiles, thread standard and pressure rating against the original fitting.",
     "image_folder": "SVKS000033",
     "gallery": [
       "1.webp",
@@ -4839,7 +4772,8 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": null,
-    "price_history_since": null
+    "price_history_since": null,
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000033/1.webp"
   },
   {
     "id": "SVKS000034",
@@ -4867,13 +4801,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000034/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 12 x 15 mm Union joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 12 × 15 mm Union is a pneumatic-line connector listed for a 12 mm and 15 mm interface combination. It joins compatible air-line connections in commercial-vehicle brake-air and auxiliary pneumatic circuits. Check the end dimensions, connection profile, thread standard and working-pressure rating before replacement.",
     "image_folder": "SVKS000034",
     "gallery": [
       "1.webp",
@@ -4992,13 +4924,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000035/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Rider 12mm PU connector socket PVC Straight joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "Rider 12 mm PU Connector Socket, PVC Straight is a straight push-to-connect fitting for compatible 12 mm polyurethane pneumatic tubing. It joins an air line without changing its direction and is used in brake-air or auxiliary pneumatic circuits. Check tube outside diameter, port or thread type and working-pressure rating before installation.",
     "image_folder": "SVKS000035",
     "gallery": [
       "1.webp",
@@ -5141,13 +5071,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000036/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Rider 12mm PU connector socket PVC T Type joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "Rider 12 mm PU Connector Socket, PVC T Type is a push-to-connect branch fitting for compatible 12 mm polyurethane pneumatic tubing. Its T-shaped body connects a branch line to the main air circuit for routing compressed air. Confirm tube outside diameter, port or thread type and pressure rating for all connections.",
     "image_folder": "SVKS000036",
     "gallery": [
       "1.webp",
@@ -5290,13 +5218,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000037/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Rider 12mm PU connector socket Steel Straight joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "Rider 12 mm PU Connector Socket, Steel Straight is a straight push-to-connect fitting for compatible 12 mm polyurethane pneumatic tubing. The steel connector joins a pneumatic line while keeping the flow path straight, making it suitable for correctly specified air circuits. Verify tube outside diameter, connection type and pressure rating before fitment.",
     "image_folder": "SVKS000037",
     "gallery": [
       "1.webp",
@@ -5439,13 +5365,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000038/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Rider 13mm PU connector socket PVC Straight joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "Rider 13 mm PU Connector Socket, PVC Straight is a straight push-to-connect fitting for compatible 13 mm polyurethane pneumatic tubing. It joins an air line without changing its direction and supports routing in brake-air or auxiliary pneumatic circuits. Confirm the tube outside diameter, port or thread type and working-pressure rating before installation.",
     "image_folder": "SVKS000038",
     "gallery": [
       "1.webp",
@@ -5588,13 +5512,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000039/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 14 mm Benjo Washer sits between a fastener and the mating surface to distribute clamping load and protect the joint from local surface damage.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 14 mm Benjo (banjo) Washer is a sealing washer used at a compatible banjo-bolt connection in a fluid line. It compresses against the mating faces to help seal the joint and reduce leakage. Check the inside diameter, outside diameter and thickness against the original washer before replacement.",
     "image_folder": "SVKS000039",
     "gallery": [
       "1.webp",
@@ -5738,13 +5660,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000040/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 14 mm Mounting Washer sits between a fastener and the mating surface to distribute clamping load and protect the joint from local surface damage.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 14 mm Mounting Washer is fitted beneath a compatible nut or bolt head in a mounting joint. It spreads clamping force over a wider contact area and helps protect the mounting surface from local damage. Match the bore, outside diameter and thickness to the specified fastener and joint.",
     "image_folder": "SVKS000040",
     "gallery": [
       "1.webp",
@@ -5888,13 +5808,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000041/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 14 mm Spring Washer sits between a fastener and the mating surface to distribute clamping load and protect the joint from local surface damage.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 14 mm Spring Washer is a split spring washer used in a compatible bolted joint. Its spring profile maintains contact pressure beneath the fastener and can help resist loosening when this washer type is specified for the assembly. Confirm the size and locking arrangement required by the original joint.",
     "image_folder": "SVKS000041",
     "gallery": [
       "1.webp",
@@ -6038,13 +5956,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000042/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 14 mm Steel Washer sits between a fastener and the mating surface to distribute clamping load and protect the joint from local surface damage.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 14 mm Steel Washer is a flat steel washer used with a matching bolt or nut in fastening and mounting joints. It distributes clamping load and provides a bearing face that helps protect the adjoining surface. Check the bore, outside diameter and thickness against the original specification.",
     "image_folder": "SVKS000042",
     "gallery": [
       "1.webp",
@@ -6188,13 +6104,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000043/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "General-purpose commercial vehicle hardware component designed for brake, suspension, pneumatic or chassis applications.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M14 × 1.5 Nut is a metric hex nut for a bolt or stud with a 14 mm nominal thread diameter and 1.5 mm pitch. It secures compatible threaded joints in vehicle, chassis and workshop assemblies. Confirm thread pitch, nut height, grade and seating style before installation.",
     "image_folder": "SVKS000043",
     "gallery": [
       "1.webp",
@@ -6343,13 +6257,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000044/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 14 x 1.5 x 50 bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M14 × 1.5 × 50 mm Bolt is a metric hex fastener for securing compatible brackets and mechanical assemblies. Its M14 thread and 1.5 mm pitch must match the mating nut or tapped hole, while the listed 50 mm length must suit the joint stack. Verify the required strength grade and head profile before fitting.",
     "image_folder": "SVKS000044",
     "gallery": [
       "1.webp",
@@ -6473,13 +6385,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000045/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 14 x 1.5 x 60 bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M14 × 1.5 × 60 mm Bolt is a metric hex fastener for securing compatible brackets and mechanical assemblies. Its M14 thread and 1.5 mm pitch must match the mating nut or tapped hole, while the listed 60 mm length must suit the joint stack. Verify the required strength grade and head profile before fitting.",
     "image_folder": "SVKS000045",
     "gallery": [
       "1.webp",
@@ -6603,13 +6513,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000046/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 14 x 1.5 x 75 bolt secures two or more components by engaging a matching threaded hole or nut and applying clamping force across the joint.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling M14 × 1.5 × 75 mm Bolt is a metric hex fastener for securing compatible brackets and mechanical assemblies. Its M14 thread and 1.5 mm pitch must match the mating nut or tapped hole, while the listed 75 mm length must suit the joint stack. Verify the required strength grade and head profile before fitting.",
     "image_folder": "SVKS000046",
     "gallery": [
       "1.webp",
@@ -6739,7 +6647,7 @@
   },
   {
     "id": "SVKS000047",
-    "slug": "14-center-bolt-58",
+    "slug": "sbam495-10-inch-center-bolt-5-8-leyland-u-truck",
     "part_number": "SBAM 495",
     "manufacturer_part_number": "",
     "manufacturer_part_numbers": [],
@@ -6748,8 +6656,8 @@
     "cross_references": [],
     "mrp": 180,
     "selling_price": 140,
-    "product_name": "14\" Center Bolt 5/8",
-    "name": "14\" Center Bolt 5/8",
+    "product_name": "10\" Center Bolt 5/8",
+    "name": "10\" Center Bolt 5/8",
     "partNumber": "SBAM 495",
     "brand_id": "gs",
     "brand_name": "GS",
@@ -6764,12 +6672,12 @@
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000047/1.webp",
     "vehicles": [
-      "Tata LPT"
+      "Ashok Leyland U-Truck"
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The GS SBAM 495 14\" Center Bolt 5/8 passes through the aligned leaves of a spring pack to locate the leaves relative to one another and help retain their position during assembly. Vehicle applications include Tata LPT.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "GS SBAM 495 10-inch Centre Bolt is a leaf-spring locating fastener listed for the Ashok Leyland U-Truck. The GS Auto parts list identifies this reference as a 10-inch bolt with a 16 mm / 5/8-inch size, correcting the previous 14-inch and Tata LPT description. Confirm the physical bolt length, shank size and spring-pack arrangement against the original part before supply.",
     "image_folder": "SVKS000047",
     "gallery": [
       "1.webp",
@@ -6780,7 +6688,7 @@
     "gallery_dimensions": {},
     "applications": [
       "Leaf Spring Assembly",
-      "GS Auto part-code reconciliation (GS Auto International Ltd. Handy Price List, dated 22-Sep-2025 (third-party hosted copy): https://www.scribd.com/document/964961256/New-Handy-Price-List-22-09-25-GS, p. 2): code SBAM495 is listed as a 10-inch bolt for Leyland U-Truck, 16 mm / 5/8-inch. The current Souviks record describes SBAM495 as a 14-inch centre bolt and maps it to Tata LPT. Both the nominal length and vehicle application conflict with this supplier entry. Do not treat the current 14-inch/Tata LPT claim as supplier-confirmed; check the physical bolt length, shank diameter, head and pack marking before changing the product identity or vehicle tag."
+      "Supplier reference reconciliation (GS Auto International Handy Price List, 05-May-2025): GS code SBAM495 is listed as 10 in. LEYLAND U-TRUCK, 16 mm / 5/8 in. This record is corrected to that entry; confirm physical stock markings and dimensions before supply."
     ],
     "updated_at": "2026-10-30T18:45:00+05:30",
     "hsn_code": "73181500",
@@ -6793,13 +6701,13 @@
     "dimension_specs_mm": [
       {
         "name": "Nominal centre-bolt length",
-        "value_mm": 355.6,
-        "source": "product_name; inch converted to millimetres at 25.4 mm/in"
+        "value_mm": 250,
+        "source": "GS Auto International Ltd. Handy Price List, 5 May 2025, code SBAM495: 16 × 250 mm / 10 in., Leyland U-Truck; corroborated by the 22 September 2025 GS price list."
       },
       {
         "name": "Nominal centre-bolt diameter",
-        "value_mm": 15.88,
-        "source": "product_name; inch fraction converted to millimetres at 25.4 mm/in"
+        "value_mm": 16,
+        "source": "GS Auto International Ltd. Handy Price List, 5 May 2025, code SBAM495: 16 mm / 5/8 in.; corroborated by the 22 September 2025 GS price list."
       }
     ],
     "dimensions_label": "Named component or fitment specifications (mm); not shipping-carton dimensions",
@@ -6915,13 +6823,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000048/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Rider 14mm PU connector socket PVC Straight joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "Rider 14 mm PU Connector Socket, PVC Straight is a straight push-to-connect fitting for compatible 14 mm polyurethane pneumatic tubing. It joins an air line without changing its direction and is used in brake-air or auxiliary pneumatic circuits. Check tube outside diameter, port or thread type and working-pressure rating before installation.",
     "image_folder": "SVKS000048",
     "gallery": [
       "1.webp",
@@ -7064,13 +6970,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000049/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 15 x 15 mm Union joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "TVS Girling 15 × 15 mm Union is a pneumatic-line connector listed for matching 15 mm interfaces. It is used to join compatible air-line connections in commercial-vehicle brake-air and auxiliary pneumatic circuits, maintaining continuity through the line. Confirm both connection profiles, thread standard and pressure rating against the original fitting.",
     "image_folder": "SVKS000049",
     "gallery": [
       "1.webp",
@@ -7161,7 +7065,8 @@
     "hsn_stock_reference_source_files": [],
     "hsn_stock_reference_date": "",
     "price_history_all_time": null,
-    "price_history_since": null
+    "price_history_since": null,
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000049/1.webp"
   },
   {
     "id": "SVKS000050",
@@ -7189,13 +7094,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000050/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Rider 15mm PU connector socket PVC Straight joins the specified air-line or polyurethane-tube ends to create a connected path for compressed air.",
+    "catalogue_updated_at": "2026-12-05",
+    "description": "Rider 15 mm PU Connector Socket, PVC Straight is a straight push-to-connect fitting for compatible 15 mm polyurethane pneumatic tubing. It joins an air line without changing its direction and is used in brake-air or auxiliary pneumatic circuits. Check tube outside diameter, port or thread type and working-pressure rating before installation.",
     "image_folder": "SVKS000050",
     "gallery": [
       "1.webp",
