@@ -878,11 +878,22 @@ def reconcile_catalogue_projections():
                 normalized = {"name": name, "value_mm": value, "source": source}
                 previous = current_by_name.get(name)
                 if previous is not None:
-                    if previous.get("value_mm") != value:
-                        raise SystemExit(
-                            f"Conflicting dimension value for {pid} / {name}: "
-                            f"{previous.get('value_mm')!r} != {value!r}"
-                        )
+                    if previous.get("value_mm") != value or previous.get("source") != source:
+                        if record.get("reconcile_existing_specs") is not True:
+                            if previous.get("value_mm") != value:
+                                raise SystemExit(
+                                    f"Conflicting dimension value for {pid} / {name}: "
+                                    f"{previous.get('value_mm')!r} != {value!r}"
+                                )
+                            continue
+                        # A source-backed manifest record may explicitly supersede
+                        # an older projected measurement after supplier reconciliation.
+                        merged_specs = [
+                            normalized if isinstance(candidate, dict) and text(candidate.get("name")) == name else candidate
+                            for candidate in merged_specs
+                        ]
+                        current_by_name[name] = normalized
+                        dimensions_changed = True
                     continue
                 merged_specs.append(normalized)
                 current_by_name[name] = normalized
