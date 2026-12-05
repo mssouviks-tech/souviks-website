@@ -286,7 +286,7 @@ def sync_product_compatibility_buttons(catalogue, vehicles):
     products_by_id = {
         clean(product.get("id")): product
         for product in catalogue
-        if isinstance(product, dict) and clean(product.get("id"))
+        if isinstance(product, dict) and clean(product.get("id")) and product.get("active") is not False
     }
     grid_pattern = re.compile(
         r'(<div\b(?=[^>]*class=["\'][^"\']*\bpdp-vehicle-grid\b[^"\']*["\'])[^>]*>)'
@@ -1271,7 +1271,7 @@ def main():
     if overrides_path.is_file():
         manifest = json.loads(overrides_path.read_text(encoding="utf-8"))
         overrides = manifest.get("product_vehicle_overrides") if isinstance(manifest, dict) else None
-        if manifest.get("schema_version") != 1 or not isinstance(overrides, dict):
+        if not isinstance(manifest, dict) or manifest.get("schema_version") != 1 or not isinstance(overrides, dict):
             raise ValueError("Vehicle compatibility override manifest has an unsupported schema.")
         by_id = {clean(product.get("id")): product for product in catalogue if clean(product.get("id"))}
         missing = sorted(set(overrides) - set(by_id))
