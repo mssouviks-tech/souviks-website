@@ -33,14 +33,20 @@ def write_sitemap(filename: str, routes: list[str]) -> None:
 def main() -> None:
     brands = [b for b in load("brands.json") if b.get("active") is not False and clean(b.get("slug"))]
     categories = [c for c in load("categories.json") if c.get("active") is not False and clean(c.get("slug"))]
-    vehicles = [v for v in load("vehicles.json") if v.get("active") is not False and clean(v.get("slug"))]
+    vehicles = [
+        v for v in load("vehicles.json")
+        if v.get("active") is not False
+        and clean(v.get("slug"))
+        and v.get("indexable") is not False
+        and v.get("entity_type") != "compatibility_application"
+        and int(v.get("product_count") or len(v.get("products") or [])) > 10
+    ]
     products = [p for p in load("catalogue-index.json") if p.get("active") is not False and clean(p.get("slug"))]
 
     entity_sets = {
         "brands.xml": ("brands", brands),
         "categories.xml": ("categories", categories),
-        # Vehicle pages with <=5 catalogue products are intentionally noindex.
-        "vehicles.xml": ("vehicles", [v for v in vehicles if len(v.get("products") or []) > 5]),
+        "vehicles.xml": ("vehicles", vehicles),
     }
 
     for filename, (kind, records) in entity_sets.items():
@@ -54,7 +60,7 @@ def main() -> None:
     print(
         "Entity sitemaps synchronized: "
         f"{len(brands)} brands, {len(categories)} categories, "
-        f"{len(vehicles)} vehicles ({len([v for v in vehicles if len(v.get('products') or []) > 5])} indexable), "
+        f"{len(vehicles)} indexable vehicle models (more than 10 products), "
         f"{len(products)} products."
     )
 
