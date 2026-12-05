@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-05",
+  "scope": "SVKS000051-SVKS000100",
+  "source": "assets/data/catalogue-index.json",
+  "records": [
+    {
+      "id": "SVKS000051",
+      "fields": {
+        "description": "The Rider 15 mm PVC T-type PU connector is a push-to-connect fitting that joins three polyurethane air-line sections to create a branch in a pneumatic circuit. Its tee layout helps route compressed-air tubing through a compact connection point.",
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Branch Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): no vehicle-specific OE or manufacturer fitment cross-reference is attached to this Rider 15 mm PVC T-fitting. Match tube outside diameter, fitting profile, port orientation and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000052",
+      "fields": {
+        "description": "The Rider 15 mm steel straight PU connector joins two matching polyurethane air tubes in line. Its push-to-connect ends provide a compact, removable connection for pneumatic air-line routing.",
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Straight Coupling",
+          "Fitment qualification (catalogue audit, 5 December 2026): no vehicle-specific OE or manufacturer fitment cross-reference is attached to this Rider 15 mm steel straight connector. Match tube outside diameter, push-in profile, seal type and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000053",
+      "fields": {
+        "description": "The TVS Girling 16 mm Benjo Washer is a sealing washer used at a banjo-style fitting. It compresses between the fitting and its mating face to help seal the joint and reduce fluid or air leakage.",
+        "applications": [
+          "Banjo Fitting Joint Sealing",
+          "Fluid-Line Connection Service",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 mm nominal size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness, material and sealing face against the banjo bolt/fitting before supply."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000074",
+      "fields": {
+        "description": "The TVS Girling 18 mm Benjo Washer is a sealing washer used at a banjo-style fitting. It compresses between the fitting and its mating face to help seal the joint and reduce fluid or air leakage.",
+        "applications": [
+          "Banjo Fitting Joint Sealing",
+          "Fluid-Line Connection Service",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 18 mm nominal size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness, material and sealing face against the banjo bolt/fitting before supply."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000083",
+      "fields": {
+        "description": "The TVS Girling 20 mm Benjo Washer is a sealing washer used at a banjo-style fitting. It compresses between the fitting and its mating face to help seal the joint and reduce fluid or air leakage.",
+        "applications": [
+          "Banjo Fitting Joint Sealing",
+          "Fluid-Line Connection Service",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 20 mm nominal size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness, material and sealing face against the banjo bolt/fitting before supply."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000085",
+      "fields": {
+        "description": "The TVS Girling 22 mm Benjo Washer is a sealing washer used at a banjo-style fitting. It compresses between the fitting and its mating face to help seal the joint and reduce fluid or air leakage.",
+        "applications": [
+          "Banjo Fitting Joint Sealing",
+          "Fluid-Line Connection Service",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 22 mm nominal size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness, material and sealing face against the banjo bolt/fitting before supply."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000054",
+      "fields": {
+        "description": "The TVS Girling 16 mm Mounting Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000056",
+      "fields": {
+        "description": "The TVS Girling 16 mm Steel Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000075",
+      "fields": {
+        "description": "The TVS Girling 18 mm Mounting Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 18 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000077",
+      "fields": {
+        "description": "The TVS Girling 18 mm Steel Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 18 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000084",
+      "fields": {
+        "description": "The TVS Girling 20 mm Mounting Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 20 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000086",
+      "fields": {
+        "description": "The TVS Girling 22 mm Mounting Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 22 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000089",
+      "fields": {
+        "description": "The TVS Girling 24 mm Mounting Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 24 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000055",
+      "fields": {
+        "description": "The TVS Girling 16 mm Spring Washer is a split spring-loaded washer used beneath a nut or bolt head. Its spring action helps maintain pressure in a fastened joint and resist loosening under vibration.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Spring-Loaded Fastener Retention",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 mm nominal spring-washer size does not establish vehicle fitment. Confirm washer dimensions, section, spring form and matching fastener before supply."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000076",
+      "fields": {
+        "description": "The TVS Girling 18 mm Spring Washer is a split spring-loaded washer used beneath a nut or bolt head. Its spring action helps maintain pressure in a fastened joint and resist loosening under vibration.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Spring-Loaded Fastener Retention",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 18 mm nominal spring-washer size does not establish vehicle fitment. Confirm washer dimensions, section, spring form and matching fastener before supply."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000057",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 Nylon-Insert Lock Nut uses a polymer insert to increase resistance to loosening on a matching threaded stud or bolt. Match the thread pitch and nut dimensions to the mating fastener.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Vibration-Resistant Nut Retention",
+          "Fitment qualification (catalogue audit, 5 December 2026): the image shows a nylon-insert lock nut, but no vehicle-specific OE cross-reference or fastener grade is recorded. Confirm the 16 × 1.5 thread, nut height, across-flats size and required grade against the mating stud."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000058",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 Nut secures a matching threaded stud or bolt in a bolted joint. Its 16 mm nominal thread diameter and 1.5 mm pitch must match the mating fastener.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 thread designation alone does not establish vehicle fitment. Confirm thread pitch, nut height, across-flats size and required grade against the mating stud."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000059",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 100 mm Bolt fastens components through a matching threaded hole or nut. The listed dimensions identify a 16 mm nominal thread, 1.5 mm pitch and 100 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 100 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000066",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 125 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 125 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 125 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000067",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 143 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 143 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 143 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000068",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 150 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 150 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 150 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000069",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 174 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 174 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 174 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000070",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 50 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 50 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 50 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000071",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 60 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 60 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 60 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000072",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 75 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 75 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 75 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000060",
+      "fields": {
+        "description": "The Spicer SABD2149D200 ACE Brake Drum provides the rotating friction surface against which the brake shoes press to slow the wheel. The Dana Spicer listing specifies the Tata Ace 0.75-ton application and a four-hole mounting pattern.",
+        "applications": [
+          "Rear Brake System",
+          "Wheel-End Braking Assembly",
+          "Fitment evidence (Dana Spicer exact-part listing, SABD2149D200): Tata Ace 0.75 T; four-hole drum, 200 mm ID and 225 mm OD. Confirm wheel-end configuration before supply. Source: https://www.danaaftermarket.in/contact.aspx/images/images/simg/js/images/js/js/brand/simg/pd-11_spicer-ace-brake-drum-sabd2149d200"
+        ],
+        "vehicles": [
+          "Tata Ace"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000061",
+      "fields": {
+        "description": "The Spicer SADC2149KDC ACE Banjo Differential Major Kit is used to rebuild the differential gear assembly in the Tata Ace 0.75-ton Banjo axle. The differential distributes drive to the rear wheels while allowing them to rotate at different speeds during a turn.",
+        "vehicles": [
+          "Tata Ace"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000062",
+      "fields": {
+        "description": "The Spicer SACW2149B398 ACE Banjo Crown Wheel and Pinion set transfers drive through the differential. Its 39-tooth crown wheel and 8-tooth pinion provide a 4.875:1 final-drive ratio for the specified Tata Ace and Tata Magic Banjo axle configurations.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000063",
+      "fields": {
+        "description": "The Tata Genuine Parts 254705116312 Timing Belt synchronises crankshaft and camshaft rotation to maintain correct engine valve timing. It is a toothed timing-drive component, not an accessory V-ribbed belt. Souviks' application record lists Tata 407, Tata 709 and Tata 1109.",
+        "vehicles": [
+          "Tata 407",
+          "Tata 709",
+          "Tata 1109"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000064",
+      "fields": {
+        "description": "The Tata Genuine Parts 269533403101 Taper Roller Bearing 30204 is a separable cone-and-cup bearing with tapered rollers. Its standard 20 × 47 × 15.25 mm dimensions support combined radial and axial loads in the specified rotating assembly.",
+        "applications": [
+          "Front Wheel Hub Bearing (Tata Ace)",
+          "Engine Water-Pump Bearing (Tata 1512)",
+          "Fitment reconciliation (exact OE number 269533403101 / bearing 30204): the Delta Bearing application table supports Tata Ace front-wheel inner and Tata 1512 water-pump applications. It does not verify the previously tagged Tata 1109, 1210 or 1312. Match cone/cup, dimensions and installed position. Source: https://www.deltabearing.com/application/21/bearings-for-tata.html"
+        ],
+        "vehicles": [
+          "Tata Ace",
+          "Tata 1512"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000065",
+      "fields": {
+        "description": "The Roots 24V/VSU024H Vibrosonic Horn produces a clear audible warning signal from a 24-volt vehicle electrical system. The Vibrosonic product family is described by Roots as universal-fit for cars, trucks, jeeps and tractors.",
+        "applications": [
+          "Vehicle Warning Horn System",
+          "Commercial-Vehicle Safety Signalling",
+          "Manufacturer application evidence (Roots Automotives, Vibrosonic horn family): Roots describes the series as universal-fit and lists 24 V among the available voltages. Confirm the exact stock code, current draw, terminals and mounting before connection. Source: https://www.rootsautomotives.com/air-horns/"
+        ],
+        "vehicles": [
+          "Universal"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000073",
+      "fields": {
+        "description": "The Rider 16 mm PVC straight PU connector joins two matching polyurethane air tubes in line. Its push-to-connect ends make it useful for compact pneumatic tubing runs and service connections.",
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Straight Coupling",
+          "Fitment qualification (catalogue audit, 5 December 2026): no vehicle-specific OE or manufacturer fitment cross-reference is attached to this Rider 16 mm PVC straight connector. Match tube outside diameter, push-in profile, seal type and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000079",
+      "fields": {
+        "description": "The TVS Girling 18 × 15 Union joins two pneumatic-line connections with the listed end sizes of 18 mm and 15 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 18 × 15 union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000080",
+      "fields": {
+        "description": "The TVS Girling 18 mm Union joins two pneumatic-line connections with the listed end sizes of 18 mm and 18 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 18 mm union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000081",
+      "fields": {
+        "description": "The TVS Girling 18 × 22 Union joins two pneumatic-line connections with the listed end sizes of 18 mm and 22 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 18 × 22 union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000082",
+      "fields": {
+        "description": "The TVS Girling 18 × 26 Union joins two pneumatic-line connections with the listed end sizes of 18 mm and 26 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 18 × 26 union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000087",
+      "fields": {
+        "description": "The TVS Girling 22 × 22 Union joins two pneumatic-line connections with the listed end sizes of 22 mm and 22 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 22 × 22 union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000088",
+      "fields": {
+        "description": "The TVS Girling 22 × 26 Union joins two pneumatic-line connections with the listed end sizes of 22 mm and 26 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 22 × 26 union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000092",
+      "fields": {
+        "description": "The TVS Girling 26 × 26 Union joins two pneumatic-line connections with the listed end sizes of 26 mm and 26 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 26 × 26 union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000090",
+      "fields": {
+        "description": "The Harish 25 mm Spring Leaf Side Washer, 4 mm thick, provides a bearing and spacing surface at the side of a leaf-spring pack. Its specified size and thickness help maintain the intended clearance between adjacent suspension components.",
+        "vehicles": [],
+        "applications": [
+          "Leaf Spring Assembly",
+          "Suspension Maintenance",
+          "Spring Pack Rebuilding",
+          "Fitment qualification (catalogue audit, 5 December 2026): no manufacturer part number or chassis-specific OE cross-reference is recorded. The 25 mm nominal size and 4 mm thickness do not independently verify Tata LPT, Ashok Leyland or Eicher fitment. Confirm spring-pack width, washer profile and installed position before assigning a vehicle."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000091",
+      "fields": {
+        "description": "The Harish 25 mm Spring Leaf Side Washer, 5 mm thick, provides a bearing and spacing surface at the side of a leaf-spring pack. Its specified size and thickness help maintain the intended clearance between adjacent suspension components.",
+        "vehicles": [],
+        "applications": [
+          "Leaf Spring Assembly",
+          "Suspension Repair",
+          "Fitment qualification (catalogue audit, 5 December 2026): no manufacturer part number or chassis-specific OE cross-reference is recorded. The 25 mm nominal size and 5 mm thickness do not independently verify Tata LPT or Ashok Leyland fitment. Confirm spring-pack width, washer profile and installed position before assigning a vehicle."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000093",
+      "fields": {
+        "description": "The Rider R7720 Oil Seal fits around a rotating shaft to retain lubricant inside a housing and help prevent leakage. Its sealing lip also helps limit the entry of dust and other contaminants; match the seal dimensions and profile to the original.",
+        "vehicles": [],
+        "applications": [
+          "Differential Assembly",
+          "Gearbox Assembly",
+          "Wheel Hub Assembly",
+          "Fitment qualification (catalogue audit, 5 December 2026): the Rider R7720 reference has no manufacturer dimension sheet or chassis-specific OE cross-reference in the accessible record. The earlier Ashok Leyland 2516 tag is withheld until seal size, lip profile and installed position are confirmed."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000094",
+      "fields": {
+        "description": "The Tata Genuine Parts 272425000134 200 mm Clutch Disc and Cover Assembly combines the friction disc with its pressure cover. Together, these components transmit engine torque when the clutch is engaged and release the driveline for gear changes.",
+        "vehicles": [],
+        "applications": [
+          "Clutch Transmission System",
+          "Fitment reconciliation (Tata Genuine Clutch Reckoner, exact reference 272425000134): identifies a 200 mm disc-and-cover assembly for Super Ace/Venture 475/1.4L, not the previously tagged Ace/Magic vehicles. The accessible copy is hosted by a reseller; keep chassis/gearbox fitment unconfirmed until Tata dealer or pack-label verification. Source: https://3.imimg.com/data3/PU/CD/MY-6342005/tata-genuine-clutche.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000095",
+      "fields": {
+        "description": "The Tata Genuine Parts 272425000223 190 mm Clutch Assembly is a matched clutch set for the Tata Intra V10 800 cc application. The set connects engine torque to the transmission when engaged and releases it for gear changes.",
+        "vehicles": [
+          "Tata Intra"
+        ],
+        "applications": [
+          "Clutch Transmission System",
+          "Manufacturer fitment evidence (Tata Intra V10 800 cc BS4 parts catalogue and Valeo Clutches 2024; exact OE reference 272425000223): identified as a 190 mm clutch set for Intra V10. Sources: https://www.scribd.com/document/690992877/Intra-V10 ; https://ammanauto.co.in/assets/BROUCHER/OEM/Valeo_Clutch.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000096",
+      "fields": {
+        "slug": "272425000235-clutch-set-assy-dia-215-bs6",
+        "product_name": "Clutch Set Assy. Dia 215 BS6",
+        "name": "Clutch Set Assy. Dia 215 BS6",
+        "subcategory_id": "clutch-assembly",
+        "subcategory_name": "Clutch Assembly",
+        "subcategory": "Clutch Assembly",
+        "vehicles": [
+          "Tata Intra"
+        ],
+        "description": "The Tata Genuine Parts 272425000235 215 mm Clutch Set Assembly combines the clutch disc and pressure cover to engage and disengage the engine-to-transmission drive. Manufacturer cross-reference identifies this set for the Tata Intra V30 1.5 L diesel application.",
+        "applications": [
+          "Clutch Transmission System",
+          "Manufacturer fitment evidence (Valeo Clutches 2024 catalogue; exact OE reference 272425000235): clutch set for Tata Intra V30 1.5 L diesel, 215 mm, Valeo application 843662. The OE 272425200235 is the matching disc and 272425400235 is the matching cover. This corrects the old catalogue title “Dia 275” and its standalone-disc classification. Source: https://ammanauto.co.in/assets/BROUCHER/OEM/Valeo_Clutch.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000097",
+      "fields": {
+        "description": "The Tata Genuine Parts 272425200235 215 mm Clutch Disc provides the friction surface between the flywheel and pressure cover to transmit engine torque when engaged and separate the drive during gear changes. The manufacturer cross-reference lists it for Tata Intra V30 1.5 L diesel."
+      }
+    },
+    {
+      "id": "SVKS000098",
+      "fields": {
+        "description": "The Tata Genuine Parts 272425400235 215 mm Clutch Cover Assembly clamps the clutch disc against the flywheel when engaged and releases clamping force when the clutch is operated. The manufacturer cross-reference lists it for Tata Intra V30 1.5 L diesel."
+      }
+    },
+    {
+      "id": "SVKS000099",
+      "fields": {
+        "subcategory_id": "v-ribbed-belt",
+        "subcategory_name": "V-Ribbed Belt",
+        "subcategory": "V-Ribbed Belt",
+        "vehicles": [
+          "Tata Prima",
+          "Tata 4018"
+        ],
+        "description": "The Tata Genuine Parts 278603990126 V-Ribbed Belt drives engine-mounted accessories through its multiple longitudinal ribs and matching pulley grooves. Tata commercial-vehicle catalogues list it for specific Prima and 4018 engine configurations; match the belt profile and pulley routing to the engine before supply.",
+        "applications": [
+          "Engine Accessory Drive System",
+          "Manufacturer catalogue fitment reconciliation (exact part number 278603990126): Tata Prima LX 252.7 TC ISU6.9 BS III catalogue lists this belt in the water-pump drive group; Tata LPS 4018 TC 6BT BS II catalogue lists the same number under alternator mounting. These exact engine/vehicle records do not support the earlier Tata 1109 / 1210 / 1312 tags. Sources: https://www.pssao.com/catlog/tm/prima.pdf ; https://www.pssao.com/catlog/tm/hcv-3.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000100",
+      "fields": {
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "description": "The Tata Genuine Parts 278801135304 Oil Sump Gasket seals the joint between the engine crankcase and oil sump to help prevent engine-oil leakage and maintain lubrication. Tata parts catalogues list this gasket for Ace and specific Magic 7S CNG BS-IV applications.",
+        "applications": [
+          "Engine Lubrication System",
+          "Oil Sump Sealing",
+          "Engine Overhaul",
+          "Manufacturer catalogue fitment evidence (Tata Motors commercial-vehicle parts catalogue, Magic 7S 275 CNG BS-IV, VC 55233320000R, p. 8; exact part 278801135304): listed as Gasket-Oil Sump BS2/3/4/6. A separate Tata Ace parts catalogue also lists the exact reference. Confirm the engine/emissions variant before supply. Sources: https://pssao.com/catlog/tm/ace.pdf ; https://www.customercare-cv.tatamotors.com/tata-genuine-parts/product-catalogue.aspx"
+        ]
+      }
+    }
+  ]
+}
