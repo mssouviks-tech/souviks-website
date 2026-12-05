@@ -598,6 +598,47 @@
           "Manufacturer catalogue fitment evidence (Tata Motors commercial-vehicle parts catalogue, Magic 7S 275 CNG BS-IV, VC 55233320000R, p. 8; exact part 278801135304): listed as Gasket-Oil Sump BS2/3/4/6. A separate Tata Ace parts catalogue also lists the exact reference. Confirm the engine/emissions variant before supply. Sources: https://pssao.com/catlog/tm/ace.pdf ; https://www.customercare-cv.tatamotors.com/tata-genuine-parts/product-catalogue.aspx"
         ]
       }
+    },
+    {
+      "id": "SVKS000078",
+      "fields": {
+        "description": "The TVS Girling 18 × 110 mm Bolt secures components through a matching threaded hole or nut. The product name records an 18 mm nominal diameter and 110 mm listed length; confirm the thread pitch, grade and seating profile against the original fastener.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 18 × 110 designation records nominal diameter and listed length only; thread pitch, grade and vehicle fitment are not established. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    }
+  ],
+  "dimension_updates": [
+    {
+      "id": "SVKS000096",
+      "product_name": "Clutch Set Assy. Dia 215 BS6",
+      "specs": [
+        {
+          "name": "Nominal clutch/pressure-plate diameter",
+          "value_mm": 215,
+          "source": "Valeo Clutches 2024 catalogue; exact OE reference 272425000235; Intra V30 1.5 L diesel, application 843662"
+        }
+      ]
+    }
+  ],
+  "category_subcategory_additions": [
+    {
+      "category_id": "engine-components",
+      "subcategory": {
+        "id": "v-ribbed-belt",
+        "name": "V-Ribbed Belt"
+      }
+    }
+  ],
+  "redirects": [
+    {
+      "product_id": "SVKS000096",
+      "old_slug": "272425000235-clutch-disc-assy-dia-275-bs6",
+      "new_slug": "272425000235-clutch-set-assy-dia-215-bs6"
     }
   ]
 }
