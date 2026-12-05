@@ -253,15 +253,14 @@ def update_about_metric(source: str, language: str, metric: str, value: int) -> 
     if not label:
         raise ValueError(f"Unsupported About metric: {language}/{metric}")
     pattern = re.compile(
-        r'(<div\\b[^>]*class=["\\']stat-number["\\'][^>]*>\\s*)'
-        r'\\d[\\d,]*'
-        r'(\\s*</div>\\s*<div\\b[^>]*class=["\\']stat-label["\\'][^>]*>\\s*)'
+        r'(<div class="stat-number">\\s*)\\d[\\d,]*'
+        + r'(\\s*</div>\\s*<div class="stat-label">\\s*'
         + re.escape(label)
-        + r'(\\s*</div>)',
+        + r'\\s*</div>)',
         re.I,
     )
     updated, count = pattern.subn(
-        lambda match: match.group(1) + str(value) + match.group(2) + match.group(3),
+        lambda match: match.group(1) + str(value) + match.group(2),
         source,
         count=1,
     )
