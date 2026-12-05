@@ -501,13 +501,14 @@
     {
       "id": "SVKS000093",
       "fields": {
-        "description": "The Rider R7720 Oil Seal fits around a rotating shaft to retain lubricant inside a housing and help prevent leakage. Its sealing lip also helps limit the entry of dust and other contaminants; match the seal dimensions and profile to the original.",
-        "vehicles": [],
+        "description": "The Rider R7720 Front Wheel Double-Collar Oil Seal fits at the front hub to retain wheel-bearing grease and help keep dust and moisture out of the bearing assembly. The listed seal dimensions are 130 × 105 × 13 mm; confirm the hub and seal-seat dimensions before installation.",
+        "vehicles": [
+          "Tata 1312"
+        ],
         "applications": [
-          "Differential Assembly",
-          "Gearbox Assembly",
-          "Wheel Hub Assembly",
-          "Fitment qualification (catalogue audit, 5 December 2026): the Rider R7720 reference has no manufacturer dimension sheet or chassis-specific OE cross-reference in the accessible record. The earlier Ashok Leyland 2516 tag is withheld until seal size, lip profile and installed position are confirmed."
+          "Front Wheel Hub Oil Seal",
+          "Wheel Bearing Grease Retention",
+          "Fitment evidence (Rider HCV catalogue, R7720): Front Wheel Double Collar, 130 × 105 × 13 mm, Tata 1312. Confirm seal OD, ID, width and hub fit before supply. Source: https://www.scribd.com/document/957293746/Rider-Hcv-Catalogue-PDF"
         ]
       }
     },
