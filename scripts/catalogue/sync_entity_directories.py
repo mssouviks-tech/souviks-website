@@ -240,6 +240,36 @@ def vehicle_card(vehicle: dict, language: str) -> str:
     )
 
 
+ABOUT_METRIC_LABELS = {
+    "en": {"products": "Products", "brands": "Brand"},
+    "hi": {"products": "उत्पाद", "brands": "ब्रांड"},
+    "bn": {"products": "পণ্যসমূহ", "brands": "ব্র্যান্ড"},
+}
+
+
+def update_about_metric(source: str, language: str, metric: str, value: int) -> str:
+    """Keep the About-page public catalogue counts aligned with the entity masters."""
+    label = ABOUT_METRIC_LABELS.get(language, {}).get(metric)
+    if not label:
+        raise ValueError(f"Unsupported About metric: {language}/{metric}")
+    pattern = re.compile(
+        r'(<div\\b[^>]*class=["\\']stat-number["\\'][^>]*>\\s*)'
+        r'\\d[\\d,]*'
+        r'(\\s*</div>\\s*<div\\b[^>]*class=["\\']stat-label["\\'][^>]*>\\s*)'
+        + re.escape(label)
+        + r'(\\s*</div>)',
+        re.I,
+    )
+    updated, count = pattern.subn(
+        lambda match: match.group(1) + str(value) + match.group(2) + match.group(3),
+        source,
+        count=1,
+    )
+    if count != 1:
+        raise ValueError(f"Could not update About-page {metric} counter for {language}.")
+    return updated
+
+
 def update_home_brand_cards(source: str, brands_by_slug: dict[str, dict], language: str) -> str:
     pattern = re.compile(
         r"<article\b(?=[^>]*\bclass=[\"'][^\"']*\bbrand-card\b[^\"']*[\"'])[^>]*>.*?</article>",
@@ -466,6 +496,8 @@ def main() -> None:
         about_html = update_hero_stat(about_html, "products.svg", active_product_count)
         about_html = update_hero_stat(about_html, "brands.svg", brand_count)
         about_html = update_hero_stat(about_html, "vehicle.svg", vehicle_count)
+        about_html = update_about_metric(about_html, language, "products", active_product_count)
+        about_html = update_about_metric(about_html, language, "brands", brand_count)
         changed_files += int(write_if_changed(about_path, about_html))
 
         home_path = ROOT / language / "index.html"
