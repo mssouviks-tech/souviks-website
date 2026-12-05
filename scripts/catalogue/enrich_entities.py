@@ -1281,7 +1281,7 @@ def main():
             if not isinstance(values, list) or any(not clean(value) for value in values):
                 raise ValueError(f"{product_id}: vehicle compatibility override must be a list of non-empty labels.")
             by_id[product_id]["vehicles"] = list(dict.fromkeys(clean(value) for value in values))
-        catalogue_path.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        catalogue_path.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     brands = json.loads((ROOT / "assets/data/brands.json").read_text(encoding="utf-8"))
     categories = json.loads((ROOT / "assets/data/categories.json").read_text(encoding="utf-8"))
     vehicles = json.loads((ROOT / "assets/data/vehicles.json").read_text(encoding="utf-8"))
