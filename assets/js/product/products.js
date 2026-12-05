@@ -220,32 +220,47 @@ constructor() {
     }
 
     async hydrateStaticVehicleLinks(product) {
-        const cards = Array.from(
-            document.querySelectorAll("#product-detail .pdp-vehicle-card")
+        const chips = Array.from(
+            document.querySelectorAll("#product-detail .pdp-vehicle-button[data-vehicle-name]")
         );
-        if (!cards.length) return;
+        if (!chips.length) return;
 
         try {
             const vehicles = await API.vehicles();
             if (!Array.isArray(vehicles)) return;
 
-            cards.forEach(card => {
-                const heading = card.querySelector(".pdp-vehicle-content h4");
-                if (!heading || heading.querySelector("a")) return;
-
-                const name = String(heading.textContent || "").trim();
+            chips.forEach(chip => {
+                if (chip.tagName === "A") return;
+                const name = String(chip.dataset.vehicleName || chip.textContent || "").trim();
                 if (!name) return;
 
                 const vehicle = vehicles.find(item => {
-                    const candidate = String(item?.model || item?.name || "").trim();
-                    return candidate && candidate.localeCompare(name, undefined, { sensitivity: "base" }) === 0;
+                    const labels = [
+                        item?.model,
+                        item?.name,
+                        ...(Array.isArray(item?.aliases) ? item.aliases : []),
+                    ].map(value => String(value || "").trim()).filter(Boolean);
+                    return labels.some(candidate =>
+                        candidate.localeCompare(name, undefined, { sensitivity: "base" }) === 0
+                    );
                 });
+                const productCount = Number(vehicle?.product_count || vehicle?.products?.length || 0);
+                const hasVehiclePage = Boolean(
+                    vehicle?.slug &&
+                    vehicle?.active !== false &&
+                    vehicle?.indexable !== false &&
+                    vehicle?.entity_type !== "compatibility_application" &&
+                    productCount > 10
+                );
+                if (!hasVehiclePage) return;
 
-                if (!vehicle?.slug) return;
-
-                const safeName = Breadcrumb.escape(name);
-                const href = `/${LANG}/vehicles/${encodeURIComponent(String(vehicle.slug))}`;
-                heading.innerHTML = `<a href="${href}" aria-label="View ${safeName} vehicle page">${safeName}</a>`;
+                const anchor = document.createElement("a");
+                anchor.className = "pdp-vehicle-button";
+                anchor.dataset.vehicleName = name;
+                anchor.href = `/${LANG}/vehicles/${encodeURIComponent(String(vehicle.slug))}`;
+                anchor.setAttribute("aria-label", `View ${name} vehicle parts`);
+                anchor.textContent = name;
+                chip.replaceWith(anchor);
             });
         } catch (error) {
             SouviksErrors?.log("[Souviks PDP] Vehicle link hydration unavailable:", error, "warn");
