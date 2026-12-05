@@ -381,7 +381,12 @@ def main() -> None:
     ]
     active_brands = active_records(brands)
     active_categories = active_records(categories)
-    active_vehicles = active_records(vehicles)
+    active_vehicles = [
+        item for item in active_records(vehicles)
+        if item.get("indexable") is not False
+        and item.get("entity_type") != "compatibility_application"
+        and int(item.get("product_count") or len(item.get("products") or [])) > 10
+    ]
     active_product_count = len(products)
     brand_count = len(active_brands)
     category_count = len(active_categories)
