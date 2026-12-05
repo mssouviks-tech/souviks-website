@@ -49,7 +49,9 @@ for(const row of manifest.records){
 }
 const expectedApprovedIds=Array.from({length:16},(_,i)=>"SVKS"+String(1161+i).padStart(6,"0"));
 const imageRoot=path.join(root,"assets/images/products");
-const newLeykartIds=fs.readdirSync(imageRoot,{withFileTypes:true}).filter(entry=>entry.isDirectory()&&/^SVKS\d{6}$/.test(entry.name)).map(entry=>entry.name).filter(id=>Number(id.slice(4))>=1177&&Number(id.slice(4))<=2672&&fs.existsSync(path.join(imageRoot,id,"1.webp"))).sort((a,b)=>Number(a.slice(4))-Number(b.slice(4)));
+// These four IDs were reassigned from the original Leykart range to ASK.
+const ASK_REASSIGNED_IDS = new Set(["SVKS002669", "SVKS002670", "SVKS002671", "SVKS002672"]);
+const newLeykartIds=fs.readdirSync(imageRoot,{withFileTypes:true}).filter(entry=>entry.isDirectory()&&/^SVKS\d{6}$/.test(entry.name)).map(entry=>entry.name).filter(id=>Number(id.slice(4))>=1177&&Number(id.slice(4))<=2672&&!ASK_REASSIGNED_IDS.has(id)&&fs.existsSync(path.join(imageRoot,id,"1.webp"))).sort((a,b)=>Number(a.slice(4))-Number(b.slice(4)));
 if(newLeykartIds.length!==818) throw new Error("Expected 818 image-backed Leykart SKUs in the committed product image tree");
 const pendingById=new Map(pendingRecords.map(record=>[String(record.id||""),record]));
 if(expectedApprovedIds.some(id=>!seen.has(id))||newLeykartIds.some(id=>!seen.has(id))||expectedPendingIds.some(id=>!pendingById.has(id))||pendingById.size!==expectedPendingIds.length) throw new Error("Approved legacy additions, image-backed Leykart SKUs and pending ASK additions are not fully accounted for");
