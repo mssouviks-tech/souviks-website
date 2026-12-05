@@ -3,12 +3,17 @@
   "field_updates": [
     {
       "id": "SVKS000001",
-      "description": "Fleetguard LF19662 Filter Assy. Kit is a fuel-filtration assembly for diesel engines. It captures dirt and solid contaminants before they reach precision fuel-injection components, helping maintain cleaner fuel delivery and protect the fuel system. Match the complete filter marking and filter-head configuration before ordering; do not assume LF19662 is interchangeable with FS19662.",
-      "vehicles": []
+      "description": "The Fleetguard Filter Assy. Kit is an engine-service filtration assembly intended to replace the matching unit in its specified filtration circuit. A correctly matched assembly helps maintain the designed filtration path and protect downstream components from contamination. The exact filter medium and fluid circuit are not confirmed by the references currently available for this record: Fleetguard/Tata material found for FS19662 describes a fuel-water separator, but does not establish that the recorded LF19662 reference is the same product. Verify the complete label, element and filter-head configuration before ordering; do not infer fuel-system fitment or interchangeability.",
+      "vehicles": [],
+      "applications": [
+        "Engine filtration assembly service replacement",
+        "Identification and application confirmation required before supply",
+        "Reference limitation: available Fleetguard/Tata catalogue material identifies FS19662 separately as a fuel-water separator; it does not verify LF19662 or establish interchangeability. Confirm the full product marking, element and head assembly before assigning a fluid circuit or vehicle fitment."
+      ]
     },
     {
       "id": "SVKS000002",
-      "description": "TVS Girling 10 mm Benjo Washer is a sealing washer used at a compatible banjo-bolt connection in a fluid line. It compresses against the mating faces to help seal the joint and reduce leakage. Check the inside diameter, outside diameter and thickness against the original washer before replacement.",
+      "description": "TVS Girling 10 mm Benjo (banjo) Washer is a sealing washer used at a compatible banjo-bolt connection in a fluid line. It compresses against the mating faces to help seal the joint and reduce leakage. Check the inside diameter, outside diameter and thickness against the original washer before replacement.",
       "vehicles": []
     },
     {
@@ -18,7 +23,7 @@
     },
     {
       "id": "SVKS000004",
-      "description": "TVS Girling 10 mm Spring Washer is a split spring washer used in a compatible bolted joint. Its spring profile maintains contact pressure beneath the fastener and can help resist loosening when this washer type is specified for the assembly. Confirm the size and locking arrangement required by the original joint.",
+      "description": "TVS Girling 10 mm Spring Washer is a split spring washer used in a compatible bolted joint. Its split profile provides a spring-bearing surface beneath the fastener in assemblies designed for this washer type. Confirm the size and specified locking arrangement against the original joint before replacement.",
       "vehicles": []
     },
     {
@@ -98,7 +103,7 @@
     },
     {
       "id": "SVKS000020",
-      "description": "TVS Girling 12 mm Benjo Washer is a sealing washer used at a compatible banjo-bolt connection in a fluid line. It compresses against the mating faces to help seal the joint and reduce leakage. Check the inside diameter, outside diameter and thickness against the original washer before replacement.",
+      "description": "TVS Girling 12 mm Benjo (banjo) Washer is a sealing washer used at a compatible banjo-bolt connection in a fluid line. It compresses against the mating faces to help seal the joint and reduce leakage. Check the inside diameter, outside diameter and thickness against the original washer before replacement.",
       "vehicles": []
     },
     {
@@ -197,7 +202,7 @@
     },
     {
       "id": "SVKS000039",
-      "description": "TVS Girling 14 mm Benjo Washer is a sealing washer used at a compatible banjo-bolt connection in a fluid line. It compresses against the mating faces to help seal the joint and reduce leakage. Check the inside diameter, outside diameter and thickness against the original washer before replacement.",
+      "description": "TVS Girling 14 mm Benjo (banjo) Washer is a sealing washer used at a compatible banjo-bolt connection in a fluid line. It compresses against the mating faces to help seal the joint and reduce leakage. Check the inside diameter, outside diameter and thickness against the original washer before replacement.",
       "vehicles": []
     },
     {
