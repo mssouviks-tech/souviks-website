@@ -915,6 +915,38 @@ class HTMLContractParser(html.parser.HTMLParser):
             )
 
 
+def vehicle_page_is_eligible(record: dict) -> bool:
+    """Match the public vehicle detail-page and sitemap publishing threshold."""
+    if (
+        not isinstance(record, dict)
+        or record.get("active") is False
+        or record.get("indexable") is False
+        or record.get("entity_type") == "compatibility_application"
+    ):
+        return False
+    try:
+        product_count = int(record.get("product_count") or len(record.get("products") or []))
+    except (TypeError, ValueError):
+        product_count = len(record.get("products") or [])
+    return product_count > 10
+
+
+def expected_vehicle_page_records(records: list[dict]) -> list[dict]:
+    """Require publishable models and keep any existing legacy detail pages in parity."""
+    selected = []
+    for record in records:
+        slug = text(record.get("slug"))
+        if not slug:
+            continue
+        has_existing_page = any(
+            (ROOT / language / "vehicles" / f"{slug}.html").is_file()
+            for language in LANGUAGES
+        )
+        if vehicle_page_is_eligible(record) or has_existing_page:
+            selected.append(record)
+    return selected
+
+
 def validate_generated_html_and_routes(records_by_kind, errors: list[str]) -> dict[str, Path]:
     expected_routes: dict[str, Path] = {}
     products_by_slug = {
@@ -922,7 +954,11 @@ def validate_generated_html_and_routes(records_by_kind, errors: list[str]) -> di
         for record in records_by_kind.get("products", [])
         if text(record.get("slug"))
     }
-    for kind, records in records_by_kind.items():
+    page_records_by_kind = dict(records_by_kind)
+    page_records_by_kind["vehicles"] = expected_vehicle_page_records(
+        records_by_kind.get("vehicles", [])
+    )
+    for kind, records in page_records_by_kind.items():
         for record in records:
             slug = text(record.get("slug"))
             if not slug:
@@ -962,7 +998,7 @@ def validate_generated_html_and_routes(records_by_kind, errors: list[str]) -> di
                 continue
             expected_slugs = {
                 text(record.get("slug"))
-                for record in records_by_kind[kind]
+                for record in page_records_by_kind[kind]
                 if text(record.get("slug"))
             }
             actual_slugs = {path.stem for path in directory.glob("*.html")}
@@ -1122,7 +1158,7 @@ def validate_generated_html_and_routes(records_by_kind, errors: list[str]) -> di
 
     # Full multilingual parity: each language must expose the same entity
     # product-set and the same indexability state for the same canonical slug.
-    for kind, records in records_by_kind.items():
+    for kind, records in page_records_by_kind.items():
         for record in records:
             slug = text(record.get("slug"))
             if not slug:
@@ -1130,6 +1166,9 @@ def validate_generated_html_and_routes(records_by_kind, errors: list[str]) -> di
             signatures = {}
             for language in LANGUAGES:
                 path = ROOT / language / kind / f"{slug}.html"
+                if not path.is_file():
+                    # Missing required routes were already recorded above.
+                    continue
                 raw = path.read_text(encoding="utf-8", errors="ignore")
                 ids = sorted(set(re.findall(r"""data-saved-product-id=["']([^"']+)["']""", raw, flags=re.I)))
                 signatures[language] = {
@@ -1531,7 +1570,7 @@ def validate_sitemaps(records_by_kind, errors: list[str]) -> None:
             BASE + public_route("vehicles", lang, text(v.get("slug")))
             for lang in LANGUAGES
             for v in records_by_kind["vehicles"]
-            if text(v.get("slug")) and len(v.get("products") or []) > 5
+            if text(v.get("slug")) and vehicle_page_is_eligible(v)
         },
     }
 
