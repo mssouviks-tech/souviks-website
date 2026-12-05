@@ -11,7 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
-from enrich_entities import build_entity_link_indexes, linked_entity_card  # noqa: E402
+from enrich_entities import (  # noqa: E402
+    build_entity_link_indexes,
+    linked_entity_card,
+    render_vehicle_compatibility_buttons,
+)
 
 LANGUAGES = ("en", "hi", "bn")
 PRODUCT_LABELS = {"en": "Products", "hi": "उत्पाद", "bn": "পণ্য"}
@@ -34,12 +38,14 @@ def validate_cross_entity_link_helpers() -> None:
         {"id": "inactive-category", "slug": "inactive-category", "name": "Hidden", "active": False},
     ]
     vehicles = [
-        {"id": "tata-signa", "slug": "tata-signa", "name": "Tata Signa", "model": "Tata Signa", "active": True},
-        {"id": "rare-model", "slug": "rare-model", "model": "Rare Model", "active": True},
+        {"id": "tata-signa", "slug": "tata-signa", "name": "Tata Signa", "model": "Tata Signa", "active": True, "indexable": True},
+        {"id": "rare-model", "slug": "rare-model", "model": "Rare Model", "active": True, "indexable": True},
+        {"id": "york-axle", "slug": "york-axle", "model": "York Axle", "active": True, "indexable": False, "entity_type": "compatibility_application"},
     ]
     catalogue = (
-        [{"active": True, "vehicles": ["Tata Signa"]} for _ in range(6)]
-        + [{"active": True, "vehicles": ["Rare Model"]} for _ in range(5)]
+        [{"active": True, "vehicles": ["Tata Signa"]} for _ in range(11)]
+        + [{"active": True, "vehicles": ["Rare Model"]} for _ in range(10)]
+        + [{"active": True, "vehicles": ["York Axle"]} for _ in range(12)]
     )
     indexes = build_entity_link_indexes(brands, categories, vehicles, catalogue)
 
@@ -79,7 +85,7 @@ def validate_cross_entity_link_helpers() -> None:
 
     vehicle_html = linked_entity_card(
         "Vehicle applications",
-        ["Tata Signa", "Rare Model", "Unknown Model"],
+        ["Tata Signa", "Rare Model", "York Axle", "Unknown Model"],
         "vehicle",
         "bn",
         indexes,
@@ -87,9 +93,21 @@ def validate_cross_entity_link_helpers() -> None:
     if 'href="/bn/vehicles/tata-signa"' not in vehicle_html:
         fail("verified vehicle labels must link to the localized vehicle page")
     if "href=\"/bn/vehicles/rare-model\"" in vehicle_html:
-        fail("noindex vehicle pages with five or fewer products must not be linked")
+        fail("vehicle pages with ten or fewer products must not be linked")
     if "Unknown Model" not in vehicle_html or "href=\"/bn/vehicles/Unknown-Model\"" in vehicle_html:
         fail("unresolved vehicle labels must remain plain text")
+
+    button_markup = render_vehicle_compatibility_buttons(
+        ["Tata Signa", "Rare Model", "York Axle"],
+        "en",
+        {"tata signa": vehicles[0]},
+    )
+    if 'href="/en/vehicles/tata-signa"' not in button_markup:
+        fail("vehicle compatibility chips must link eligible vehicle pages")
+    if '<span class="pdp-vehicle-button" data-vehicle-name="Rare Model">Rare Model</span>' not in button_markup:
+        fail("models with ten or fewer products must remain non-linking compatibility chips")
+    if '<span class="pdp-vehicle-button" data-vehicle-name="York Axle">York Axle</span>' not in button_markup:
+        fail("axle/application compatibility labels must remain non-linking chips")
 
 
 def validate_generated_vehicle_entity_links() -> None:
@@ -113,8 +131,14 @@ def validate_generated_vehicle_entity_links() -> None:
         for item in vehicles
         if item.get("active") is not False
         and str(item.get("slug") or "").strip()
-        and str(item.get("product_count") or 0).isdigit()
-        and int(item.get("product_count") or 0) <= 5
+        and (
+            item.get("indexable") is False
+            or item.get("entity_type") == "compatibility_application"
+            or (
+                str(item.get("product_count") or 0).isdigit()
+                and int(item.get("product_count") or 0) <= 10
+            )
+        )
     }
 
     checked = 0
@@ -179,7 +203,12 @@ def validate_generated_vehicle_entity_links() -> None:
         # and category pages. A noindex vehicle detail page must never be a target.
         vehicle_by_label = {}
         for item in vehicles:
-            if item.get("active") is False:
+            if (
+                item.get("active") is False
+                or item.get("indexable") is False
+                or item.get("entity_type") == "compatibility_application"
+                or int(item.get("product_count") or 0) <= 10
+            ):
                 continue
             model = str(item.get("model") or item.get("name") or "").strip()
             if model:
@@ -212,7 +241,13 @@ def validate_generated_vehicle_entity_links() -> None:
                         continue
                     target_slug = str(target.get("slug") or "").strip()
                     target_count = int(target.get("product_count") or 0)
-                    if target_slug and target_count > 5 and f'href="/{language}/vehicles/{target_slug}"' not in context:
+                    if (
+                        target_slug
+                        and target.get("indexable") is not False
+                        and target.get("entity_type") != "compatibility_application"
+                        and target_count > 10
+                        and f'href="/{language}/vehicles/{target_slug}"' not in context
+                    ):
                         fail(
                             f"{path.relative_to(ROOT)} is missing indexable vehicle link {target_slug}"
                         )
@@ -274,8 +309,23 @@ def main() -> None:
     if not re.search(r"flex-direction\s*:\s*column\s*;", gallery_rule.group(1), flags=re.I):
         fail("vehicle category galleries must stack vertically")
 
+    indexable_models = [
+        item for item in vehicles
+        if item.get("active") is not False
+        and item.get("indexable") is not False
+        and item.get("entity_type") != "compatibility_application"
+        and int(item.get("product_count") or 0) > 10
+        and str(item.get("slug") or "").strip()
+    ]
     checked = 0
     for language in LANGUAGES:
+        for item in indexable_models:
+            required_page = ROOT / language / "vehicles" / f'{item.get("slug")}.html'
+            if not required_page.is_file():
+                fail(
+                    f"{required_page.relative_to(ROOT)} is missing for a vehicle model "
+                    f"with {item.get('product_count')} active products"
+                )
         directory = ROOT / language / "vehicles"
         for path in sorted(directory.glob("*.html")):
             page = path.read_text(encoding="utf-8")

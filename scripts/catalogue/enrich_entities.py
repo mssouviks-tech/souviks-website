@@ -86,6 +86,31 @@ LABELS = {
 def clean(v):
     return str(v or "").strip()
 
+
+def normalize_vehicle_applications(catalogue):
+    """Split compound fitment labels and deduplicate vehicle values per SKU."""
+    changed = 0
+    for product in catalogue:
+        if not isinstance(product, dict):
+            continue
+        raw_values = product.get("vehicles") or []
+        if isinstance(raw_values, str):
+            raw_values = [raw_values]
+        if not isinstance(raw_values, list):
+            continue
+
+        normalized = []
+        for raw_value in raw_values:
+            for value in re.split(r";", clean(raw_value)):
+                label = clean(value)
+                if label and label not in normalized:
+                    normalized.append(label)
+
+        if normalized != raw_values:
+            product["vehicles"] = normalized
+            changed += 1
+    return changed
+
 def esc(v):
     return html.escape(clean(v), quote=True)
 
@@ -118,8 +143,26 @@ ENTITY_ROUTE_DIRECTORIES = {
 }
 
 
+def vehicle_product_count(record):
+    try:
+        return int(record.get("product_count") or len(record.get("products") or []))
+    except (TypeError, ValueError):
+        return len(record.get("products") or [])
+
+
+def is_indexable_vehicle_model(record):
+    return (
+        isinstance(record, dict)
+        and record.get("active") is not False
+        and record.get("indexable") is not False
+        and record.get("entity_type") != "compatibility_application"
+        and vehicle_product_count(record) > 10
+        and bool(clean(record.get("slug")))
+    )
+
+
 def build_entity_link_indexes(brands, categories, vehicles, catalogue=None):
-    """Build exact-match indexes from active, indexable entity master records."""
+    """Build exact-match indexes; vehicle links target only models with 11+ products."""
     indexes = {}
     records_by_kind = (
         ("brand", brands),
@@ -133,29 +176,38 @@ def build_entity_link_indexes(brands, categories, vehicles, catalogue=None):
             if not isinstance(record, dict) or record.get("active") is False:
                 continue
             entity_id = clean(record.get("id"))
-            if kind == "vehicle" and catalogue is not None:
-                # Vehicle pages with five or fewer matched products carry noindex.
-                # Do not create internal links to destinations that the site excludes from its sitemap.
-                model = clean(record.get("model") or record.get("name"))
-                matched = sum(
-                    1
-                    for product in catalogue
-                    if product.get("active") is not False
-                    and any(clean(value) in {entity_id, model} for value in (product.get("vehicles") or []))
-                )
-                if matched <= 5:
+            if kind == "vehicle":
+                if record.get("indexable") is False or record.get("entity_type") == "compatibility_application":
                     continue
+                if catalogue is not None:
+                    labels = {
+                        value.casefold()
+                        for value in (
+                            entity_id,
+                            record.get("name"),
+                            record.get("model"),
+                            *(record.get("aliases") or []),
+                        )
+                        if clean(value)
+                    }
+                    matched = sum(
+                        1
+                        for product in catalogue
+                        if product.get("active") is not False
+                        and any(clean(value).casefold() in labels for value in (product.get("vehicles") or []))
+                    )
+                    if matched <= 10:
+                        continue
             if entity_id:
                 by_id[entity_id] = record
-            for field in ("name", "model"):
-                label = clean(record.get(field))
+            labels = (record.get("name"), record.get("model"), *(record.get("aliases") or []))
+            for raw_label in labels:
+                label = clean(raw_label)
                 if label:
                     identity_key = entity_id or f"{kind}:{label.casefold()}"
                     by_label.setdefault(label.casefold(), {})[identity_key] = record
         indexes[kind] = {
             "by_id": by_id,
-            # Repeated name/model fields on one record are one match; labels shared
-            # by distinct active records remain ambiguous and are not linked.
             "by_label": {
                 label: next(iter(matches.values()))
                 for label, matches in by_label.items()
@@ -215,6 +267,92 @@ def linked_entity_card(card_label, values, entity_kind, language, entity_indexes
         f'<div class="entity-context-card"><span>{esc(card_label)}</span>'
         f'<strong>{value_html}</strong></div>'
     )
+
+
+def render_vehicle_compatibility_buttons(values, language, indexable_vehicles):
+    """Render compatibility as chips; only verified indexable models become links."""
+    rendered = []
+    seen = set()
+    for value in values or []:
+        label = clean(value)
+        key = label.casefold()
+        if not label or key in seen:
+            continue
+        seen.add(key)
+        target = indexable_vehicles.get(key)
+        escaped_label = esc(label)
+        data_label = html.escape(label, quote=True)
+        if target is not None:
+            href = f"/{language}/vehicles/{clean(target.get('slug'))}"
+            rendered.append(
+                f'<a class="pdp-vehicle-button" data-vehicle-name="{data_label}" '
+                f'href="{esc(href)}" aria-label="View {escaped_label} parts">{escaped_label}</a>'
+            )
+        else:
+            rendered.append(
+                f'<span class="pdp-vehicle-button" data-vehicle-name="{data_label}">{escaped_label}</span>'
+            )
+    return "".join(rendered) or (
+        '<span class="pdp-vehicle-empty">Confirm vehicle application before ordering.</span>'
+    )
+
+
+def sync_product_compatibility_buttons(catalogue, vehicles):
+    """Replace PDP vehicle cards with compact compatibility chips and valid model links."""
+    indexable_vehicles = {}
+    for record in vehicles:
+        if not is_indexable_vehicle_model(record):
+            continue
+        for raw_label in (record.get("model"), record.get("name"), *(record.get("aliases") or [])):
+            label = clean(raw_label)
+            if label:
+                indexable_vehicles[label.casefold()] = record
+
+    products_by_id = {
+        clean(product.get("id")): product
+        for product in catalogue
+        if isinstance(product, dict) and clean(product.get("id")) and product.get("active") is not False
+    }
+    grid_pattern = re.compile(
+        r'(<div\b(?=[^>]*class=["\'][^"\']*\bpdp-vehicle-grid\b[^"\']*["\'])[^>]*>)'
+        r'.*?(</div>\s*</section>)',
+        flags=re.I | re.S,
+    )
+    changed = 0
+    for language in LANGUAGES:
+        directory = ROOT / language / "products"
+        if not directory.is_dir():
+            continue
+        for path in directory.glob("*.html"):
+            page = path.read_text(encoding="utf-8")
+            data_match = re.search(
+                r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
+                page,
+                flags=re.S,
+            )
+            if not data_match:
+                continue
+            try:
+                embedded = json.loads(data_match.group(1))
+            except json.JSONDecodeError:
+                continue
+            product = products_by_id.get(clean(embedded.get("id")))
+            if product is None:
+                continue
+            markup = render_vehicle_compatibility_buttons(
+                product.get("vehicles") or [],
+                language,
+                indexable_vehicles,
+            )
+            updated, replacements = grid_pattern.subn(
+                lambda match: match.group(1) + markup + match.group(2),
+                page,
+                count=1,
+            )
+            if replacements and updated != page:
+                path.write_text(updated, encoding="utf-8")
+                changed += 1
+    print(f"Rendered compatibility buttons in {changed} product pages.")
 
 
 def entity_product_galleries(kind, item, products, lang):
@@ -675,9 +813,23 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
             item["seo"]["description"] = item["description"]
         elif kind == "vehicle":
             name = clean(item.get("model") or item.get("name"))
-            products = [p for p in catalogue if p.get("active") is not False and any(clean(v) in {item_id, name} for v in (p.get("vehicles") or []))]
+            labels = {
+                value.casefold()
+                for value in (item_id, name, *(item.get("aliases") or []))
+                if clean(value)
+            }
+            products = [
+                p for p in catalogue
+                if p.get("active") is not False
+                and any(clean(v).casefold() in labels for v in (p.get("vehicles") or []))
+            ]
             prefix = name.split()[0] if name else ""
-            manufacturer_map = {"Tata": "Tata Motors", "Ashok": "Ashok Leyland", "Eicher": "Eicher", "Mahindra": "Mahindra", "Universal": "Multi-brand / Universal", "Tractors": "Multiple manufacturers"}
+            manufacturer_map = {
+                "Tata": "Tata Motors", "Ashok": "Ashok Leyland", "Eicher": "Eicher",
+                "Mahindra": "Mahindra", "Universal": "Multi-brand / Universal",
+                "Tractors": "Multiple manufacturers", "Bharat": "BharatBenz",
+                "Volvo": "Volvo", "Scania": "Scania", "Man": "MAN",
+            }
             item.setdefault("manufacturer", {})
             item["manufacturer"]["name"] = manufacturer_map.get(prefix, prefix)
             item["product_count"] = len(products)
@@ -739,10 +891,15 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                 # coverage grows. Update both directions so a previously noindex
                 # page does not remain noindex after it becomes eligible for sitemap.
                 robots_pattern = r'(<meta\s+name=["\']robots["\']\s+content=["\'])[^"\']*(["\'])'
+                page_eligible = (
+                    item.get("indexable") is not False
+                    and item.get("entity_type") != "compatibility_application"
+                    and len(products) > 10
+                )
                 robots_value = (
-                    "noindex,follow,max-image-preview:large"
-                    if len(products) <= 5
-                    else "index,follow,max-image-preview:large"
+                    "index,follow,max-image-preview:large"
+                    if page_eligible
+                    else "noindex,follow,max-image-preview:large"
                 )
                 page = re.sub(
                     robots_pattern,
@@ -1133,7 +1290,27 @@ def enrich_about():
         path.write_text(page, encoding="utf-8")
 
 def main():
-    catalogue = json.loads((ROOT / "assets/data/catalogue-index.json").read_text(encoding="utf-8"))
+    catalogue_path = ROOT / "assets/data/catalogue-index.json"
+    catalogue = json.loads(catalogue_path.read_text(encoding="utf-8"))
+    overrides_path = ROOT / "assets/data/vehicle-compatibility-overrides-2026-12-05.json"
+    if overrides_path.is_file():
+        manifest = json.loads(overrides_path.read_text(encoding="utf-8"))
+        overrides = manifest.get("product_vehicle_overrides") if isinstance(manifest, dict) else None
+        if not isinstance(manifest, dict) or manifest.get("schema_version") != 1 or not isinstance(overrides, dict):
+            raise ValueError("Vehicle compatibility override manifest has an unsupported schema.")
+        by_id = {clean(product.get("id")): product for product in catalogue if clean(product.get("id"))}
+        missing = sorted(set(overrides) - set(by_id))
+        if missing:
+            raise ValueError("Vehicle compatibility overrides reference missing SKUs: " + ", ".join(missing))
+        for product_id, values in overrides.items():
+            if not isinstance(values, list) or any(not clean(value) for value in values):
+                raise ValueError(f"{product_id}: vehicle compatibility override must be a list of non-empty labels.")
+            by_id[product_id]["vehicles"] = list(dict.fromkeys(clean(value) for value in values))
+
+    normalized_fitments = normalize_vehicle_applications(catalogue)
+    catalogue_path.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if normalized_fitments:
+        print(f"Vehicle fitments normalized: {normalized_fitments} products.")
     brands = json.loads((ROOT / "assets/data/brands.json").read_text(encoding="utf-8"))
     categories = json.loads((ROOT / "assets/data/categories.json").read_text(encoding="utf-8"))
     vehicles = json.loads((ROOT / "assets/data/vehicles.json").read_text(encoding="utf-8"))
@@ -1142,6 +1319,7 @@ def main():
     enrich_entity_pages("category", categories, catalogue, entity_indexes)
     sync_category_listing_pages(categories)
     enrich_entity_pages("vehicle", vehicles, catalogue, entity_indexes)
+    sync_product_compatibility_buttons(catalogue, vehicles)
     (ROOT / "assets/data/brands.json").write_text(json.dumps(brands, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (ROOT / "assets/data/categories.json").write_text(json.dumps(categories, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (ROOT / "assets/data/vehicles.json").write_text(json.dumps(vehicles, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

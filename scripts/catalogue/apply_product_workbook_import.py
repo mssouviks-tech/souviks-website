@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import functools
 import gzip
 import json
 import re
@@ -22,6 +23,36 @@ def normal(value: object) -> str:
     value = unicodedata.normalize("NFKD", str(value or ""))
     value = "".join(ch for ch in value if not unicodedata.combining(ch))
     return re.sub(r"[^A-Z0-9]", "", value.upper())
+
+
+@functools.lru_cache(maxsize=1)
+def registered_vehicle_aliases() -> dict[str, str]:
+    """Return active vehicle-master aliases mapped to canonical display labels.
+
+    Supplier fitment text is not automatically a vehicle-directory mapping.
+    Only exact normalized aliases in vehicles.json may populate product.vehicles;
+    unsupported source labels remain in applications and technical metadata.
+    """
+    path = ROOT / "assets" / "data" / "vehicles.json"
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot load authoritative vehicle master {path}: {exc}") from exc
+    if not isinstance(rows, list):
+        raise ValueError("assets/data/vehicles.json must contain a JSON array")
+
+    aliases: dict[str, str] = {}
+    for row in rows:
+        if not isinstance(row, dict) or row.get("active") is False:
+            continue
+        canonical = str(row.get("model") or row.get("name") or row.get("id") or "").strip()
+        if not canonical:
+            continue
+        for alias in (row.get("id"), row.get("name"), row.get("model"), *(row.get("aliases") or [])):
+            key = normal(alias)
+            if key:
+                aliases[key] = canonical
+    return aliases
 
 
 def unique_values(values: list[object]) -> list[str]:
@@ -42,11 +73,16 @@ def split_mpn(value: object) -> list[str]:
 
 def split_vehicles(value: object) -> list[str]:
     values = [part.strip() for part in str(value or "").split(",") if part.strip()]
-    return [
-        value
-        for value in values
-        if value.upper() not in {"UNIVERSAL", "—", "-", "N/A"}
-    ]
+    aliases = registered_vehicle_aliases()
+    # Directory mappings must resolve to the active vehicle master. More
+    # specific or supplier-only fitment labels remain in applications and
+    # supplier_technical_details instead of creating unsupported vehicle pages.
+    return unique_values([
+        aliases[normal(part)]
+        for part in values
+        if part.upper() not in {"UNIVERSAL", "—", "-", "N/A"}
+        and normal(part) in aliases
+    ])
 
 
 def split_applications(value: object) -> list[str]:
@@ -411,18 +447,16 @@ def apply_import(rows: list[dict], products: list[dict]) -> dict:
             stats["description_updates"] += 1
 
         source_vehicles = split_vehicles(row.get("vehicles"))
-        if source_vehicles:
-            current_vehicles = [
-                value
-                for value in (product.get("vehicles") or [])
-                if normal(value) != "UNIVERSAL"
-            ]
-            updated_vehicles = unique_values(
-                [*current_vehicles, *source_vehicles]
-            )
-            if updated_vehicles != product.get("vehicles"):
-                product["vehicles"] = updated_vehicles
-                stats["vehicle_updates"] += 1
+        current_vehicle_values = product.get("vehicles") or []
+        if not isinstance(current_vehicle_values, list):
+            current_vehicle_values = [current_vehicle_values]
+        current_vehicles = split_vehicles(
+            ",".join(str(value) for value in current_vehicle_values)
+        )
+        updated_vehicles = unique_values([*current_vehicles, *source_vehicles])
+        if updated_vehicles != product.get("vehicles"):
+            product["vehicles"] = updated_vehicles
+            stats["vehicle_updates"] += 1
 
         source_applications = split_applications(row.get("applications"))
         if source_applications:

@@ -1410,8 +1410,8 @@
     "cutout": "/assets/images/vehicles/EICHER_PRO_SERIES/transparent-cutout.png",
     "hero": "/assets/images/vehicles/EICHER_PRO_SERIES/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 56 active spare parts for Eicher Pro Series, a Eicher application. Current catalogue coverage includes Suspension & Steering, Filters, Air System, Electricals, Bearings and more and common replacement areas such as Air Repair Kit, Bracket, Spring Leaf Side Washer, Oil Filter, Clutch Release Bearing and more; listed brands include JMP, UnoMinda, Texspin, Harish, Bosch.",
-    "short_description": "Eicher Pro Series: 56 active parts mapped across Suspension & Steering, Filters, Air System, Electricals and more.",
+    "description": "Souviks lists 58 active spare parts for Eicher Pro Series, a Eicher application. Current catalogue coverage includes Suspension & Steering, Filters, Air System, Electricals, Bearings and more and common replacement areas such as Air Repair Kit, Bracket, Spring Leaf Side Washer, Oil Filter, Clutch Release Bearing and more; listed brands include JMP, UnoMinda, Texspin, Harish, Bosch.",
+    "short_description": "Eicher Pro Series: 58 active parts mapped across Suspension & Steering, Filters, Air System, Electricals and more.",
     "categories": [
       {
         "id": "air-system",
@@ -1451,6 +1451,10 @@
       }
     ],
     "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      },
       {
         "id": "bosch",
         "name": "Bosch"
@@ -1582,14 +1586,16 @@
       "SVKS001053",
       "SVKS001057",
       "SVKS001146",
-      "SVKS001147"
+      "SVKS001147",
+      "SVKS002685",
+      "SVKS002734"
     ],
-    "product_count": 56,
+    "product_count": 58,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Eicher Pro Series Parts | Souviks",
-      "description": "Souviks lists 56 active spare parts for Eicher Pro Series, a Eicher application. Current catalogue coverage includes Suspension & Steering, Filters, Air System, Electricals, Bearings and more and common replacement areas such as Air Repair Kit, Bracket, Spring Leaf Side Washer, Oil Filter, Clutch Release Bearing and more; listed brands include JMP, UnoMinda, Texspin, Harish, Bosch.",
+      "description": "Souviks lists 58 active spare parts for Eicher Pro Series, a Eicher application. Current catalogue coverage includes Suspension & Steering, Filters, Air System, Electricals, Bearings and more and common replacement areas such as Air Repair Kit, Bracket, Spring Leaf Side Washer, Oil Filter, Clutch Release Bearing and more; listed brands include JMP, UnoMinda, Texspin, Harish, Bosch.",
       "keywords": [
         "Eicher Pro Series",
         "commercial vehicle spare parts",
@@ -2472,12 +2478,16 @@
     "cutout": "/assets/images/vehicles/TATA_407/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_407/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 28 active spare parts for Tata 407, a Tata Motors application. Current catalogue coverage includes Bearings, Suspension & Steering, Electricals, Fasteners & Hardware, Clutch Parts and more and common replacement areas such as Center Bearing, Washer, Center Bolt, Light Holder, Cross Joint and more; listed brands include Texspin, Harish, GS, Tata Genuine Parts, Bosch.",
-    "short_description": "Tata 407: 28 active parts mapped across Bearings, Suspension & Steering, Electricals, Fasteners & Hardware and more.",
+    "description": "Souviks lists 30 active spare parts for Tata 407, a Tata Motors application. Current catalogue coverage includes Bearings, Suspension & Steering, Electricals, Fasteners & Hardware, Clutch Parts and more and common replacement areas such as Center Bearing, Washer, Center Bolt, Light Holder, Cross Joint and more; listed brands include Texspin, Harish, GS, Tata Genuine Parts, Bosch.",
+    "short_description": "Tata 407: 30 active parts mapped across Bearings, Suspension & Steering, Electricals, Fasteners & Hardware and more.",
     "categories": [
       {
         "id": "bearings",
         "name": "Bearings"
+      },
+      {
+        "id": "brakes",
+        "name": "Brakes"
       },
       {
         "id": "clutch-parts",
@@ -2505,6 +2515,10 @@
       }
     ],
     "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      },
       {
         "id": "bapi",
         "name": "Bapi"
@@ -2588,14 +2602,16 @@
       "SVKS001057",
       "SVKS001058",
       "SVKS001060",
-      "SVKS001101"
+      "SVKS001101",
+      "SVKS002672",
+      "SVKS002717"
     ],
-    "product_count": 28,
+    "product_count": 30,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Tata 407 Parts | Souviks",
-      "description": "Souviks lists 28 active spare parts for Tata 407, a Tata Motors application. Current catalogue coverage includes Bearings, Suspension & Steering, Electricals, Fasteners & Hardware, Clutch Parts and more and common replacement areas such as Center Bearing, Washer, Center Bolt, Light Holder, Cross Joint and more; listed brands include Texspin, Harish, GS, Tata Genuine Parts, Bosch.",
+      "description": "Souviks lists 30 active spare parts for Tata 407, a Tata Motors application. Current catalogue coverage includes Bearings, Suspension & Steering, Electricals, Fasteners & Hardware, Clutch Parts and more and common replacement areas such as Center Bearing, Washer, Center Bolt, Light Holder, Cross Joint and more; listed brands include Texspin, Harish, GS, Tata Genuine Parts, Bosch.",
       "keywords": [
         "Tata 407",
         "commercial vehicle spare parts",
@@ -2630,8 +2646,8 @@
     "cutout": "/assets/images/vehicles/TATA_709/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_709/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 39 active spare parts for Tata 709, a Tata Motors application. Current catalogue coverage includes Electricals, Suspension & Steering, Bearings, Fasteners & Hardware, Engine Components and more and common replacement areas such as Head Light, Taper Roller Bearing, Timing Belt, Washer, Center Bolt and more; listed brands include Texspin, NeoLite, Harish, GS, KFL.",
-    "short_description": "Tata 709: 39 active parts mapped across Electricals, Suspension & Steering, Bearings, Fasteners & Hardware and more.",
+    "description": "Souviks lists 41 active spare parts for Tata 709, a Tata Motors application. Current catalogue coverage includes Electricals, Suspension & Steering, Bearings, Fasteners & Hardware, Engine Components and more and common replacement areas such as Head Light, Taper Roller Bearing, Timing Belt, Washer, Brake Lining and more; listed brands include Texspin, NeoLite, Harish, ASK, GS.",
+    "short_description": "Tata 709: 41 active parts mapped across Electricals, Suspension & Steering, Bearings, Fasteners & Hardware and more.",
     "categories": [
       {
         "id": "air-system",
@@ -2793,14 +2809,16 @@
       "SVKS001112",
       "SVKS001116",
       "SVKS001119",
-      "SVKS001143"
+      "SVKS001143",
+      "SVKS002674",
+      "SVKS002719"
     ],
-    "product_count": 39,
+    "product_count": 41,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Tata 709 Parts | Souviks",
-      "description": "Souviks lists 39 active spare parts for Tata 709, a Tata Motors application. Current catalogue coverage includes Electricals, Suspension & Steering, Bearings, Fasteners & Hardware, Engine Components and more and common replacement areas such as Head Light, Taper Roller Bearing, Timing Belt, Washer, Center Bolt and more; listed brands include Texspin, NeoLite, Harish, GS, KFL.",
+      "description": "Souviks lists 41 active spare parts for Tata 709, a Tata Motors application. Current catalogue coverage includes Electricals, Suspension & Steering, Bearings, Fasteners & Hardware, Engine Components and more and common replacement areas such as Head Light, Taper Roller Bearing, Timing Belt, Washer, Brake Lining and more; listed brands include Texspin, NeoLite, Harish, ASK, GS.",
       "keywords": [
         "Tata 709",
         "commercial vehicle spare parts",
@@ -3933,8 +3951,8 @@
     "cutout": "/assets/images/vehicles/TATA_PRIMA/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_PRIMA/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 55 active spare parts for Tata Prima, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Fasteners & Hardware, Brakes, Clutch Parts, Air System and more and common replacement areas such as Shackle Plate, Hanger, Washer, Suspension Bush, Air Spring and more; listed brands include JMP, Harish, Texspin, KFL, JAI.",
-    "short_description": "Tata Prima: 55 active parts mapped across Suspension & Steering, Fasteners & Hardware, Brakes, Clutch Parts and more.",
+    "description": "Souviks lists 57 active spare parts for Tata Prima, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Brakes, Fasteners & Hardware, Clutch Parts, Air System and more and common replacement areas such as Shackle Plate, Hanger, Washer, Brake Lining, Suspension Bush and more; listed brands include JMP, Harish, ASK, Texspin, KFL.",
+    "short_description": "Tata Prima: 57 active parts mapped across Suspension & Steering, Brakes, Fasteners & Hardware, Clutch Parts and more.",
     "categories": [
       {
         "id": "air-system",
@@ -4120,14 +4138,16 @@
       "SVKS001161",
       "SVKS001162",
       "SVKS001163",
-      "SVKS001164"
+      "SVKS001164",
+      "SVKS002669",
+      "SVKS002714"
     ],
-    "product_count": 55,
+    "product_count": 57,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Tata Prima Parts | Souviks",
-      "description": "Souviks lists 55 active spare parts for Tata Prima, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Fasteners & Hardware, Brakes, Clutch Parts, Air System and more and common replacement areas such as Shackle Plate, Hanger, Washer, Suspension Bush, Air Spring and more; listed brands include JMP, Harish, Texspin, KFL, JAI.",
+      "description": "Souviks lists 57 active spare parts for Tata Prima, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Brakes, Fasteners & Hardware, Clutch Parts, Air System and more and common replacement areas such as Shackle Plate, Hanger, Washer, Brake Lining, Suspension Bush and more; listed brands include JMP, Harish, ASK, Texspin, KFL.",
       "keywords": [
         "Tata Prima",
         "commercial vehicle spare parts",
@@ -4558,12 +4578,16 @@
     "cutout": "/assets/images/vehicles/ASHOK_LEYLAND_ECOMET/transparent-cutout.png",
     "hero": "/assets/images/vehicles/ASHOK_LEYLAND_ECOMET/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 25 active spare parts for Ashok Leyland Ecomet, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Filters, Electricals, Bearings, Clutch Parts and more and common replacement areas such as Bracket, Leaf Spring, Fuel Filter, Head Light, Center Bearing and more; listed brands include Leyparts, JMP, Texspin, Toyo, Fleetguard.",
-    "short_description": "Ashok Leyland Ecomet: 25 active parts mapped across Suspension & Steering, Filters, Electricals, Bearings and more.",
+    "description": "Souviks lists 47 active spare parts for Ashok Leyland Ecomet, a Ashok Leyland application. Current catalogue coverage includes Brakes, Suspension & Steering, Filters, Electricals, Bearings and more and common replacement areas such as Brake Lining, Bracket, Leaf Spring, Fuel Filter, Head Light and more; listed brands include ASK, Leyparts, JMP, Texspin, Toyo.",
+    "short_description": "Ashok Leyland Ecomet: 47 active parts mapped across Brakes, Suspension & Steering, Filters, Electricals and more.",
     "categories": [
       {
         "id": "bearings",
         "name": "Bearings"
+      },
+      {
+        "id": "brakes",
+        "name": "Brakes"
       },
       {
         "id": "clutch-parts",
@@ -4587,6 +4611,10 @@
       }
     ],
     "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      },
       {
         "id": "fleetguard",
         "name": "Fleetguard"
@@ -4655,14 +4683,36 @@
       "SVKS001132",
       "SVKS001135",
       "SVKS001171",
-      "SVKS001174"
+      "SVKS001174",
+      "SVKS002677",
+      "SVKS002678",
+      "SVKS002679",
+      "SVKS002680",
+      "SVKS002681",
+      "SVKS002682",
+      "SVKS002684",
+      "SVKS002707",
+      "SVKS002708",
+      "SVKS002709",
+      "SVKS002710",
+      "SVKS002724",
+      "SVKS002726",
+      "SVKS002727",
+      "SVKS002728",
+      "SVKS002729",
+      "SVKS002730",
+      "SVKS002733",
+      "SVKS002754",
+      "SVKS002755",
+      "SVKS002756",
+      "SVKS002757"
     ],
-    "product_count": 25,
+    "product_count": 47,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Ashok Leyland Ecomet Parts | Souviks",
-      "description": "Souviks lists 25 active spare parts for Ashok Leyland Ecomet, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Filters, Electricals, Bearings, Clutch Parts and more and common replacement areas such as Bracket, Leaf Spring, Fuel Filter, Head Light, Center Bearing and more; listed brands include Leyparts, JMP, Texspin, Toyo, Fleetguard.",
+      "description": "Souviks lists 47 active spare parts for Ashok Leyland Ecomet, a Ashok Leyland application. Current catalogue coverage includes Brakes, Suspension & Steering, Filters, Electricals, Bearings and more and common replacement areas such as Brake Lining, Bracket, Leaf Spring, Fuel Filter, Head Light and more; listed brands include ASK, Leyparts, JMP, Texspin, Toyo.",
       "keywords": [
         "Ashok Leyland Ecomet",
         "commercial vehicle spare parts",
@@ -5106,8 +5156,8 @@
     "cutout": "/assets/images/vehicles/ASHOK_LEYLAND_U_TRUCK/transparent-cutout.png",
     "hero": "/assets/images/vehicles/ASHOK_LEYLAND_U_TRUCK/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 31 active spare parts for Ashok Leyland U-Truck, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Electricals, Brakes, Filters, Bearings and more and common replacement areas such as Slip Yoke, Shackle Plate, Leaf Spring, Air Spring, Stub Shaft and more; listed brands include JMP, RKI, Toyo, TVS Girling, Nirmal.",
-    "short_description": "Ashok Leyland U-Truck: 31 active parts mapped across Suspension & Steering, Electricals, Brakes, Filters and more.",
+    "description": "Souviks lists 33 active spare parts for Ashok Leyland U-Truck, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Brakes, Electricals, Filters, Bearings and more and common replacement areas such as Slip Yoke, Shackle Plate, Leaf Spring, Air Spring, Stub Shaft and more; listed brands include JMP, RKI, Toyo, TVS Girling, Nirmal.",
+    "short_description": "Ashok Leyland U-Truck: 33 active parts mapped across Suspension & Steering, Brakes, Electricals, Filters and more.",
     "categories": [
       {
         "id": "air-system",
@@ -5142,6 +5192,10 @@
       {
         "id": "alok",
         "name": "Alok"
+      },
+      {
+        "id": "ask",
+        "name": "ASK"
       },
       {
         "id": "jmp",
@@ -5237,14 +5291,16 @@
       "SVKS001124",
       "SVKS001132",
       "SVKS001135",
-      "SVKS001145"
+      "SVKS001145",
+      "SVKS002692",
+      "SVKS002740"
     ],
-    "product_count": 31,
+    "product_count": 33,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Ashok Leyland U-Truck Parts | Souviks",
-      "description": "Souviks lists 31 active spare parts for Ashok Leyland U-Truck, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Electricals, Brakes, Filters, Bearings and more and common replacement areas such as Slip Yoke, Shackle Plate, Leaf Spring, Air Spring, Stub Shaft and more; listed brands include JMP, RKI, Toyo, TVS Girling, Nirmal.",
+      "description": "Souviks lists 33 active spare parts for Ashok Leyland U-Truck, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Brakes, Electricals, Filters, Bearings and more and common replacement areas such as Slip Yoke, Shackle Plate, Leaf Spring, Air Spring, Stub Shaft and more; listed brands include JMP, RKI, Toyo, TVS Girling, Nirmal.",
       "keywords": [
         "Ashok Leyland U-Truck",
         "commercial vehicle spare parts",
@@ -5254,7 +5310,11 @@
     },
     "schema": {},
     "created_at": "2026-10-04T18:42:43.242044",
-    "updated_at": "2026-10-04T18:42:43.242044"
+    "updated_at": "2026-10-04T18:42:43.242044",
+    "aliases": [
+      "Ashok Leyland U truck",
+      "Ashok Leyland U Truck"
+    ]
   },
   {
     "id": "ashok-leyland-captain",
@@ -5635,5 +5695,1920 @@
     "schema": {},
     "created_at": "2026-10-04T18:42:43.242044",
     "updated_at": "2026-10-04T18:42:43.242044"
+  },
+  {
+    "id": "tata-608",
+    "slug": "tata-608",
+    "manufacturer": {
+      "id": "",
+      "name": "Tata Motors",
+      "logo": ""
+    },
+    "model": "Tata 608",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Tata 608, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Tata 608: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002673",
+      "SVKS002718"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Tata 608, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "tata-909",
+    "slug": "tata-909",
+    "manufacturer": {
+      "id": "",
+      "name": "Tata Motors",
+      "logo": ""
+    },
+    "model": "Tata 909",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Tata 909, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Tata 909: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002675",
+      "SVKS002720"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Tata 909, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "tata-1618",
+    "slug": "tata-1618",
+    "manufacturer": {
+      "id": "",
+      "name": "Tata Motors",
+      "logo": ""
+    },
+    "model": "Tata 1618",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Tata 1618, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Tata 1618: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002676",
+      "SVKS002723"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Tata 1618, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "ashok-leyland-stag",
+    "slug": "ashok-leyland-stag",
+    "manufacturer": {
+      "id": "",
+      "name": "Ashok Leyland",
+      "logo": ""
+    },
+    "model": "Ashok Leyland Stag",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Ashok Leyland Stag, a Ashok Leyland application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Ashok Leyland Stag: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002683",
+      "SVKS002732"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Ashok Leyland Stag, a Ashok Leyland application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "bharat-benz-1613",
+    "slug": "bharat-benz-1613",
+    "manufacturer": {
+      "id": "",
+      "name": "BharatBenz",
+      "logo": ""
+    },
+    "model": "Bharat Benz 1613",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Bharat Benz 1613, a BharatBenz application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Bharat Benz 1613: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002685",
+      "SVKS002734"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Bharat Benz 1613, a BharatBenz application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "bharat-benz-2123",
+    "slug": "bharat-benz-2123",
+    "manufacturer": {
+      "id": "",
+      "name": "BharatBenz",
+      "logo": ""
+    },
+    "model": "Bharat Benz 2123",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Bharat Benz 2123, a BharatBenz application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Bharat Benz 2123: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002685",
+      "SVKS002734"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Bharat Benz 2123, a BharatBenz application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "bharat-benz-2523",
+    "slug": "bharat-benz-2523",
+    "manufacturer": {
+      "id": "",
+      "name": "BharatBenz",
+      "logo": ""
+    },
+    "model": "Bharat Benz 2523",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Bharat Benz 2523, a BharatBenz application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Bharat Benz 2523: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002685",
+      "SVKS002734"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Bharat Benz 2523, a BharatBenz application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "mahindra-navistar",
+    "slug": "mahindra-navistar",
+    "manufacturer": {
+      "id": "",
+      "name": "Mahindra",
+      "logo": ""
+    },
+    "model": "Mahindra Navistar",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Mahindra Navistar, a Mahindra application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Mahindra Navistar: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002685",
+      "SVKS002734"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Mahindra Navistar, a Mahindra application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "bharat-benz-2523c",
+    "slug": "bharat-benz-2523c",
+    "manufacturer": {
+      "id": "",
+      "name": "BharatBenz",
+      "logo": ""
+    },
+    "model": "Bharat Benz 2523C",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 0 active spare parts for Bharat Benz 2523C, a BharatBenz application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —.",
+    "short_description": "Bharat Benz 2523C: 0 active parts mapped across —.",
+    "categories": [],
+    "brands": [],
+    "featured_products": [],
+    "products": [],
+    "product_count": 0,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 0 active spare parts for Bharat Benz 2523C, a BharatBenz application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "bharat-benz-2528c",
+    "slug": "bharat-benz-2528c",
+    "manufacturer": {
+      "id": "",
+      "name": "BharatBenz",
+      "logo": ""
+    },
+    "model": "Bharat Benz 2528C",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 0 active spare parts for Bharat Benz 2528C, a BharatBenz application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —.",
+    "short_description": "Bharat Benz 2528C: 0 active parts mapped across —.",
+    "categories": [],
+    "brands": [],
+    "featured_products": [],
+    "products": [],
+    "product_count": 0,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 0 active spare parts for Bharat Benz 2528C, a BharatBenz application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "bharat-benz-3123",
+    "slug": "bharat-benz-3123",
+    "manufacturer": {
+      "id": "",
+      "name": "BharatBenz",
+      "logo": ""
+    },
+    "model": "Bharat Benz 3123",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 0 active spare parts for Bharat Benz 3123, a BharatBenz application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —.",
+    "short_description": "Bharat Benz 3123: 0 active parts mapped across —.",
+    "categories": [],
+    "brands": [],
+    "featured_products": [],
+    "products": [],
+    "product_count": 0,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 0 active spare parts for Bharat Benz 3123, a BharatBenz application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "bharat-benz-3128c",
+    "slug": "bharat-benz-3128c",
+    "manufacturer": {
+      "id": "",
+      "name": "BharatBenz",
+      "logo": ""
+    },
+    "model": "Bharat Benz 3128C",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 0 active spare parts for Bharat Benz 3128C, a BharatBenz application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —.",
+    "short_description": "Bharat Benz 3128C: 0 active parts mapped across —.",
+    "categories": [],
+    "brands": [],
+    "featured_products": [],
+    "products": [],
+    "product_count": 0,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 0 active spare parts for Bharat Benz 3128C, a BharatBenz application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "bharat-benz-3523",
+    "slug": "bharat-benz-3523",
+    "manufacturer": {
+      "id": "",
+      "name": "BharatBenz",
+      "logo": ""
+    },
+    "model": "Bharat Benz 3523",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 0 active spare parts for Bharat Benz 3523, a BharatBenz application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —.",
+    "short_description": "Bharat Benz 3523: 0 active parts mapped across —.",
+    "categories": [],
+    "brands": [],
+    "featured_products": [],
+    "products": [],
+    "product_count": 0,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 0 active spare parts for Bharat Benz 3523, a BharatBenz application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "bharat-benz-3532c",
+    "slug": "bharat-benz-3532c",
+    "manufacturer": {
+      "id": "",
+      "name": "BharatBenz",
+      "logo": ""
+    },
+    "model": "Bharat Benz 3532C",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 0 active spare parts for Bharat Benz 3532C, a BharatBenz application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —.",
+    "short_description": "Bharat Benz 3532C: 0 active parts mapped across —.",
+    "categories": [],
+    "brands": [],
+    "featured_products": [],
+    "products": [],
+    "product_count": 0,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 0 active spare parts for Bharat Benz 3532C, a BharatBenz application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "tata-1510",
+    "slug": "tata-1510",
+    "manufacturer": {
+      "id": "",
+      "name": "Tata Motors",
+      "logo": ""
+    },
+    "model": "Tata 1510",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Tata 1510, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Tata 1510: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002711",
+      "SVKS002758"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Tata 1510, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "tata-1612",
+    "slug": "tata-1612",
+    "manufacturer": {
+      "id": "",
+      "name": "Tata Motors",
+      "logo": ""
+    },
+    "model": "Tata 1612",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Tata 1612, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Tata 1612: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002711",
+      "SVKS002758"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Tata 1612, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "tata-2515",
+    "slug": "tata-2515",
+    "manufacturer": {
+      "id": "",
+      "name": "Tata Motors",
+      "logo": ""
+    },
+    "model": "Tata 2515",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Tata 2515, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Tata 2515: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002711",
+      "SVKS002758"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Tata 2515, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "tata-3516",
+    "slug": "tata-3516",
+    "manufacturer": {
+      "id": "",
+      "name": "Tata Motors",
+      "logo": ""
+    },
+    "model": "Tata 3516",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Tata 3516, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Tata 3516: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002711",
+      "SVKS002758"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Tata 3516, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "tata-4018",
+    "slug": "tata-4018",
+    "manufacturer": {
+      "id": "",
+      "name": "Tata Motors",
+      "logo": ""
+    },
+    "model": "Tata 4018",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Tata 4018, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Tata 4018: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002711",
+      "SVKS002758"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Tata 4018, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "eicher-jumbo-2016",
+    "slug": "eicher-jumbo-2016",
+    "manufacturer": {
+      "id": "",
+      "name": "Eicher",
+      "logo": ""
+    },
+    "model": "Eicher Jumbo 2016",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Eicher Jumbo 2016, a Eicher application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Eicher Jumbo 2016: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002711",
+      "SVKS002758"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Eicher Jumbo 2016, a Eicher application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "tata-1210d",
+    "slug": "tata-1210d",
+    "manufacturer": {
+      "id": "",
+      "name": "Tata Motors",
+      "logo": ""
+    },
+    "model": "Tata 1210D",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 0 active spare parts for Tata 1210D, a Tata Motors application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —.",
+    "short_description": "Tata 1210D: 0 active parts mapped across —.",
+    "categories": [],
+    "brands": [],
+    "featured_products": [],
+    "products": [],
+    "product_count": 0,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 0 active spare parts for Tata 1210D, a Tata Motors application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "tata-807",
+    "slug": "tata-807",
+    "manufacturer": {
+      "id": "",
+      "name": "Tata Motors",
+      "logo": ""
+    },
+    "model": "Tata 807",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 0 active spare parts for Tata 807, a Tata Motors application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —.",
+    "short_description": "Tata 807: 0 active parts mapped across —.",
+    "categories": [],
+    "brands": [],
+    "featured_products": [],
+    "products": [],
+    "product_count": 0,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 0 active spare parts for Tata 807, a Tata Motors application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "3118",
+    "slug": "3118",
+    "manufacturer": {
+      "id": "",
+      "name": "3118",
+      "logo": ""
+    },
+    "model": "3118",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 1 active spare parts for 3118, a 3118 application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "3118: 1 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002676"
+    ],
+    "product_count": 1,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 1 active spare parts for 3118, a 3118 application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "3718",
+    "slug": "3718",
+    "manufacturer": {
+      "id": "",
+      "name": "3718",
+      "logo": ""
+    },
+    "model": "3718",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 1 active spare parts for 3718, a 3718 application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "3718: 1 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002676"
+    ],
+    "product_count": 1,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 1 active spare parts for 3718, a 3718 application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "4329",
+    "slug": "4329",
+    "manufacturer": {
+      "id": "",
+      "name": "4329",
+      "logo": ""
+    },
+    "model": "4329",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Commercial Vehicle",
+    "entity_type": "vehicle_model",
+    "indexable": true,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 1 active spare parts for 4329, a 4329 application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "4329: 1 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002676"
+    ],
+    "product_count": 1,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 1 active spare parts for 4329, a 4329 application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "tata-wtp",
+    "slug": "tata-wtp",
+    "manufacturer": {
+      "id": "",
+      "name": "Tata Motors",
+      "logo": ""
+    },
+    "model": "Tata WTP",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 4 active spare parts for Tata WTP, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Tata WTP: 4 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002670",
+      "SVKS002671",
+      "SVKS002715",
+      "SVKS002716"
+    ],
+    "product_count": 4,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 4 active spare parts for Tata WTP, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "amw",
+    "slug": "amw",
+    "manufacturer": {
+      "id": "",
+      "name": "AMW",
+      "logo": ""
+    },
+    "model": "AMW",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 4 active spare parts for AMW, a AMW application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "AMW: 4 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002688",
+      "SVKS002689",
+      "SVKS002735",
+      "SVKS002736"
+    ],
+    "product_count": 4,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 4 active spare parts for AMW, a AMW application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "york-axle",
+    "slug": "york-axle",
+    "manufacturer": {
+      "id": "",
+      "name": "York",
+      "logo": ""
+    },
+    "model": "York Axle",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 4 active spare parts for York Axle, a York application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "York Axle: 4 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002690",
+      "SVKS002705",
+      "SVKS002737",
+      "SVKS002752"
+    ],
+    "product_count": 4,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 4 active spare parts for York Axle, a York application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "fuwa-axle",
+    "slug": "fuwa-axle",
+    "manufacturer": {
+      "id": "",
+      "name": "Fuwa",
+      "logo": ""
+    },
+    "model": "Fuwa Axle",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Fuwa Axle, a Fuwa application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Fuwa Axle: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002691",
+      "SVKS002738"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Fuwa Axle, a Fuwa application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "jost-axle",
+    "slug": "jost-axle",
+    "manufacturer": {
+      "id": "",
+      "name": "Jost",
+      "logo": ""
+    },
+    "model": "Jost Axle",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 0 active spare parts for Jost Axle, a Jost application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —.",
+    "short_description": "Jost Axle: 0 active parts mapped across —.",
+    "categories": [],
+    "brands": [],
+    "featured_products": [],
+    "products": [],
+    "product_count": 0,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 0 active spare parts for Jost Axle, a Jost application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "volvo-bl-19938",
+    "slug": "volvo-bl-19938",
+    "manufacturer": {
+      "id": "",
+      "name": "Volvo",
+      "logo": ""
+    },
+    "model": "Volvo BL 19938",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Volvo BL 19938, a Volvo application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Volvo BL 19938: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002693",
+      "SVKS002741"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Volvo BL 19938, a Volvo application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "volvo-bl-19090",
+    "slug": "volvo-bl-19090",
+    "manufacturer": {
+      "id": "",
+      "name": "Volvo",
+      "logo": ""
+    },
+    "model": "Volvo BL 19090",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Volvo BL 19090, a Volvo application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Volvo BL 19090: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002694",
+      "SVKS002742"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Volvo BL 19090, a Volvo application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "volvo-bl-19939",
+    "slug": "volvo-bl-19939",
+    "manufacturer": {
+      "id": "",
+      "name": "Volvo",
+      "logo": ""
+    },
+    "model": "Volvo BL 19939",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Volvo BL 19939, a Volvo application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Volvo BL 19939: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002695",
+      "SVKS002743"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Volvo BL 19939, a Volvo application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "volvo-bl-19071",
+    "slug": "volvo-bl-19071",
+    "manufacturer": {
+      "id": "",
+      "name": "Volvo",
+      "logo": ""
+    },
+    "model": "Volvo BL 19071",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Volvo BL 19071, a Volvo application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Volvo BL 19071: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002696",
+      "SVKS002744"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Volvo BL 19071, a Volvo application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "scania-bl-19932",
+    "slug": "scania-bl-19932",
+    "manufacturer": {
+      "id": "",
+      "name": "Scania",
+      "logo": ""
+    },
+    "model": "Scania BL 19932",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Scania BL 19932, a Scania application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Scania BL 19932: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002697",
+      "SVKS002745"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Scania BL 19932, a Scania application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "scania-bl-19933",
+    "slug": "scania-bl-19933",
+    "manufacturer": {
+      "id": "",
+      "name": "Scania",
+      "logo": ""
+    },
+    "model": "Scania BL 19933",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Scania BL 19933, a Scania application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Scania BL 19933: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002698",
+      "SVKS002746"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Scania BL 19933, a Scania application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "scania",
+    "slug": "scania",
+    "manufacturer": {
+      "id": "",
+      "name": "Scania",
+      "logo": ""
+    },
+    "model": "Scania",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 0 active spare parts for Scania, a Scania application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —.",
+    "short_description": "Scania: 0 active parts mapped across —.",
+    "categories": [],
+    "brands": [],
+    "featured_products": [],
+    "products": [],
+    "product_count": 0,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 0 active spare parts for Scania, a Scania application. Current catalogue coverage includes — and common replacement areas such as —; listed brands include —."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "man-19496",
+    "slug": "man-19496",
+    "manufacturer": {
+      "id": "",
+      "name": "MAN",
+      "logo": ""
+    },
+    "model": "Man 19496",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Man 19496, a MAN application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Man 19496: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002700",
+      "SVKS002747"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Man 19496, a MAN application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "man-19488",
+    "slug": "man-19488",
+    "manufacturer": {
+      "id": "",
+      "name": "MAN",
+      "logo": ""
+    },
+    "model": "Man 19488",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 2 active spare parts for Man 19488, a MAN application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Man 19488: 2 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002701",
+      "SVKS002748"
+    ],
+    "product_count": 2,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 2 active spare parts for Man 19488, a MAN application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
+  },
+  {
+    "id": "tata-bs6",
+    "slug": "tata-bs6",
+    "manufacturer": {
+      "id": "",
+      "name": "Tata Motors",
+      "logo": ""
+    },
+    "model": "Tata BS6",
+    "variant": "",
+    "generation": "",
+    "year_from": "",
+    "year_to": "",
+    "fuel_type": "",
+    "vehicle_type": "Compatibility application",
+    "entity_type": "compatibility_application",
+    "indexable": false,
+    "image": "",
+    "image_dimensions": [],
+    "cutout": "",
+    "hero": "",
+    "banner": "",
+    "description": "Souviks lists 4 active spare parts for Tata BS6, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Tata BS6: 4 active parts mapped across Brakes.",
+    "categories": [
+      {
+        "id": "brakes",
+        "name": "Brakes"
+      }
+    ],
+    "brands": [
+      {
+        "id": "ask",
+        "name": "ASK"
+      }
+    ],
+    "featured_products": [],
+    "products": [
+      "SVKS002703",
+      "SVKS002704",
+      "SVKS002750",
+      "SVKS002751"
+    ],
+    "product_count": 4,
+    "featured": false,
+    "active": true,
+    "seo": {
+      "description": "Souviks lists 4 active spare parts for Tata BS6, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+    },
+    "schema": {},
+    "created_at": "2026-12-05",
+    "updated_at": "2026-12-05"
   }
 ]

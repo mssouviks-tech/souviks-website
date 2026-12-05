@@ -93,7 +93,7 @@ def main():
     }
     vehicle_ids_by_name = {}
     for key, row in vehicles_by_id.items():
-        for name in (row.get("name"), row.get("model")):
+        for name in (row.get("name"), row.get("model"), *(row.get("aliases") or [])):
             if text(name):
                 vehicle_ids_by_name[text(name).casefold()] = key
 
