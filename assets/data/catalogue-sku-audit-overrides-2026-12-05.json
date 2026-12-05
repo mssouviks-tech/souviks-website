@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_on": "2026-12-05",
-  "scope": "SVKS000051-SVKS000100",
-  "source": "assets/data/catalogue-index.json",
+  "generated_on": "2026-12-06",
+  "scope": "SVKS000051-SVKS000150",
+  "source": "Sequential catalogue audit batches 51–100 and 101–150; evidence-backed buyer copy, fitment and taxonomy only. Commercial, tariff, GST, manufacturer-reference, stock and activation fields are protected.",
   "records": [
     {
       "id": "SVKS000051",
@@ -618,6 +618,768 @@
         ],
         "vehicles": []
       }
+    },
+    {
+      "id": "SVKS000101",
+      "fields": {
+        "description": "Tata Genuine Parts cylinder head cover assembly closes the top of the cylinder head and protects the rocker-arm and valve-train area from dust and debris while helping contain engine oil. Select the BS 2/3/4 version only after matching the engine family and cover revision.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Engine Top Cover System",
+          "Valve Train Protection",
+          "Tata Motors ACE EX2 / Euro II export catalogue, VC 55372220000R, exact reference 278801150104: complete cylinder-head-cover assembly for ACE EX2 through August 2015. Verify engine family, emissions norm and cover revision before widening the application. Source: https://www.tatamotors.co.id/old/wp-content/uploads/2017/03/ACE-EX-2.pdf"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "engine-valve-components",
+        "subcategory_name": "Engine Valve Components",
+        "subcategory": "Engine Valve Components"
+      }
+    },
+    {
+      "id": "SVKS000102",
+      "fields": {
+        "description": "The Tata Genuine Parts cylinder-head-cover gasket seals the joint between the cylinder-head cover and the cylinder head, helping prevent engine-oil seepage around the valve-train area. Match the BS 2/3/4 specification, gasket profile and cover revision to the engine before installation.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Engine Sealing System",
+          "Cylinder Head Cover Assembly",
+          "Tata ACE EX2 export catalogue lists exact reference 278801155304 as the cylinder-head-cover gasket. Boodmo exact-reference listing also shows ACE, ACE Gold, ACE HT, ACE Magic and ACE XL 0.7 L engine variants across BS II/III/IV. Sources: https://www.tatamotors.co.id/old/wp-content/uploads/2017/03/ACE-EX-2.pdf ; https://boodmo.com/catalog/part-gasket_cyl_head_cover_bs2_3_4-58376631/"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "gasket",
+        "subcategory_name": "Gasket",
+        "subcategory": "Gasket"
+      }
+    },
+    {
+      "id": "SVKS000103",
+      "fields": {
+        "description": "The Tata Genuine Parts engine-overhaul seal sub-kit is a service kit of sealing components used during an engine rebuild or overhaul. It helps renew sealing points disturbed during dismantling; confirm the kit contents and engine variant against the package or supplier list before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Engine Overhaul",
+          "Engine Rebuild",
+          "Tata e-Dukaan lists exact reference 278801990103 as “SUB KIT-SEAL ENG.OVERHAUL”; that listing does not identify a chassis or vehicle model. No vehicle-specific application is asserted. Source: https://newui.edukaan.tatamotors/spare-parts/engine/eng-gasket-tata"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "gasket",
+        "subcategory_name": "Gasket",
+        "subcategory": "Gasket"
+      }
+    },
+    {
+      "id": "SVKS000104",
+      "fields": {
+        "description": "The Tata Genuine Parts air-filter element removes dust and airborne particles from intake air before it reaches the engine, helping protect cylinders and intake components from abrasive contamination. Match the element shape, sealing face and engine air-cleaner housing to the vehicle variant before supply.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Engine Air Intake Filtration",
+          "Air Cleaner Assembly",
+          "Bosch CV Filters catalogue lists exact OE reference 278809130114 for Ace Magic 0.7, Ace 0.7D and Ace BS IV 0.8. Conflicting 1109/1210/1312 tags have been removed. Source: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pdf_49/cv_filters.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000105",
+      "fields": {
+        "description": "The Tata Genuine Parts crankshaft rear oil seal closes the rear crankshaft opening in the crankcase, retaining engine oil around the rotating shaft and helping keep dust out of the engine. Match the seal size and crankcase seat to the specific engine and emissions variant.",
+        "vehicles": [
+          "Tata Magic"
+        ],
+        "applications": [
+          "Engine Crankcase Sealing",
+          "Crankshaft Rear Seal",
+          "Tata Motors MAGIC 7S 275 CNG BS-IV catalogue, VC 55233320000R, Group 00 Engine, exact reference 279001107802: rear crankshaft oil seal BS 1/2/3/4/6. This confirms that configuration only. Source: https://pssao.com/catlog/tm/ace.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000106",
+      "fields": {
+        "description": "The Tata Genuine Parts crankshaft gear transfers rotation from the crankshaft into the engine gear train. Correct tooth form, bore, hub profile and engine version are essential for proper engagement; compare the removed gear and engine code before ordering.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Engine Crankshaft Drive",
+          "Engine Gear Train",
+          "Tata ACE EX2 export catalogue lists exact reference 279005110107 as a sintered crankshaft gear. Tata Super Ace Euro-II DLE catalogue also lists the same reference in the 475 IDI TCIC engine. Verify engine code and tooth profile. Sources: https://www.tatamotors.co.id/old/wp-content/uploads/2017/03/ACE-EX-2.pdf ; https://tatamotors.co.id/old/wp-content/uploads/2017/03/SUPER-ACE-DLE.pdf"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "engine-timing-gear",
+        "subcategory_name": "Engine Timing Gear",
+        "subcategory": "Engine Timing Gear"
+      }
+    },
+    {
+      "id": "SVKS000107",
+      "fields": {
+        "description": "The Tata Genuine Parts oil-filter assembly cleans circulating engine oil by capturing solid contaminants before the oil returns to the engine's lubricated components. Match the filter housing, sealing face and engine application to the original unit before replacement.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Engine Lubrication Filtration",
+          "Oil Filter Housing",
+          "Nitol Motors e-Dukan identifies exact Tata reference 279018130107 as “OIL FILTER ASSY ACE/EX2”; former 1109/1210/1312 tags removed. Confirm housing, thread and seal face. Source: https://www.nitoltata-edukan.com/"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000108",
+      "fields": {
+        "description": "The Tata Genuine Parts front brake disc provides the rotating friction surface that the brake pads clamp to slow the wheel. This ventilated disc is specified for selected Super Ace, Ace Venture and Intra variants; confirm diameter, thickness, hub offset and mounting pattern before installation.",
+        "vehicles": [
+          "Tata Intra"
+        ],
+        "applications": [
+          "Front Disc Brake System",
+          "Wheel-End Braking Assembly",
+          "Setco Auto Systems exact reference 281842103701 / SBDR-2705 lists Super Ace, Ace Venture and Intra V10/V20. The controlled Tata Intra tag is limited to V10/V20. Source: https://setcoauto.com/product/brake-disc/"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000109",
+      "fields": {
+        "description": "The Tata Genuine Parts front hub supports the wheel at the axle end and provides the machined seating surfaces for wheel-end bearings and related hardware. Confirm bearing seats, hub offset, stud pattern and brake interface against the vehicle's front axle before fitting.",
+        "vehicles": [
+          "Tata Magic"
+        ],
+        "applications": [
+          "Front Axle Assembly",
+          "Wheel-End Hub and Bearing System",
+          "Tata MAGIC 7S 275 CNG BS-IV parts catalogue, VC 55233320000R, Group 33, exact reference 282933103702: front hub BS 2/3/4. Source: https://pssao.com/catlog/tm/ace.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000110",
+      "fields": {
+        "description": "The TVS Girling rotor is a brake-disc component that provides a rotating friction surface for compatible caliper brake systems. The current part-number reference conflicts with the Tata Ace tag, so the rotor's stamped code, diameter, thickness and offset must be matched before confirming any vehicle application.",
+        "vehicles": [],
+        "applications": [
+          "Front Disc Brake System",
+          "Wheel-End Braking Assembly",
+          "TVS Girling exact-code index assigns 29390067 to Ciaz/Dzire/Ritz/Swift and lists 29390069 for Tata Ace/Magic. The Tata Ace tag is removed until stamped code and dimensions are checked. Source: https://ashvinautoparts.com/tvs-girling/"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-disc",
+        "subcategory_name": "Brake Disc",
+        "subcategory": "Brake Disc"
+      }
+    },
+    {
+      "id": "SVKS000111",
+      "fields": {
+        "description": "The Tata Genuine Parts ventilated front brake disc supplies the friction surface for the front caliper and uses internal ventilation passages to help dissipate heat during repeated braking. Match the 17 mm thickness, disc diameter, hub offset and mounting holes to the axle specification.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Front Disc Brake System",
+          "Ventilated Brake Disc",
+          "Setco catalogue exact reference 282942103701 / SBDR-2704 lists Tata ACE/MAGIC; Tata Magic 7S CNG parts catalogue also identifies a 17 mm ventilated disc. Sources: https://setcoauto.com/product/brake-disc/ ; https://pssao.com/catlog/tm/ace.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000112",
+      "fields": {
+        "description": "The Tata Genuine Parts left-hand cabin door-latch assembly secures the door in its closed position and releases it when the handle linkage is operated. Match the latch handedness, striker position and door mechanism to the cab before replacement.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Cabin Door Locking System",
+          "Door Handle and Latch Linkage",
+          "Tata ACE EX2 export catalogue, Body Group 60, exact reference 282972300119: LEFT-HAND door latch; RH counterpart is 282972300120. Source: https://www.tatamotors.co.id/old/wp-content/uploads/2017/03/ACE-EX-2.pdf"
+        ],
+        "category_id": "fasteners-hardware",
+        "category_name": "Fasteners & Hardware",
+        "category": "Fasteners & Hardware",
+        "subcategory_id": "door-latch",
+        "subcategory_name": "Door Latch",
+        "subcategory": "Door Latch"
+      }
+    },
+    {
+      "id": "SVKS000113",
+      "fields": {
+        "description": "The Tata Genuine Parts major differential-case kit is used when rebuilding the differential in a driven axle. It restores the internal gear support and torque-distribution assembly; confirm the axle family, case design, final-drive ratio and chassis code before ordering.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Rear Differential Assembly",
+          "Differential and Final-Drive Overhaul",
+          "Tata Ace/Ace HT Group 35 catalogue exact reference 285035300109 lists the major differential-case kit for specified Salisbury rear axles; Tata Magic source also lists the exact kit for specified chassis. Confirm axle family and ratio. Sources: https://www.scribd.com/document/656106804/ACE-HT ; https://www.scribd.com/document/655235579/Magic"
+        ],
+        "category_id": "suspension-steering",
+        "category_name": "Suspension & Steering",
+        "category": "Suspension & Steering",
+        "subcategory_id": "differential-kit",
+        "subcategory_name": "Differential Kit",
+        "subcategory": "Differential Kit"
+      }
+    },
+    {
+      "id": "SVKS000114",
+      "fields": {
+        "description": "The Tata Genuine Parts gearbox top-cover assembly closes the upper opening of the manual transmission and carries the gear-selector and shift-control mechanism. Correct fitment depends on the gearbox family and selector-shaft arrangement, not vehicle model name alone.",
+        "vehicles": [
+          "Tata Magic"
+        ],
+        "applications": [
+          "Manual Transmission System",
+          "Gear Selector Assembly",
+          "Tata ACE MAGIC 275 IDI NA BS2 parts catalogue, VC 55231520000R, exact reference 285126700112: GB65 top-cover assembly for the specified gearbox. Former 1109/1210/1312 tags removed. Sources: https://www.scribd.com/document/816409121/Ace-magic ; https://edukaan.cv.tatamotors/spare-parts/gear-parts/gb-65"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "gear-top-cover",
+        "subcategory_name": "Gear Top Cover",
+        "subcategory": "Gear Top Cover"
+      }
+    },
+    {
+      "id": "SVKS000115",
+      "fields": {
+        "description": "The Tata Genuine Parts 1st/2nd-speed synchronizer kit helps equalise the speed of transmission components before the selected gear engages, supporting smoother shifting and reducing gear clash. Match the gearbox family, synchronizer sleeve and kit contents to the original assembly.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Manual Transmission Overhaul",
+          "1st/2nd-Speed Gear Synchronizer",
+          "Tata ACE/ACE HT Diesel BS-IV parts catalogue, chassis 445057, exact reference 285126200115: 1/2-speed synchronizer kit for the specified gearbox. Source: https://www.scribd.com/document/512677113/TATA-ACE-TATA-ACE-HT-DIESEL-BS-IV"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "engine-bushes-synchronizers",
+        "subcategory_name": "Engine Bushes & Synchronizers",
+        "subcategory": "Engine Bushes & Synchronizers"
+      }
+    },
+    {
+      "id": "SVKS000116",
+      "fields": {
+        "description": "The Tata Genuine Parts 3rd/4th-speed synchronizer kit helps match rotational speed before gear engagement, supporting smoother shifting in the specified gearbox. Verify the selector, sleeve, hub and gearbox code against the original assembly before ordering.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Manual Transmission Overhaul",
+          "3rd/4th-Speed Gear Synchronizer",
+          "Tata ACE/ACE HT Diesel BS-IV parts catalogue, chassis 445057, exact reference 285126200116: 3/4-speed synchronizer kit for the specified gearbox. Source: https://www.scribd.com/document/512677113/TATA-ACE-TATA-ACE-HT-DIESEL-BS-IV"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "engine-bushes-synchronizers",
+        "subcategory_name": "Engine Bushes & Synchronizers",
+        "subcategory": "Engine Bushes & Synchronizers"
+      }
+    },
+    {
+      "id": "SVKS000117",
+      "fields": {
+        "description": "The Tata Genuine Parts main-shaft oil seal retains gearbox lubricant where the transmission main shaft passes through the housing. Its listed 38 × 48 × 8 mm size must match the shaft, housing bore and gearbox family to prevent oil leakage after installation.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Gearbox Sealing System",
+          "Transmission Main-Shaft Seal",
+          "Tata Super Ace Euro-II DLE Group 26 catalogue lists exact reference 285126207803 as the 38×48×8 mm main-shaft oil seal; ACE HT Diesel BS-IV catalogue also lists the exact reference. Sources: https://tatamotors.co.id/old/wp-content/uploads/2017/03/SUPER-ACE-DLE.pdf ; https://www.scribd.com/document/512677113/TATA-ACE-TATA-ACE-HT-DIESEL-BS-IV"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000118",
+      "fields": {
+        "description": "The Tata Genuine Parts gearbox top-cover assembly forms the upper housing of the manual transmission and supports the gear-selector mechanism. Confirm the transmission code, mounting pattern and selector-shaft arrangement against the original cover before ordering; the current model mapping is not independently verified.",
+        "vehicles": [],
+        "applications": [
+          "Manual Transmission System",
+          "Gear Selector Assembly",
+          "The available independent schedule confirms exact reference 285126700124 as an “ASSY. TOP COVER” but provides no model or gearbox application. Existing 1109/1210/1312 tags removed pending exact Tata gearbox evidence. Source: https://oswalstorage1.blob.core.windows.net/univomrimg21/JaipurGreaterPDF/PDF/NitTender_jmc07dcgarrage_Tender_13881.pdf"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "gear-top-cover",
+        "subcategory_name": "Gear Top Cover",
+        "subcategory": "Gear Top Cover"
+      }
+    },
+    {
+      "id": "SVKS000119",
+      "fields": {
+        "description": "The TVS Girling clutch master-cylinder assembly converts clutch-pedal movement into hydraulic pressure and sends it through the clutch circuit to operate the release mechanism. Match the bore, hose connection, mounting points and clutch-system specification to the 2515/3515 application.",
+        "vehicles": [
+          "Tata LPT"
+        ],
+        "applications": [
+          "Hydraulic Clutch System",
+          "Clutch Master-Cylinder Actuation",
+          "Brakes India Updated List effective 1-Nov-2025, exact BI reference 29068117 / CMC assembly 29066705: Tata 2515/3515 HCV applications. The Tata LPT family tag is limited to matching 2515/3515 chassis and hydraulic dimensions. Source: https://www.scribd.com/document/940942382/Brakes-India-Updated-List-w-e-f-1-1-2025"
+        ],
+        "category_id": "clutch-parts",
+        "category_name": "Clutch Parts",
+        "category": "Clutch Parts",
+        "subcategory_id": "clutch-master-cylinder",
+        "subcategory_name": "Clutch Master Cylinder",
+        "subcategory": "Clutch Master Cylinder"
+      }
+    },
+    {
+      "id": "SVKS000120",
+      "fields": {
+        "description": "The TVS Girling pad kit provides friction material for a compatible disc-brake caliper, converting wheel motion into heat when the pads clamp the rotor. The exact code is cross-referenced outside the Tata range, so verify the pad outline and caliper before supply.",
+        "vehicles": [],
+        "applications": [
+          "Disc Brake System",
+          "Caliper Brake Assembly",
+          "TVS Girling exact code 29932512 is cross-referenced for Mahindra Maxximo Pickup rather than Tata Ace; no Tata Ace tag retained. Source: https://ashvinautoparts.com/tvs-girling/"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-pad",
+        "subcategory_name": "Brake Pad",
+        "subcategory": "Brake Pad"
+      }
+    },
+    {
+      "id": "SVKS000121",
+      "fields": {
+        "description": "The TVS Girling pad kit provides the friction surfaces used by a compatible front disc-brake caliper to slow the wheel. Confirm the pad outline, thickness, caliper variant and wear-sensor provision against the original kit before ordering.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Front Disc Brake System",
+          "Caliper Brake Assembly",
+          "TVS Girling exact code 29932629 is listed for TML ACE / ACE MAGIC. Match the caliper and pad outline. Source: https://ashvinautoparts.com/tvs-girling/"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-pad",
+        "subcategory_name": "Brake Pad",
+        "subcategory": "Brake Pad"
+      }
+    },
+    {
+      "id": "SVKS000122",
+      "fields": {
+        "description": "The TVS Girling pad kit supplies the friction material fitted inside a compatible disc-brake caliper. It helps convert wheel motion into heat during braking; verify the Intra V30 caliper, pad profile and dimensions before replacement.",
+        "vehicles": [
+          "Tata Intra"
+        ],
+        "applications": [
+          "Front Disc Brake System",
+          "Caliper Brake Assembly",
+          "TVS Girling exact code 29933025 is listed for Bolero/Sumo/207DI and Tata Intra V30, not Tata Ace. Tata Intra tag limited to V30. Source: https://ashvinautoparts.com/tvs-girling/"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-pad",
+        "subcategory_name": "Brake Pad",
+        "subcategory": "Brake Pad"
+      }
+    },
+    {
+      "id": "SVKS000123",
+      "fields": {
+        "description": "The TVS Girling lined-shoe kit is intended for a compatible drum-brake assembly, where the friction lining contacts the rotating brake drum to slow the vehicle. Confirm shoe arc, width, anchor points and stamped part code before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Hydraulic Drum Brake System",
+          "Rear Brake Shoe Assembly",
+          "TVS Girling exact code 29937393 has a cross-reference conflict with a Maruti Esteem lined-shoe kit; Tata Ace tag removed until physical code and shoe profile are reconciled. Source: https://ashvinautoparts.com/tvs-girling/"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-lining",
+        "subcategory_name": "Brake Lining",
+        "subcategory": "Brake Lining"
+      }
+    },
+    {
+      "id": "SVKS000124",
+      "fields": {
+        "description": "TVS Girling ECO FLO DOT 3 brake fluid transmits hydraulic pressure through a compatible brake circuit to operate the wheel brakes. Use only where the vehicle manufacturer specifies DOT 3 fluid, and follow the recommended replacement interval and fluid-handling procedure.",
+        "vehicles": [],
+        "applications": [
+          "Hydraulic Brake Systems",
+          "Hydraulic Clutch Systems",
+          "Use only where the vehicle manufacturer specifies DOT 3 brake fluid. The Universal tag is removed because no all-makes specification is attached to this product record."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000125",
+      "fields": {
+        "description": "TVS Girling steering fluid is a service fluid for compatible hydraulic power-steering systems, where it transfers hydraulic force and lubricates pump, valve and steering-gear components. Confirm the required fluid specification and viscosity from the vehicle maker before topping up or replacing.",
+        "vehicles": [],
+        "applications": [
+          "Hydraulic Power Steering System",
+          "Steering Fluid Maintenance",
+          "The Universal tag is removed because no all-makes fluid specification is recorded. Use only where the vehicle manufacturer specifies this fluid; do not substitute it for ATF or another hydraulic fluid without a matching specification."
+        ],
+        "category_id": "lubricants",
+        "category_name": "Lubricants",
+        "category": "Lubricants",
+        "subcategory_id": "steering-fluid",
+        "subcategory_name": "Steering Fluid",
+        "subcategory": "Steering Fluid"
+      }
+    },
+    {
+      "id": "SVKS000126",
+      "fields": {
+        "description": "The Harish  mm spring-leaf side washer provides a spacing and bearing surface at the side of a leaf-spring assembly. The catalogue lists  mm thickness; confirm whether the nominal size denotes bore or outside diameter, and match the washer profile and spring-pack clearance before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Leaf Spring Assembly",
+          "Spring-Pack Side Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Verify ID/OD, thickness, profile, material and spring-pack gap; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000127",
+      "fields": {
+        "description": "The Harish  mm spring-leaf side washer provides a spacing and bearing surface at the side of a leaf-spring assembly. The catalogue lists  mm thickness; confirm whether the nominal size denotes bore or outside diameter, and match the washer profile and spring-pack clearance before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Leaf Spring Assembly",
+          "Spring-Pack Side Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Verify ID/OD, thickness, profile, material and spring-pack gap; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000128",
+      "fields": {
+        "description": "The Harish  mm spring-leaf side washer provides a spacing and bearing surface at the side of a leaf-spring assembly. The catalogue lists  mm thickness; confirm whether the nominal size denotes bore or outside diameter, and match the washer profile and spring-pack clearance before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Leaf Spring Assembly",
+          "Spring-Pack Side Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Verify ID/OD, thickness, profile, material and spring-pack gap; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000129",
+      "fields": {
+        "description": "The Harish  mm spring-leaf side washer provides a spacing and bearing surface at the side of a leaf-spring assembly. The catalogue lists  mm thickness; confirm whether the nominal size denotes bore or outside diameter, and match the washer profile and spring-pack clearance before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Leaf Spring Assembly",
+          "Spring-Pack Side Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Verify ID/OD, thickness, profile, material and spring-pack gap; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000130",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000131",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000132",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000133",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000134",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000135",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000136",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000137",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000138",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000139",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000140",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000141",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000142",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000143",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000144",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000145",
+      "fields": {
+        "description": "The Tata Genuine Parts concentric slave-cylinder assembly combines the hydraulic clutch slave cylinder and clutch-release bearing in one unit. It converts hydraulic pressure into release movement at the clutch; verify gearbox, mounting pattern and hydraulic connection before fitting.",
+        "vehicles": [],
+        "applications": [
+          "Hydraulic Clutch System",
+          "Clutch Release Mechanism",
+          "Tata Genuine Parts exact reference 554629100109 is listed as a Concentric Slave Cylinder Assembly BS6. The source confirms component type and BS6 classification but does not identify a specific Intra chassis/gearbox; the Intra tag is removed pending VIN/eCATS confirmation."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000146",
+      "fields": {
+        "description": "The Tata Genuine Parts clutch master cylinder with hose converts clutch-pedal movement into hydraulic pressure and carries it through the connected hose to the clutch actuator. Match bore, hose length, port fittings and mounting points to the vehicle's BS6 clutch system.",
+        "vehicles": [],
+        "applications": [
+          "Hydraulic Clutch System",
+          "Clutch Master-Cylinder Actuation",
+          "Tata Genuine Parts exact reference 554629100110 is listed as a Clutch Master Cylinder with Hose BS6. The source confirms the component and BS6 classification but not a specific Intra chassis/gearbox; the Intra tag is removed pending VIN/eCATS confirmation."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000147",
+      "fields": {
+        "description": "The Tata Genuine Parts engine timing belt synchronizes crankshaft and camshaft rotation so the valve train operates in the correct sequence with piston movement. Match belt profile, tooth count, width and routing to the Magic Mantra engine variant; do not substitute an accessory-drive belt.",
+        "vehicles": [
+          "Tata Magic"
+        ],
+        "applications": [
+          "Engine Timing System",
+          "Scheduled Timing-Belt Replacement",
+          "Tata Magic Mantra 800 cc BS4 parts catalogue, VC 55375720000R, exact reference 571005116302: timing belt for the specified Magic Mantra powertrain. This does not establish all Ace/Magic engines. Source: https://www.scribd.com/document/514058700/Tata-Magic-Mantra-Catloge"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "timing-belt",
+        "subcategory_name": "Timing Belt",
+        "subcategory": "Timing Belt"
+      }
+    },
+    {
+      "id": "SVKS000148",
+      "fields": {
+        "description": "The Tata Genuine Parts spin-on oil filter removes contaminants from circulating engine oil before it returns to bearings and other lubricated engine components. Match filter thread, gasket diameter, canister height and engine variant before replacement.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Engine Lubrication Filtration",
+          "Spin-On Oil Filter",
+          "Uno Minda NPD Catalogue June 2024, exact Tata OE reference 571018130104: OF4241SP for Tata Ace DCOR/DECOR; Magic tag removed. Source: https://unomindakart.com/catalog/open/26/NPD%20Catalogue%20-%20FY%202024.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000149",
+      "fields": {
+        "description": "The Tata Genuine Parts water-pump assembly circulates coolant through the engine and radiator circuit to help control operating temperature. The product reference names the ACE Mega application, but broader Ace/Magic compatibility is not independently documented here; verify engine code, pump housing, pulley and hose connections before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Engine Cooling System",
+          "Coolant Circulation",
+          "The title identifies ACE Mega but no independent exact-reference Tata schedule is attached. Both former Ace and Magic vehicle tags are removed pending supplier/Tata eCATS confirmation."
+        ],
+        "category_id": "cooling-system",
+        "category_name": "Cooling System",
+        "category": "Cooling System",
+        "subcategory_id": "water-pump",
+        "subcategory_name": "Water Pump",
+        "subcategory": "Water Pump"
+      }
+    },
+    {
+      "id": "SVKS000150",
+      "fields": {
+        "description": "The Tata Genuine Parts diesel fuel-filter element removes dirt and solid contaminants from fuel before they reach the injection pump and injectors, helping protect precision fuel-system components. Match the element, filter head and BS3/BS4 engine configuration before replacement.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Diesel Fuel Filtration System",
+          "Fuel Filter Housing",
+          "Tata alternate-parts catalogue, exact OE 571009110105 ↔ alternate 886409000003: listed for ACE, ACE MEGA, ACE XL, ACE ZIP, MAGIC, MAGIC EXPRESS, MAGIC IRIS, MAGIC MANTRA and V10 BS3/BS4. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+        ]
+      }
     }
   ],
   "dimension_updates": [
@@ -639,6 +1401,27 @@
       "subcategory": {
         "id": "v-ribbed-belt",
         "name": "V-Ribbed Belt"
+      }
+    },
+    {
+      "category_id": "engine-components",
+      "subcategory": {
+        "id": "engine-timing-gear",
+        "name": "Engine Timing Gear"
+      }
+    },
+    {
+      "category_id": "fasteners-hardware",
+      "subcategory": {
+        "id": "door-latch",
+        "name": "Door Latch"
+      }
+    },
+    {
+      "category_id": "brakes",
+      "subcategory": {
+        "id": "brake-pad",
+        "name": "Brake Pad"
       }
     }
   ],

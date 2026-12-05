@@ -20,6 +20,7 @@ REDIRECTS = ROOT / "_redirects"
 
 ALLOWED_FIELDS = {
     "slug", "product_name", "name", "description", "applications", "vehicles",
+    "category_id", "category_name", "category",
     "subcategory_id", "subcategory_name", "subcategory", "dimension_specs_mm",
 }
 PROTECTED_FIELDS = {
@@ -30,7 +31,7 @@ PROTECTED_FIELDS = {
     "gst_rate_percent", "gst_cgst_rate_percent", "gst_sgst_rate_percent",
     "gst_igst_rate_percent", "gst_rate_candidate", "featured", "active",
 }
-EXPECTED_IDS = {f"SVKS{number:06d}" for number in range(51, 101)}
+EXPECTED_IDS = {f"SVKS{number:06d}" for number in range(51, 151)}
 
 
 def read_json(path: Path) -> Any:
@@ -57,7 +58,7 @@ def protected_snapshot(product: dict[str, Any]) -> str:
 
 def main() -> int:
     manifest = read_json(MANIFEST)
-    if manifest.get("schema_version") != 1 or manifest.get("scope") != "SVKS000051-SVKS000100":
+    if manifest.get("schema_version") != 1 or manifest.get("scope") != "SVKS000051-SVKS000150":
         raise SystemExit("Unsupported SKU audit override schema or scope")
 
     records = manifest.get("records")
@@ -65,7 +66,7 @@ def main() -> int:
         raise SystemExit("SKU audit override records must be a list")
     ids = [str(record.get("id") or "") for record in records if isinstance(record, dict)]
     if len(ids) != 50 or len(set(ids)) != 50 or set(ids) != EXPECTED_IDS:
-        raise SystemExit("SKU audit override must contain exactly SVKS000051–SVKS000100 once each")
+        raise SystemExit("SKU audit override must contain exactly SVKS000051–SVKS000150 once each")
 
     catalogue = read_json(CATALOGUE)
     if not isinstance(catalogue, list):
@@ -91,7 +92,7 @@ def main() -> int:
         before = protected_snapshot(product)
         for key, value in fields.items():
             product[key] = value
-        product["catalogue_updated_at"] = "2026-12-05T09:00:00+05:30"
+        product["catalogue_updated_at"] = "2026-12-06T09:00:00+05:30"
         product["updated_at"] = "2026-12-05T09:00:00+05:30"
         if protected_snapshot(product) != before:
             raise SystemExit(f"Protected commercial/tax/reference fields changed for {product_id}")
