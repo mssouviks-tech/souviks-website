@@ -88,7 +88,7 @@ def main() -> int:
         applied[relative] = sha256(path)
         changed += 1
         print(f"Watermarked {relative} ({Image.open(path).size[0]}x{Image.open(path).size[1]})")
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Product image watermark pass: {changed} updated, {skipped} already current, {len(targets)} audited targets.")
     return 0
 
