@@ -303,7 +303,7 @@ html {
 
     border-right: 1px solid var(--border-color);
 
-    color: var(--text-primary);
+    color: inherit;
 
     font-weight: 600;
 
@@ -651,7 +651,8 @@ a.pdp-vehicle-button:focus-visible {
 }
 
 .pdp-vehicle-empty {
-    color: var(--text-muted);
+    color: inherit;
+    opacity: .72;
     font-size: 14px;
 }
 
