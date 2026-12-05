@@ -9,6 +9,17 @@ const root = path.resolve(__dirname, "../..");
 const readJson = relative => JSON.parse(fs.readFileSync(path.join(root, relative), "utf8"));
 const readText = relative => fs.readFileSync(path.join(root, relative), "utf8");
 const active = rows => rows.filter(row => row && row.active !== false && row.id && row.slug);
+// Mirror the public vehicle-directory selection rule: only indexable vehicle
+// models with more than 10 mapped products receive a directory card/page.
+const directoryVehicles = rows => rows.filter(row =>
+    row &&
+    row.active !== false &&
+    row.id &&
+    row.slug &&
+    row.indexable !== false &&
+    row.entity_type !== "compatibility_application" &&
+    Number(row.product_count || (row.products || []).length) > 10
+);
 const numberById = (html, id) => {
     const pattern = new RegExp(
         '<(?:span|div|strong)\\b(?=[^>]*\\bid=[\\x22\\x27]' + id +
@@ -94,7 +105,7 @@ const cardNumber = (card, className) => {
 const catalogue = readJson("assets/data/catalogue-index.json");
 const brands = active(readJson("assets/data/brands.json"));
 const categories = active(readJson("assets/data/categories.json"));
-const vehicles = active(readJson("assets/data/vehicles.json"));
+const vehicles = directoryVehicles(readJson("assets/data/vehicles.json"));
 const products = catalogue.filter(row => row && row.id && row.active !== false);
 const productCount = products.length;
 const categoryCount = categories.length;
