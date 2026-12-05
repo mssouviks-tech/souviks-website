@@ -604,113 +604,56 @@ html {
 ========================================================== */
 
 .pdp-vehicles {
-
     margin-top: 40px;
-
 }
 
 .pdp-vehicle-grid {
-
     display: flex;
-
-    gap: 24px;
-
-    overflow-x: auto;
-
-    overflow-y: hidden;
-
-    scroll-behavior: smooth;
-
-    scrollbar-width: thin;
-
-    padding-bottom: 12px;
-
-}
-
-.pdp-vehicle-grid::-webkit-scrollbar {
-
-    height: 8px;
-
-}
-
-.pdp-vehicle-grid::-webkit-scrollbar-thumb {
-
-    background: var(--border-color);
-
-    border-radius: 999px;
-
-}
-
-.pdp-vehicle-card {
-
-    flex: 0 0 260px;
-
-    background: var(--bg-card);
-
-    border: 1px solid var(--border-color);
-
-    border-radius: 16px;
-
-    overflow: hidden;
-
-    transition: .25s ease;
-
-}
-
-.pdp-vehicle-card:hover {
-
-    transform: translateY(-4px);
-
-    border-color: var(--color-primary);
-
-    box-shadow: 0 12px 30px var(--overlay-black-08);
-
-}
-
-.pdp-vehicle-image {
-
-    display: flex;
-
+    flex-wrap: wrap;
     align-items: center;
+    gap: 10px;
+    overflow: visible;
+    padding: 2px 0 12px;
+}
 
+.pdp-vehicle-button {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-
-    height: 180px;
-
-    padding: 20px;
-
-    border-bottom: 1px solid var(--surface-alt);
-
+    min-height: 38px;
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: normal;
+    transition: border-color .2s ease, background-color .2s ease, color .2s ease;
 }
 
-.pdp-vehicle-image img {
-
-    width: 100%;
-
-    max-width: 100%;
-
-    max-height: 120px;
-
-    object-fit: contain;
-
+a.pdp-vehicle-button {
+    cursor: pointer;
 }
 
-.pdp-vehicle-content {
-
-    padding: 20px;
-
-    text-align: center;
-
+a.pdp-vehicle-button:hover {
+    border-color: var(--color-primary);
+    background: var(--surface-alt);
+    color: var(--color-primary);
+    text-decoration: none;
 }
 
-.pdp-vehicle-content h4 {
-
-    margin: 0;
-
-    font-size: 16px;
-
+a.pdp-vehicle-button:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
+.pdp-vehicle-empty {
+    color: var(--text-muted);
+    font-size: 14px;
+}
 
 /* ==========================================================
    PDP RECOMMENDATION GALLERIES
