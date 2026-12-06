@@ -2219,21 +2219,32 @@
     {
       "id": "SVKS000191",
       "fields": {
-        "description": "The Tata Genuine Parts 886742000003 front brake-pad kit provides friction material for the Tata Ace front disc-brake caliper. It works against the brake rotor to slow the wheel; confirm caliper generation, pad outline and model-year specification before replacement.",
+        "description": "The Tata Genuine Parts 886742000003 Front Brake Pad ACE is a friction component for the front disc-brake caliper on Tata Ace. The pads clamp against the rotating brake disc to create friction and help slow the vehicle. Replace pads as a matched axle set and confirm the caliper generation, pad outline and model-year specification against the removed part before ordering. This is a disc-brake pad application, not a curved drum-brake shoe or lining.",
         "vehicles": [
           "Tata Ace"
         ],
         "applications": [
           "Front Disc Brake System",
-          "Caliper Brake Assembly",
-          "Tata Motors e-Dukaan Brakes / Linings catalogue, exact reference 886742000003: listed as “Front Brake Pad-ACE”. This supports the Tata Ace front-brake application, subject to the correct caliper and model-year variant. Source: https://newui.edukaan.tatamotors/spare-parts/brakes/all"
+          "Front Brake Caliper Pad Replacement",
+          "Tata Motors e-Dukaan Brakes / Linings catalogue lists exact reference 886742000003 as FRONT BRAKE PAD-ACE. Confirm caliper generation and pad outline before replacement. Source: https://newui.edukaan.tatamotors/spare-parts/brakes/all"
         ],
         "category_id": "brakes",
         "category_name": "Brakes",
         "category": "Brakes",
         "subcategory_id": "brake-pad",
         "subcategory_name": "Brake Pad",
-        "subcategory": "Brake Pad"
+        "subcategory": "Brake Pad",
+        "product_name": "Front Brake Pad ACE",
+        "name": "Front Brake Pad ACE",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000191/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
