@@ -4,6 +4,7 @@ name: Catalogue PR Release Gate
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "**/*.html"
       - "assets/**"
@@ -31,6 +32,8 @@ concurrency:
 
 jobs:
   validate:
+    # Draft product-correction PRs defer the full release gate; mark ready for final consolidated validation.
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     # The full catalogue candidate is larger than the main pre-merge catalogue; allow a complete build and regression pass.
     timeout-minutes: 180
@@ -74,6 +77,7 @@ jobs:
           import py_compile
           for path in (
               "scripts/catalogue/build.py",
+              "scripts/catalogue/apply_sku_audit_overrides.py",
               "scripts/catalogue/build_browse_index.py",
           "scripts/catalogue/internal_redirects.py",
               "scripts/catalogue/apply_product_workbook_import.py",
@@ -85,6 +89,7 @@ jobs:
               "scripts/catalogue/sync_supabase_module.py",
               "scripts/audit/test_price_history_markup.py",
               "scripts/audit/test_supabase_loader_sync.py",
+              "scripts/audit/apply_product_image_watermarks.py",
               "scripts/audit/test_product_seo.py",
               "scripts/audit/test_product_title.py",
               "scripts/audit/test_wabco_product_specs.py",
@@ -149,6 +154,7 @@ jobs:
 
           python3 scripts/catalogue/apply_product_workbook_import.py
           python3 scripts/catalogue/apply_leykart_catalogue_import.py
+          python3 scripts/catalogue/apply_sku_audit_overrides.py
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/build.py
           python3 scripts/audit/build_hsn_verification_worklist.py
@@ -172,6 +178,7 @@ jobs:
           npm run build:js
           python3 scripts/audit/optimize_static_images.py
           python3 scripts/audit/prepare_mobile_listing_lcp.py
+          python3 scripts/audit/apply_product_image_watermarks.py
           python3 scripts/js/refresh_versions.py
           python3 scripts/catalogue/sync_root_homepage.py
 
@@ -313,6 +320,7 @@ jobs:
             sitemap.xml
             sitemaps/products.xml sitemaps/brands.xml sitemaps/categories.xml sitemaps/vehicles.xml sitemaps/pages.xml
             docs/audit/hsn-verification-worklist.csv
+            docs/catalogue-audits/SVKS000001-50-watermark-manifest.json
             assets/data/products.json
             assets/data/search.json
             assets/data/brands.json
@@ -329,7 +337,7 @@ jobs:
             scripts/audit/performance_guard.py
           )
           generated_product_page_directories=(en/products hi/products bn/products en/brands hi/brands bn/brands en/categories hi/categories bn/categories en/vehicles hi/vehicles bn/vehicles)
-          generated_shared_image_directories=(assets/images/brands assets/images/about)
+          generated_shared_image_directories=(assets/images/brands assets/images/about assets/images/products/SVKS000006 assets/images/products/SVKS000015 assets/images/products/SVKS000024 assets/images/products/SVKS000025 assets/images/products/SVKS000026 assets/images/products/SVKS000027 assets/images/products/SVKS000028 assets/images/products/SVKS000029 assets/images/products/SVKS000032 assets/images/products/SVKS000043 assets/images/products/SVKS000035 assets/images/products/SVKS000036 assets/images/products/SVKS000037 assets/images/products/SVKS000038 assets/images/products/SVKS000048 assets/images/products/SVKS000050 assets/images/products/SVKS000047)
           workbook_import_path="assets/data/product-workbook-import-2026-11-11"
           leykart_import_path="assets/data/leykart-catalogue-import-2026-11-27.json.gz"
 
@@ -381,6 +389,7 @@ jobs:
               cd "${publish_repo}"
               python3 scripts/catalogue/apply_product_workbook_import.py
               python3 scripts/catalogue/apply_leykart_catalogue_import.py
+              python3 scripts/catalogue/apply_sku_audit_overrides.py
               python3 scripts/catalogue/build.py
               python3 scripts/catalogue/build_browse_index.py
               python3 scripts/audit/build_hsn_verification_worklist.py

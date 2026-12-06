@@ -12,7 +12,7 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 31 active Fleetguard products across Brakes, Filters. The listed range is mapped to applications such as Ashok Leyland 2516, Tata LPT, Tata Signa, Eicher Pro Series, Tata 2416 and more and common replacement areas including Fuel Water Separator, Fuel Filter, Oil Filter, Air Filter, Brake Lining and more.  Current catalogue examples include Filter Assy. Kit, Air Filter Set (AF947 + AF963), Brake Lining (with Rivets). Use the part number, application and vehicle details when checking fitment.",
+    "description": "Souviks currently lists 31 active Fleetguard products across Brakes, Filters. The listed range is mapped to applications such as Ashok Leyland 2516, Tata LPT, Tata Signa, Tata 2416, Ashok Leyland Ecomet and more and common replacement areas including Fuel Water Separator, Fuel Filter, Oil Filter, Air Filter, Brake Lining and more.  Current catalogue examples include Filter Assy. Kit, Air Filter Set (AF947 + AF963), Brake Lining (with Rivets). Use the part number, application and vehicle details when checking fitment.",
     "short_description": "Fleetguard products at Souviks cover Brakes, Filters and applications across Ashok Leyland 2516, Tata LPT, Tata Signa and more.",
     "product_count": 31,
     "categories": [
@@ -34,7 +34,6 @@
     "vehicles": [
       "Ashok Leyland 2516",
       "Ashok Leyland Ecomet",
-      "Eicher 1110",
       "Eicher Pro Series",
       "Tata 1109",
       "Tata 1210",
@@ -94,7 +93,7 @@
     "active": true,
     "seo": {
       "title": "Fleetguard Parts | Souviks",
-      "description": "Souviks currently lists 31 active Fleetguard products across Brakes, Filters. The listed range is mapped to applications such as Ashok Leyland 2516, Tata LPT, Tata Signa, Eicher Pro Series, Tata 2416 and more and common replacement areas including Fuel Water Separator, Fuel Filter, Oil Filter, Air Filter, Brake Lining and more.  Current catalogue examples include Filter Assy. Kit, Air Filter Set (AF947 + AF963), Brake Lining (with Rivets). Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 31 active Fleetguard products across Brakes, Filters. The listed range is mapped to applications such as Ashok Leyland 2516, Tata LPT, Tata Signa, Tata 2416, Ashok Leyland Ecomet and more and common replacement areas including Fuel Water Separator, Fuel Filter, Oil Filter, Air Filter, Brake Lining and more.  Current catalogue examples include Filter Assy. Kit, Air Filter Set (AF947 + AF963), Brake Lining (with Rivets). Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Fleetguard",
         "commercial vehicle spare parts",
@@ -493,7 +492,7 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 25 active GS products across Air System, Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516, Tata 407, Tata 709, Eicher 1110 and more and common replacement areas including Center Bolt, Suspension Bush, Air Spring.  Current catalogue examples include 14\" Center Bolt 5/8, Centre Bolt - 15/32 10\", Centre Bolt - 15/32 12\". Use the part number, application and vehicle details when checking fitment.",
+    "description": "Souviks currently lists 25 active GS products across Air System, Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516, Tata 407, Tata 709, Eicher 1110 and more and common replacement areas including Center Bolt, Suspension Bush, Air Spring.  Current catalogue examples include 10\" Center Bolt 5/8, Centre Bolt - 15/32 10\", Centre Bolt - 15/32 12\". Use the part number, application and vehicle details when checking fitment.",
     "short_description": "GS products at Souviks cover Air System, Suspension & Steering and applications across Tata LPT, Ashok Leyland 2516, Tata 407 and more.",
     "product_count": 25,
     "categories": [
@@ -507,6 +506,7 @@
     ],
     "vehicles": [
       "Ashok Leyland 2516",
+      "Ashok Leyland U-Truck",
       "Eicher 1110",
       "Tata 1109",
       "Tata 1210",
@@ -560,7 +560,7 @@
     "active": true,
     "seo": {
       "title": "GS Parts | Souviks",
-      "description": "Souviks currently lists 25 active GS products across Air System, Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516, Tata 407, Tata 709, Eicher 1110 and more and common replacement areas including Center Bolt, Suspension Bush, Air Spring.  Current catalogue examples include 14\" Center Bolt 5/8, Centre Bolt - 15/32 10\", Centre Bolt - 15/32 12\". Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 25 active GS products across Air System, Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516, Tata 407, Tata 709, Eicher 1110 and more and common replacement areas including Center Bolt, Suspension Bush, Air Spring.  Current catalogue examples include 10\" Center Bolt 5/8, Centre Bolt - 15/32 10\", Centre Bolt - 15/32 12\". Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "GS",
         "commercial vehicle spare parts",
@@ -607,8 +607,7 @@
       "SVKS000060",
       "SVKS000061",
       "SVKS000062",
-      "SVKS000274",
-      "SVKS000804"
+      "SVKS000274"
     ],
     "products": [
       "SVKS000060",
@@ -4566,8 +4565,7 @@
       "Tata LPT"
     ],
     "featured_products": [
-      "SVKS000440",
-      "SVKS000443"
+      "SVKS000440"
     ],
     "products": [
       "SVKS000440"
