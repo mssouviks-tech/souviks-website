@@ -33,6 +33,24 @@ def main() -> None:
     by_id = {str(product.get("id") or ""): product for product in catalogue if isinstance(product, dict)}
     projection_by_id = {str(product.get("id") or ""): product for product in projection if isinstance(product, dict)}
 
+    canonical = load("catalogue_overrides.json")
+    canonical_records = canonical.get("field_updates")
+    expected_first_batch = {f"SVKS{number:06d}" for number in range(1, 51)}
+    canonical_ids = {str(record.get("id") or "") for record in canonical_records or []}
+    if len(canonical_records or []) != 50 or canonical_ids != expected_first_batch:
+        raise SystemExit("Canonical catalogue overrides must contain SVKS000001-SVKS000050 exactly once (50 records).")
+
+    for record in canonical_records:
+        product_id = str(record["id"])
+        product = by_id.get(product_id)
+        if product is None:
+            raise SystemExit(f"{product_id}: missing from catalogue-index.json")
+        for field, expected in record.items():
+            if field == "id":
+                continue
+            if product.get(field) != expected:
+                raise SystemExit(f"{product_id}: canonical audit field {field!r} was not applied to catalogue-index.json")
+
     for record in records:
         product_id = str(record["id"])
         product = by_id.get(product_id)
