@@ -1927,15 +1927,15 @@
     {
       "id": "SVKS000179",
       "fields": {
-        "description": "The Tata Genuine Parts 885425052829 clutch set pairs a clutch driven disc with a pressure-plate cover for engine-to-transmission engagement and release. The Tata Genuine Clutch Reckoner lists the set at 170 mm for Ace/Magic applications; confirm spline, flywheel and exact pack contents before ordering.",
+        "description": "The Tata Genuine Parts 170 mm clutch cover and disc set is a matched assembly that transfers engine torque to the gearbox when engaged and allows gear changes when disengaged. The sprung-hub friction disc works with the pressure-plate cover to provide controlled clutch engagement for supported Tata Ace and Magic configurations. Confirm the engine variant, spline and flywheel before ordering.",
         "vehicles": [
           "Tata Ace",
           "Tata Magic"
         ],
         "applications": [
           "Clutch Transmission System",
-          "Clutch Disc and Pressure-Plate Set",
-          "Tata Genuine Parts Clutch Reckoner, published 31-Mar-2022, exact reference 885425052829: listed as a 170 mm clutch cover-and-disc set for Ace/Magic. Confirm supplied pack contents, spline and flywheel variant before supply. Source: https://3.imimg.com/data3/PU/CD/MY-6342005/tata-genuine-clutche.pdf"
+          "170 mm Clutch Cover and Disc Set",
+          "Tata Genuine Parts Clutch Reckoner, exact reference 885425052829: SET-CLUTCH COVER & DISC 170 DIA ACE/MAGIC. Source: https://fliphtml5.com/mgluv/notn/TGP_Clutch_Reckoner/4/"
         ],
         "dimension_specs_mm": [
           {
@@ -1949,7 +1949,18 @@
         "category": "Clutch Parts",
         "subcategory_id": "clutch-kit",
         "subcategory_name": "Clutch Kit",
-        "subcategory": "Clutch Kit"
+        "subcategory": "Clutch Kit",
+        "product_name": "170 mm Clutch Cover & Disc Set - Tata Ace/Magic",
+        "name": "170 mm Clutch Cover & Disc Set - Tata Ace/Magic",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000179/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
@@ -1982,15 +1993,16 @@
     {
       "id": "SVKS000181",
       "fields": {
-        "description": "The Tata Genuine Parts 885425102829 clutch kit comprises the clutch/pressure-plate set with bearing and bush components for the Ace clutch system. Tata's parts references list it as a Tata Ace kit and the Clutch Reckoner records a 170 mm set; verify the package contents and gearbox variant before fitting.",
+        "description": "The Tata Genuine Parts 170 mm clutch cover and disc kit with release bearing and bush combines the main friction and release components used to engage and disengage engine power at the gearbox. The clutch disc transfers torque when engaged, while the pressure plate and release bearing support smooth clutch operation. Confirm the engine, gearbox, spline and supplied bearing/bush configuration before ordering.",
         "vehicles": [
           "Tata Ace",
           "Tata Magic"
         ],
         "applications": [
           "Clutch Transmission System",
-          "Clutch Repair Kit",
-          "Tata Genuine Parts Clutch Reckoner, published 31-Mar-2022, exact reference 885425102829: listed as a 170 mm clutch cover/disc set with bearing and bush for Ace/Magic. Tata e-Dukaan also lists the exact reference as “Kit-CL/PR Plate Tata Ace w/BRG”. Match supplied pack contents, spline and gearbox before supply. Sources: https://3.imimg.com/data3/PU/CD/MY-6342005/tata-genuine-clutche.pdf ; https://edukaan.cv.tatamotors/service-kit"
+          "170 mm Clutch Cover and Disc Kit with Release Bearing and Bush",
+          "Tata Genuine Parts Clutch Reckoner, exact reference 885425102829: 170 DIA clutch cover/disc set with bearing and bush for ACE/MAGIC. Source: https://fliphtml5.com/mgluv/notn/TGP_Clutch_Reckoner/4/",
+          "Tata e-Dukaan lists the exact reference as Kit-CL/PR Plate Tata Ace w/BRG. Source: https://edukaan.cv.tatamotors/service-kit"
         ],
         "dimension_specs_mm": [
           {
@@ -2004,7 +2016,18 @@
         "category": "Clutch Parts",
         "subcategory_id": "clutch-kit",
         "subcategory_name": "Clutch Kit",
-        "subcategory": "Clutch Kit"
+        "subcategory": "Clutch Kit",
+        "product_name": "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic",
+        "name": "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000181/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
