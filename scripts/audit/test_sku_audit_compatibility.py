@@ -21,11 +21,11 @@ def normal(value) -> str:
 
 def main() -> None:
     manifest = load("catalogue-sku-audit-overrides-2026-12-05.json")
-    expected_ids = {f"SVKS{number:06d}" for number in range(51, 201)}
+    expected_ids = {f"SVKS{number:06d}" for number in range(51, 251)}
     records = manifest.get("records")
     actual_ids = {str(record.get("id") or "") for record in records or []}
-    if manifest.get("scope") != "SVKS000051-SVKS000200" or len(records or []) != 150 or actual_ids != expected_ids:
-        raise SystemExit("SKU audit manifest must contain SVKS000051–SVKS000200 exactly once (150 records).")
+    if manifest.get("scope") != "SVKS000051-SVKS000200" or len(records or []) != 200 or actual_ids != expected_ids:
+        raise SystemExit("SKU audit manifest must contain SVKS000051–SVKS000250 exactly once (150 records).")
 
     catalogue = load("catalogue-index.json")
     projection = load("products.json")
@@ -60,7 +60,7 @@ def main() -> None:
             if product.get(field) != expected:
                 raise SystemExit(f"{product_id}: audit field {field!r} was not applied to catalogue-index.json")
 
-    target_ids = {f"SVKS{number:06d}" for number in range(1, 201)}
+    target_ids = {f"SVKS{number:06d}" for number in range(1, 251)}
     for product_id in target_ids:
         master = by_id.get(product_id)
         projected = projection_by_id.get(product_id)
@@ -141,7 +141,7 @@ def main() -> None:
         and vehicle.get("indexable") is not False
         and int(vehicle.get("product_count") or 0) > 10
     )
-    print(f"SKU 001–200 fitment manifest applied; product projections aligned; {eligible_count} vehicle models exceed 10 products and have localized indexable pages.")
+    print(f"SKU 001–250 fitment manifest applied; product projections aligned; {eligible_count} vehicle models exceed 10 products and have localized indexable pages.")
 
 
 if __name__ == "__main__":

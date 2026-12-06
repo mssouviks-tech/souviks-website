@@ -33,7 +33,7 @@ PROTECTED_FIELDS = {
     "gst_rate_percent", "gst_cgst_rate_percent", "gst_sgst_rate_percent",
     "gst_igst_rate_percent", "gst_rate_candidate", "featured", "active",
 }
-EXPECTED_IDS = {f"SVKS{number:06d}" for number in range(51, 201)}
+EXPECTED_IDS = {f"SVKS{number:06d}" for number in range(51, 251)}
 
 
 def read_json(path: Path) -> Any:
@@ -60,7 +60,7 @@ def protected_snapshot(product: dict[str, Any]) -> str:
 
 def main() -> int:
     manifest = read_json(MANIFEST)
-    if manifest.get("schema_version") != 1 or manifest.get("scope") != "SVKS000051-SVKS000200":
+    if manifest.get("schema_version") != 1 or manifest.get("scope") != "SVKS000051-SVKS000250":
         raise SystemExit("Unsupported SKU audit override schema or scope")
 
     records = manifest.get("records")

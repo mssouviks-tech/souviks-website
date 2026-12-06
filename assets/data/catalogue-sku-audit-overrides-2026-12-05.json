@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "generated_on": "2026-12-06",
-  "scope": "SVKS000051-SVKS000200",
-  "source": "Sequential SKU audit batches SVKS000051–SVKS000200; buyer-facing descriptions, evidence-based fitment and category/subcategory corrections only. Prices, discounts, HSN, GST, manufacturer references, stock and activation are protected. Corrective re-review 6 Dec 2026: verified part identity, category, fitment and SEO descriptions for SVKS000182 and SVKS000187; image gallery corrections supplied as clearly illustrative product renders based on available parts evidence.",
+  "scope": "SVKS000051-SVKS000250",
+  "source": "Sequential SKU audit batches SVKS000051–SVKS000250. Buyer-facing product descriptions, verified vehicle compatibility, and category/subcategory corrections only. Prices, discounts, manufacturer part references, OEM/cross-references, stock, HSN, GST, featured and activation fields remain protected. Batch 6 Dec 2026 adds SVKS000201–SVKS000250 using manufacturer references from Anupam Industries, Bosch, Alok and Bharat Gears where exact part identity is supported. Ambiguous references and image reviews are explicitly held rather than guessed.",
   "records": [
     {
       "id": "SVKS000051",
@@ -2483,6 +2483,697 @@
           "The T1109/1 part designation supports the Tata 1109 application. The previous Tata 709 tag is removed because the exact ASK reference does not establish that model. Confirm lining geometry and shoe pattern before supply."
         ]
       }
+    },
+    {
+      "id": "SVKS000201",
+      "fields": {
+        "description": "ASK brake lining is a formed friction component fitted to a compatible drum-brake shoe. When the brake is applied, the lining contacts the rotating drum and converts vehicle motion into heat to reduce wheel speed. Match the lining arc, length, width, thickness, hole pattern and shoe reference to the original specification.",
+        "applications": [
+          "Drum Brake System",
+          "Brake Shoe Relining",
+          "Fitment check: confirm lining profile, hole layout and axle/shoe reference before installation."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000202",
+      "fields": {
+        "description": "ASK brake lining is a replacement friction segment for a compatible commercial-vehicle drum-brake shoe. It contacts the brake drum during braking to create the friction needed to slow the wheel. Correct fit depends on the shoe profile, lining dimensions, hole pattern and axle configuration.",
+        "applications": [
+          "Drum Brake System",
+          "Brake Shoe Relining",
+          "Fitment check: compare the lining arc, width, thickness and hole spacing with the original shoe."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000203",
+      "fields": {
+        "product_name": "Brake Lining Kit with Rivets",
+        "name": "Brake Lining Kit with Rivets",
+        "description": "ASK brake lining kit with rivets is a drum-brake service set for relining compatible brake shoes. The lining provides the friction surface against the brake drum, while the supplied rivets secure it to the shoe. Check lining dimensions, hole layout and rivet specification before fitting.",
+        "applications": [
+          "Drum Brake System",
+          "Brake Shoe Relining",
+          "Riveted Brake Lining Service",
+          "Fitment check: confirm shoe profile, lining thickness and rivet size against the original assembly."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000204",
+      "fields": {
+        "description": "ASK brake lining is a replacement friction component for the drum-brake shoe assembly used on compatible Ashok Leyland commercial vehicles. It creates friction against the brake drum when the brakes are applied, helping slow the wheel. Match the lining profile, dimensions and hole pattern to the installed shoe.",
+        "applications": [
+          "Drum Brake System",
+          "Brake Shoe Relining",
+          "Current Souviks catalogue mapping: Ashok Leyland 2516. Verify axle, brake-shoe and lining dimensions before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000205",
+      "fields": {
+        "description": "ASK brake lining is a drum-brake friction component for the specified Prima 200 brake-shoe configuration. It provides the replaceable friction surface that contacts the rotating brake drum during braking. Confirm shoe profile, lining arc, width, thickness and hole pattern for the vehicle's axle and brake variant.",
+        "applications": [
+          "Drum Brake System",
+          "Brake Shoe Relining",
+          "Current Souviks catalogue mapping: Tata Prima. Verify the Prima 200 axle and shoe specification before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000206",
+      "fields": {
+        "description": "ASK brake lining kit is a replacement friction set for compatible BS6 commercial-vehicle drum brakes. The lining transfers braking force through friction against the brake drum; the correct kit must match the shoe profile, lining dimensions, hole pattern and axle configuration. Confirm the exact vehicle and brake variant before installation.",
+        "applications": [
+          "BS6 Drum Brake System",
+          "Brake Shoe Relining",
+          "Current Souviks catalogue mapping: Tata Signa and Tata Prima. Confirm axle, shoe and lining specifications before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000207",
+      "fields": {
+        "description": "ASK brake lining is a replacement friction segment for a compatible Tata commercial-vehicle drum-brake shoe. It contacts the rotating brake drum under braking load to help reduce wheel speed. Match the lining arc, width, thickness, hole positions and shoe reference to the original brake assembly.",
+        "applications": [
+          "Drum Brake System",
+          "Brake Shoe Relining",
+          "Current Souviks catalogue mapping: Tata LPT. Confirm axle and brake-shoe configuration before ordering."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000208",
+      "fields": {
+        "description": "ASK brake lining with rivets is a service component for relining a compatible drum-brake shoe. The lining forms the friction surface against the brake drum, and the supplied rivets secure the lining to the shoe. Check the lining dimensions, rivet count and hole positions against the original assembly.",
+        "applications": [
+          "Drum Brake System",
+          "Brake Shoe Relining",
+          "Riveted Brake Lining Service",
+          "Current Souviks catalogue mapping: Tata LPT. Verify shoe and axle specification before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000209",
+      "fields": {
+        "description": "ASK brake lining is a replacement friction component for compatible Tata commercial-vehicle drum brakes. When the brake is applied, the lining contacts the drum to convert vehicle motion into heat and reduce wheel speed. Correct fitment requires the matching shoe arc, lining dimensions and hole pattern.",
+        "applications": [
+          "Drum Brake System",
+          "Brake Shoe Relining",
+          "Current Souviks catalogue mapping: Tata Signa and Tata LPT. Verify the axle and brake-shoe configuration before installation."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000210",
+      "fields": {
+        "description": "ASK brake lining with rivets is a drum-brake relining component supplied for compatible brake-shoe assemblies. The friction lining contacts the rotating drum during braking, while the rivets secure it to the shoe. Confirm lining arc, width, thickness, hole pattern and rivet size before fitting.",
+        "applications": [
+          "Drum Brake System",
+          "Brake Shoe Relining",
+          "Riveted Brake Lining Service",
+          "Current Souviks catalogue mapping: Tata Signa and Tata LPT. Match the exact axle and shoe before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000211",
+      "fields": {
+        "vehicles": [],
+        "description": "The ABC 32308 taper roller bearing uses tapered rolling elements and matching raceways to support combined radial and axial loads in rotating assemblies. It is used where a compatible shaft and housing arrangement requires controlled rolling support; verify bearing dimensions, clearance and load direction before replacement.",
+        "applications": [
+          "Taper Roller Bearing Assemblies",
+          "Wheel Hub, Differential or Gearbox Service — only where the 32308 bearing designation is specified",
+          "Fitment check: confirm bore, outside diameter, total width, bearing clearance and shaft/housing requirements."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000212",
+      "fields": {
+        "subcategory_id": "filter-head",
+        "subcategory_name": "Filter Head",
+        "subcategory": "Filter Head",
+        "description": "The Delphi-TVS twin filter head is the mounting and flow-routing assembly for a dual fuel-filter arrangement in a diesel filtration circuit. It supports the filter elements and directs fuel through the connected filtration stages. Matching the mounting face, inlet and outlet ports, thread sizes and seals is essential for a leak-free installation.",
+        "applications": [
+          "Twin Fuel-Filter Mounting Assembly",
+          "Diesel Fuel Filtration Circuit",
+          "Fitment check: match the mounting face, port layout, thread sizes, seals and engine configuration to the installed filter-head assembly."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000213",
+      "fields": {
+        "vehicles": [],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting",
+        "description": "The Rider 8 mm steel PTO connector socket is a pneumatic line fitting used to join a compatible air tube or hose to a matching port. Its steel construction provides a rigid connection point in an air-line installation. Confirm tube size, port thread, sealing method and fitting profile before use.",
+        "applications": [
+          "Pneumatic Air-Line Fitting",
+          "Compressed-Air Line Connection",
+          "Fitment check: match the 8 mm tube, port/thread standard, sealing face and working-pressure rating to the installed circuit."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000214",
+      "fields": {
+        "vehicles": [],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting",
+        "description": "The Rider 8 mm PVC straight PU connector joins two compatible polyurethane air tubes in a straight line. The push-in fitting helps connect or extend a pneumatic tube run without changing its direction. Confirm tube outside diameter, connector profile, seal condition and pressure rating before installation.",
+        "applications": [
+          "Pneumatic Air-Line Fitting",
+          "Straight PU Tube Connection",
+          "Fitment check: verify 8 mm tube outside diameter, connector profile, sealing and pressure rating."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000215",
+      "fields": {
+        "vehicles": [],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting",
+        "description": "The Rider 8 mm PVC T-type PU connector creates a branch between three compatible polyurethane air tubes in a pneumatic circuit. Its tee layout helps route compressed-air lines through a compact junction. Confirm tube outside diameter, port orientation, sealing method and pressure rating against the installed system.",
+        "applications": [
+          "Pneumatic Air-Line Fitting",
+          "PU Tube Branch Connection",
+          "Fitment check: verify all three 8 mm tube connections, orientation, seal type and working-pressure rating."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000216",
+      "fields": {
+        "vehicles": [],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting",
+        "description": "The Rider 8 mm steel straight connector joins compatible pneumatic tubes in a straight air-line run. Its rigid push-to-connect body provides a connection point for compressed-air routing. Match tube outside diameter, port thread, sealing surface and pressure rating to the installed assembly before use.",
+        "applications": [
+          "Pneumatic Air-Line Fitting",
+          "Straight Tube Connection",
+          "Fitment check: confirm 8 mm tube size, connector profile, port standard and working-pressure rating."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000217",
+      "fields": {
+        "vehicles": [],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting",
+        "description": "The Rider 9 mm PVC straight PU connector joins compatible polyurethane tubes in a straight pneumatic line. It provides a compact push-in connection for air-line routing where the specified tube diameter is 9 mm. Confirm tube outside diameter, seal compatibility and system pressure rating before fitting.",
+        "applications": [
+          "Pneumatic Air-Line Fitting",
+          "Straight PU Tube Connection",
+          "Fitment check: verify 9 mm tube outside diameter, connector profile, seal type and pressure rating."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000218",
+      "fields": {
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "description": "The Anupam combination switch is a steering-column electrical control assembly used to operate the vehicle's specified lighting and indicator functions. Its switch contacts route driver inputs to the corresponding circuits. The manufacturer lists this version for Tata Ace; compare coupler count, cable count, stalk functions and column revision before replacement.",
+        "applications": [
+          "Steering Column Combination Switch",
+          "Lighting and Direction-Indicator Controls",
+          "Manufacturer application: Tata Ace; Anupam lists an 18-way coupler and 16-cable configuration. Confirm the connector and wiring layout on the vehicle."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000219",
+      "fields": {
+        "vehicles": [
+          "Tata 207 New Model",
+          "Tata 407 New Model",
+          "Tata Spacio",
+          "Tata 709",
+          "Tata 909",
+          "Tata 1109",
+          "Tata Marcopolo"
+        ],
+        "description": "The Anupam combination switch is a steering-column control unit for the vehicle's specified lighting and indicator circuits. It combines driver-operated switching functions in one assembly. Anupam lists this version for Tata 207 and 407 new models, Spacio, 709, 909, 1109 and Marcopolo; verify the connector and cable layout before fitment.",
+        "applications": [
+          "Steering Column Combination Switch",
+          "Lighting and Direction-Indicator Controls",
+          "Manufacturer applications: Tata 207/407 new model, Spacio, 709, 909, 1109 and Marcopolo. Anupam specifies a 20-way coupler and 19-cable configuration."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000220",
+      "fields": {
+        "vehicles": [
+          "Tata 1210"
+        ],
+        "description": "The Anupam metal-body combination switch is a steering-column electrical control assembly for the specified Tata 1210 configuration. It routes driver-operated inputs to the vehicle's lighting and indicator circuits. Match the switch body, connector arrangement, cable functions and steering-column revision to the original unit before installation.",
+        "applications": [
+          "Steering Column Combination Switch",
+          "Lighting and Direction-Indicator Controls",
+          "Manufacturer application: Tata 1210, metal-body version. Confirm the original connector and switch configuration."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000221",
+      "fields": {
+        "vehicles": [
+          "Tata 1210",
+          "Tata 1612"
+        ],
+        "description": "The Anupam self-cancelling combination switch is a steering-column control assembly for the specified Tata 1210 and 1612 applications. It operates the vehicle's designated lighting and indicator circuits and returns the indicator control after a turn when matched to the correct column mechanism. Verify wiring, connector and self-cancelling arrangement before fitment.",
+        "applications": [
+          "Steering Column Combination Switch",
+          "Lighting and Direction-Indicator Controls",
+          "Manufacturer applications: Tata 1210 and Tata 1612. Match the self-cancelling mechanism and wiring to the vehicle."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000222",
+      "fields": {
+        "vehicles": [
+          "Eicher Canter"
+        ],
+        "description": "The Anupam combination switch is a steering-column electrical control assembly for the Eicher Canter application listed by the manufacturer. It combines the specified driver-operated lighting and indicator controls in one unit. Check connector arrangement, pinout, stalk functions and steering-column configuration against the original switch before replacement.",
+        "applications": [
+          "Steering Column Combination Switch",
+          "Lighting and Direction-Indicator Controls",
+          "Manufacturer application: Eicher Canter. The manufacturer assigns a separate switch code to Eicher Jumbo; do not treat those versions as interchangeable."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000223",
+      "fields": {
+        "description": "ASK 12-hole brake lining is a replacement friction component for a compatible Ashok Leyland drum-brake shoe. It contacts the rotating brake drum when the brakes are applied and provides the friction surface needed to slow the wheel. Match the lining arc, width, thickness, hole spacing and axle/shoe reference before installation.",
+        "applications": [
+          "Drum Brake System",
+          "12-Hole Brake Shoe Relining",
+          "Current Souviks catalogue mapping: Ashok Leyland 2516. Verify the original shoe and axle dimensions before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000224",
+      "fields": {
+        "description": "The Alok T-3178 III drag-link end is a steering linkage joint that connects the drag link to its mating steering arm or linkage point while allowing controlled angular movement. This right-hand version uses an M30 × 1.5 housing thread and an M24 × 1.5 ball-pin thread, with a 36 mm spanner size. Check thread hand, taper and steering-link dimensions before fitting.",
+        "applications": [
+          "Steering Drag-Link Assembly",
+          "Right-Hand Drag-Link End",
+          "Housing thread: M30 × 1.5 RH; ball-pin thread: M24 × 1.5; spanner size: 36 mm. Match the taper and linkage geometry to the installed assembly."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000225",
+      "fields": {
+        "vehicles": [
+          "Tata Ace Mega"
+        ],
+        "description": "The Alok tie-rod end pair is specified for Tata Ace Mega steering linkage and includes right-hand and left-hand sides. The threaded joints connect the steering rack or linkage to the wheel-end arms while allowing articulation through suspension travel. The listed housing threads are M18 × 1.5 RH/LH and the ball-pin thread is M12 × 1.5; confirm side, taper and OE references before fitting.",
+        "applications": [
+          "Tata Ace Mega Steering Linkage",
+          "RH/LH Tie-Rod End Pair",
+          "Housing threads: M18 × 1.5 RH/LH; ball-pin thread: M12 × 1.5; spanner size: 19 mm. OE references: 552333990101 and 552333990102."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000226",
+      "fields": {
+        "vehicles": [
+          "Tata Ace HT"
+        ],
+        "description": "The Alok tie-rod end pair is specified for Tata Ace HT steering linkage and includes right-hand and left-hand ends. The joints connect the steering linkage to the wheel-end arms while allowing articulation as the suspension moves. The listed housing threads are M14 × 1.5 RH/LH and the ball-pin thread is M12 × 1.25; verify taper, length and side before fitting.",
+        "applications": [
+          "Tata Ace HT Steering Linkage",
+          "RH/LH Tie-Rod End Pair",
+          "Housing threads: M14 × 1.5 RH/LH; ball-pin thread: M12 × 1.25; spanner sizes: 17 / 22 mm. Match the exact Ace HT steering revision."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000227",
+      "fields": {
+        "vehicles": [],
+        "description": "Valvoline All Fleet TC Genuine 15W-40 is a heavy-duty multigrade diesel engine oil for compatible commercial-vehicle engines. It is formulated for engine lubrication and wear control in the operating conditions specified by the oil manufacturer. Valvoline guidance includes Tata Cummins B-Series BS II and earlier applications; use it only where the engine maker's viscosity and performance requirements match.",
+        "applications": [
+          "Diesel Engine Lubrication",
+          "Manufacturer guidance: Tata Cummins B-Series BS II and earlier; other heavy- or light-commercial engines only where the OEM oil specification is compatible.",
+          "Check the engine manual for viscosity grade, performance specification and service interval."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000228",
+      "fields": {
+        "vehicles": [],
+        "description": "The BIR balance rod bush is a suspension pivot component fitted between mating parts of a balance-rod assembly. It helps locate the joint and control metal-to-metal movement as the suspension moves over the road. Match the bush bore, outside diameter, overall length, material and balance-rod design to the original component before ordering.",
+        "applications": [
+          "Balance Rod Assembly",
+          "Suspension Pivot Joint",
+          "No model-specific BIR cross-reference was established for this exact bush during this audit; verify dimensions and the original part marking before selecting vehicle fitment."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000229",
+      "fields": {
+        "vehicles": [
+          "Tata Signa"
+        ],
+        "description": "The BIR rear engine mount supports the powertrain at the rear mounting point and helps isolate engine vibration from the chassis. This version is identified for Tata Signa and specifies a 16 mm mounting dimension. Check the bolt diameter, bracket geometry, mount orientation and engine/chassis variant against the removed part before installation.",
+        "applications": [
+          "Rear Engine Mounting System",
+          "Powertrain Vibration Isolation",
+          "Current Souviks vehicle listing identifies Tata Signa. Confirm the 16 mm mounting point and bracket geometry on the vehicle."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000230",
+      "fields": {
+        "description": "The BGL 15-inch aluminium fan-type clutch plate uses a wider-pad friction arrangement to transmit engine torque through the clutch when engaged and release the drive during gear changes. The friction-button layout, spline profile and plate diameter must match the pressure plate and flywheel. Confirm the original clutch specification before selecting this plate.",
+        "applications": [
+          "Clutch Transmission System",
+          "15-inch Aluminium Fan-Type Clutch Plate",
+          "BGL catalogue describes the 15 IPL wider-pad version with a 1.5-inch spline and 5.4 mm friction button. The existing Souviks Ashok Leyland 2516 mapping remains provisional pending exact clutch-variant verification."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000231",
+      "fields": {
+        "description": "The BGL 380 mm fan-type clutch plate is specified with a 1.5-inch spline and a Leyland wider-pad button arrangement. It transfers engine torque through the gearbox input shaft when clamped by the clutch cover and releases the drive when disengaged. Verify spline size, plate diameter, button thickness and cover compatibility against the installed clutch set.",
+        "applications": [
+          "Clutch Transmission System",
+          "380 mm Fan-Type Clutch Plate",
+          "BGL catalogue specifies a 1.5-inch Leyland wider-pad button configuration. Current Souviks Tata LPT and Ashok Leyland 2516 tags are retained provisionally; confirm the exact engine, gearbox and clutch set before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000232",
+      "fields": {
+        "description": "The BGL 380 mm clutch cover assembly provides the clamping force that holds a compatible clutch plate against the flywheel and releases it when the clutch pedal is operated. Correct operation depends on the cover diameter, mounting pattern, release mechanism and matching clutch disc. Verify the 380 mm specification and complete cover geometry before installation.",
+        "applications": [
+          "Clutch Pressure-Plate Assembly",
+          "380 mm Clutch Cover",
+          "The 380 mm diameter is established by the product description; the current Souviks Tata LPT mapping is provisional. Match cover bolt pattern, release mechanism and clutch disc before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000233",
+      "fields": {
+        "vehicles": [],
+        "description": "The BGL GB-75 flywheel ring assembly is a 138-tooth starter ring gear component for the specified gearbox and flywheel arrangement. Its teeth provide the engagement surface for the starter pinion during engine cranking. Confirm the GB-75 application, tooth count, pitch, ring-gear dimensions and starter mesh; the part description alone does not establish a Tata LPT vehicle fitment.",
+        "applications": [
+          "Engine Starting System",
+          "GB-75 Flywheel Ring Gear Assembly",
+          "BGL distributor listing identifies this part as GB-75 with 138 teeth but does not specify a vehicle model. Confirm gearbox identity, tooth profile, pitch and starter engagement before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000234",
+      "fields": {
+        "vehicles": [
+          "Ashok Leyland 4019"
+        ],
+        "description": "The BGL 136-tooth Setco-type flywheel ring gear is specified for the Leyland 4019 engine application. The ring gear provides the starter-motor engagement teeth, while the sensor-compatible configuration must match the engine's pickup arrangement. Verify the 136-tooth count, ring-gear dimensions and sensor geometry before installation.",
+        "applications": [
+          "Engine Starting System",
+          "Flywheel Ring Gear Assembly",
+          "Bharat Gears catalogue identifies BGL item 6984 as Leyland 4019 Setco type, sensor-compatible, 136 teeth. Confirm tooth form and sensor pickup arrangement on the engine."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000235",
+      "fields": {
+        "vehicles": [],
+        "description": "The Bosch diesel filter with water-separator arrangement is intended for diesel fuel filtration and the separation of free water before fuel reaches downstream injection components. For correct service, match the filter body, separator bowl or drain arrangement, port layout and sealing specification to the original unit. Confirm the complete Bosch reference from the product label before ordering.",
+        "applications": [
+          "Diesel Fuel Filtration",
+          "Fuel Water Separation",
+          "Reference hold: the stored Souviks identifier F-002-918-4AR-8F8 is not an exact text match to Bosch catalogue reference F 002 H24 918. No model-specific fitment is published until the carton or filter label confirms the complete reference."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000236",
+      "fields": {
+        "vehicles": [
+          "Eicher Pro 3013",
+          "Eicher Pro 3015 TCI BS IV"
+        ],
+        "description": "The Bosch spin-on fine fuel filter removes particulate contamination from diesel before it reaches sensitive fuel-injection components. It is listed for Eicher Pro 3013 and Pro 3015 TCI BS IV applications in Bosch's commercial-vehicle filter chart. Match the engine version, filter position, sealing face and complete part reference before replacement.",
+        "applications": [
+          "Diesel Fuel Filtration",
+          "Spin-On Fine Fuel Filter",
+          "Bosch application chart for F 002 H24 919 lists Eicher Pro 3013 and Pro 3015 TCI BS IV. Confirm engine version and filter position."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000237",
+      "fields": {
+        "vehicles": [
+          "Ashok Leyland MiTR",
+          "Ashok Leyland Partner"
+        ],
+        "description": "The Bosch spin-on diesel fuel filter captures particulate contamination in the fuel system before it can reach precision injection equipment. Bosch's India HCV application chart lists this filter reference for Ashok Leyland MiTR and Partner diesel models. Confirm the engine, filter-head thread, sealing diameter and fuel-line configuration before installation.",
+        "applications": [
+          "Diesel Fuel Filtration",
+          "Spin-On Fuel Filter",
+          "Bosch HCV Filter Application Chart lists Ashok Leyland MiTR diesel and Partner diesel for F 002 H22 012. Match engine and filter-head specification before ordering."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000238",
+      "fields": {
+        "vehicles": [
+          "Eicher 10.75",
+          "Eicher E2 Plus",
+          "Eicher 10.90 L40",
+          "Eicher Pro 1049",
+          "Eicher Pro Series 1075",
+          "Eicher Pro Series 1080"
+        ],
+        "description": "The Bosch bypass oil filter is a spin-on filter used in the engine lubrication circuit to remove contaminants from the bypass oil flow. Bosch's HCV application chart lists the reference for Eicher 10.75, E2 Plus, 10.90 L40, Pro 1049, Pro Series 1075 and Pro Series 1080 applications. Verify the engine and filter position before replacement.",
+        "applications": [
+          "Engine Lubrication Filtration",
+          "Spin-On Bypass Oil Filter",
+          "Bosch HCV Filter Application Chart lists Eicher 10.75, E2 Plus, 10.90 L40, Pro 1049, Pro Series 1075 and Pro Series 1080 for F 002 H24 520."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000239",
+      "fields": {
+        "vehicles": [
+          "Eicher Galaxy 30.25",
+          "Eicher Galaxy 30.25 XP",
+          "Eicher Galaxy 33.25",
+          "Eicher Jumbo 15.16",
+          "Eicher Jumbo 20.16"
+        ],
+        "description": "The Bosch oil-filter element is a replacement filtration element for compatible Eicher engine oil-filter housings. It retains contaminants carried by circulating engine oil before they can recirculate through lubricated components. Bosch's application chart lists Eicher Galaxy 30.25, Galaxy 30.25 XP, Galaxy 33.25, Jumbo 15.16 and Jumbo 20.16; confirm the housing and engine variant.",
+        "applications": [
+          "Engine Lubrication Filtration",
+          "Oil Filter Element",
+          "Bosch HCV Filter Application Chart lists Eicher Galaxy 30.25, Galaxy 30.25 XP, Galaxy 33.25, Jumbo 15.16 and Jumbo 20.16 for F 002 H60 015."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000240",
+      "fields": {
+        "vehicles": [
+          "Tata LPT 1613"
+        ],
+        "description": "The Bosch diesel filter kit is a fuel-filtration service kit listed for Tata LPT 1613. The kit is intended to replace the specified diesel-filter components during scheduled fuel-system maintenance. Verify the engine, filter-head arrangement, kit contents and complete reference against the vehicle's original filter set before installation.",
+        "applications": [
+          "Diesel Fuel Filtration Service",
+          "Filter Kit Replacement",
+          "Bosch India HCV Filter Application Chart lists F 002 H23 554 as a Diesel Filter Kit for Tata LPT 1613 diesel. Confirm engine and kit contents before ordering."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000241",
+      "fields": {
+        "vehicles": [],
+        "description": "The Bosch diesel filter kit is a replacement service component for the fuel-filtration system specified by its complete Bosch reference. The kit should be selected by matching the filter arrangement, element or canister type, port configuration and engine application to the original unit. No tractor model fitment is assigned until an exact Bosch application reference is verified.",
+        "applications": [
+          "Diesel Fuel Filtration Service",
+          "Filter Kit Replacement",
+          "Reference hold: the available product record does not identify an exact tractor model or a manufacturer application chart match for F002-H27-738-4AR. Verify the complete Bosch label before assigning fitment."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000242",
+      "fields": {
+        "slug": "clutch-hydraulic-pipe-84-inch-oo",
+        "product_name": "Clutch Hydraulic Pipe, 84 in O/O",
+        "name": "Clutch Hydraulic Pipe, 84 in O/O",
+        "category_id": "clutch-parts",
+        "category_name": "Clutch Parts",
+        "category": "Clutch Parts",
+        "subcategory_id": "clutch-pipe",
+        "subcategory_name": "Clutch Pipe",
+        "subcategory": "Clutch Pipe",
+        "vehicles": [],
+        "description": "The Rider clutch hydraulic pipe carries hydraulic pressure between the clutch master cylinder and slave-cylinder circuit to operate the clutch release mechanism. This listing specifies an 84-inch O/O pipe. Confirm the end fittings, thread or flare type, routing, overall length and pressure rating against the original pipe before installation.",
+        "applications": [
+          "Hydraulic Clutch Actuation",
+          "Master-Cylinder to Slave-Cylinder Fluid Line",
+          "Listed length: 84 in O/O. Match end fittings, sealing type, routing and original pipe reference; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000243",
+      "fields": {
+        "vehicles": [],
+        "description": "Motherson 1.0 sq mm thin-wall PVC automotive cable in black, supplied as a 25 m roll. The insulated conductor is used for suitable low-voltage vehicle wiring harness repairs and electrical circuits. Select conductor cross-section and insulation rating according to circuit current, temperature exposure, routing and the vehicle's electrical specification.",
+        "applications": [
+          "Automotive Low-Voltage Wiring",
+          "Wiring Harness Repair",
+          "Confirm conductor cross-section, insulation rating, current load and terminal compatibility for the circuit."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000244",
+      "fields": {
+        "slug": "cbau003rd-1-0-sq-mm-thin-wall-pvc-cable-red-25m",
+        "product_name": "1.0 sq mm Thin Wall PVC Cable - Red, 25 m",
+        "name": "1.0 sq mm Thin Wall PVC Cable - Red, 25 m",
+        "vehicles": [],
+        "description": "Motherson 1.0 sq mm thin-wall PVC automotive cable in red, supplied as a 25 m roll. The insulated conductor is suitable for compatible low-voltage vehicle wiring and harness work where the specified wire gauge and insulation rating are required. Confirm circuit current, temperature rating and terminal compatibility before installation.",
+        "applications": [
+          "Automotive Low-Voltage Wiring",
+          "Wiring Harness Repair",
+          "Red insulation; 1.0 sq mm conductor; 25 m roll. Select by circuit load and the vehicle electrical specification."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000245",
+      "fields": {
+        "subcategory_id": "clutch-release-parts",
+        "subcategory_name": "Clutch Release Parts",
+        "subcategory": "Clutch Release Parts",
+        "description": "The MSL push-type withdrawal plate transfers force from the clutch release mechanism to the pressure-plate release assembly. It is used in a compatible push-type clutch arrangement to disengage the clutch during gear changes. Confirm plate profile, release-finger contact points, mounting geometry and clutch-cover version before fitting.",
+        "applications": [
+          "Clutch Release System",
+          "Push-Type Clutch Cover Operation",
+          "Current Souviks mapping: Tata LPT and Ashok Leyland 2516. Verify the exact clutch cover and release mechanism before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000246",
+      "fields": {
+        "subcategory_id": "clutch-release-parts",
+        "subcategory_name": "Clutch Release Parts",
+        "subcategory": "Clutch Release Parts",
+        "description": "The MSL GB-75 withdrawal plate is a clutch release component with a specified 6 mm dimension. It transfers movement from the release mechanism to the matching clutch cover so the clutch can disengage during gear changes. Confirm GB-75 gearbox application, plate thickness, contact points and clutch-cover configuration before installation.",
+        "applications": [
+          "Clutch Release System",
+          "GB-75 Clutch Release Mechanism",
+          "Listed dimension: 6 mm. Current Souviks mapping: Tata LPT; verify the installed GB-75 gearbox and matching cover before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000247",
+      "fields": {
+        "subcategory_id": "brake-pad",
+        "subcategory_name": "Brake Pad",
+        "subcategory": "Brake Pad",
+        "description": "The Compo CDP 245 disc brake pad is a friction component fitted inside a compatible brake caliper. When the caliper clamps the pads against the rotating brake disc, friction slows the wheel. Correct braking performance depends on pad shape, friction material, caliper fit and rotor compatibility; verify the exact front-brake assembly before installation.",
+        "applications": [
+          "Front Disc Brake System",
+          "Brake Caliper Pad Replacement",
+          "Current Souviks fitment mapping: Tata Ace, Tata Magic and Tata Intra. Match the caliper, pad outline and axle variant before ordering."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000248",
+      "fields": {
+        "description": "The BGL 395 mm NaviStar clutch plate provides the friction interface between the flywheel and clutch cover to transmit engine torque when engaged and release drive during gear changes. Correct selection depends on the plate diameter, hub spline, friction-face layout and matching pressure plate. Verify the 395 mm specification and clutch assembly before fitting.",
+        "applications": [
+          "Clutch Transmission System",
+          "395 mm NaviStar Clutch Plate",
+          "Current Souviks mapping: Tata Prima and Tata LPT. Confirm spline profile, flywheel and cover compatibility for the exact vehicle variant."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000249",
+      "fields": {
+        "vehicles": [],
+        "description": "The Comet H1 halogen bulb is a 12 V, 100 W automotive lamp for a compatible H1 headlamp or auxiliary-light fitting. Its filament produces light when powered by the vehicle's lighting circuit. Confirm the H1 socket, supply voltage, permitted lamp wattage, wiring capacity and reflector approval before use.",
+        "applications": [
+          "Vehicle Lighting System",
+          "H1 Halogen Lamp Replacement",
+          "12 V / 100 W specification. Confirm the lamp housing, connector and circuit rating; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000250",
+      "fields": {
+        "vehicles": [],
+        "category_id": "cooling-system",
+        "category_name": "Cooling System",
+        "category": "Cooling System",
+        "subcategory_id": "coolant-pipe-fitting",
+        "subcategory_name": "Coolant Pipe Fitting",
+        "subcategory": "Coolant Pipe Fitting",
+        "description": "The Rider coolant pipe socket coupler joins compatible sections of an engine-cooling pipe or hose. It provides a connection point in the coolant circuit rather than acting as a filter or fluid-circulation component. Match the pipe outside diameter, socket depth, connection geometry, seal and temperature/pressure rating to the installed cooling system.",
+        "applications": [
+          "Engine Cooling System",
+          "Coolant Pipe Coupling",
+          "The product title carries a nominal 12 mm / 11.8 size notation. Verify actual tube diameter, socket depth, sealing method and heat/pressure rating before installation."
+        ]
+      }
     }
   ],
   "dimension_updates": [
@@ -2573,6 +3264,34 @@
         "id": "gear-shift-linkage",
         "name": "Gear Shift Linkage"
       }
+    },
+    {
+      "category_id": "filters",
+      "subcategory": {
+        "id": "filter-head",
+        "name": "Filter Head"
+      }
+    },
+    {
+      "category_id": "clutch-parts",
+      "subcategory": {
+        "id": "clutch-release-parts",
+        "name": "Clutch Release Parts"
+      }
+    },
+    {
+      "category_id": "clutch-parts",
+      "subcategory": {
+        "id": "clutch-pipe",
+        "name": "Clutch Pipe"
+      }
+    },
+    {
+      "category_id": "cooling-system",
+      "subcategory": {
+        "id": "coolant-pipe-fitting",
+        "name": "Coolant Pipe Fitting"
+      }
     }
   ],
   "redirects": [
@@ -2580,6 +3299,16 @@
       "product_id": "SVKS000096",
       "old_slug": "272425000235-clutch-disc-assy-dia-275-bs6",
       "new_slug": "272425000235-clutch-set-assy-dia-215-bs6"
+    },
+    {
+      "product_id": "SVKS000242",
+      "old_slug": "brake-pipe-clutch-oo-84",
+      "new_slug": "clutch-hydraulic-pipe-84-inch-oo"
+    },
+    {
+      "product_id": "SVKS000244",
+      "old_slug": "cbau003rd-10-sq-mm-thin-wall-pvc-cbl-black-25m",
+      "new_slug": "cbau003rd-1-0-sq-mm-thin-wall-pvc-cable-red-25m"
     }
   ],
   "vehicle_alias_updates": [
@@ -2774,6 +3503,174 @@
       "aliases": [
         "Tata 207DI"
       ]
+    },
+    {
+      "id": "tata-207-new-model",
+      "slug": "tata-207-new-model",
+      "model": "Tata 207 New Model",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "tata-407-new-model",
+      "slug": "tata-407-new-model",
+      "model": "Tata 407 New Model",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "tata-spacio",
+      "slug": "tata-spacio",
+      "model": "Tata Spacio",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "tata-marcopolo",
+      "slug": "tata-marcopolo",
+      "model": "Tata Marcopolo",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-canter",
+      "slug": "eicher-canter",
+      "model": "Eicher Canter",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "tata-ace-mega",
+      "slug": "tata-ace-mega",
+      "model": "Tata Ace Mega",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "tata-ace-ht",
+      "slug": "tata-ace-ht",
+      "model": "Tata Ace HT",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "ashok-leyland-4019",
+      "slug": "ashok-leyland-4019",
+      "model": "Ashok Leyland 4019",
+      "manufacturer_name": "Ashok Leyland",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-pro-3013",
+      "slug": "eicher-pro-3013",
+      "model": "Eicher Pro 3013",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-pro-3015-tci-bs-iv",
+      "slug": "eicher-pro-3015-tci-bs-iv",
+      "model": "Eicher Pro 3015 TCI BS IV",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "ashok-leyland-mitr",
+      "slug": "ashok-leyland-mitr",
+      "model": "Ashok Leyland MiTR",
+      "manufacturer_name": "Ashok Leyland",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "ashok-leyland-partner",
+      "slug": "ashok-leyland-partner",
+      "model": "Ashok Leyland Partner",
+      "manufacturer_name": "Ashok Leyland",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-10-75",
+      "slug": "eicher-10-75",
+      "model": "Eicher 10.75",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-e2-plus",
+      "slug": "eicher-e2-plus",
+      "model": "Eicher E2 Plus",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-10-90-l40",
+      "slug": "eicher-10-90-l40",
+      "model": "Eicher 10.90 L40",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-pro-1049",
+      "slug": "eicher-pro-1049",
+      "model": "Eicher Pro 1049",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-pro-series-1075",
+      "slug": "eicher-pro-series-1075",
+      "model": "Eicher Pro Series 1075",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-pro-series-1080",
+      "slug": "eicher-pro-series-1080",
+      "model": "Eicher Pro Series 1080",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-galaxy-30-25",
+      "slug": "eicher-galaxy-30-25",
+      "model": "Eicher Galaxy 30.25",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-galaxy-30-25-xp",
+      "slug": "eicher-galaxy-30-25-xp",
+      "model": "Eicher Galaxy 30.25 XP",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-galaxy-33-25",
+      "slug": "eicher-galaxy-33-25",
+      "model": "Eicher Galaxy 33.25",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-jumbo-15-16",
+      "slug": "eicher-jumbo-15-16",
+      "model": "Eicher Jumbo 15.16",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-jumbo-20-16",
+      "slug": "eicher-jumbo-20-16",
+      "model": "Eicher Jumbo 20.16",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "tata-lpt-1613",
+      "slug": "tata-lpt-1613",
+      "model": "Tata LPT 1613",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle"
     }
   ],
   "review_notes": {
