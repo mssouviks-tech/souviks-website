@@ -1,0 +1,2595 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-06",
+  "scope": "SVKS000051-SVKS000200",
+  "source": "Sequential SKU audit batches SVKS000051–SVKS000200; buyer-facing descriptions, evidence-based fitment and category/subcategory corrections only. Prices, discounts, HSN, GST, manufacturer references, stock and activation are protected.",
+  "records": [
+    {
+      "id": "SVKS000051",
+      "fields": {
+        "description": "The Rider 15 mm PVC T-type PU connector is a push-to-connect fitting that joins three polyurethane air-line sections to create a branch in a pneumatic circuit. Its tee layout helps route compressed-air tubing through a compact connection point.",
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Branch Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): no vehicle-specific OE or manufacturer fitment cross-reference is attached to this Rider 15 mm PVC T-fitting. Match tube outside diameter, fitting profile, port orientation and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000052",
+      "fields": {
+        "description": "The Rider 15 mm steel straight PU connector joins two matching polyurethane air tubes in line. Its push-to-connect ends provide a compact, removable connection for pneumatic air-line routing.",
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Straight Coupling",
+          "Fitment qualification (catalogue audit, 5 December 2026): no vehicle-specific OE or manufacturer fitment cross-reference is attached to this Rider 15 mm steel straight connector. Match tube outside diameter, push-in profile, seal type and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000053",
+      "fields": {
+        "description": "The TVS Girling 16 mm Benjo Washer is a sealing washer used at a banjo-style fitting. It compresses between the fitting and its mating face to help seal the joint and reduce fluid or air leakage.",
+        "applications": [
+          "Banjo Fitting Joint Sealing",
+          "Fluid-Line Connection Service",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 mm nominal size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness, material and sealing face against the banjo bolt/fitting before supply."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000074",
+      "fields": {
+        "description": "The TVS Girling 18 mm Benjo Washer is a sealing washer used at a banjo-style fitting. It compresses between the fitting and its mating face to help seal the joint and reduce fluid or air leakage.",
+        "applications": [
+          "Banjo Fitting Joint Sealing",
+          "Fluid-Line Connection Service",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 18 mm nominal size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness, material and sealing face against the banjo bolt/fitting before supply."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000083",
+      "fields": {
+        "description": "The TVS Girling 20 mm Benjo Washer is a sealing washer used at a banjo-style fitting. It compresses between the fitting and its mating face to help seal the joint and reduce fluid or air leakage.",
+        "applications": [
+          "Banjo Fitting Joint Sealing",
+          "Fluid-Line Connection Service",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 20 mm nominal size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness, material and sealing face against the banjo bolt/fitting before supply."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000085",
+      "fields": {
+        "description": "The TVS Girling 22 mm Benjo Washer is a sealing washer used at a banjo-style fitting. It compresses between the fitting and its mating face to help seal the joint and reduce fluid or air leakage.",
+        "applications": [
+          "Banjo Fitting Joint Sealing",
+          "Fluid-Line Connection Service",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 22 mm nominal size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness, material and sealing face against the banjo bolt/fitting before supply."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000054",
+      "fields": {
+        "description": "The TVS Girling 16 mm Mounting Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000056",
+      "fields": {
+        "description": "The TVS Girling 16 mm Steel Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000075",
+      "fields": {
+        "description": "The TVS Girling 18 mm Mounting Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 18 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000077",
+      "fields": {
+        "description": "The TVS Girling 18 mm Steel Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 18 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000084",
+      "fields": {
+        "description": "The TVS Girling 20 mm Mounting Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 20 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000086",
+      "fields": {
+        "description": "The TVS Girling 22 mm Mounting Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 22 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000089",
+      "fields": {
+        "description": "The TVS Girling 24 mm Mounting Washer sits beneath a bolt head or nut to distribute clamping force and protect the mating surface. Match its bore and outside diameter to the fastener and joint.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 24 mm nominal washer size does not establish vehicle fitment. Confirm inside diameter, outside diameter, thickness and seating profile against the fastener and mating component."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000055",
+      "fields": {
+        "description": "The TVS Girling 16 mm Spring Washer is a split spring-loaded washer used beneath a nut or bolt head. Its spring action helps maintain pressure in a fastened joint and resist loosening under vibration.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Spring-Loaded Fastener Retention",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 mm nominal spring-washer size does not establish vehicle fitment. Confirm washer dimensions, section, spring form and matching fastener before supply."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000076",
+      "fields": {
+        "description": "The TVS Girling 18 mm Spring Washer is a split spring-loaded washer used beneath a nut or bolt head. Its spring action helps maintain pressure in a fastened joint and resist loosening under vibration.",
+        "applications": [
+          "Bolted Joint Assembly",
+          "Spring-Loaded Fastener Retention",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 18 mm nominal spring-washer size does not establish vehicle fitment. Confirm washer dimensions, section, spring form and matching fastener before supply."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000057",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 Nylon-Insert Lock Nut uses a polymer insert to increase resistance to loosening on a matching threaded stud or bolt. Match the thread pitch and nut dimensions to the mating fastener.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Vibration-Resistant Nut Retention",
+          "Fitment qualification (catalogue audit, 5 December 2026): the image shows a nylon-insert lock nut, but no vehicle-specific OE cross-reference or fastener grade is recorded. Confirm the 16 × 1.5 thread, nut height, across-flats size and required grade against the mating stud."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000058",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 Nut secures a matching threaded stud or bolt in a bolted joint. Its 16 mm nominal thread diameter and 1.5 mm pitch must match the mating fastener.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 thread designation alone does not establish vehicle fitment. Confirm thread pitch, nut height, across-flats size and required grade against the mating stud."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000059",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 100 mm Bolt fastens components through a matching threaded hole or nut. The listed dimensions identify a 16 mm nominal thread, 1.5 mm pitch and 100 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 100 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000066",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 125 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 125 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 125 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000067",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 143 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 143 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 143 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000068",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 150 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 150 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 150 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000069",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 174 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 174 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 174 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000070",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 50 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 50 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 50 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000071",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 60 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 60 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 60 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000072",
+      "fields": {
+        "description": "The TVS Girling 16 × 1.5 × 75 mm Bolt secures components through a matching threaded hole or nut. Its listed dimensions are a 16 mm nominal thread, 1.5 mm pitch and 75 mm length; confirm the required grade and seating profile.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 16 × 1.5 × 75 designation records nominal diameter, pitch and listed length, but does not establish vehicle fitment or fastener grade. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000060",
+      "fields": {
+        "description": "The Spicer SABD2149D200 ACE Brake Drum provides the rotating friction surface against which the brake shoes press to slow the wheel. The Dana Spicer listing specifies the Tata Ace 0.75-ton application and a four-hole mounting pattern.",
+        "applications": [
+          "Rear Brake System",
+          "Wheel-End Braking Assembly",
+          "Fitment evidence (Dana Spicer exact-part listing, SABD2149D200): Tata Ace 0.75 T; four-hole drum, 200 mm ID and 225 mm OD. Confirm wheel-end configuration before supply. Source: https://www.danaaftermarket.in/contact.aspx/images/images/simg/js/images/js/js/brand/simg/pd-11_spicer-ace-brake-drum-sabd2149d200"
+        ],
+        "vehicles": [
+          "Tata Ace"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000061",
+      "fields": {
+        "description": "The Spicer SADC2149KDC ACE Banjo Differential Major Kit is used to rebuild the differential gear assembly in the Tata Ace 0.75-ton Banjo axle. The differential distributes drive to the rear wheels while allowing them to rotate at different speeds during a turn.",
+        "vehicles": [
+          "Tata Ace"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000062",
+      "fields": {
+        "description": "The Spicer SACW2149B398 ACE Banjo Crown Wheel and Pinion set transfers drive through the differential. Its 39-tooth crown wheel and 8-tooth pinion provide a 4.875:1 final-drive ratio for the specified Tata Ace and Tata Magic Banjo axle configurations.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000063",
+      "fields": {
+        "description": "The Tata Genuine Parts 254705116312 Timing Belt synchronises crankshaft and camshaft rotation to maintain correct engine valve timing. It is a toothed timing-drive component, not an accessory V-ribbed belt. Souviks' application record lists Tata 407, Tata 709 and Tata 1109.",
+        "vehicles": [
+          "Tata 407",
+          "Tata 709",
+          "Tata 1109"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000064",
+      "fields": {
+        "description": "The Tata Genuine Parts 269533403101 Taper Roller Bearing 30204 is a separable cone-and-cup bearing with tapered rollers. Its standard 20 × 47 × 15.25 mm dimensions support combined radial and axial loads in the specified rotating assembly.",
+        "applications": [
+          "Front Wheel Hub Bearing (Tata Ace)",
+          "Engine Water-Pump Bearing (Tata 1512)",
+          "Fitment reconciliation (exact OE number 269533403101 / bearing 30204): the Delta Bearing application table supports Tata Ace front-wheel inner and Tata 1512 water-pump applications. It does not verify the previously tagged Tata 1109, 1210 or 1312. Match cone/cup, dimensions and installed position. Source: https://www.deltabearing.com/application/21/bearings-for-tata.html"
+        ],
+        "vehicles": [
+          "Tata Ace",
+          "Tata 1512"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000065",
+      "fields": {
+        "description": "The Roots 24V/VSU024H Vibrosonic Horn produces a clear audible warning signal from a 24-volt vehicle electrical system. The Vibrosonic product family is described by Roots as universal-fit for cars, trucks, jeeps and tractors.",
+        "applications": [
+          "Vehicle Warning Horn System",
+          "Commercial-Vehicle Safety Signalling",
+          "Manufacturer application evidence (Roots Automotives, Vibrosonic horn family): Roots describes the series as universal-fit and lists 24 V among the available voltages. Confirm the exact stock code, current draw, terminals and mounting before connection. Source: https://www.rootsautomotives.com/air-horns/"
+        ],
+        "vehicles": [
+          "Universal"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000073",
+      "fields": {
+        "description": "The Rider 16 mm PVC straight PU connector joins two matching polyurethane air tubes in line. Its push-to-connect ends make it useful for compact pneumatic tubing runs and service connections.",
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Straight Coupling",
+          "Fitment qualification (catalogue audit, 5 December 2026): no vehicle-specific OE or manufacturer fitment cross-reference is attached to this Rider 16 mm PVC straight connector. Match tube outside diameter, push-in profile, seal type and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000079",
+      "fields": {
+        "description": "The TVS Girling 18 × 15 Union joins two pneumatic-line connections with the listed end sizes of 18 mm and 15 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 18 × 15 union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000080",
+      "fields": {
+        "description": "The TVS Girling 18 mm Union joins two pneumatic-line connections with the listed end sizes of 18 mm and 18 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 18 mm union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000081",
+      "fields": {
+        "description": "The TVS Girling 18 × 22 Union joins two pneumatic-line connections with the listed end sizes of 18 mm and 22 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 18 × 22 union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000082",
+      "fields": {
+        "description": "The TVS Girling 18 × 26 Union joins two pneumatic-line connections with the listed end sizes of 18 mm and 26 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 18 × 26 union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000087",
+      "fields": {
+        "description": "The TVS Girling 22 × 22 Union joins two pneumatic-line connections with the listed end sizes of 22 mm and 22 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 22 × 22 union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000088",
+      "fields": {
+        "description": "The TVS Girling 22 × 26 Union joins two pneumatic-line connections with the listed end sizes of 22 mm and 26 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 22 × 26 union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000092",
+      "fields": {
+        "description": "The TVS Girling 26 × 26 Union joins two pneumatic-line connections with the listed end sizes of 26 mm and 26 mm. It helps connect or transition air-system tubing between components; match the connection profile, thread form and sealing method to the installed line.",
+        "applications": [
+          "Pneumatic Line Connection",
+          "Air-System Line Routing",
+          "Fitment qualification (catalogue audit, 5 December 2026): this 26 × 26 union has size information but no vehicle-specific OE cross-reference. Match both connection sizes, thread form, sealing method and pressure rating against the installed pneumatic line."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000090",
+      "fields": {
+        "description": "The Harish 25 mm Spring Leaf Side Washer, 4 mm thick, provides a bearing and spacing surface at the side of a leaf-spring pack. Its specified size and thickness help maintain the intended clearance between adjacent suspension components.",
+        "vehicles": [],
+        "applications": [
+          "Leaf Spring Assembly",
+          "Suspension Maintenance",
+          "Spring Pack Rebuilding",
+          "Fitment qualification (catalogue audit, 5 December 2026): no manufacturer part number or chassis-specific OE cross-reference is recorded. The 25 mm nominal size and 4 mm thickness do not independently verify Tata LPT, Ashok Leyland or Eicher fitment. Confirm spring-pack width, washer profile and installed position before assigning a vehicle."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000091",
+      "fields": {
+        "description": "The Harish 25 mm Spring Leaf Side Washer, 5 mm thick, provides a bearing and spacing surface at the side of a leaf-spring pack. Its specified size and thickness help maintain the intended clearance between adjacent suspension components.",
+        "vehicles": [],
+        "applications": [
+          "Leaf Spring Assembly",
+          "Suspension Repair",
+          "Fitment qualification (catalogue audit, 5 December 2026): no manufacturer part number or chassis-specific OE cross-reference is recorded. The 25 mm nominal size and 5 mm thickness do not independently verify Tata LPT or Ashok Leyland fitment. Confirm spring-pack width, washer profile and installed position before assigning a vehicle."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000093",
+      "fields": {
+        "description": "The Rider R7720 Front Wheel Double-Collar Oil Seal fits at the front hub to retain wheel-bearing grease and help keep dust and moisture out of the bearing assembly. The listed seal dimensions are 130 × 105 × 13 mm; confirm the hub and seal-seat dimensions before installation.",
+        "vehicles": [
+          "Tata 1312"
+        ],
+        "applications": [
+          "Front Wheel Hub Oil Seal",
+          "Wheel Bearing Grease Retention",
+          "Fitment evidence (Rider HCV catalogue, R7720): Front Wheel Double Collar, 130 × 105 × 13 mm, Tata 1312. Confirm seal OD, ID, width and hub fit before supply. Source: https://www.scribd.com/document/957293746/Rider-Hcv-Catalogue-PDF"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000094",
+      "fields": {
+        "description": "The Tata Genuine Parts 272425000134 200 mm Clutch Disc and Cover Assembly combines the friction disc with its pressure cover. The matched assembly transmits engine torque when engaged and releases the driveline for gear changes; Tata's Super Ace Euro-II catalogue lists the 200 mm set for Super Ace and Venture applications.",
+        "vehicles": [
+          "Tata Super Ace",
+          "Tata Venture"
+        ],
+        "applications": [
+          "Clutch Transmission System",
+          "Manufacturer fitment evidence (Tata Genuine Clutch Reckoner and Super Ace Euro-II DLE parts catalogue, exact OE reference 272425000134): 200 mm clutch disc-and-cover assembly for Super Ace/Venture. The Tata catalogue separately lists the matching 200 mm disc as 272425200147 and cover as 272425400140. Controlled vehicle records do not currently contain Super Ace or Venture, so no vehicle-page tag is published. Sources: https://3.imimg.com/data3/PU/CD/MY-6342005/tata-genuine-clutche.pdf ; https://www.tatamotors.co.id/old/wp-content/uploads/2017/03/SUPER-ACE-DLE.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000095",
+      "fields": {
+        "description": "The Tata Genuine Parts 272425000223 190 mm Clutch Assembly is a matched clutch set for the Tata Intra V10 800 cc application. The set connects engine torque to the transmission when engaged and releases it for gear changes.",
+        "vehicles": [
+          "Tata Intra V10"
+        ],
+        "applications": [
+          "Clutch Transmission System",
+          "Manufacturer fitment evidence (Tata Intra V10 800 cc BS4 parts catalogue and Valeo Clutches 2024; exact OE reference 272425000223): identified as a 190 mm clutch set for Intra V10. Sources: https://www.scribd.com/document/690992877/Intra-V10 ; https://ammanauto.co.in/assets/BROUCHER/OEM/Valeo_Clutch.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000096",
+      "fields": {
+        "slug": "272425000235-clutch-set-assy-dia-215-bs6",
+        "product_name": "Clutch Set Assy. Dia 215 BS6",
+        "name": "Clutch Set Assy. Dia 215 BS6",
+        "subcategory_id": "clutch-assembly",
+        "subcategory_name": "Clutch Assembly",
+        "subcategory": "Clutch Assembly",
+        "vehicles": [
+          "Tata Intra V30"
+        ],
+        "description": "The Tata Genuine Parts 272425000235 215 mm Clutch Set Assembly combines the clutch disc and pressure cover to engage and disengage the engine-to-transmission drive. Manufacturer cross-reference identifies this set for the Tata Intra V30 1.5 L diesel application.",
+        "applications": [
+          "Clutch Transmission System",
+          "Manufacturer fitment evidence (Valeo Clutches 2024 catalogue; exact OE reference 272425000235): clutch set for Tata Intra V30 1.5 L diesel, 215 mm, Valeo application 843662. The OE 272425200235 is the matching disc and 272425400235 is the matching cover. This corrects the old catalogue title “Dia 275” and its standalone-disc classification. Source: https://ammanauto.co.in/assets/BROUCHER/OEM/Valeo_Clutch.pdf"
+        ],
+        "dimension_specs_mm": [
+          {
+            "name": "Nominal clutch/pressure-plate diameter",
+            "value_mm": 215,
+            "source": "Valeo Clutches 2024 catalogue; exact OE reference 272425000235; Intra V30 1.5 L diesel, application 843662"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SVKS000097",
+      "fields": {
+        "description": "The Tata Genuine Parts 272425200235 215 mm Clutch Disc provides the friction surface between the flywheel and pressure cover to transmit engine torque when engaged and separate the drive during gear changes. The manufacturer cross-reference lists it for Tata Intra V30 1.5 L diesel.",
+        "vehicles": [
+          "Tata Intra V30"
+        ],
+        "applications": [
+          "Clutch Transmission System; Manufacturer exact-reference fitment: 272425200235 is the matching 215 mm clutch disc for Tata Intra V30 1.5 L diesel, Valeo application 843662. Match spline, cover and engine variant. Source: https://ammanauto.co.in/assets/BROUCHER/OEM/Valeo_Clutch.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000098",
+      "fields": {
+        "description": "The Tata Genuine Parts 272425400235 215 mm Clutch Cover Assembly clamps the clutch disc against the flywheel when engaged and releases clamping force when the clutch is operated. The manufacturer cross-reference lists it for Tata Intra V30 1.5 L diesel.",
+        "vehicles": [
+          "Tata Intra V30"
+        ],
+        "applications": [
+          "Clutch Transmission System; Manufacturer exact-reference fitment: 272425400235 is the matching 215 mm clutch cover for Tata Intra V30 1.5 L diesel, Valeo application 843662. Match spline, cover and engine variant. Source: https://ammanauto.co.in/assets/BROUCHER/OEM/Valeo_Clutch.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000099",
+      "fields": {
+        "subcategory_id": "v-ribbed-belt",
+        "subcategory_name": "V-Ribbed Belt",
+        "subcategory": "V-Ribbed Belt",
+        "vehicles": [
+          "Tata Prima",
+          "Tata 4018"
+        ],
+        "description": "The Tata Genuine Parts 278603990126 V-Ribbed Belt drives engine-mounted accessories through its multiple longitudinal ribs and matching pulley grooves. Tata commercial-vehicle catalogues list it for specific Prima and 4018 engine configurations; match the belt profile and pulley routing to the engine before supply.",
+        "applications": [
+          "Engine Accessory Drive System",
+          "Manufacturer catalogue fitment reconciliation (exact part number 278603990126): Tata Prima LX 252.7 TC ISU6.9 BS III catalogue lists this belt in the water-pump drive group; Tata LPS 4018 TC 6BT BS II catalogue lists the same number under alternator mounting. These exact engine/vehicle records do not support the earlier Tata 1109 / 1210 / 1312 tags. Sources: https://www.pssao.com/catlog/tm/prima.pdf ; https://www.pssao.com/catlog/tm/hcv-3.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000100",
+      "fields": {
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "description": "The Tata Genuine Parts 278801135304 Oil Sump Gasket seals the joint between the engine crankcase and oil sump to help prevent engine-oil leakage and maintain lubrication. Tata parts catalogues list this gasket for Ace and specific Magic 7S CNG BS-IV applications.",
+        "applications": [
+          "Engine Lubrication System",
+          "Oil Sump Sealing",
+          "Engine Overhaul",
+          "Manufacturer catalogue fitment evidence (Tata Motors commercial-vehicle parts catalogue, Magic 7S 275 CNG BS-IV, VC 55233320000R, p. 8; exact part 278801135304): listed as Gasket-Oil Sump BS2/3/4/6. A separate Tata Ace parts catalogue also lists the exact reference. Confirm the engine/emissions variant before supply. Sources: https://pssao.com/catlog/tm/ace.pdf ; https://www.customercare-cv.tatamotors.com/tata-genuine-parts/product-catalogue.aspx"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000078",
+      "fields": {
+        "description": "The TVS Girling 18 × 110 mm Bolt secures components through a matching threaded hole or nut. The product name records an 18 mm nominal diameter and 110 mm listed length; confirm the thread pitch, grade and seating profile against the original fastener.",
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification (catalogue audit, 5 December 2026): the 18 × 110 designation records nominal diameter and listed length only; thread pitch, grade and vehicle fitment are not established. Confirm under-head length, thread length, head/seat profile and property class against the mating joint."
+        ],
+        "vehicles": []
+      }
+    },
+    {
+      "id": "SVKS000101",
+      "fields": {
+        "description": "Tata Genuine Parts cylinder head cover assembly closes the top of the cylinder head and protects the rocker-arm and valve-train area from dust and debris while helping contain engine oil. Select the BS 2/3/4 version only after matching the engine family and cover revision.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Engine Top Cover System",
+          "Valve Train Protection",
+          "Tata Motors ACE EX2 / Euro II export catalogue, VC 55372220000R, exact reference 278801150104: complete cylinder-head-cover assembly for ACE EX2 through August 2015. Verify engine family, emissions norm and cover revision before widening the application. Source: https://www.tatamotors.co.id/old/wp-content/uploads/2017/03/ACE-EX-2.pdf"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "engine-valve-components",
+        "subcategory_name": "Engine Valve Components",
+        "subcategory": "Engine Valve Components"
+      }
+    },
+    {
+      "id": "SVKS000102",
+      "fields": {
+        "description": "The Tata Genuine Parts cylinder-head-cover gasket seals the joint between the cylinder-head cover and the cylinder head, helping prevent engine-oil seepage around the valve-train area. Match the BS 2/3/4 specification, gasket profile and cover revision to the engine before installation.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Ace Gold",
+          "Tata Ace HT",
+          "Tata Magic",
+          "Tata Ace XL"
+        ],
+        "applications": [
+          "Engine Sealing System",
+          "Cylinder Head Cover Assembly",
+          "Tata ACE EX2 export catalogue lists exact reference 278801155304 as the cylinder-head-cover gasket. Boodmo exact-reference listing also shows ACE, ACE Gold, ACE HT, ACE Magic and ACE XL 0.7 L engine variants across BS II/III/IV. Sources: https://www.tatamotors.co.id/old/wp-content/uploads/2017/03/ACE-EX-2.pdf ; https://boodmo.com/catalog/part-gasket_cyl_head_cover_bs2_3_4-58376631/"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "gasket",
+        "subcategory_name": "Gasket",
+        "subcategory": "Gasket"
+      }
+    },
+    {
+      "id": "SVKS000103",
+      "fields": {
+        "description": "The Tata Genuine Parts engine-overhaul seal sub-kit is a service kit of sealing components used during an engine rebuild or overhaul. It helps renew sealing points disturbed during dismantling; confirm the kit contents and engine variant against the package or supplier list before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Engine Overhaul",
+          "Engine Rebuild",
+          "Tata e-Dukaan lists exact reference 278801990103 as “SUB KIT-SEAL ENG.OVERHAUL”; that listing does not identify a chassis or vehicle model. No vehicle-specific application is asserted. Source: https://newui.edukaan.tatamotors/spare-parts/engine/eng-gasket-tata"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "gasket",
+        "subcategory_name": "Gasket",
+        "subcategory": "Gasket"
+      }
+    },
+    {
+      "id": "SVKS000104",
+      "fields": {
+        "description": "The Tata Genuine Parts air-filter element removes dust and airborne particles from intake air before it reaches the engine, helping protect cylinders and intake components from abrasive contamination. Match the element shape, sealing face and engine air-cleaner housing to the vehicle variant before supply.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Engine Air Intake Filtration",
+          "Air Cleaner Assembly",
+          "Bosch CV Filters catalogue lists exact OE reference 278809130114 for Ace Magic 0.7, Ace 0.7D and Ace BS IV 0.8. Conflicting 1109/1210/1312 tags have been removed. Source: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pdf_49/cv_filters.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000105",
+      "fields": {
+        "description": "The Tata Genuine Parts crankshaft rear oil seal closes the rear crankshaft opening in the crankcase, retaining engine oil around the rotating shaft and helping keep dust out of the engine. Match the seal size and crankcase seat to the specific engine and emissions variant.",
+        "vehicles": [
+          "Tata Magic"
+        ],
+        "applications": [
+          "Engine Crankcase Sealing",
+          "Crankshaft Rear Seal",
+          "Tata Motors MAGIC 7S 275 CNG BS-IV catalogue, VC 55233320000R, Group 00 Engine, exact reference 279001107802: rear crankshaft oil seal BS 1/2/3/4/6. This confirms that configuration only. Source: https://pssao.com/catlog/tm/ace.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000106",
+      "fields": {
+        "description": "The Tata Genuine Parts crankshaft gear transfers rotation from the crankshaft into the engine gear train. Correct tooth form, bore, hub profile and engine version are essential for proper engagement; compare the removed gear and engine code before ordering.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Super Ace"
+        ],
+        "applications": [
+          "Engine Crankshaft Drive",
+          "Engine Gear Train",
+          "Tata ACE EX2 export catalogue lists exact reference 279005110107 as a sintered crankshaft gear. Tata Super Ace Euro-II DLE catalogue also lists the same reference in the 475 IDI TCIC engine. Verify engine code and tooth profile. Sources: https://www.tatamotors.co.id/old/wp-content/uploads/2017/03/ACE-EX-2.pdf ; https://tatamotors.co.id/old/wp-content/uploads/2017/03/SUPER-ACE-DLE.pdf"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "engine-timing-gear",
+        "subcategory_name": "Engine Timing Gear",
+        "subcategory": "Engine Timing Gear"
+      }
+    },
+    {
+      "id": "SVKS000107",
+      "fields": {
+        "description": "The Tata Genuine Parts oil-filter assembly cleans circulating engine oil by capturing solid contaminants before the oil returns to the engine's lubricated components. Match the filter housing, sealing face and engine application to the original unit before replacement.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Engine Lubrication Filtration",
+          "Oil Filter Housing",
+          "Nitol Motors e-Dukan identifies exact Tata reference 279018130107 as “OIL FILTER ASSY ACE/EX2”; former 1109/1210/1312 tags removed. Confirm housing, thread and seal face. Source: https://www.nitoltata-edukan.com/"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000108",
+      "fields": {
+        "description": "The Tata Genuine Parts front brake disc provides the rotating friction surface that the brake pads clamp to slow the wheel. This ventilated disc is specified for selected Super Ace, Ace Venture and Intra variants; confirm diameter, thickness, hub offset and mounting pattern before installation.",
+        "vehicles": [
+          "Tata Super Ace",
+          "Tata Ace Venture",
+          "Tata Intra V10",
+          "Tata Intra V20"
+        ],
+        "applications": [
+          "Front Disc Brake System",
+          "Wheel-End Braking Assembly",
+          "Setco Auto Systems exact reference 281842103701 / SBDR-2705 lists Super Ace, Ace Venture and Intra V10/V20. The controlled Tata Intra tag is limited to V10/V20. Source: https://setcoauto.com/product/brake-disc/"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000109",
+      "fields": {
+        "description": "The Tata Genuine Parts front hub supports the wheel at the axle end and provides the machined seating surfaces for wheel-end bearings and related hardware. Confirm bearing seats, hub offset, stud pattern and brake interface against the vehicle's front axle before fitting.",
+        "vehicles": [
+          "Tata Magic"
+        ],
+        "applications": [
+          "Front Axle Assembly",
+          "Wheel-End Hub and Bearing System",
+          "Tata MAGIC 7S 275 CNG BS-IV parts catalogue, VC 55233320000R, Group 33, exact reference 282933103702: front hub BS 2/3/4. Source: https://pssao.com/catlog/tm/ace.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000110",
+      "fields": {
+        "description": "The TVS Girling rotor is a brake-disc component that provides a rotating friction surface for compatible caliper brake systems. The current part-number reference conflicts with the Tata Ace tag, so the rotor's stamped code, diameter, thickness and offset must be matched before confirming any vehicle application.",
+        "vehicles": [],
+        "applications": [
+          "Front Disc Brake System",
+          "Wheel-End Braking Assembly",
+          "TVS Girling exact-code index assigns 29390067 to Ciaz/Dzire/Ritz/Swift and lists 29390069 for Tata Ace/Magic. The Tata Ace tag is removed until stamped code and dimensions are checked. Source: https://ashvinautoparts.com/tvs-girling/"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-disc",
+        "subcategory_name": "Brake Disc",
+        "subcategory": "Brake Disc"
+      }
+    },
+    {
+      "id": "SVKS000111",
+      "fields": {
+        "description": "The Tata Genuine Parts ventilated front brake disc supplies the friction surface for the front caliper and uses internal ventilation passages to help dissipate heat during repeated braking. Match the 17 mm thickness, disc diameter, hub offset and mounting holes to the axle specification.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Front Disc Brake System",
+          "Ventilated Brake Disc",
+          "Setco catalogue exact reference 282942103701 / SBDR-2704 lists Tata ACE/MAGIC; Tata Magic 7S CNG parts catalogue also identifies a 17 mm ventilated disc. Sources: https://setcoauto.com/product/brake-disc/ ; https://pssao.com/catlog/tm/ace.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000112",
+      "fields": {
+        "description": "The Tata Genuine Parts left-hand cabin door-latch assembly secures the door in its closed position and releases it when the handle linkage is operated. Match the latch handedness, striker position and door mechanism to the cab before replacement.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Cabin Door Locking System",
+          "Door Handle and Latch Linkage",
+          "Tata ACE EX2 export catalogue, Body Group 60, exact reference 282972300119: LEFT-HAND door latch; RH counterpart is 282972300120. Source: https://www.tatamotors.co.id/old/wp-content/uploads/2017/03/ACE-EX-2.pdf"
+        ],
+        "category_id": "fasteners-hardware",
+        "category_name": "Fasteners & Hardware",
+        "category": "Fasteners & Hardware",
+        "subcategory_id": "door-latch",
+        "subcategory_name": "Door Latch",
+        "subcategory": "Door Latch"
+      }
+    },
+    {
+      "id": "SVKS000113",
+      "fields": {
+        "description": "The Tata Genuine Parts major differential-case kit is used when rebuilding the differential in a driven axle. It restores the internal gear support and torque-distribution assembly; confirm the axle family, case design, final-drive ratio and chassis code before ordering.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Rear Differential Assembly",
+          "Differential and Final-Drive Overhaul",
+          "Tata Ace/Ace HT Group 35 catalogue exact reference 285035300109 lists the major differential-case kit for specified Salisbury rear axles; Tata Magic source also lists the exact kit for specified chassis. Confirm axle family and ratio. Sources: https://www.scribd.com/document/656106804/ACE-HT ; https://www.scribd.com/document/655235579/Magic"
+        ],
+        "category_id": "suspension-steering",
+        "category_name": "Suspension & Steering",
+        "category": "Suspension & Steering",
+        "subcategory_id": "differential-kit",
+        "subcategory_name": "Differential Kit",
+        "subcategory": "Differential Kit"
+      }
+    },
+    {
+      "id": "SVKS000114",
+      "fields": {
+        "description": "The Tata Genuine Parts gearbox top-cover assembly closes the upper opening of the manual transmission and carries the gear-selector and shift-control mechanism. Correct fitment depends on the gearbox family and selector-shaft arrangement, not vehicle model name alone.",
+        "vehicles": [
+          "Tata Magic"
+        ],
+        "applications": [
+          "Manual Transmission System",
+          "Gear Selector Assembly",
+          "Tata ACE MAGIC 275 IDI NA BS2 parts catalogue, VC 55231520000R, exact reference 285126700112: GB65 top-cover assembly for the specified gearbox. Former 1109/1210/1312 tags removed. Sources: https://www.scribd.com/document/816409121/Ace-magic ; https://edukaan.cv.tatamotors/spare-parts/gear-parts/gb-65"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "gear-top-cover",
+        "subcategory_name": "Gear Top Cover",
+        "subcategory": "Gear Top Cover"
+      }
+    },
+    {
+      "id": "SVKS000115",
+      "fields": {
+        "description": "The Tata Genuine Parts 1st/2nd-speed synchronizer kit helps equalise the speed of transmission components before the selected gear engages, supporting smoother shifting and reducing gear clash. Match the gearbox family, synchronizer sleeve and kit contents to the original assembly.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Ace HT Diesel"
+        ],
+        "applications": [
+          "Manual Transmission Overhaul",
+          "1st/2nd-Speed Gear Synchronizer",
+          "Tata ACE/ACE HT Diesel BS-IV parts catalogue, chassis 445057, exact reference 285126200115: 1/2-speed synchronizer kit for the specified gearbox. Source: https://www.scribd.com/document/512677113/TATA-ACE-TATA-ACE-HT-DIESEL-BS-IV"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "engine-bushes-synchronizers",
+        "subcategory_name": "Engine Bushes & Synchronizers",
+        "subcategory": "Engine Bushes & Synchronizers"
+      }
+    },
+    {
+      "id": "SVKS000116",
+      "fields": {
+        "description": "The Tata Genuine Parts 3rd/4th-speed synchronizer kit helps match rotational speed before gear engagement, supporting smoother shifting in the specified gearbox. Verify the selector, sleeve, hub and gearbox code against the original assembly before ordering.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Ace HT Diesel"
+        ],
+        "applications": [
+          "Manual Transmission Overhaul",
+          "3rd/4th-Speed Gear Synchronizer",
+          "Tata ACE/ACE HT Diesel BS-IV parts catalogue, chassis 445057, exact reference 285126200116: 3/4-speed synchronizer kit for the specified gearbox. Source: https://www.scribd.com/document/512677113/TATA-ACE-TATA-ACE-HT-DIESEL-BS-IV"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "engine-bushes-synchronizers",
+        "subcategory_name": "Engine Bushes & Synchronizers",
+        "subcategory": "Engine Bushes & Synchronizers"
+      }
+    },
+    {
+      "id": "SVKS000117",
+      "fields": {
+        "description": "The Tata Genuine Parts main-shaft oil seal retains gearbox lubricant where the transmission main shaft passes through the housing. Its listed 38 × 48 × 8 mm size must match the shaft, housing bore and gearbox family to prevent oil leakage after installation.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Super Ace",
+          "Tata Ace HT Diesel"
+        ],
+        "applications": [
+          "Gearbox Sealing System",
+          "Transmission Main-Shaft Seal",
+          "Tata Super Ace Euro-II DLE Group 26 catalogue lists exact reference 285126207803 as the 38×48×8 mm main-shaft oil seal; ACE HT Diesel BS-IV catalogue also lists the exact reference. Sources: https://tatamotors.co.id/old/wp-content/uploads/2017/03/SUPER-ACE-DLE.pdf ; https://www.scribd.com/document/512677113/TATA-ACE-TATA-ACE-HT-DIESEL-BS-IV"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000118",
+      "fields": {
+        "description": "The Tata Genuine Parts gearbox top-cover assembly forms the upper housing of the manual transmission and supports the gear-selector mechanism. Confirm the transmission code, mounting pattern and selector-shaft arrangement against the original cover before ordering; the current model mapping is not independently verified.",
+        "vehicles": [],
+        "applications": [
+          "Manual Transmission System",
+          "Gear Selector Assembly",
+          "The available independent schedule confirms exact reference 285126700124 as an “ASSY. TOP COVER” but provides no model or gearbox application. Existing 1109/1210/1312 tags removed pending exact Tata gearbox evidence. Source: https://oswalstorage1.blob.core.windows.net/univomrimg21/JaipurGreaterPDF/PDF/NitTender_jmc07dcgarrage_Tender_13881.pdf"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "gear-top-cover",
+        "subcategory_name": "Gear Top Cover",
+        "subcategory": "Gear Top Cover"
+      }
+    },
+    {
+      "id": "SVKS000119",
+      "fields": {
+        "description": "The TVS Girling clutch master-cylinder assembly converts clutch-pedal movement into hydraulic pressure and sends it through the clutch circuit to operate the release mechanism. Match the bore, hose connection, mounting points and clutch-system specification to the 2515/3515 application.",
+        "vehicles": [
+          "Tata 2515",
+          "Tata 3515"
+        ],
+        "applications": [
+          "Hydraulic Clutch System",
+          "Clutch Master-Cylinder Actuation",
+          "Brakes India Updated List effective 1-Nov-2025, exact BI reference 29068117 / CMC assembly 29066705: Tata 2515/3515 HCV applications. The Tata LPT family tag is limited to matching 2515/3515 chassis and hydraulic dimensions. Source: https://www.scribd.com/document/940942382/Brakes-India-Updated-List-w-e-f-1-1-2025"
+        ],
+        "category_id": "clutch-parts",
+        "category_name": "Clutch Parts",
+        "category": "Clutch Parts",
+        "subcategory_id": "clutch-master-cylinder",
+        "subcategory_name": "Clutch Master Cylinder",
+        "subcategory": "Clutch Master Cylinder"
+      }
+    },
+    {
+      "id": "SVKS000120",
+      "fields": {
+        "description": "The TVS Girling pad kit provides friction material for a compatible disc-brake caliper, converting wheel motion into heat when the pads clamp the rotor. The exact code is cross-referenced outside the Tata range, so verify the pad outline and caliper before supply.",
+        "vehicles": [
+          "Mahindra Maxximo Pickup"
+        ],
+        "applications": [
+          "Disc Brake System",
+          "Caliper Brake Assembly",
+          "Disc Brake System; Caliper Brake Assembly; TVS Girling exact code 29932512 is cross-referenced for Mahindra Maxximo Pickup in the cited TVS Girling part index. Verify pad outline, caliper and axle before supply. Source: https://ashvinautoparts.com/tvs-girling/"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-pad",
+        "subcategory_name": "Brake Pad",
+        "subcategory": "Brake Pad"
+      }
+    },
+    {
+      "id": "SVKS000121",
+      "fields": {
+        "description": "The TVS Girling pad kit provides the friction surfaces used by a compatible front disc-brake caliper to slow the wheel. Confirm the pad outline, thickness, caliper variant and wear-sensor provision against the original kit before ordering.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Front Disc Brake System",
+          "Caliper Brake Assembly",
+          "TVS Girling exact code 29932629 is listed for TML ACE / ACE MAGIC. Match the caliper and pad outline. Source: https://ashvinautoparts.com/tvs-girling/"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-pad",
+        "subcategory_name": "Brake Pad",
+        "subcategory": "Brake Pad"
+      }
+    },
+    {
+      "id": "SVKS000122",
+      "fields": {
+        "description": "The TVS Girling pad kit supplies the friction material fitted inside a compatible disc-brake caliper. It helps convert wheel motion into heat during braking; verify the Intra V30 caliper, pad profile and dimensions before replacement.",
+        "vehicles": [
+          "Mahindra Bolero",
+          "Tata Sumo",
+          "Tata 207 DI",
+          "Tata Intra V30"
+        ],
+        "applications": [
+          "Front Disc Brake System",
+          "Caliper Brake Assembly",
+          "Front Disc Brake System; Caliper Brake Assembly; TVS Girling exact code 29933025 is listed for Bolero, Sumo, 207DI and Intra V30. Match caliper and pad profile before supply. Source: https://ashvinautoparts.com/tvs-girling/"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-pad",
+        "subcategory_name": "Brake Pad",
+        "subcategory": "Brake Pad"
+      }
+    },
+    {
+      "id": "SVKS000123",
+      "fields": {
+        "description": "The TVS Girling lined-shoe kit is intended for a compatible drum-brake assembly, where the friction lining contacts the rotating brake drum to slow the vehicle. Confirm shoe arc, width, anchor points and stamped part code before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Hydraulic Drum Brake System",
+          "Rear Brake Shoe Assembly",
+          "TVS Girling exact code 29937393 has a cross-reference conflict with a Maruti Esteem lined-shoe kit; Tata Ace tag removed until physical code and shoe profile are reconciled. Source: https://ashvinautoparts.com/tvs-girling/"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-lining",
+        "subcategory_name": "Brake Lining",
+        "subcategory": "Brake Lining"
+      }
+    },
+    {
+      "id": "SVKS000124",
+      "fields": {
+        "description": "TVS Girling ECO FLO DOT 3 brake fluid transmits hydraulic pressure through a compatible brake circuit to operate the wheel brakes. Use only where the vehicle manufacturer specifies DOT 3 fluid, and follow the recommended replacement interval and fluid-handling procedure.",
+        "vehicles": [],
+        "applications": [
+          "Hydraulic Brake Systems",
+          "Hydraulic Clutch Systems",
+          "Use only where the vehicle manufacturer specifies DOT 3 brake fluid. The Universal tag is removed because no all-makes specification is attached to this product record."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000125",
+      "fields": {
+        "description": "TVS Girling steering fluid is a service fluid for compatible hydraulic power-steering systems, where it transfers hydraulic force and lubricates pump, valve and steering-gear components. Confirm the required fluid specification and viscosity from the vehicle maker before topping up or replacing.",
+        "vehicles": [],
+        "applications": [
+          "Hydraulic Power Steering System",
+          "Steering Fluid Maintenance",
+          "The Universal tag is removed because no all-makes fluid specification is recorded. Use only where the vehicle manufacturer specifies this fluid; do not substitute it for ATF or another hydraulic fluid without a matching specification."
+        ],
+        "category_id": "lubricants",
+        "category_name": "Lubricants",
+        "category": "Lubricants",
+        "subcategory_id": "steering-fluid",
+        "subcategory_name": "Steering Fluid",
+        "subcategory": "Steering Fluid"
+      }
+    },
+    {
+      "id": "SVKS000126",
+      "fields": {
+        "description": "The Harish  mm spring-leaf side washer provides a spacing and bearing surface at the side of a leaf-spring assembly. The catalogue lists  mm thickness; confirm whether the nominal size denotes bore or outside diameter, and match the washer profile and spring-pack clearance before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Leaf Spring Assembly",
+          "Spring-Pack Side Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Verify ID/OD, thickness, profile, material and spring-pack gap; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000127",
+      "fields": {
+        "description": "The Harish  mm spring-leaf side washer provides a spacing and bearing surface at the side of a leaf-spring assembly. The catalogue lists  mm thickness; confirm whether the nominal size denotes bore or outside diameter, and match the washer profile and spring-pack clearance before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Leaf Spring Assembly",
+          "Spring-Pack Side Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Verify ID/OD, thickness, profile, material and spring-pack gap; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000128",
+      "fields": {
+        "description": "The Harish  mm spring-leaf side washer provides a spacing and bearing surface at the side of a leaf-spring assembly. The catalogue lists  mm thickness; confirm whether the nominal size denotes bore or outside diameter, and match the washer profile and spring-pack clearance before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Leaf Spring Assembly",
+          "Spring-Pack Side Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Verify ID/OD, thickness, profile, material and spring-pack gap; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000129",
+      "fields": {
+        "description": "The Harish  mm spring-leaf side washer provides a spacing and bearing surface at the side of a leaf-spring assembly. The catalogue lists  mm thickness; confirm whether the nominal size denotes bore or outside diameter, and match the washer profile and spring-pack clearance before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Leaf Spring Assembly",
+          "Spring-Pack Side Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Verify ID/OD, thickness, profile, material and spring-pack gap; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000130",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000131",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000132",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000133",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000134",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000135",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000136",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000137",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000138",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000139",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000140",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000141",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000142",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000143",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000144",
+      "fields": {
+        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Bell Crank Assembly",
+          "Steering Linkage Pivot Spacing",
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000145",
+      "fields": {
+        "description": "The Tata Genuine Parts concentric slave-cylinder assembly combines the hydraulic clutch slave cylinder and clutch-release bearing in one unit. It converts hydraulic pressure into release movement at the clutch; verify gearbox, mounting pattern and hydraulic connection before fitting.",
+        "vehicles": [],
+        "applications": [
+          "Hydraulic Clutch System",
+          "Clutch Release Mechanism",
+          "Tata Genuine Parts exact reference 554629100109 is listed as a Concentric Slave Cylinder Assembly BS6. The source confirms component type and BS6 classification but does not identify a specific Intra chassis/gearbox; the Intra tag is removed pending VIN/eCATS confirmation."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000146",
+      "fields": {
+        "description": "The Tata Genuine Parts clutch master cylinder with hose converts clutch-pedal movement into hydraulic pressure and carries it through the connected hose to the clutch actuator. Match bore, hose length, port fittings and mounting points to the vehicle's BS6 clutch system.",
+        "vehicles": [],
+        "applications": [
+          "Hydraulic Clutch System",
+          "Clutch Master-Cylinder Actuation",
+          "Tata Genuine Parts exact reference 554629100110 is listed as a Clutch Master Cylinder with Hose BS6. The source confirms the component and BS6 classification but not a specific Intra chassis/gearbox; the Intra tag is removed pending VIN/eCATS confirmation."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000147",
+      "fields": {
+        "description": "The Tata Genuine Parts engine timing belt synchronizes crankshaft and camshaft rotation so the valve train operates in the correct sequence with piston movement. Match belt profile, tooth count, width and routing to the Magic Mantra engine variant; do not substitute an accessory-drive belt.",
+        "vehicles": [
+          "Tata Magic Mantra"
+        ],
+        "applications": [
+          "Engine Timing System",
+          "Scheduled Timing-Belt Replacement",
+          "Tata Magic Mantra 800 cc BS4 parts catalogue, VC 55375720000R, exact reference 571005116302: timing belt for the specified Magic Mantra powertrain. This does not establish all Ace/Magic engines. Source: https://www.scribd.com/document/514058700/Tata-Magic-Mantra-Catloge"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "timing-belt",
+        "subcategory_name": "Timing Belt",
+        "subcategory": "Timing Belt"
+      }
+    },
+    {
+      "id": "SVKS000148",
+      "fields": {
+        "description": "The Tata Genuine Parts spin-on oil filter removes contaminants from circulating engine oil before it returns to bearings and other lubricated engine components. Match filter thread, gasket diameter, canister height and engine variant before replacement.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Engine Lubrication Filtration",
+          "Spin-On Oil Filter",
+          "Uno Minda NPD Catalogue June 2024, exact Tata OE reference 571018130104: OF4241SP for Tata Ace DCOR/DECOR; Magic tag removed. Source: https://unomindakart.com/catalog/open/26/NPD%20Catalogue%20-%20FY%202024.pdf"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000149",
+      "fields": {
+        "description": "The Tata Genuine Parts water-pump assembly circulates coolant through the engine and radiator circuit to help control operating temperature. The product reference names the ACE Mega application, but broader Ace/Magic compatibility is not independently documented here; verify engine code, pump housing, pulley and hose connections before ordering.",
+        "vehicles": [],
+        "applications": [
+          "Engine Cooling System",
+          "Coolant Circulation",
+          "The title identifies ACE Mega but no independent exact-reference Tata schedule is attached. Both former Ace and Magic vehicle tags are removed pending supplier/Tata eCATS confirmation."
+        ],
+        "category_id": "cooling-system",
+        "category_name": "Cooling System",
+        "category": "Cooling System",
+        "subcategory_id": "water-pump",
+        "subcategory_name": "Water Pump",
+        "subcategory": "Water Pump"
+      }
+    },
+    {
+      "id": "SVKS000150",
+      "fields": {
+        "description": "The Tata Genuine Parts diesel fuel-filter element removes dirt and solid contaminants from fuel before they reach the injection pump and injectors, helping protect precision fuel-system components. Match the element, filter head and BS3/BS4 engine configuration before replacement.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic",
+          "Tata Ace Mega",
+          "Tata Ace XL",
+          "Tata Ace Zip",
+          "Tata Magic Express",
+          "Tata Magic Iris",
+          "Tata Magic Mantra"
+        ],
+        "applications": [
+          "Diesel Fuel Filtration System",
+          "Fuel Filter Housing",
+          "Tata alternate-parts catalogue, exact OE 571009110105 ↔ alternate 886409000003: listed for ACE, ACE MEGA, ACE XL, ACE ZIP, MAGIC, MAGIC EXPRESS, MAGIC IRIS, MAGIC MANTRA and V10 BS3/BS4. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+        ]
+      }
+    },
+    {
+      "id": "SVKS000151",
+      "fields": {
+        "description": "The Tata Genuine Parts 573720999901 water-pump assembly circulates coolant through the engine and radiator circuit to control operating temperature. Tata's parts schedule identifies it for the Signa 2823.K TC with the Cummins ISBe5.6 BS6 engine; confirm the pump, pulley and impeller against the engine variant before ordering.",
+        "vehicles": [
+          "Tata Signa"
+        ],
+        "applications": [
+          "Engine Cooling System",
+          "Coolant Circulation",
+          "Tata Motors Signa 2823.K TC ISBe5.6 BS6 parts catalogue, VC 50690256000R, water-pump table WP98166.20.10, exact reference 573720999901: listed as the water pump for this Signa configuration. This is not an Intra fitment. Match the Cummins engine and pump assembly before supply. Source: https://www.scribd.com/document/912640734/TATA-Signa-2823-1"
+        ],
+        "category_id": "cooling-system",
+        "category_name": "Cooling System",
+        "category": "Cooling System",
+        "subcategory_id": "water-pump",
+        "subcategory_name": "Water Pump",
+        "subcategory": "Water Pump"
+      }
+    },
+    {
+      "id": "SVKS000152",
+      "fields": {
+        "description": "The TVS Girling 6 mm benjo washer is a sealing washer for a compatible banjo-type fluid or pneumatic-line connection. It helps seal the joint between the fitting and its mating surface; confirm the bore, outside diameter, thickness and material against the original connection.",
+        "vehicles": [],
+        "applications": [
+          "Banjo-Type Line Sealing",
+          "Brake / Pneumatic Line Service",
+          "Fitment qualification: the 6 mm designation alone does not identify every compatible banjo bolt or line assembly. Match washer ID, OD, thickness, material and seating face to the physical fitting; no vehicle-specific application is asserted."
+        ],
+        "category_id": "fasteners-hardware",
+        "category_name": "Fasteners & Hardware",
+        "category": "Fasteners & Hardware",
+        "subcategory_id": "washer"
+      }
+    },
+    {
+      "id": "SVKS000153",
+      "fields": {
+        "description": "The TVS Girling 6 mm spring washer adds spring preload beneath a compatible nut or bolt to help resist loosening in a bolted joint. The 6 mm label is a nominal fastener size; verify washer profile, material, thickness and mating fastener before installation.",
+        "vehicles": [],
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Joint Retention",
+          "Fitment qualification: no vehicle-specific OE application is recorded for this generic spring washer. Match its nominal size and spring profile to the fastener and joint; do not treat the 6 mm designation as a complete dimensional specification."
+        ],
+        "category_id": "fasteners-hardware",
+        "category_name": "Fasteners & Hardware",
+        "category": "Fasteners & Hardware",
+        "subcategory_id": "spring-washer"
+      }
+    },
+    {
+      "id": "SVKS000154",
+      "fields": {
+        "description": "The TVS Girling 6 mm steel washer provides a bearing surface beneath a compatible fastener, helping distribute clamping load and protect the mating surface. Confirm the washer's bore, outside diameter, thickness and steel grade against the original joint.",
+        "vehicles": [],
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Load Distribution",
+          "Fitment qualification: the 6 mm title designation does not establish vehicle compatibility or the complete washer dimensions. Verify ID, OD, thickness, material and seating profile against the installed joint; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "fasteners-hardware",
+        "category_name": "Fasteners & Hardware",
+        "category": "Fasteners & Hardware",
+        "subcategory_id": "washer"
+      }
+    },
+    {
+      "id": "SVKS000155",
+      "fields": {
+        "description": "The TVS Girling 6 × 10 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Joining",
+          "Fitment qualification: the listed 6 × 10 mm sizes do not prove compatibility with every vehicle or fitting standard. Confirm both tube outside diameters, connector profile, seal type and operating pressure before installation; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000156",
+      "fields": {
+        "description": "The TVS Girling 6 × 12 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Joining",
+          "Fitment qualification: the listed 6 × 12 mm sizes do not prove compatibility with every vehicle or fitting standard. Confirm both tube outside diameters, connector profile, seal type and operating pressure before installation; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000157",
+      "fields": {
+        "description": "The TVS Girling 6 × 15 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Joining",
+          "Fitment qualification: the listed 6 × 15 mm sizes do not prove compatibility with every vehicle or fitting standard. Confirm both tube outside diameters, connector profile, seal type and operating pressure before installation; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000158",
+      "fields": {
+        "description": "The TVS Girling 6 × 6 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Joining",
+          "Fitment qualification: the listed 6 × 6 mm sizes do not prove compatibility with every vehicle or fitting standard. Confirm both tube outside diameters, connector profile, seal type and operating pressure before installation; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000159",
+      "fields": {
+        "description": "The TVS Girling 6 × 8 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Joining",
+          "Fitment qualification: the listed 6 × 8 mm sizes do not prove compatibility with every vehicle or fitting standard. Confirm both tube outside diameters, connector profile, seal type and operating pressure before installation; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000171",
+      "fields": {
+        "description": "The TVS Girling 8 × 10 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Joining",
+          "Fitment qualification: the listed 8 × 10 mm sizes do not prove compatibility with every vehicle or fitting standard. Confirm both tube outside diameters, connector profile, seal type and operating pressure before installation; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000172",
+      "fields": {
+        "description": "The TVS Girling 8 × 12 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Joining",
+          "Fitment qualification: the listed 8 × 12 mm sizes do not prove compatibility with every vehicle or fitting standard. Confirm both tube outside diameters, connector profile, seal type and operating pressure before installation; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000173",
+      "fields": {
+        "description": "The TVS Girling 8 × 15 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Joining",
+          "Fitment qualification: the listed 8 × 15 mm sizes do not prove compatibility with every vehicle or fitting standard. Confirm both tube outside diameters, connector profile, seal type and operating pressure before installation; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000174",
+      "fields": {
+        "description": "The TVS Girling 8 × 8 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Joining",
+          "Fitment qualification: the listed 8 × 8 mm sizes do not prove compatibility with every vehicle or fitting standard. Confirm both tube outside diameters, connector profile, seal type and operating pressure before installation; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000160",
+      "fields": {
+        "description": "The Rider 6 mm PTO connector socket is a PVC pneumatic-line fitting for a matching polyurethane tube. It provides the specified connection form for routing an air line; verify tube outside diameter, insertion depth, connector profile, sealing method and pressure rating before use.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Routing",
+          "Fitment qualification: no vehicle-specific OE cross-reference is recorded for this generic 6 mm PVC fitting. Match the actual tube OD, socket/end form, material compatibility and pressure rating to the installed circuit; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000161",
+      "fields": {
+        "description": "The Rider 6 mm PTO connector socket is a steel pneumatic-line fitting for a matching polyurethane tube. It provides the specified connection form for routing an air line; verify tube outside diameter, insertion depth, connector profile, sealing method and pressure rating before use.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Routing",
+          "Fitment qualification: no vehicle-specific OE cross-reference is recorded for this generic 6 mm steel fitting. Match the actual tube OD, socket/end form, material compatibility and pressure rating to the installed circuit; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000162",
+      "fields": {
+        "description": "The Rider 6 mm L-type PU connector socket is a PVC pneumatic-line fitting for a matching polyurethane tube. It provides the specified connection form for routing an air line; verify tube outside diameter, insertion depth, connector profile, sealing method and pressure rating before use.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Routing",
+          "Fitment qualification: no vehicle-specific OE cross-reference is recorded for this generic 6 mm PVC fitting. Match the actual tube OD, socket/end form, material compatibility and pressure rating to the installed circuit; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000163",
+      "fields": {
+        "description": "The Rider 6 mm straight PU connector socket is a PVC pneumatic-line fitting for a matching polyurethane tube. It provides the specified connection form for routing an air line; verify tube outside diameter, insertion depth, connector profile, sealing method and pressure rating before use.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Routing",
+          "Fitment qualification: no vehicle-specific OE cross-reference is recorded for this generic 6 mm PVC fitting. Match the actual tube OD, socket/end form, material compatibility and pressure rating to the installed circuit; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000164",
+      "fields": {
+        "description": "The Rider 6 mm T-type PU connector socket is a PVC pneumatic-line fitting for a matching polyurethane tube. It provides the specified connection form for routing an air line; verify tube outside diameter, insertion depth, connector profile, sealing method and pressure rating before use.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Routing",
+          "Fitment qualification: no vehicle-specific OE cross-reference is recorded for this generic 6 mm PVC fitting. Match the actual tube OD, socket/end form, material compatibility and pressure rating to the installed circuit; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000165",
+      "fields": {
+        "description": "The Rider 6 mm straight PU connector socket is a steel pneumatic-line fitting for a matching polyurethane tube. It provides the specified connection form for routing an air line; verify tube outside diameter, insertion depth, connector profile, sealing method and pressure rating before use.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Routing",
+          "Fitment qualification: no vehicle-specific OE cross-reference is recorded for this generic 6 mm steel fitting. Match the actual tube OD, socket/end form, material compatibility and pressure rating to the installed circuit; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000166",
+      "fields": {
+        "description": "The Rider 7 mm straight PU connector socket is a PVC pneumatic-line fitting for a matching polyurethane tube. It provides the specified connection form for routing an air line; verify tube outside diameter, insertion depth, connector profile, sealing method and pressure rating before use.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Routing",
+          "Fitment qualification: no vehicle-specific OE cross-reference is recorded for this generic 7 mm PVC fitting. Match the actual tube OD, socket/end form, material compatibility and pressure rating to the installed circuit; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000197",
+      "fields": {
+        "description": "The Rider 8 mm PTO connector socket is a PVC pneumatic-line fitting for a matching polyurethane tube. It provides the specified connection form for routing an air line; verify tube outside diameter, insertion depth, connector profile, sealing method and pressure rating before use.",
+        "vehicles": [],
+        "applications": [
+          "Pneumatic Air-Line Connection",
+          "Polyurethane Tube Routing",
+          "Fitment qualification: no vehicle-specific OE cross-reference is recorded for this generic 8 mm PVC fitting. Match the actual tube OD, socket/end form, material compatibility and pressure rating to the installed circuit; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "air-system",
+        "category_name": "Air System",
+        "category": "Air System",
+        "subcategory_id": "air-line-fitting",
+        "subcategory_name": "Air Line Fitting",
+        "subcategory": "Air Line Fitting"
+      }
+    },
+    {
+      "id": "SVKS000167",
+      "fields": {
+        "description": "The TVS Girling 8 mm benjo washer seals a compatible banjo-type line connection by providing a crush or bearing surface between the banjo fitting and its mating face. Confirm bore, outside diameter, thickness and material before replacing the original washer.",
+        "vehicles": [],
+        "applications": [
+          "Banjo-Type Line Sealing",
+          "Brake / Pneumatic Line Service",
+          "Fitment qualification: the 8 mm designation does not identify a universal banjo fitting. Match washer ID, OD, thickness, material and seating face to the actual bolt and connection; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "fasteners-hardware",
+        "category_name": "Fasteners & Hardware",
+        "category": "Fasteners & Hardware",
+        "subcategory_id": "washer"
+      }
+    },
+    {
+      "id": "SVKS000168",
+      "fields": {
+        "description": "The TVS Girling 8 mm mounting washer provides a bearing surface beneath a compatible fastener and helps spread clamping load across the mounting face. Confirm the washer bore, outside diameter, thickness and material against the original mounting joint.",
+        "vehicles": [],
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Component Mounting",
+          "Fitment qualification: the 8 mm designation is a nominal fastener size, not a complete dimensional specification or vehicle cross-reference. Verify ID, OD, thickness and seating profile against the mating parts; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "fasteners-hardware",
+        "category_name": "Fasteners & Hardware",
+        "category": "Fasteners & Hardware",
+        "subcategory_id": "washer"
+      }
+    },
+    {
+      "id": "SVKS000169",
+      "fields": {
+        "description": "The TVS Girling 8 mm spring washer adds spring preload beneath a compatible nut or bolt to help resist loosening in a bolted joint. Confirm the washer profile, thickness, material and fastener size before installation.",
+        "vehicles": [],
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Joint Retention",
+          "Fitment qualification: no vehicle-specific OE application is recorded for this generic spring washer. Match its nominal size and spring profile to the fastener and joint; do not treat the 8 mm designation as a complete dimensional specification."
+        ],
+        "category_id": "fasteners-hardware",
+        "category_name": "Fasteners & Hardware",
+        "category": "Fasteners & Hardware",
+        "subcategory_id": "spring-washer"
+      }
+    },
+    {
+      "id": "SVKS000170",
+      "fields": {
+        "description": "The TVS Girling 8 mm steel washer provides a bearing surface beneath a compatible fastener, helping distribute clamping load and protect the mating surface. Confirm bore, outside diameter, thickness and steel grade against the original joint.",
+        "vehicles": [],
+        "applications": [
+          "Threaded Fastener Assembly",
+          "Load Distribution",
+          "Fitment qualification: the 8 mm title designation does not establish vehicle compatibility or the complete washer dimensions. Verify ID, OD, thickness, material and seating profile against the installed joint; no vehicle-specific fitment is asserted."
+        ],
+        "category_id": "fasteners-hardware",
+        "category_name": "Fasteners & Hardware",
+        "category": "Fasteners & Hardware",
+        "subcategory_id": "washer"
+      }
+    },
+    {
+      "id": "SVKS000175",
+      "fields": {
+        "description": "The Anupam AI-468 is a two-stalk combination switch for headlamp and wiper controls. Anupam's catalogue specifies two connectors with a 12 + 15 pin arrangement and lists the switch for Ashok Leyland G45 and Ecomet passenger models; match the connector keying and pinout before replacement.",
+        "vehicles": [
+          "Ashok Leyland Ecomet",
+          "Ashok Leyland G45"
+        ],
+        "applications": [
+          "Steering Column Electrical Controls",
+          "Headlamp and Wiper Switching",
+          "Anupam Industries 2024 combination-switch catalogue, exact code AI-468: two connectors, 12 + 15 = 27 pins, application Ashok Leyland G45 and Ecomet passenger models. This does not support the existing Tata 1512 or Ashok Leyland 2516 tags. Source: https://autolightagency.com/wp-content/uploads/2024/09/ANUPAM-CATALOG-2024_240612_152614.pdf"
+        ],
+        "category_id": "electricals",
+        "category_name": "Electricals",
+        "category": "Electricals",
+        "subcategory_id": "combination-switch"
+      }
+    },
+    {
+      "id": "SVKS000176",
+      "fields": {
+        "description": "The Fleetguard 820006900 air-filter set contains an AF947 primary element and an AF963 safety element. The two-stage arrangement filters intake air and helps protect the engine from dust ingestion in demanding operating conditions. The listed application is Tata 1612 to 3118 TC Series; verify engine and air-cleaner housing before supply.",
+        "vehicles": [
+          "Tata 1612",
+          "Tata 3118"
+        ],
+        "applications": [
+          "Engine Air Intake Filtration System",
+          "Primary and Safety Air-Filter Elements",
+          "Fleetguard HCV/LCV Aftermarket Price List, effective 21-May-2021, exact FG part 820006900 and OE reference 885409041613: AF947 + AF963 filter set listed for Tata 1612 to 3118 TC Series. Confirm the TC-series engine and air-cleaner housing. Source: https://www.scribd.com/document/1055707907/Fleetguard-Pl-Hcv-Lcv-Jun-21"
+        ],
+        "category_id": "filters",
+        "category_name": "Filters",
+        "category": "Filters",
+        "subcategory_id": "air-filter"
+      }
+    },
+    {
+      "id": "SVKS000177",
+      "fields": {
+        "description": "The TVS Girling front-right slack adjuster transfers brake-chamber pushrod movement to the S-camshaft and helps maintain the specified brake-shoe clearance. Confirm spline count, arm length, handedness and mounting geometry against the axle before replacement.",
+        "vehicles": [
+          "Tata 1512",
+          "Ashok Leyland 2516"
+        ],
+        "applications": [
+          "Front Air Brake System",
+          "S-Cam Brake Adjustment",
+          "Souviks Tata and Ashok Leyland vehicle application records identify exact part 69050050 for Tata 1512 and Ashok Leyland 2516. Verify spline, arm length and handedness against the installed axle before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000178",
+      "fields": {
+        "description": "The TVS Girling rear-right slack adjuster transmits brake-chamber pushrod force to the rear S-camshaft and helps maintain the correct brake-shoe running clearance. Match the RH orientation, spline, arm length and axle geometry before installation.",
+        "vehicles": [
+          "Ashok Leyland 2516"
+        ],
+        "applications": [
+          "Rear Air Brake System",
+          "S-Cam Brake Adjustment",
+          "Souviks Ashok Leyland application record identifies exact part 69050052 for Ashok Leyland 2516. The previous Tata 1512 tag was not supported by the reference used for this audit and has been removed. Verify RH orientation, spline and arm length before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000179",
+      "fields": {
+        "description": "The Tata Genuine Parts 885425052829 clutch set pairs a clutch driven disc with a pressure-plate cover for engine-to-transmission engagement and release. The Tata Genuine Clutch Reckoner lists the set at 170 mm for Ace/Magic applications; confirm spline, flywheel and exact pack contents before ordering.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Clutch Transmission System",
+          "Clutch Disc and Pressure-Plate Set",
+          "Tata Genuine Parts Clutch Reckoner, published 31-Mar-2022, exact reference 885425052829: listed as a 170 mm clutch cover-and-disc set for Ace/Magic. Confirm supplied pack contents, spline and flywheel variant before supply. Source: https://3.imimg.com/data3/PU/CD/MY-6342005/tata-genuine-clutche.pdf"
+        ],
+        "dimension_specs_mm": [
+          {
+            "name": "Nominal clutch set diameter",
+            "value_mm": 170,
+            "source": "Tata Genuine Parts Clutch Reckoner, exact reference 885425052829"
+          }
+        ],
+        "category_id": "clutch-parts",
+        "category_name": "Clutch Parts",
+        "category": "Clutch Parts",
+        "subcategory_id": "clutch-kit",
+        "subcategory_name": "Clutch Kit",
+        "subcategory": "Clutch Kit"
+      }
+    },
+    {
+      "id": "SVKS000180",
+      "fields": {
+        "description": "The Tata Genuine Parts 885425092829 service set combines a 190 mm clutch plate, pressure plate and clutch release bearing for a clutch overhaul. The Tata Genuine Clutch Reckoner lists the kit for Mega/Magic applications; confirm gearbox, spline, flywheel and bearing version before ordering.",
+        "vehicles": [
+          "Tata Magic"
+        ],
+        "applications": [
+          "Clutch Transmission System",
+          "Clutch Overhaul Kit",
+          "Tata Genuine Parts Clutch Reckoner, published 31-Mar-2022, exact reference 885425092829: listed as a 190 mm clutch set with bearing for Mega/Magic. The current Tata Ace tag is not confirmed by that exact-reference row and has been removed. Confirm clutch diameter, spline and bearing version before supply. Source: https://3.imimg.com/data3/PU/CD/MY-6342005/tata-genuine-clutche.pdf"
+        ],
+        "dimension_specs_mm": [
+          {
+            "name": "Nominal clutch set diameter",
+            "value_mm": 190,
+            "source": "Tata Genuine Parts Clutch Reckoner, exact reference 885425092829"
+          }
+        ],
+        "category_id": "clutch-parts",
+        "category_name": "Clutch Parts",
+        "category": "Clutch Parts",
+        "subcategory_id": "clutch-kit",
+        "subcategory_name": "Clutch Kit",
+        "subcategory": "Clutch Kit"
+      }
+    },
+    {
+      "id": "SVKS000181",
+      "fields": {
+        "description": "The Tata Genuine Parts 885425102829 clutch kit comprises the clutch/pressure-plate set with bearing and bush components for the Ace clutch system. Tata's parts references list it as a Tata Ace kit and the Clutch Reckoner records a 170 mm set; verify the package contents and gearbox variant before fitting.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Clutch Transmission System",
+          "Clutch Repair Kit",
+          "Tata Genuine Parts Clutch Reckoner, published 31-Mar-2022, exact reference 885425102829: listed as a 170 mm clutch cover/disc set with bearing and bush for Ace/Magic. Tata e-Dukaan also lists the exact reference as “Kit-CL/PR Plate Tata Ace w/BRG”. Match supplied pack contents, spline and gearbox before supply. Sources: https://3.imimg.com/data3/PU/CD/MY-6342005/tata-genuine-clutche.pdf ; https://edukaan.cv.tatamotors/service-kit"
+        ],
+        "dimension_specs_mm": [
+          {
+            "name": "Nominal clutch set diameter",
+            "value_mm": 170,
+            "source": "Tata Genuine Parts Clutch Reckoner, exact reference 885425102829"
+          }
+        ],
+        "category_id": "clutch-parts",
+        "category_name": "Clutch Parts",
+        "category": "Clutch Parts",
+        "subcategory_id": "clutch-kit",
+        "subcategory_name": "Clutch Kit",
+        "subcategory": "Clutch Kit"
+      }
+    },
+    {
+      "id": "SVKS000182",
+      "fields": {
+        "description": "The Tata Genuine Parts 885426012829 gear-lever bush kit supports the gear-selector linkage by providing a replaceable bearing surface at the lever pivot. It helps control free play and wear in the gear-shift mechanism; match the selector housing and bush arrangement to the original assembly.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Gear-Shift Linkage System",
+          "Gear-Lever Pivot Support",
+          "Tata e-Dukaan identifies exact reference 885426012829 as “Kit - Gear Lever Bush ACE”. This supports the Tata Ace service application; no separate Magic cross-reference is recorded. Source: https://edukaan.cv.tatamotors/service-kit"
+        ],
+        "category_id": "engine-components",
+        "category_name": "Engine Components",
+        "category": "Engine Components",
+        "subcategory_id": "gear-shift-linkage",
+        "subcategory_name": "Gear Shift Linkage",
+        "subcategory": "Gear Shift Linkage"
+      }
+    },
+    {
+      "id": "SVKS000183",
+      "fields": {
+        "description": "The Tata Genuine Parts 885499102829 service kit contains the oil- and fuel-filter elements specified for scheduled Tata Ace maintenance. Replacing both elements helps maintain engine-oil cleanliness and fuel-system protection; confirm the engine variant and the elements supplied in the pack.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Scheduled Service Maintenance",
+          "Engine Lubrication and Fuel Filtration",
+          "Tata Motors e-Dukaan Service Kit catalogue, exact reference 885499102829: listed as “Kit-Oil & Fuel Filter Elements (ACE)”. This confirms the ACE service-kit application; the previous Tata Magic tag was not identified by the exact-reference listing. Source: https://edukaan.cv.tatamotors/service-kit"
+        ],
+        "category_id": "filters",
+        "category_name": "Filters",
+        "category": "Filters",
+        "subcategory_id": "filter-repair-kit",
+        "subcategory_name": "Filter Repair Kit",
+        "subcategory": "Filter Repair Kit"
+      }
+    },
+    {
+      "id": "SVKS000184",
+      "fields": {
+        "description": "The Tata Genuine Parts 886335000005 crown-wheel-and-pinion set has an 8/39 tooth combination for the final-drive differential. It transfers torque from the propeller-shaft drive into the axle and establishes the specified final-drive ratio; confirm axle family, tooth count and gear mesh before fitting.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Differential Assembly",
+          "Rear-Axle Final Drive",
+          "The product reference and title identify the ACE crown-wheel-and-pinion 8/39 set. The current source record does not provide a separate Magic axle cross-reference; the Magic tag is removed pending confirmation of axle family and ratio. Verify the 8/39 tooth set against the installed differential before supply."
+        ],
+        "category_id": "suspension-steering",
+        "category_name": "Suspension & Steering",
+        "category": "Suspension & Steering",
+        "subcategory_id": "crown-wheel-pinion",
+        "subcategory_name": "Crown Wheel & Pinion",
+        "subcategory": "Crown Wheel & Pinion"
+      }
+    },
+    {
+      "id": "SVKS000185",
+      "fields": {
+        "description": "The Tata Genuine Parts 886409000003 fuel-filter element removes dirt and solid contaminants from diesel fuel before they reach the injection pump and injectors. It supports fuel-system protection in the listed BS3/BS4 Ace and Magic applications; match the element and filter housing before replacement.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic",
+          "Tata Ace Mega",
+          "Tata Ace XL",
+          "Tata Ace Zip",
+          "Tata Magic Express",
+          "Tata Magic Iris",
+          "Tata Magic Mantra"
+        ],
+        "applications": [
+          "Diesel Fuel Filtration System",
+          "Fuel Filter Housing",
+          "The Alternate Parts Guide, Volume 01, Filters section, exact alternate part 886409000003 and OE reference 571009110105: lists ACE, ACE Mega, ACE XL, ACE Zip, Magic, Magic Express, Magic Iris, Magic Mantra and V10, BS3/BS4. Confirm the element shape and filter housing. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+        ],
+        "category_id": "filters",
+        "category_name": "Filters",
+        "category": "Filters",
+        "subcategory_id": "filter-element"
+      }
+    },
+    {
+      "id": "SVKS000186",
+      "fields": {
+        "description": "The Tata Genuine Parts 886409000006 filter-element kit is described for 1.5 L / 2.2 L BS6 diesel service and is intended to maintain fuel filtration and protect precision injection components. The currently available alternate-parts cross-reference does not establish a Tata Intra application; verify OE reference, filter head and engine code before ordering.",
+        "vehicles": [
+          "Tata Ace Gold",
+          "Tata Winger",
+          "Tata Yodha"
+        ],
+        "applications": [
+          "BS6 Diesel Fuel Filtration",
+          "Scheduled Filter Service",
+          "The cited Tata alternate-parts catalogue lists exact alternate reference 886409000006 for ACE GOLD, WINGER and YODHA BS6-PH1 / BS6-PH2, but does not identify Tata Intra. The previous Intra tag is removed pending an exact Intra OE/eCATS match. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+        ],
+        "category_id": "filters",
+        "category_name": "Filters",
+        "category": "Filters",
+        "subcategory_id": "filter-element"
+      }
+    },
+    {
+      "id": "SVKS000187",
+      "fields": {
+        "description": "The Tata Genuine Parts 885442012829 front brake-pad kit supplies the friction material for a compatible front disc-brake caliper. It works against the brake rotor to convert vehicle motion into heat; match pad outline, thickness and caliper version to the vehicle before replacement.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Front Disc Brake System",
+          "Caliper Brake Assembly",
+          "Tata Motors ACE parts catalogue, Front Disc Brake Assembly, exact reference 885442012829: listed as a front pad kit for the Ace BS2/3/4 disc-brake assembly. The alternate-parts guide also shows a linked alternate pad reference for selected Ace XL CNG/Magic variants; the generic Magic tag is removed until exact OE/variant confirmation. Sources: https://pssao.com/catlog/tm/ace.pdf ; https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-pad",
+        "subcategory_name": "Brake Pad",
+        "subcategory": "Brake Pad"
+      }
+    },
+    {
+      "id": "SVKS000188",
+      "fields": {
+        "description": "The Tata Genuine Parts 886720000003 water-pump assembly circulates coolant through the engine and radiator circuit to maintain stable operating temperature. The alternate-parts guide cross-references the pump for selected Ace and Magic engine/emission variants; confirm engine code, mounting face, pulley and hose connections before installation.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Engine Cooling System",
+          "Coolant Circulation",
+          "The Tata alternate-parts guide cross-references exact alternate reference 886720000003 to OE 278820100102 for selected ACE/ACE CNG/ACE GOLD/ACE HT/ACE XL and MAGIC/MAGIC CNG/MAGIC HT variants. Match OE reference and engine/emission version. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+        ],
+        "category_id": "cooling-system",
+        "category_name": "Cooling System",
+        "category": "Cooling System",
+        "subcategory_id": "water-pump",
+        "subcategory_name": "Water Pump",
+        "subcategory": "Water Pump"
+      }
+    },
+    {
+      "id": "SVKS000189",
+      "fields": {
+        "description": "The Tata Genuine Parts 886720000004 high-flow water pump is identified for the Tata 2518 E-III application. It circulates coolant through the engine and radiator under the specified high-flow cooling configuration; the controlled vehicle catalogue has no dedicated 2518 model page, so confirm engine and pump assembly before ordering.",
+        "vehicles": [
+          "Tata 2518 E-III"
+        ],
+        "applications": [
+          "Engine Cooling System",
+          "High-Flow Coolant Circulation",
+          "The exact part-number cross-reference identifies the Tata 2518 E-III / 25-ton high-flow water-pump application. The generic Tata LPT vehicle button is removed because it could imply fitment across unrelated LPT models. Confirm engine code, pump housing and pulley before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000190",
+      "fields": {
+        "description": "The Tata Genuine Parts 886742000002 Super ACE B-Type lined-shoe kit supplies the friction lining for a compatible rear drum-brake shoe. It provides the friction surface that contacts the drum during braking; verify B-type shoe profile, drum diameter, anchor points and vehicle brake variant before replacement.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic",
+          "Tata Super Ace",
+          "Tata Venture"
+        ],
+        "applications": [
+          "Rear Drum Brake System",
+          "B-Type Brake-Shoe Assembly",
+          "The Tata alternate-parts catalogue, Brake Disc & Drum section, exact alternate reference 886742000002, lists the lined-shoe kit for Ace, Magic, Super Ace, Venture and related specified derivatives across stated BS2–BS6 Phase 1 variants. Match B-type shoe profile and brake-drum configuration. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-lining",
+        "subcategory_name": "Brake Lining",
+        "subcategory": "Brake Lining"
+      }
+    },
+    {
+      "id": "SVKS000191",
+      "fields": {
+        "description": "The Tata Genuine Parts 886742000003 front brake-pad kit provides friction material for the Tata Ace front disc-brake caliper. It works against the brake rotor to slow the wheel; confirm caliper generation, pad outline and model-year specification before replacement.",
+        "vehicles": [
+          "Tata Ace"
+        ],
+        "applications": [
+          "Front Disc Brake System",
+          "Caliper Brake Assembly",
+          "Tata Motors e-Dukaan Brakes / Linings catalogue, exact reference 886742000003: listed as “Front Brake Pad-ACE”. This supports the Tata Ace front-brake application, subject to the correct caliper and model-year variant. Source: https://newui.edukaan.tatamotors/spare-parts/brakes/all"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-pad",
+        "subcategory_name": "Brake Pad",
+        "subcategory": "Brake Pad"
+      }
+    },
+    {
+      "id": "SVKS000192",
+      "fields": {
+        "description": "The Tata Genuine Parts 886742000014 four-piece K-Type lined-shoe kit supplies the friction shoes for a compatible rear drum-brake assembly. Match K-type shoe arc, width, anchor geometry and drum size to the vehicle's original brake assembly before replacement.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Super Ace",
+          "Tata Magic"
+        ],
+        "applications": [
+          "Rear Drum Brake System",
+          "K-Type Brake-Shoe Assembly",
+          "Tata e-Dukaan lists exact reference 886742000014 as “Kit Lined Shoe ACE & Super ACE (K-Type)”. The Tata alternate-parts guide also cross-references this code for selected Ace and Magic variants. Verify K-type profile and drum assembly. Sources: https://newui.edukaan.tatamotors/spare-parts/brakes/all ; https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-lining",
+        "subcategory_name": "Brake Lining",
+        "subcategory": "Brake Lining"
+      }
+    },
+    {
+      "id": "SVKS000193",
+      "fields": {
+        "description": "The Tata Genuine Parts 886742000019 front brake-pad assembly supplies the friction material for compatible Tata Magic front disc brakes. It works with the caliper and rotor to slow the wheel; verify pad shape, caliper and emission/model variant before ordering.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Magic",
+          "Tata Magic Express",
+          "Tata Magic Mantra"
+        ],
+        "applications": [
+          "Front Disc Brake System",
+          "Caliper Brake Assembly",
+          "The Tata alternate-parts catalogue, exact alternate part 886742000019 and OE references 553742100106 / 553742100121, lists ACE, MAGIC, MAGIC EXPRESS and MAGIC MANTRA applications across specified BS3/BS4/BS6 phases. It does not list Tata Intra; the Intra tag is removed. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-pad",
+        "subcategory_name": "Brake Pad",
+        "subcategory": "Brake Pad"
+      }
+    },
+    {
+      "id": "SVKS000194",
+      "fields": {
+        "description": "The Tata Genuine Parts 886742010207 front brake-pad kit is identified for the Tata 207 Pickup disc-brake application. It provides the friction surface for the front caliper; confirm pad outline, caliper, disc and model-year specification before ordering.",
+        "vehicles": [
+          "Tata 207 Pickup"
+        ],
+        "applications": [
+          "Front Disc Brake System",
+          "Caliper Brake Assembly",
+          "The Tata alternate-parts catalogue lists exact alternate part 886742010207 as “KIT - BRAKE PAD 207” for the 207 application. The existing Tata LPT tag is not supported by that reference and is removed. The controlled vehicle master has no dedicated Tata 207 page. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+        ],
+        "category_id": "brakes",
+        "category_name": "Brakes",
+        "category": "Brakes",
+        "subcategory_id": "brake-pad",
+        "subcategory_name": "Brake Pad",
+        "subcategory": "Brake Pad"
+      }
+    },
+    {
+      "id": "SVKS000195",
+      "fields": {
+        "description": "The Uno Minda 890004 RHN TukTuk reverse horn is a 12 V audible warning device for a compatible reverse-warning circuit. It alerts nearby pedestrians and road users while the vehicle reverses; confirm 12 V supply, connector, mounting and sounder placement before installation.",
+        "vehicles": [
+          "Universal"
+        ],
+        "applications": [
+          "Reverse Warning System",
+          "Vehicle Safety Signalling",
+          "Uno Minda Car Electrical Catalogue, April 2024, exact code 890004: RHN 12 V TukTuk reverse horn is listed under the UNIV / Universal application group. This supports Universal, not a Mahindra Blazo-specific fitment. Match voltage, connector and mounting. Source: https://mmmotors.in/brands-pdf/uno-minda/4W%20Electrical%20Catalogue.pdf"
+        ],
+        "category_id": "electricals",
+        "category_name": "Electricals",
+        "category": "Electricals",
+        "subcategory_id": "horn",
+        "subcategory_name": "Horn",
+        "subcategory": "Horn"
+      }
+    },
+    {
+      "id": "SVKS000196",
+      "fields": {
+        "description": "The Uno Minda 890008 RHN six-tone siren is a 12/24 V electronic reverse-warning sounder for compatible vehicle electrical systems. Its multi-tone output provides an audible warning during reversing; select the correct supply voltage and verify wiring, mounting and sound output before installation.",
+        "vehicles": [
+          "Universal"
+        ],
+        "applications": [
+          "Reverse Warning and Audible Signalling",
+          "Vehicle Safety System",
+          "Uno Minda Car Electrical Catalogue, April 2024, exact code 890008: RHN 12/24 V six-tone siren is listed in the Universal application group. Verify vehicle voltage, wiring and mounting before installation. Source: https://mmmotors.in/brands-pdf/uno-minda/4W%20Electrical%20Catalogue.pdf"
+        ],
+        "category_id": "electricals",
+        "category_name": "Electricals",
+        "category": "Electricals",
+        "subcategory_id": "horn",
+        "subcategory_name": "Horn",
+        "subcategory": "Horn"
+      }
+    },
+    {
+      "id": "SVKS000198",
+      "fields": {
+        "description": "The ASK ADD/BP/TTS/1 standard brake lining is supplied with rivets for relining a compatible commercial-vehicle drum-brake shoe. It forms the friction surface that contacts the brake drum; check lining arc, width, thickness, hole pattern and rivet specification against the original shoe.",
+        "vehicles": [
+          "Tata 1512"
+        ],
+        "applications": [
+          "Drum Brake System",
+          "Brake Shoe Relining",
+          "The current Souviks application record associates this exact ASK code with Tata 1512. The wider Tata LPT tag is removed because it does not identify a specific axle or brake-shoe configuration. No independent ASK vehicle cross-reference was found in the referenced source set; confirm lining dimensions and hole pattern before supply."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000199",
+      "fields": {
+        "description": "The ASK AFF/BP/AL/TP/SM/3&4 standard brake lining is a riveted friction lining for a compatible Ashok Leyland drum-brake shoe. It is used when relining the shoe; confirm shoe arc, lining width, hole spacing, thickness and axle/brake variant before installation.",
+        "vehicles": [
+          "Ashok Leyland 2516"
+        ],
+        "applications": [
+          "Drum Brake System",
+          "Brake Shoe Relining",
+          "The current Souviks Ashok Leyland application record maps this exact ASK code to Ashok Leyland 2516. Retain the mapping subject to matching lining geometry and brake-shoe pattern. Product application source: Souviks Ashok Leyland commercial-vehicle parts brochure."
+        ]
+      }
+    },
+    {
+      "id": "SVKS000200",
+      "fields": {
+        "description": "The ASK AFF/BP/T1109/1 standard brake lining is a riveted friction lining for the Tata 1109 drum-brake shoe. It replaces worn friction material during relining; confirm shoe profile, lining dimensions, hole spacing and axle/brake variant before installation.",
+        "vehicles": [
+          "Tata 1109"
+        ],
+        "applications": [
+          "Drum Brake System",
+          "Brake Shoe Relining",
+          "The T1109/1 part designation supports the Tata 1109 application. The previous Tata 709 tag is removed because the exact ASK reference does not establish that model. Confirm lining geometry and shoe pattern before supply."
+        ]
+      }
+    }
+  ],
+  "dimension_updates": [
+    {
+      "id": "SVKS000096",
+      "product_name": "Clutch Set Assy. Dia 215 BS6",
+      "specs": [
+        {
+          "name": "Nominal clutch/pressure-plate diameter",
+          "value_mm": 215,
+          "source": "Valeo Clutches 2024 catalogue; exact OE reference 272425000235; Intra V30 1.5 L diesel, application 843662"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000179",
+      "product_name": "Kit - CL/PR Plate TATA Ace",
+      "specs": [
+        {
+          "name": "Nominal clutch set diameter",
+          "value_mm": 170,
+          "source": "Tata Genuine Parts Clutch Reckoner, exact reference 885425052829"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000180",
+      "product_name": "Set of 3 (CP + PR + CRB) 190 Dia",
+      "specs": [
+        {
+          "name": "Nominal clutch set diameter",
+          "value_mm": 190,
+          "source": "Tata Genuine Parts Clutch Reckoner, exact reference 885425092829"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000181",
+      "product_name": "Kit - CL/PR Plate TATA Ace w/BRG",
+      "specs": [
+        {
+          "name": "Nominal clutch set diameter",
+          "value_mm": 170,
+          "source": "Tata Genuine Parts Clutch Reckoner, exact reference 885425102829"
+        }
+      ]
+    }
+  ],
+  "category_subcategory_additions": [
+    {
+      "category_id": "engine-components",
+      "subcategory": {
+        "id": "v-ribbed-belt",
+        "name": "V-Ribbed Belt"
+      }
+    },
+    {
+      "category_id": "engine-components",
+      "subcategory": {
+        "id": "engine-timing-gear",
+        "name": "Engine Timing Gear"
+      }
+    },
+    {
+      "category_id": "fasteners-hardware",
+      "subcategory": {
+        "id": "door-latch",
+        "name": "Door Latch"
+      }
+    },
+    {
+      "category_id": "brakes",
+      "subcategory": {
+        "id": "brake-pad",
+        "name": "Brake Pad"
+      }
+    },
+    {
+      "category_id": "air-system",
+      "subcategory": {
+        "id": "air-line-fitting",
+        "name": "Air Line Fitting"
+      }
+    },
+    {
+      "category_id": "engine-components",
+      "subcategory": {
+        "id": "gear-shift-linkage",
+        "name": "Gear Shift Linkage"
+      }
+    }
+  ],
+  "redirects": [
+    {
+      "product_id": "SVKS000096",
+      "old_slug": "272425000235-clutch-disc-assy-dia-275-bs6",
+      "new_slug": "272425000235-clutch-set-assy-dia-215-bs6"
+    }
+  ],
+  "vehicle_alias_updates": [
+    {
+      "id": "tata-ace",
+      "add_aliases": [
+        "Tata Ace Gold",
+        "Tata Ace HT",
+        "Tata Ace HT Diesel",
+        "Tata Ace XL",
+        "Tata Ace Mega",
+        "Tata Ace Zip"
+      ]
+    },
+    {
+      "id": "tata-magic",
+      "add_aliases": [
+        "Tata Magic Express",
+        "Tata Magic Iris",
+        "Tata Magic Mantra"
+      ]
+    },
+    {
+      "id": "tata-intra",
+      "add_aliases": [
+        "Tata Intra V10",
+        "Tata Intra V20",
+        "Tata Intra V30"
+      ]
+    },
+    {
+      "id": "tata-prima",
+      "add_aliases": [
+        "Tata Prima LX 252.7 TC"
+      ]
+    },
+    {
+      "id": "tata-4018",
+      "add_aliases": [
+        "Tata LPS 4018 TC 6BT BS2"
+      ]
+    },
+    {
+      "id": "3118",
+      "model": "Tata 3118",
+      "add_aliases": [
+        "3118",
+        "Tata 3118 TC"
+      ]
+    }
+  ],
+  "vehicle_entity_additions": [
+    {
+      "id": "tata-super-ace",
+      "slug": "tata-super-ace",
+      "model": "Tata Super Ace",
+      "manufacturer_name": "Tata Motors"
+    },
+    {
+      "id": "tata-venture",
+      "slug": "tata-venture",
+      "model": "Tata Venture",
+      "manufacturer_name": "Tata Motors",
+      "aliases": [
+        "Tata Ace Venture"
+      ]
+    },
+    {
+      "id": "ashok-leyland-g45",
+      "slug": "ashok-leyland-g45",
+      "model": "Ashok Leyland G45",
+      "manufacturer_name": "Ashok Leyland"
+    },
+    {
+      "id": "tata-winger",
+      "slug": "tata-winger",
+      "model": "Tata Winger",
+      "manufacturer_name": "Tata Motors"
+    },
+    {
+      "id": "tata-yodha",
+      "slug": "tata-yodha",
+      "model": "Tata Yodha",
+      "manufacturer_name": "Tata Motors"
+    },
+    {
+      "id": "tata-207-pickup",
+      "slug": "tata-207-pickup",
+      "model": "Tata 207 Pickup",
+      "manufacturer_name": "Tata Motors",
+      "aliases": [
+        "Tata 207 DI",
+        "Tata 207"
+      ]
+    },
+    {
+      "id": "tata-2518-e3",
+      "slug": "tata-2518-e3",
+      "model": "Tata 2518 E-III",
+      "manufacturer_name": "Tata Motors",
+      "aliases": [
+        "Tata 2518"
+      ]
+    },
+    {
+      "id": "tata-3515",
+      "slug": "tata-3515",
+      "model": "Tata 3515",
+      "manufacturer_name": "Tata Motors",
+      "aliases": [
+        "Tata LPT 3515"
+      ]
+    },
+    {
+      "id": "mahindra-maxximo-pickup",
+      "slug": "mahindra-maxximo-pickup",
+      "model": "Mahindra Maxximo Pickup",
+      "manufacturer_name": "Mahindra",
+      "aliases": [
+        "Mahindra Maxximo"
+      ]
+    },
+    {
+      "id": "mahindra-bolero",
+      "slug": "mahindra-bolero",
+      "model": "Mahindra Bolero",
+      "manufacturer_name": "Mahindra"
+    },
+    {
+      "id": "tata-sumo",
+      "slug": "tata-sumo",
+      "model": "Tata Sumo",
+      "manufacturer_name": "Tata Motors"
+    }
+  ],
+  "review_notes": {
+    "fitment_expansion": "Exact model derivatives from Tata, Valeo, Setco, TVS Girling and alternate-parts catalogues were added. Generic washers, nuts, bolts and pneumatic fittings remain without model tags where no vehicle-specific cross-reference exists.",
+    "vehicle_page_rule": "Only named vehicle models and model series with more than 10 active products receive indexable vehicle pages. Universal and the generic Tractors bucket are explicitly stored as non-indexable compatibility applications."
+  }
+}

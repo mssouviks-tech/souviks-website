@@ -2,7 +2,7 @@ name: PR Preview Performance
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "assets/js/**"
       - "assets/css/**"
@@ -78,7 +78,8 @@ jobs:
 
   lighthouse:
     needs: changes
-    if: ${{ needs.changes.outputs.runtime_changed == 'true' && github.event.pull_request.head.repo.full_name == github.repository }}
+    # Draft product-correction PRs defer Lighthouse and deployed-preview checks until final validation.
+    if: ${{ needs.changes.outputs.runtime_changed == 'true' && github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
