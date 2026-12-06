@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Validate the audited vehicle-fitment manifest and >10-product vehicle pages."""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "assets" / "data"
+LANGUAGES = ("en", "hi", "bn")
+
+
+def load(name: str):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def normal(value) -> str:
+    return str(value or "").strip().casefold()
+
+
+def main() -> None:
+    manifest = load("catalogue-sku-audit-overrides-2026-12-05.json")
+    expected_ids = {f"SVKS{number:06d}" for number in range(51, 201)}
+    records = manifest.get("records")
+    actual_ids = {str(record.get("id") or "") for record in records or []}
+    if manifest.get("scope") != "SVKS000051-SVKS000200" or len(records or []) != 150 or actual_ids != expected_ids:
+        raise SystemExit("SKU audit manifest must contain SVKS000051–SVKS000200 exactly once (150 records).")
+
+    catalogue = load("catalogue-index.json")
+    projection = load("products.json")
+    vehicle_master = load("vehicles.json")
+    by_id = {str(product.get("id") or ""): product for product in catalogue if isinstance(product, dict)}
+    projection_by_id = {str(product.get("id") or ""): product for product in projection if isinstance(product, dict)}
+
+    for record in records:
+        product_id = str(record["id"])
+        product = by_id.get(product_id)
+        if product is None:
+            raise SystemExit(f"{product_id}: missing from catalogue-index.json")
+        for field, expected in (record.get("fields") or {}).items():
+            if product.get(field) != expected:
+                raise SystemExit(f"{product_id}: audit field {field!r} was not applied to catalogue-index.json")
+
+    target_ids = {f"SVKS{number:06d}" for number in range(1, 201)}
+    for product_id in target_ids:
+        master = by_id.get(product_id)
+        projected = projection_by_id.get(product_id)
+        if master is None or projected is None:
+            raise SystemExit(f"{product_id}: missing from catalogue or product projection")
+        if (master.get("vehicles") or []) != (projected.get("vehicles") or []):
+            raise SystemExit(f"{product_id}: vehicle compatibility differs between catalogue and products projection")
+
+    labels_by_entity: dict[str, str] = {}
+    for vehicle in vehicle_master:
+        vehicle_id = normal(vehicle.get("id"))
+        labels = [vehicle_id, normal(vehicle.get("model")), *(normal(value) for value in vehicle.get("aliases", []))]
+        for label in labels:
+            if not label:
+                continue
+            owner = labels_by_entity.get(label)
+            if owner and owner != vehicle_id:
+                raise SystemExit(f"Vehicle label {label!r} is assigned to multiple master entities: {owner}, {vehicle_id}")
+            labels_by_entity[label] = vehicle_id
+
+        accepted = {label for label in labels if label}
+        matched = [
+            product for product in catalogue
+            if product.get("active") is not False
+            and any(normal(value) in accepted for value in (product.get("vehicles") or []))
+        ]
+        expected_product_ids = {str(product.get("id") or "") for product in matched if product.get("id")}
+        stored_product_ids = {str(value) for value in (vehicle.get("products") or [])}
+        if expected_product_ids != stored_product_ids:
+            raise SystemExit(f"{vehicle.get('model')}: vehicle product list is stale.")
+        if int(vehicle.get("product_count") or 0) != len(expected_product_ids):
+            raise SystemExit(f"{vehicle.get('model')}: vehicle product_count is stale.")
+
+        is_model = vehicle.get("active") is not False and vehicle.get("entity_type") != "compatibility_application"
+        eligible = is_model and vehicle.get("indexable") is not False and len(expected_product_ids) > 10
+        slug = str(vehicle.get("slug") or "").strip()
+        for language in LANGUAGES:
+            page = ROOT / language / "vehicles" / f"{slug}.html"
+            if eligible:
+                if not page.is_file():
+                    raise SystemExit(f"Missing {language} vehicle page for {vehicle.get('model')} (>10 products).")
+                html = page.read_text(encoding="utf-8")
+                robots = re.search(r'<meta\s+name=["\']robots["\']\s+content=["\']([^"\']+)', html, re.I)
+                if not robots or not robots.group(1).startswith("index,follow"):
+                    raise SystemExit(f"{page.relative_to(ROOT)} must be indexable for an eligible vehicle model.")
+            elif page.is_file():
+                html = page.read_text(encoding="utf-8")
+                robots = re.search(r'<meta\s+name=["\']robots["\']\s+content=["\']([^"\']+)', html, re.I)
+                if not robots or not robots.group(1).startswith("noindex,follow"):
+                    raise SystemExit(f"{page.relative_to(ROOT)} must be noindex below the vehicle-page threshold.")
+
+    label_counts: dict[str, int] = {}
+    for product in catalogue:
+        if product.get("active") is False:
+            continue
+        for value in set(normal(item) for item in (product.get("vehicles") or []) if normal(item)):
+            label_counts[value] = label_counts.get(value, 0) + 1
+    for label, count in label_counts.items():
+        if count > 10:
+            owner_id = labels_by_entity.get(label)
+            owner = next((item for item in vehicle_master if normal(item.get("id")) == owner_id), None)
+            if owner is None:
+                raise SystemExit(f"Vehicle label {label!r} has {count} products but no vehicle-master record.")
+            if owner.get("entity_type") == "compatibility_application":
+                continue
+            if owner.get("indexable") is False:
+                raise SystemExit(f"Vehicle model {label!r} has {count} products but is explicitly non-indexable.")
+
+    eligible_count = sum(
+        1 for vehicle in vehicle_master
+        if vehicle.get("active") is not False
+        and vehicle.get("entity_type") != "compatibility_application"
+        and vehicle.get("indexable") is not False
+        and int(vehicle.get("product_count") or 0) > 10
+    )
+    print(f"SKU 001–200 fitment manifest applied; product projections aligned; {eligible_count} vehicle models exceed 10 products and have localized indexable pages.")
+
+
+if __name__ == "__main__":
+    main()

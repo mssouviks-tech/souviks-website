@@ -516,7 +516,10 @@
       "id": "SVKS000094",
       "fields": {
         "description": "The Tata Genuine Parts 272425000134 200 mm Clutch Disc and Cover Assembly combines the friction disc with its pressure cover. The matched assembly transmits engine torque when engaged and releases the driveline for gear changes; Tata's Super Ace Euro-II catalogue lists the 200 mm set for Super Ace and Venture applications.",
-        "vehicles": [],
+        "vehicles": [
+          "Tata Super Ace",
+          "Tata Venture"
+        ],
         "applications": [
           "Clutch Transmission System",
           "Manufacturer fitment evidence (Tata Genuine Clutch Reckoner and Super Ace Euro-II DLE parts catalogue, exact OE reference 272425000134): 200 mm clutch disc-and-cover assembly for Super Ace/Venture. The Tata catalogue separately lists the matching 200 mm disc as 272425200147 and cover as 272425400140. Controlled vehicle records do not currently contain Super Ace or Venture, so no vehicle-page tag is published. Sources: https://3.imimg.com/data3/PU/CD/MY-6342005/tata-genuine-clutche.pdf ; https://www.tatamotors.co.id/old/wp-content/uploads/2017/03/SUPER-ACE-DLE.pdf"
@@ -528,7 +531,7 @@
       "fields": {
         "description": "The Tata Genuine Parts 272425000223 190 mm Clutch Assembly is a matched clutch set for the Tata Intra V10 800 cc application. The set connects engine torque to the transmission when engaged and releases it for gear changes.",
         "vehicles": [
-          "Tata Intra"
+          "Tata Intra V10"
         ],
         "applications": [
           "Clutch Transmission System",
@@ -546,7 +549,7 @@
         "subcategory_name": "Clutch Assembly",
         "subcategory": "Clutch Assembly",
         "vehicles": [
-          "Tata Intra"
+          "Tata Intra V30"
         ],
         "description": "The Tata Genuine Parts 272425000235 215 mm Clutch Set Assembly combines the clutch disc and pressure cover to engage and disengage the engine-to-transmission drive. Manufacturer cross-reference identifies this set for the Tata Intra V30 1.5 L diesel application.",
         "applications": [
@@ -565,13 +568,25 @@
     {
       "id": "SVKS000097",
       "fields": {
-        "description": "The Tata Genuine Parts 272425200235 215 mm Clutch Disc provides the friction surface between the flywheel and pressure cover to transmit engine torque when engaged and separate the drive during gear changes. The manufacturer cross-reference lists it for Tata Intra V30 1.5 L diesel."
+        "description": "The Tata Genuine Parts 272425200235 215 mm Clutch Disc provides the friction surface between the flywheel and pressure cover to transmit engine torque when engaged and separate the drive during gear changes. The manufacturer cross-reference lists it for Tata Intra V30 1.5 L diesel.",
+        "vehicles": [
+          "Tata Intra V30"
+        ],
+        "applications": [
+          "Clutch Transmission System; Manufacturer exact-reference fitment: 272425200235 is the matching 215 mm clutch disc for Tata Intra V30 1.5 L diesel, Valeo application 843662. Match spline, cover and engine variant. Source: https://ammanauto.co.in/assets/BROUCHER/OEM/Valeo_Clutch.pdf"
+        ]
       }
     },
     {
       "id": "SVKS000098",
       "fields": {
-        "description": "The Tata Genuine Parts 272425400235 215 mm Clutch Cover Assembly clamps the clutch disc against the flywheel when engaged and releases clamping force when the clutch is operated. The manufacturer cross-reference lists it for Tata Intra V30 1.5 L diesel."
+        "description": "The Tata Genuine Parts 272425400235 215 mm Clutch Cover Assembly clamps the clutch disc against the flywheel when engaged and releases clamping force when the clutch is operated. The manufacturer cross-reference lists it for Tata Intra V30 1.5 L diesel.",
+        "vehicles": [
+          "Tata Intra V30"
+        ],
+        "applications": [
+          "Clutch Transmission System; Manufacturer exact-reference fitment: 272425400235 is the matching 215 mm clutch cover for Tata Intra V30 1.5 L diesel, Valeo application 843662. Match spline, cover and engine variant. Source: https://ammanauto.co.in/assets/BROUCHER/OEM/Valeo_Clutch.pdf"
+        ]
       }
     },
     {
@@ -645,7 +660,10 @@
         "description": "The Tata Genuine Parts cylinder-head-cover gasket seals the joint between the cylinder-head cover and the cylinder head, helping prevent engine-oil seepage around the valve-train area. Match the BS 2/3/4 specification, gasket profile and cover revision to the engine before installation.",
         "vehicles": [
           "Tata Ace",
-          "Tata Magic"
+          "Tata Ace Gold",
+          "Tata Ace HT",
+          "Tata Magic",
+          "Tata Ace XL"
         ],
         "applications": [
           "Engine Sealing System",
@@ -712,7 +730,8 @@
       "fields": {
         "description": "The Tata Genuine Parts crankshaft gear transfers rotation from the crankshaft into the engine gear train. Correct tooth form, bore, hub profile and engine version are essential for proper engagement; compare the removed gear and engine code before ordering.",
         "vehicles": [
-          "Tata Ace"
+          "Tata Ace",
+          "Tata Super Ace"
         ],
         "applications": [
           "Engine Crankshaft Drive",
@@ -746,7 +765,10 @@
       "fields": {
         "description": "The Tata Genuine Parts front brake disc provides the rotating friction surface that the brake pads clamp to slow the wheel. This ventilated disc is specified for selected Super Ace, Ace Venture and Intra variants; confirm diameter, thickness, hub offset and mounting pattern before installation.",
         "vehicles": [
-          "Tata Intra"
+          "Tata Super Ace",
+          "Tata Ace Venture",
+          "Tata Intra V10",
+          "Tata Intra V20"
         ],
         "applications": [
           "Front Disc Brake System",
@@ -868,7 +890,8 @@
       "fields": {
         "description": "The Tata Genuine Parts 1st/2nd-speed synchronizer kit helps equalise the speed of transmission components before the selected gear engages, supporting smoother shifting and reducing gear clash. Match the gearbox family, synchronizer sleeve and kit contents to the original assembly.",
         "vehicles": [
-          "Tata Ace"
+          "Tata Ace",
+          "Tata Ace HT Diesel"
         ],
         "applications": [
           "Manual Transmission Overhaul",
@@ -888,7 +911,8 @@
       "fields": {
         "description": "The Tata Genuine Parts 3rd/4th-speed synchronizer kit helps match rotational speed before gear engagement, supporting smoother shifting in the specified gearbox. Verify the selector, sleeve, hub and gearbox code against the original assembly before ordering.",
         "vehicles": [
-          "Tata Ace"
+          "Tata Ace",
+          "Tata Ace HT Diesel"
         ],
         "applications": [
           "Manual Transmission Overhaul",
@@ -908,7 +932,9 @@
       "fields": {
         "description": "The Tata Genuine Parts main-shaft oil seal retains gearbox lubricant where the transmission main shaft passes through the housing. Its listed 38 × 48 × 8 mm size must match the shaft, housing bore and gearbox family to prevent oil leakage after installation.",
         "vehicles": [
-          "Tata Ace"
+          "Tata Ace",
+          "Tata Super Ace",
+          "Tata Ace HT Diesel"
         ],
         "applications": [
           "Gearbox Sealing System",
@@ -940,7 +966,9 @@
       "fields": {
         "description": "The TVS Girling clutch master-cylinder assembly converts clutch-pedal movement into hydraulic pressure and sends it through the clutch circuit to operate the release mechanism. Match the bore, hose connection, mounting points and clutch-system specification to the 2515/3515 application.",
         "vehicles": [
-          "Tata LPT"
+          "Tata LPT",
+          "Tata 2515",
+          "Tata 3515"
         ],
         "applications": [
           "Hydraulic Clutch System",
@@ -959,11 +987,13 @@
       "id": "SVKS000120",
       "fields": {
         "description": "The TVS Girling pad kit provides friction material for a compatible disc-brake caliper, converting wheel motion into heat when the pads clamp the rotor. The exact code is cross-referenced outside the Tata range, so verify the pad outline and caliper before supply.",
-        "vehicles": [],
+        "vehicles": [
+          "Mahindra Maxximo Pickup"
+        ],
         "applications": [
           "Disc Brake System",
           "Caliper Brake Assembly",
-          "TVS Girling exact code 29932512 is cross-referenced for Mahindra Maxximo Pickup rather than Tata Ace; no Tata Ace tag retained. Source: https://ashvinautoparts.com/tvs-girling/"
+          "Disc Brake System; Caliper Brake Assembly; TVS Girling exact code 29932512 is cross-referenced for Mahindra Maxximo Pickup in the cited TVS Girling part index. Verify pad outline, caliper and axle before supply. Source: https://ashvinautoparts.com/tvs-girling/"
         ],
         "category_id": "brakes",
         "category_name": "Brakes",
@@ -999,12 +1029,15 @@
       "fields": {
         "description": "The TVS Girling pad kit supplies the friction material fitted inside a compatible disc-brake caliper. It helps convert wheel motion into heat during braking; verify the Intra V30 caliper, pad profile and dimensions before replacement.",
         "vehicles": [
-          "Tata Intra"
+          "Mahindra Bolero",
+          "Tata Sumo",
+          "Tata 207 DI",
+          "Tata Intra V30"
         ],
         "applications": [
           "Front Disc Brake System",
           "Caliper Brake Assembly",
-          "TVS Girling exact code 29933025 is listed for Bolero/Sumo/207DI and Tata Intra V30, not Tata Ace. Tata Intra tag limited to V30. Source: https://ashvinautoparts.com/tvs-girling/"
+          "Front Disc Brake System; Caliper Brake Assembly; TVS Girling exact code 29933025 is listed for Bolero, Sumo, 207DI and Intra V30. Match caliper and pad profile before supply. Source: https://ashvinautoparts.com/tvs-girling/"
         ],
         "category_id": "brakes",
         "category_name": "Brakes",
@@ -1319,7 +1352,7 @@
       "fields": {
         "description": "The Tata Genuine Parts engine timing belt synchronizes crankshaft and camshaft rotation so the valve train operates in the correct sequence with piston movement. Match belt profile, tooth count, width and routing to the Magic Mantra engine variant; do not substitute an accessory-drive belt.",
         "vehicles": [
-          "Tata Magic"
+          "Tata Magic Mantra"
         ],
         "applications": [
           "Engine Timing System",
@@ -1372,7 +1405,14 @@
         "description": "The Tata Genuine Parts diesel fuel-filter element removes dirt and solid contaminants from fuel before they reach the injection pump and injectors, helping protect precision fuel-system components. Match the element, filter head and BS3/BS4 engine configuration before replacement.",
         "vehicles": [
           "Tata Ace",
-          "Tata Magic"
+          "Tata Magic",
+          "Tata Ace Mega",
+          "Tata Ace XL",
+          "Tata Ace Zip",
+          "Tata Magic Express",
+          "Tata Magic Iris",
+          "Tata Magic Mantra",
+          "Tata Intra V10"
         ],
         "applications": [
           "Diesel Fuel Filtration System",
@@ -1824,7 +1864,8 @@
       "fields": {
         "description": "The Anupam AI-468 is a two-stalk combination switch for headlamp and wiper controls. Anupam's catalogue specifies two connectors with a 12 + 15 pin arrangement and lists the switch for Ashok Leyland G45 and Ecomet passenger models; match the connector keying and pinout before replacement.",
         "vehicles": [
-          "Ashok Leyland Ecomet"
+          "Ashok Leyland Ecomet",
+          "Ashok Leyland G45"
         ],
         "applications": [
           "Steering Column Electrical Controls",
@@ -1843,7 +1884,7 @@
         "description": "The Fleetguard 820006900 air-filter set contains an AF947 primary element and an AF963 safety element. The two-stage arrangement filters intake air and helps protect the engine from dust ingestion in demanding operating conditions. The listed application is Tata 1612 to 3118 TC Series; verify engine and air-cleaner housing before supply.",
         "vehicles": [
           "Tata 1612",
-          "3118"
+          "Tata 3118"
         ],
         "applications": [
           "Engine Air Intake Filtration System",
@@ -2034,7 +2075,14 @@
         "description": "The Tata Genuine Parts 886409000003 fuel-filter element removes dirt and solid contaminants from diesel fuel before they reach the injection pump and injectors. It supports fuel-system protection in the listed BS3/BS4 Ace and Magic applications; match the element and filter housing before replacement.",
         "vehicles": [
           "Tata Ace",
-          "Tata Magic"
+          "Tata Magic",
+          "Tata Ace Mega",
+          "Tata Ace XL",
+          "Tata Ace Zip",
+          "Tata Magic Express",
+          "Tata Magic Iris",
+          "Tata Magic Mantra",
+          "Tata Intra V10"
         ],
         "applications": [
           "Diesel Fuel Filtration System",
@@ -2051,7 +2099,11 @@
       "id": "SVKS000186",
       "fields": {
         "description": "The Tata Genuine Parts 886409000006 filter-element kit is described for 1.5 L / 2.2 L BS6 diesel service and is intended to maintain fuel filtration and protect precision injection components. The currently available alternate-parts cross-reference does not establish a Tata Intra application; verify OE reference, filter head and engine code before ordering.",
-        "vehicles": [],
+        "vehicles": [
+          "Tata Ace Gold",
+          "Tata Winger",
+          "Tata Yodha"
+        ],
         "applications": [
           "BS6 Diesel Fuel Filtration",
           "Scheduled Filter Service",
@@ -2108,7 +2160,9 @@
       "id": "SVKS000189",
       "fields": {
         "description": "The Tata Genuine Parts 886720000004 high-flow water pump is identified for the Tata 2518 E-III application. It circulates coolant through the engine and radiator under the specified high-flow cooling configuration; the controlled vehicle catalogue has no dedicated 2518 model page, so confirm engine and pump assembly before ordering.",
-        "vehicles": [],
+        "vehicles": [
+          "Tata 2518 E-III"
+        ],
         "applications": [
           "Engine Cooling System",
           "High-Flow Coolant Circulation",
@@ -2122,7 +2176,9 @@
         "description": "The Tata Genuine Parts 886742000002 Super ACE B-Type lined-shoe kit supplies the friction lining for a compatible rear drum-brake shoe. It provides the friction surface that contacts the drum during braking; verify B-type shoe profile, drum diameter, anchor points and vehicle brake variant before replacement.",
         "vehicles": [
           "Tata Ace",
-          "Tata Magic"
+          "Tata Magic",
+          "Tata Super Ace",
+          "Tata Venture"
         ],
         "applications": [
           "Rear Drum Brake System",
@@ -2163,6 +2219,7 @@
         "description": "The Tata Genuine Parts 886742000014 four-piece K-Type lined-shoe kit supplies the friction shoes for a compatible rear drum-brake assembly. Match K-type shoe arc, width, anchor geometry and drum size to the vehicle's original brake assembly before replacement.",
         "vehicles": [
           "Tata Ace",
+          "Tata Super Ace",
           "Tata Magic"
         ],
         "applications": [
@@ -2183,7 +2240,10 @@
       "fields": {
         "description": "The Tata Genuine Parts 886742000019 front brake-pad assembly supplies the friction material for compatible Tata Magic front disc brakes. It works with the caliper and rotor to slow the wheel; verify pad shape, caliper and emission/model variant before ordering.",
         "vehicles": [
-          "Tata Magic"
+          "Tata Ace",
+          "Tata Magic",
+          "Tata Magic Express",
+          "Tata Magic Mantra"
         ],
         "applications": [
           "Front Disc Brake System",
@@ -2202,7 +2262,9 @@
       "id": "SVKS000194",
       "fields": {
         "description": "The Tata Genuine Parts 886742010207 front brake-pad kit is identified for the Tata 207 Pickup disc-brake application. It provides the friction surface for the front caliper; confirm pad outline, caliper, disc and model-year specification before ordering.",
-        "vehicles": [],
+        "vehicles": [
+          "Tata 207 Pickup"
+        ],
         "applications": [
           "Front Disc Brake System",
           "Caliper Brake Assembly",
@@ -2395,5 +2457,142 @@
       "old_slug": "272425000235-clutch-disc-assy-dia-275-bs6",
       "new_slug": "272425000235-clutch-set-assy-dia-215-bs6"
     }
-  ]
+  ],
+  "vehicle_alias_updates": [
+    {
+      "id": "tata-ace",
+      "add_aliases": [
+        "Tata Ace Gold",
+        "Tata Ace HT",
+        "Tata Ace HT Diesel",
+        "Tata Ace XL",
+        "Tata Ace Mega",
+        "Tata Ace Zip"
+      ]
+    },
+    {
+      "id": "tata-magic",
+      "add_aliases": [
+        "Tata Magic Express",
+        "Tata Magic Iris",
+        "Tata Magic Mantra"
+      ]
+    },
+    {
+      "id": "tata-intra",
+      "add_aliases": [
+        "Tata Intra V10",
+        "Tata Intra V20",
+        "Tata Intra V30"
+      ]
+    },
+    {
+      "id": "tata-prima",
+      "add_aliases": [
+        "Tata Prima LX 252.7 TC"
+      ]
+    },
+    {
+      "id": "tata-4018",
+      "add_aliases": [
+        "Tata LPS 4018 TC 6BT BS2"
+      ]
+    },
+    {
+      "id": "3118",
+      "model": "Tata 3118",
+      "add_aliases": [
+        "3118",
+        "Tata 3118 TC"
+      ]
+    }
+  ],
+  "vehicle_entity_additions": [
+    {
+      "id": "tata-super-ace",
+      "slug": "tata-super-ace",
+      "model": "Tata Super Ace",
+      "manufacturer_name": "Tata Motors"
+    },
+    {
+      "id": "tata-venture",
+      "slug": "tata-venture",
+      "model": "Tata Venture",
+      "manufacturer_name": "Tata Motors",
+      "aliases": [
+        "Tata Ace Venture"
+      ]
+    },
+    {
+      "id": "ashok-leyland-g45",
+      "slug": "ashok-leyland-g45",
+      "model": "Ashok Leyland G45",
+      "manufacturer_name": "Ashok Leyland"
+    },
+    {
+      "id": "tata-winger",
+      "slug": "tata-winger",
+      "model": "Tata Winger",
+      "manufacturer_name": "Tata Motors"
+    },
+    {
+      "id": "tata-yodha",
+      "slug": "tata-yodha",
+      "model": "Tata Yodha",
+      "manufacturer_name": "Tata Motors"
+    },
+    {
+      "id": "tata-207-pickup",
+      "slug": "tata-207-pickup",
+      "model": "Tata 207 Pickup",
+      "manufacturer_name": "Tata Motors",
+      "aliases": [
+        "Tata 207 DI",
+        "Tata 207"
+      ]
+    },
+    {
+      "id": "tata-2518-e3",
+      "slug": "tata-2518-e3",
+      "model": "Tata 2518 E-III",
+      "manufacturer_name": "Tata Motors",
+      "aliases": [
+        "Tata 2518"
+      ]
+    },
+    {
+      "id": "tata-3515",
+      "slug": "tata-3515",
+      "model": "Tata 3515",
+      "manufacturer_name": "Tata Motors",
+      "aliases": [
+        "Tata LPT 3515"
+      ]
+    },
+    {
+      "id": "mahindra-maxximo-pickup",
+      "slug": "mahindra-maxximo-pickup",
+      "model": "Mahindra Maxximo Pickup",
+      "manufacturer_name": "Mahindra",
+      "aliases": [
+        "Mahindra Maxximo"
+      ]
+    },
+    {
+      "id": "mahindra-bolero",
+      "slug": "mahindra-bolero",
+      "model": "Mahindra Bolero",
+      "manufacturer_name": "Mahindra"
+    },
+    {
+      "id": "tata-sumo",
+      "slug": "tata-sumo",
+      "model": "Tata Sumo",
+      "manufacturer_name": "Tata Motors"
+    }
+  ],
+  "review_notes": {
+    "fitment_expansion": "Exact model derivatives from Tata, Valeo, Setco, TVS Girling and alternate-parts catalogues were added. Generic washers, nuts, bolts and pneumatic fittings remain without model tags where no vehicle-specific cross-reference exists.",
+    "vehicle_page_rule": "Vehicle detail pages are indexable only when an active vehicle model has more than 10 active products. Universal is a compatibility application, not a vehicle model."
+  }
 }

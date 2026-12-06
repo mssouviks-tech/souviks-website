@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply versioned, narrowly-scoped product catalogue audit corrections.
 
-This script runs before the static catalogue build. It changes only the fields
+This script runs after the first canonical catalogue build and before final projection/entity generation. It changes only the fields
 approved in the audit manifest and refuses any out-of-scope commercial, tax,
 manufacturer-reference, stock or activation changes.
 """
@@ -16,6 +16,7 @@ MANIFEST = ROOT / "assets/data/catalogue-sku-audit-overrides-2026-12-05.json"
 CATALOGUE = ROOT / "assets/data/catalogue-index.json"
 DIMENSIONS = ROOT / "assets/data/product-dimension-specifications.json"
 CATEGORIES = ROOT / "assets/data/categories.json"
+VEHICLES = ROOT / "assets/data/vehicles.json"
 REDIRECTS = ROOT / "_redirects"
 
 ALLOWED_FIELDS = {
@@ -65,8 +66,8 @@ def main() -> int:
     if not isinstance(records, list):
         raise SystemExit("SKU audit override records must be a list")
     ids = [str(record.get("id") or "") for record in records if isinstance(record, dict)]
-    if len(ids) != 50 or len(set(ids)) != 50 or set(ids) != EXPECTED_IDS:
-        raise SystemExit("SKU audit override must contain exactly SVKS000051–SVKS000200 once each")
+    if len(ids) != len(EXPECTED_IDS) or len(set(ids)) != len(EXPECTED_IDS) or set(ids) != EXPECTED_IDS:
+        raise SystemExit("SKU audit override must contain exactly SVKS000051–SVKS000200 once each (150 records)")
 
     catalogue = read_json(CATALOGUE)
     if not isinstance(catalogue, list):
@@ -192,6 +193,61 @@ def main() -> int:
             additions.extend([comment, *rows])
         if additions:
             REDIRECTS.write_text(current.rstrip() + "\n\n" + "\n".join(additions) + "\n", encoding="utf-8")
+
+    # Apply exact model aliases and additional vehicle entities from the reviewed evidence.
+    alias_updates = manifest.get("vehicle_alias_updates", [])
+    entity_additions = manifest.get("vehicle_entity_additions", [])
+    if not isinstance(alias_updates, list) or not isinstance(entity_additions, list):
+        raise SystemExit("Vehicle alias updates and entity additions must be lists")
+    if alias_updates or entity_additions:
+        vehicle_records = read_json(VEHICLES)
+        if not isinstance(vehicle_records, list):
+            raise SystemExit("Vehicle master must contain a list")
+        vehicles_by_id = {str(item.get("id") or ""): item for item in vehicle_records if isinstance(item, dict)}
+        for update in alias_updates:
+            vehicle_id = str(update.get("id") or "")
+            vehicle = vehicles_by_id.get(vehicle_id)
+            if vehicle is None:
+                raise SystemExit(f"Vehicle alias update references unknown model: {vehicle_id}")
+            if set(update) - {"id", "model", "add_aliases"}:
+                raise SystemExit(f"Unsupported vehicle alias update fields for {vehicle_id}")
+            if update.get("model"):
+                vehicle["model"] = str(update["model"]).strip()
+            aliases = vehicle.setdefault("aliases", [])
+            if not isinstance(aliases, list):
+                raise SystemExit(f"Vehicle aliases must be a list for {vehicle_id}")
+            for alias in update.get("add_aliases", []):
+                alias = str(alias or "").strip()
+                if alias and alias.casefold() not in {str(value).casefold() for value in aliases}:
+                    aliases.append(alias)
+        for addition in entity_additions:
+            if not isinstance(addition, dict):
+                raise SystemExit("Vehicle entity addition must be an object")
+            vehicle_id = str(addition.get("id") or "").strip()
+            slug = str(addition.get("slug") or "").strip()
+            model = str(addition.get("model") or "").strip()
+            manufacturer_name = str(addition.get("manufacturer_name") or "").strip()
+            if not all((vehicle_id, slug, model, manufacturer_name)):
+                raise SystemExit("Vehicle entity addition needs id, slug, model and manufacturer_name")
+            if vehicle_id in vehicles_by_id:
+                raise SystemExit(f"Vehicle entity already exists: {vehicle_id}")
+            addition_aliases = addition.get("aliases", [])
+            if not isinstance(addition_aliases, list):
+                raise SystemExit(f"Vehicle aliases must be a list for {vehicle_id}")
+            vehicle = {
+                "id": vehicle_id, "slug": slug,
+                "manufacturer": {"id": "", "name": manufacturer_name, "logo": ""},
+                "model": model, "variant": "", "generation": "", "year_from": "", "year_to": "",
+                "fuel_type": "", "vehicle_type": "Commercial Vehicle", "entity_type": "vehicle_model",
+                "image": "", "image_dimensions": [], "cutout": "", "hero": "", "banner": "",
+                "description": "", "short_description": "", "categories": [], "brands": [],
+                "featured_products": [], "products": [], "product_count": 0, "featured": False,
+                "active": True, "seo": {}, "schema": {}, "created_at": "2026-12-06", "updated_at": "2026-12-06",
+                "aliases": [str(value).strip() for value in addition_aliases if str(value).strip()],
+            }
+            vehicle_records.append(vehicle)
+            vehicles_by_id[vehicle_id] = vehicle
+        write_json(VEHICLES, vehicle_records)
 
     write_json(CATALOGUE, catalogue)
     print(
