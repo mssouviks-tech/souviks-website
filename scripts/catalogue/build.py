@@ -1594,7 +1594,7 @@ def reconcile_catalogue_projections():
     import hashlib
 
     image_root = ROOT / "assets" / "images" / "products"
-    supported_image_extensions = {".webp", ".jpg", ".jpeg", ".png", ".gif"}
+    supported_image_extensions = {".webp", ".jpg", ".jpeg", ".png", ".gif", ".svg"}
 
     def valid_product_image(path):
         try:
@@ -1618,7 +1618,7 @@ def reconcile_catalogue_projections():
 
     def image_sort_key(path):
         match = re.match(r"^(\d+)", path.stem)
-        extension_rank = {".webp": 0, ".jpg": 1, ".jpeg": 2, ".png": 3, ".gif": 4}
+        extension_rank = {".webp": 0, ".jpg": 1, ".jpeg": 2, ".png": 3, ".gif": 4, ".svg": 5}
         if match:
             return (0, int(match.group(1)), extension_rank.get(path.suffix.casefold(), 9), path.name.casefold())
         return (1, path.name.casefold(), 0, path.name.casefold())
