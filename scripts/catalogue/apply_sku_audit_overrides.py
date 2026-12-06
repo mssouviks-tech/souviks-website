@@ -240,6 +240,11 @@ def main() -> int:
                 raise SystemExit("Vehicle entity addition needs id, slug, model and manufacturer_name")
             if vehicle_id in vehicles_by_id:
                 raise SystemExit(f"Vehicle entity already exists: {vehicle_id}")
+            if set(addition) - {"id", "slug", "model", "manufacturer_name", "aliases", "vehicle_type"}:
+                raise SystemExit(f"Unsupported vehicle entity addition fields for {vehicle_id}")
+            vehicle_type = str(addition.get("vehicle_type") or "Commercial Vehicle").strip()
+            if vehicle_type not in {"Commercial Vehicle", "Passenger Vehicle"}:
+                raise SystemExit(f"Unsupported vehicle type for {vehicle_id}: {vehicle_type}")
             addition_aliases = addition.get("aliases", [])
             if not isinstance(addition_aliases, list):
                 raise SystemExit(f"Vehicle aliases must be a list for {vehicle_id}")
@@ -247,7 +252,7 @@ def main() -> int:
                 "id": vehicle_id, "slug": slug,
                 "manufacturer": {"id": "", "name": manufacturer_name, "logo": ""},
                 "model": model, "variant": "", "generation": "", "year_from": "", "year_to": "",
-                "fuel_type": "", "vehicle_type": "Commercial Vehicle", "entity_type": "vehicle_model",
+                "fuel_type": "", "vehicle_type": vehicle_type, "entity_type": "vehicle_model",
                 "image": "", "image_dimensions": [], "cutout": "", "hero": "", "banner": "",
                 "description": "", "short_description": "", "categories": [], "brands": [],
                 "featured_products": [], "products": [], "product_count": 0, "featured": False,
