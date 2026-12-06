@@ -2757,6 +2757,23 @@
         "Tata Curvv Diesel",
         "Tata Curvv DMT"
       ]
+    },
+    {
+      "id": "tata-ace-venture",
+      "slug": "tata-ace-venture",
+      "model": "Tata Ace Venture",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "tata-207-di",
+      "slug": "tata-207-di",
+      "model": "Tata 207 DI",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": [
+        "Tata 207DI"
+      ]
     }
   ],
   "review_notes": {
