@@ -10,6 +10,7 @@ from __future__ import annotations
 import pathlib
 import runpy
 import sys
+import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -34,6 +35,45 @@ from price_history_markup import replace_pdp_pricing_block
 from internal_redirects import replace_exact_redirect_reference
 
 BASE = "https://www.souviks.co.in"
+
+
+def valid_product_image(path: pathlib.Path) -> bool:
+    """Validate a local product image, including safe, well-formed SVG assets."""
+    try:
+        if not path.is_file() or path.stat().st_size < 16:
+            return False
+        with path.open("rb") as stream:
+            header = stream.read(12)
+    except OSError:
+        return False
+
+    suffix = path.suffix.casefold()
+    if suffix == ".webp":
+        return len(header) >= 12 and header[:4] == b"RIFF" and header[8:12] == b"WEBP"
+    if suffix == ".png":
+        return header[:8] == bytes((137, 80, 78, 71, 13, 10, 26, 10))
+    if suffix in {".jpg", ".jpeg"}:
+        return header[:3] == bytes((255, 216, 255))
+    if suffix == ".gif":
+        return header[:6] in {b"GIF87a", b"GIF89a"}
+    if suffix == ".svg":
+        try:
+            root = ET.fromstring(path.read_bytes())
+        except (OSError, ET.ParseError):
+            return False
+        if root.tag.rsplit("}", 1)[-1].casefold() != "svg":
+            return False
+        for element in root.iter():
+            if element.tag.rsplit("}", 1)[-1].casefold() in {"script", "foreignobject"}:
+                return False
+            for attribute, value in element.attrib.items():
+                attribute_name = attribute.rsplit("}", 1)[-1].casefold()
+                if attribute_name in {"href", "src"} and value and not value.startswith("#"):
+                    return False
+                if "javascript:" in value.casefold():
+                    return False
+        return True
+    return False
 # URL normalization keeps generated catalogue routes canonical.
 # Product title lengths are capped in visible characters; HTML entities are
 # decoded by the SEO validation check before it measures the title length.
@@ -756,6 +796,7 @@ def reconcile_catalogue_projections():
         "SVKS000686": "fleetguard-fa0016700-154-90x49-20mm-spicer-transmission-tml-3118-4018-al-4018-amw-2518-eicher-mega-40-40-patti-type",
         "SVKS000947": "texspin-tx-6638sc-clutch-release-bearing-ashok-leyland-31ton",
         "SVKS000998": "texspin-tx-6647sc-clutch-release-bearing-ashok-leyland-1616",
+        "SVKS000047": "sbam495-10-inch-center-bolt-5-8-leyland-u-truck",
     }
 
     slug_seen = set()
@@ -975,11 +1016,22 @@ def reconcile_catalogue_projections():
                 normalized = {"name": name, "value_mm": value, "source": source}
                 previous = current_by_name.get(name)
                 if previous is not None:
-                    if previous.get("value_mm") != value:
-                        raise SystemExit(
-                            f"Conflicting dimension value for {pid} / {name}: "
-                            f"{previous.get('value_mm')!r} != {value!r}"
-                        )
+                    if previous.get("value_mm") != value or previous.get("source") != source:
+                        if record.get("reconcile_existing_specs") is not True:
+                            if previous.get("value_mm") != value:
+                                raise SystemExit(
+                                    f"Conflicting dimension value for {pid} / {name}: "
+                                    f"{previous.get('value_mm')!r} != {value!r}"
+                                )
+                            continue
+                        # A source-backed manifest record may explicitly supersede
+                        # an older projected measurement after supplier reconciliation.
+                        merged_specs = [
+                            normalized if isinstance(candidate, dict) and text(candidate.get("name")) == name else candidate
+                            for candidate in merged_specs
+                        ]
+                        current_by_name[name] = normalized
+                        dimensions_changed = True
                     continue
                 merged_specs.append(normalized)
                 current_by_name[name] = normalized
@@ -1282,6 +1334,9 @@ def reconcile_catalogue_projections():
                     )
                 current[list_field] = normalized
 
+            if text(override.get("updated_at")):
+                current["catalogue_updated_at"] = text(override.get("updated_at"))
+
             price_updated = False
             for price_field in ("mrp", "selling_price"):
                 if price_field not in field_update:
@@ -1579,31 +1634,11 @@ def reconcile_catalogue_projections():
     import hashlib
 
     image_root = ROOT / "assets" / "images" / "products"
-    supported_image_extensions = {".webp", ".jpg", ".jpeg", ".png", ".gif"}
-
-    def valid_product_image(path):
-        try:
-            if not path.is_file() or path.stat().st_size < 16:
-                return False
-            with path.open("rb") as stream:
-                header = stream.read(12)
-        except OSError:
-            return False
-
-        suffix = path.suffix.casefold()
-        if suffix == ".webp":
-            return len(header) >= 12 and header[:4] == b"RIFF" and header[8:12] == b"WEBP"
-        if suffix == ".png":
-            return header[:8] == b"\x89PNG\r\n\x1a\n"
-        if suffix in {".jpg", ".jpeg"}:
-            return header[:3] == b"\xff\xd8\xff"
-        if suffix == ".gif":
-            return header[:6] in {b"GIF87a", b"GIF89a"}
-        return False
+    supported_image_extensions = {".webp", ".jpg", ".jpeg", ".png", ".gif", ".svg"}
 
     def image_sort_key(path):
         match = re.match(r"^(\d+)", path.stem)
-        extension_rank = {".webp": 0, ".jpg": 1, ".jpeg": 2, ".png": 3, ".gif": 4}
+        extension_rank = {".webp": 0, ".jpg": 1, ".jpeg": 2, ".png": 3, ".gif": 4, ".svg": 5}
         if match:
             return (0, int(match.group(1)), extension_rank.get(path.suffix.casefold(), 9), path.name.casefold())
         return (1, path.name.casefold(), 0, path.name.casefold())
