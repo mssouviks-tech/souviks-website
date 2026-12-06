@@ -2075,21 +2075,21 @@
     {
       "id": "SVKS000184",
       "fields": {
-        "description": "The Tata Genuine Parts ACE crown-wheel-and-pinion set transfers drive through the differential and establishes an 8/39 final-drive ratio. The matched crown wheel and pinion are designed to mesh as a set, helping maintain correct gear contact and smooth power delivery to the axle. Verify the tooth count, axle family and gear thickness against the vehicle before ordering.",
-        "vehicles": [
-          "Tata Ace"
-        ],
+        "description": "The Tata Genuine Parts crown wheel and pinion set is a matched final-drive gear pair that transfers torque through the differential and establishes the specified 8/39 ratio. Crown wheel and pinion gears must be matched as a set; confirm the axle family, tooth count, mounting dimensions and original gear reference before ordering. The current stock and supplier references are not yet reconciled, so vehicle fitment is withheld pending exact part-number verification.",
+        "vehicles": [],
         "applications": [
-          "Differential Assembly",
-          "Rear-Axle Final Drive",
-          "The product reference and title identify the ACE crown-wheel-and-pinion 8/39 set. The current source record does not provide a separate Magic axle cross-reference; the Magic tag is removed pending confirmation of axle family and ratio. Verify the 8/39 tooth set against the installed differential before supply."
+          "Rear Differential and Final Drive System",
+          "Matched Crown Wheel and Pinion Gear Set",
+          "Verify axle family, tooth count and exact manufacturer reference before ordering; vehicle compatibility is withheld until the supplier and catalogue part-number references are reconciled."
         ],
         "category_id": "suspension-steering",
         "category_name": "Suspension & Steering",
         "category": "Suspension & Steering",
         "subcategory_id": "crown-wheel-pinion",
         "subcategory_name": "Crown Wheel & Pinion",
-        "subcategory": "Crown Wheel & Pinion"
+        "subcategory": "Crown Wheel & Pinion",
+        "product_name": "Crown Wheel & Pinion Set 8/39",
+        "name": "Crown Wheel & Pinion Set 8/39"
       }
     },
     {
