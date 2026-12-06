@@ -1664,7 +1664,16 @@
         "category": "Air System",
         "subcategory_id": "air-line-fitting",
         "subcategory_name": "Air Line Fitting",
-        "subcategory": "Air Line Fitting"
+        "subcategory": "Air Line Fitting",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000172/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
@@ -1682,7 +1691,16 @@
         "category": "Air System",
         "subcategory_id": "air-line-fitting",
         "subcategory_name": "Air Line Fitting",
-        "subcategory": "Air Line Fitting"
+        "subcategory": "Air Line Fitting",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000173/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
