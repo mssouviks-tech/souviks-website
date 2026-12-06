@@ -10,6 +10,7 @@ from __future__ import annotations
 import pathlib
 import runpy
 import sys
+import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -34,6 +35,45 @@ from price_history_markup import replace_pdp_pricing_block
 from internal_redirects import replace_exact_redirect_reference
 
 BASE = "https://www.souviks.co.in"
+
+
+def valid_product_image(path: pathlib.Path) -> bool:
+    """Validate a local product image, including safe, well-formed SVG assets."""
+    try:
+        if not path.is_file() or path.stat().st_size < 16:
+            return False
+        with path.open("rb") as stream:
+            header = stream.read(12)
+    except OSError:
+        return False
+
+    suffix = path.suffix.casefold()
+    if suffix == ".webp":
+        return len(header) >= 12 and header[:4] == b"RIFF" and header[8:12] == b"WEBP"
+    if suffix == ".png":
+        return header[:8] == bytes((137, 80, 78, 71, 13, 10, 26, 10))
+    if suffix in {".jpg", ".jpeg"}:
+        return header[:3] == bytes((255, 216, 255))
+    if suffix == ".gif":
+        return header[:6] in {b"GIF87a", b"GIF89a"}
+    if suffix == ".svg":
+        try:
+            root = ET.fromstring(path.read_bytes())
+        except (OSError, ET.ParseError):
+            return False
+        if root.tag.rsplit("}", 1)[-1].casefold() != "svg":
+            return False
+        for element in root.iter():
+            if element.tag.rsplit("}", 1)[-1].casefold() in {"script", "foreignobject"}:
+                return False
+            for attribute, value in element.attrib.items():
+                attribute_name = attribute.rsplit("}", 1)[-1].casefold()
+                if attribute_name in {"href", "src"} and value and not value.startswith("#"):
+                    return False
+                if "javascript:" in value.casefold():
+                    return False
+        return True
+    return False
 # URL normalization keeps generated catalogue routes canonical.
 # Product title lengths are capped in visible characters; HTML entities are
 # decoded by the SEO validation check before it measures the title length.
@@ -1595,26 +1635,6 @@ def reconcile_catalogue_projections():
 
     image_root = ROOT / "assets" / "images" / "products"
     supported_image_extensions = {".webp", ".jpg", ".jpeg", ".png", ".gif", ".svg"}
-
-    def valid_product_image(path):
-        try:
-            if not path.is_file() or path.stat().st_size < 16:
-                return False
-            with path.open("rb") as stream:
-                header = stream.read(12)
-        except OSError:
-            return False
-
-        suffix = path.suffix.casefold()
-        if suffix == ".webp":
-            return len(header) >= 12 and header[:4] == b"RIFF" and header[8:12] == b"WEBP"
-        if suffix == ".png":
-            return header[:8] == b"\x89PNG\r\n\x1a\n"
-        if suffix in {".jpg", ".jpeg"}:
-            return header[:3] == b"\xff\xd8\xff"
-        if suffix == ".gif":
-            return header[:6] in {b"GIF87a", b"GIF89a"}
-        return False
 
     def image_sort_key(path):
         match = re.match(r"^(\d+)", path.stem)
