@@ -2380,21 +2380,32 @@
     {
       "id": "SVKS000196",
       "fields": {
-        "description": "The Uno Minda 890008 RHN six-tone siren is a 12/24 V electronic reverse-warning sounder for compatible vehicle electrical systems. Its multi-tone output provides an audible warning during reversing; select the correct supply voltage and verify wiring, mounting and sound output before installation.",
+        "description": "The UnoMinda RHN 12/24V 6 Tone Siren is a universal electronic reverse-warning siren designed to provide six audible warning tones. Its dual-voltage design supports 12V and 24V vehicle electrical systems, while the trumpet-style speaker projects the warning sound clearly around the vehicle. Check the vehicle supply voltage, wiring polarity, mounting clearance and applicable road-safety requirements before installation.",
         "vehicles": [
           "Universal"
         ],
         "applications": [
-          "Reverse Warning and Audible Signalling",
-          "Vehicle Safety System",
-          "Uno Minda Car Electrical Catalogue, April 2024, exact code 890008: RHN 12/24 V six-tone siren is listed in the Universal application group. Verify vehicle voltage, wiring and mounting before installation. Source: https://mmmotors.in/brands-pdf/uno-minda/4W%20Electrical%20Catalogue.pdf"
+          "Universal Reverse-Warning Signalling",
+          "12V / 24V Vehicle Electrical Systems",
+          "Uno Minda 4W Electrical Catalogue, Reverse Horn section, identifies this six-tone 12/24V siren as a universal application. Source: https://mmmotors.in/brands-pdf/uno-minda/4W%20Electrical%20Catalogue.pdf#page=161"
         ],
         "category_id": "electricals",
         "category_name": "Electricals",
         "category": "Electricals",
         "subcategory_id": "horn",
         "subcategory_name": "Horn",
-        "subcategory": "Horn"
+        "subcategory": "Horn",
+        "product_name": "RHN 12/24V 6 Tone Siren",
+        "name": "RHN 12/24V 6 Tone Siren",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000196/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
