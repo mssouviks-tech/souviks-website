@@ -2095,7 +2095,7 @@
     {
       "id": "SVKS000185",
       "fields": {
-        "description": "The Tata Genuine Parts 886409000003 fuel-filter element removes dirt and solid contaminants from diesel fuel before they reach the injection pump and injectors. It supports fuel-system protection in the listed BS3/BS4 Ace and Magic applications; match the element and filter housing before replacement.",
+        "description": "The Tata Genuine Parts 886409000003 fuel-filter element removes dirt and solid contaminants from diesel fuel before they reach the injection pump and injectors. The exact alternate reference 571009110105 is listed for Tata Ace, Ace Mega, Ace XL, Ace Zip, Magic, Magic Express, Magic Iris, Magic Mantra and V10 BS3/BS4 applications. Match the element profile, sealing faces and filter housing before replacement.",
         "vehicles": [
           "Tata Ace",
           "Tata Magic",
@@ -2104,12 +2104,13 @@
           "Tata Ace Zip",
           "Tata Magic Express",
           "Tata Magic Iris",
-          "Tata Magic Mantra"
+          "Tata Magic Mantra",
+          "Tata V10"
         ],
         "applications": [
           "Diesel Fuel Filtration System",
-          "Fuel Filter Housing",
-          "The Alternate Parts Guide, Volume 01, Filters section, exact alternate part 886409000003 and OE reference 571009110105: lists ACE, ACE Mega, ACE XL, ACE Zip, Magic, Magic Express, Magic Iris, Magic Mantra and V10, BS3/BS4. Confirm the element shape and filter housing. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+          "Fuel Filter Housing Service",
+          "Exact alternate-reference evidence: Tata Alternate Parts Guide Volume 01, Filters section, maps OE 571009110105 to alternate 886409000003 for ACE, ACE MEGA, ACE XL, ACE ZIP, MAGIC, MAGIC EXPRESS, MAGIC IRIS, MAGIC MANTRA and V10, BS3/BS4. Match the filter element profile and housing before supply. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
         ],
         "category_id": "filters",
         "category_name": "Filters",
@@ -2120,16 +2121,19 @@
     {
       "id": "SVKS000186",
       "fields": {
-        "description": "The Tata Genuine Parts 886409000006 filter-element kit is described for 1.5 L / 2.2 L BS6 diesel service and is intended to maintain fuel filtration and protect precision injection components. The currently available alternate-parts cross-reference does not establish a Tata Intra application; verify OE reference, filter head and engine code before ordering.",
+        "description": "The Tata Genuine Parts 886409000006 Kit - Filter Element 1.5L/2.2L BS6 is a fuel-filter service kit for the listed BS6 diesel applications. Its filter element retains contaminants before fuel reaches the injection system, helping protect precision fuel-system components. Cross-reference 572409110108 is identified in Bosch's commercial-vehicle filter guide for Tata Intra V30 BS6, Yodha 1500 BS6 and Xenon Yodha 3.0, while Tata's alternate-parts guide lists Ace Gold, Winger and Yodha BS6-PH1/BS6-PH2. Verify engine variant and actual kit contents before ordering.",
         "vehicles": [
           "Tata Ace Gold",
           "Tata Winger",
-          "Tata Yodha"
+          "Tata Yodha",
+          "Tata Intra"
         ],
         "applications": [
           "BS6 Diesel Fuel Filtration",
-          "Scheduled Filter Service",
-          "The cited Tata alternate-parts catalogue lists exact alternate reference 886409000006 for ACE GOLD, WINGER and YODHA BS6-PH1 / BS6-PH2, but does not identify Tata Intra. The previous Intra tag is removed pending an exact Intra OE/eCATS match. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+          "Scheduled Fuel-Filter Element Service",
+          "Exact alternate-reference evidence: Tata Alternate Parts Guide Volume 01 maps OE 572409110108 to alternate 886409000006, described as KIT-FILTER ELEMENT for ACE GOLD, WINGER and YODHA BS6-PH1/BS6-PH2. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue",
+          "Independent cross-reference: Bosch Commercial Vehicle Filters guide maps OE 572409110108 to Bosch F 002 H26 577 for Tata Intra V30 BS6, Yodha 1500 BS6 and Xenon Yodha 3.0. Source: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pdf_49/cv_filters.pdf#page=10",
+          "Confirm the individual filter elements and seals included in the supplied kit; the currently selected gallery views show different filter constructions and have not been verified as one complete kit."
         ],
         "category_id": "filters",
         "category_name": "Filters",
@@ -2536,7 +2540,8 @@
         "Tata Ace Gold+",
         "Tata Ace XL CNG",
         "Tata Ace Pro Bifuel",
-        "Tata Ace Pro Petrol"
+        "Tata Ace Pro Petrol",
+        "Tata V10"
       ]
     },
     {
@@ -2556,7 +2561,8 @@
       "add_aliases": [
         "Tata Intra V10",
         "Tata Intra V20",
-        "Tata Intra V30"
+        "Tata Intra V30",
+        "Tata Intra V30 BS6"
       ]
     },
     {
@@ -2612,7 +2618,11 @@
       "id": "tata-yodha",
       "slug": "tata-yodha",
       "model": "Tata Yodha",
-      "manufacturer_name": "Tata Motors"
+      "manufacturer_name": "Tata Motors",
+      "aliases": [
+        "Tata Yodha 1500",
+        "Tata Xenon Yodha 3.0"
+      ]
     },
     {
       "id": "tata-207-pickup",
