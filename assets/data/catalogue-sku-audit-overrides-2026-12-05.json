@@ -2115,7 +2115,16 @@
         "category_id": "filters",
         "category_name": "Filters",
         "category": "Filters",
-        "subcategory_id": "filter-element"
+        "subcategory_id": "filter-element",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000185/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
