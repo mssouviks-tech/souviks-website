@@ -966,7 +966,6 @@
       "fields": {
         "description": "The TVS Girling clutch master-cylinder assembly converts clutch-pedal movement into hydraulic pressure and sends it through the clutch circuit to operate the release mechanism. Match the bore, hose connection, mounting points and clutch-system specification to the 2515/3515 application.",
         "vehicles": [
-          "Tata LPT",
           "Tata 2515",
           "Tata 3515"
         ],
@@ -1411,8 +1410,7 @@
           "Tata Ace Zip",
           "Tata Magic Express",
           "Tata Magic Iris",
-          "Tata Magic Mantra",
-          "Tata Intra V10"
+          "Tata Magic Mantra"
         ],
         "applications": [
           "Diesel Fuel Filtration System",
@@ -2081,8 +2079,7 @@
           "Tata Ace Zip",
           "Tata Magic Express",
           "Tata Magic Iris",
-          "Tata Magic Mantra",
-          "Tata Intra V10"
+          "Tata Magic Mantra"
         ],
         "applications": [
           "Diesel Fuel Filtration System",
@@ -2593,6 +2590,6 @@
   ],
   "review_notes": {
     "fitment_expansion": "Exact model derivatives from Tata, Valeo, Setco, TVS Girling and alternate-parts catalogues were added. Generic washers, nuts, bolts and pneumatic fittings remain without model tags where no vehicle-specific cross-reference exists.",
-    "vehicle_page_rule": "Vehicle detail pages are indexable only when an active vehicle model has more than 10 active products. Universal is a compatibility application, not a vehicle model."
+    "vehicle_page_rule": "Only named vehicle models with more than 10 active products receive indexable vehicle pages. Universal is explicitly stored as a compatibility_application and excluded from vehicle-page indexing."
   }
 }

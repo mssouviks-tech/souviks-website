@@ -220,6 +220,10 @@ def main() -> int:
                 alias = str(alias or "").strip()
                 if alias and alias.casefold() not in {str(value).casefold() for value in aliases}:
                     aliases.append(alias)
+        universal = vehicles_by_id.get("universal")
+        if universal is not None:
+            universal["entity_type"] = "compatibility_application"
+            universal["indexable"] = False
         for addition in entity_additions:
             if not isinstance(addition, dict):
                 raise SystemExit("Vehicle entity addition must be an object")
