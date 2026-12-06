@@ -86,6 +86,10 @@ def main() -> None:
         if application is None or application.get("entity_type") != "compatibility_application" or application.get("indexable") is not False:
             raise SystemExit(f"{application_id} must be explicitly classified as a non-indexable compatibility application.")
 
+    prima = next((item for item in vehicle_master if normal(item.get("id")) == "tata-prima"), None)
+    if prima is None or "tk-pr" not in {normal(value) for value in prima.get("aliases", [])}:
+        raise SystemExit("Confirmed legacy model reference TK-PR must remain an alias of Tata Prima.")
+
     labels_by_entity: dict[str, str] = {}
     for vehicle in vehicle_master:
         vehicle_id = normal(vehicle.get("id"))
