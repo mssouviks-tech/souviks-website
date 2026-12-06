@@ -2976,6 +2976,13 @@
           "Pneumatic Air-Line Fitting",
           "Straight Tube Connection",
           "Fitment check: confirm 8 mm tube size, connector profile, port standard and working-pressure rating."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -2994,6 +3001,13 @@
           "Pneumatic Air-Line Fitting",
           "Straight PU Tube Connection",
           "Fitment check: verify 9 mm tube outside diameter, connector profile, seal type and pressure rating."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3008,6 +3022,13 @@
           "Steering Column Combination Switch",
           "Lighting and Direction-Indicator Controls",
           "Manufacturer application: Tata Ace; Anupam lists an 18-way coupler and 16-cable configuration. Confirm the connector and wiring layout on the vehicle."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3028,6 +3049,13 @@
           "Steering Column Combination Switch",
           "Lighting and Direction-Indicator Controls",
           "Manufacturer applications: Tata 207/407 new model, Spacio, 709, 909, 1109 and Marcopolo. Anupam specifies a 20-way coupler and 19-cable configuration."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3042,6 +3070,13 @@
           "Steering Column Combination Switch",
           "Lighting and Direction-Indicator Controls",
           "Manufacturer application: Tata 1210, metal-body version. Confirm the original connector and switch configuration."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3057,6 +3092,13 @@
           "Steering Column Combination Switch",
           "Lighting and Direction-Indicator Controls",
           "Manufacturer applications: Tata 1210 and Tata 1612. Match the self-cancelling mechanism and wiring to the vehicle."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3071,6 +3113,13 @@
           "Steering Column Combination Switch",
           "Lighting and Direction-Indicator Controls",
           "Manufacturer application: Eicher Canter. The manufacturer assigns a separate switch code to Eicher Jumbo; do not treat those versions as interchangeable."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3101,6 +3150,13 @@
           "Steering Drag-Link Assembly",
           "Right-Hand Drag-Link End",
           "Housing thread: M30 × 1.5 RH; ball-pin thread: M24 × 1.5; spanner size: 36 mm. Match the taper and linkage geometry to the installed assembly."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3115,6 +3171,13 @@
           "Tata Ace Mega Steering Linkage",
           "RH/LH Tie-Rod End Pair",
           "Housing threads: M18 × 1.5 RH/LH; ball-pin thread: M12 × 1.5; spanner size: 19 mm. OE references: 552333990101 and 552333990102."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3129,6 +3192,13 @@
           "Tata Ace HT Steering Linkage",
           "RH/LH Tie-Rod End Pair",
           "Housing threads: M14 × 1.5 RH/LH; ball-pin thread: M12 × 1.25; spanner sizes: 17 / 22 mm. Match the exact Ace HT steering revision."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3174,6 +3244,13 @@
           "Rear Engine Mounting System",
           "Powertrain Vibration Isolation",
           "Current Souviks vehicle listing identifies Tata Signa. Confirm the 16 mm mounting point and bracket geometry on the vehicle."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3185,6 +3262,13 @@
           "Clutch Transmission System",
           "15-inch Aluminium Fan-Type Clutch Plate",
           "BGL catalogue describes the 15 IPL wider-pad version with a 1.5-inch spline and 5.4 mm friction button. The existing Souviks Ashok Leyland 2516 mapping remains provisional pending exact clutch-variant verification."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3196,6 +3280,13 @@
           "Clutch Transmission System",
           "380 mm Fan-Type Clutch Plate",
           "BGL catalogue specifies a 1.5-inch Leyland wider-pad button configuration. Current Souviks Tata LPT and Ashok Leyland 2516 tags are retained provisionally; confirm the exact engine, gearbox and clutch set before supply."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3207,6 +3298,13 @@
           "Clutch Pressure-Plate Assembly",
           "380 mm Clutch Cover",
           "The 380 mm diameter is established by the product description; the current Souviks Tata LPT mapping is provisional. Match cover bolt pattern, release mechanism and clutch disc before supply."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3219,6 +3317,13 @@
           "Engine Starting System",
           "GB-75 Flywheel Ring Gear Assembly",
           "BGL distributor listing identifies this part as GB-75 with 138 teeth but does not specify a vehicle model. Confirm gearbox identity, tooth profile, pitch and starter engagement before supply."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3233,6 +3338,13 @@
           "Engine Starting System",
           "Flywheel Ring Gear Assembly",
           "Bharat Gears catalogue identifies BGL item 6984 as Leyland 4019 Setco type, sensor-compatible, 136 teeth. Confirm tooth form and sensor pickup arrangement on the engine."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3492,6 +3604,13 @@
           "Clutch Release System",
           "Push-Type Clutch Cover Operation",
           "Current Souviks mapping: Tata LPT and Ashok Leyland 2516. Verify the exact clutch cover and release mechanism before supply."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3506,6 +3625,13 @@
           "Clutch Release System",
           "GB-75 Clutch Release Mechanism",
           "Listed dimension: 6 mm. Current Souviks mapping: Tata LPT; verify the installed GB-75 gearbox and matching cover before supply."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3538,6 +3664,13 @@
           "Clutch Transmission System",
           "395 mm NaviStar Clutch Plate",
           "Current Souviks mapping: Tata Prima and Tata LPT. Confirm spline profile, flywheel and cover compatibility for the exact vehicle variant."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3550,6 +3683,13 @@
           "Vehicle Lighting System",
           "H1 Halogen Lamp Replacement",
           "12 V / 100 W specification. Confirm the lamp housing, connector and circuit rating; no vehicle-specific fitment is asserted."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3568,6 +3708,13 @@
           "Engine Cooling System",
           "Coolant Pipe Coupling",
           "The product title carries a nominal 12 mm / 11.8 size notation. Verify actual tube diameter, socket depth, sealing method and heat/pressure rating before installation."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     }
