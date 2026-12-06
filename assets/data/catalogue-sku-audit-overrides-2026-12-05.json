@@ -2115,14 +2115,17 @@
     {
       "id": "SVKS000187",
       "fields": {
-        "description": "The Tata Genuine Parts 885442012829 front brake-pad kit supplies the friction material for a compatible front disc-brake caliper. It works against the brake rotor to convert vehicle motion into heat; match pad outline, thickness and caliper version to the vehicle before replacement.",
+        "description": "The Tata Genuine Parts 885442012829 front brake-pad kit supplies friction material for the front disc caliper on supported Tata Ace and Magic variants. The pads work against the brake rotor to slow the vehicle, while the supplied clips and bleed screws complete the listed service kit. Tata references list Magic 7S 275 CNG BS4 and Ace/Magic BS2/3/4 variants; match the pad outline and caliper before replacement.",
         "vehicles": [
-          "Tata Ace"
+          "Tata Ace",
+          "Tata Magic"
         ],
         "applications": [
           "Front Disc Brake System",
-          "Caliper Brake Assembly",
-          "Tata Motors ACE parts catalogue, Front Disc Brake Assembly, exact reference 885442012829: listed as a front pad kit for the Ace BS2/3/4 disc-brake assembly. The alternate-parts guide also shows a linked alternate pad reference for selected Ace XL CNG/Magic variants; the generic Magic tag is removed until exact OE/variant confirmation. Sources: https://pssao.com/catlog/tm/ace.pdf ; https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+          "Front Disc Brake Caliper Assembly",
+          "Tata Motors ACE parts catalogue, MAGIC 7S 275 CNG BS4 20 WB (VC No. 55233320000R), table 2829052033R.02, exact reference 885442012829: listed as KIT PAD FRONT BS2/3/4(SBL), comprising four pad assemblies, four anti-rattle clips and two bleed screws. Source: https://pssao.com/catlog/tm/ace.pdf#page=43",
+          "The Alternate Parts Guide, section 32 BRAKE PADS, groups OE reference 885442012829 with alternate 886743012829 for ACE/ACE CNG/ACE GOLD/ACE HT/ACE XL/ACE XL CNG/MAGIC/MAGIC CNG/MAGIC HT, BS2/BS3/BS4. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue",
+          "Check the exact caliper, pad outline and model/emission variant before replacement."
         ],
         "category_id": "brakes",
         "category_name": "Brakes",
