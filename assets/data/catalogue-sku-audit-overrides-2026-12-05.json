@@ -2174,22 +2174,27 @@
     {
       "id": "SVKS000188",
       "fields": {
-        "description": "The Tata Genuine Parts 886720000003 water-pump assembly circulates coolant through the engine and radiator circuit to maintain stable operating temperature. The alternate-parts guide cross-references the pump for selected Ace and Magic engine/emission variants; confirm engine code, mounting face, pulley and hose connections before installation.",
+        "description": "The Tata Genuine Parts water pump assembly circulates engine coolant through the cylinder block and radiator to regulate operating temperature and help prevent overheating. Alternate reference 278820100102 is listed for Tata Ace, Ace CNG, Ace Gold, Ace Gold+, Ace HT, Ace XL, Ace XL CNG, Magic, Magic CNG, Magic HT, Super Ace and Venture applications across the stated BS1/BS2/BS3/BS4/BS6-PH1/BS6-PH2 configurations. Match the pump mounting face, pulley, impeller and engine/emission variant before ordering.",
         "vehicles": [
           "Tata Ace",
-          "Tata Magic"
+          "Tata Magic",
+          "Tata Super Ace",
+          "Tata Venture"
         ],
         "applications": [
           "Engine Cooling System",
-          "Coolant Circulation",
-          "The Tata alternate-parts guide cross-references exact alternate reference 886720000003 to OE 278820100102 for selected ACE/ACE CNG/ACE GOLD/ACE HT/ACE XL and MAGIC/MAGIC CNG/MAGIC HT variants. Match OE reference and engine/emission version. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
+          "Engine-Driven Coolant Circulation",
+          "Exact alternate-reference evidence: Tata Alternate Parts Guide Volume 01, Cooling System Parts, maps OE 278820100102 to alternate 886720000003 for ACE, ACE CNG, ACE GOLD, ACE GOLD+, ACE HT, ACE XL, ACE XL CNG, MAGIC, MAGIC CNG, MAGIC HT, SUPER ACE and VENTURE; listed emission coverage BS1/BS2/BS3/BS4/BS6-PH1/BS6-PH2. Confirm engine and emission variant, mounting face, pulley and impeller before supply. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue",
+          "Manufacturer catalogue cross-check: Tata Magic 7S 275 CNG BS4, Engine Cooling table, lists OE 278820100102 as ASSY. WATER PUMP. Source: https://pssao.com/catlog/tm/ace.pdf#page=22"
         ],
         "category_id": "cooling-system",
         "category_name": "Cooling System",
         "category": "Cooling System",
         "subcategory_id": "water-pump",
         "subcategory_name": "Water Pump",
-        "subcategory": "Water Pump"
+        "subcategory": "Water Pump",
+        "product_name": "Assy. Water Pump ACE/Magic/Super Ace/Venture",
+        "name": "Assy. Water Pump ACE/Magic/Super Ace/Venture"
       }
     },
     {
@@ -2514,7 +2519,15 @@
         "Tata Ace HT Diesel",
         "Tata Ace XL",
         "Tata Ace Mega",
-        "Tata Ace Zip"
+        "Tata Ace Zip",
+        "Tata Ace CNG",
+        "Tata Ace Bifuel",
+        "Tata Ace Gold CNG",
+        "Tata Ace Gold Petrol",
+        "Tata Ace Gold+",
+        "Tata Ace XL CNG",
+        "Tata Ace Pro Bifuel",
+        "Tata Ace Pro Petrol"
       ]
     },
     {
@@ -2522,7 +2535,11 @@
       "add_aliases": [
         "Tata Magic Express",
         "Tata Magic Iris",
-        "Tata Magic Mantra"
+        "Tata Magic Mantra",
+        "Tata Magic CNG",
+        "Tata Magic HT",
+        "Tata Magic Bifuel",
+        "Tata Magic Petrol"
       ]
     },
     {
