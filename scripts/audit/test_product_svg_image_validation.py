@@ -16,10 +16,12 @@ MANIFEST = ROOT / "assets" / "data" / "catalogue-sku-audit-overrides-2026-12-05.
 REVIEWED_SKUS = {
     "SVKS000179",
     "SVKS000181",
+    "SVKS000182",
     "SVKS000185",
     "SVKS000186",
     "SVKS000187",
     "SVKS000188",
+    "SVKS000191",
     "SVKS000196",
     "SVKS000235",
     "SVKS000240",
