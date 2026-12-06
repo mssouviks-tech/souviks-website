@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Validate safe SVG catalogue images and the reviewed four-view product galleries."""
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
+
+from build import valid_product_image  # noqa: E402
+
+MANIFEST = ROOT / "assets" / "data" / "catalogue-sku-audit-overrides-2026-12-05.json"
+REVIEWED_SKUS = {
+    "SVKS000179",
+    "SVKS000181",
+    "SVKS000185",
+    "SVKS000186",
+    "SVKS000187",
+    "SVKS000188",
+    "SVKS000196",
+}
+
+
+def main() -> None:
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    records = {item["id"]: item["fields"] for item in manifest["records"]}
+    assert REVIEWED_SKUS.issubset(records), "Reviewed SVG product records are missing"
+
+    checked = 0
+    for product_id in sorted(REVIEWED_SKUS):
+        gallery = records[product_id].get("gallery") or []
+        assert len(gallery) == 4, f"{product_id}: expected four gallery views"
+        for filename in gallery:
+            assert filename.lower().endswith(".svg"), f"{product_id}: non-SVG gallery item {filename}"
+            path = ROOT / "assets" / "images" / "products" / product_id / filename
+            assert valid_product_image(path), f"{product_id}: invalid or unsafe SVG {filename}"
+            checked += 1
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+        root = Path(temp_dir)
+        unsafe_script = root / "unsafe-script.svg"
+        unsafe_script.write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
+            encoding="utf-8",
+        )
+        assert not valid_product_image(unsafe_script), "SVG scripts must be rejected"
+
+        unsafe_reference = root / "unsafe-reference.svg"
+        unsafe_reference.write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg"><image href="https://example.com/x.png"/></svg>',
+            encoding="utf-8",
+        )
+        assert not valid_product_image(unsafe_reference), "External SVG references must be rejected"
+
+        malformed = root / "malformed.svg"
+        malformed.write_text("<svg><g></svg>", encoding="utf-8")
+        assert not valid_product_image(malformed), "Malformed SVG must be rejected"
+
+    print(f"Product SVG image validation passed: {checked} safe gallery assets across {len(REVIEWED_SKUS)} SKUs.")
+
+
+if __name__ == "__main__":
+    main()
