@@ -22,8 +22,8 @@
     "cutout": "/assets/images/vehicles/TATA_SIGNA/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_SIGNA/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 106 active spare parts for Tata Signa, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Bearings, Clutch Parts, Electricals, Brakes and more and common replacement areas such as U Bolt, Shackle Plate, Clutch Release Bearing, Center Bearing, Leaf Spring and more; listed brands include JMP, Nirmal, Texspin, JAI, KFL.",
-    "short_description": "Tata Signa: 106 active parts mapped across Suspension & Steering, Bearings, Clutch Parts, Electricals and more.",
+    "description": "Souviks lists 107 active spare parts for Tata Signa, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Bearings, Clutch Parts, Electricals, Brakes and more and common replacement areas such as U Bolt, Shackle Plate, Clutch Release Bearing, Center Bearing, Leaf Spring and more; listed brands include JMP, Nirmal, Texspin, JAI, KFL.",
+    "short_description": "Tata Signa: 107 active parts mapped across Suspension & Steering, Bearings, Clutch Parts, Electricals and more.",
     "categories": [
       {
         "id": "filters",
@@ -60,6 +60,10 @@
       {
         "id": "clutch-parts",
         "name": "Clutch Parts"
+      },
+      {
+        "id": "cooling-system",
+        "name": "Cooling System"
       }
     ],
     "brands": [
@@ -158,15 +162,12 @@
     ],
     "featured_products": [
       "SVKS000065",
-      "SVKS000129",
-      "SVKS000134",
-      "SVKS000138",
-      "SVKS000142",
       "SVKS000206",
       "SVKS000209"
     ],
     "products": [
       "SVKS000065",
+      "SVKS000151",
       "SVKS000206",
       "SVKS000209",
       "SVKS000210",
@@ -273,12 +274,12 @@
       "SVKS001163",
       "SVKS001164"
     ],
-    "product_count": 106,
+    "product_count": 107,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Tata Signa Parts | Souviks",
-      "description": "Souviks lists 106 active spare parts for Tata Signa, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Bearings, Clutch Parts, Electricals, Brakes and more and common replacement areas such as U Bolt, Shackle Plate, Clutch Release Bearing, Center Bearing, Leaf Spring and more; listed brands include JMP, Nirmal, Texspin, JAI, KFL.",
+      "description": "Souviks lists 107 active spare parts for Tata Signa, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Bearings, Clutch Parts, Electricals, Brakes and more and common replacement areas such as U Bolt, Shackle Plate, Clutch Release Bearing, Center Bearing, Leaf Spring and more; listed brands include JMP, Nirmal, Texspin, JAI, KFL.",
       "keywords": [
         "Tata Signa",
         "commercial vehicle spare parts",
@@ -313,8 +314,8 @@
     "cutout": "/assets/images/vehicles/TATA_LPT/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_LPT/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 314 active spare parts for Tata LPT, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Filters, Bearings, Electricals and more and common replacement areas such as Cross Joint, Spring Pin, U Bolt, Flange, Leaf Spring and more; listed brands include RKI, JAI, Nirmal, Tata Genuine Parts, Harish.",
-    "short_description": "Tata LPT: 314 active parts mapped across Suspension & Steering, Clutch Parts, Filters, Bearings and more.",
+    "description": "Souviks lists 310 active spare parts for Tata LPT, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Filters, Bearings, Electricals and more and common replacement areas such as Cross Joint, Spring Pin, U Bolt, Flange, Leaf Spring and more; listed brands include RKI, JAI, Nirmal, Tata Genuine Parts, Harish.",
+    "short_description": "Tata LPT: 310 active parts mapped across Suspension & Steering, Clutch Parts, Filters, Bearings and more.",
     "categories": [
       {
         "id": "filters",
@@ -359,10 +360,6 @@
       {
         "id": "lubricants",
         "name": "Lubricants"
-      },
-      {
-        "id": "cooling-system",
-        "name": "Cooling System"
       }
     ],
     "brands": [
@@ -543,19 +540,13 @@
       "SVKS000065",
       "SVKS000090",
       "SVKS000091",
-      "SVKS000113",
-      "SVKS000119",
-      "SVKS000126"
+      "SVKS000119"
     ],
     "products": [
       "SVKS000065",
       "SVKS000090",
       "SVKS000091",
       "SVKS000119",
-      "SVKS000176",
-      "SVKS000189",
-      "SVKS000194",
-      "SVKS000198",
       "SVKS000201",
       "SVKS000202",
       "SVKS000203",
@@ -863,12 +854,12 @@
       "SVKS001164",
       "SVKS001165"
     ],
-    "product_count": 314,
+    "product_count": 310,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Tata LPT Parts | Souviks",
-      "description": "Souviks lists 314 active spare parts for Tata LPT, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Filters, Bearings, Electricals and more and common replacement areas such as Cross Joint, Spring Pin, U Bolt, Flange, Leaf Spring and more; listed brands include RKI, JAI, Nirmal, Tata Genuine Parts, Harish.",
+      "description": "Souviks lists 310 active spare parts for Tata LPT, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Filters, Bearings, Electricals and more and common replacement areas such as Cross Joint, Spring Pin, U Bolt, Flange, Leaf Spring and more; listed brands include RKI, JAI, Nirmal, Tata Genuine Parts, Harish.",
       "keywords": [
         "Tata LPT",
         "commercial vehicle spare parts",
@@ -903,8 +894,8 @@
     "cutout": "/assets/images/vehicles/ASHOK_LEYLAND_2516/transparent-cutout.png",
     "hero": "/assets/images/vehicles/ASHOK_LEYLAND_2516/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 212 active spare parts for Ashok Leyland 2516, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Filters, Brakes, Electricals, Engine Components and more and common replacement areas such as Spring Pin, Timing Belt, Cross Joint, Brake Slack Adjuster, Clutch Release Bearing and more; listed brands include Leyparts, Texspin, JAI, Harish, RKI.",
-    "short_description": "Ashok Leyland 2516: 212 active parts mapped across Suspension & Steering, Filters, Brakes, Electricals and more.",
+    "description": "Souviks lists 211 active spare parts for Ashok Leyland 2516, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Filters, Brakes, Electricals, Engine Components and more and common replacement areas such as Spring Pin, Timing Belt, Cross Joint, Brake Slack Adjuster, Clutch Release Bearing and more; listed brands include Leyparts, Texspin, JAI, Harish, RKI.",
+    "short_description": "Ashok Leyland 2516: 211 active parts mapped across Suspension & Steering, Filters, Brakes, Electricals and more.",
     "categories": [
       {
         "id": "filters",
@@ -1109,17 +1100,13 @@
       "SVKS000065",
       "SVKS000090",
       "SVKS000091",
-      "SVKS000093",
-      "SVKS000126",
-      "SVKS000127",
-      "SVKS000130"
+      "SVKS000093"
     ],
     "products": [
       "SVKS000065",
       "SVKS000090",
       "SVKS000091",
       "SVKS000093",
-      "SVKS000175",
       "SVKS000177",
       "SVKS000178",
       "SVKS000199",
@@ -1328,12 +1315,12 @@
       "SVKS001173",
       "SVKS001175"
     ],
-    "product_count": 212,
+    "product_count": 211,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Ashok Leyland 2516 Parts | Souviks",
-      "description": "Souviks lists 212 active spare parts for Ashok Leyland 2516, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Filters, Brakes, Electricals, Engine Components and more and common replacement areas such as Spring Pin, Timing Belt, Cross Joint, Brake Slack Adjuster, Clutch Release Bearing and more; listed brands include Leyparts, Texspin, JAI, Harish, RKI.",
+      "description": "Souviks lists 211 active spare parts for Ashok Leyland 2516, a Ashok Leyland application. Current catalogue coverage includes Suspension & Steering, Filters, Brakes, Electricals, Engine Components and more and common replacement areas such as Spring Pin, Timing Belt, Cross Joint, Brake Slack Adjuster, Clutch Release Bearing and more; listed brands include Leyparts, Texspin, JAI, Harish, RKI.",
       "keywords": [
         "Ashok Leyland 2516",
         "commercial vehicle spare parts",
@@ -1476,10 +1463,6 @@
     ],
     "featured_products": [
       "SVKS000090",
-      "SVKS000126",
-      "SVKS000128",
-      "SVKS000132",
-      "SVKS000137",
       "SVKS000212",
       "SVKS000235"
     ],
@@ -1642,8 +1625,6 @@
     ],
     "featured_products": [
       "SVKS000090",
-      "SVKS000126",
-      "SVKS000132",
       "SVKS000212",
       "SVKS000222",
       "SVKS000301",
@@ -1703,8 +1684,8 @@
     "cutout": "/assets/images/vehicles/UNIVERSAL/transparent-cutout.png",
     "hero": "/assets/images/vehicles/UNIVERSAL/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 195 active spare parts for Universal, a Multi-brand / Universal application. Current catalogue coverage includes Fasteners & Hardware, Electricals, Air System, Lubricants, Bearings and more and common replacement areas such as Air Repair Kit, Washer, Bulb, Bolt, Engine Oil and more; listed brands include TVS Girling, Rider, UnoMinda, Bosch, Texspin.",
-    "short_description": "Universal: 195 active parts mapped across Fasteners & Hardware, Electricals, Air System, Lubricants and more.",
+    "description": "Souviks lists 172 active spare parts for Universal, a Multi-brand / Universal application. Current catalogue coverage includes Fasteners & Hardware, Electricals, Air System, Lubricants, Bearings and more and common replacement areas such as Air Repair Kit, Washer, Bulb, Bolt, Engine Oil and more; listed brands include TVS Girling, Rider, UnoMinda, Bosch, Texspin.",
+    "short_description": "Universal: 172 active parts mapped across Fasteners & Hardware, Electricals, Air System, Lubricants and more.",
     "categories": [
       {
         "id": "filters",
@@ -1951,31 +1932,8 @@
       "SVKS000088",
       "SVKS000089",
       "SVKS000092",
-      "SVKS000152",
-      "SVKS000153",
-      "SVKS000154",
-      "SVKS000155",
-      "SVKS000156",
-      "SVKS000157",
-      "SVKS000158",
-      "SVKS000159",
-      "SVKS000160",
-      "SVKS000161",
-      "SVKS000162",
-      "SVKS000163",
-      "SVKS000164",
-      "SVKS000165",
-      "SVKS000166",
-      "SVKS000167",
-      "SVKS000168",
-      "SVKS000169",
-      "SVKS000170",
-      "SVKS000171",
-      "SVKS000172",
-      "SVKS000173",
-      "SVKS000174",
+      "SVKS000195",
       "SVKS000196",
-      "SVKS000197",
       "SVKS000211",
       "SVKS000213",
       "SVKS000214",
@@ -2111,12 +2069,12 @@
       "SVKS001149",
       "SVKS001150"
     ],
-    "product_count": 195,
+    "product_count": 172,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Universal Parts | Souviks",
-      "description": "Souviks lists 195 active spare parts for Universal, a Multi-brand / Universal application. Current catalogue coverage includes Fasteners & Hardware, Electricals, Air System, Lubricants, Bearings and more and common replacement areas such as Air Repair Kit, Washer, Bulb, Bolt, Engine Oil and more; listed brands include TVS Girling, Rider, UnoMinda, Bosch, Texspin.",
+      "description": "Souviks lists 172 active spare parts for Universal, a Multi-brand / Universal application. Current catalogue coverage includes Fasteners & Hardware, Electricals, Air System, Lubricants, Bearings and more and common replacement areas such as Air Repair Kit, Washer, Bulb, Bolt, Engine Oil and more; listed brands include TVS Girling, Rider, UnoMinda, Bosch, Texspin.",
       "keywords": [
         "Universal",
         "commercial vehicle spare parts",
@@ -2151,8 +2109,8 @@
     "cutout": "/assets/images/vehicles/TATA_ACE/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_ACE/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 76 active spare parts for Tata Ace, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Engine Components, Brakes, Filters and more and common replacement areas such as Leaf Spring, Brake Lining, Accelerator Cable, Fuel Filter, Oil Seal and more; listed brands include Tata Genuine Parts, JAI, TVS Girling, Spicer, KFL.",
-    "short_description": "Tata Ace: 76 active parts mapped across Suspension & Steering, Clutch Parts, Engine Components, Brakes and more.",
+    "description": "Souviks lists 75 active spare parts for Tata Ace, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Engine Components, Brakes, Filters and more and common replacement areas such as Leaf Spring, Brake Lining, Accelerator Cable, Fuel Filter, Oil Seal and more; listed brands include Tata Genuine Parts, JAI, TVS Girling, Spicer, KFL.",
+    "short_description": "Tata Ace: 75 active parts mapped across Suspension & Steering, Clutch Parts, Engine Components, Brakes and more.",
     "categories": [
       {
         "id": "filters",
@@ -2261,7 +2219,6 @@
       "SVKS000148",
       "SVKS000150",
       "SVKS000179",
-      "SVKS000180",
       "SVKS000181",
       "SVKS000182",
       "SVKS000183",
@@ -2317,12 +2274,12 @@
       "SVKS001029",
       "SVKS001112"
     ],
-    "product_count": 76,
+    "product_count": 75,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Tata Ace Parts | Souviks",
-      "description": "Souviks lists 76 active spare parts for Tata Ace, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Engine Components, Brakes, Filters and more and common replacement areas such as Leaf Spring, Brake Lining, Accelerator Cable, Fuel Filter, Oil Seal and more; listed brands include Tata Genuine Parts, JAI, TVS Girling, Spicer, KFL.",
+      "description": "Souviks lists 75 active spare parts for Tata Ace, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Engine Components, Brakes, Filters and more and common replacement areas such as Leaf Spring, Brake Lining, Accelerator Cable, Fuel Filter, Oil Seal and more; listed brands include Tata Genuine Parts, JAI, TVS Girling, Spicer, KFL.",
       "keywords": [
         "Tata Ace",
         "commercial vehicle spare parts",
@@ -2441,10 +2398,6 @@
     ],
     "featured_products": [
       "SVKS000063",
-      "SVKS000113",
-      "SVKS000130",
-      "SVKS000131",
-      "SVKS000132",
       "SVKS000301",
       "SVKS000302",
       "SVKS000303"
@@ -2517,8 +2470,8 @@
     "cutout": "/assets/images/vehicles/TATA_709/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_709/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 37 active spare parts for Tata 709, a Tata Motors application. Current catalogue coverage includes Electricals, Suspension & Steering, Bearings, Fasteners & Hardware, Engine Components and more and common replacement areas such as Head Light, Taper Roller Bearing, Timing Belt, Washer, Brake Lining and more; listed brands include Texspin, NeoLite, Harish, ASK, GS.",
-    "short_description": "Tata 709: 37 active parts mapped across Electricals, Suspension & Steering, Bearings, Fasteners & Hardware and more.",
+    "description": "Souviks lists 36 active spare parts for Tata 709, a Tata Motors application. Current catalogue coverage includes Electricals, Suspension & Steering, Bearings, Fasteners & Hardware, Engine Components and more and common replacement areas such as Head Light, Taper Roller Bearing, Timing Belt, Washer, Brake Lining and more; listed brands include Texspin, NeoLite, Harish, ASK, GS.",
+    "short_description": "Tata 709: 36 active parts mapped across Electricals, Suspension & Steering, Bearings, Fasteners & Hardware and more.",
     "categories": [
       {
         "id": "filters",
@@ -2633,17 +2586,11 @@
     ],
     "featured_products": [
       "SVKS000063",
-      "SVKS000113",
-      "SVKS000130",
-      "SVKS000131",
-      "SVKS000132",
-      "SVKS000200",
       "SVKS000219",
       "SVKS000301"
     ],
     "products": [
       "SVKS000063",
-      "SVKS000200",
       "SVKS000219",
       "SVKS000257",
       "SVKS000301",
@@ -2680,12 +2627,12 @@
       "SVKS002674",
       "SVKS002719"
     ],
-    "product_count": 37,
+    "product_count": 36,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Tata 709 Parts | Souviks",
-      "description": "Souviks lists 37 active spare parts for Tata 709, a Tata Motors application. Current catalogue coverage includes Electricals, Suspension & Steering, Bearings, Fasteners & Hardware, Engine Components and more and common replacement areas such as Head Light, Taper Roller Bearing, Timing Belt, Washer, Brake Lining and more; listed brands include Texspin, NeoLite, Harish, ASK, GS.",
+      "description": "Souviks lists 36 active spare parts for Tata 709, a Tata Motors application. Current catalogue coverage includes Electricals, Suspension & Steering, Bearings, Fasteners & Hardware, Engine Components and more and common replacement areas such as Head Light, Taper Roller Bearing, Timing Belt, Washer, Brake Lining and more; listed brands include Texspin, NeoLite, Harish, ASK, GS.",
       "keywords": [
         "Tata 709",
         "commercial vehicle spare parts",
@@ -2817,12 +2764,7 @@
     "featured_products": [
       "SVKS000063",
       "SVKS000064",
-      "SVKS000099",
-      "SVKS000104",
-      "SVKS000107",
-      "SVKS000113",
-      "SVKS000114",
-      "SVKS000115"
+      "SVKS000099"
     ],
     "products": [
       "SVKS000063",
@@ -3008,13 +2950,7 @@
     ],
     "featured_products": [
       "SVKS000064",
-      "SVKS000099",
-      "SVKS000104",
-      "SVKS000107",
-      "SVKS000114",
-      "SVKS000115",
-      "SVKS000116",
-      "SVKS000118"
+      "SVKS000099"
     ],
     "products": [
       "SVKS000064",
@@ -3208,13 +3144,7 @@
     ],
     "featured_products": [
       "SVKS000064",
-      "SVKS000099",
-      "SVKS000104",
-      "SVKS000107",
-      "SVKS000114",
-      "SVKS000115",
-      "SVKS000116",
-      "SVKS000118"
+      "SVKS000099"
     ],
     "products": [
       "SVKS000064",
@@ -3322,8 +3252,8 @@
     "cutout": "/assets/images/vehicles/TATA_1512/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_1512/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 51 active spare parts for Tata 1512, a Tata Motors application. Current catalogue coverage includes Engine Components, Bearings, Suspension & Steering, Electricals, Brakes and more and common replacement areas such as Timing Belt, U Bolt, Taper Roller Bearing, Clutch Release Bearing, Head Light and more; listed brands include Pix, Texspin, Nirmal, UnoMinda, Tata Genuine Parts.",
-    "short_description": "Tata 1512: 51 active parts mapped across Engine Components, Bearings, Suspension & Steering, Electricals and more.",
+    "description": "Souviks lists 49 active spare parts for Tata 1512, a Tata Motors application. Current catalogue coverage includes Engine Components, Bearings, Suspension & Steering, Electricals, Brakes and more and common replacement areas such as Timing Belt, U Bolt, Taper Roller Bearing, Clutch Release Bearing, Head Light and more; listed brands include Pix, Texspin, Nirmal, UnoMinda, Tata Genuine Parts.",
+    "short_description": "Tata 1512: 49 active parts mapped across Engine Components, Bearings, Suspension & Steering, Electricals and more.",
     "categories": [
       {
         "id": "filters",
@@ -3422,19 +3352,13 @@
     ],
     "featured_products": [
       "SVKS000064",
-      "SVKS000113",
-      "SVKS000132",
-      "SVKS000175",
       "SVKS000177",
-      "SVKS000178",
       "SVKS000198",
       "SVKS000201"
     ],
     "products": [
       "SVKS000064",
-      "SVKS000175",
       "SVKS000177",
-      "SVKS000178",
       "SVKS000198",
       "SVKS000201",
       "SVKS000351",
@@ -3483,12 +3407,12 @@
       "SVKS001131",
       "SVKS001148"
     ],
-    "product_count": 51,
+    "product_count": 49,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Tata 1512 Parts | Souviks",
-      "description": "Souviks lists 51 active spare parts for Tata 1512, a Tata Motors application. Current catalogue coverage includes Engine Components, Bearings, Suspension & Steering, Electricals, Brakes and more and common replacement areas such as Timing Belt, U Bolt, Taper Roller Bearing, Clutch Release Bearing, Head Light and more; listed brands include Pix, Texspin, Nirmal, UnoMinda, Tata Genuine Parts.",
+      "description": "Souviks lists 49 active spare parts for Tata 1512, a Tata Motors application. Current catalogue coverage includes Engine Components, Bearings, Suspension & Steering, Electricals, Brakes and more and common replacement areas such as Timing Belt, U Bolt, Taper Roller Bearing, Clutch Release Bearing, Head Light and more; listed brands include Pix, Texspin, Nirmal, UnoMinda, Tata Genuine Parts.",
       "keywords": [
         "Tata 1512",
         "commercial vehicle spare parts",
@@ -3523,8 +3447,8 @@
     "cutout": "/assets/images/vehicles/TATA_MAGIC/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_MAGIC/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 39 active spare parts for Tata Magic, a Tata Motors application. Current catalogue coverage includes Filters, Clutch Parts, Engine Components, Suspension & Steering, Cooling System and more and common replacement areas such as Leaf Spring, Fuel Filter, Accelerator Cable, Oil Filter, Water Pump and more; listed brands include Tata Genuine Parts, JAI, Anupam, Compo.",
-    "short_description": "Tata Magic: 39 active parts mapped across Filters, Clutch Parts, Engine Components, Suspension & Steering and more.",
+    "description": "Souviks lists 37 active spare parts for Tata Magic, a Tata Motors application. Current catalogue coverage includes Filters, Clutch Parts, Engine Components, Suspension & Steering, Cooling System and more and common replacement areas such as Leaf Spring, Fuel Filter, Accelerator Cable, Oil Filter, Water Pump and more; listed brands include Tata Genuine Parts, JAI, Anupam, Compo.",
+    "short_description": "Tata Magic: 37 active parts mapped across Filters, Clutch Parts, Engine Components, Suspension & Steering and more.",
     "categories": [
       {
         "id": "filters",
@@ -3588,12 +3512,8 @@
     "featured_products": [
       "SVKS000094",
       "SVKS000095",
-      "SVKS000101",
       "SVKS000102",
-      "SVKS000103",
-      "SVKS000106",
-      "SVKS000147",
-      "SVKS000148"
+      "SVKS000147"
     ],
     "products": [
       "SVKS000094",
@@ -3608,14 +3528,12 @@
       "SVKS000121",
       "SVKS000147",
       "SVKS000150",
+      "SVKS000179",
       "SVKS000180",
       "SVKS000181",
-      "SVKS000182",
-      "SVKS000183",
-      "SVKS000184",
       "SVKS000185",
-      "SVKS000187",
       "SVKS000188",
+      "SVKS000190",
       "SVKS000192",
       "SVKS000193",
       "SVKS000218",
@@ -3636,12 +3554,12 @@
       "SVKS001025",
       "SVKS001029"
     ],
-    "product_count": 39,
+    "product_count": 37,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Tata Magic Parts | Souviks",
-      "description": "Souviks lists 39 active spare parts for Tata Magic, a Tata Motors application. Current catalogue coverage includes Filters, Clutch Parts, Engine Components, Suspension & Steering, Cooling System and more and common replacement areas such as Leaf Spring, Fuel Filter, Accelerator Cable, Oil Filter, Water Pump and more; listed brands include Tata Genuine Parts, JAI, Anupam, Compo.",
+      "description": "Souviks lists 37 active spare parts for Tata Magic, a Tata Motors application. Current catalogue coverage includes Filters, Clutch Parts, Engine Components, Suspension & Steering, Cooling System and more and common replacement areas such as Leaf Spring, Fuel Filter, Accelerator Cable, Oil Filter, Water Pump and more; listed brands include Tata Genuine Parts, JAI, Anupam, Compo.",
       "keywords": [
         "Tata Magic",
         "commercial vehicle spare parts",
@@ -3676,13 +3594,9 @@
     "cutout": "/assets/images/vehicles/TATA_INTRA/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_INTRA/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 17 active spare parts for Tata Intra, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Brakes, Bearings, Filters and common replacement areas such as Leaf Spring, Brake Disc, Clutch Disc, Clutch Master Cylinder, Clutch Cover and more; listed brands include Tata Genuine Parts, JAI, Compo, KFL, TVS Girling.",
-    "short_description": "Tata Intra: 17 active parts mapped across Suspension & Steering, Clutch Parts, Brakes, Bearings and more.",
+    "description": "Souviks lists 14 active spare parts for Tata Intra, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Brakes, Bearings, Filters and common replacement areas such as Leaf Spring, Brake Disc, Clutch Disc, Clutch Master Cylinder, Clutch Cover and more; listed brands include Tata Genuine Parts, JAI, Compo, KFL, TVS Girling.",
+    "short_description": "Tata Intra: 14 active parts mapped across Suspension & Steering, Clutch Parts, Brakes, Bearings and more.",
     "categories": [
-      {
-        "id": "filters",
-        "name": "Filters"
-      },
       {
         "id": "suspension-steering",
         "name": "Suspension & Steering"
@@ -3690,10 +3604,6 @@
       {
         "id": "brakes",
         "name": "Brakes"
-      },
-      {
-        "id": "bearings",
-        "name": "Bearings"
       },
       {
         "id": "clutch-parts",
@@ -3726,11 +3636,7 @@
       "SVKS000096",
       "SVKS000097",
       "SVKS000098",
-      "SVKS000108",
-      "SVKS000109",
-      "SVKS000111",
-      "SVKS000145",
-      "SVKS000146"
+      "SVKS000108"
     ],
     "products": [
       "SVKS000096",
@@ -3738,9 +3644,6 @@
       "SVKS000098",
       "SVKS000108",
       "SVKS000122",
-      "SVKS000151",
-      "SVKS000186",
-      "SVKS000193",
       "SVKS000247",
       "SVKS000341",
       "SVKS000474",
@@ -3751,12 +3654,12 @@
       "SVKS000900",
       "SVKS000904"
     ],
-    "product_count": 17,
+    "product_count": 14,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Tata Intra Parts | Souviks",
-      "description": "Souviks lists 17 active spare parts for Tata Intra, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Brakes, Bearings, Filters and common replacement areas such as Leaf Spring, Brake Disc, Clutch Disc, Clutch Master Cylinder, Clutch Cover and more; listed brands include Tata Genuine Parts, JAI, Compo, KFL, TVS Girling.",
+      "description": "Souviks lists 14 active spare parts for Tata Intra, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Brakes, Bearings, Filters and common replacement areas such as Leaf Spring, Brake Disc, Clutch Disc, Clutch Master Cylinder, Clutch Cover and more; listed brands include Tata Genuine Parts, JAI, Compo, KFL, TVS Girling.",
       "keywords": [
         "Tata Intra",
         "commercial vehicle spare parts",
@@ -3910,11 +3813,6 @@
       }
     ],
     "featured_products": [
-      "SVKS000129",
-      "SVKS000138",
-      "SVKS000139",
-      "SVKS000143",
-      "SVKS000144",
       "SVKS000205",
       "SVKS000206",
       "SVKS000248"
@@ -4013,8 +3911,8 @@
     "cutout": "/assets/images/vehicles/MAHINDRA_BLAZO/transparent-cutout.png",
     "hero": "/assets/images/vehicles/MAHINDRA_BLAZO/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 18 active spare parts for Mahindra Blazo, a Mahindra application. Current catalogue coverage includes Clutch Parts, Filters, Suspension & Steering, Electricals, Engine Components and common replacement areas such as Clutch Plate, Oil Filter, Fuel Water Separator, Leaf Spring, Clutch Release Bearing and more; listed brands include Mahle, BGL, Setco, JAI, Texspin.",
-    "short_description": "Mahindra Blazo: 18 active parts mapped across Clutch Parts, Filters, Suspension & Steering, Electricals and more.",
+    "description": "Souviks lists 17 active spare parts for Mahindra Blazo, a Mahindra application. Current catalogue coverage includes Clutch Parts, Filters, Suspension & Steering, Electricals, Engine Components and common replacement areas such as Clutch Plate, Oil Filter, Fuel Water Separator, Leaf Spring, Clutch Release Bearing and more; listed brands include Mahle, BGL, Setco, JAI, Texspin.",
+    "short_description": "Mahindra Blazo: 17 active parts mapped across Clutch Parts, Filters, Suspension & Steering, Electricals and more.",
     "categories": [
       {
         "id": "filters",
@@ -4023,10 +3921,6 @@
       {
         "id": "suspension-steering",
         "name": "Suspension & Steering"
-      },
-      {
-        "id": "electricals",
-        "name": "Electricals"
       },
       {
         "id": "engine-components",
@@ -4076,7 +3970,6 @@
       }
     ],
     "featured_products": [
-      "SVKS000195",
       "SVKS000361",
       "SVKS000362",
       "SVKS000389",
@@ -4086,7 +3979,6 @@
       "SVKS000608"
     ],
     "products": [
-      "SVKS000195",
       "SVKS000361",
       "SVKS000362",
       "SVKS000389",
@@ -4105,12 +3997,12 @@
       "SVKS001067",
       "SVKS001105"
     ],
-    "product_count": 18,
+    "product_count": 17,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Mahindra Blazo Parts | Souviks",
-      "description": "Souviks lists 18 active spare parts for Mahindra Blazo, a Mahindra application. Current catalogue coverage includes Clutch Parts, Filters, Suspension & Steering, Electricals, Engine Components and common replacement areas such as Clutch Plate, Oil Filter, Fuel Water Separator, Leaf Spring, Clutch Release Bearing and more; listed brands include Mahle, BGL, Setco, JAI, Texspin.",
+      "description": "Souviks lists 17 active spare parts for Mahindra Blazo, a Mahindra application. Current catalogue coverage includes Clutch Parts, Filters, Suspension & Steering, Electricals, Engine Components and common replacement areas such as Clutch Plate, Oil Filter, Fuel Water Separator, Leaf Spring, Clutch Release Bearing and more; listed brands include Mahle, BGL, Setco, JAI, Texspin.",
       "keywords": [
         "Mahindra Blazo",
         "commercial vehicle spare parts",
@@ -4409,8 +4301,8 @@
     "cutout": "/assets/images/vehicles/ASHOK_LEYLAND_ECOMET/transparent-cutout.png",
     "hero": "/assets/images/vehicles/ASHOK_LEYLAND_ECOMET/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 47 active spare parts for Ashok Leyland Ecomet, a Ashok Leyland application. Current catalogue coverage includes Brakes, Suspension & Steering, Filters, Electricals, Bearings and more and common replacement areas such as Brake Lining, Bracket, Leaf Spring, Fuel Filter, Head Light and more; listed brands include ASK, Leyparts, JMP, Texspin, Toyo.",
-    "short_description": "Ashok Leyland Ecomet: 47 active parts mapped across Brakes, Suspension & Steering, Filters, Electricals and more.",
+    "description": "Souviks lists 48 active spare parts for Ashok Leyland Ecomet, a Ashok Leyland application. Current catalogue coverage includes Brakes, Suspension & Steering, Filters, Electricals, Bearings and more and common replacement areas such as Brake Lining, Bracket, Leaf Spring, Fuel Filter, Head Light and more; listed brands include ASK, Leyparts, JMP, Texspin, Toyo.",
+    "short_description": "Ashok Leyland Ecomet: 48 active parts mapped across Brakes, Suspension & Steering, Filters, Electricals and more.",
     "categories": [
       {
         "id": "filters",
@@ -4477,6 +4369,10 @@
       {
         "id": "unominda",
         "name": "UnoMinda"
+      },
+      {
+        "id": "anupam",
+        "name": "Anupam"
       }
     ],
     "featured_products": [
@@ -4490,6 +4386,7 @@
       "SVKS000365"
     ],
     "products": [
+      "SVKS000175",
       "SVKS000279",
       "SVKS000291",
       "SVKS000294",
@@ -4538,12 +4435,12 @@
       "SVKS002756",
       "SVKS002757"
     ],
-    "product_count": 47,
+    "product_count": 48,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Ashok Leyland Ecomet Parts | Souviks",
-      "description": "Souviks lists 47 active spare parts for Ashok Leyland Ecomet, a Ashok Leyland application. Current catalogue coverage includes Brakes, Suspension & Steering, Filters, Electricals, Bearings and more and common replacement areas such as Brake Lining, Bracket, Leaf Spring, Fuel Filter, Head Light and more; listed brands include ASK, Leyparts, JMP, Texspin, Toyo.",
+      "description": "Souviks lists 48 active spare parts for Ashok Leyland Ecomet, a Ashok Leyland application. Current catalogue coverage includes Brakes, Suspension & Steering, Filters, Electricals, Bearings and more and common replacement areas such as Brake Lining, Bracket, Leaf Spring, Fuel Filter, Head Light and more; listed brands include ASK, Leyparts, JMP, Texspin, Toyo.",
       "keywords": [
         "Ashok Leyland Ecomet",
         "commercial vehicle spare parts",
@@ -6241,9 +6138,13 @@
     "cutout": "",
     "hero": "",
     "banner": "",
-    "description": "Souviks lists 2 active spare parts for Tata 1612, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
-    "short_description": "Tata 1612: 2 active parts mapped across Brakes.",
+    "description": "Souviks lists 3 active spare parts for Tata 1612, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "Tata 1612: 3 active parts mapped across Brakes.",
     "categories": [
+      {
+        "id": "filters",
+        "name": "Filters"
+      },
       {
         "id": "brakes",
         "name": "Brakes"
@@ -6253,18 +6154,23 @@
       {
         "id": "ask",
         "name": "ASK"
+      },
+      {
+        "id": "fleetguard",
+        "name": "Fleetguard"
       }
     ],
     "featured_products": [],
     "products": [
+      "SVKS000176",
       "SVKS002711",
       "SVKS002758"
     ],
-    "product_count": 2,
+    "product_count": 3,
     "featured": false,
     "active": true,
     "seo": {
-      "description": "Souviks lists 2 active spare parts for Tata 1612, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+      "description": "Souviks lists 3 active spare parts for Tata 1612, a Tata Motors application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
     },
     "schema": {},
     "created_at": "2026-12-05",
@@ -6572,9 +6478,13 @@
     "cutout": "",
     "hero": "",
     "banner": "",
-    "description": "Souviks lists 1 active spare parts for 3118, a 3118 application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
-    "short_description": "3118: 1 active parts mapped across Brakes.",
+    "description": "Souviks lists 2 active spare parts for 3118, a 3118 application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK.",
+    "short_description": "3118: 2 active parts mapped across Brakes.",
     "categories": [
+      {
+        "id": "filters",
+        "name": "Filters"
+      },
       {
         "id": "brakes",
         "name": "Brakes"
@@ -6584,17 +6494,22 @@
       {
         "id": "ask",
         "name": "ASK"
+      },
+      {
+        "id": "fleetguard",
+        "name": "Fleetguard"
       }
     ],
     "featured_products": [],
     "products": [
+      "SVKS000176",
       "SVKS002676"
     ],
-    "product_count": 1,
+    "product_count": 2,
     "featured": false,
     "active": true,
     "seo": {
-      "description": "Souviks lists 1 active spare parts for 3118, a 3118 application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
+      "description": "Souviks lists 2 active spare parts for 3118, a 3118 application. Current catalogue coverage includes Brakes and common replacement areas such as Brake Lining; listed brands include ASK."
     },
     "schema": {},
     "created_at": "2026-12-05",

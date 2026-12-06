@@ -31,7 +31,7 @@ PROTECTED_FIELDS = {
     "gst_rate_percent", "gst_cgst_rate_percent", "gst_sgst_rate_percent",
     "gst_igst_rate_percent", "gst_rate_candidate", "featured", "active",
 }
-EXPECTED_IDS = {f"SVKS{number:06d}" for number in range(51, 151)}
+EXPECTED_IDS = {f"SVKS{number:06d}" for number in range(51, 201)}
 
 
 def read_json(path: Path) -> Any:
@@ -58,7 +58,7 @@ def protected_snapshot(product: dict[str, Any]) -> str:
 
 def main() -> int:
     manifest = read_json(MANIFEST)
-    if manifest.get("schema_version") != 1 or manifest.get("scope") != "SVKS000051-SVKS000150":
+    if manifest.get("schema_version") != 1 or manifest.get("scope") != "SVKS000051-SVKS000200":
         raise SystemExit("Unsupported SKU audit override schema or scope")
 
     records = manifest.get("records")
@@ -66,7 +66,7 @@ def main() -> int:
         raise SystemExit("SKU audit override records must be a list")
     ids = [str(record.get("id") or "") for record in records if isinstance(record, dict)]
     if len(ids) != 50 or len(set(ids)) != 50 or set(ids) != EXPECTED_IDS:
-        raise SystemExit("SKU audit override must contain exactly SVKS000051–SVKS000150 once each")
+        raise SystemExit("SKU audit override must contain exactly SVKS000051–SVKS000200 once each")
 
     catalogue = read_json(CATALOGUE)
     if not isinstance(catalogue, list):
@@ -132,6 +132,7 @@ def main() -> int:
         record["specs"] = specs
         record["dimensions_label"] = "Manufacturer-confirmed clutch set specification (mm); not shipping-carton dimensions"
     if dimension_updates:
+        dimensions["records"] = len(dimension_products)
         write_json(DIMENSIONS, dimensions)
 
     category_additions = manifest.get("category_subcategory_additions", [])

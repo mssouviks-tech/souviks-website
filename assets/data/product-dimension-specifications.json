@@ -2,7 +2,7 @@
   "version": 1,
   "purpose": "Explicit product-component and fitment measurements captured from catalogue item names, plus one Dana Aftermarket cross-reference. These values are not shipping-carton or parcel dimensions.",
   "unit": "mm",
-  "records": 407,
+  "records": 410,
   "products": [
     {
       "id": "SVKS000002",
@@ -7458,6 +7458,45 @@
       "declared_net_content_status": "catalogue_declared_content",
       "declared_net_content_source": "part_number; Texspin TXL 3 grease code contains the matching + KG net-content declaration",
       "declared_net_content_notes": "Declared grease fill mass only. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added."
+    },
+    {
+      "id": "SVKS000179",
+      "part_number": "885425052829",
+      "product_name": "Kit - CL/PR Plate TATA Ace",
+      "dimensions_label": "Manufacturer-confirmed component specification (mm); not shipping-carton dimensions",
+      "specs": [
+        {
+          "name": "Nominal clutch set diameter",
+          "value_mm": 170,
+          "source": "Tata Genuine Parts Clutch Reckoner, exact reference 885425052829"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000180",
+      "part_number": "885425092829",
+      "product_name": "Set of 3 (CP + PR + CRB) 190 Dia",
+      "dimensions_label": "Manufacturer-confirmed component specification (mm); not shipping-carton dimensions",
+      "specs": [
+        {
+          "name": "Nominal clutch set diameter",
+          "value_mm": 190,
+          "source": "Tata Genuine Parts Clutch Reckoner, exact reference 885425092829"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000181",
+      "part_number": "885425102829",
+      "product_name": "Kit - CL/PR Plate TATA Ace w/BRG",
+      "dimensions_label": "Manufacturer-confirmed component specification (mm); not shipping-carton dimensions",
+      "specs": [
+        {
+          "name": "Nominal clutch set diameter",
+          "value_mm": 170,
+          "source": "Tata Genuine Parts Clutch Reckoner, exact reference 885425102829"
+        }
+      ]
     }
   ]
 }
