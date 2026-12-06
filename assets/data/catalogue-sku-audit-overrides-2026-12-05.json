@@ -2027,7 +2027,16 @@
         "subcategory": "Gear Shift Linkage",
         "slug": "885426012829-kit-gear-lever-bush-ace",
         "product_name": "Kit - Gear Lever Bush ACE",
-        "name": "Kit - Gear Lever Bush ACE"
+        "name": "Kit - Gear Lever Bush ACE",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000182/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
@@ -2137,7 +2146,16 @@
         "subcategory": "Brake Pad",
         "slug": "885442012829-front-disc-brake-pad-kit-ace-bs2-3-4",
         "product_name": "Front Disc Brake Pad Kit ACE BS2/3/4",
-        "name": "Front Disc Brake Pad Kit ACE BS2/3/4"
+        "name": "Front Disc Brake Pad Kit ACE BS2/3/4",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000187/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
