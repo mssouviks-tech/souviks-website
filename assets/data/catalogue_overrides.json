@@ -3,7 +3,7 @@
   "field_updates": [
     {
       "id": "SVKS000001",
-      "description": "The Fleetguard Filter Assy. Kit is an engine-service filtration assembly intended to replace the matching unit in its specified filtration circuit. A correctly matched assembly helps maintain the designed filtration path and protect downstream components from contamination. The exact filter medium and fluid circuit are not confirmed by the references currently available for this record: Fleetguard/Tata material found for FS19662 describes a fuel-water separator, but does not establish that the recorded LF19662 reference is the same product. Verify the complete label, element and filter-head configuration before ordering; do not infer fuel-system fitment or interchangeability.",
+      "description": "The Fleetguard Filter Assembly Kit is a replacement filtration unit for the matching filter housing in its specified circuit. When correctly matched, it helps keep contaminants away from downstream engine components while maintaining the designed flow path. Confirm the complete label, element and housing before ordering; available evidence does not establish whether LF19662 is a fuel or oil filter or interchangeable with FS19662.",
       "vehicles": [],
       "applications": [
         "Engine filtration assembly service replacement",
