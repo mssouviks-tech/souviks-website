@@ -2042,21 +2042,34 @@
     {
       "id": "SVKS000183",
       "fields": {
-        "description": "The Tata Genuine Parts 885499102829 service kit contains the oil- and fuel-filter elements specified for scheduled Tata Ace maintenance. Replacing both elements helps maintain engine-oil cleanliness and fuel-system protection; confirm the engine variant and the elements supplied in the pack.",
+        "description": "The Tata Genuine Parts 885499102829 Kit - Oil & Fuel Filter ACE is a scheduled-service replacement kit containing oil and fuel filter elements for the Tata Ace application. The oil filter element helps remove contaminants from engine oil before the oil circulates through lubricated components, while the fuel filter element helps trap dirt from diesel before it reaches the fuel system. Replace the elements at the service interval specified for the vehicle and verify the supplied element profiles against the existing filters before installation.",
         "vehicles": [
-          "Tata Ace"
+          "Tata Ace",
+          "Tata Magic"
         ],
         "applications": [
-          "Scheduled Service Maintenance",
-          "Engine Lubrication and Fuel Filtration",
-          "Tata Motors e-Dukaan Service Kit catalogue, exact reference 885499102829: listed as “Kit-Oil & Fuel Filter Elements (ACE)”. This confirms the ACE service-kit application; the previous Tata Magic tag was not identified by the exact-reference listing. Source: https://edukaan.cv.tatamotors/service-kit"
+          "Engine Oil Filtration",
+          "Diesel Fuel Filtration",
+          "Scheduled Engine Service",
+          "Tata Motors e-Dukaan lists exact reference 885499102829 as KIT-OIL & FUEL FILTER ELEMENTS (ACE). Tata parts inventory cross-reference lists the same reference for ACE/MAGIC applications. Sources: https://edukaan.cv.tatamotors/service-kit ; https://www.scribd.com/document/616078570/Chrishmass-Scheme-as-on-19-12-2022"
         ],
         "category_id": "filters",
         "category_name": "Filters",
         "category": "Filters",
         "subcategory_id": "filter-repair-kit",
         "subcategory_name": "Filter Repair Kit",
-        "subcategory": "Filter Repair Kit"
+        "subcategory": "Filter Repair Kit",
+        "product_name": "Kit - Oil & Fuel Filter ACE",
+        "name": "Kit - Oil & Fuel Filter ACE",
+        "image": "1.webp",
+        "primary_image": "1.webp",
+        "image_url": "/assets/images/products/SVKS000183/1.webp",
+        "gallery": [
+          "1.webp",
+          "2.webp",
+          "3.webp",
+          "4.svg"
+        ]
       }
     },
     {
