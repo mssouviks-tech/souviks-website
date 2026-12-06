@@ -21,6 +21,7 @@ REDIRECTS = ROOT / "_redirects"
 
 ALLOWED_FIELDS = {
     "slug", "product_name", "name", "description", "applications", "vehicles",
+    "image", "primary_image", "image_url", "gallery",
     "category_id", "category_name", "category",
     "subcategory_id", "subcategory_name", "subcategory", "dimension_specs_mm",
 }
