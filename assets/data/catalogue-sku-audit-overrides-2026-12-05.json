@@ -1718,7 +1718,16 @@
         "category": "Air System",
         "subcategory_id": "air-line-fitting",
         "subcategory_name": "Air Line Fitting",
-        "subcategory": "Air Line Fitting"
+        "subcategory": "Air Line Fitting",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000174/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
@@ -1772,7 +1781,16 @@
         "category": "Air System",
         "subcategory_id": "air-line-fitting",
         "subcategory_name": "Air Line Fitting",
-        "subcategory": "Air Line Fitting"
+        "subcategory": "Air Line Fitting",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000162/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
@@ -2059,7 +2077,13 @@
         "category": "Clutch Parts",
         "subcategory_id": "clutch-kit",
         "subcategory_name": "Clutch Kit",
-        "subcategory": "Clutch Kit"
+        "subcategory": "Clutch Kit",
+        "gallery": [
+          "1.webp",
+          "2.webp",
+          "3.webp",
+          "4.svg"
+        ]
       }
     },
     {

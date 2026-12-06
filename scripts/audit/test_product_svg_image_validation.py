@@ -32,7 +32,12 @@ REVIEWED_SKUS = {
     "SVKS000171",
     "SVKS000172",
     "SVKS000173",
+    "SVKS000162",
+    "SVKS000174",
 }
+
+
+MIXED_GALLERY_SKUS = {"SVKS000180", "SVKS000183"}
 
 
 def main() -> None:
@@ -49,6 +54,15 @@ def main() -> None:
             path = ROOT / "assets" / "images" / "products" / product_id / filename
             assert valid_product_image(path), f"{product_id}: invalid or unsafe SVG {filename}"
             checked += 1
+
+    for product_id in sorted(MIXED_GALLERY_SKUS):
+        gallery = records[product_id].get("gallery") or []
+        assert len(gallery) == 4, f"{product_id}: expected four gallery views"
+        for filename in gallery:
+            if filename.lower().endswith(".svg"):
+                path = ROOT / "assets" / "images" / "products" / product_id / filename
+                assert valid_product_image(path), f"{product_id}: invalid or unsafe SVG {filename}"
+                checked += 1
 
     with tempfile.TemporaryDirectory() as temp_dir:
         root = Path(temp_dir)
