@@ -2095,14 +2095,16 @@
     {
       "id": "SVKS000180",
       "fields": {
-        "description": "The Tata Genuine Parts 885425092829 service set combines a 190 mm clutch plate, pressure plate and clutch release bearing for a clutch overhaul. The Tata Genuine Clutch Reckoner lists the kit for Mega/Magic applications; confirm gearbox, spline, flywheel and bearing version before ordering.",
+        "description": "The Tata Genuine Parts 885425092829 clutch set combines a 190 mm clutch plate, pressure plate and clutch release bearing for a complete clutch service. The Tata application listings identify the set for Tata Ace Mega and Tata Magic. Match the clutch diameter, gearbox variant and release-bearing dimensions before fitting.",
         "vehicles": [
+          "Tata Ace",
           "Tata Magic"
         ],
         "applications": [
           "Clutch Transmission System",
-          "Clutch Overhaul Kit",
-          "Tata Genuine Parts Clutch Reckoner, published 31-Mar-2022, exact reference 885425092829: listed as a 190 mm clutch set with bearing for Mega/Magic. The current Tata Ace tag is not confirmed by that exact-reference row and has been removed. Confirm clutch diameter, spline and bearing version before supply. Source: https://3.imimg.com/data3/PU/CD/MY-6342005/tata-genuine-clutche.pdf"
+          "Clutch Rebuild",
+          "Tata Ace Mega / Tata Magic 190 mm clutch application",
+          "Verify gearbox code, clutch cover bolt pattern and release-bearing dimensions before installation."
         ],
         "dimension_specs_mm": [
           {
@@ -2116,7 +2118,7 @@
         "category": "Clutch Parts",
         "subcategory_id": "clutch-kit",
         "subcategory_name": "Clutch Kit",
-        "subcategory": "Clutch Kit",
+        "subcategory": "Clutch Assembly",
         "gallery": [
           "1.webp",
           "2.webp",
