@@ -55,9 +55,12 @@
       "product_name": "Rotor",
       "hsn_code": "87083000",
       "vehicle_applications": [
-        "Tata Ace"
+        "Maruti Suzuki Ciaz",
+        "Maruti Suzuki Dzire",
+        "Maruti Suzuki Ritz",
+        "Maruti Suzuki Swift"
       ],
-      "basis": "Rotor fitment is Tata Ace; not a specified tractor brake assembly."
+      "basis": "The exact TVS Girling code 29390067 is indexed for Maruti Suzuki Ciaz, Dzire, Ritz and Swift; Tata Ace/Magic is indexed under the different code 29390069. The vehicle-use note is aligned to the exact-code application and does not change the HSN or 18% rate."
     },
     {
       "id": "SVKS000111",

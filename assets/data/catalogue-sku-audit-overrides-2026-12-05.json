@@ -796,12 +796,17 @@
     {
       "id": "SVKS000110",
       "fields": {
-        "description": "The TVS Girling rotor is a brake-disc component that provides a rotating friction surface for compatible caliper brake systems. The current part-number reference conflicts with the Tata Ace tag, so the rotor's stamped code, diameter, thickness and offset must be matched before confirming any vehicle application.",
-        "vehicles": [],
+        "description": "The TVS Girling 29390067 brake rotor is the rotating disc in a front disc-brake assembly. The brake caliper presses the pads against the rotor to slow the vehicle. The exact-code TVS Girling parts index lists this reference for Maruti Suzuki Ciaz, Dzire, Ritz and Swift; it lists Tata Ace/Magic against the separate reference 29390069. Confirm rotor diameter, thickness, offset and caliper variant before ordering.",
+        "vehicles": [
+          "Maruti Suzuki Ciaz",
+          "Maruti Suzuki Dzire",
+          "Maruti Suzuki Ritz",
+          "Maruti Suzuki Swift"
+        ],
         "applications": [
           "Front Disc Brake System",
           "Wheel-End Braking Assembly",
-          "TVS Girling exact-code index assigns 29390067 to Ciaz/Dzire/Ritz/Swift and lists 29390069 for Tata Ace/Magic. The Tata Ace tag is removed until stamped code and dimensions are checked. Source: https://ashvinautoparts.com/tvs-girling/"
+          "TVS Girling exact-code cross-reference 29390067 lists Maruti Suzuki Ciaz, Dzire, Ritz and Swift. Tata Ace/Magic is listed under 29390069, not 29390067. Match the physical rotor marking and disc dimensions before installation. Source: https://ashvinautoparts.com/tvs-girling/"
         ],
         "category_id": "brakes",
         "category_name": "Brakes",
@@ -4120,6 +4125,50 @@
       "slug": "eicher-2112m-skyline-bs-vi",
       "model": "Eicher 2112M Skyline BS VI",
       "manufacturer_name": "Eicher"
+    },
+    {
+      "id": "maruti-suzuki-ciaz",
+      "slug": "maruti-suzuki-ciaz",
+      "model": "Maruti Suzuki Ciaz",
+      "manufacturer_name": "Maruti Suzuki",
+      "vehicle_type": "Passenger Vehicle",
+      "aliases": [
+        "Maruti Ciaz",
+        "Ciaz"
+      ]
+    },
+    {
+      "id": "maruti-suzuki-dzire",
+      "slug": "maruti-suzuki-dzire",
+      "model": "Maruti Suzuki Dzire",
+      "manufacturer_name": "Maruti Suzuki",
+      "vehicle_type": "Passenger Vehicle",
+      "aliases": [
+        "Maruti Dzire",
+        "Dzire"
+      ]
+    },
+    {
+      "id": "maruti-suzuki-ritz",
+      "slug": "maruti-suzuki-ritz",
+      "model": "Maruti Suzuki Ritz",
+      "manufacturer_name": "Maruti Suzuki",
+      "vehicle_type": "Passenger Vehicle",
+      "aliases": [
+        "Maruti Ritz",
+        "Ritz"
+      ]
+    },
+    {
+      "id": "maruti-suzuki-swift",
+      "slug": "maruti-suzuki-swift",
+      "model": "Maruti Suzuki Swift",
+      "manufacturer_name": "Maruti Suzuki",
+      "vehicle_type": "Passenger Vehicle",
+      "aliases": [
+        "Maruti Swift",
+        "Swift"
+      ]
     }
   ],
   "review_notes": {
