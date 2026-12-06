@@ -3442,7 +3442,8 @@
       "id": "tata-prima",
       "add_aliases": [
         "Tata Prima LX 252.7 TC",
-        "Tata Prima 200"
+        "Tata Prima 200",
+        "TK-PR"
       ]
     },
     {
@@ -3802,7 +3803,8 @@
   ],
   "review_notes": {
     "fitment_expansion": "Exact model derivatives from Tata, Valeo, Setco, TVS Girling and alternate-parts catalogues were added. Generic washers, nuts, bolts and pneumatic fittings remain without model tags where no vehicle-specific cross-reference exists.",
-    "vehicle_page_rule": "Only named vehicle models and model series with more than 10 active products receive indexable vehicle pages. Universal and the generic Tractors bucket are explicitly stored as non-indexable compatibility applications."
+    "vehicle_page_rule": "Only named vehicle models and model series with more than 10 active products receive indexable vehicle pages. Universal and the generic Tractors bucket are explicitly stored as non-indexable compatibility applications.",
+    "tk_pr_prima_alias": "User confirmation (6 December 2026): TK-PR is the older Tata Prima part/model reference. Treat TK-PR as an alias of the existing tata-prima vehicle entity, not as a separate vehicle model or page."
   },
   "alternate_part_number_additions": [
     {
