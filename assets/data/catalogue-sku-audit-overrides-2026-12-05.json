@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_on": "2026-12-06",
   "scope": "SVKS000051-SVKS000200",
-  "source": "Sequential SKU audit batches SVKS000051–SVKS000200; buyer-facing descriptions, evidence-based fitment and category/subcategory corrections only. Prices, discounts, HSN, GST, manufacturer references, stock and activation are protected.",
+  "source": "Sequential SKU audit batches SVKS000051–SVKS000200; buyer-facing descriptions, evidence-based fitment and category/subcategory corrections only. Prices, discounts, HSN, GST, manufacturer references, stock and activation are protected. Corrective re-review 6 Dec 2026: verified part identity, category, fitment and SEO descriptions for SVKS000182 and SVKS000187; image gallery corrections supplied as clearly illustrative product renders based on available parts evidence.",
   "records": [
     {
       "id": "SVKS000051",
@@ -2010,21 +2010,24 @@
     {
       "id": "SVKS000182",
       "fields": {
-        "description": "The Tata Genuine Parts 885426012829 gear-lever bush kit supports the gear-selector linkage by providing a replaceable bearing surface at the lever pivot. It helps control free play and wear in the gear-shift mechanism; match the selector housing and bush arrangement to the original assembly.",
+        "description": "The Tata Genuine Parts 885426012829 Kit - Gear Lever Bush ACE is a replacement bush kit for the gear-shift lever and selector linkage on Tata Ace. It supports controlled movement at the lever linkage and helps reduce excess play, vibration and imprecise gear selection caused by worn bushes. Replace worn linkage bushes during gear-shift service and compare the existing bush profile and linkage arrangement before ordering.",
         "vehicles": [
           "Tata Ace"
         ],
         "applications": [
-          "Gear-Shift Linkage System",
-          "Gear-Lever Pivot Support",
-          "Tata e-Dukaan identifies exact reference 885426012829 as “Kit - Gear Lever Bush ACE”. This supports the Tata Ace service application; no separate Magic cross-reference is recorded. Source: https://edukaan.cv.tatamotors/service-kit"
+          "Gear Shift Lever & Linkage",
+          "Gear Lever Bush / Selector Linkage Service",
+          "Fitment evidence: Tata Motors e-Dukaan identifies reference 885426012829 as “Kit - Gear Lever Bush ACE”. The reference supports Tata Ace; no verified Magic cross-reference for this exact part number was found. Source: https://edukaan.cv.tatamotors/service-kit"
         ],
         "category_id": "engine-components",
         "category_name": "Engine Components",
         "category": "Engine Components",
         "subcategory_id": "gear-shift-linkage",
         "subcategory_name": "Gear Shift Linkage",
-        "subcategory": "Gear Shift Linkage"
+        "subcategory": "Gear Shift Linkage",
+        "slug": "885426012829-kit-gear-lever-bush-ace",
+        "product_name": "Kit - Gear Lever Bush ACE",
+        "name": "Kit - Gear Lever Bush ACE"
       }
     },
     {
@@ -2115,24 +2118,26 @@
     {
       "id": "SVKS000187",
       "fields": {
-        "description": "The Tata Genuine Parts 885442012829 front brake-pad kit supplies friction material for the front disc caliper on supported Tata Ace and Magic variants. The pads work against the brake rotor to slow the vehicle, while the supplied clips and bleed screws complete the listed service kit. Tata references list Magic 7S 275 CNG BS4 and Ace/Magic BS2/3/4 variants; match the pad outline and caliper before replacement.",
+        "description": "The Tata Genuine Parts 885442012829 Front Disc Brake Pad Kit is a service kit for the front disc-brake caliper on supported Tata Ace and Tata Magic variants. The friction pads press against the brake rotor to convert vehicle motion into heat and provide controlled stopping force. Tata's parts catalogue lists four pad assemblies, four anti-rattle clips and two bleed screws in this kit. Confirm the caliper type, pad outline and BS2/BS3/BS4 vehicle variant before replacement.",
         "vehicles": [
           "Tata Ace",
           "Tata Magic"
         ],
         "applications": [
           "Front Disc Brake System",
-          "Front Disc Brake Caliper Assembly",
-          "Tata Motors ACE parts catalogue, MAGIC 7S 275 CNG BS4 20 WB (VC No. 55233320000R), table 2829052033R.02, exact reference 885442012829: listed as KIT PAD FRONT BS2/3/4(SBL), comprising four pad assemblies, four anti-rattle clips and two bleed screws. Source: https://pssao.com/catlog/tm/ace.pdf#page=43",
-          "The Alternate Parts Guide, section 32 BRAKE PADS, groups OE reference 885442012829 with alternate 886743012829 for ACE/ACE CNG/ACE GOLD/ACE HT/ACE XL/ACE XL CNG/MAGIC/MAGIC CNG/MAGIC HT, BS2/BS3/BS4. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue",
-          "Check the exact caliper, pad outline and model/emission variant before replacement."
+          "Front Brake Caliper Pad Replacement",
+          "Tata Motors parts catalogue, ACE/MAGIC 7S 275 CNG BS4 20 WB (VC No. 55233320000R), table 2829052033R.02: exact reference 885442012829 is listed as KIT PAD FRONT BS2/3/4 (SBL), comprising four pad assemblies, four anti-rattle clips and two bleed screws. Source: https://pssao.com/catlog/tm/ace.pdf#page=43",
+          "Alternate Parts Guide, Volume 01, Brake Pads section: cross-reference 885442012829 / 886743012829 lists ACE, ACE CNG, ACE GOLD, ACE HT, ACE XL, ACE XL CNG, MAGIC, MAGIC CNG and MAGIC HT, BS2/BS3/BS4. Verify the exact caliper and pad profile before supply. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue"
         ],
         "category_id": "brakes",
         "category_name": "Brakes",
         "category": "Brakes",
         "subcategory_id": "brake-pad",
         "subcategory_name": "Brake Pad",
-        "subcategory": "Brake Pad"
+        "subcategory": "Brake Pad",
+        "slug": "885442012829-front-disc-brake-pad-kit-ace-bs2-3-4",
+        "product_name": "Front Disc Brake Pad Kit ACE BS2/3/4",
+        "name": "Front Disc Brake Pad Kit ACE BS2/3/4"
       }
     },
     {
