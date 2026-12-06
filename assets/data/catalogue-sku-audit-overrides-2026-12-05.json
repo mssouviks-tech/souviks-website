@@ -2153,7 +2153,7 @@
     {
       "id": "SVKS000186",
       "fields": {
-        "description": "The Tata Genuine Parts 886409000006 Kit - Filter Element 1.5L/2.2L BS6 is a fuel-filter service kit for the listed BS6 diesel applications. Its filter element retains contaminants before fuel reaches the injection system, helping protect precision fuel-system components. Cross-reference 572409110108 is identified for Tata Ace Gold, Winger and Yodha BS6-PH1/BS6-PH2, Intra V30 BS6, Yodha 1500 BS6, Xenon Yodha 3.0, Nexon 1.5 and Altroz BS6; PartsInfo also lists the same OE reference in Tata Curvv engine catalogues. Verify engine variant and actual kit contents before ordering.",
+        "description": "The Tata Genuine Parts fuel filter element kit is designed for the specified BS6 diesel fuel systems. The replaceable filter element helps retain contaminants in diesel before fuel reaches the injection equipment, supporting clean fuel delivery and protecting precision components. The listed cross-reference covers selected Ace Gold, Winger, Yodha, Intra V30, Nexon, Altroz and Curvv diesel applications. Confirm the engine, emission phase, filter housing and supplied seal configuration before ordering.",
         "vehicles": [
           "Tata Ace Gold",
           "Tata Winger",
@@ -2165,17 +2165,28 @@
         ],
         "applications": [
           "BS6 Diesel Fuel Filtration",
-          "Scheduled Fuel-Filter Element Service",
+          "Fuel Filter Element Replacement",
           "Exact alternate-reference evidence: Tata Alternate Parts Guide Volume 01 maps OE 572409110108 to alternate 886409000006, described as KIT-FILTER ELEMENT for ACE GOLD, WINGER and YODHA BS6-PH1/BS6-PH2. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue",
-          "Independent cross-reference: Bosch Commercial Vehicle Filters guide maps OE 572409110108 to Bosch F 002 H26 577 for Tata Intra V30 BS6, Yodha 1500 BS6 and Xenon Yodha 3.0. Source: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pdf_49/cv_filters.pdf#page=10",
-          "Bosch Passenger Car Filters guide maps OE 572409110108 to Bosch F 002 H26 577 for Tata Nexon 1.5 and Altroz BS6. Source: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pdf_49/pc_filters.pdf#page=14",
-          "PartsInfo Tata Curvv engine catalogues also list OE 572409110108 as KIT-FILTER ELEMENT. Source: https://www.partsinfo.in/catalog/tata/tata-curvv/curvv-pure-dmt-54715225r/00-engine/",
-          "Confirm the individual filter elements and seals included in the supplied kit; the currently selected gallery views show different filter constructions and have not been verified as one complete kit."
+          "Bosch Commercial Vehicle Filters guide identifies OE 572409110108 as a fuel-filter reference for Tata Intra V30 BS6, Yodha 1500 BS6 and Xenon Yodha 3.0. Source: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pdf_49/cv_filters.pdf#page=10",
+          "Bosch Passenger Car Filters guide identifies OE 572409110108 as a fuel-filter reference for Tata Nexon 1.5 and Altroz BS6. Source: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pdf_49/pc_filters.pdf#page=14",
+          "PartsInfo Tata Curvv diesel engine catalogues list OE 572409110108 as KIT-FILTER ELEMENT. Source: https://www.partsinfo.in/catalog/tata/tata-curvv/curvv-crtv-dmt-54716125r/00-engine/",
+          "Gallery depicts the filter element only; verify any separate seals or service components included in the supplied kit."
         ],
         "category_id": "filters",
         "category_name": "Filters",
         "category": "Filters",
-        "subcategory_id": "filter-element"
+        "subcategory_id": "filter-element",
+        "product_name": "Fuel Filter Element Kit 1.5L/2.2L BS6",
+        "name": "Fuel Filter Element Kit 1.5L/2.2L BS6",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000186/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
@@ -2721,21 +2732,31 @@
       "slug": "tata-nexon",
       "model": "Tata Nexon",
       "manufacturer_name": "Tata Motors",
-      "vehicle_type": "Passenger Vehicle"
+      "vehicle_type": "Passenger Vehicle",
+      "aliases": [
+        "Tata Nexon 1.5 Diesel"
+      ]
     },
     {
       "id": "tata-altroz",
       "slug": "tata-altroz",
       "model": "Tata Altroz",
       "manufacturer_name": "Tata Motors",
-      "vehicle_type": "Passenger Vehicle"
+      "vehicle_type": "Passenger Vehicle",
+      "aliases": [
+        "Tata Altroz BS6 Diesel"
+      ]
     },
     {
       "id": "tata-curvv",
       "slug": "tata-curvv",
       "model": "Tata Curvv",
       "manufacturer_name": "Tata Motors",
-      "vehicle_type": "Passenger Vehicle"
+      "vehicle_type": "Passenger Vehicle",
+      "aliases": [
+        "Tata Curvv Diesel",
+        "Tata Curvv DMT"
+      ]
     }
   ],
   "review_notes": {
