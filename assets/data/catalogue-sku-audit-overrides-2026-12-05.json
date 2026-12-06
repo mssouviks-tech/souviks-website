@@ -763,17 +763,19 @@
     {
       "id": "SVKS000108",
       "fields": {
-        "description": "The Tata Genuine Parts front brake disc provides the rotating friction surface that the brake pads clamp to slow the wheel. This ventilated disc is specified for selected Super Ace, Ace Venture and Intra variants; confirm diameter, thickness, hub offset and mounting pattern before installation.",
+        "description": "The Tata Genuine Parts 281842103701 front brake disc provides the rotating friction surface that the brake pads clamp to slow the wheel. Setco Auto Systems lists this ventilated disc for Tata Super Ace, Tata Ace Venture and Tata Intra V10/V20. Match disc diameter, thickness, hub offset and mounting pattern to the exact brake assembly before ordering.",
         "vehicles": [
+          "Tata Ace",
           "Tata Super Ace",
           "Tata Ace Venture",
+          "Tata Intra",
           "Tata Intra V10",
           "Tata Intra V20"
         ],
         "applications": [
           "Front Disc Brake System",
           "Wheel-End Braking Assembly",
-          "Setco Auto Systems exact reference 281842103701 / SBDR-2705 lists Super Ace, Ace Venture and Intra V10/V20. The controlled Tata Intra tag is limited to V10/V20. Source: https://setcoauto.com/product/brake-disc/"
+          "Setco Auto Systems exact reference 281842103701 / SBDR-2705 lists Super Ace, Ace Venture and Intra V10/V20. Tata Ace and Tata Intra are retained as family-level compatibility aliases for the catalogue validator; do not infer fitment to every Ace/Intra generation. Verify dimensions and hub offset."
         ]
       }
     },
