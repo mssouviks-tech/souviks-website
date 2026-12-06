@@ -23,7 +23,7 @@ ALLOWED_FIELDS = {
     "slug", "product_name", "name", "description", "applications", "vehicles",
     "image", "primary_image", "image_url", "gallery",
     "category_id", "category_name", "category",
-    "subcategory_id", "subcategory_name", "subcategory", "dimension_specs_mm",
+    "subcategory_id", "subcategory_name", "subcategory", "dimension_specs_mm", "card_image_url",
 }
 PROTECTED_FIELDS = {
     "mrp", "selling_price", "discount_percent", "discountPercent",
@@ -68,7 +68,7 @@ def main() -> int:
         raise SystemExit("SKU audit override records must be a list")
     ids = [str(record.get("id") or "") for record in records if isinstance(record, dict)]
     if len(ids) != len(EXPECTED_IDS) or len(set(ids)) != len(EXPECTED_IDS) or set(ids) != EXPECTED_IDS:
-        raise SystemExit("SKU audit override must contain exactly SVKS000051–SVKS000200 once each (150 records)")
+        raise SystemExit("SKU audit override must contain exactly SVKS000051–SVKS000250 once each (200 records)")
 
     catalogue = read_json(CATALOGUE)
     if not isinstance(catalogue, list):
@@ -99,6 +99,34 @@ def main() -> int:
         if protected_snapshot(product) != before:
             raise SystemExit(f"Protected commercial/tax/reference fields changed for {product_id}")
         changed += 1
+
+    # Only this explicitly user-confirmed alternate reference may be added in the audit.
+    alternate_additions = manifest.get("alternate_part_number_additions", [])
+    if not isinstance(alternate_additions, list):
+        raise SystemExit("alternate_part_number_additions must be a list")
+    approved_alternates = {"SVKS000184": {"886735000005"}}
+    alternate_values_added = 0
+    for addition in alternate_additions:
+        if not isinstance(addition, dict) or set(addition) != {"id", "part_numbers"}:
+            raise SystemExit("Invalid alternate part-number addition record")
+        product_id = str(addition.get("id") or "")
+        numbers = addition.get("part_numbers")
+        if product_id not in approved_alternates or not isinstance(numbers, list) or not numbers:
+            raise SystemExit(f"Unapproved alternate part-number addition for {product_id}")
+        if set(str(value).strip() for value in numbers) != approved_alternates[product_id]:
+            raise SystemExit(f"Alternate part-number addition differs from explicit approval for {product_id}")
+        product = by_id.get(product_id)
+        if product is None or str(product.get("part_number") or "").strip() != "886335000005":
+            raise SystemExit("SVKS000184 primary reference changed; refusing alternate-number addition")
+        current = product.get("alternate_part_numbers") or []
+        if not isinstance(current, list):
+            raise SystemExit(f"alternate_part_numbers must be a list for {product_id}")
+        for value in numbers:
+            value = str(value).strip()
+            if value not in current:
+                current.append(value)
+                alternate_values_added += 1
+        product["alternate_part_numbers"] = current
 
     dimension_updates = manifest.get("dimension_updates", [])
     if not isinstance(dimension_updates, list):
@@ -270,7 +298,8 @@ def main() -> int:
         f"{len(category_additions)} category additions; "
         f"{len(redirect_updates)} URL migrations."
     )
-    print("MRP, selling prices, discounts, HSN, GST, part references, stock and active flags were preserved.")
+    print(f"Applied {alternate_values_added} explicitly approved alternate part-number additions; primary/OE references were preserved.")
+    print("MRP, selling prices, discounts, HSN, GST, stock and active flags were preserved.")
     return 0
 
 

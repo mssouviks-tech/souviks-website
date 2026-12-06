@@ -21,6 +21,9 @@ REVIEWED_SKUS = {
     "SVKS000187",
     "SVKS000188",
     "SVKS000196",
+    "SVKS000235",
+    "SVKS000240",
+    "SVKS000244",
 }
 
 

@@ -24,8 +24,8 @@ def main() -> None:
     expected_ids = {f"SVKS{number:06d}" for number in range(51, 251)}
     records = manifest.get("records")
     actual_ids = {str(record.get("id") or "") for record in records or []}
-    if manifest.get("scope") != "SVKS000051-SVKS000200" or len(records or []) != 200 or actual_ids != expected_ids:
-        raise SystemExit("SKU audit manifest must contain SVKS000051–SVKS000250 exactly once (150 records).")
+    if manifest.get("scope") != "SVKS000051-SVKS000250" or len(records or []) != 200 or actual_ids != expected_ids:
+        raise SystemExit("SKU audit manifest must contain SVKS000051–SVKS000250 exactly once (200 records).")
 
     catalogue = load("catalogue-index.json")
     projection = load("products.json")
@@ -59,6 +59,18 @@ def main() -> None:
         for field, expected in (record.get("fields") or {}).items():
             if product.get(field) != expected:
                 raise SystemExit(f"{product_id}: audit field {field!r} was not applied to catalogue-index.json")
+
+    for addition in manifest.get("alternate_part_number_additions", []):
+        product_id = str(addition.get("id") or "")
+        expected = {str(value) for value in (addition.get("part_numbers") or [])}
+        master = by_id.get(product_id)
+        projected = projection_by_id.get(product_id)
+        if master is None or projected is None:
+            raise SystemExit(f"{product_id}: alternate part-number product is missing")
+        if not expected.issubset(set(master.get("alternate_part_numbers") or [])):
+            raise SystemExit(f"{product_id}: approved alternate part number missing from catalogue index")
+        if not expected.issubset(set(projected.get("alternate_part_numbers") or [])):
+            raise SystemExit(f"{product_id}: approved alternate part number missing from product projection")
 
     target_ids = {f"SVKS{number:06d}" for number in range(1, 251)}
     for product_id in target_ids:

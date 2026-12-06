@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_on": "2026-12-06",
   "scope": "SVKS000051-SVKS000250",
-  "source": "Sequential SKU audit batches SVKS000051–SVKS000250. Buyer-facing product descriptions, verified vehicle compatibility, and category/subcategory corrections only. Prices, discounts, manufacturer part references, OEM/cross-references, stock, HSN, GST, featured and activation fields remain protected. Batch 6 Dec 2026 adds SVKS000201–SVKS000250 using manufacturer references from Anupam Industries, Bosch, Alok and Bharat Gears where exact part identity is supported. Ambiguous references and image reviews are explicitly held rather than guessed.",
+  "source": "Sequential SKU audit batches SVKS000051–SVKS000250. Buyer-facing product descriptions, verified vehicle compatibility, and category/subcategory corrections only. Prices, discounts, manufacturer part references, OEM/cross-references, stock, HSN, GST, featured and activation fields remain protected. Batch 6 Dec 2026 adds SVKS000201–SVKS000250 using manufacturer references from Anupam Industries, Bosch, Alok and Bharat Gears where exact part identity is supported. Ambiguous references and image reviews are explicitly held rather than guessed. User-confirmed correction: 886735000005 is the alternate for 886335000005. Bosch 918/554/738 identities, ASK E-Comet/Prima and Leyland 12-hole lining applications were reconciled; three mismatched product galleries are replaced by representative SVG views.",
   "records": [
     {
       "id": "SVKS000051",
@@ -2098,12 +2098,15 @@
     {
       "id": "SVKS000184",
       "fields": {
-        "description": "The Tata Genuine Parts crown wheel and pinion set is a matched final-drive gear pair that transfers torque through the differential and establishes the specified 8/39 ratio. Crown wheel and pinion gears must be matched as a set; confirm the axle family, tooth count, mounting dimensions and original gear reference before ordering. The current stock and supplier references are not yet reconciled, so vehicle fitment is withheld pending exact part-number verification.",
-        "vehicles": [],
+        "description": "The Tata Genuine Parts ACE crown wheel and pinion set is a matched final-drive gear pair with a 39-tooth crown wheel and 8-tooth pinion. It transfers engine torque through the differential to the axle. Alternate part number 886735000005 is confirmed for primary reference 886335000005. The verified application is Tata Ace and Tata Ace Gold; match the axle housing and 39x8 tooth ratio before ordering.",
+        "vehicles": [
+          "Tata Ace",
+          "Tata Ace Gold"
+        ],
         "applications": [
           "Rear Differential and Final Drive System",
-          "Matched Crown Wheel and Pinion Gear Set",
-          "Verify axle family, tooth count and exact manufacturer reference before ordering; vehicle compatibility is withheld until the supplier and catalogue part-number references are reconciled."
+          "Matched 39-tooth crown wheel × 8-tooth pinion (39x8)",
+          "Alternate 886735000005 is confirmed for primary reference 886335000005. Application: Tata Ace and Tata Ace Gold; verify axle family and tooth ratio before supply."
         ],
         "category_id": "suspension-steering",
         "category_name": "Suspension & Steering",
@@ -2111,8 +2114,9 @@
         "subcategory_id": "crown-wheel-pinion",
         "subcategory_name": "Crown Wheel & Pinion",
         "subcategory": "Crown Wheel & Pinion",
-        "product_name": "Crown Wheel & Pinion Set 8/39",
-        "name": "Crown Wheel & Pinion Set 8/39"
+        "product_name": "ACE Crown Wheel & Pinion Set 39x8",
+        "name": "ACE Crown Wheel & Pinion Set 39x8",
+        "slug": "886335000005-ace-crown-wheel-and-pinion-set-39x8"
       }
     },
     {
@@ -2523,22 +2527,28 @@
     {
       "id": "SVKS000204",
       "fields": {
-        "description": "ASK brake lining is a replacement friction component for the drum-brake shoe assembly used on compatible Ashok Leyland commercial vehicles. It creates friction against the brake drum when the brakes are applied, helping slow the wheel. Match the lining profile, dimensions and hole pattern to the installed shoe.",
+        "description": "The ASK E-Comet brake lining is a replacement friction component for a compatible Ashok Leyland Ecomet drum-brake shoe. It provides the replaceable friction surface that contacts the rotating brake drum during braking. Match the lining arc, width, thickness, hole pattern and axle/shoe specification to the original assembly.",
         "applications": [
-          "Drum Brake System",
+          "Ashok Leyland Ecomet Drum Brake System",
           "Brake Shoe Relining",
-          "Current Souviks catalogue mapping: Ashok Leyland 2516. Verify axle, brake-shoe and lining dimensions before supply."
+          "The product code identifies the E-Comet application. Confirm brake-shoe profile, lining dimensions and axle variant before fitting."
+        ],
+        "vehicles": [
+          "Ashok Leyland Ecomet"
         ]
       }
     },
     {
       "id": "SVKS000205",
       "fields": {
-        "description": "ASK brake lining is a drum-brake friction component for the specified Prima 200 brake-shoe configuration. It provides the replaceable friction surface that contacts the rotating brake drum during braking. Confirm shoe profile, lining arc, width, thickness and hole pattern for the vehicle's axle and brake variant.",
+        "description": "The ASK Prima 200 brake lining is a replacement friction component for the specified Tata Prima 200 drum-brake shoe. It provides the replaceable friction surface that contacts the brake drum during braking. Correct selection depends on the shoe profile, lining arc, width, thickness, hole pattern and axle specification.",
         "applications": [
-          "Drum Brake System",
+          "Tata Prima 200 Drum Brake System",
           "Brake Shoe Relining",
-          "Current Souviks catalogue mapping: Tata Prima. Verify the Prima 200 axle and shoe specification before supply."
+          "Match the original Prima 200 shoe and lining dimensions before installation."
+        ],
+        "vehicles": [
+          "Tata Prima 200"
         ]
       }
     },
@@ -2617,12 +2627,14 @@
         "subcategory_id": "filter-head",
         "subcategory_name": "Filter Head",
         "subcategory": "Filter Head",
-        "description": "The Delphi-TVS twin filter head is the mounting and flow-routing assembly for a dual fuel-filter arrangement in a diesel filtration circuit. It supports the filter elements and directs fuel through the connected filtration stages. Matching the mounting face, inlet and outlet ports, thread sizes and seals is essential for a leak-free installation.",
+        "description": "The Delphi-TVS 91 B3-136 twin fuel-filter head is the mounting and flow-routing assembly for a dual-filter diesel fuel circuit. It supports the two filter elements and directs fuel through the connected filtration stages. Match the mounting face, inlet and outlet ports, thread sizes, seals and engine configuration to the installed filter head.",
         "applications": [
           "Twin Fuel-Filter Mounting Assembly",
           "Diesel Fuel Filtration Circuit",
-          "Fitment check: match the mounting face, port layout, thread sizes, seals and engine configuration to the installed filter-head assembly."
-        ]
+          "Canonical supplier/HSN records identify the brand as Delphi-TVS. The stock listing maps Tata LPT, Ashok Leyland 2516, Eicher Pro Series and Eicher 1110; confirm port layout, mounting face and seal specification before fitment."
+        ],
+        "product_name": "91 B3-136 Twin Fuel Filter Head Assembly",
+        "name": "91 B3-136 Twin Fuel Filter Head Assembly"
       }
     },
     {
@@ -2795,12 +2807,13 @@
     {
       "id": "SVKS000223",
       "fields": {
-        "description": "ASK 12-hole brake lining is a replacement friction component for a compatible Ashok Leyland drum-brake shoe. It contacts the rotating brake drum when the brakes are applied and provides the friction surface needed to slow the wheel. Match the lining arc, width, thickness, hole spacing and axle/shoe reference before installation.",
+        "description": "The ASK AL/TP/SM/10&11 brake lining is a tapered, 12-hole friction lining for an 8-inch Leyland Girling rear-brake assembly. It provides the replaceable friction surface that contacts the brake drum under braking load. Match the lining arc, width, thickness, taper and hole pattern to the installed shoe before fitting.",
         "applications": [
-          "Drum Brake System",
-          "12-Hole Brake Shoe Relining",
-          "Current Souviks catalogue mapping: Ashok Leyland 2516. Verify the original shoe and axle dimensions before supply."
-        ]
+          "Leyland 8-inch Girling Drum Brake Assembly",
+          "Rear Tapered Brake Lining - 12 Hole",
+          "The exact catalogue reference identifies the 8-inch Girling assembly and 12-hole pattern; it does not establish a specific Leyland chassis model. Match shoe profile and dimensions before supply."
+        ],
+        "vehicles": []
       }
     },
     {
@@ -2942,12 +2955,35 @@
     {
       "id": "SVKS000235",
       "fields": {
-        "vehicles": [],
-        "description": "The Bosch diesel filter with water-separator arrangement is intended for diesel fuel filtration and the separation of free water before fuel reaches downstream injection components. For correct service, match the filter body, separator bowl or drain arrangement, port layout and sealing specification to the original unit. Confirm the complete Bosch reference from the product label before ordering.",
+        "vehicles": [
+          "Eicher Legacy BS III",
+          "Eicher Pro 3012 TCI BS IV",
+          "Eicher Pro 2110 XPT BS VI",
+          "Eicher Skyline Pro 3010L BS VI",
+          "Eicher Pro 3019 BS VI",
+          "Eicher 2112M Skyline BS VI",
+          "Eicher Jumbo 20.16"
+        ],
+        "description": "The Bosch primary spin-on diesel fuel filter captures particulate contamination in the fuel supply before it reaches precision injection components. Bosch cross-reference catalogues identify base reference F 002 H24 918 as a primary spin-on fuel filter. The Souviks stock reference is retained exactly as recorded; compare the full H24 marking on the filter or carton before ordering.",
         "applications": [
-          "Diesel Fuel Filtration",
-          "Fuel Water Separation",
-          "Reference hold: the stored Souviks identifier F-002-918-4AR-8F8 is not an exact text match to Bosch catalogue reference F 002 H24 918. No model-specific fitment is published until the carton or filter label confirms the complete reference."
+          "Primary Diesel Fuel Filtration",
+          "Spin-On Fuel Filter",
+          "Bosch base reference F 002 H24 918 is listed as a primary spin-on filter. The stored stock code F-002-918-4AR-8F8 is not rewritten; match the complete label, engine version and filter-head specification before supply."
+        ],
+        "slug": "f-002-918-4ar-8f8-primary-fuel-filter",
+        "product_name": "Primary Fuel Filter - Spin-On",
+        "name": "Primary Fuel Filter - Spin-On",
+        "subcategory_id": "fuel-filter",
+        "subcategory_name": "Fuel Filter",
+        "subcategory": "Fuel Filter",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000235/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3022,26 +3058,51 @@
       "id": "SVKS000240",
       "fields": {
         "vehicles": [
-          "Tata LPT 1613"
+          "Tata 1210",
+          "Tata 1612"
         ],
-        "description": "The Bosch diesel filter kit is a fuel-filtration service kit listed for Tata LPT 1613. The kit is intended to replace the specified diesel-filter components during scheduled fuel-system maintenance. Verify the engine, filter-head arrangement, kit contents and complete reference against the vehicle's original filter set before installation.",
+        "description": "The Bosch 1.1-litre diesel filter kit contains a cloth filter element and a coil filter element for the specified commercial-vehicle fuel-filtration assembly. The cloth and coil stages provide the matched filtration components for the 1.1-litre kit. Confirm filter housing, element length, end profile and engine variant before installation.",
         "applications": [
-          "Diesel Fuel Filtration Service",
-          "Filter Kit Replacement",
-          "Bosch India HCV Filter Application Chart lists F 002 H23 554 as a Diesel Filter Kit for Tata LPT 1613 diesel. Confirm engine and kit contents before ordering."
+          "1.1 L Diesel Filter Kit (Cloth + Coil)",
+          "Fuel Filtration Service",
+          "Bosch cross-reference F 002 H23 554 / F002H235548F8 identifies kit (003 + 409), with references FF05525 + FA05534. Listed application includes Tata 1210/1612 old HCV; Ashok Leyland HCV and Eicher HCV are broad family-level applications, so verify exact chassis/engine before supply."
+        ],
+        "slug": "f002-h23-554-8f8-1-1-litre-diesel-filter-kit-cloth-coil",
+        "product_name": "1.1 L Diesel Filter Kit - Cloth + Coil",
+        "name": "1.1 L Diesel Filter Kit - Cloth + Coil",
+        "subcategory_id": "fuel-filter",
+        "subcategory_name": "Fuel Filter",
+        "subcategory": "Fuel Filter",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000240/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
     {
       "id": "SVKS000241",
       "fields": {
-        "vehicles": [],
-        "description": "The Bosch diesel filter kit is a replacement service component for the fuel-filtration system specified by its complete Bosch reference. The kit should be selected by matching the filter arrangement, element or canister type, port configuration and engine application to the original unit. No tractor model fitment is assigned until an exact Bosch application reference is verified.",
+        "vehicles": [
+          "Tata 407",
+          "Tata 709",
+          "Tata Marcopolo",
+          "Mahindra Bolero",
+          "Tractors"
+        ],
+        "description": "The Bosch 0.5-litre diesel filter kit is a matched cloth-and-coil element set for compatible commercial-vehicle and tractor diesel fuel systems. Bosch product references identify F 002 H27 738-4AR as a 0.5-litre filter kit for tractors, while distributor application listings also identify Tata 407, Tata 709, Mahindra Bolero and Marcopolo. Confirm the engine, filter-head arrangement and complete label before supply.",
         "applications": [
-          "Diesel Fuel Filtration Service",
-          "Filter Kit Replacement",
-          "Reference hold: the available product record does not identify an exact tractor model or a manufacturer application chart match for F002-H27-738-4AR. Verify the complete Bosch label before assigning fitment."
-        ]
+          "0.5 L Diesel Filter Kit (Cloth + Coil)",
+          "Commercial Vehicle and Tractor Fuel Filtration",
+          "Bosch tractor filter guide identifies F002H27738 as a 0.5-litre cloth + coil filter kit. Trade application references list Tata 407, Tata 709, Mahindra Bolero and Marcopolo; confirm exact vehicle/engine and housing before ordering."
+        ],
+        "slug": "f002-h27-738-4ar-0-5-litre-diesel-filter-kit-cloth-coil",
+        "product_name": "0.5 L Diesel Filter Kit - Cloth + Coil",
+        "name": "0.5 L Diesel Filter Kit - Cloth + Coil"
       }
     },
     {
@@ -3089,6 +3150,15 @@
           "Automotive Low-Voltage Wiring",
           "Wiring Harness Repair",
           "Red insulation; 1.0 sq mm conductor; 25 m roll. Select by circuit load and the vehicle electrical specification."
+        ],
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000244/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3309,6 +3379,26 @@
       "product_id": "SVKS000244",
       "old_slug": "cbau003rd-10-sq-mm-thin-wall-pvc-cbl-black-25m",
       "new_slug": "cbau003rd-1-0-sq-mm-thin-wall-pvc-cable-red-25m"
+    },
+    {
+      "product_id": "SVKS000184",
+      "old_slug": "886335000005-ace-crown-wheel-pinion-set-839",
+      "new_slug": "886335000005-ace-crown-wheel-and-pinion-set-39x8"
+    },
+    {
+      "product_id": "SVKS000235",
+      "old_slug": "f-002-918-4ar-8f8-diesel-filter-with-water-separator",
+      "new_slug": "f-002-918-4ar-8f8-primary-fuel-filter"
+    },
+    {
+      "product_id": "SVKS000240",
+      "old_slug": "f002-h23-554-8f8-diesel-filter-kit",
+      "new_slug": "f002-h23-554-8f8-1-1-litre-diesel-filter-kit-cloth-coil"
+    },
+    {
+      "product_id": "SVKS000241",
+      "old_slug": "f002-h27-738-4ar-diesel-filter-kit",
+      "new_slug": "f002-h27-738-4ar-0-5-litre-diesel-filter-kit-cloth-coil"
     }
   ],
   "vehicle_alias_updates": [
@@ -3351,7 +3441,8 @@
     {
       "id": "tata-prima",
       "add_aliases": [
-        "Tata Prima LX 252.7 TC"
+        "Tata Prima LX 252.7 TC",
+        "Tata Prima 200"
       ]
     },
     {
@@ -3671,10 +3762,54 @@
       "model": "Tata LPT 1613",
       "manufacturer_name": "Tata Motors",
       "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-legacy-bs-iii",
+      "slug": "eicher-legacy-bs-iii",
+      "model": "Eicher Legacy BS III",
+      "manufacturer_name": "Eicher"
+    },
+    {
+      "id": "eicher-pro-3012-tci-bs-iv",
+      "slug": "eicher-pro-3012-tci-bs-iv",
+      "model": "Eicher Pro 3012 TCI BS IV",
+      "manufacturer_name": "Eicher"
+    },
+    {
+      "id": "eicher-pro-2110-xpt-bs-vi",
+      "slug": "eicher-pro-2110-xpt-bs-vi",
+      "model": "Eicher Pro 2110 XPT BS VI",
+      "manufacturer_name": "Eicher"
+    },
+    {
+      "id": "eicher-skyline-pro-3010l-bs-vi",
+      "slug": "eicher-skyline-pro-3010l-bs-vi",
+      "model": "Eicher Skyline Pro 3010L BS VI",
+      "manufacturer_name": "Eicher"
+    },
+    {
+      "id": "eicher-pro-3019-bs-vi",
+      "slug": "eicher-pro-3019-bs-vi",
+      "model": "Eicher Pro 3019 BS VI",
+      "manufacturer_name": "Eicher"
+    },
+    {
+      "id": "eicher-2112m-skyline-bs-vi",
+      "slug": "eicher-2112m-skyline-bs-vi",
+      "model": "Eicher 2112M Skyline BS VI",
+      "manufacturer_name": "Eicher"
     }
   ],
   "review_notes": {
     "fitment_expansion": "Exact model derivatives from Tata, Valeo, Setco, TVS Girling and alternate-parts catalogues were added. Generic washers, nuts, bolts and pneumatic fittings remain without model tags where no vehicle-specific cross-reference exists.",
     "vehicle_page_rule": "Only named vehicle models and model series with more than 10 active products receive indexable vehicle pages. Universal and the generic Tractors bucket are explicitly stored as non-indexable compatibility applications."
-  }
+  },
+  "alternate_part_number_additions": [
+    {
+      "id": "SVKS000184",
+      "part_numbers": [
+        "886735000005"
+      ]
+    }
+  ]
 }
