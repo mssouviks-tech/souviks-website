@@ -2130,18 +2130,23 @@
     {
       "id": "SVKS000186",
       "fields": {
-        "description": "The Tata Genuine Parts 886409000006 Kit - Filter Element 1.5L/2.2L BS6 is a fuel-filter service kit for the listed BS6 diesel applications. Its filter element retains contaminants before fuel reaches the injection system, helping protect precision fuel-system components. Cross-reference 572409110108 is identified in Bosch's commercial-vehicle filter guide for Tata Intra V30 BS6, Yodha 1500 BS6 and Xenon Yodha 3.0, while Tata's alternate-parts guide lists Ace Gold, Winger and Yodha BS6-PH1/BS6-PH2. Verify engine variant and actual kit contents before ordering.",
+        "description": "The Tata Genuine Parts 886409000006 Kit - Filter Element 1.5L/2.2L BS6 is a fuel-filter service kit for the listed BS6 diesel applications. Its filter element retains contaminants before fuel reaches the injection system, helping protect precision fuel-system components. Cross-reference 572409110108 is identified for Tata Ace Gold, Winger and Yodha BS6-PH1/BS6-PH2, Intra V30 BS6, Yodha 1500 BS6, Xenon Yodha 3.0, Nexon 1.5 and Altroz BS6; PartsInfo also lists the same OE reference in Tata Curvv engine catalogues. Verify engine variant and actual kit contents before ordering.",
         "vehicles": [
           "Tata Ace Gold",
           "Tata Winger",
           "Tata Yodha",
-          "Tata Intra"
+          "Tata Intra",
+          "Tata Nexon",
+          "Tata Altroz",
+          "Tata Curvv"
         ],
         "applications": [
           "BS6 Diesel Fuel Filtration",
           "Scheduled Fuel-Filter Element Service",
           "Exact alternate-reference evidence: Tata Alternate Parts Guide Volume 01 maps OE 572409110108 to alternate 886409000006, described as KIT-FILTER ELEMENT for ACE GOLD, WINGER and YODHA BS6-PH1/BS6-PH2. Source: https://www.scribd.com/document/1074991489/Alternate-Parts-Catalogue",
           "Independent cross-reference: Bosch Commercial Vehicle Filters guide maps OE 572409110108 to Bosch F 002 H26 577 for Tata Intra V30 BS6, Yodha 1500 BS6 and Xenon Yodha 3.0. Source: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pdf_49/cv_filters.pdf#page=10",
+          "Bosch Passenger Car Filters guide maps OE 572409110108 to Bosch F 002 H26 577 for Tata Nexon 1.5 and Altroz BS6. Source: https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pdf_49/pc_filters.pdf#page=14",
+          "PartsInfo Tata Curvv engine catalogues also list OE 572409110108 as KIT-FILTER ELEMENT. Source: https://www.partsinfo.in/catalog/tata/tata-curvv/curvv-pure-dmt-54715225r/00-engine/",
           "Confirm the individual filter elements and seals included in the supplied kit; the currently selected gallery views show different filter constructions and have not been verified as one complete kit."
         ],
         "category_id": "filters",
@@ -2681,6 +2686,27 @@
       "slug": "tata-sumo",
       "model": "Tata Sumo",
       "manufacturer_name": "Tata Motors"
+    },
+    {
+      "id": "tata-nexon",
+      "slug": "tata-nexon",
+      "model": "Tata Nexon",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Passenger Vehicle"
+    },
+    {
+      "id": "tata-altroz",
+      "slug": "tata-altroz",
+      "model": "Tata Altroz",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Passenger Vehicle"
+    },
+    {
+      "id": "tata-curvv",
+      "slug": "tata-curvv",
+      "model": "Tata Curvv",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Passenger Vehicle"
     }
   ],
   "review_notes": {
