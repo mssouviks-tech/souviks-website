@@ -123,6 +123,7 @@ jobs:
               "scripts/audit/catalogue_parity.py",
               "scripts/audit/critical_build.py",
               "scripts/audit/test_catalogue_browse_index.py",
+              "scripts/audit/test_product_svg_image_validation.py",
               "scripts/audit/performance_guard.py",
               "scripts/audit/optimize_static_images.py",
               "scripts/audit/prepare_mobile_listing_lcp.py",
@@ -157,6 +158,7 @@ jobs:
           python3 scripts/catalogue/apply_sku_audit_overrides.py
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/build.py
+          python3 scripts/audit/test_product_svg_image_validation.py
           python3 scripts/audit/build_hsn_verification_worklist.py
           python3 scripts/audit/test_hsn_verification_worklist.py
           python3 scripts/catalogue/sync_checkout_pages.py
