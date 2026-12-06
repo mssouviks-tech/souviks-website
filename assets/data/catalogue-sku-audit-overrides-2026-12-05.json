@@ -2853,6 +2853,13 @@
           "Taper Roller Bearing Assemblies",
           "Wheel Hub, Differential or Gearbox Service — only where the 32308 bearing designation is specified",
           "Fitment check: confirm bore, outside diameter, total width, bearing clearance and shaft/housing requirements."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -2887,6 +2894,13 @@
           "Pneumatic Air-Line Fitting",
           "Compressed-Air Line Connection",
           "Fitment check: match the 8 mm tube, port/thread standard, sealing face and working-pressure rating to the installed circuit."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -2905,6 +2919,13 @@
           "Pneumatic Air-Line Fitting",
           "Straight PU Tube Connection",
           "Fitment check: verify 8 mm tube outside diameter, connector profile, sealing and pressure rating."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -2923,6 +2944,13 @@
           "Pneumatic Air-Line Fitting",
           "PU Tube Branch Connection",
           "Fitment check: verify all three 8 mm tube connections, orientation, seal type and working-pressure rating."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3048,7 +3076,14 @@
           "Rear Tapered Brake Lining - 12 Hole",
           "The exact catalogue reference identifies the 8-inch Girling assembly and 12-hole pattern; it does not establish a specific Leyland chassis model. Match shoe profile and dimensions before supply."
         ],
-        "vehicles": []
+        "vehicles": [],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
@@ -3111,6 +3146,13 @@
           "Balance Rod Assembly",
           "Suspension Pivot Joint",
           "No model-specific BIR cross-reference was established for this exact bush during this audit; verify dimensions and the original part marking before selecting vehicle fitment."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3234,6 +3276,13 @@
           "Diesel Fuel Filtration",
           "Spin-On Fine Fuel Filter",
           "Bosch application chart for F 002 H24 919 lists Eicher Pro 3013 and Pro 3015 TCI BS IV. Confirm engine version and filter position."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3249,6 +3298,13 @@
           "Diesel Fuel Filtration",
           "Spin-On Fuel Filter",
           "Bosch HCV Filter Application Chart lists Ashok Leyland MiTR diesel and Partner diesel for F 002 H22 012. Match engine and filter-head specification before ordering."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3268,6 +3324,13 @@
           "Engine Lubrication Filtration",
           "Spin-On Bypass Oil Filter",
           "Bosch HCV Filter Application Chart lists Eicher 10.75, E2 Plus, 10.90 L40, Pro 1049, Pro Series 1075 and Pro Series 1080 for F 002 H24 520."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3286,6 +3349,13 @@
           "Engine Lubrication Filtration",
           "Oil Filter Element",
           "Bosch HCV Filter Application Chart lists Eicher Galaxy 30.25, Galaxy 30.25 XP, Galaxy 33.25, Jumbo 15.16 and Jumbo 20.16 for F 002 H60 015."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -3337,7 +3407,14 @@
         ],
         "slug": "f002-h27-738-4ar-0-5-litre-diesel-filter-kit-cloth-coil",
         "product_name": "0.5 L Diesel Filter Kit - Cloth + Coil",
-        "name": "0.5 L Diesel Filter Kit - Cloth + Coil"
+        "name": "0.5 L Diesel Filter Kit - Cloth + Coil",
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
@@ -3436,6 +3513,13 @@
           "Front Disc Brake System",
           "Brake Caliper Pad Replacement",
           "Current Souviks fitment mapping: Tata Ace, Tata Magic and Tata Intra. Match the caliper, pad outline and axle variant before ordering."
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
