@@ -2235,7 +2235,7 @@
     {
       "id": "SVKS000184",
       "fields": {
-        "description": "The Tata Genuine Parts ACE crown wheel and pinion set is a matched final-drive gear pair with a 39-tooth crown wheel and 8-tooth pinion. It transfers engine torque through the differential to the axle. Alternate part number 886735000005 is confirmed for primary reference 886335000005. The verified application is Tata Ace and Tata Ace Gold; match the axle housing and 39x8 tooth ratio before ordering.",
+        "description": "The Tata Genuine Parts 886335000005 ACE Crown Wheel and Pinion Set is a matched 39-tooth crown wheel and 8-tooth pinion for the rear differential and final drive. It transfers engine torque through the differential to the axle. Alternate reference 886735000005 is confirmed for OE 285035300223. Published applications are Tata Ace BS1/BS3/BS4 and Tata Ace Gold BS6-PH1/PH2; match axle family and 39x8 ratio before ordering.",
         "vehicles": [
           "Tata Ace",
           "Tata Ace Gold"
@@ -2243,7 +2243,7 @@
         "applications": [
           "Rear Differential and Final Drive System",
           "Matched 39-tooth crown wheel × 8-tooth pinion (39x8)",
-          "Alternate 886735000005 is confirmed for primary reference 886335000005. Application: Tata Ace and Tata Ace Gold; verify axle family and tooth ratio before supply."
+          "Confirmed alternate: 886735000005 for primary reference 886335000005 (OE 285035300223). Published fitment: Tata Ace BS1/BS3/BS4 and Tata Ace Gold BS6-PH1/PH2. Do not extend to Tata Magic or another 39x8 set without exact OE confirmation."
         ],
         "category_id": "suspension-steering",
         "category_name": "Suspension & Steering",
@@ -2253,7 +2253,14 @@
         "subcategory": "Crown Wheel & Pinion",
         "product_name": "ACE Crown Wheel & Pinion Set 39x8",
         "name": "ACE Crown Wheel & Pinion Set 39x8",
-        "slug": "886335000005-ace-crown-wheel-and-pinion-set-39x8"
+        "slug": "886335000005-ace-crown-wheel-and-pinion-set-39x8",
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
@@ -2628,28 +2635,42 @@
     {
       "id": "SVKS000201",
       "fields": {
-        "description": "The ASK AFF/BP/TTS/1 (STD) brake lining is specified for the Tata Prima drum-brake application. It provides the friction surface that contacts the brake drum when the shoe is applied, converting vehicle motion into heat to reduce wheel speed. Match the exact ASK reference, lining arc, width, thickness, hole layout, rivet specification and axle/brake-shoe variant before fitting. Tata Prima is the confirmed model family for the TTS, XL and TK-PR part-series identifiers; different lining references are not interchangeable by prefix alone.",
+        "description": "The ASK AFF/BP/TTS/1 (STD) Brake Lining is a curved friction segment fitted to a compatible heavy-commercial-vehicle drum-brake shoe. It creates the friction surface that slows the brake drum when the shoe is applied. Match the arc, width, thickness, rivet-hole spacing and axle specification to the Tata Prima brake assembly.",
         "applications": [
           "Tata Prima Drum Brake System",
           "Brake Shoe Relining",
-          "Fitment check: match exact ASK reference, lining profile, thickness, hole spacing, rivet layout and axle/shoe variant; do not substitute a different series solely by vehicle family."
+          "User-confirmed ASK TTS, XL and TK-PR references identify the Tata Prima family. Match the exact axle, shoe profile, lining dimensions and hole pattern before fitment."
         ],
         "vehicles": [
           "Tata Prima"
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
     {
       "id": "SVKS000202",
       "fields": {
-        "description": "The ASK AFF/BP/TTS/2 (STD) brake lining is specified for the Tata Prima drum-brake application. It provides the friction surface that contacts the brake drum when the shoe is applied, converting vehicle motion into heat to reduce wheel speed. Match the exact ASK reference, lining arc, width, thickness, hole layout, rivet specification and axle/brake-shoe variant before fitting. Tata Prima is the confirmed model family for the TTS, XL and TK-PR part-series identifiers; different lining references are not interchangeable by prefix alone.",
+        "description": "The ASK AFF/BP/TTS/2 (STD) Brake Lining is a curved friction segment for a matching Tata Prima drum-brake shoe. It contacts the rotating brake drum when the shoe is applied, providing the friction required for controlled braking. Confirm lining profile, thickness, hole spacing and axle variant before replacement.",
         "applications": [
           "Tata Prima Drum Brake System",
           "Brake Shoe Relining",
-          "Fitment check: match exact ASK reference, lining profile, thickness, hole spacing, rivet layout and axle/shoe variant; do not substitute a different series solely by vehicle family."
+          "User-confirmed ASK TTS, XL and TK-PR references identify the Tata Prima family. Match the exact axle, shoe profile, lining dimensions and hole pattern before fitment."
         ],
         "vehicles": [
           "Tata Prima"
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
@@ -2658,112 +2679,168 @@
       "fields": {
         "product_name": "Brake Lining Kit with Rivets",
         "name": "Brake Lining Kit with Rivets",
-        "description": "The ASK AFF/BP/TTS/2 (Std.) brake lining kit with rivets is specified for the Tata Prima drum-brake application. It provides the friction surface that contacts the brake drum when the shoe is applied, converting vehicle motion into heat to reduce wheel speed. Match the exact ASK reference, lining arc, width, thickness, hole layout, rivet specification and axle/brake-shoe variant before fitting. Tata Prima is the confirmed model family for the TTS, XL and TK-PR part-series identifiers; different lining references are not interchangeable by prefix alone.",
+        "description": "The ASK AFF/BP/TTS/2 (STD) Brake Lining Kit with Rivets supplies a friction lining and fixing hardware for a compatible Tata Prima drum-brake shoe. The lining provides the braking surface and the rivets secure it to the shoe. Verify the actual kit quantity, rivet specification and shoe profile before installation.",
         "applications": [
           "Tata Prima Drum Brake System",
           "Brake Shoe Relining",
-          "Fitment check: match exact ASK reference, lining profile, thickness, hole spacing, rivet layout and axle/shoe variant; do not substitute a different series solely by vehicle family."
+          "User-confirmed ASK TTS, XL and TK-PR references identify the Tata Prima family. Match the exact axle, shoe profile, lining dimensions and hole pattern before fitment."
         ],
         "vehicles": [
           "Tata Prima"
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
     {
       "id": "SVKS000204",
       "fields": {
-        "description": "The ASK E-Comet brake lining is a replacement friction component for a compatible Ashok Leyland Ecomet drum-brake shoe. It provides the replaceable friction surface that contacts the rotating brake drum during braking. Match the lining arc, width, thickness, hole pattern and axle/shoe specification to the original assembly.",
+        "description": "The ASK AFF/NA/AL/E-Comet (STD) Brake Lining is a curved friction component for the drum-brake shoe used on the specified Ashok Leyland Ecomet application. When the shoe presses the lining against the rotating drum, friction slows the wheel. Match the lining arc, width, thickness, hole spacing and axle version before fitment.",
         "applications": [
           "Ashok Leyland Ecomet Drum Brake System",
           "Brake Shoe Relining",
-          "The product code identifies the E-Comet application. Confirm brake-shoe profile, lining dimensions and axle variant before fitting."
+          "Match the Ecomet brake-shoe profile, axle variant, lining dimensions and hole layout before fitment."
         ],
         "vehicles": [
           "Ashok Leyland Ecomet"
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
     {
       "id": "SVKS000205",
       "fields": {
-        "description": "The ASK AFF/NA/TK-PR/Prima 200 (Std.) brake lining is specified for the Tata Prima drum-brake application. It provides the friction surface that contacts the brake drum when the shoe is applied, converting vehicle motion into heat to reduce wheel speed. Match the exact ASK reference, lining arc, width, thickness, hole layout, rivet specification and axle/brake-shoe variant before fitting. Tata Prima is the confirmed model family for the TTS, XL and TK-PR part-series identifiers; different lining references are not interchangeable by prefix alone.",
+        "description": "The ASK AFF/NA/TK-PR/Prima 200 (STD) Brake Lining is a curved friction segment for the Tata Prima 200 drum-brake shoe. It provides the friction surface when the shoe contacts the rotating drum. Match the lining arc, width, thickness and rivet-hole layout to the brake-shoe and axle variant before replacement.",
         "applications": [
           "Tata Prima Drum Brake System",
           "Brake Shoe Relining",
-          "Fitment check: match exact ASK reference, lining profile, thickness, hole spacing, rivet layout and axle/shoe variant; do not substitute a different series solely by vehicle family."
+          "User-confirmed ASK TTS, XL and TK-PR references identify the Tata Prima family. Match the exact axle, shoe profile, lining dimensions and hole pattern before fitment."
         ],
         "vehicles": [
           "Tata Prima"
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
     {
       "id": "SVKS000206",
       "fields": {
-        "description": "The ASK AFF/NA/TK-PR/TT/BS6 (Std.) BS6 brake lining kit is specified for the Tata Prima drum-brake application. It provides the friction surface that contacts the brake drum when the shoe is applied, converting vehicle motion into heat to reduce wheel speed. Match the exact ASK reference, lining arc, width, thickness, hole layout, rivet specification and axle/brake-shoe variant before fitting. Tata Prima is the confirmed model family for the TTS, XL and TK-PR part-series identifiers; different lining references are not interchangeable by prefix alone.",
+        "description": "The ASK AFF/NA/TK-PR/TT/BS6 (STD) Brake Lining Kit is a service set for the Tata Prima BS6 drum-brake application. Its friction lining contacts the brake drum when the shoe is applied. Confirm the exact Prima axle, lining profile, thickness and supplied hardware against the original assembly.",
         "applications": [
           "Tata Prima Drum Brake System",
           "Brake Shoe Relining",
-          "Fitment check: match exact ASK reference, lining profile, thickness, hole spacing, rivet layout and axle/shoe variant; do not substitute a different series solely by vehicle family."
+          "User-confirmed ASK TTS, XL and TK-PR references identify the Tata Prima family. Match the exact axle, shoe profile, lining dimensions and hole pattern before fitment."
         ],
         "vehicles": [
           "Tata Prima"
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
     {
       "id": "SVKS000207",
       "fields": {
-        "description": "The ASK AFF/XL/TZ/1/1 (STD) brake lining is specified for the Tata Prima drum-brake application. It provides the friction surface that contacts the brake drum when the shoe is applied, converting vehicle motion into heat to reduce wheel speed. Match the exact ASK reference, lining arc, width, thickness, hole layout, rivet specification and axle/brake-shoe variant before fitting. Tata Prima is the confirmed model family for the TTS, XL and TK-PR part-series identifiers; different lining references are not interchangeable by prefix alone.",
+        "description": "The ASK AFF/XL/TZ/1/1 (STD) Brake Lining is a curved friction segment for the identified Tata Prima drum-brake series. It creates the friction surface between the brake shoe and drum. Verify arc, width, thickness, hole positions and axle version to ensure correct fit.",
         "applications": [
           "Tata Prima Drum Brake System",
           "Brake Shoe Relining",
-          "Fitment check: match exact ASK reference, lining profile, thickness, hole spacing, rivet layout and axle/shoe variant; do not substitute a different series solely by vehicle family."
+          "User-confirmed ASK TTS, XL and TK-PR references identify the Tata Prima family. Match the exact axle, shoe profile, lining dimensions and hole pattern before fitment."
         ],
         "vehicles": [
           "Tata Prima"
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
     {
       "id": "SVKS000208",
       "fields": {
-        "description": "The ASK AFF/XL/TZ/1/1 (Std.) brake lining with rivets is specified for the Tata Prima drum-brake application. It provides the friction surface that contacts the brake drum when the shoe is applied, converting vehicle motion into heat to reduce wheel speed. Match the exact ASK reference, lining arc, width, thickness, hole layout, rivet specification and axle/brake-shoe variant before fitting. Tata Prima is the confirmed model family for the TTS, XL and TK-PR part-series identifiers; different lining references are not interchangeable by prefix alone.",
+        "description": "The ASK AFF/XL/TZ/1/1 (STD) Brake Lining with Rivets supplies a friction segment and fixing rivets for a compatible Tata Prima drum-brake shoe. It restores the lining surface used to generate braking friction. Match the rivet pattern, lining dimensions and axle-specific shoe before installation.",
         "applications": [
           "Tata Prima Drum Brake System",
           "Brake Shoe Relining",
-          "Fitment check: match exact ASK reference, lining profile, thickness, hole spacing, rivet layout and axle/shoe variant; do not substitute a different series solely by vehicle family."
+          "User-confirmed ASK TTS, XL and TK-PR references identify the Tata Prima family. Match the exact axle, shoe profile, lining dimensions and hole pattern before fitment."
         ],
         "vehicles": [
           "Tata Prima"
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
     {
       "id": "SVKS000209",
       "fields": {
-        "description": "The ASK AFF/XL/TZ/2/1 (STD) brake lining is specified for the Tata Prima drum-brake application. It provides the friction surface that contacts the brake drum when the shoe is applied, converting vehicle motion into heat to reduce wheel speed. Match the exact ASK reference, lining arc, width, thickness, hole layout, rivet specification and axle/brake-shoe variant before fitting. Tata Prima is the confirmed model family for the TTS, XL and TK-PR part-series identifiers; different lining references are not interchangeable by prefix alone.",
+        "description": "The ASK AFF/XL/TZ/2/1 (STD) Brake Lining is a curved friction segment for the identified Tata Prima drum-brake series. It provides the contact surface between the brake shoe and rotating drum. Confirm the exact lining profile, hole pattern, thickness and axle variant before supply.",
         "applications": [
           "Tata Prima Drum Brake System",
           "Brake Shoe Relining",
-          "Fitment check: match exact ASK reference, lining profile, thickness, hole spacing, rivet layout and axle/shoe variant; do not substitute a different series solely by vehicle family."
+          "User-confirmed ASK TTS, XL and TK-PR references identify the Tata Prima family. Match the exact axle, shoe profile, lining dimensions and hole pattern before fitment."
         ],
         "vehicles": [
           "Tata Prima"
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },
     {
       "id": "SVKS000210",
       "fields": {
-        "description": "The ASK AFF/XL/TZ/2/1 (Std.) brake lining with rivets is specified for the Tata Prima drum-brake application. It provides the friction surface that contacts the brake drum when the shoe is applied, converting vehicle motion into heat to reduce wheel speed. Match the exact ASK reference, lining arc, width, thickness, hole layout, rivet specification and axle/brake-shoe variant before fitting. Tata Prima is the confirmed model family for the TTS, XL and TK-PR part-series identifiers; different lining references are not interchangeable by prefix alone.",
+        "description": "The ASK AFF/XL/TZ/2/1 (STD) Brake Lining with Rivets supplies a lining and fixing rivets for a compatible Tata Prima drum-brake shoe. The friction material contacts the rotating drum to slow the wheel. Confirm supplied hardware, lining dimensions and brake-shoe variant before installation.",
         "applications": [
           "Tata Prima Drum Brake System",
           "Brake Shoe Relining",
-          "Fitment check: match exact ASK reference, lining profile, thickness, hole spacing, rivet layout and axle/shoe variant; do not substitute a different series solely by vehicle family."
+          "User-confirmed ASK TTS, XL and TK-PR references identify the Tata Prima family. Match the exact axle, shoe profile, lining dimensions and hole pattern before fitment."
         ],
         "vehicles": [
           "Tata Prima"
+        ],
+        "image": "1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
         ]
       }
     },

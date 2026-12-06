@@ -14,6 +14,17 @@ from build import valid_product_image  # noqa: E402
 
 MANIFEST = ROOT / "assets" / "data" / "catalogue-sku-audit-overrides-2026-12-05.json"
 REVIEWED_SKUS = {
+    "SVKS000184",
+    "SVKS000201",
+    "SVKS000202",
+    "SVKS000203",
+    "SVKS000204",
+    "SVKS000205",
+    "SVKS000206",
+    "SVKS000207",
+    "SVKS000208",
+    "SVKS000209",
+    "SVKS000210",
     "SVKS000179",
     "SVKS000181",
     "SVKS000182",
