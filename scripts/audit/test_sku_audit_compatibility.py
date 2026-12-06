@@ -51,9 +51,10 @@ def main() -> None:
         if (master.get("vehicles") or []) != (projected.get("vehicles") or []):
             raise SystemExit(f"{product_id}: vehicle compatibility differs between catalogue and products projection")
 
-    universal = next((item for item in vehicle_master if normal(item.get("id")) == "universal"), None)
-    if universal is None or universal.get("entity_type") != "compatibility_application" or universal.get("indexable") is not False:
-        raise SystemExit("Universal must be explicitly classified as a non-indexable compatibility application.")
+    for application_id in ("universal", "tractors"):
+        application = next((item for item in vehicle_master if normal(item.get("id")) == application_id), None)
+        if application is None or application.get("entity_type") != "compatibility_application" or application.get("indexable") is not False:
+            raise SystemExit(f"{application_id} must be explicitly classified as a non-indexable compatibility application.")
 
     labels_by_entity: dict[str, str] = {}
     for vehicle in vehicle_master:

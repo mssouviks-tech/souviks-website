@@ -2590,6 +2590,6 @@
   ],
   "review_notes": {
     "fitment_expansion": "Exact model derivatives from Tata, Valeo, Setco, TVS Girling and alternate-parts catalogues were added. Generic washers, nuts, bolts and pneumatic fittings remain without model tags where no vehicle-specific cross-reference exists.",
-    "vehicle_page_rule": "Only named vehicle models with more than 10 active products receive indexable vehicle pages. Universal is explicitly stored as a compatibility_application and excluded from vehicle-page indexing."
+    "vehicle_page_rule": "Only named vehicle models and model series with more than 10 active products receive indexable vehicle pages. Universal and the generic Tractors bucket are explicitly stored as non-indexable compatibility applications."
   }
 }

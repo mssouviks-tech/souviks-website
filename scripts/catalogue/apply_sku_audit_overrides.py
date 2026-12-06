@@ -224,6 +224,10 @@ def main() -> int:
         if universal is not None:
             universal["entity_type"] = "compatibility_application"
             universal["indexable"] = False
+        tractors = vehicles_by_id.get("tractors")
+        if tractors is not None:
+            tractors["entity_type"] = "compatibility_application"
+            tractors["indexable"] = False
         for addition in entity_additions:
             if not isinstance(addition, dict):
                 raise SystemExit("Vehicle entity addition must be an object")
