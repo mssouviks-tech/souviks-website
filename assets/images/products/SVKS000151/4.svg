@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640"><defs>
+<linearGradient id="al" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f7f8"/><stop offset=".22" stop-color="#aeb7bd"/><stop offset=".48" stop-color="#e4e8eb"/><stop offset=".76" stop-color="#68747c"/><stop offset="1" stop-color="#c3cbd0"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fafb"/><stop offset=".5" stop-color="#8c969e"/><stop offset="1" stop-color="#505a62"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff2f4"/><stop offset=".38" stop-color="#59636d"/><stop offset=".65" stop-color="#c2cad0"/><stop offset="1" stop-color="#404a53"/></linearGradient>
+<linearGradient id="pps" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#626b74"/><stop offset=".38" stop-color="#171d23"/><stop offset=".75" stop-color="#303840"/><stop offset="1" stop-color="#090d12"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs><rect width="640" height="640" fill="#fff"/><ellipse cx="320" cy="520" rx="210" ry="18" fill="#000" opacity=".08" filter="url(#sh)"/>
+   <path d="M140 280Q155 195 260 190H385Q455 205 470 270V380Q435 440 320 445Q205 440 170 380Z" fill="url(#al)" stroke="#65717a" stroke-width="8"/>
+   <path d="M175 295H470V370Q430 420 320 422Q210 420 175 370Z" fill="url(#edge)" stroke="#626d76" stroke-width="6"/>
+   <ellipse cx="425" cy="280" rx="84" ry="62" fill="url(#steel)" stroke="#4f5a63" stroke-width="8"/>
+   <ellipse cx="425" cy="280" rx="58" ry="40" fill="#272f37" stroke="#b2bbc2" stroke-width="6"/>
+   <ellipse cx="425" cy="280" rx="28" ry="20" fill="#11171d" stroke="#6f7b85" stroke-width="5"/>
+   <path d="M145 270H75V370H145" fill="url(#al)" stroke="#64717a" stroke-width="8"/>
+   <ellipse cx="86" cy="320" rx="22" ry="50" fill="url(#edge)" stroke="#515d67" stroke-width="6"/>
+   <path d="M250 190V140H390V190" fill="url(#steel)" stroke="#616d76" stroke-width="7"/><path d="M270 130H370" stroke="#505b64" stroke-width="10"/>
+   <circle cx="230" cy="405" r="14" fill="#fff" stroke="#5e6a73" stroke-width="6"/><circle cx="390" cy="405" r="14" fill="#fff" stroke="#5e6a73" stroke-width="6"/><text x="610" y="610" text-anchor="end" font-family="Arial,sans-serif" font-size="16" letter-spacing="2" fill="#233b5c" opacity=".20">SOUVIKS</text></svg>

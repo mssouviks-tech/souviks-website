@@ -1422,21 +1422,33 @@
     {
       "id": "SVKS000151",
       "fields": {
-        "description": "The Tata Genuine Parts 573720999901 water-pump assembly circulates coolant through the engine and radiator circuit to control operating temperature. Tata's parts schedule identifies it for the Signa 2823.K TC with the Cummins ISBe5.6 BS6 engine; confirm the pump, pulley and impeller against the engine variant before ordering.",
+        "description": "The Tata Genuine Parts 573720999901 water-pump assembly circulates engine coolant through the engine and radiator circuit to maintain operating temperature. Tata's Signa 2823.K TC ISBe5.6 BS6 parts catalogue lists this exact reference, while Setco cross-references it as SWP-9031 for Tata Cummins Prima TC New BS6 and specifies a small pulley with PPS impeller. Confirm pulley offset, impeller, mounting face and engine variant before ordering.",
         "vehicles": [
-          "Tata Signa"
+          "Tata Signa",
+          "Tata Prima"
         ],
         "applications": [
           "Engine Cooling System",
           "Coolant Circulation",
-          "Tata Motors Signa 2823.K TC ISBe5.6 BS6 parts catalogue, VC 50690256000R, water-pump table WP98166.20.10, exact reference 573720999901: listed as the water pump for this Signa configuration. This is not an Intra fitment. Match the Cummins engine and pump assembly before supply. Source: https://www.scribd.com/document/912640734/TATA-Signa-2823-1"
+          "Tata Signa 2823.K TC ISBe5.6 BS6 parts catalogue, VC 50690256000R, water-pump table WP98166.20.10: exact reference 573720999901 is listed as the water pump for this Signa configuration. Source: https://www.scribd.com/document/912640734/TATA-Signa-2823-1",
+          "Setco Auto Systems SWP-9031 cross-reference: Tata OEM reference 573720999901 / C-5587628; application Tata Cummins Prima TC New BS6; description specifies a small-pulley water-pump assembly with PPS impeller. Source: https://setcoauto.com/product/swp-9031/",
+          "Confirm pump mounting face, pulley geometry and impeller against the installed engine before ordering; no Tata Intra fitment is asserted."
         ],
         "category_id": "cooling-system",
         "category_name": "Cooling System",
         "category": "Cooling System",
         "subcategory_id": "water-pump",
         "subcategory_name": "Water Pump",
-        "subcategory": "Water Pump"
+        "subcategory": "Water Pump",
+        "image": "1.svg",
+        "primary_image": "1.svg",
+        "image_url": "/assets/images/products/SVKS000151/1.svg",
+        "gallery": [
+          "1.svg",
+          "2.svg",
+          "3.svg",
+          "4.svg"
+        ]
       }
     },
     {
