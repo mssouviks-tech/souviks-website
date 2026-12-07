@@ -18,6 +18,8 @@ CATALOGUE_SCRIPTS = str(ROOT / "scripts" / "catalogue")
 if CATALOGUE_SCRIPTS not in sys.path:
     sys.path.insert(0, CATALOGUE_SCRIPTS)
 
+from product_page_data import find_product_page_data
+
 from application_display import public_applications
 
 from product_seo import (
@@ -2085,17 +2087,13 @@ def reconcile_catalogue_projections():
     def materialize_missing_product_pages(lang, product_dir):
         """Re-create PDPs for products that became active after receiving valid images."""
         current_slugs = {path.stem for path in product_dir.glob("*.html")}
-        data_pattern = re.compile(
-            r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-            flags=re.S,
-        )
         # A product may already have a valid page under its former slug.
         # Do not materialize a second page for the same product ID before the
         # later synchronization loop renames the existing page to the new slug.
         current_product_ids = set()
         for candidate in product_dir.glob("*.html"):
             candidate_html = candidate.read_text(encoding="utf-8", errors="ignore")
-            match = data_pattern.search(candidate_html)
+            match = find_product_page_data(candidate_html)
             if not match:
                 continue
             try:
@@ -2117,13 +2115,9 @@ def reconcile_catalogue_projections():
         template_path = None
         template_html = ""
         template_data = None
-        data_pattern = re.compile(
-            r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-            flags=re.S,
-        )
         for candidate in sorted(product_dir.glob("*.html")):
             candidate_html = candidate.read_text(encoding="utf-8", errors="ignore")
-            match = data_pattern.search(candidate_html)
+            match = find_product_page_data(candidate_html)
             if not match:
                 continue
             try:
@@ -2370,7 +2364,7 @@ def reconcile_catalogue_projections():
                 flags=re.I,
             )
 
-            data_match = data_pattern.search(page)
+            data_match = find_product_page_data(page)
             if not data_match:
                 raise SystemExit(f"Generated PDP template has no embedded data: {template_path}")
             page = page[:data_match.start(1)] + json.dumps(seeded, ensure_ascii=False, indent=2) + page[data_match.end(1):]
@@ -2391,7 +2385,7 @@ def reconcile_catalogue_projections():
         for path in list(product_dir.glob("*.html")):
             html = path.read_text(encoding="utf-8")
             original = html
-            match = re.search(r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});', html, re.S)
+            match = find_product_page_data(html)
 
             if not match:
                 if path.stem not in expected_slugs:
@@ -2425,7 +2419,7 @@ def reconcile_catalogue_projections():
                 path = target_path
                 html = path.read_text(encoding="utf-8")
                 original = html
-                match = re.search(r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});', html, re.S)
+                match = find_product_page_data(html)
                 if not match:
                     raise SystemExit(f"Renamed product page lost embedded data: {path}")
                 data = json.loads(match.group(1))
@@ -3097,11 +3091,7 @@ def sync_static_product_images():
         for path in list(directory.glob("*.html")):
             text = path.read_text(encoding="utf-8")
     
-            data_match = re.search(
-                r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-                text,
-                re.S,
-            )
+            data_match = find_product_page_data(text)
             if not data_match:
                 continue
     
@@ -3604,11 +3594,7 @@ def sync_static_product_taxonomy_and_recommendations():
         for path in sorted(directory.glob("*.html")):
             page_html = path.read_text(encoding="utf-8")
             original = page_html
-            data_match = re.search(
-                r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-                page_html,
-                flags=re.S,
-            )
+            data_match = find_product_page_data(page_html)
             if not data_match:
                 continue
             try:
@@ -3802,11 +3788,7 @@ def sync_product_seo_and_schema():
     for lang in ("en", "hi", "bn"):
         for path in (root / lang / "products").glob("*.html"):
             html = path.read_text(encoding="utf-8")
-            data_match = re.search(
-                r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-                html,
-                re.S,
-            )
+            data_match = find_product_page_data(html)
             if not data_match:
                 continue
             try:
