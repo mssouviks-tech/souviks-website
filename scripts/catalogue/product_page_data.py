@@ -59,7 +59,7 @@ def find_product_page_data(source: str) -> ProductPageDataMatch | None:
     """
 
     assignment = re.search(
-        r"window\\.SOUVIKS_PRODUCT_PAGE_DATA\\s*=\\s*",
+        r"window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*",
         source,
     )
     if assignment is None:
@@ -82,7 +82,7 @@ def find_product_page_data(source: str) -> ProductPageDataMatch | None:
         if in_string:
             if escaped:
                 escaped = False
-            elif character == "\\\\":
+            elif character == "\\":
                 escaped = True
             elif character == '"':
                 in_string = False
