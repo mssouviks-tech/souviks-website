@@ -156,6 +156,7 @@ jobs:
           python3 scripts/catalogue/apply_product_workbook_import.py
           python3 scripts/catalogue/apply_leykart_catalogue_import.py
           python3 scripts/catalogue/apply_sku_audit_overrides.py
+          python3 scripts/audit/test_product_page_json_extraction.py
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/build.py
           python3 scripts/audit/test_product_svg_image_validation.py
