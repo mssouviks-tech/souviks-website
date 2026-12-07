@@ -2,7 +2,7 @@
   "version": 1,
   "purpose": "Explicit product-component and fitment measurements captured from catalogue item names, plus one Dana Aftermarket cross-reference. These values are not shipping-carton or parcel dimensions.",
   "unit": "mm",
-  "records": 407,
+  "records": 410,
   "products": [
     {
       "id": "SVKS000002",
@@ -3807,20 +3807,22 @@
     {
       "id": "SVKS000047",
       "part_number": "SBAM 495",
-      "product_name": "14\" Center Bolt 5/8",
+      "product_name": "10\" Center Bolt 5/8",
       "dimensions_label": "Named component or fitment specifications (mm); not shipping-carton dimensions",
       "specs": [
         {
           "name": "Nominal centre-bolt length",
-          "value_mm": 355.6,
-          "source": "product_name; inch converted to millimetres at 25.4 mm/in"
+          "value_mm": 250,
+          "source": "GS Auto International Ltd. Handy Price List, 5 May 2025, code SBAM495: 16 × 250 mm / 10 in., Leyland U-Truck; corroborated by the 22 September 2025 GS price list."
         },
         {
           "name": "Nominal centre-bolt diameter",
-          "value_mm": 15.88,
-          "source": "product_name; inch fraction converted to millimetres at 25.4 mm/in"
+          "value_mm": 16,
+          "source": "GS Auto International Ltd. Handy Price List, 5 May 2025, code SBAM495: 16 mm / 5/8 in.; corroborated by the 22 September 2025 GS price list."
         }
-      ]
+      ],
+      "reconcile_existing_specs": true,
+      "reconciliation_note": "Supersedes the previous 14-inch/355.6 mm catalogue projection after GS Auto supplier-list reconciliation of SBAM495 as 16 × 250 mm / 10 in. for Leyland U-Truck."
     },
     {
       "id": "SVKS000078",
@@ -4545,7 +4547,7 @@
     {
       "id": "SVKS000242",
       "part_number": "",
-      "product_name": "Brake Pipe Clutch O/O 84\"",
+      "product_name": "Clutch Hydraulic Pipe, 84 in O/O",
       "dimensions_label": "Named component or fitment specifications (mm); not shipping-carton dimensions",
       "specs": [
         {
@@ -7456,6 +7458,45 @@
       "declared_net_content_status": "catalogue_declared_content",
       "declared_net_content_source": "part_number; Texspin TXL 3 grease code contains the matching + KG net-content declaration",
       "declared_net_content_notes": "Declared grease fill mass only. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added."
+    },
+    {
+      "id": "SVKS000179",
+      "part_number": "885425052829",
+      "product_name": "170 mm Clutch Cover & Disc Set - Tata Ace/Magic",
+      "dimensions_label": "Manufacturer-confirmed component specification (mm); not shipping-carton dimensions",
+      "specs": [
+        {
+          "name": "Nominal clutch set diameter",
+          "value_mm": 170,
+          "source": "Tata Genuine Parts Clutch Reckoner, exact reference 885425052829"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000180",
+      "part_number": "885425092829",
+      "product_name": "Set of 3 (CP + PR + CRB) 190 Dia",
+      "dimensions_label": "Manufacturer-confirmed component specification (mm); not shipping-carton dimensions",
+      "specs": [
+        {
+          "name": "Nominal clutch set diameter",
+          "value_mm": 190,
+          "source": "Tata Genuine Parts Clutch Reckoner, exact reference 885425092829"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000181",
+      "part_number": "885425102829",
+      "product_name": "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic",
+      "dimensions_label": "Manufacturer-confirmed component specification (mm); not shipping-carton dimensions",
+      "specs": [
+        {
+          "name": "Nominal clutch set diameter",
+          "value_mm": 170,
+          "source": "Tata Genuine Parts Clutch Reckoner, exact reference 885425102829"
+        }
+      ]
     }
   ]
 }

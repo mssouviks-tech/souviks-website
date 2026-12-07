@@ -10,12 +10,15 @@ from __future__ import annotations
 import pathlib
 import runpy
 import sys
+import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CATALOGUE_SCRIPTS = str(ROOT / "scripts" / "catalogue")
 if CATALOGUE_SCRIPTS not in sys.path:
     sys.path.insert(0, CATALOGUE_SCRIPTS)
+
+from product_page_data import find_product_page_data
 
 from application_display import public_applications
 
@@ -34,6 +37,45 @@ from price_history_markup import replace_pdp_pricing_block
 from internal_redirects import replace_exact_redirect_reference
 
 BASE = "https://www.souviks.co.in"
+
+
+def valid_product_image(path: pathlib.Path) -> bool:
+    """Validate a local product image, including safe, well-formed SVG assets."""
+    try:
+        if not path.is_file() or path.stat().st_size < 16:
+            return False
+        with path.open("rb") as stream:
+            header = stream.read(12)
+    except OSError:
+        return False
+
+    suffix = path.suffix.casefold()
+    if suffix == ".webp":
+        return len(header) >= 12 and header[:4] == b"RIFF" and header[8:12] == b"WEBP"
+    if suffix == ".png":
+        return header[:8] == bytes((137, 80, 78, 71, 13, 10, 26, 10))
+    if suffix in {".jpg", ".jpeg"}:
+        return header[:3] == bytes((255, 216, 255))
+    if suffix == ".gif":
+        return header[:6] in {b"GIF87a", b"GIF89a"}
+    if suffix == ".svg":
+        try:
+            root = ET.fromstring(path.read_bytes())
+        except (OSError, ET.ParseError):
+            return False
+        if root.tag.rsplit("}", 1)[-1].casefold() != "svg":
+            return False
+        for element in root.iter():
+            if element.tag.rsplit("}", 1)[-1].casefold() in {"script", "foreignobject"}:
+                return False
+            for attribute, value in element.attrib.items():
+                attribute_name = attribute.rsplit("}", 1)[-1].casefold()
+                if attribute_name in {"href", "src"} and value and not value.startswith("#"):
+                    return False
+                if "javascript:" in value.casefold():
+                    return False
+        return True
+    return False
 # URL normalization keeps generated catalogue routes canonical.
 # Product title lengths are capped in visible characters; HTML entities are
 # decoded by the SEO validation check before it measures the title length.
@@ -756,6 +798,7 @@ def reconcile_catalogue_projections():
         "SVKS000686": "fleetguard-fa0016700-154-90x49-20mm-spicer-transmission-tml-3118-4018-al-4018-amw-2518-eicher-mega-40-40-patti-type",
         "SVKS000947": "texspin-tx-6638sc-clutch-release-bearing-ashok-leyland-31ton",
         "SVKS000998": "texspin-tx-6647sc-clutch-release-bearing-ashok-leyland-1616",
+        "SVKS000047": "sbam495-10-inch-center-bolt-5-8-leyland-u-truck",
     }
 
     slug_seen = set()
@@ -975,11 +1018,22 @@ def reconcile_catalogue_projections():
                 normalized = {"name": name, "value_mm": value, "source": source}
                 previous = current_by_name.get(name)
                 if previous is not None:
-                    if previous.get("value_mm") != value:
-                        raise SystemExit(
-                            f"Conflicting dimension value for {pid} / {name}: "
-                            f"{previous.get('value_mm')!r} != {value!r}"
-                        )
+                    if previous.get("value_mm") != value or previous.get("source") != source:
+                        if record.get("reconcile_existing_specs") is not True:
+                            if previous.get("value_mm") != value:
+                                raise SystemExit(
+                                    f"Conflicting dimension value for {pid} / {name}: "
+                                    f"{previous.get('value_mm')!r} != {value!r}"
+                                )
+                            continue
+                        # A source-backed manifest record may explicitly supersede
+                        # an older projected measurement after supplier reconciliation.
+                        merged_specs = [
+                            normalized if isinstance(candidate, dict) and text(candidate.get("name")) == name else candidate
+                            for candidate in merged_specs
+                        ]
+                        current_by_name[name] = normalized
+                        dimensions_changed = True
                     continue
                 merged_specs.append(normalized)
                 current_by_name[name] = normalized
@@ -1282,6 +1336,9 @@ def reconcile_catalogue_projections():
                     )
                 current[list_field] = normalized
 
+            if text(override.get("updated_at")):
+                current["catalogue_updated_at"] = text(override.get("updated_at"))
+
             price_updated = False
             for price_field in ("mrp", "selling_price"):
                 if price_field not in field_update:
@@ -1579,31 +1636,11 @@ def reconcile_catalogue_projections():
     import hashlib
 
     image_root = ROOT / "assets" / "images" / "products"
-    supported_image_extensions = {".webp", ".jpg", ".jpeg", ".png", ".gif"}
-
-    def valid_product_image(path):
-        try:
-            if not path.is_file() or path.stat().st_size < 16:
-                return False
-            with path.open("rb") as stream:
-                header = stream.read(12)
-        except OSError:
-            return False
-
-        suffix = path.suffix.casefold()
-        if suffix == ".webp":
-            return len(header) >= 12 and header[:4] == b"RIFF" and header[8:12] == b"WEBP"
-        if suffix == ".png":
-            return header[:8] == b"\x89PNG\r\n\x1a\n"
-        if suffix in {".jpg", ".jpeg"}:
-            return header[:3] == b"\xff\xd8\xff"
-        if suffix == ".gif":
-            return header[:6] in {b"GIF87a", b"GIF89a"}
-        return False
+    supported_image_extensions = {".webp", ".jpg", ".jpeg", ".png", ".gif", ".svg"}
 
     def image_sort_key(path):
         match = re.match(r"^(\d+)", path.stem)
-        extension_rank = {".webp": 0, ".jpg": 1, ".jpeg": 2, ".png": 3, ".gif": 4}
+        extension_rank = {".webp": 0, ".jpg": 1, ".jpeg": 2, ".png": 3, ".gif": 4, ".svg": 5}
         if match:
             return (0, int(match.group(1)), extension_rank.get(path.suffix.casefold(), 9), path.name.casefold())
         return (1, path.name.casefold(), 0, path.name.casefold())
@@ -2050,17 +2087,13 @@ def reconcile_catalogue_projections():
     def materialize_missing_product_pages(lang, product_dir):
         """Re-create PDPs for products that became active after receiving valid images."""
         current_slugs = {path.stem for path in product_dir.glob("*.html")}
-        data_pattern = re.compile(
-            r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-            flags=re.S,
-        )
         # A product may already have a valid page under its former slug.
         # Do not materialize a second page for the same product ID before the
         # later synchronization loop renames the existing page to the new slug.
         current_product_ids = set()
         for candidate in product_dir.glob("*.html"):
             candidate_html = candidate.read_text(encoding="utf-8", errors="ignore")
-            match = data_pattern.search(candidate_html)
+            match = find_product_page_data(candidate_html)
             if not match:
                 continue
             try:
@@ -2082,13 +2115,9 @@ def reconcile_catalogue_projections():
         template_path = None
         template_html = ""
         template_data = None
-        data_pattern = re.compile(
-            r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-            flags=re.S,
-        )
         for candidate in sorted(product_dir.glob("*.html")):
             candidate_html = candidate.read_text(encoding="utf-8", errors="ignore")
-            match = data_pattern.search(candidate_html)
+            match = find_product_page_data(candidate_html)
             if not match:
                 continue
             try:
@@ -2335,7 +2364,7 @@ def reconcile_catalogue_projections():
                 flags=re.I,
             )
 
-            data_match = data_pattern.search(page)
+            data_match = find_product_page_data(page)
             if not data_match:
                 raise SystemExit(f"Generated PDP template has no embedded data: {template_path}")
             page = page[:data_match.start(1)] + json.dumps(seeded, ensure_ascii=False, indent=2) + page[data_match.end(1):]
@@ -2356,7 +2385,7 @@ def reconcile_catalogue_projections():
         for path in list(product_dir.glob("*.html")):
             html = path.read_text(encoding="utf-8")
             original = html
-            match = re.search(r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});', html, re.S)
+            match = find_product_page_data(html)
 
             if not match:
                 if path.stem not in expected_slugs:
@@ -2390,7 +2419,7 @@ def reconcile_catalogue_projections():
                 path = target_path
                 html = path.read_text(encoding="utf-8")
                 original = html
-                match = re.search(r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});', html, re.S)
+                match = find_product_page_data(html)
                 if not match:
                     raise SystemExit(f"Renamed product page lost embedded data: {path}")
                 data = json.loads(match.group(1))
@@ -3062,11 +3091,7 @@ def sync_static_product_images():
         for path in list(directory.glob("*.html")):
             text = path.read_text(encoding="utf-8")
     
-            data_match = re.search(
-                r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-                text,
-                re.S,
-            )
+            data_match = find_product_page_data(text)
             if not data_match:
                 continue
     
@@ -3569,11 +3594,7 @@ def sync_static_product_taxonomy_and_recommendations():
         for path in sorted(directory.glob("*.html")):
             page_html = path.read_text(encoding="utf-8")
             original = page_html
-            data_match = re.search(
-                r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-                page_html,
-                flags=re.S,
-            )
+            data_match = find_product_page_data(page_html)
             if not data_match:
                 continue
             try:
@@ -3767,11 +3788,7 @@ def sync_product_seo_and_schema():
     for lang in ("en", "hi", "bn"):
         for path in (root / lang / "products").glob("*.html"):
             html = path.read_text(encoding="utf-8")
-            data_match = re.search(
-                r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-                html,
-                re.S,
-            )
+            data_match = find_product_page_data(html)
             if not data_match:
                 continue
             try:
