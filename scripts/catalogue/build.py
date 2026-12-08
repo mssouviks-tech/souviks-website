@@ -18,7 +18,7 @@ CATALOGUE_SCRIPTS = str(ROOT / "scripts" / "catalogue")
 if CATALOGUE_SCRIPTS not in sys.path:
     sys.path.insert(0, CATALOGUE_SCRIPTS)
 
-from product_page_data import find_product_page_data
+from product_page_data import find_product_page_data, replace_product_page_data
 
 from application_display import public_applications
 
@@ -2391,7 +2391,7 @@ def reconcile_catalogue_projections():
             data_match = find_product_page_data(page)
             if not data_match:
                 raise SystemExit(f"Generated PDP template has no embedded data: {template_path}")
-            page = page[:data_match.start(1)] + json.dumps(seeded, ensure_ascii=False, indent=2) + page[data_match.end(1):]
+            page = replace_product_page_data(page, seeded, indent=2)
 
             target_path = product_dir / f"{slug}.html"
             if target_path.exists():
@@ -2560,7 +2560,7 @@ def reconcile_catalogue_projections():
             data["seo"]["description"] = description
             data["seo"]["canonical"] = canonical
     
-            html = html[:match.start()] + "window.SOUVIKS_PRODUCT_PAGE_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";" + html[match.end():]
+            html = replace_product_page_data(html, data)
             if old_name and old_name != name:
                 html = replace_product_name_markup(html, old_name, name)
 
@@ -3258,7 +3258,7 @@ def sync_static_product_images():
     
             new_data = json.dumps(refreshed, ensure_ascii=False, separators=(",", ":"))
             if new_data != data_match.group(1):
-                text = text[:data_match.start(1)] + new_data + text[data_match.end(1):]
+                text = replace_product_page_data(text, refreshed)
     
             main_src = image_url(product, gallery[0])
             text, main_count = re.subn(
@@ -3653,7 +3653,7 @@ def sync_static_product_taxonomy_and_recommendations():
                 refreshed["subcategory_name"] = subcategory_name
                 refreshed["subcategory"] = subcategory_name
             new_data = json.dumps(refreshed, ensure_ascii=False, separators=(",", ":"))
-            page_html = page_html[:data_match.start(1)] + new_data + page_html[data_match.end(1):]
+            page_html = replace_product_page_data(page_html, refreshed)
 
             page_html, category_url, category_name = sync_visible_taxonomy(
                 page_html, lang, category, subcategory
