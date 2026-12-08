@@ -2,7 +2,7 @@
   "schema_version": 1,
   "approved_on": "2026-12-05",
   "source": "ASK standard brake-lining technical-details workbook and current catalogue fitment audit",
-  "note": "Normalize the two displaced MAN references, remove the MAN reference from the Tata 407 Turbo / Leyland Partner LCV row suppressed from public vehicle compatibility, and canonicalize Ashok Leyland U-Truck aliases.",
+  "note": "Apply exact-source vehicle compatibility corrections. Bosch Rotating Machines, Starters and Alternators Auto Electrical Spares Manual V6.0 (2023) supports the additional model applications for SKUs SVKS000257, SVKS000259 and SVKS000260; Universal and Tractors remain compatibility-application buckets, not vehicle models.",
   "product_vehicle_overrides": {
     "SVKS002676": [
       "Tata 1618",
@@ -22,6 +22,18 @@
     "SVKS002748": [
       "Man 19488"
     ],
-    "SVKS002749": []
+    "SVKS002749": [],
+    "SVKS000257": [
+      "Tata 407",
+      "Tata 609",
+      "Tata 709",
+      "Tata 909"
+    ],
+    "SVKS000259": [
+      "Tata Sumo Gold"
+    ],
+    "SVKS000260": [
+      "Chevrolet Tavera"
+    ]
   }
 }
