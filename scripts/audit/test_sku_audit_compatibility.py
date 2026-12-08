@@ -33,7 +33,9 @@ def main() -> None:
     by_id = {str(product.get("id") or ""): product for product in catalogue if isinstance(product, dict)}
     projection_by_id = {str(product.get("id") or ""): product for product in projection if isinstance(product, dict)}
 
-    canonical = load("catalogue_overrides.json")
+    canonical = load("catalogue-sku-audit-overrides-first-50-2026-12-05.json")
+    if canonical.get("schema_version") != 1 or canonical.get("scope") != "SVKS000001-SVKS000050":
+        raise SystemExit("First-batch persistent SKU audit snapshot has an unsupported schema or scope.")
     canonical_records = canonical.get("field_updates")
     expected_first_batch = {f"SVKS{number:06d}" for number in range(1, 51)}
     canonical_ids = {str(record.get("id") or "") for record in canonical_records or []}
