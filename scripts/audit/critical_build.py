@@ -1778,6 +1778,10 @@ def validate_catalogue_reference_integrity(
             alias = key(vehicle.get(field))
             if alias:
                 vehicle_aliases.add(alias)
+        for raw_alias in vehicle.get("aliases") or []:
+            alias = key(raw_alias)
+            if alias:
+                vehicle_aliases.add(alias)
         model = text(vehicle.get("model"))
         variant = text(vehicle.get("variant"))
         if model and variant:
