@@ -10,7 +10,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
-from internal_redirects import replace_exact_redirect_reference  # noqa: E402
+from internal_redirects import (  # noqa: E402
+    compile_exact_redirect_rewriter,
+    replace_exact_redirect_reference,
+)
 LANGUAGES = ("en", "bn", "hi")
 MANIFEST_PATH = ROOT / "assets/data/legacy-product-redirects.json"
 REDIRECTS_PATH = ROOT / "_redirects"
@@ -106,8 +109,38 @@ def test_exact_redirect_path_boundaries() -> None:
     assert 'href="/en/products?source=legacy"' in listing_rewritten
     assert 'href="/products/another-product"' in listing_rewritten
 
+
+def test_bulk_exact_redirect_path_boundaries() -> None:
+    base = "https://www.souviks.co.in"
+    rewrite = compile_exact_redirect_rewriter(
+        {
+            "/products": "/en/products",
+            "/products/old-product": "/en/products/new-product",
+            "/brands": "/en/brands",
+        },
+        base,
+    )
+    sample = (
+        f'<a href="{base}/products/old-product?source=gsc#specs">Old PDP</a>'
+        '<a href="/products?source=legacy">Product list</a>'
+        '<a href="/products/another-product">Nested PDP</a>'
+        '<a href="/en/products/old-product">Localized PDP</a>'
+        '<a href="/assets/images/products/SVKS000151/1.svg">Product image</a>'
+        '<a href="/products-old/part">Different path segment</a>'
+        '<a href="/brands.html">Legacy brand list</a>'
+    )
+    rewritten = rewrite(sample)
+    assert f'href="{base}/en/products/new-product?source=gsc#specs"' in rewritten
+    assert 'href="/en/products?source=legacy"' in rewritten
+    assert 'href="/products/another-product"' in rewritten
+    assert 'href="/en/products/old-product"' in rewritten
+    assert 'href="/assets/images/products/SVKS000151/1.svg"' in rewritten
+    assert 'href="/products-old/part"' in rewritten
+    assert 'href="/brands.html"' in rewritten
+
 def main() -> None:
     test_exact_redirect_path_boundaries()
+    test_bulk_exact_redirect_path_boundaries()
     manifest = load_json(MANIFEST_PATH)
     catalogue = load_json(CATALOGUE_PATH)
     assert manifest.get("schema_version") == 1, "unsupported redirect manifest schema"
