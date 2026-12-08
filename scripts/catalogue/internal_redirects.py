@@ -25,12 +25,12 @@ def compile_exact_redirect_rewriter(
     redirects: dict[str, str],
     base_url: str,
 ):
-    """Compile exact root-relative and canonical absolute redirects once.
+    """Build a one-pass exact URL-reference rewriter for a static HTML page.
 
-    The returned function scans a page once, regardless of how many concrete
-    redirect rules exist. Longest-first ordering ensures specific product paths
-    win over their shorter root aliases. Query strings and fragments remain
-    untouched because the path-boundary assertion stops before '?' and '#'.
+    Each HTML document is tokenized once. URL paths are looked up directly in
+    the concrete redirect map, avoiding one full-document regex scan for every
+    redirect and avoiding a large alternation over hundreds of URL patterns.
+    Query strings and fragments are preserved verbatim.
     """
     base = base_url.rstrip("/")
     references: dict[str, str] = {}
@@ -44,24 +44,38 @@ def compile_exact_redirect_rewriter(
     if not references:
         return lambda value: value
 
-    alternatives = "|".join(
-        re.escape(reference)
-        for reference in sorted(references, key=lambda item: (-len(item), item))
-    )
+    canonical_prefix = re.escape(base) if base else ""
+    prefix_pattern = f"(?:{canonical_prefix})?" if canonical_prefix else ""
     pattern = re.compile(
         r"(?<![A-Za-z0-9._~%/-])(?P<reference>"
-        + alternatives
-        + r")(?![A-Za-z0-9._~%/-])"
+        + prefix_pattern
+        + r"/[^\\s\"'<>?#]+)(?P<suffix>[?#][^\\s\"'<>]*)?"
     )
 
     def rewrite(value: str) -> str:
-        return pattern.sub(
-            lambda match: references[match.group("reference")],
-            value,
-        )
+        def replace(match: re.Match) -> str:
+            reference = match.group("reference")
+            suffix = match.group("suffix") or ""
+            destination = references.get(reference)
+            punctuation = ""
+            if destination is None:
+                # A URL written as prose can be followed by punctuation. Peel
+                # only terminal punctuation to test the exact path, then put
+                # it back after the rewritten URL.
+                candidate = reference
+                while candidate and candidate[-1] in ".,;:!)]}":
+                    punctuation = candidate[-1] + punctuation
+                    candidate = candidate[:-1]
+                    destination = references.get(candidate)
+                    if destination is not None:
+                        break
+            if destination is None:
+                return match.group(0)
+            return destination + punctuation + suffix
+
+        return pattern.sub(replace, value)
 
     return rewrite
-
 
 def replace_exact_redirect_reference(
     value: str,
