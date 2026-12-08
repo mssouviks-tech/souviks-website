@@ -34,7 +34,7 @@ from product_title import (
     unique_vehicle_title_variants,
 )
 from price_history_markup import replace_pdp_pricing_block
-from internal_redirects import replace_exact_redirect_reference
+from internal_redirects import compile_exact_redirect_rewriter
 
 BASE = "https://www.souviks.co.in"
 
@@ -4365,16 +4365,15 @@ def normalize_internal_redirect_links():
     if not redirects:
         return 0
 
+    # Compile the full concrete redirect map once. Recompiling and scanning
+    # every page once per rule made large catalogue builds needlessly quadratic.
+    rewrite_redirects = compile_exact_redirect_rewriter(redirects, BASE)
     changed = 0
     for path in ROOT.glob("**/*.html"):
         html = path.read_text(encoding="utf-8", errors="ignore")
         original = html
-        for source_path, destination_path in redirects.items():
-            # Redirect source paths are exact URL paths, never substrings of
-            # localized routes or shared product-image asset paths.
-            html = replace_exact_redirect_reference(
-                html, source_path, destination_path, BASE
-            )
+        # One exact-path pass preserves localized PDPs and product-image URLs.
+        html = rewrite_redirects(html)
         if html != original:
             path.write_text(html, encoding="utf-8")
             changed += 1
