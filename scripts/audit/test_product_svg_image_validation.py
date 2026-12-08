@@ -9,8 +9,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
+sys.path.insert(0, str(ROOT / "scripts" / "audit"))
 
 from build import valid_product_image  # noqa: E402
+from generate_product_thumbnails import is_vector_image  # noqa: E402
 
 MANIFEST = ROOT / "assets" / "data" / "catalogue-sku-audit-overrides-2026-12-05.json"
 REVIEWED_SKUS = {
@@ -91,6 +93,10 @@ MIXED_GALLERY_SKUS = {"SVKS000180", "SVKS000183"}
 
 
 def main() -> None:
+    assert is_vector_image(Path("1.svg"))
+    assert is_vector_image(Path("1.SVG"))
+    assert not is_vector_image(Path("1.webp"))
+
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     records = {item["id"]: item["fields"] for item in manifest["records"]}
     assert REVIEWED_SKUS.issubset(records), "Reviewed SVG product records are missing"
