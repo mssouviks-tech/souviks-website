@@ -7,6 +7,7 @@ This scanner tracks JSON string escapes and nested object braces instead.
 
 from __future__ import annotations
 
+import json
 import re
 
 
@@ -114,3 +115,28 @@ def find_product_page_data(source: str) -> ProductPageDataMatch | None:
         object_end=object_end,
         assignment_end=assignment_end,
     )
+
+
+def replace_product_page_data(
+    source: str,
+    data: dict,
+    *,
+    indent: int | None = None,
+) -> str:
+    """Replace the embedded JSON object using offsets from the current HTML.
+
+    Call this after any markup edits: previously returned match offsets become
+    invalid as soon as text before the product-data script changes length.
+    """
+    match = find_product_page_data(source)
+    if match is None:
+        raise ValueError("HTML has no valid SOUVIKS_PRODUCT_PAGE_DATA assignment")
+
+    options = {"ensure_ascii": False}
+    if indent is None:
+        options["separators"] = (",", ":")
+    else:
+        options["indent"] = indent
+
+    serialized = json.dumps(data, **options)
+    return source[:match.start(1)] + serialized + source[match.end(1):]
