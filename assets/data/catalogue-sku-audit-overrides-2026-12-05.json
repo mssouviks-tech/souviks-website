@@ -3895,10 +3895,8 @@
       "id": "tata-ace",
       "add_aliases": [
         "Tata Ace Gold",
-        "Tata Ace HT",
         "Tata Ace HT Diesel",
         "Tata Ace XL",
-        "Tata Ace Mega",
         "Tata Ace Zip",
         "Tata Ace CNG",
         "Tata Ace Gold CNG",
@@ -3997,16 +3995,6 @@
       ]
     },
     {
-      "id": "tata-207-pickup",
-      "slug": "tata-207-pickup",
-      "model": "Tata 207 Pickup",
-      "manufacturer_name": "Tata Motors",
-      "aliases": [
-        "Tata 207 DI",
-        "Tata 207"
-      ]
-    },
-    {
       "id": "tata-2518-e3",
       "slug": "tata-2518-e3",
       "model": "Tata 2518 E-III",
@@ -4083,7 +4071,9 @@
       "manufacturer_name": "Tata Motors",
       "vehicle_type": "Commercial Vehicle",
       "aliases": [
-        "Tata 207DI"
+        "Tata 207DI",
+        "Tata 207 Pickup",
+        "Tata 207"
       ]
     },
     {
