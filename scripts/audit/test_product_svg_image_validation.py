@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 sys.path.insert(0, str(ROOT / "scripts" / "audit"))
 
 from build import valid_product_image  # noqa: E402
+from critical_build import is_loadable_image  # noqa: E402
 from generate_product_thumbnails import is_vector_image  # noqa: E402
 
 MANIFEST = ROOT / "assets" / "data" / "catalogue-sku-audit-overrides-2026-12-05.json"
@@ -109,6 +110,7 @@ def main() -> None:
             assert filename.lower().endswith(".svg"), f"{product_id}: non-SVG gallery item {filename}"
             path = ROOT / "assets" / "images" / "products" / product_id / filename
             assert valid_product_image(path), f"{product_id}: invalid or unsafe SVG {filename}"
+            assert is_loadable_image(path), f"{product_id}: critical build rejects safe SVG {filename}"
             checked += 1
 
     for product_id in sorted(MIXED_GALLERY_SKUS):
@@ -118,6 +120,7 @@ def main() -> None:
             if filename.lower().endswith(".svg"):
                 path = ROOT / "assets" / "images" / "products" / product_id / filename
                 assert valid_product_image(path), f"{product_id}: invalid or unsafe SVG {filename}"
+                assert is_loadable_image(path), f"{product_id}: critical build rejects safe SVG {filename}"
                 checked += 1
 
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -128,6 +131,7 @@ def main() -> None:
             encoding="utf-8",
         )
         assert not valid_product_image(unsafe_script), "SVG scripts must be rejected"
+        assert not is_loadable_image(unsafe_script), "Critical build must reject SVG scripts"
 
         unsafe_reference = root / "unsafe-reference.svg"
         unsafe_reference.write_text(
@@ -135,10 +139,12 @@ def main() -> None:
             encoding="utf-8",
         )
         assert not valid_product_image(unsafe_reference), "External SVG references must be rejected"
+        assert not is_loadable_image(unsafe_reference), "Critical build must reject external SVG references"
 
         malformed = root / "malformed.svg"
         malformed.write_text("<svg><g></svg>", encoding="utf-8")
         assert not valid_product_image(malformed), "Malformed SVG must be rejected"
+        assert not is_loadable_image(malformed), "Critical build must reject malformed SVG"
 
     print(f"Product SVG image validation passed: {checked} safe gallery assets across {len(REVIEWED_SKUS)} SKUs.")
 
