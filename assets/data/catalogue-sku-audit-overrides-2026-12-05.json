@@ -3948,6 +3948,14 @@
         "3118",
         "Tata 3118 TC"
       ]
+    },
+    {
+      "id": "eicher-jumbo-2016",
+      "model": "Eicher Jumbo 20.16",
+      "add_aliases": [
+        "Eicher Jumbo 2016",
+        "Jumbo 20.16"
+      ]
     }
   ],
   "vehicle_entity_additions": [
@@ -4240,13 +4248,6 @@
       "vehicle_type": "Commercial Vehicle"
     },
     {
-      "id": "eicher-jumbo-20-16",
-      "slug": "eicher-jumbo-20-16",
-      "model": "Eicher Jumbo 20.16",
-      "manufacturer_name": "Eicher",
-      "vehicle_type": "Commercial Vehicle"
-    },
-    {
       "id": "tata-lpt-1613",
       "slug": "tata-lpt-1613",
       "model": "Tata LPT 1613",
@@ -4332,6 +4333,20 @@
         "Maruti Swift",
         "Swift"
       ]
+    },
+    {
+      "id": "eicher-20-15-h-bs-iii",
+      "slug": "eicher-20-15-h-bs-iii",
+      "model": "Eicher 20.15 H BS III",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "eicher-10-90",
+      "slug": "eicher-10-90",
+      "model": "Eicher 10.90",
+      "manufacturer_name": "Eicher",
+      "vehicle_type": "Commercial Vehicle"
     }
   ],
   "review_notes": {
