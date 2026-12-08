@@ -3954,6 +3954,26 @@
         "Eicher Jumbo 2016",
         "Jumbo 20.16"
       ]
+    },
+    {
+      "id": "tata-1510",
+      "add_aliases": [
+        "Tata LP 1510",
+        "Tata 1510 LP"
+      ]
+    },
+    {
+      "id": "tata-2515",
+      "add_aliases": [
+        "Tata 2515 HYWA"
+      ]
+    },
+    {
+      "id": "tata-909",
+      "add_aliases": [
+        "Tata LPT 909 BS IV",
+        "LPT 909 BS IV"
+      ]
     }
   ],
   "vehicle_entity_additions": [
@@ -4235,7 +4255,18 @@
       "slug": "tata-lpt-1613",
       "model": "Tata LPT 1613",
       "manufacturer_name": "Tata Motors",
-      "vehicle_type": "Commercial Vehicle"
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": [
+        "Tata 1613 Turbo",
+        "Tata SE 1613 BS-II",
+        "Tata SK 1613 BS-II",
+        "Tata SE 1613 BS-III",
+        "Tata SK 1613 BS-III",
+        "Tata SE 1613 BS IV",
+        "Tata SK 1613 BS IV",
+        "SE 1613TC",
+        "SK 1613TC"
+      ]
     },
     {
       "id": "eicher-legacy-bs-iii",
@@ -4330,6 +4361,121 @@
       "model": "Eicher 10.90",
       "manufacturer_name": "Eicher",
       "vehicle_type": "Commercial Vehicle"
+    },
+    {
+      "id": "tata-2516",
+      "slug": "tata-2516",
+      "model": "Tata 2516",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": []
+    },
+    {
+      "id": "ashok-leyland-lps-4018",
+      "slug": "ashok-leyland-lps-4018",
+      "model": "Ashok Leyland LPS 4018",
+      "manufacturer_name": "Ashok Leyland",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": [
+        "LPS 4018"
+      ]
+    },
+    {
+      "id": "ashok-leyland-lps-3516",
+      "slug": "ashok-leyland-lps-3516",
+      "model": "Ashok Leyland LPS 3516",
+      "manufacturer_name": "Ashok Leyland",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": [
+        "LPS 3516"
+      ]
+    },
+    {
+      "id": "ashok-leyland-1616",
+      "slug": "ashok-leyland-1616",
+      "model": "Ashok Leyland 1616",
+      "manufacturer_name": "Ashok Leyland",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": []
+    },
+    {
+      "id": "mahindra-bolero-marshall-maxitruck",
+      "slug": "mahindra-bolero-marshall-maxitruck",
+      "model": "Mahindra Bolero Marshall MaxiTruck",
+      "manufacturer_name": "Mahindra",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": [
+        "Mahindra Bolero Marshall Maxitruck"
+      ]
+    },
+    {
+      "id": "ashok-leyland-artik-3014",
+      "slug": "ashok-leyland-artik-3014",
+      "model": "Ashok Leyland Artik 3014",
+      "manufacturer_name": "Ashok Leyland",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": [
+        "Artik 3014"
+      ]
+    },
+    {
+      "id": "ashok-leyland-cheetah",
+      "slug": "ashok-leyland-cheetah",
+      "model": "Ashok Leyland Cheetah",
+      "manufacturer_name": "Ashok Leyland",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": [
+        "Cheetah"
+      ]
+    },
+    {
+      "id": "ashok-leyland-comet-1616h",
+      "slug": "ashok-leyland-comet-1616h",
+      "model": "Ashok Leyland Comet 1616H",
+      "manufacturer_name": "Ashok Leyland",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": [
+        "Comet 1616H"
+      ]
+    },
+    {
+      "id": "tata-lpt-810-ex2-bs-iv",
+      "slug": "tata-lpt-810-ex2-bs-iv",
+      "model": "Tata LPT 810 Ex2 BS IV",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": [
+        "LPT 810 Ex2 BS IV"
+      ]
+    },
+    {
+      "id": "tata-lpt-1516",
+      "slug": "tata-lpt-1516",
+      "model": "Tata LPT 1516",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": [
+        "1516 LPT"
+      ]
+    },
+    {
+      "id": "tata-2213",
+      "slug": "tata-2213",
+      "model": "Tata 2213",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": []
+    },
+    {
+      "id": "tata-lpk-2518",
+      "slug": "tata-lpk-2518",
+      "model": "Tata LPK 2518",
+      "manufacturer_name": "Tata Motors",
+      "vehicle_type": "Commercial Vehicle",
+      "aliases": [
+        "LPK 2518",
+        "Tata LPK 2518 Tippers"
+      ]
     }
   ],
   "review_notes": {
