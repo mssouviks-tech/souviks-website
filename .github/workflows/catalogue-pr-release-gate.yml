@@ -112,6 +112,7 @@ jobs:
               "scripts/catalogue/enrich_entities.py",
               "scripts/catalogue/generate_missing_brand_pages.py",
               "scripts/catalogue/sync_entity_directories.py",
+              "scripts/catalogue/sync_pdp_recommendation_cards.py",
               "scripts/catalogue/sync_entity_sitemaps.py",
               "scripts/catalogue/validate.py",
               "scripts/catalogue/navigation.py",
@@ -161,6 +162,7 @@ jobs:
           python3 scripts/audit/test_hsn_verification_worklist.py
           python3 scripts/catalogue/sync_checkout_pages.py
           python3 scripts/audit/generate_product_thumbnails.py
+          python3 scripts/catalogue/sync_pdp_recommendation_cards.py
           python3 scripts/catalogue/sync_navigation.py
           python3 scripts/catalogue/sync_product_cards.py
           python3 scripts/catalogue/enrich_entities.py
