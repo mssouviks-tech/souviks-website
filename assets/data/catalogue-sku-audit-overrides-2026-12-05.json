@@ -2876,14 +2876,16 @@
         "subcategory_id": "filter-head",
         "subcategory_name": "Filter Head",
         "subcategory": "Filter Head",
-        "description": "The Delphi-TVS 91 B3-136 twin fuel-filter head is the mounting and flow-routing assembly for a dual-filter diesel fuel circuit. It supports the two filter elements and directs fuel through the connected filtration stages. Match the mounting face, inlet and outlet ports, thread sizes, seals and engine configuration to the installed filter head.",
+        "description": "The Delphi-TVS 91 B3-136 twin fuel-filter head is the mounting and flow-routing assembly for a dual-filter diesel fuel circuit. It supports two filter elements and directs fuel through the connected filtration stages. Match the mounting face, inlet and outlet ports, thread sizes, seals and engine configuration to the installed filter head.",
         "applications": [
           "Twin Fuel-Filter Mounting Assembly",
           "Diesel Fuel Filtration Circuit",
-          "Canonical supplier/HSN records identify the brand as Delphi-TVS. The stock listing maps Tata LPT, Ashok Leyland 2516, Eicher Pro Series and Eicher 1110; confirm port layout, mounting face and seal specification before fitment."
+          "Canonical supplier/HSN records identify the brand as Delphi-TVS. The stock listing maps Tata LPT, Ashok Leyland 2516, Eicher Pro Series and Eicher 1110; confirm port layout, mounting face and seal specification before fitment.",
+          "Model-specific fitment is not independently verified for Delphi-TVS 91B3-136. The inherited stock links are withheld from the vehicle map pending an exact Delphi-TVS application schedule. Match the filter-head mounting face, inlet/outlet positions, thread sizes, seals and engine configuration before supply."
         ],
         "product_name": "91 B3-136 Twin Fuel Filter Head Assembly",
-        "name": "91 B3-136 Twin Fuel Filter Head Assembly"
+        "name": "91 B3-136 Twin Fuel Filter Head Assembly",
+        "vehicles": []
       }
     },
     {
@@ -3261,7 +3263,8 @@
         "applications": [
           "Clutch Transmission System",
           "15-inch Aluminium Fan-Type Clutch Plate",
-          "BGL catalogue describes the 15 IPL wider-pad version with a 1.5-inch spline and 5.4 mm friction button. The existing Souviks Ashok Leyland 2516 mapping remains provisional pending exact clutch-variant verification."
+          "BGL catalogue describes the 15 IPL wider-pad version with a 1.5-inch spline and 5.4 mm friction button. The existing Souviks Ashok Leyland 2516 mapping remains provisional pending exact clutch-variant verification.",
+          "BGL part description identifies a 15-inch aluminium fan-type clutch plate, 1.5-inch spline and 5.4 mm friction button. No independent model-specific application schedule has been confirmed; the inherited Ashok Leyland 2516 link is withheld pending engine, gearbox, cover-pattern and friction-button verification."
         ],
         "image": "1.svg",
         "gallery": [
@@ -3269,7 +3272,8 @@
           "2.svg",
           "3.svg",
           "4.svg"
-        ]
+        ],
+        "vehicles": []
       }
     },
     {
@@ -3279,7 +3283,8 @@
         "applications": [
           "Clutch Transmission System",
           "380 mm Fan-Type Clutch Plate",
-          "BGL catalogue specifies a 1.5-inch Leyland wider-pad button configuration. Current Souviks Tata LPT and Ashok Leyland 2516 tags are retained provisionally; confirm the exact engine, gearbox and clutch set before supply."
+          "BGL catalogue specifies a 1.5-inch Leyland wider-pad button configuration. Current Souviks Tata LPT and Ashok Leyland 2516 tags are retained provisionally; confirm the exact engine, gearbox and clutch set before supply.",
+          "BGL part description identifies a 380 mm Leyland wider-pad clutch plate with 1.5-inch spline. No independent model-specific application schedule has been confirmed; inherited Tata LPT / Ashok Leyland 2516 links are withheld pending clutch-set, engine and gearbox verification."
         ],
         "image": "1.svg",
         "gallery": [
@@ -3287,7 +3292,8 @@
           "2.svg",
           "3.svg",
           "4.svg"
-        ]
+        ],
+        "vehicles": []
       }
     },
     {
@@ -3297,7 +3303,8 @@
         "applications": [
           "Clutch Pressure-Plate Assembly",
           "380 mm Clutch Cover",
-          "The 380 mm diameter is established by the product description; the current Souviks Tata LPT mapping is provisional. Match cover bolt pattern, release mechanism and clutch disc before supply."
+          "The 380 mm diameter is established by the product description; the current Souviks Tata LPT mapping is provisional. Match cover bolt pattern, release mechanism and clutch disc before supply.",
+          "The BGL cover is specified as 380 mm. No independent vehicle application schedule or verified mounting-pattern cross-reference has been confirmed; the inherited Tata LPT link is withheld pending cover bolt-pattern and release-mechanism verification."
         ],
         "image": "1.svg",
         "gallery": [
@@ -3305,7 +3312,8 @@
           "2.svg",
           "3.svg",
           "4.svg"
-        ]
+        ],
+        "vehicles": []
       }
     },
     {
@@ -3352,19 +3360,19 @@
       "id": "SVKS000235",
       "fields": {
         "vehicles": [
-          "Eicher Legacy BS III",
-          "Eicher Pro 3012 TCI BS IV",
-          "Eicher Pro 2110 XPT BS VI",
-          "Eicher Skyline Pro 3010L BS VI",
-          "Eicher Pro 3019 BS VI",
-          "Eicher 2112M Skyline BS VI",
-          "Eicher Jumbo 20.16"
+          "Eicher Jumbo 20.16",
+          "Eicher 20.15 H BS III",
+          "Eicher Pro 3013",
+          "Eicher 10.90",
+          "Eicher Pro 3015 TCI BS IV",
+          "Eicher Pro 3012 TCI BS IV"
         ],
-        "description": "The Bosch primary spin-on diesel fuel filter captures particulate contamination in the fuel supply before it reaches precision injection components. Bosch cross-reference catalogues identify base reference F 002 H24 918 as a primary spin-on fuel filter. The Souviks stock reference is retained exactly as recorded; compare the full H24 marking on the filter or carton before ordering.",
+        "description": "The Bosch primary spin-on diesel fuel filter captures particulate contamination in the fuel supply before it reaches precision injection components. Bosch identifies base reference F 002 H24 918 / OE ID320704 for the six Eicher applications listed in its Commercial Vehicle Filters catalogue. The stored Souviks suffix 4AR-8F8 is retained exactly as recorded; compare the complete filter/carton marking and filter-head interface before ordering.",
         "applications": [
           "Primary Diesel Fuel Filtration",
           "Spin-On Fuel Filter",
-          "Bosch base reference F 002 H24 918 is listed as a primary spin-on filter. The stored stock code F-002-918-4AR-8F8 is not rewritten; match the complete label, engine version and filter-head specification before supply."
+          "Bosch base reference F 002 H24 918 is listed as a primary spin-on filter. The stored stock code F-002-918-4AR-8F8 is not rewritten; match the complete label, engine version and filter-head specification before supply.",
+          "Vehicle fitment evidence (Bosch Commercial Vehicle Filters catalogue, Eicher application table, printed page 18; exact filter F 002 H24 918 / OE reference ID320704): Eicher Jumbo 20.16, Eicher 20.15 H BS III, Eicher Pro 3013, Eicher 10.90, Eicher Pro 3015 TCI BS IV and Eicher Pro 3012 TCI BS IV. The stored Souviks suffix 4AR-8F8 is retained as recorded; verify the complete physical filter/carton marking and filter-head interface before dispatch."
         ],
         "slug": "f-002-918-4ar-8f8-primary-fuel-filter",
         "product_name": "Primary Fuel Filter - Spin-On",
@@ -3603,7 +3611,8 @@
         "applications": [
           "Clutch Release System",
           "Push-Type Clutch Cover Operation",
-          "Current Souviks mapping: Tata LPT and Ashok Leyland 2516. Verify the exact clutch cover and release mechanism before supply."
+          "Current Souviks mapping: Tata LPT and Ashok Leyland 2516. Verify the exact clutch cover and release mechanism before supply.",
+          "The MSL withdrawal plate is described as push type. No independent model-specific application schedule has been confirmed; inherited Tata LPT / Ashok Leyland 2516 links are withheld pending physical plate profile, release mechanism and clutch-cover verification."
         ],
         "image": "1.svg",
         "gallery": [
@@ -3611,7 +3620,8 @@
           "2.svg",
           "3.svg",
           "4.svg"
-        ]
+        ],
+        "vehicles": []
       }
     },
     {
@@ -3624,7 +3634,8 @@
         "applications": [
           "Clutch Release System",
           "GB-75 Clutch Release Mechanism",
-          "Listed dimension: 6 mm. Current Souviks mapping: Tata LPT; verify the installed GB-75 gearbox and matching cover before supply."
+          "Listed dimension: 6 mm. Current Souviks mapping: Tata LPT; verify the installed GB-75 gearbox and matching cover before supply.",
+          "The MSL withdrawal plate is described for GB-75 with a 6 mm specification. No independent model-specific vehicle schedule has been confirmed; the inherited Tata LPT link is withheld pending gearbox identity, plate thickness and matching cover verification."
         ],
         "image": "1.svg",
         "gallery": [
@@ -3632,7 +3643,8 @@
           "2.svg",
           "3.svg",
           "4.svg"
-        ]
+        ],
+        "vehicles": []
       }
     },
     {
@@ -3645,7 +3657,8 @@
         "applications": [
           "Front Disc Brake System",
           "Brake Caliper Pad Replacement",
-          "Current Souviks fitment mapping: Tata Ace, Tata Magic and Tata Intra. Match the caliper, pad outline and axle variant before ordering."
+          "Current Souviks fitment mapping: Tata Ace, Tata Magic and Tata Intra. Match the caliper, pad outline and axle variant before ordering.",
+          "Compo CDP 245 is a front disc-brake pad. Tata Ace, Tata Magic and Tata Intra remain candidate cross-references from the current Souviks stock mapping, not independently verified Compo/Advics applications; no vehicle fitment is published until the exact caliper and pad outline are confirmed."
         ],
         "image": "1.svg",
         "gallery": [
@@ -3653,7 +3666,8 @@
           "2.svg",
           "3.svg",
           "4.svg"
-        ]
+        ],
+        "vehicles": []
       }
     },
     {
@@ -3663,7 +3677,8 @@
         "applications": [
           "Clutch Transmission System",
           "395 mm NaviStar Clutch Plate",
-          "Current Souviks mapping: Tata Prima and Tata LPT. Confirm spline profile, flywheel and cover compatibility for the exact vehicle variant."
+          "Current Souviks mapping: Tata Prima and Tata LPT. Confirm spline profile, flywheel and cover compatibility for the exact vehicle variant.",
+          "BGL 380CN is described as a 395 mm NaviStar clutch plate. Tata Prima and Tata LPT remain candidate cross-references from the current Souviks stock mapping, not confirmed BGL applications; no vehicle fitment is published until spline profile, flywheel and cover compatibility are verified."
         ],
         "image": "1.svg",
         "gallery": [
@@ -3671,7 +3686,8 @@
           "2.svg",
           "3.svg",
           "4.svg"
-        ]
+        ],
+        "vehicles": []
       }
     },
     {
