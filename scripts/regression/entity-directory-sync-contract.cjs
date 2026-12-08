@@ -105,7 +105,13 @@ const cardNumber = (card, className) => {
 const catalogue = readJson("assets/data/catalogue-index.json");
 const brands = active(readJson("assets/data/brands.json"));
 const categories = active(readJson("assets/data/categories.json"));
-const vehicles = directoryVehicles(readJson("assets/data/vehicles.json"));
+const vehicleMaster = active(readJson("assets/data/vehicles.json"));
+const vehicles = directoryVehicles(vehicleMaster);
+const universalVehicle = vehicleMaster.find(vehicle => vehicle.id === "universal");
+assert.ok(universalVehicle, "Universal compatibility application must exist for the Every Vehicle card");
+assert.equal(universalVehicle.entity_type, "compatibility_application", "Universal must remain a compatibility application");
+assert.equal(universalVehicle.indexable, false, "Universal must remain non-indexable");
+assert.ok(!vehicles.some(vehicle => vehicle.id === "universal"), "Universal must not appear among indexable vehicle-model cards");
 const products = catalogue.filter(row => row && row.id && row.active !== false);
 const productCount = products.length;
 const categoryCount = categories.length;
@@ -175,11 +181,9 @@ for (const language of ["en", "hi", "bn"]) {
     assert.equal(heroValue(vehicleHtml, "brands.svg"), brandCount, language + " vehicle-page brand counter");
     const vehicleCards = cardBlocks(vehicleHtml, "vehicle-card", "article");
     assert.equal(vehicleCards.length, vehicleCount + 1, language + " vehicle card count including Every Vehicle");
-    const universal = vehicles.find(vehicle => vehicle.id === "universal");
-    assert.ok(universal, language + " Universal vehicle entry");
     const everyVehicleCard = vehicleCards.find(card => card.includes("vehicle-card--every"));
-    assert.ok(everyVehicleCard && everyVehicleCard.includes("/" + language + "/vehicles/" + universal.slug), language + " Every Vehicle card");
-    assert.equal(cardNumber(everyVehicleCard, "vehicle-count"), Number(universal.product_count || (universal.products || []).length), language + " Every Vehicle product count");
+    assert.ok(everyVehicleCard && everyVehicleCard.includes("/" + language + "/vehicles/" + universalVehicle.slug), language + " Every Vehicle card");
+    assert.equal(cardNumber(everyVehicleCard, "vehicle-count"), Number(universalVehicle.product_count || (universalVehicle.products || []).length), language + " Every Vehicle product count");
     for (const vehicle of vehicles) {
         const vehicleName = vehicle.model || vehicle.name;
         const card = cards(vehicleHtml, "vehicle-card", "article", "/" + language + "/vehicles/" + vehicle.slug);
