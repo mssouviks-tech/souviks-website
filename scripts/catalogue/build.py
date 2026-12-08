@@ -2086,6 +2086,30 @@ def reconcile_catalogue_projections():
 
     def materialize_missing_product_pages(lang, product_dir):
         """Re-create PDPs for products that became active after receiving valid images."""
+        # Repair canonical product URLs whose old static shell has no usable
+        # embedded product record. Leaving such a file in place prevents the
+        # missing-page generator from recreating it, and the strict validator
+        # will correctly reject it later. Restrict cleanup to expected active
+        # slugs so unrelated legacy/orphan pages are handled by the normal
+        # synchronization loop below.
+        for candidate in sorted(product_dir.glob("*.html")):
+            if candidate.stem not in expected_slugs:
+                continue
+            candidate_html = candidate.read_text(encoding="utf-8", errors="ignore")
+            match = find_product_page_data(candidate_html)
+            if match:
+                try:
+                    json.loads(match.group(1))
+                    continue
+                except json.JSONDecodeError:
+                    pass
+            candidate.unlink()
+            changed.add(str(candidate))
+            print(
+                f"Removed malformed active {lang} PDP shell for regeneration: "
+                f"{candidate.name}"
+            )
+
         current_slugs = {path.stem for path in product_dir.glob("*.html")}
         # A product may already have a valid page under its former slug.
         # Do not materialize a second page for the same product ID before the
