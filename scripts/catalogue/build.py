@@ -4744,6 +4744,11 @@ def main() -> None:
     sync_organization_schema()
     runpy.run_path(str(ROOT / "scripts/catalogue/normalize_page_config.py"), run_name="__main__")
     runpy.run_path(str(ROOT / "scripts/catalogue/sync_rfq_module.py"), run_name="__main__")
+    # Reconcile PDPs after the HTML synchronizers have finished. The initial
+    # reconciliation materializes missing pages before those passes run; this
+    # final pass closes that repair window so a damaged active PDP shell is
+    # regenerated from catalogue data before the strict page validator executes.
+    reconcile_catalogue_projections()
     runpy.run_path(str(ROOT / "scripts/catalogue/validate.py"), run_name="__main__")
 
 
