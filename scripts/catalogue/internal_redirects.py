@@ -49,7 +49,7 @@ def compile_exact_redirect_rewriter(
     pattern = re.compile(
         r"(?<![A-Za-z0-9._~%/-])(?P<reference>"
         + prefix_pattern
-        + r"/[^\\s\"'<>?#]+)(?P<suffix>[?#][^\\s\"'<>]*)?"
+        + r"/[^\s\"'<>?#]+)(?P<suffix>[?#][^\s\"'<>]*)?"
     )
 
     def rewrite(value: str) -> str:
