@@ -21,6 +21,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 from application_display import public_applications
+from build import valid_product_image
 BASE = "https://www.souviks.co.in"
 LANGUAGES = ("en", "bn", "hi")
 ENTITY_KINDS = {
@@ -214,6 +215,10 @@ def is_loadable_image(path: Path) -> bool:
         return False
 
     suffix = path.suffix.casefold()
+    if suffix == ".svg":
+        # Use the catalogue builder's XML and active-content checks so SVG
+        # galleries are accepted without weakening script/reference safety.
+        return valid_product_image(path)
     if suffix == ".webp":
         return len(header) >= 12 and header[:4] == b"RIFF" and header[8:12] == b"WEBP"
     if suffix == ".png":
