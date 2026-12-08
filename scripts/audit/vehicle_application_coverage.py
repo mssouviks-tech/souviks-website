@@ -121,6 +121,7 @@ def main() -> int:
             vehicle.get("slug"),
             vehicle.get("model"),
             vehicle.get("name"),
+            *(vehicle.get("aliases") or []),
         ):
             key = normalize_vehicle_label(alias)
             if key:
