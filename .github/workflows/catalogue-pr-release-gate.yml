@@ -144,9 +144,6 @@ jobs:
           print("Python syntax OK")
           PY
 
-      - name: Generate catalogue-wide vehicle application coverage audit
-        run: python3 scripts/audit/vehicle_application_coverage.py --out-dir artifacts/vehicle-application-audit
-
       - name: Build and validate candidate
         shell: bash
         run: |
@@ -169,6 +166,7 @@ jobs:
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/generate_missing_brand_pages.py
           python3 scripts/catalogue/sync_entity_directories.py
+          python3 scripts/audit/vehicle_application_coverage.py --out-dir artifacts/vehicle-application-audit
           python3 scripts/catalogue/build_browse_index.py
           python3 scripts/audit/test_catalogue_browse_index.py
           python3 scripts/catalogue/normalize_page_config.py
