@@ -4731,23 +4731,51 @@ def sync_catalogue_summary_counts() -> None:
     )
 
 def main() -> None:
+    # Temporary checkpoint for the PDP identified by the latest release gate.
+    # This pinpoints which transformation drops the embedded data assignment.
+    debug_pdp = ROOT / "en/products/ai-425-combination-switch-tata-1109.html"
+
+    def checkpoint(stage: str) -> None:
+        if not debug_pdp.is_file():
+            print(f"[PDP checkpoint] {stage}: target page missing")
+            return
+        page = debug_pdp.read_text(encoding="utf-8", errors="ignore")
+        marker_present = "SOUVIKS_PRODUCT_PAGE_DATA" in page
+        data_match = find_product_page_data(page)
+        print(
+            f"[PDP checkpoint] {stage}: bytes={len(page)} "
+            f"marker={marker_present} parsed_assignment={data_match is not None}"
+        )
+        if not marker_present or data_match is None:
+            raise SystemExit(f"PDP data was lost after build stage: {stage}")
+
     sync_product_listing_meta_descriptions()
+    checkpoint("sync_product_listing_meta_descriptions")
     reconcile_catalogue_projections()
+    checkpoint("initial reconcile_catalogue_projections")
     sync_active_catalogue_counts()
+    checkpoint("sync_active_catalogue_counts")
     sync_catalogue_summary_counts()
+    checkpoint("sync_catalogue_summary_counts")
     sync_static_product_images()
+    checkpoint("sync_static_product_images")
     sync_static_product_taxonomy_and_recommendations()
+    checkpoint("sync_static_product_taxonomy_and_recommendations")
     normalize_blank_part_numbers()
+    checkpoint("normalize_blank_part_numbers")
     sync_product_seo_and_schema()
+    checkpoint("sync_product_seo_and_schema")
     normalize_internal_redirect_links()
+    checkpoint("normalize_internal_redirect_links")
     sync_organization_schema()
+    checkpoint("sync_organization_schema")
     runpy.run_path(str(ROOT / "scripts/catalogue/normalize_page_config.py"), run_name="__main__")
+    checkpoint("normalize_page_config")
     runpy.run_path(str(ROOT / "scripts/catalogue/sync_rfq_module.py"), run_name="__main__")
-    # Reconcile PDPs after the HTML synchronizers have finished. The initial
-    # reconciliation materializes missing pages before those passes run; this
-    # final pass closes that repair window so a damaged active PDP shell is
-    # regenerated from catalogue data before the strict page validator executes.
+    checkpoint("sync_rfq_module")
+    # Reconcile PDPs after the HTML synchronizers have finished.
     reconcile_catalogue_projections()
+    checkpoint("final reconcile_catalogue_projections")
     runpy.run_path(str(ROOT / "scripts/catalogue/validate.py"), run_name="__main__")
 
 
