@@ -1,0 +1,62 @@
+#!/usr/bin/env node
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const read = path => readFileSync(path, "utf8");
+const edge = read("supabase/functions/global-sourcing-media/index.ts");
+const migration = read("supabase/migrations/20261209112541_global_sourcing_media_bucket.sql");
+const client = read("assets/js/bundles/global-sourcing.js");
+const css = read("assets/css/bundles/global-sourcing.css");
+const headers = read("_headers");
+const config = read("supabase/config.toml");
+const workflow = read(".github/workflows/catalogue-pr-release-gate.yml");
+
+for (const language of ["en", "hi", "bn"]) {
+  const html = read(language + "/global-sourcing.html");
+  assert.match(html, /id="sourceMediaFiles"/, language + " media file input missing");
+  assert.match(html, /multiple aria-describedby="sourceMediaHelp"/, language + " multiple upload control missing");
+  assert.match(html, /id="sourceMediaPreview"/, language + " media preview area missing");
+  assert.match(html, /id="sourceMediaProgress"/, language + " upload progress missing");
+  assert.match(html, /tus-js-client@4\.3\.1\/dist\/tus\.min\.js/, language + " pinned TUS browser client missing");
+  assert.ok(
+    html.indexOf("tus-js-client@4.3.1") < html.indexOf("global-sourcing.js"),
+    language + " TUS client must load before the sourcing form script",
+  );
+}
+
+assert.match(migration, /'global-sourcing-media'/);
+assert.match(migration, /public,\s*file_size_limit,\s*allowed_mime_types/);
+assert.match(migration, /false,\s*20971520/);
+assert.match(migration, /'image\/heic'/);
+assert.match(migration, /'video\/mp4'/);
+
+assert.match(edge, /function allowedOrigin/);
+assert.match(edge, /global-sourcing-media\|ip\|/);
+assert.match(edge, /MAX_FILES = 5/);
+assert.match(edge, /MAX_FILE_BYTES = 20 \* 1024 \* 1024/);
+assert.match(edge, /MAX_TOTAL_BYTES = 50 \* 1024 \* 1024/);
+assert.match(edge, /object\/upload\/sign/);
+assert.match(edge, /object\/sign/);
+assert.match(edge, /expiresIn: DOWNLOAD_TTL_SECONDS/);
+assert.match(edge, /delete_uploads/);
+assert.doesNotMatch(edge, /public:\s*true/);
+
+assert.match(client, /create_upload/);
+assert.match(client, /create_download_links/);
+assert.match(client, /delete_uploads/);
+assert.match(client, /x-signature/);
+assert.match(client, /storage\.supabase\.co\/storage\/v1\/upload\/resumable/);
+assert.match(client, /new window\.tus\.Upload/);
+assert.match(client, /MAX_FILES = 5/);
+assert.match(client, /MAX_FILE_BYTES = 20 \* 1024 \* 1024/);
+assert.match(client, /MAX_TOTAL_BYTES = 50 \* 1024 \* 1024/);
+assert.match(client, /private links/);
+assert.match(css, /global-sourcing-media-preview/);
+
+assert.match(headers, /media-src 'self' blob:/);
+assert.match(headers, /https:\/\/kjxrfmujzdxatpgegqcs\.storage\.supabase\.co/);
+assert.match(config, /\[functions\.global-sourcing-media\][\s\S]*?verify_jwt = false/);
+assert.match(workflow, /supabase\/functions\/global-sourcing-media\/index\.ts/);
+assert.match(workflow, /scripts\/regression\/global-sourcing-media-contract\.cjs/);
+
+console.log("Global Sourcing media contract passed: localized picker, private bucket, signed resumable uploads, expiry links and CSP.");
