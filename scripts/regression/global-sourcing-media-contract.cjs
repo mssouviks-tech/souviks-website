@@ -17,6 +17,16 @@ for (const language of ["en", "hi", "bn"]) {
   assert.match(html, /multiple aria-describedby="sourceMediaHelp"/, language + " multiple upload control missing");
   assert.match(html, /id="sourceMediaPreview"/, language + " media preview area missing");
   assert.match(html, /id="sourceMediaProgress"/, language + " upload progress missing");
+
+  assert.match(html, /application\\/pdf/, language + " PDF attachment missing");
+  assert.match(html, /application\\/vnd\\.openxmlformats-officedocument\\.spreadsheetml\\.sheet/, language + " XLSX attachment missing");
+  assert.match(html, /id="sourceVehicleMake"/, language + " structured vehicle make missing");
+  assert.match(html, /id="sourceVehicleChassis"/, language + " optional VIN field missing");
+  assert.match(html, /id="globalSourcingSuccess"/, language + " submission confirmation missing");
+  assert.match(html, /global-sourcing-capability-grid/, language + " capability cards missing");
+  assert.match(html, /global-sourcing-cost-grid/, language + " landed-cost section missing");
+  assert.match(html, /global-sourcing-assurance-grid/, language + " sourcing assurance section missing");
+
   assert.match(html, /tus-js-client@4\.3\.1\/dist\/tus\.min\.js/, language + " pinned TUS browser client missing");
   assert.ok(
     html.indexOf("tus-js-client@4.3.1") < html.indexOf("global-sourcing.js"),
@@ -60,4 +70,15 @@ assert.match(config, /\[functions\.global-sourcing-media\][\s\S]*?verify_jwt = f
 assert.match(workflow, /supabase\/functions\/global-sourcing-media\/index\.ts/);
 assert.match(workflow, /scripts\/regression\/global-sourcing-media-contract\.cjs/);
 
-console.log("Global Sourcing media contract passed: localized picker, private bucket, signed resumable uploads, expiry links and CSP.");
+
+assert.match(edge, /"application\\/pdf": \\["pdf"\\]/);
+assert.match(edge, /"text\\/csv": \\["csv"\\]/);
+assert.match(edge, /"application\\/vnd\\.ms-excel": \\["xls", "csv"\\]/);
+assert.match(edge, /"application\\/vnd\\.openxmlformats-officedocument\\.spreadsheetml\\.sheet": \\["xlsx"\\]/);
+assert.match(client, /pdf: "application\\/pdf"/);
+assert.match(client, /csv: "text\\/csv"/);
+assert.match(client, /xlsx: "application\\/vnd\\.openxmlformats-officedocument\\.spreadsheetml\\.sheet"/);
+assert.match(client, /globalSourcingSuccess/);
+assert.match(client, /sourceVehicleMake/);
+
+console.log("Global Sourcing contract passed: multilingual content, private document/media uploads, fitment and confirmation.");
