@@ -41,6 +41,15 @@ assert.match(migration, /false,\s*20971520/);
 assert.match(migration, /'image\/heic'/);
 assert.match(migration, /'video\/mp4'/);
 
+assert.ok(documentMigration.includes("'application/pdf'"));
+assert.ok(documentMigration.includes("'text/csv'"));
+assert.ok(documentMigration.includes("'application/vnd.ms-excel'"));
+assert.ok(documentMigration.includes("'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'"));
+assert.ok(documentMigration.includes("public = false"));
+assert.ok(documentMigration.includes("file_size_limit = 20971520"));
+assert.match(css, /global-sourcing-icon-svg/);
+assert.match(client, /global-sourcing-media-document/);
+
 assert.match(edge, /function allowedOrigin/);
 assert.match(edge, /global-sourcing-media\|ip\|/);
 assert.match(edge, /MAX_FILES = 5/);
