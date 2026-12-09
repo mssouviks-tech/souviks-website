@@ -12,6 +12,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const mediaStatus = document.getElementById("sourceMediaStatus");
   const mediaProgress = document.getElementById("sourceMediaProgress");
   const mediaProgressLabel = document.getElementById("sourceMediaProgressLabel");
+  const successPanel = document.getElementById("globalSourcingSuccess");
+  const successReference = document.getElementById("globalSourcingSuccessReference");
+  const successDetails = document.getElementById("globalSourcingSuccessDetails");
+  const newEnquiryButton = document.getElementById("globalSourcingNewEnquiry");
 
   const MAX_FILES = 5;
   const MAX_FILE_BYTES = 20 * 1024 * 1024;
@@ -32,14 +36,18 @@ document.addEventListener("DOMContentLoaded", () => {
     mp4: "video/mp4",
     mov: "video/quicktime",
     webm: "video/webm",
-    "3gp": "video/3gpp"
+    "3gp": "video/3gpp",
+    pdf: "application/pdf",
+    csv: "text/csv",
+    xls: "application/vnd.ms-excel",
+    xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
   };
   const COPY = {
     en: {
       tooMany: "You can attach up to 5 files.",
       tooLarge: "Each file must be 20 MB or smaller.",
       totalLarge: "The total attachment size must be 50 MB or smaller.",
-      unsupported: "Unsupported file. Choose an image or video in one of the listed formats.",
+      unsupported: "Unsupported file. Choose a supported image, video, PDF or spreadsheet.",
       selected: count => count + " file(s) selected.",
       uploading: (index, total, name) => "Uploading " + index + " of " + total + ": " + name,
       uploadDone: count => count + " file(s) uploaded securely. Sending your enquiry…",
@@ -52,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tooMany: "आप अधिकतम 5 फ़ाइलें जोड़ सकते हैं।",
       tooLarge: "हर फ़ाइल 20 MB या उससे कम होनी चाहिए।",
       totalLarge: "सभी संलग्न फ़ाइलों का कुल आकार 50 MB या उससे कम होना चाहिए।",
-      unsupported: "यह फ़ाइल समर्थित नहीं है। सूचीबद्ध प्रारूपों में फोटो या वीडियो चुनें।",
+      unsupported: "यह फ़ाइल समर्थित नहीं है। समर्थित फोटो, वीडियो, PDF या स्प्रेडशीट चुनें।",
       selected: count => count + " फ़ाइल(ें) चुनी गईं।",
       uploading: (index, total, name) => total + " में से " + index + " अपलोड हो रही है: " + name,
       uploadDone: count => count + " फ़ाइल(ें) सुरक्षित रूप से अपलोड हो गईं। पूछताछ भेजी जा रही है…",
@@ -65,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tooMany: "সর্বোচ্চ ৫টি ফাইল যোগ করতে পারবেন।",
       tooLarge: "প্রতিটি ফাইল ২০ MB বা তার কম হতে হবে।",
       totalLarge: "সব সংযুক্ত ফাইলের মোট আকার ৫০ MB বা তার কম হতে হবে।",
-      unsupported: "এই ফাইলটি সমর্থিত নয়। তালিকাভুক্ত ফরম্যাটে ছবি বা ভিডিও বেছে নিন।",
+      unsupported: "এই ফাইলটি সমর্থিত নয়। সমর্থিত ছবি, ভিডিও, PDF বা স্প্রেডশিট বেছে নিন।",
       selected: count => count + "টি ফাইল নির্বাচিত হয়েছে।",
       uploading: (index, total, name) => total + "টির মধ্যে " + index + " নম্বর আপলোড হচ্ছে: " + name,
       uploadDone: count => count + "টি ফাইল নিরাপদে আপলোড হয়েছে। অনুসন্ধান পাঠানো হচ্ছে…",
@@ -181,12 +189,18 @@ document.addEventListener("DOMContentLoaded", () => {
         video.preload = "metadata";
         video.setAttribute("aria-label", item.file.name);
         card.appendChild(video);
-      } else {
+      } else if (item.mime.startsWith("image/")) {
         const image = document.createElement("img");
         image.className = "global-sourcing-media-thumb";
         image.src = item.previewUrl;
         image.alt = item.file.name;
         card.appendChild(image);
+      } else {
+        const fileIcon = document.createElement("div");
+        fileIcon.className = "global-sourcing-media-file-icon global-sourcing-media-document";
+        fileIcon.setAttribute("aria-hidden", "true");
+        fileIcon.textContent = String(item.file.name).split(".").pop().toUpperCase();
+        card.appendChild(fileIcon);
       }
 
       const details = document.createElement("div");
@@ -196,7 +210,8 @@ document.addEventListener("DOMContentLoaded", () => {
       name.textContent = item.file.name;
       const meta = document.createElement("span");
       meta.className = "global-sourcing-media-meta";
-      meta.textContent = (item.mime.startsWith("video/") ? "VIDEO · " : "IMAGE · ") + formatBytes(item.file.size);
+      const kind = item.mime.startsWith("video/") ? "VIDEO" : item.mime.startsWith("image/") ? "IMAGE" : "DOCUMENT";
+      meta.textContent = kind + " · " + formatBytes(item.file.size);
       details.append(name, meta);
 
       const remove = document.createElement("button");
@@ -405,6 +420,41 @@ document.addEventListener("DOMContentLoaded", () => {
     hideProgress();
   }
 
+  function showSubmissionSuccess(reference, summary) {
+    if (!successPanel || !successReference || !successDetails) return;
+    successReference.textContent = reference;
+    successDetails.replaceChildren();
+    const rows = [
+      ["Requirement", summary.product],
+      ["Quantity", summary.quantity],
+      ["Delivery destination", summary.destination],
+      ["Vehicle / fitment", summary.vehicle],
+      ["Part reference", summary.partReference],
+      ["Preferred brand", summary.preferredBrand],
+      ["Attachments", summary.attachments.join(", ") || "None"]
+    ].filter(([, fieldValue]) => fieldValue && fieldValue !== "Not specified");
+    rows.forEach(([label, fieldValue]) => {
+      const item = document.createElement("li");
+      const strong = document.createElement("strong");
+      strong.textContent = label + ": ";
+      const detail = document.createElement("span");
+      detail.textContent = fieldValue;
+      item.append(strong, detail);
+      successDetails.appendChild(item);
+    });
+    successPanel.hidden = false;
+    successPanel.focus({ preventScroll: true });
+    successPanel.scrollIntoView({
+      behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? "auto" : "smooth",
+      block: "center"
+    });
+  }
+
+  newEnquiryButton?.addEventListener("click", () => {
+    if (successPanel) successPanel.hidden = true;
+    document.getElementById("sourceName")?.focus();
+  });
+
   const submitButtonDefaultText = submit?.textContent.trim() || "Submit Sourcing Enquiry";
 
   form.addEventListener("submit", async event => {
@@ -418,7 +468,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const destination = value("sourceDestination");
     const timeframe = value("sourceTimeframe");
     const reference = value("sourceReference");
-    const vehicle = value("sourceVehicle");
+    const preferredBrand = value("sourcePreferredBrand");
+    const fitment = {
+      make: value("sourceVehicleMake"),
+      model: value("sourceVehicleModel"),
+      year: value("sourceVehicleYear"),
+      engine: value("sourceVehicleEngine"),
+      application: value("sourceVehicleApplication"),
+      chassis: value("sourceVehicleChassis")
+    };
+    const fitmentLines = [
+      ["Make", fitment.make],
+      ["Model", fitment.model],
+      ["Model year", fitment.year],
+      ["Engine / capacity", fitment.engine],
+      ["Application / system", fitment.application],
+      ["Chassis / VIN", fitment.chassis]
+    ].filter(([, fieldValue]) => fieldValue).map(([label, fieldValue]) => label + ": " + fieldValue);
+    const vehicle = fitmentLines.length ? fitmentLines.join(" | ") : "Not specified";
     const leadId = enquiryId || "SRC-" + Date.now();
     enquiryId = leadId;
 
@@ -430,6 +497,8 @@ document.addEventListener("DOMContentLoaded", () => {
       "Delivery city / PIN: " + destination,
       "Vehicle / application: " + (vehicle || "Not specified"),
       "Manufacturer / part reference: " + (reference || "Not specified"),
+      "Preferred brand / manufacturer: " + (preferredBrand || "Not specified"),
+      "Vehicle and fitment details: " + vehicle,
       "Purchase timeframe: " + (timeframe || "Not specified")
     ].join("\n");
 
@@ -477,8 +546,18 @@ document.addEventListener("DOMContentLoaded", () => {
         window.SouviksErrors?.log?.("[Souviks Global Sourcing] Lead analytics failed:", analyticsError, "warn");
       }
 
+      const submittedSummary = {
+        product,
+        quantity,
+        destination,
+        vehicle,
+        partReference: reference,
+        preferredBrand,
+        attachments: mediaLinks.map(file => file.name)
+      };
       form.reset();
       clearLocalMedia();
+      showSubmissionSuccess(payload.lead_id, submittedSummary);
 
       const success = lang === "hi"
         ? "सोर्सिंग पूछताछ भेज दी गई। रेफरेंस: "
