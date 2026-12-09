@@ -176,6 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
         video.className = "global-sourcing-media-thumb";
         video.src = item.previewUrl;
         video.muted = true;
+        video.controls = true;
         video.playsInline = true;
         video.preload = "metadata";
         video.setAttribute("aria-label", item.file.name);
