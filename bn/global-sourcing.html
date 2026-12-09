@@ -883,10 +883,18 @@ Reusable Head Component
 <div class="form-group"><label for="sourceTimeframe">কেনার সম্ভাব্য সময়</label><select id="sourceTimeframe" name="timeframe"><option value="" selected>সময় নির্বাচন করুন</option><option value="পাওয়া গেলেই">পাওয়া গেলেই</option><option value="২–৪ সপ্তাহের মধ্যে">২–৪ সপ্তাহের মধ্যে</option><option value="১–৩ মাসের মধ্যে">১–৩ মাসের মধ্যে</option><option value="পরিকল্পনা / দাম যাচাই">পরিকল্পনা / দাম যাচাই</option></select></div>
 </div>
 <div class="form-group"><label for="sourceProduct">পণ্য / চাহিদা *</label><textarea id="sourceProduct" name="requirement" rows="5" placeholder="যন্ত্রাংশ, প্রয়োজনীয় স্পেসিফিকেশন, ব্র্যান্ড বা OEM রেফারেন্স এবং গুরুত্বপূর্ণ প্রযুক্তিগত তথ্য লিখুন।" required></textarea></div>
+<div class="global-sourcing-media-group">
+<div class="form-group"><label for="sourceMediaFiles">পণ্যের ছবি বা ভিডিও (ঐচ্ছিক)</label><input id="sourceMediaFiles" name="media" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,video/mp4,video/quicktime,video/webm,video/3gpp" multiple aria-describedby="sourceMediaHelp"></div>
+<p id="sourceMediaHelp" class="global-sourcing-media-help">সর্বোচ্চ ৫টি ছবি বা ভিডিও যোগ করুন। প্রতিটি ফাইল সর্বোচ্চ ২০ MB এবং মোট ৫০ MB। JPG, PNG, WEBP, GIF, AVIF, HEIC, MP4, MOV ও WEBM সমর্থিত। মোবাইলে গ্যালারি বা ক্যামেরা বেছে নিন।</p>
+<div id="sourceMediaPreview" class="global-sourcing-media-preview" aria-live="polite"></div>
+<div id="sourceMediaStatus" class="global-sourcing-media-status" role="status" aria-live="polite"></div>
+<progress id="sourceMediaProgress" class="global-sourcing-media-progress" max="100" value="0" hidden></progress>
+<p id="sourceMediaProgressLabel" class="global-sourcing-media-progress-label" aria-live="polite"></p>
+</div>
 <button type="submit" class="btn btn-primary global-sourcing-submit">সোর্সিং অনুসন্ধান পাঠান</button>
 <div id="globalSourcingFormStatus" class="form-status" role="status" aria-live="polite"></div>
 <a id="globalSourcingWhatsApp" class="btn btn-secondary global-sourcing-whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp-এ তথ্য পাঠান</a>
-<p class="global-sourcing-form-note">গোপন গ্রাহক নথি বা পেমেন্টের তথ্য পাঠাবেন না। ফর্ম জমা দেওয়ার পরে পণ্যের ছবি বা ড্রয়িং WhatsApp-এ পাঠাতে পারবেন।</p>
+<p class="global-sourcing-form-note">গোপন গ্রাহক নথি বা পেমেন্টের তথ্য পাঠাবেন না। সংযুক্ত ছবি/ভিডিও ব্যক্তিগতভাবে সংরক্ষিত থাকবে এবং ৭ দিন পর মেয়াদ শেষ হওয়া সুরক্ষিত লিঙ্কের মাধ্যমে আমাদের দলের সঙ্গে ভাগ করা হবে।</p>
 </form></div></div></div></section>
 <section class="section-spacing global-sourcing-faq-section" id="faq"><div class="container"><div class="section-heading"><h2>আন্তর্জাতিক সোর্সিং সংক্রান্ত প্রশ্ন</h2></div><div class="global-sourcing-faq-list"><details class="global-sourcing-faq"><summary>এই পণ্যগুলি কি ভারতে স্টকে থাকে?</summary><p>না। এই বিভাগে এমন পণ্য দেখানো হয় যেগুলি আন্তর্জাতিকভাবে সংগ্রহ করা সম্ভব হতে পারে। প্রতিটি অনুসন্ধানে প্রাপ্যতা নিশ্চিত করা হবে; পেজে উল্লেখ থাকলেই স্টক আছে এমন নয়।</p></details>
 <details class="global-sourcing-faq"><summary>ভারতে কঠিন-লভ্য পণ্যের সোর্সিং যাচাই করবেন?</summary><p>হ্যাঁ। সঠিক পার্ট রেফারেন্স ও ব্যবহার জানান। উপযুক্ত আন্তর্জাতিক সরবরাহের বিকল্প যাচাই করা যায় কি না আমরা দেখব; সোর্সিংয়ের নিশ্চয়তা দেওয়া হয় না।</p></details>
@@ -1321,6 +1329,7 @@ window.souviks = {
 
 
 <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
 <script defer src="/assets/js/bundles/global-sourcing.js?v=1"></script>
 </body>
 
