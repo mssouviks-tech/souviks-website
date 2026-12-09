@@ -50,7 +50,7 @@ assert.match(client, /new window\.tus\.Upload/);
 assert.match(client, /MAX_FILES = 5/);
 assert.match(client, /MAX_FILE_BYTES = 20 \* 1024 \* 1024/);
 assert.match(client, /MAX_TOTAL_BYTES = 50 \* 1024 \* 1024/);
-assert.match(client, /private links/);
+assert.match(client, /PRIVATE DOWNLOAD LINKS/);
 assert.match(css, /global-sourcing-media-preview/);
 
 assert.match(headers, /media-src 'self' blob:/);
