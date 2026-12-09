@@ -1106,3 +1106,15 @@
 .site-page .global-sourcing-success .btn{min-height:42px}
 @media(max-width:1100px){.site-page .global-sourcing-capability-grid,.site-page .global-sourcing-assurance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.site-page .global-sourcing-cost-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.site-page .global-sourcing-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.site-page .global-sourcing-capability-grid,.site-page .global-sourcing-assurance-grid,.site-page .global-sourcing-cost-grid,.site-page .global-sourcing-steps{grid-template-columns:1fr}.site-page .global-sourcing-capability-card,.site-page .global-sourcing-cost-card,.site-page .global-sourcing-assurance-card{padding:19px}.site-page .global-sourcing-fitment-block{padding:16px}.site-page .global-sourcing-success{padding:18px}.site-page .global-sourcing-success-reference{align-items:flex-start;flex-direction:column}}
+
+
+/* Global sourcing commercial terms */
+.site-page .global-sourcing-commercial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.site-page .global-sourcing-commercial-card{min-width:0;padding:18px;border:1px solid var(--border-color,#e5e7eb);border-radius:12px;background:var(--bg-body,#f8f8f8)}
+.site-page .global-sourcing-commercial-index{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-bottom:10px;border-radius:50%;background:rgba(214,40,40,.1);color:var(--color-primary,#d62828);font-size:.75rem;font-weight:800}
+.site-page .global-sourcing-commercial-card h3{margin:0 0 7px;font-size:1rem}
+.site-page .global-sourcing-commercial-card p{margin:0;line-height:1.65;color:var(--text-secondary,#5b6472)}
+.site-page .global-sourcing-commercial-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:22px 0;padding:0;list-style:none}
+.site-page .global-sourcing-commercial-list li{padding:16px;border:1px solid var(--border-color,#e5e7eb);border-radius:12px;background:var(--bg-body,#f8f8f8);line-height:1.65}
+.site-page .global-sourcing-commercial-list strong{display:block;margin-bottom:5px;color:var(--text-primary,#1f2937)}
+@media(max-width:700px){.site-page .global-sourcing-commercial-grid,.site-page .global-sourcing-commercial-list{grid-template-columns:1fr}}
