@@ -28,10 +28,7 @@ LABELS = {
                 ("brands", "Brands", "brands"),
                 ("vehicles", "Vehicles", "vehicles"),
             )),
-            ("dropdown", "business-group", "For Businesses", (
-                ("business-buyers", "Domestic Supply", "business-buyers"),
-                ("global-sourcing", "Global Sourcing", "global-sourcing"),
-            )),
+            ("link", "business-buyers", "For Businesses", "business-buyers"),
             ("dropdown", "about-group", "About", (
                 ("about", "About Us", "about"),
                 ("contact", "Contact", "contact"),
@@ -54,10 +51,7 @@ LABELS = {
                 ("brands", "ब्रांड", "brands"),
                 ("vehicles", "वाहन", "vehicles"),
             )),
-            ("dropdown", "business-group", "व्यवसायों के लिए", (
-                ("business-buyers", "घरेलू आपूर्ति", "business-buyers"),
-                ("global-sourcing", "वैश्विक सोर्सिंग", "global-sourcing"),
-            )),
+            ("link", "business-buyers", "व्यवसायों के लिए", "business-buyers"),
             ("dropdown", "about-group", "जानकारी", (
                 ("about", "हमारे बारे में", "about"),
                 ("contact", "संपर्क करें", "contact"),
@@ -80,10 +74,7 @@ LABELS = {
                 ("brands", "ব্র্যান্ডসমূহ", "brands"),
                 ("vehicles", "যানবাহন", "vehicles"),
             )),
-            ("dropdown", "business-group", "ব্যবসার জন্য", (
-                ("business-buyers", "দেশীয় সরবরাহ", "business-buyers"),
-                ("global-sourcing", "আন্তর্জাতিক সোর্সিং", "global-sourcing"),
-            )),
+            ("link", "business-buyers", "ব্যবসার জন্য", "business-buyers"),
             ("dropdown", "about-group", "পরিচিতি", (
                 ("about", "আমাদের সম্পর্কে", "about"),
                 ("contact", "যোগাযোগ", "contact"),
@@ -156,6 +147,8 @@ def render_navigation(lang: str, public_path: str) -> str:
 
     labels = LABELS[lang]
     active = _section_for_path(public_path)
+    if active == "global-sourcing":
+        active = "business-buyers"
     prefix = f"/{lang}"
     entries = []
 
