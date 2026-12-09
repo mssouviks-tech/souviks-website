@@ -2,6 +2,7 @@
 """Validate the audited vehicle-fitment manifest and >10-product vehicle pages."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -17,6 +18,32 @@ def load(name: str):
 
 def normal(value) -> str:
     return str(value or "").strip().casefold()
+
+
+def deduplicated_gallery(product_id: str, gallery: list) -> list[str]:
+    """Mirror build.py's content-hash de-duplication without hiding missing sources."""
+    folder = ROOT / "assets" / "images" / "products" / product_id
+    selected: list[str] = []
+    seen_hashes: set[str] = set()
+    for entry in gallery:
+        filename = (
+            str(entry.get("filename") or entry.get("file") or entry.get("name") or "").strip()
+            if isinstance(entry, dict)
+            else str(entry or "").strip()
+        )
+        if not filename or Path(filename).name != filename:
+            raise SystemExit(f"{product_id}: invalid gallery filename in audit manifest: {filename!r}")
+        source = folder / filename
+        if not source.is_file():
+            raise SystemExit(f"{product_id}: audited gallery source is missing: {filename}")
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        if digest in seen_hashes:
+            continue
+        seen_hashes.add(digest)
+        selected.append(filename)
+        if len(selected) == 4:
+            break
+    return selected
 
 
 def main() -> None:
@@ -59,7 +86,12 @@ def main() -> None:
         if product is None:
             raise SystemExit(f"{product_id}: missing from catalogue-index.json")
         for field, expected in (record.get("fields") or {}).items():
-            if product.get(field) != expected:
+            actual = product.get(field)
+            if field == "gallery" and isinstance(expected, list):
+                # The catalogue builder deliberately removes byte-identical
+                # gallery views and caps each public gallery at four unique files.
+                expected = deduplicated_gallery(product_id, expected)
+            if actual != expected:
                 raise SystemExit(f"{product_id}: audit field {field!r} was not applied to catalogue-index.json")
 
     for addition in manifest.get("alternate_part_number_additions", []):
