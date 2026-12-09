@@ -61,3 +61,24 @@
 .business-offering-tab:hover{color:var(--color-primary,#d62828);background:var(--bg-card,#fff)}
 .business-offering-tab.is-active{position:relative;top:1px;border-color:var(--border-color,#e5e7eb);border-bottom:1px solid var(--bg-card,#fff);background:var(--bg-card,#fff);color:var(--color-primary,#d62828)}
 @media(max-width:640px){.business-offering-tabs{gap:2px}.business-offering-tab{flex:1;justify-content:center;padding:9px 10px;font-size:.84rem;text-align:center}}
+
+
+.site-page .global-sourcing-media-group{margin:18px 0 20px;padding:18px;border:1px dashed var(--border-color,#cbd5e1);border-radius:12px;background:var(--bg-body,#f8f8f8)}
+.site-page .global-sourcing-media-group .form-group{margin:0}
+.site-page .global-sourcing-media-group input[type=file]{min-height:48px;padding:9px;background:var(--bg-card,#fff);cursor:pointer}
+.site-page .global-sourcing-media-help{margin:10px 0 0;color:var(--text-secondary,#5b6472);font-size:.84rem;line-height:1.6}
+.site-page .global-sourcing-media-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.site-page .global-sourcing-media-preview:empty{display:none}
+.site-page .global-sourcing-media-item{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;padding:9px;border:1px solid var(--border-color,#e5e7eb);border-radius:10px;background:var(--bg-card,#fff)}
+.site-page .global-sourcing-media-thumb{display:block;width:88px;height:72px;object-fit:cover;border-radius:7px;background:#111827}
+.site-page .global-sourcing-media-file-icon{display:flex;width:88px;height:72px;align-items:center;justify-content:center;border-radius:7px;background:var(--bg-body,#f8f8f8);color:var(--text-secondary,#5b6472);font-size:.78rem;font-weight:800;letter-spacing:.04em}
+.site-page .global-sourcing-media-details{min-width:0}
+.site-page .global-sourcing-media-name{display:block;overflow:hidden;color:var(--text-primary,#1f2937);font-size:.84rem;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
+.site-page .global-sourcing-media-meta{display:block;margin-top:4px;color:var(--text-secondary,#64748b);font-size:.76rem}
+.site-page .global-sourcing-media-remove{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--border-color,#d1d5db);border-radius:8px;background:var(--bg-card,#fff);color:var(--text-secondary,#5b6472);font-size:1.1rem;cursor:pointer}
+.site-page .global-sourcing-media-remove:hover{border-color:var(--color-primary,#d62828);color:var(--color-primary,#d62828)}
+.site-page .global-sourcing-media-status{margin-top:10px;color:var(--text-secondary,#5b6472);font-size:.84rem;line-height:1.5}
+.site-page .global-sourcing-media-progress{display:block;width:100%;height:10px;margin-top:12px;accent-color:var(--color-primary,#d62828)}
+.site-page .global-sourcing-media-progress-label{margin:6px 0 0;color:var(--text-secondary,#5b6472);font-size:.78rem}
+.site-page .global-sourcing-media-progress-label:empty,.site-page .global-sourcing-media-status:empty{display:none}
+@media(max-width:640px){.site-page .global-sourcing-media-group{padding:14px}.site-page .global-sourcing-media-preview{grid-template-columns:minmax(0,1fr)}.site-page .global-sourcing-media-item{grid-template-columns:72px minmax(0,1fr) auto}.site-page .global-sourcing-media-thumb,.site-page .global-sourcing-media-file-icon{width:72px;height:64px}}
