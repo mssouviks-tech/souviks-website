@@ -883,10 +883,18 @@ Reusable Head Component
 <div class="form-group"><label for="sourceTimeframe">Purchase timeframe</label><select id="sourceTimeframe" name="timeframe"><option value="" selected>Select timeframe</option><option value="As soon as available">As soon as available</option><option value="Within 2–4 weeks">Within 2–4 weeks</option><option value="Within 1–3 months">Within 1–3 months</option><option value="Planning / price discovery">Planning / price discovery</option></select></div>
 </div>
 <div class="form-group"><label for="sourceProduct">Product / requirement *</label><textarea id="sourceProduct" name="requirement" rows="5" placeholder="Describe the component, required specification, brand or OEM reference, and any important technical details." required></textarea></div>
+<div class="global-sourcing-media-group">
+<div class="form-group"><label for="sourceMediaFiles">Product photos or videos (optional)</label><input id="sourceMediaFiles" name="media" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,video/mp4,video/quicktime,video/webm,video/3gpp" multiple aria-describedby="sourceMediaHelp"></div>
+<p id="sourceMediaHelp" class="global-sourcing-media-help">Add up to 5 images or videos. Maximum 20 MB per file and 50 MB total. Supported: JPG, PNG, WEBP, GIF, AVIF, HEIC, MP4, MOV and WEBM. On mobile, choose from your gallery or camera.</p>
+<div id="sourceMediaPreview" class="global-sourcing-media-preview" aria-live="polite"></div>
+<div id="sourceMediaStatus" class="global-sourcing-media-status" role="status" aria-live="polite"></div>
+<progress id="sourceMediaProgress" class="global-sourcing-media-progress" max="100" value="0" hidden></progress>
+<p id="sourceMediaProgressLabel" class="global-sourcing-media-progress-label" aria-live="polite"></p>
+</div>
 <button type="submit" class="btn btn-primary global-sourcing-submit">Submit Sourcing Enquiry</button>
 <div id="globalSourcingFormStatus" class="form-status" role="status" aria-live="polite"></div>
 <a id="globalSourcingWhatsApp" class="btn btn-secondary global-sourcing-whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden>Share details on WhatsApp</a>
-<p class="global-sourcing-form-note">Do not submit confidential customer documents or payment details. After submitting, you can share product photographs or drawings through WhatsApp.</p>
+<p class="global-sourcing-form-note">Do not submit confidential customer documents or payment details. Attached media is stored privately and shared with our team through secure links that expire after 7 days.</p>
 </form></div></div></div></section>
 <section class="section-spacing global-sourcing-faq-section" id="faq"><div class="container"><div class="section-heading"><h2>Global sourcing FAQs</h2></div><div class="global-sourcing-faq-list"><details class="global-sourcing-faq"><summary>Are these products held in stock in India?</summary><p>No. This section is for products we may be able to procure internationally. Availability is confirmed for each enquiry and should not be assumed from a page listing.</p></details>
 <details class="global-sourcing-faq"><summary>Can you assess products that are difficult to find in India?</summary><p>Yes. Share the exact part reference and application. We will assess whether a suitable international supply option can be verified; sourcing is not guaranteed.</p></details>
@@ -1321,6 +1329,7 @@ window.souviks = {
 
 
 <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
 <script defer src="/assets/js/bundles/global-sourcing.js?v=1"></script>
 </body>
 
