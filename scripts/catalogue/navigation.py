@@ -28,7 +28,10 @@ LABELS = {
                 ("brands", "Brands", "brands"),
                 ("vehicles", "Vehicles", "vehicles"),
             )),
-            ("link", "business-buyers", "For Businesses", "business-buyers"),
+            ("dropdown", "business-group", "For Businesses", (
+                ("business-buyers", "Domestic Supply", "business-buyers"),
+                ("global-sourcing", "Global Sourcing", "global-sourcing"),
+            )),
             ("dropdown", "about-group", "About", (
                 ("about", "About Us", "about"),
                 ("contact", "Contact", "contact"),
@@ -51,7 +54,10 @@ LABELS = {
                 ("brands", "ब्रांड", "brands"),
                 ("vehicles", "वाहन", "vehicles"),
             )),
-            ("link", "business-buyers", "व्यवसायों के लिए", "business-buyers"),
+            ("dropdown", "business-group", "व्यवसायों के लिए", (
+                ("business-buyers", "घरेलू आपूर्ति", "business-buyers"),
+                ("global-sourcing", "वैश्विक सोर्सिंग", "global-sourcing"),
+            )),
             ("dropdown", "about-group", "जानकारी", (
                 ("about", "हमारे बारे में", "about"),
                 ("contact", "संपर्क करें", "contact"),
@@ -74,7 +80,10 @@ LABELS = {
                 ("brands", "ব্র্যান্ডসমূহ", "brands"),
                 ("vehicles", "যানবাহন", "vehicles"),
             )),
-            ("link", "business-buyers", "ব্যবসার জন্য", "business-buyers"),
+            ("dropdown", "business-group", "ব্যবসার জন্য", (
+                ("business-buyers", "দেশীয় সরবরাহ", "business-buyers"),
+                ("global-sourcing", "আন্তর্জাতিক সোর্সিং", "global-sourcing"),
+            )),
             ("dropdown", "about-group", "পরিচিতি", (
                 ("about", "আমাদের সম্পর্কে", "about"),
                 ("contact", "যোগাযোগ", "contact"),
@@ -90,6 +99,7 @@ KNOWN_ROUTES = {
     "categories",
     "about",
     "business-buyers",
+    "global-sourcing",
     "contact",
 }
 
