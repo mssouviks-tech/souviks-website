@@ -1,14 +1,13 @@
-import {
-  CheckoutError,
-  allowedOrigin,
-  corsHeaders,
-  getSupabaseServiceKey,
-  getSupabaseUrl,
-  jsonResponse,
-  sha256Hex,
-  supabaseRest,
-} from "../_shared/cashfree.ts";
-
+const PROJECT_ORIGINS = new Set([
+  "https://www.souviks.co.in",
+  "https://souviks.co.in",
+]);
+const LOCAL_ORIGINS = new Set([
+  "http://localhost:4173",
+  "http://localhost:5173",
+  "http://127.0.0.1:4173",
+  "http://127.0.0.1:5173",
+]);
 const BUCKET = "global-sourcing-media";
 const MAX_FILES = 5;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
@@ -30,6 +29,155 @@ const MIME_EXTENSIONS: Record<string, string[]> = {
 };
 const ALLOWED_EXTENSIONS = Object.values(MIME_EXTENSIONS).flat().join("|");
 
+class MediaError extends Error {
+  code: string;
+  status: number;
+  constructor(code: string, status = 400) {
+    super(code);
+    this.name = "MediaError";
+    this.code = code;
+    this.status = status;
+  }
+}
+
+function allowedOrigin(origin: string | null): boolean {
+  if (!origin) return false;
+  if (PROJECT_ORIGINS.has(origin)) return true;
+  return (Deno.env.get("CASHFREE_MODE") || "sandbox").trim().toLowerCase() !== "production" &&
+    LOCAL_ORIGINS.has(origin);
+}
+
+function corsHeaders(origin: string | null): Headers {
+  const headers = new Headers({
+    Vary: "Origin",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+    "Access-Control-Max-Age": "86400",
+    "Cache-Control": "no-store",
+  });
+  if (origin && (PROJECT_ORIGINS.has(origin) || LOCAL_ORIGINS.has(origin))) {
+    headers.set("Access-Control-Allow-Origin", origin);
+  }
+  return headers;
+}
+
+function jsonResponse(req: Request, payload: Record<string, unknown>, status = 200): Response {
+  const headers = corsHeaders(req.headers.get("origin"));
+  headers.set("Content-Type", "application/json; charset=utf-8");
+  return new Response(JSON.stringify(payload), { status, headers });
+}
+
+function getSupabaseServiceKey(): string {
+  const keysRaw = Deno.env.get("SUPABASE_SECRET_KEYS");
+  if (keysRaw) {
+    try {
+      const keys = JSON.parse(keysRaw) as Record<string, string>;
+      if (typeof keys.default === "string" && keys.default.startsWith("sb_secret_")) return keys.default;
+      const firstSecret = Object.values(keys).find((value) =>
+        typeof value === "string" && value.startsWith("sb_secret_")
+      );
+      if (firstSecret) return firstSecret;
+    } catch {
+      // Fall through to direct and legacy secret names.
+    }
+  }
+  const direct = Deno.env.get("SUPABASE_SECRET_KEY")?.trim() || "";
+  if (direct) return direct;
+  const legacy = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")?.trim() || "";
+  if (legacy) return legacy;
+  throw new MediaError("media_backend_not_configured", 503);
+}
+
+function getSupabaseUrl(): string {
+  const value = (Deno.env.get("SUPABASE_URL") || "").trim().replace(/\/+$/, "");
+  if (!value || !/^https:\/\//i.test(value)) {
+    throw new MediaError("media_backend_not_configured", 503);
+  }
+  return value;
+}
+
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function supabaseRest(
+  path: string,
+  method = "GET",
+  body?: unknown,
+): Promise<any> {
+  const key = getSupabaseServiceKey();
+  const headers: Record<string, string> = {
+    apikey: key,
+    Accept: "application/json",
+  };
+  if (!key.startsWith("sb_secret_")) headers.Authorization = "Bearer " + key;
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+
+  let response: Response;
+  try {
+    response = await fetch(getSupabaseUrl() + "/rest/v1/" + path.replace(/^\/+/, ""), {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(7000),
+    });
+  } catch {
+    throw new MediaError("media_rate_limit_unavailable", 503);
+  }
+  const raw = await response.text();
+  let result: any = null;
+  try {
+    result = raw ? JSON.parse(raw) : null;
+  } catch {
+    result = null;
+  }
+  if (!response.ok) throw new MediaError("media_rate_limit_unavailable", 503);
+  return result;
+}
+
+async function storageRequest(
+  path: string,
+  method: string,
+  body?: Record<string, unknown>,
+): Promise<any> {
+  const key = getSupabaseServiceKey();
+  const headers: Record<string, string> = {
+    apikey: key,
+    Accept: "application/json",
+  };
+  if (!key.startsWith("sb_secret_")) headers.Authorization = "Bearer " + key;
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+
+  let response: Response;
+  try {
+    response = await fetch(getSupabaseUrl() + "/storage/v1/" + path, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(12000),
+    });
+  } catch {
+    throw new MediaError("media_storage_unavailable", 503);
+  }
+
+  const raw = await response.text();
+  let parsed: any = null;
+  try {
+    parsed = raw ? JSON.parse(raw) : null;
+  } catch {
+    parsed = null;
+  }
+  if (!response.ok) {
+    console.error("[Global sourcing media] Storage request failed", method, response.status);
+    throw new MediaError(
+      response.status === 404 ? "media_object_not_found" : "media_storage_unavailable",
+      response.status === 404 ? 404 : 503,
+    );
+  }
+  return parsed;
+}
+
 function clean(value: unknown, max = 180): string {
   return String(value ?? "")
     .trim()
@@ -40,7 +188,7 @@ function clean(value: unknown, max = 180): string {
 function validEnquiryId(value: unknown): string {
   const id = clean(value, 24);
   if (!/^SRC-[0-9]{10,16}$/.test(id)) {
-    throw new CheckoutError("invalid_enquiry_reference", 400);
+    throw new MediaError("invalid_enquiry_reference", 400);
   }
   return id;
 }
@@ -67,10 +215,10 @@ function validateMedia(mimeValue: unknown, nameValue: unknown, sizeValue: unknow
   const allowedExtensions = MIME_EXTENSIONS[mime];
 
   if (!allowedExtensions || !allowedExtensions.includes(extension)) {
-    throw new CheckoutError("unsupported_media_type", 415);
+    throw new MediaError("unsupported_media_type", 415);
   }
   if (!Number.isSafeInteger(size) || size < 1 || size > MAX_FILE_BYTES) {
-    throw new CheckoutError("media_file_size_invalid", 413);
+    throw new MediaError("media_file_size_invalid", 413);
   }
   return { mime, name, size, extension };
 }
@@ -83,7 +231,7 @@ function validateObjectPath(enquiryId: string, value: unknown): string {
     parts[0] !== enquiryId ||
     !new RegExp("^[0-9a-f-]{36}\\.(" + ALLOWED_EXTENSIONS + ")$", "i").test(parts[1])
   ) {
-    throw new CheckoutError("invalid_media_path", 400);
+    throw new MediaError("invalid_media_path", 400);
   }
   return path;
 }
@@ -92,55 +240,8 @@ function encodePath(path: string): string {
   return path.split("/").map((part) => encodeURIComponent(part)).join("/");
 }
 
-async function storageRequest(
-  path: string,
-  method: string,
-  body?: Record<string, unknown>,
-): Promise<any> {
-  const base = getSupabaseUrl() + "/storage/v1/";
-  const key = getSupabaseServiceKey();
-  const headers: Record<string, string> = {
-    apikey: key,
-    Accept: "application/json",
-  };
-  if (!key.startsWith("sb_secret_")) {
-    headers.Authorization = "Bearer " + key;
-  }
-  if (body !== undefined) {
-    headers["Content-Type"] = "application/json";
-  }
-
-  let response: Response;
-  try {
-    response = await fetch(base + path, {
-      method,
-      headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(12000),
-    });
-  } catch {
-    throw new CheckoutError("media_storage_unavailable", 503);
-  }
-
-  const raw = await response.text();
-  let parsed: any = null;
-  try {
-    parsed = raw ? JSON.parse(raw) : null;
-  } catch {
-    parsed = null;
-  }
-  if (!response.ok) {
-    console.error("[Global sourcing media] Storage request failed", method, response.status);
-    throw new CheckoutError(
-      response.status === 404 ? "media_object_not_found" : "media_storage_unavailable",
-      response.status === 404 ? 404 : 503,
-    );
-  }
-  return parsed;
-}
-
 async function enforceRateLimit(req: Request): Promise<void> {
-  const key = getSupabaseServiceKey();
+  const serviceKey = getSupabaseServiceKey();
   const ip = (
     req.headers.get("cf-connecting-ip") ||
     req.headers.get("x-forwarded-for")?.split(",")[0] ||
@@ -148,20 +249,23 @@ async function enforceRateLimit(req: Request): Promise<void> {
   ).trim().slice(0, 100);
 
   async function claim(hash: string, limit: number, seconds: number): Promise<void> {
-    const allowed = await supabaseRest("rpc/cashfree_checkout_rate_limit", "POST", {}, {
+    const allowed = await supabaseRest("rpc/cashfree_checkout_rate_limit", "POST", {
       p_key_hash: hash,
       p_limit: limit,
       p_window_seconds: seconds,
     });
-    if (allowed !== true) throw new CheckoutError("media_rate_limited", 429);
+    if (allowed !== true) throw new MediaError("media_rate_limited", 429);
   }
 
-  // Only keyed hashes are stored. The raw client IP is never written to the database.
-  await claim(await sha256Hex("global-sourcing-media|global|" + key), 18, 60);
-  await claim(await sha256Hex("global-sourcing-media|ip|" + ip + "|" + key), 10, 600);
+  // Only keyed SHA-256 hashes are persisted; raw IP addresses are not stored.
+  await claim(await sha256Hex("global-sourcing-media|global|" + serviceKey), 18, 60);
+  await claim(await sha256Hex("global-sourcing-media|ip|" + ip + "|" + serviceKey), 10, 600);
 }
 
-async function createUploadTicket(enquiryId: string, file: { mime: string; name: string; size: number; extension: string }) {
+async function createUploadTicket(
+  enquiryId: string,
+  file: { mime: string; name: string; size: number; extension: string },
+) {
   const path = enquiryId + "/" + crypto.randomUUID() + "." + file.extension;
   const result = await storageRequest(
     "object/upload/sign/" + BUCKET + "/" + encodePath(path),
@@ -178,7 +282,7 @@ async function createUploadTicket(enquiryId: string, file: { mime: string; name:
       token = "";
     }
   }
-  if (!token) throw new CheckoutError("media_upload_ticket_unavailable", 503);
+  if (!token) throw new MediaError("media_upload_ticket_unavailable", 503);
 
   return {
     path,
@@ -192,19 +296,26 @@ async function createUploadTicket(enquiryId: string, file: { mime: string; name:
 
 async function createDownloadLinks(enquiryId: string, inputFiles: unknown[]) {
   if (!Array.isArray(inputFiles) || inputFiles.length < 1 || inputFiles.length > MAX_FILES) {
-    throw new CheckoutError("media_file_count_invalid", 400);
+    throw new MediaError("media_file_count_invalid", 400);
   }
   let total = 0;
-  const output = [];
+  const output: Array<{
+    name: string;
+    mime_type: string;
+    size_bytes: number;
+    signed_url: string;
+    expires_at: string;
+  }> = [];
+
   for (const item of inputFiles) {
     if (!item || typeof item !== "object" || Array.isArray(item)) {
-      throw new CheckoutError("invalid_media_metadata", 400);
+      throw new MediaError("invalid_media_metadata", 400);
     }
     const record = item as Record<string, unknown>;
     const file = validateMedia(record.mime_type, record.name, record.size_bytes);
     const path = validateObjectPath(enquiryId, record.path);
     total += file.size;
-    if (total > MAX_TOTAL_BYTES) throw new CheckoutError("media_total_size_invalid", 413);
+    if (total > MAX_TOTAL_BYTES) throw new MediaError("media_total_size_invalid", 413);
 
     const signed = await storageRequest(
       "object/sign/" + BUCKET + "/" + encodePath(path),
@@ -215,20 +326,24 @@ async function createDownloadLinks(enquiryId: string, inputFiles: unknown[]) {
       },
     );
     let signedUrl = clean(signed?.signedURL ?? signed?.signedUrl, 4096);
-    if (!signedUrl) throw new CheckoutError("media_download_link_unavailable", 503);
+    if (!signedUrl) throw new MediaError("media_download_link_unavailable", 503);
     if (signedUrl.startsWith("/")) {
       signedUrl = getSupabaseUrl() + "/storage/v1" + signedUrl;
-    } else {
-      const url = new URL(signedUrl);
-      if (url.protocol !== "https:" || !url.hostname.endsWith(".supabase.co")) {
-        throw new CheckoutError("media_download_link_invalid", 503);
-      }
+    }
+    const parsedUrl = new URL(signedUrl, getSupabaseUrl());
+    const projectHost = new URL(getSupabaseUrl()).hostname;
+    const directStorageHost = projectHost.replace(".supabase.co", ".storage.supabase.co");
+    if (
+      parsedUrl.protocol !== "https:" ||
+      ![projectHost, directStorageHost].includes(parsedUrl.hostname)
+    ) {
+      throw new MediaError("media_download_link_invalid", 503);
     }
     output.push({
       name: file.name,
       mime_type: file.mime,
       size_bytes: file.size,
-      signed_url: signedUrl,
+      signed_url: parsedUrl.toString(),
       expires_at: new Date(Date.now() + DOWNLOAD_TTL_SECONDS * 1000).toISOString(),
     });
   }
@@ -237,29 +352,33 @@ async function createDownloadLinks(enquiryId: string, inputFiles: unknown[]) {
 
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
-  const mode = (Deno.env.get("CASHFREE_MODE") || "sandbox").trim().toLowerCase() === "production"
-    ? "production"
-    : "sandbox";
 
   if (req.method === "OPTIONS") {
-    if (!allowedOrigin(origin, mode)) return new Response("Origin not allowed", { status: 403 });
+    if (!allowedOrigin(origin)) return new Response("Origin not allowed", { status: 403 });
     return new Response("ok", { status: 200, headers: corsHeaders(origin) });
   }
   if (req.method !== "POST") {
     return jsonResponse(req, { ok: false, error: "method_not_allowed" }, 405);
   }
-  if (!allowedOrigin(origin, mode)) {
+  if (!allowedOrigin(origin)) {
     return jsonResponse(req, { ok: false, error: "origin_not_allowed" }, 403);
   }
 
   try {
-    const contentLength = Number(req.headers.get("content-length") || 0);
-    if (contentLength > 128 * 1024) throw new CheckoutError("request_too_large", 413);
+    const raw = await req.text();
+    if (new TextEncoder().encode(raw).byteLength > 128 * 1024) {
+      throw new MediaError("request_too_large", 413);
+    }
     await enforceRateLimit(req);
 
-    const body = await req.json();
+    let body: any;
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      throw new MediaError("invalid_json", 400);
+    }
     if (!body || typeof body !== "object" || Array.isArray(body)) {
-      throw new CheckoutError("invalid_request", 400);
+      throw new MediaError("invalid_request", 400);
     }
     const action = clean(body.action, 40);
     const enquiryId = validEnquiryId(body.enquiry_id);
@@ -281,7 +400,7 @@ Deno.serve(async (req: Request) => {
 
     if (action === "delete_uploads") {
       if (!Array.isArray(body.paths) || body.paths.length > MAX_FILES) {
-        throw new CheckoutError("invalid_media_paths", 400);
+        throw new MediaError("invalid_media_paths", 400);
       }
       const paths = body.paths.map((path: unknown) => validateObjectPath(enquiryId, path));
       if (paths.length) {
@@ -290,11 +409,11 @@ Deno.serve(async (req: Request) => {
       return jsonResponse(req, { ok: true, deleted: paths.length });
     }
 
-    throw new CheckoutError("unsupported_action", 400);
+    throw new MediaError("unsupported_action", 400);
   } catch (error) {
-    const status = error instanceof CheckoutError ? error.status : 500;
-    const code = error instanceof CheckoutError ? error.code : "media_request_failed";
-    if (!(error instanceof CheckoutError)) {
+    const status = error instanceof MediaError ? error.status : 500;
+    const code = error instanceof MediaError ? error.code : "media_request_failed";
+    if (!(error instanceof MediaError)) {
       console.error("[Global sourcing media] Request failed", error instanceof Error ? error.name : "Error");
     }
     return jsonResponse(req, { ok: false, error: code }, status);
