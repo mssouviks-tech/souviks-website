@@ -166,6 +166,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const expectedMime = MIME_BY_EXTENSION[extension];
     let mime = String(file.type || "").toLowerCase();
     if (mime === "image/jpg") mime = "image/jpeg";
+    if (extension === "csv" && ["application/vnd.ms-excel", "application/csv", "text/plain"].includes(mime)) {
+      mime = "text/csv";
+    }
     if (!mime || mime === "application/octet-stream") mime = expectedMime || "";
     if (!expectedMime || mime !== expectedMime) return "";
     return mime;
@@ -495,10 +498,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "Preferred sourcing country: " + (country || "Not specified"),
       "Quantity: " + quantity,
       "Delivery city / PIN: " + destination,
-      "Vehicle / application: " + (vehicle || "Not specified"),
+      "Vehicle / application and fitment: " + vehicle,
       "Manufacturer / part reference: " + (reference || "Not specified"),
       "Preferred brand / manufacturer: " + (preferredBrand || "Not specified"),
-      "Vehicle and fitment details: " + vehicle,
       "Purchase timeframe: " + (timeframe || "Not specified")
     ].join("\n");
 
