@@ -259,7 +259,7 @@ async function enforceRateLimit(req: Request): Promise<void> {
 
   // Only keyed SHA-256 hashes are persisted; raw IP addresses are not stored.
   await claim(await sha256Hex("global-sourcing-media|global|" + serviceKey), 18, 60);
-  await claim(await sha256Hex("global-sourcing-media|ip|" + ip + "|" + serviceKey), 10, 600);
+  await claim(await sha256Hex("global-sourcing-media|ip|" + ip + "|" + serviceKey), 18, 600);
 }
 
 async function createUploadTicket(
