@@ -53,3 +53,11 @@
 .site-page .global-sourcing-faq-note{margin-top:18px}
 @media(max-width:1024px){.site-page .global-sourcing-grid,.site-page .global-sourcing-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.site-page .global-sourcing-enquiry-layout{grid-template-columns:1fr}.site-page .global-sourcing-enquiry-copy{position:static}.site-page .global-sourcing-other{align-items:flex-start;flex-direction:column}}
 @media(max-width:640px){.site-page .global-sourcing-grid,.site-page .global-sourcing-steps,.site-page .global-sourcing-checklist-list,.site-page .global-sourcing-form-grid{grid-template-columns:minmax(0,1fr)}.site-page .global-sourcing-milestone{grid-template-columns:1fr;gap:14px}.site-page .global-sourcing-milestone-mark{width:48px;height:48px}.site-page .global-sourcing-card,.site-page .global-sourcing-step{padding:18px}.site-page .global-sourcing-form-panel,.site-page .global-sourcing-checklist-panel,.site-page .global-sourcing-terms-panel{padding:18px}.site-page .global-sourcing-actions .btn,.site-page .global-sourcing-other .btn,.site-page .global-sourcing-submit{width:100%;justify-content:center}}
+
+
+.business-offering-tabs-wrap{padding:12px 0 0;background:var(--bg-body,#f8f8f8)}
+.business-offering-tabs{display:flex;gap:6px;align-items:flex-end;border-bottom:1px solid var(--border-color,#e5e7eb)}
+.business-offering-tab{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;color:var(--text-secondary,#5b6472);font-size:.92rem;font-weight:750;text-decoration:none;transition:color .18s ease,background .18s ease}
+.business-offering-tab:hover{color:var(--color-primary,#d62828);background:var(--bg-card,#fff)}
+.business-offering-tab.is-active{position:relative;top:1px;border-color:var(--border-color,#e5e7eb);border-bottom:1px solid var(--bg-card,#fff);background:var(--bg-card,#fff);color:var(--color-primary,#d62828)}
+@media(max-width:640px){.business-offering-tabs{gap:2px}.business-offering-tab{flex:1;justify-content:center;padding:9px 10px;font-size:.84rem;text-align:center}}
