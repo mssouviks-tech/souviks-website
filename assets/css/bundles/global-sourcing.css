@@ -82,3 +82,969 @@
 .site-page .global-sourcing-media-progress-label{margin:6px 0 0;color:var(--text-secondary,#5b6472);font-size:.78rem}
 .site-page .global-sourcing-media-progress-label:empty,.site-page .global-sourcing-media-status:empty{display:none}
 @media(max-width:640px){.site-page .global-sourcing-media-group{padding:14px}.site-page .global-sourcing-media-preview{grid-template-columns:minmax(0,1fr)}.site-page .global-sourcing-media-item{grid-template-columns:72px minmax(0,1fr) auto}.site-page .global-sourcing-media-thumb,.site-page .global-sourcing-media-file-icon{width:72px;height:64px}}
+
+
+/* ==========================================================
+   GLOBAL SOURCING — EDITORIAL PAGE POLISH
+   Uses the canonical Souviks red / charcoal / neutral palette.
+========================================================== */
+
+.site-page .global-sourcing-hero{
+  min-height:470px;
+  padding:clamp(44px,6vw,78px) 0;
+  background-color:var(--bg-body);
+  background-image:
+    linear-gradient(90deg,var(--overlay-white-98) 0%,var(--overlay-white-94) 38%,var(--overlay-white-58) 67%,var(--overlay-white-18) 100%),
+    var(--hero-image,none);
+  background-position:center right;
+  background-size:cover;
+  isolation:isolate;
+}
+.site-page .global-sourcing-hero-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(310px,.88fr);
+  align-items:center;
+  gap:clamp(28px,5vw,72px);
+}
+.site-page .global-sourcing-hero .hero-content{
+  width:100%;
+  max-width:720px;
+}
+.site-page .global-sourcing-hero .global-sourcing-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:16px;
+  color:var(--color-primary);
+  font-size:.73rem;
+  letter-spacing:.15em;
+}
+.site-page .global-sourcing-hero .global-sourcing-eyebrow::before{
+  content:"";
+  width:24px;
+  height:2px;
+  border-radius:99px;
+  background:var(--color-primary);
+}
+.site-page .global-sourcing-hero h1{
+  max-width:700px;
+  margin:0 0 18px;
+  font-family:var(--font-heading);
+  font-size:clamp(2.25rem,4.45vw,4.15rem);
+  line-height:1.03;
+  letter-spacing:-.045em;
+}
+.site-page .global-sourcing-hero .global-sourcing-intro{
+  max-width:640px;
+  margin:0;
+  color:var(--text-secondary);
+  font-size:clamp(.98rem,1.25vw,1.08rem);
+  line-height:1.75;
+}
+.site-page .global-sourcing-actions{
+  gap:12px;
+  margin-top:28px;
+}
+.site-page .global-sourcing-actions .btn{
+  min-height:50px;
+  padding-inline:20px;
+  border-radius:9px;
+  font-weight:750;
+}
+.site-page .global-sourcing-proof{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:22px!important;
+  color:var(--text-secondary)!important;
+  font-size:.8rem!important;
+  font-weight:600!important;
+  line-height:1.5;
+}
+.site-page .global-sourcing-proof::before{
+  content:"";
+  width:8px;
+  height:8px;
+  flex:0 0 8px;
+  border-radius:50%;
+  background:var(--color-success);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--color-success) 12%,transparent);
+}
+
+.site-page .global-sourcing-hero-card{
+  position:relative;
+  min-width:0;
+  padding:clamp(22px,3vw,32px);
+  overflow:hidden;
+  border:1px solid var(--overlay-white-75);
+  border-radius:18px;
+  background:var(--overlay-white-94);
+  box-shadow:0 22px 60px var(--overlay-black-14);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.site-page .global-sourcing-hero-card::after{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  width:84px;
+  height:84px;
+  background:radial-gradient(circle at top right,color-mix(in srgb,var(--color-primary) 12%,transparent),transparent 70%);
+  pointer-events:none;
+}
+.site-page .global-sourcing-hero-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  color:var(--color-primary);
+  font-size:.69rem;
+  font-weight:850;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+.site-page .global-sourcing-hero-card-index{
+  padding:5px 8px;
+  border:1px solid var(--border-color);
+  border-radius:999px;
+  color:var(--text-secondary);
+  font-size:.65rem;
+  letter-spacing:.06em;
+}
+.site-page .global-sourcing-hero-card h2{
+  max-width:330px;
+  margin:18px 0 8px;
+  color:var(--text-primary);
+  font-family:var(--font-heading);
+  font-size:clamp(1.45rem,2.2vw,1.9rem);
+  line-height:1.13;
+  letter-spacing:-.03em;
+}
+.site-page .global-sourcing-hero-card>p{
+  margin:0;
+  color:var(--text-secondary);
+  font-size:.86rem;
+  line-height:1.6;
+}
+.site-page .global-sourcing-hero-review-list{
+  display:grid;
+  gap:0;
+  margin:22px 0 18px;
+  padding:0;
+  list-style:none;
+}
+.site-page .global-sourcing-hero-review-list li{
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr);
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-top:1px solid var(--border-color);
+}
+.site-page .global-sourcing-review-mark{
+  display:grid;
+  width:32px;
+  height:32px;
+  place-items:center;
+  border-radius:9px;
+  background:color-mix(in srgb,var(--color-primary) 9%,white);
+  color:var(--color-primary);
+  font-size:.72rem;
+  font-weight:850;
+}
+.site-page .global-sourcing-hero-review-list strong,
+.site-page .global-sourcing-hero-review-list small{
+  display:block;
+}
+.site-page .global-sourcing-hero-review-list strong{
+  color:var(--text-primary);
+  font-size:.88rem;
+  line-height:1.35;
+}
+.site-page .global-sourcing-hero-review-list small{
+  margin-top:3px;
+  color:var(--text-secondary);
+  font-size:.75rem;
+  line-height:1.4;
+}
+.site-page .global-sourcing-hero-card-foot{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding-top:15px;
+  border-top:1px solid var(--border-color);
+  color:var(--color-secondary);
+  font-size:.76rem;
+  font-weight:700;
+}
+.site-page .global-sourcing-hero-card-foot span{
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  border-radius:50%;
+  background:var(--color-primary);
+}
+
+.site-page .global-sourcing-milestone-section{
+  padding-top:52px;
+  padding-bottom:58px;
+  background:var(--bg-card);
+}
+.site-page .global-sourcing-milestone{
+  position:relative;
+  grid-template-columns:84px minmax(0,1fr);
+  gap:24px;
+  align-items:center;
+  padding:clamp(26px,4vw,42px);
+  overflow:hidden;
+  border:1px solid var(--color-secondary);
+  border-left:5px solid var(--color-primary);
+  border-radius:16px;
+  background:var(--color-secondary);
+  box-shadow:var(--shadow-md);
+}
+.site-page .global-sourcing-milestone::after{
+  content:"";
+  position:absolute;
+  right:-64px;
+  bottom:-110px;
+  width:300px;
+  height:300px;
+  border:1px solid var(--overlay-white-12);
+  border-radius:50%;
+  box-shadow:0 0 0 28px var(--overlay-white-04),0 0 0 56px var(--overlay-white-04);
+  pointer-events:none;
+}
+.site-page .global-sourcing-milestone-mark{
+  width:72px;
+  height:72px;
+  border:1px solid var(--overlay-white-12);
+  border-radius:18px;
+  background:var(--overlay-white-08);
+  color:var(--bg-card);
+  font-family:var(--font-heading);
+  font-size:1.35rem;
+}
+.site-page .global-sourcing-milestone .global-sourcing-eyebrow{
+  color:var(--overlay-white-70);
+  font-size:.7rem;
+  letter-spacing:.14em;
+}
+.site-page .global-sourcing-milestone h2{
+  position:relative;
+  z-index:1;
+  max-width:780px;
+  margin:0 0 10px;
+  color:var(--bg-card);
+  font-family:var(--font-heading);
+  font-size:clamp(1.55rem,2.8vw,2.2rem);
+  letter-spacing:-.03em;
+}
+.site-page .global-sourcing-milestone p{
+  position:relative;
+  z-index:1;
+  color:var(--overlay-white-78);
+  font-size:.94rem;
+}
+.site-page .global-sourcing-status{
+  position:relative;
+  z-index:1;
+  margin-top:18px;
+  padding:7px 12px;
+  border-color:var(--overlay-white-18);
+  background:var(--overlay-white-08);
+  color:var(--bg-card);
+  font-size:.67rem;
+  letter-spacing:.12em;
+}
+
+.site-page .global-sourcing-families,
+.site-page .global-sourcing-terms{
+  background:var(--bg-card);
+}
+.site-page .global-sourcing-families .section-heading,
+.site-page .global-sourcing-process .section-heading,
+.site-page .global-sourcing-checklist .section-heading,
+.site-page .global-sourcing-faq-section .section-heading{
+  max-width:820px;
+  margin-bottom:30px;
+}
+.site-page .global-sourcing-families .section-heading h2,
+.site-page .global-sourcing-process .section-heading h2,
+.site-page .global-sourcing-checklist .section-heading h2,
+.site-page .global-sourcing-faq-section .section-heading h2{
+  font-family:var(--font-heading);
+  font-size:clamp(1.8rem,3.3vw,2.45rem);
+  letter-spacing:-.035em;
+}
+.site-page .global-sourcing-families .section-heading p,
+.site-page .global-sourcing-process .section-heading p,
+.site-page .global-sourcing-checklist .section-heading p{
+  max-width:740px;
+  color:var(--text-secondary);
+  font-size:.96rem;
+  line-height:1.7;
+}
+.site-page .global-sourcing-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.site-page .global-sourcing-card{
+  position:relative;
+  display:grid;
+  grid-template-columns:54px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  column-gap:17px;
+  align-content:start;
+  min-height:154px;
+  padding:24px;
+  overflow:hidden;
+  border:1px solid var(--border-color);
+  border-radius:14px;
+  background:linear-gradient(140deg,var(--bg-card) 0%,var(--bg-body) 100%);
+  box-shadow:0 3px 12px var(--overlay-black-04);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.site-page .global-sourcing-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:3px;
+  background:linear-gradient(90deg,var(--color-primary),color-mix(in srgb,var(--color-primary) 10%,white) 72%,transparent);
+  opacity:.9;
+}
+.site-page .global-sourcing-card:hover{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb,var(--color-primary) 35%,var(--border-color));
+  box-shadow:0 14px 28px var(--overlay-black-08);
+}
+.site-page .global-sourcing-card-number{
+  grid-row:1 / span 2;
+  display:grid;
+  width:48px;
+  height:48px;
+  place-items:center;
+  margin:0;
+  border:1px solid color-mix(in srgb,var(--color-primary) 16%,white);
+  border-radius:13px;
+  background:color-mix(in srgb,var(--color-primary) 8%,white);
+  color:var(--color-primary);
+  font-size:.84rem;
+}
+.site-page .global-sourcing-card h3{
+  align-self:end;
+  margin:1px 0 7px;
+  font-family:var(--font-heading);
+  font-size:1.02rem;
+  letter-spacing:-.015em;
+}
+.site-page .global-sourcing-card p{
+  grid-column:2;
+  font-size:.88rem;
+  line-height:1.65;
+}
+.site-page .global-sourcing-other{
+  margin-top:18px;
+  padding:24px 26px;
+  border:1px solid var(--border-color);
+  border-left:4px solid var(--color-primary);
+  border-radius:13px;
+  background:var(--bg-body);
+}
+.site-page .global-sourcing-other h3{
+  margin:0 0 7px;
+  font-family:var(--font-heading);
+  font-size:1.06rem;
+}
+.site-page .global-sourcing-other p{
+  font-size:.9rem;
+  line-height:1.65;
+}
+.site-page .global-sourcing-other .btn{
+  flex:0 0 auto;
+  min-height:46px;
+  border-radius:9px;
+}
+
+.site-page .global-sourcing-process{
+  background:var(--bg-body);
+}
+.site-page .global-sourcing-steps{
+  gap:14px;
+  counter-reset:sourcing-step;
+}
+.site-page .global-sourcing-step{
+  position:relative;
+  min-height:220px;
+  padding:24px 21px;
+  border:1px solid var(--border-color);
+  border-top:3px solid var(--color-primary);
+  border-radius:12px;
+  background:var(--bg-card);
+  box-shadow:0 3px 12px var(--overlay-black-04);
+}
+.site-page .global-sourcing-step-number{
+  width:42px;
+  height:42px;
+  margin-bottom:20px;
+  border:1px solid color-mix(in srgb,var(--color-primary) 20%,white);
+  border-radius:12px;
+  background:color-mix(in srgb,var(--color-primary) 9%,white);
+  color:var(--color-primary);
+  font-size:.8rem;
+}
+.site-page .global-sourcing-step h3{
+  margin-bottom:9px;
+  font-family:var(--font-heading);
+  font-size:.98rem;
+  letter-spacing:-.01em;
+}
+.site-page .global-sourcing-step p{
+  font-size:.86rem;
+  line-height:1.68;
+}
+
+.site-page .global-sourcing-checklist{
+  background:var(--bg-card);
+}
+.site-page .global-sourcing-checklist-panel{
+  padding:clamp(26px,4vw,42px);
+  border:1px solid var(--border-color);
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--bg-body) 0%,var(--bg-card) 72%);
+  box-shadow:var(--shadow-sm);
+}
+.site-page .global-sourcing-checklist-list{
+  gap:15px 34px;
+  padding:0;
+  list-style:none;
+}
+.site-page .global-sourcing-checklist-list li{
+  position:relative;
+  min-height:34px;
+  padding:2px 0 2px 34px;
+  color:var(--text-primary);
+  font-size:.91rem;
+  line-height:1.6;
+}
+.site-page .global-sourcing-checklist-list li::before{
+  content:"✓";
+  position:absolute;
+  top:0;
+  left:0;
+  display:grid;
+  width:23px;
+  height:23px;
+  place-items:center;
+  border-radius:7px;
+  background:color-mix(in srgb,var(--color-primary) 9%,white);
+  color:var(--color-primary);
+  font-size:.78rem;
+  font-weight:900;
+}
+
+.site-page .global-sourcing-terms-panel{
+  position:relative;
+  padding:clamp(26px,4vw,42px);
+  overflow:hidden;
+  border:1px solid var(--color-secondary);
+  border-left:5px solid var(--color-primary);
+  border-radius:16px;
+  background:var(--color-secondary);
+  box-shadow:var(--shadow-md);
+}
+.site-page .global-sourcing-terms-panel::after{
+  content:"";
+  position:absolute;
+  right:-42px;
+  bottom:-110px;
+  width:260px;
+  height:260px;
+  border:1px solid var(--overlay-white-12);
+  border-radius:50%;
+  box-shadow:0 0 0 24px var(--overlay-white-04),0 0 0 48px var(--overlay-white-04);
+  pointer-events:none;
+}
+.site-page .global-sourcing-terms-panel h2{
+  position:relative;
+  z-index:1;
+  margin:0 0 13px;
+  color:var(--bg-card);
+  font-family:var(--font-heading);
+  font-size:clamp(1.55rem,2.8vw,2.15rem);
+  letter-spacing:-.03em;
+}
+.site-page .global-sourcing-terms-panel p{
+  position:relative;
+  z-index:1;
+  max-width:970px;
+  color:var(--overlay-white-78);
+  font-size:.93rem;
+  line-height:1.75;
+}
+.site-page .global-sourcing-terms-panel .global-sourcing-terms-note{
+  margin:18px 0 0;
+  padding-top:15px;
+  border-top:1px solid var(--overlay-white-14);
+  color:var(--overlay-white-90);
+  font-size:.83rem;
+  font-weight:650;
+}
+
+.site-page .global-sourcing-enquiry{
+  background:var(--bg-body);
+}
+.site-page .global-sourcing-enquiry-layout{
+  grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr);
+  gap:clamp(28px,5vw,64px);
+  align-items:start;
+}
+.site-page .global-sourcing-enquiry-copy{
+  position:sticky;
+  top:105px;
+  padding-top:13px;
+}
+.site-page .global-sourcing-enquiry-copy .global-sourcing-eyebrow{
+  margin-bottom:13px;
+}
+.site-page .global-sourcing-enquiry-copy h2{
+  max-width:440px;
+  margin:0 0 14px;
+  font-family:var(--font-heading);
+  font-size:clamp(1.8rem,3.3vw,2.55rem);
+  letter-spacing:-.04em;
+}
+.site-page .global-sourcing-enquiry-copy>p{
+  font-size:.95rem;
+  line-height:1.75;
+}
+.site-page .global-sourcing-enquiry-points{
+  margin-top:26px;
+  padding:19px 20px;
+  border:1px solid var(--border-color);
+  border-left:4px solid var(--color-primary);
+  border-radius:0 12px 12px 0;
+  background:var(--bg-card);
+}
+.site-page .global-sourcing-enquiry-points p{
+  font-size:.86rem;
+}
+.site-page .global-sourcing-form-panel{
+  padding:clamp(22px,3.2vw,36px);
+  border:1px solid var(--border-color);
+  border-radius:16px;
+  background:var(--bg-card);
+  box-shadow:0 12px 34px var(--overlay-black-06);
+}
+.site-page .global-sourcing-form-heading{
+  margin:0 0 25px;
+  padding:0 0 20px;
+  border-bottom:1px solid var(--border-color);
+}
+.site-page .global-sourcing-form-kicker{
+  display:inline-block;
+  margin-bottom:8px;
+  color:var(--color-primary);
+  font-size:.68rem;
+  font-weight:850;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+.site-page .global-sourcing-form-heading h3{
+  margin:0;
+  color:var(--text-primary);
+  font-family:var(--font-heading);
+  font-size:1.35rem;
+  letter-spacing:-.025em;
+}
+.site-page .global-sourcing-form-heading p{
+  margin:6px 0 0;
+  color:var(--text-secondary);
+  font-size:.83rem;
+  line-height:1.55;
+}
+.site-page .global-sourcing-form-grid{
+  gap:16px 18px;
+}
+.site-page .global-sourcing-form .form-group{
+  margin-bottom:17px;
+}
+.site-page .global-sourcing-form label{
+  margin-bottom:7px;
+  font-size:.83rem;
+  font-weight:750;
+}
+.site-page .global-sourcing-form input,
+.site-page .global-sourcing-form select,
+.site-page .global-sourcing-form textarea{
+  min-height:48px;
+  padding:12px 13px;
+  border:1px solid #D8DDE3;
+  border-radius:9px;
+  background:#fff;
+  font-size:.9rem;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.site-page .global-sourcing-form textarea{
+  min-height:136px;
+  line-height:1.6;
+}
+.site-page .global-sourcing-form input:hover,
+.site-page .global-sourcing-form select:hover,
+.site-page .global-sourcing-form textarea:hover{
+  border-color:#AEB6C0;
+}
+.site-page .global-sourcing-form input:focus-visible,
+.site-page .global-sourcing-form select:focus-visible,
+.site-page .global-sourcing-form textarea:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--color-primary) 14%,transparent);
+  outline-offset:1px;
+  border-color:var(--color-primary);
+}
+.site-page .global-sourcing-media-group{
+  margin:12px 0 20px;
+  padding:20px;
+  border:1px dashed #C8CFD7;
+  border-radius:12px;
+  background:var(--bg-body);
+}
+.site-page .global-sourcing-media-help{
+  max-width:720px;
+  color:var(--text-secondary);
+  font-size:.8rem;
+  line-height:1.65;
+}
+.site-page .global-sourcing-media-group input[type=file]{
+  min-height:50px;
+  border:1px solid var(--border-color);
+  border-radius:9px;
+  background:var(--bg-card);
+  font-size:.84rem;
+}
+.site-page .global-sourcing-submit{
+  width:100%;
+  min-height:52px;
+  border-radius:9px;
+  font-weight:800;
+  letter-spacing:.01em;
+}
+.site-page .global-sourcing-form-status,
+.site-page #globalSourcingFormStatus{
+  margin-top:12px;
+  line-height:1.6;
+}
+.site-page .global-sourcing-form-note{
+  margin-top:17px;
+  padding-top:14px;
+  border-top:1px solid var(--border-color);
+  font-size:.79rem;
+  line-height:1.65;
+}
+.site-page .global-sourcing-whatsapp{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:10px 16px;
+  border-radius:9px;
+}
+
+.site-page .global-sourcing-faq-section{
+  background:var(--bg-body);
+}
+.site-page .global-sourcing-faq-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.site-page .global-sourcing-faq{
+  padding:0;
+  overflow:hidden;
+  border:1px solid var(--border-color);
+  border-radius:12px;
+  background:var(--bg-card);
+  box-shadow:0 2px 10px var(--overlay-black-03);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.site-page .global-sourcing-faq:hover{
+  border-color:color-mix(in srgb,var(--color-primary) 30%,var(--border-color));
+}
+.site-page .global-sourcing-faq[open]{
+  border-color:color-mix(in srgb,var(--color-primary) 38%,var(--border-color));
+  box-shadow:0 7px 20px var(--overlay-black-05);
+}
+.site-page .global-sourcing-faq summary{
+  position:relative;
+  min-height:68px;
+  padding:20px 54px 20px 20px;
+  list-style:none;
+  font-family:var(--font-heading);
+  font-size:.9rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.site-page .global-sourcing-faq summary::-webkit-details-marker{
+  display:none;
+}
+.site-page .global-sourcing-faq summary::after{
+  content:"+";
+  position:absolute;
+  top:50%;
+  right:18px;
+  display:grid;
+  width:26px;
+  height:26px;
+  place-items:center;
+  border-radius:8px;
+  background:var(--bg-body);
+  color:var(--color-primary);
+  font-size:1.1rem;
+  font-weight:500;
+  transform:translateY(-50%);
+}
+.site-page .global-sourcing-faq[open] summary::after{
+  content:"−";
+  background:color-mix(in srgb,var(--color-primary) 9%,white);
+}
+.site-page .global-sourcing-faq p{
+  margin:0;
+  padding:0 20px 20px;
+  color:var(--text-secondary);
+  font-size:.87rem;
+  line-height:1.7;
+}
+.site-page .global-sourcing-faq-note{
+  margin-top:19px;
+  font-size:.83rem;
+}
+
+.site-page .global-sourcing-final-cta{
+  padding-top:12px;
+  background:var(--bg-body);
+}
+.site-page .global-sourcing-final-cta-panel{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);
+  align-items:center;
+  gap:30px;
+  padding:clamp(26px,4.2vw,44px);
+  border:1px solid var(--color-secondary);
+  border-left:5px solid var(--color-primary);
+  border-radius:16px;
+  background:var(--color-secondary);
+  box-shadow:var(--shadow-md);
+}
+.site-page .global-sourcing-final-cta-panel .global-sourcing-eyebrow{
+  color:var(--overlay-white-75);
+  font-size:.7rem;
+}
+.site-page .global-sourcing-final-cta-panel h2{
+  max-width:680px;
+  margin:0 0 11px;
+  color:var(--bg-card);
+  font-family:var(--font-heading);
+  font-size:clamp(1.5rem,2.8vw,2.2rem);
+  letter-spacing:-.035em;
+  line-height:1.14;
+}
+.site-page .global-sourcing-final-cta-panel p{
+  max-width:680px;
+  margin:0;
+  color:var(--overlay-white-78);
+  font-size:.9rem;
+  line-height:1.7;
+}
+.site-page .global-sourcing-final-cta-actions{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:13px;
+}
+.site-page .global-sourcing-final-cta-actions .btn{
+  min-height:50px;
+  justify-content:center;
+  border-radius:9px;
+  font-weight:800;
+}
+.site-page .global-sourcing-final-cta-phone{
+  color:var(--overlay-white-90);
+  font-size:.84rem;
+  font-weight:700;
+  text-align:center;
+  text-decoration:none;
+  text-underline-offset:4px;
+}
+.site-page .global-sourcing-final-cta-phone:hover{
+  color:var(--bg-card);
+  text-decoration:underline;
+}
+.site-page .global-sourcing-hero a:focus-visible,
+.site-page .global-sourcing-final-cta a:focus-visible,
+.site-page .global-sourcing-faq summary:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--color-primary) 42%,white);
+  outline-offset:3px;
+  border-radius:5px;
+}
+
+@media(max-width:1100px){
+  .site-page .global-sourcing-hero{
+    min-height:0;
+  }
+  .site-page .global-sourcing-hero-layout{
+    grid-template-columns:minmax(0,1fr) minmax(280px,.78fr);
+    gap:28px;
+  }
+  .site-page .global-sourcing-grid,
+  .site-page .global-sourcing-steps{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .site-page .global-sourcing-enquiry-layout{
+    grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);
+    gap:28px;
+  }
+}
+@media(max-width:820px){
+  .site-page .global-sourcing-hero-layout{
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+  .site-page .global-sourcing-hero .hero-content{
+    max-width:760px;
+  }
+  .site-page .global-sourcing-hero-card{
+    max-width:620px;
+  }
+  .site-page .global-sourcing-enquiry-layout{
+    grid-template-columns:1fr;
+  }
+  .site-page .global-sourcing-enquiry-copy{
+    position:static;
+    max-width:720px;
+  }
+  .site-page .global-sourcing-enquiry-copy h2{
+    max-width:620px;
+  }
+  .site-page .global-sourcing-enquiry-points{
+    margin-top:18px;
+  }
+}
+@media(max-width:640px){
+  .site-page .global-sourcing-hero{
+    padding:36px 0 30px;
+    background-image:linear-gradient(90deg,var(--overlay-white-96),var(--overlay-white-82)),var(--hero-image,none);
+    background-position:68% center;
+  }
+  .site-page .global-sourcing-hero h1{
+    max-width:580px;
+    font-size:clamp(2rem,9vw,2.8rem);
+    line-height:1.04;
+  }
+  .site-page .global-sourcing-hero .global-sourcing-intro{
+    font-size:.92rem;
+    line-height:1.68;
+  }
+  .site-page .global-sourcing-actions{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:9px;
+    margin-top:21px;
+  }
+  .site-page .global-sourcing-actions .btn{
+    width:100%;
+    justify-content:center;
+  }
+  .site-page .global-sourcing-proof{
+    align-items:flex-start;
+    font-size:.76rem!important;
+  }
+  .site-page .global-sourcing-hero-card{
+    padding:21px;
+    border-radius:14px;
+  }
+  .site-page .global-sourcing-milestone{
+    grid-template-columns:1fr;
+    gap:15px;
+    padding:23px;
+  }
+  .site-page .global-sourcing-milestone-mark{
+    width:54px;
+    height:54px;
+    border-radius:13px;
+  }
+  .site-page .global-sourcing-grid,
+  .site-page .global-sourcing-steps,
+  .site-page .global-sourcing-checklist-list,
+  .site-page .global-sourcing-form-grid,
+  .site-page .global-sourcing-faq-list{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .site-page .global-sourcing-card{
+    grid-template-columns:46px minmax(0,1fr);
+    min-height:0;
+    padding:20px;
+    column-gap:13px;
+  }
+  .site-page .global-sourcing-card-number{
+    width:42px;
+    height:42px;
+  }
+  .site-page .global-sourcing-card h3{
+    font-size:.96rem;
+  }
+  .site-page .global-sourcing-other{
+    padding:20px;
+  }
+  .site-page .global-sourcing-other .btn{
+    width:100%;
+    justify-content:center;
+  }
+  .site-page .global-sourcing-step{
+    min-height:0;
+    padding:21px;
+  }
+  .site-page .global-sourcing-checklist-panel,
+  .site-page .global-sourcing-terms-panel,
+  .site-page .global-sourcing-form-panel{
+    padding:21px;
+  }
+  .site-page .global-sourcing-checklist-list{
+    gap:11px;
+  }
+  .site-page .global-sourcing-enquiry-copy h2{
+    font-size:1.85rem;
+  }
+  .site-page .global-sourcing-form-heading{
+    margin-bottom:20px;
+    padding-bottom:17px;
+  }
+  .site-page .global-sourcing-media-group{
+    padding:15px;
+  }
+  .site-page .global-sourcing-final-cta-panel{
+    grid-template-columns:1fr;
+    gap:22px;
+    padding:23px;
+  }
+  .site-page .global-sourcing-faq summary{
+    min-height:62px;
+    padding:18px 52px 18px 17px;
+  }
+  .site-page .global-sourcing-faq p{
+    padding:0 17px 18px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .site-page .global-sourcing-card,
+  .site-page .global-sourcing-faq,
+  .site-page .global-sourcing-form input,
+  .site-page .global-sourcing-form select,
+  .site-page .global-sourcing-form textarea{
+    transition:none!important;
+  }
+  .site-page .global-sourcing-card:hover{
+    transform:none;
+  }
+}
