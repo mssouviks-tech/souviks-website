@@ -26,6 +26,10 @@ const MIME_EXTENSIONS: Record<string, string[]> = {
   "video/quicktime": ["mov"],
   "video/webm": ["webm"],
   "video/3gpp": ["3gp"],
+  "application/pdf": ["pdf"],
+  "text/csv": ["csv"],
+  "application/vnd.ms-excel": ["xls", "csv"],
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": ["xlsx"],
 };
 const ALLOWED_EXTENSIONS = Object.values(MIME_EXTENSIONS).flat().join("|");
 
