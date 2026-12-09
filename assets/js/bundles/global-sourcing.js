@@ -427,14 +427,46 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!successPanel || !successReference || !successDetails) return;
     successReference.textContent = reference;
     successDetails.replaceChildren();
+    const labels = lang === "hi"
+      ? {
+          requirement: "ज़रूरत",
+          quantity: "मात्रा",
+          destination: "डिलीवरी स्थान",
+          vehicle: "वाहन / फिटमेंट",
+          partReference: "पार्ट रेफरेंस",
+          preferredBrand: "पसंदीदा ब्रांड",
+          attachments: "संलग्न फ़ाइलें",
+          none: "कोई नहीं"
+        }
+      : lang === "bn"
+        ? {
+            requirement: "চাহিদা",
+            quantity: "পরিমাণ",
+            destination: "ডেলিভারির গন্তব্য",
+            vehicle: "গাড়ি / ফিটমেন্ট",
+            partReference: "পার্ট রেফারেন্স",
+            preferredBrand: "পছন্দের ব্র্যান্ড",
+            attachments: "সংযুক্ত ফাইল",
+            none: "কোনওটি নয়"
+          }
+        : {
+            requirement: "Requirement",
+            quantity: "Quantity",
+            destination: "Delivery destination",
+            vehicle: "Vehicle / fitment",
+            partReference: "Part reference",
+            preferredBrand: "Preferred brand",
+            attachments: "Attachments",
+            none: "None"
+          };
     const rows = [
-      ["Requirement", summary.product],
-      ["Quantity", summary.quantity],
-      ["Delivery destination", summary.destination],
-      ["Vehicle / fitment", summary.vehicle],
-      ["Part reference", summary.partReference],
-      ["Preferred brand", summary.preferredBrand],
-      ["Attachments", summary.attachments.join(", ") || "None"]
+      [labels.requirement, summary.product],
+      [labels.quantity, summary.quantity],
+      [labels.destination, summary.destination],
+      [labels.vehicle, summary.vehicle],
+      [labels.partReference, summary.partReference],
+      [labels.preferredBrand, summary.preferredBrand],
+      [labels.attachments, summary.attachments.join(", ") || labels.none]
     ].filter(([, fieldValue]) => fieldValue && fieldValue !== "Not specified");
     rows.forEach(([label, fieldValue]) => {
       const item = document.createElement("li");
