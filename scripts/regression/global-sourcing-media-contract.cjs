@@ -5,6 +5,7 @@ const { readFileSync } = require("node:fs");
 const read = path => readFileSync(path, "utf8");
 const edge = read("supabase/functions/global-sourcing-media/index.ts");
 const migration = read("supabase/migrations/20261209112541_global_sourcing_media_bucket.sql");
+const documentMigration = read("supabase/migrations/20261209125422_global_sourcing_document_mime_types.sql");
 const client = read("assets/js/bundles/global-sourcing.js");
 const css = read("assets/css/bundles/global-sourcing.css");
 const headers = read("_headers");
@@ -18,8 +19,8 @@ for (const language of ["en", "hi", "bn"]) {
   assert.match(html, /id="sourceMediaPreview"/, language + " media preview area missing");
   assert.match(html, /id="sourceMediaProgress"/, language + " upload progress missing");
 
-  assert.match(html, /application\\/pdf/, language + " PDF attachment missing");
-  assert.match(html, /application\\/vnd\\.openxmlformats-officedocument\\.spreadsheetml\\.sheet/, language + " XLSX attachment missing");
+  assert.ok(html.includes("application/pdf"), language + " PDF attachment missing");
+  assert.ok(html.includes("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"), language + " XLSX attachment missing");
   assert.match(html, /id="sourceVehicleMake"/, language + " structured vehicle make missing");
   assert.match(html, /id="sourceVehicleChassis"/, language + " optional VIN field missing");
   assert.match(html, /id="globalSourcingSuccess"/, language + " submission confirmation missing");
@@ -71,13 +72,13 @@ assert.match(workflow, /supabase\/functions\/global-sourcing-media\/index\.ts/);
 assert.match(workflow, /scripts\/regression\/global-sourcing-media-contract\.cjs/);
 
 
-assert.match(edge, /"application\\/pdf": \\["pdf"\\]/);
-assert.match(edge, /"text\\/csv": \\["csv"\\]/);
-assert.match(edge, /"application\\/vnd\\.ms-excel": \\["xls", "csv"\\]/);
-assert.match(edge, /"application\\/vnd\\.openxmlformats-officedocument\\.spreadsheetml\\.sheet": \\["xlsx"\\]/);
-assert.match(client, /pdf: "application\\/pdf"/);
-assert.match(client, /csv: "text\\/csv"/);
-assert.match(client, /xlsx: "application\\/vnd\\.openxmlformats-officedocument\\.spreadsheetml\\.sheet"/);
+assert.ok(edge.includes('"application/pdf": ["pdf"]'));
+assert.ok(edge.includes('"text/csv": ["csv"]'));
+assert.ok(edge.includes('"application/vnd.ms-excel": ["xls", "csv"]'));
+assert.ok(edge.includes('"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": ["xlsx"]'));
+assert.ok(client.includes('pdf: "application/pdf"'));
+assert.ok(client.includes('csv: "text/csv"'));
+assert.ok(client.includes('xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"'));
 assert.match(client, /globalSourcingSuccess/);
 assert.match(client, /sourceVehicleMake/);
 
