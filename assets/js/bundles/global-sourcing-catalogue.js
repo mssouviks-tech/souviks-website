@@ -486,7 +486,7 @@
       oem: "4088866",
       usage: "Fuel gear / transfer-pump reference; supplier must confirm this is the complete pump, not an internal component.",
       application: "Cummins ISLE / QSC / QSL",
-      image: "/assets/images/global-sourcing/reference/fuel-pump.webp",
+      image: "/assets/images/global-sourcing/products/fuel-lift-pump.webp",
       imageStandalone: true
     },
 {
@@ -2087,7 +2087,7 @@
       usage: "YC Auto identifies this as a fuel pump for QSK45/QSK60. Confirm pump arrangement, calibration and engine serial before ordering.",
       application: "Cummins QSK45 / QSK60 – marine, off-highway generator and mining-equipment applications listed",
       source: "YC Auto catalogue, p. 13",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/fuel-lift-pump.webp",
       imageStandalone: true
     },
 {
@@ -2098,7 +2098,7 @@
       usage: "YC Auto's Chinese description identifies this as a gear fuel pump for X15/QSX15/ISX15. Confirm gear profile, mounting and engine revision.",
       application: "Cummins X15 / QSX15 / ISX15 – marine, off-highway generator and mining-truck applications listed",
       source: "YC Auto catalogue, p. 13",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/fuel-lift-pump.webp",
       imageStandalone: true
     },
 {
