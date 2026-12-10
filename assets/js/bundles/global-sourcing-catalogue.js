@@ -4078,7 +4078,7 @@
       usage: "FORALL Scania 2026 Engine and Transmission Group listing. Catalogue specification: Ø480; d=Ø62; h=83 mm; 47.6 kg. REF/OE numbers are for identification only; match exact P/G/R/T or 3/4 Series vehicle, engine, dimensions and mounting/connection before ordering.",
       application: "Scania – engine/transmission group; exact model/chassis to be confirmed by VIN and part dimensions",
       source: "FORALL Scania Product Catalogue 2026, p. 71",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/flywheel.webp",
       imageStandalone: true
     },
 {
@@ -4089,7 +4089,7 @@
       usage: "FORALL Scania 2026 Engine and Transmission Group listing. Catalogue specification: Ø480; d=Ø62; h=83 mm; 49.335 kg. REF/OE numbers are for identification only; match exact P/G/R/T or 3/4 Series vehicle, engine, dimensions and mounting/connection before ordering.",
       application: "Scania – engine/transmission group; exact model/chassis to be confirmed by VIN and part dimensions",
       source: "FORALL Scania Product Catalogue 2026, p. 71",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/flywheel.webp",
       imageStandalone: true
     },
 {
@@ -4100,7 +4100,7 @@
       usage: "FORALL Scania 2026 Engine and Transmission Group listing. Catalogue specification: Ø480; d=Ø62; h=83.5 mm; 46.85 kg. REF/OE numbers are for identification only; match exact P/G/R/T or 3/4 Series vehicle, engine, dimensions and mounting/connection before ordering.",
       application: "Scania – engine/transmission group; exact model/chassis to be confirmed by VIN and part dimensions",
       source: "FORALL Scania Product Catalogue 2026, p. 71",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/flywheel.webp",
       imageStandalone: true
     },
 {
@@ -4111,7 +4111,7 @@
       usage: "FORALL Scania 2026 Engine and Transmission Group listing. Catalogue specification: Ø480; d=Ø62; h=83.5 mm; 46.7 kg. REF/OE numbers are for identification only; match exact P/G/R/T or 3/4 Series vehicle, engine, dimensions and mounting/connection before ordering.",
       application: "Scania – engine/transmission group; exact model/chassis to be confirmed by VIN and part dimensions",
       source: "FORALL Scania Product Catalogue 2026, p. 71",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/flywheel.webp",
       imageStandalone: true
     },
 {
@@ -4122,7 +4122,7 @@
       usage: "FORALL Scania 2026 Engine and Transmission Group listing. Catalogue specification: Ø480; d=Ø62; h=85 mm; 47 kg. REF/OE numbers are for identification only; match exact P/G/R/T or 3/4 Series vehicle, engine, dimensions and mounting/connection before ordering.",
       application: "Scania – engine/transmission group; exact model/chassis to be confirmed by VIN and part dimensions",
       source: "FORALL Scania Product Catalogue 2026, p. 71",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/flywheel.webp",
       imageStandalone: true
     },
 {
@@ -4133,7 +4133,7 @@
       usage: "FORALL Scania 2026 Engine and Transmission Group listing. Catalogue specification: Approx. 47 kg; other dimensions not stated. REF/OE numbers are for identification only; match exact P/G/R/T or 3/4 Series vehicle, engine, dimensions and mounting/connection before ordering.",
       application: "Scania – engine/transmission group; exact model/chassis to be confirmed by VIN and part dimensions",
       source: "FORALL Scania Product Catalogue 2026, p. 71",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/flywheel.webp",
       imageStandalone: true
     },
 {
@@ -4144,7 +4144,7 @@
       usage: "FORALL Scania 2026 Engine and Transmission Group listing. Catalogue specification: Ø429.5; 5.335 kg. REF/OE numbers are for identification only; match exact P/G/R/T or 3/4 Series vehicle, engine, dimensions and mounting/connection before ordering.",
       application: "Scania – engine/transmission group; exact model/chassis to be confirmed by VIN and part dimensions",
       source: "FORALL Scania Product Catalogue 2026, p. 72",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/ring-gear.webp",
       imageStandalone: true
     }
   ];
