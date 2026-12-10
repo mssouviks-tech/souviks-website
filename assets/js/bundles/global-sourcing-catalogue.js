@@ -235,7 +235,7 @@
       oem: "4900995 / 4900715",
       usage: "Cylinder-head assembly for the listed A2300 application; confirm casting and engine serial.",
       application: "Cummins A2300",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-4bt39.webp",
       imageStandalone: true
     },
     {
@@ -255,7 +255,7 @@
       oem: "4936081 / 3977225 / 2831474 / 5361593 / 5364892 / 5282703 / 3977222",
       usage: "Supplier-listed reference group for QSB6.7 / 6D107; confirm exact casting, valve arrangement and serial range.",
       application: "Cummins QSB6.7 / Komatsu 6D107",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-6bt59-6d102.webp",
       imageStandalone: true
     },
     {
@@ -265,7 +265,7 @@
       oem: "4941496 / 4941495 / 5282708 / 5363645 / 5361608 / 5311253 / 4934249 / 3973655",
       usage: "Multiple references are grouped in the supplier catalogue; confirm engine variant and casting before quotation.",
       application: "Cummins QSB4.5 / ISDE4.5 / ISBE4.5 / Komatsu 4D107",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-4bt39.webp",
       imageStandalone: true
     },
     {
@@ -275,7 +275,7 @@
       oem: "5271176 / 5307154 / 5264128",
       usage: "Cylinder-head reference for ISF2.8 / QSF2.8; match casting and engine serial.",
       application: "Cummins ISF2.8 / QSF2.8",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-4bt39.webp",
       imageStandalone: true
     },
     {
@@ -285,7 +285,7 @@
       oem: "5258274 / 5271866 / 4995524 / 5258275 / 4995525",
       usage: "Supplier-listed reference group for ISF3.8 / QSF3.8; confirm exact casting and build revision.",
       application: "Cummins ISF3.8 / QSF3.8",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-4bt39.webp",
       imageStandalone: true
     },
     {
@@ -295,7 +295,7 @@
       oem: "3697216 / 3697215 / 3697214",
       usage: "Cylinder-head references for ISG12; verify casting, valve train and engine serial.",
       application: "Cummins ISG12",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-6bt59-6d102.webp",
       imageStandalone: true
     },
     {
@@ -305,7 +305,7 @@
       oem: "3973493 / 4938632",
       usage: "Cylinder-head references for selected 6CT8.3 / L9.3 configurations; confirm casting and revision.",
       application: "Cummins 6CT8.3 / L9.3",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-6bt59-6d102.webp",
       imageStandalone: true
     },
     {
@@ -315,7 +315,7 @@
       oem: "4942138 / 5282720 / 4897984 / 5339588 / 5339592 / 5529512 / 5365711",
       usage: "Supplier-listed reference group; verify engine family, cylinder-head casting and serial range.",
       application: "Cummins 6L / ISLE / QSL9.3 / QSC8.3",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-6bt59-6d102.webp",
       imageStandalone: true
     },
     {
@@ -325,7 +325,7 @@
       oem: "3055098 / 3406734 / 3411809 / 3050418 / 3046760 / 4915442 / 4915441 / 3411798",
       usage: "References for listed NT855 / QSNT855 applications, including off-highway and marine listings; confirm exact head and configuration.",
       application: "Cummins NT855 / QSNT855",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-6bt59-6d102.webp",
       imageStandalone: true
     },
     {
@@ -335,7 +335,7 @@
       oem: "2864016 / 2864012 / 4952843 / 4952444 / 2864010 / 2864013",
       usage: "Supplier-listed reference group; verify engine variant, casting and machine application.",
       application: "Cummins QSM11 / ISM11 / M11 / L10",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-6bt59-6d102.webp",
       imageStandalone: true
     },
     {
@@ -345,7 +345,7 @@
       oem: "3646323 / 3640320 / 3639984 / 3068400 / 3081066 / 3811981 / 3811985 / 3640321 / 3646324 / 3634258",
       usage: "Reference group for industrial, marine and generator applications; confirm exact K-series engine build and casting.",
       application: "Cummins KTA19 / K19 / QSK19",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-6bt59-6d102.webp",
       imageStandalone: true
     },
     {
@@ -375,7 +375,7 @@
       oem: "5413782 / 5658283 / 5658287 / 5413784 / 4331387 / 4962732 / 4386011",
       usage: "Supplier-listed reference group; confirm emissions family, casting, valve arrangement and engine serial.",
       application: "Cummins X15 / ISX15 / QSX15",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-6bt59-6d102.webp",
       imageStandalone: true
     },
 
@@ -576,7 +576,7 @@
       oem: "4946586 / 4929972 / 4932333 / 4932528 / 4932675 / 4990451 / 4991099 / 4955412 / 5302096",
       usage: "Cylinder-block references for selected QSB6.7 / 6D107 engines; verify casting and whether the application is road or off-highway.",
       application: "Cummins QSB6.7 / Komatsu 6D107",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-qsb67-6d107.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -586,7 +586,7 @@
       oem: "3939313 / 3970752 / 3971387 / 4947363 / 4993493 / 5289666 / 4089241 / 5260561",
       usage: "Single-thermostat block configuration for selected 6CT8.3 engines; do not mix with the dual-thermostat casting.",
       application: "Cummins 6CT8.3 – single-thermostat configuration",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6ct83-single-thermostat.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -596,7 +596,7 @@
       oem: "3971411",
       usage: "Dual-thermostat block configuration for selected 6CT8.3 engines; confirm engine variant and casting before quotation.",
       application: "Cummins 6CT8.3 – dual-thermostat configuration",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6ct83-dual-thermostat.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -657,7 +657,7 @@
       usage: "The YC crankshaft catalogue lists the K19 engine application without an OEM reference. The adjacent application notes identify marine, off-highway generator and mining uses; verify engine serial and crankshaft dimensions.",
       application: "Cummins K19 – marine, off-highway generator and mining equipment",
       source: "YC Auto catalogue, p. 9",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1218,7 +1218,7 @@
       usage: "Block references shown for ISLE 6L, QSC8.3 and QSL9.3. Verify casting, assembly level and engine serial.",
       application: "Cummins ISLE 6L / QSC8.3 / QSL9.3 – Dongfeng, Hyundai and Komatsu applications listed",
       source: "YC Auto catalogue, p. 3",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6bt59-6d102.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1229,7 +1229,7 @@
       usage: "Block reference for ISG12; confirm casting and Foton Auman engine variant.",
       application: "Cummins ISG12 – Foton Auman",
       source: "YC Auto catalogue, p. 3",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6bt59-6d102.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1240,7 +1240,7 @@
       usage: "Block references shown for ISM11, QSM11 and M11; confirm build level and serial range.",
       application: "Cummins ISM11 / QSM11 / M11 – XCMG, Shacman, marine and drilling-rig applications listed",
       source: "YC Auto catalogue, p. 4",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6bt59-6d102.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1251,7 +1251,7 @@
       usage: "Block reference for NT855 / QSNT855; confirm engine series and marine/industrial configuration.",
       application: "Cummins NT855 / QSNT855 – Shantui, marine and off-highway generator applications listed",
       source: "YC Auto catalogue, p. 4",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6bt59-6d102.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1262,7 +1262,7 @@
       usage: "Block reference for K19 / KTA19 / QSK19; verify casting and engine build.",
       application: "Cummins K19 / KTA19 / QSK19 – marine and off-highway generator applications listed",
       source: "YC Auto catalogue, p. 4",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6bt59-6d102.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1273,7 +1273,7 @@
       usage: "Block reference for X15 / ISX15 / QSX15. Confirm exact engine family and equipment application.",
       application: "Cummins X15 / ISX15 / QSX15 – Foton Auman, mining-truck and Hyundai excavator applications listed",
       source: "YC Auto catalogue, p. 4",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6bt59-6d102.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1295,7 +1295,7 @@
       usage: "References listed for ISDE6, ISBE6 and QSB6.7; verify engine serial and journal sizes.",
       application: "Cummins ISDE6 / ISBE6 / QSB6.7 – Komatsu 6D107, Dongfeng, Case and Hyundai applications listed",
       source: "YC Auto catalogue, p. 7",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1306,7 +1306,7 @@
       usage: "Crankshaft references for 6CT8.3; confirm crank nose, flywheel flange and journals.",
       application: "Cummins 6CT8.3 – Dongfeng, Case, Hyundai and Komatsu applications listed",
       source: "YC Auto catalogue, p. 7",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1317,7 +1317,7 @@
       usage: "Crankshaft reference for QSC8.3; verify configuration and engine serial.",
       application: "Cummins QSC8.3 – Dongfeng, Case, Hyundai and Komatsu applications listed",
       source: "YC Auto catalogue, p. 7",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1328,7 +1328,7 @@
       usage: "Crankshaft reference for ISLE 6L / QSL9.3; verify engine revision and journal sizes.",
       application: "Cummins ISLE 6L / QSL9.3 – Dongfeng, Case, Hyundai and Komatsu applications listed",
       source: "YC Auto catalogue, p. 7",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1339,7 +1339,7 @@
       usage: "References listed for M11 / ISM11 / QSM11; validate engine arrangement and serial break.",
       application: "Cummins M11 / ISM11 / QSM11 – XCMG, Shacman, marine and drilling-rig applications listed",
       source: "YC Auto catalogue, p. 9",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1350,7 +1350,7 @@
       usage: "Multiple crankshaft references for X15 / ISX15 / QSX15; compare engine serial and geometry before supply.",
       application: "Cummins X15 / ISX15 / QSX15 – marine, off-highway generator and mining-truck applications listed",
       source: "YC Auto catalogue, p. 9",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1361,7 +1361,7 @@
       usage: "Crankshaft references for NT855 / QSNT855; check counterweight and flange arrangement.",
       application: "Cummins NT855 / QSNT855 – Shantui, marine and off-highway generator applications listed",
       source: "YC Auto catalogue, p. 9",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -1405,7 +1405,7 @@
       usage: "Crankshaft references listed for ISG11 / ISG12; check exact engine family and Foton build.",
       application: "Cummins ISG11 / ISG12 – Foton applications listed",
       source: "YC Auto catalogue, p. 9",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
