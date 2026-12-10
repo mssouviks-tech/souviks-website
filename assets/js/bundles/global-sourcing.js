@@ -97,6 +97,21 @@ document.addEventListener("DOMContentLoaded", () => {
   let uploadedMedia = null;
 
   const value = id => document.getElementById(id)?.value?.trim() || "";
+
+  // Product-reference buttons add the selected family to the enquiry field.
+  document.querySelectorAll("[data-sourcing-reference]").forEach(link => {
+    link.addEventListener("click", () => {
+      const productField = document.getElementById("sourceProduct");
+      const selectedReference = link.dataset.sourcingReference?.trim();
+      if (!productField || !selectedReference) return;
+      const existing = productField.value.trim();
+      const selections = existing ? existing.split(/\\n+/).map(item => item.trim()) : [];
+      if (!selections.includes(selectedReference)) {
+        productField.value = existing ? existing + "\\n" + selectedReference : selectedReference;
+      }
+    });
+  });
+
   const setStatus = (message, type = "") => {
     if (!status) return;
     status.textContent = message;
