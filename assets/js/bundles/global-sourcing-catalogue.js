@@ -466,7 +466,7 @@
       oem: "3901569",
       usage: "Connects piston to crankshaft in listed 6BT engine applications; verify length and bearing sizes.",
       application: "Cummins 6BT diesel engine",
-      image: "/assets/images/global-sourcing/reference/connecting-rod.webp",
+      image: "/assets/images/global-sourcing/products/connecting-rod-6bt.webp",
       imageStandalone: true
     },
 {
