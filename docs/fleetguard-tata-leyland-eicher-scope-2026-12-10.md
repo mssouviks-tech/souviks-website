@@ -1,0 +1,38 @@
+# Fleetguard Tata / Ashok Leyland / Eicher catalogue reconciliation — 10 December 2026
+
+## Scope
+- Source: supplied `fleetguard.pdf` (48 pages).
+- Included manufacturer sections: Tata HCV (printed pages 2–10), Ashok Leyland (11–17), Tata LCV (18–20), Eicher (21–23).
+- Excluded: DEF products, filter housings / air-cleaner housings, centre bearings, AIS parts, and products exclusively assigned to other manufacturers.
+- Shared Fleetguard P/Ns are represented once where identity is confirmed; make-specific OEM references remain separately attributed.
+
+## OEM rules
+- Tata: 12-digit numeric reference.
+- Ashok Leyland: alphanumeric reference.
+- Eicher: 8–9-character reference.
+- These are validation heuristics, not permission to rewrite source data. Preserve the exact printed reference and flag conflicts.
+- Fleetguard P/N and vehicle-manufacturer OEM reference are stored separately.
+
+## Initial repository reconciliation
+- Existing Fleetguard listings checked: 31.
+- Source-listed OEM references added through the build-time overlay: 29 existing product records.
+- Exact references and printed page pointers are in `fleetguard-tata-leyland-eicher-oem-reconciliation-2026-12-10.csv`.
+- Potential duplicate: repository SKUs SVKS000283 (FF0554400) and SVKS000290 (FF5544) both point to Fleetguard catalogue P/N FF5544. Both are flagged for identity/variant deduplication.
+- SVKS000686 / FA00167 is listed in Tata and Ashok Leyland sections. The existing Eicher application is not confirmed by those source entries.
+- FS1003 appears in Tata and Eicher sections, but the Eicher-page reference is F7B02900. That reference is not being attributed to Eicher until maker ownership is verified.
+- No price, stock, GST, HSN or activation fields are modified by this overlay.
+
+## Remaining work before merge
+1. Extract all eligible Tata, Ashok Leyland and Eicher rows from the source PDF, excluding the requested product families.
+2. Deduplicate common Fleetguard P/Ns and retain all verified maker-specific OEM references.
+3. Research model/engine/application fitment using Fleetguard equipment search and manufacturer/trusted catalogue evidence.
+4. Classify HSN per actual article form and construction; existing low-confidence HSN values are not treated as approved.
+5. Retrieve current official Fleetguard product images and create the requested gallery views only from verified source photography.
+6. Run catalogue build, OEM-format audit, duplicate checks, vehicle projection and full release validation.
+
+## Image status
+No product image was replaced in this tranche. Fleetguard India's online catalogue is a dynamic search application; indexed pages do not expose a stable downloadable image for every part number. PDF crops, reseller photos and generated illustrations are not represented as current official Fleetguard photography.
+
+## Validation status
+- The overlay validates record IDs, Fleetguard brand identity, exact repository part-number identity and maker-specific OEM format.
+- This is an initial draft tranche, not a completed catalogue import or merge-ready release.

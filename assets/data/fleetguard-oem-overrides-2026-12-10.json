@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "source_document": "fleetguard.pdf",
+  "research_date": "2026-12-10",
+  "record_count": 29,
+  "records": [
+    {
+      "id": "SVKS000176",
+      "repository_part_number": "820006900",
+      "fleetguard_catalogue_part_number": "8200069",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "885409041613",
+          "printed_page": 2,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000280",
+      "repository_part_number": "FA0032500",
+      "fleetguard_catalogue_part_number": "FA00325",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "885442011512",
+          "printed_page": 8,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000281",
+      "repository_part_number": "FA0032600",
+      "fleetguard_catalogue_part_number": "FA00326",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "885442041512",
+          "printed_page": 8,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000282",
+      "repository_part_number": "FA0067900",
+      "fleetguard_catalogue_part_number": "FA00679",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "885442212523",
+          "printed_page": 8,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000283",
+      "repository_part_number": "FF0554400",
+      "fleetguard_catalogue_part_number": "FF5544",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "278607989967",
+          "printed_page": 4,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000284",
+      "repository_part_number": "FS1967100",
+      "fleetguard_catalogue_part_number": "FS19671",
+      "oem_references": [
+        {
+          "manufacturer": "Ashok Leyland",
+          "reference": "PHJ00004",
+          "printed_page": 13,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000287",
+      "repository_part_number": "826107400",
+      "fleetguard_catalogue_part_number": "8261074",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "885418032516",
+          "printed_page": 2,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000288",
+      "repository_part_number": "8710124",
+      "fleetguard_catalogue_part_number": "8710124",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "288547700101",
+          "printed_page": 6,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000289",
+      "repository_part_number": "FF5540",
+      "fleetguard_catalogue_part_number": "FF5540",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "278609999822",
+          "printed_page": 4,
+          "source_document": "fleetguard.pdf"
+        },
+        {
+          "manufacturer": "Eicher",
+          "reference": "ID328305",
+          "printed_page": 22,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000290",
+      "repository_part_number": "FF5544",
+      "fleetguard_catalogue_part_number": "FF5544",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "278607989967",
+          "printed_page": 4,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000291",
+      "repository_part_number": "FF5552",
+      "fleetguard_catalogue_part_number": "FF5552",
+      "oem_references": [
+        {
+          "manufacturer": "Ashok Leyland",
+          "reference": "FHJ01000",
+          "printed_page": 12,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000292",
+      "repository_part_number": "FS19636",
+      "fleetguard_catalogue_part_number": "FS19636",
+      "oem_references": [
+        {
+          "manufacturer": "Ashok Leyland",
+          "reference": "F8835100",
+          "printed_page": 13,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000293",
+      "repository_part_number": "FS19669",
+      "fleetguard_catalogue_part_number": "FS19669",
+      "oem_references": [
+        {
+          "manufacturer": "Ashok Leyland",
+          "reference": "FHJ00700",
+          "printed_page": 13,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000294",
+      "repository_part_number": "FS19671",
+      "fleetguard_catalogue_part_number": "FS19671",
+      "oem_references": [
+        {
+          "manufacturer": "Ashok Leyland",
+          "reference": "PHJ00004",
+          "printed_page": 13,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000295",
+      "repository_part_number": "FS19671V",
+      "fleetguard_catalogue_part_number": "FS19671V",
+      "oem_references": [
+        {
+          "manufacturer": "Ashok Leyland",
+          "reference": "FHN00400",
+          "printed_page": 13,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000296",
+      "repository_part_number": "FS20117",
+      "fleetguard_catalogue_part_number": "FS20117",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "278609119910",
+          "printed_page": 5,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000297",
+      "repository_part_number": "LF16079",
+      "fleetguard_catalogue_part_number": "LF16079",
+      "oem_references": [
+        {
+          "manufacturer": "Ashok Leyland",
+          "reference": "X4001000",
+          "printed_page": 14,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000298",
+      "repository_part_number": "LF16305",
+      "fleetguard_catalogue_part_number": "LF16305",
+      "oem_references": [
+        {
+          "manufacturer": "Ashok Leyland",
+          "reference": "F7A05000",
+          "printed_page": 14,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000299",
+      "repository_part_number": "LF16309",
+      "fleetguard_catalogue_part_number": "LF16309",
+      "oem_references": [
+        {
+          "manufacturer": "Ashok Leyland",
+          "reference": "FPA00300",
+          "printed_page": 14,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000347",
+      "repository_part_number": "LF9028",
+      "fleetguard_catalogue_part_number": "LF9028",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "252718130145",
+          "printed_page": 6,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000683",
+      "repository_part_number": "502622200",
+      "fleetguard_catalogue_part_number": "5026222",
+      "oem_references": [
+        {
+          "manufacturer": "Ashok Leyland",
+          "reference": "P5104009",
+          "printed_page": 11,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000684",
+      "repository_part_number": "820007000",
+      "fleetguard_catalogue_part_number": "8200070",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "885409051613",
+          "printed_page": 2,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000685",
+      "repository_part_number": "502349300",
+      "fleetguard_catalogue_part_number": "5023493",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "220747700101",
+          "printed_page": 5,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000686",
+      "repository_part_number": "FA0016700",
+      "fleetguard_catalogue_part_number": "FA00167",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "886741000046",
+          "printed_page": 10,
+          "source_document": "fleetguard.pdf"
+        },
+        {
+          "manufacturer": "Ashok Leyland",
+          "reference": "P4501251",
+          "printed_page": 17,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000687",
+      "repository_part_number": "FF0547900",
+      "fleetguard_catalogue_part_number": "FF5479",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "278609999951",
+          "printed_page": 4,
+          "source_document": "fleetguard.pdf"
+        },
+        {
+          "manufacturer": "Ashok Leyland",
+          "reference": "F8824500",
+          "printed_page": 12,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000688",
+      "repository_part_number": "FS1964400V",
+      "fleetguard_catalogue_part_number": "FS19644V",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "252509120239",
+          "printed_page": 6,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000689",
+      "repository_part_number": "FF5551",
+      "fleetguard_catalogue_part_number": "FF5551",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "278609999828",
+          "printed_page": 4,
+          "source_document": "fleetguard.pdf"
+        },
+        {
+          "manufacturer": "Tata",
+          "reference": "5403508",
+          "printed_page": 4,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000876",
+      "repository_part_number": "FS1003",
+      "fleetguard_catalogue_part_number": "FS1003",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "220747709902",
+          "printed_page": 5,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SVKS000938",
+      "repository_part_number": "820080500",
+      "fleetguard_catalogue_part_number": "8200805",
+      "oem_references": [
+        {
+          "manufacturer": "Tata",
+          "reference": "275144159901",
+          "printed_page": 7,
+          "source_document": "fleetguard.pdf"
+        }
+      ]
+    }
+  ]
+}

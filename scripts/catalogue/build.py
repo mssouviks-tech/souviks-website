@@ -135,6 +135,80 @@ def reconcile_catalogue_projections():
     
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
 
+    # Apply source-listed Fleetguard OEM references as an auditable overlay.
+    fleetguard_oem_override_path = ROOT / "assets/data/fleetguard-oem-overrides-2026-12-10.json"
+    if fleetguard_oem_override_path.exists():
+        try:
+            fleetguard_oem_data = json.loads(fleetguard_oem_override_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise SystemExit(f"Invalid Fleetguard OEM override file: {exc}")
+        fleetguard_records = fleetguard_oem_data.get("records") if isinstance(fleetguard_oem_data, dict) else None
+        if (
+            not isinstance(fleetguard_oem_data, dict)
+            or fleetguard_oem_data.get("schema_version") != 1
+            or not isinstance(fleetguard_records, list)
+            or len(fleetguard_records) != fleetguard_oem_data.get("record_count")
+        ):
+            raise SystemExit("Fleetguard OEM override schema or record count is invalid")
+        catalogue_by_id = {
+            text(product.get("id")): product
+            for product in catalogue
+            if isinstance(product, dict) and text(product.get("id"))
+        }
+        seen_fleetguard_ids = set()
+        for record in fleetguard_records:
+            if not isinstance(record, dict):
+                raise SystemExit("Fleetguard OEM override records must be objects")
+            product_id = text(record.get("id"))
+            if not product_id or product_id in seen_fleetguard_ids:
+                raise SystemExit(f"Missing or duplicate Fleetguard OEM override id: {product_id!r}")
+            seen_fleetguard_ids.add(product_id)
+            product = catalogue_by_id.get(product_id)
+            if (
+                not product
+                or text(product.get("brand_id")).casefold() != "fleetguard"
+                or text(product.get("part_number")) != text(record.get("repository_part_number"))
+            ):
+                raise SystemExit(f"Fleetguard OEM override product identity mismatch: {product_id}")
+            oem_refs = record.get("oem_references")
+            if not isinstance(oem_refs, list) or not oem_refs:
+                raise SystemExit(f"Fleetguard OEM override has no OEM references: {product_id}")
+            new_refs = []
+            for oem in oem_refs:
+                if not isinstance(oem, dict):
+                    raise SystemExit(f"Invalid Fleetguard OEM reference object: {product_id}")
+                maker = text(oem.get("manufacturer"))
+                reference = text(oem.get("reference"))
+                if not maker or not reference:
+                    raise SystemExit(f"Blank Fleetguard OEM maker/reference: {product_id}")
+                if maker == "Tata" and not re.fullmatch(r"\\d{12}", reference):
+                    raise SystemExit(f"Tata OEM reference must be 12 digits: {product_id} / {reference}")
+                if maker == "Ashok Leyland" and not re.fullmatch(r"(?=.*[A-Za-z])(?=.*\\d)[A-Za-z0-9]+", reference):
+                    raise SystemExit(f"Ashok Leyland OEM reference must be alphanumeric: {product_id} / {reference}")
+                if maker == "Eicher" and not re.fullmatch(r"[A-Za-z0-9]{8,9}", reference):
+                    raise SystemExit(f"Eicher OEM reference must be 8–9 characters: {product_id} / {reference}")
+                if maker not in {"Tata", "Ashok Leyland", "Eicher"}:
+                    raise SystemExit(f"Unsupported Fleetguard OEM manufacturer: {maker}")
+                new_refs.append(reference)
+            existing_refs = product.get("manufacturer_part_numbers")
+            if not isinstance(existing_refs, list):
+                existing_refs = []
+            existing_primary = text(product.get("manufacturer_part_number"))
+            merged_refs = list(dict.fromkeys(
+                [text(value) for value in existing_refs if text(value)]
+                + ([existing_primary] if existing_primary else [])
+                + new_refs
+            ))
+            product["manufacturer_part_numbers"] = merged_refs
+            product["manufacturer_part_number"] = merged_refs[0] if merged_refs else ""
+            existing_oem_numbers = product.get("oem_numbers")
+            if not isinstance(existing_oem_numbers, list):
+                existing_oem_numbers = []
+            product["oem_numbers"] = list(dict.fromkeys(
+                [text(value) for value in existing_oem_numbers if text(value)] + new_refs
+            ))
+            product["catalogue_updated_at"] = fleetguard_oem_data.get("research_date", "2026-12-10")
+
     def text(v):
         return str(v or "").strip()
 
