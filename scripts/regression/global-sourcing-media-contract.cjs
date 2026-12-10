@@ -104,6 +104,8 @@ assert.ok(client.includes('pdf: "application/pdf"'));
 assert.ok(client.includes('csv: "text/csv"'));
 assert.ok(client.includes('xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"'));
 assert.match(client, /globalSourcingSuccess/);
-assert.match(client, /sourceVehicleMake/);\nassert.match(client, /data-sourcing-reference/);\nassert.match(client, /productField\\.value = existing/);
+assert.match(client, /sourceVehicleMake/);
+assert.match(client, /data-sourcing-reference/);
+assert.match(client, /productField\.value = existing/);
 
 console.log("Global Sourcing contract passed: multilingual content, private document/media uploads, fitment and confirmation.");
