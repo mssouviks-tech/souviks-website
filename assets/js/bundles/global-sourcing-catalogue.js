@@ -626,7 +626,7 @@
       oem: "1321876",
       usage: "Separate engine-cooling fan blade reference; source weight is approximately 3.5 kg. Confirm blade count, diameter and hub fitment.",
       application: "Scania engine cooling system – exact chassis to be confirmed",
-      image: "/assets/images/global-sourcing/reference/blade-fan-scania-1321876.svg",
+      image: "/assets/images/global-sourcing/products/cooling-fan.webp",
       imageStandalone: true
     },
 {
