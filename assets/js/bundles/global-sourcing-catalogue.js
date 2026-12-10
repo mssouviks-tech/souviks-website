@@ -410,6 +410,116 @@
       application: "Scania 4 Series cooling system",
       image: sprite,
       position: "66.667% 100%"
+    },
+    {
+      id: "cylinder-block-6bt59-6d102",
+      family: "engine-blocks",
+      title: "Cylinder block – Cummins 6BT5.9 / 6D102",
+      oem: "3928797 / 3916255 / 3929048 / 392798 / 3942162 / 3935934 / 3935942 / 3935936",
+      usage: "Cylinder-block references for 6BT5.9 / 6D102 engines; confirm casting, bore and engine serial before supply.",
+      application: "Cummins 6BT5.9 / Komatsu 6D102",
+      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6bt59-6d102.svg",
+      imageStandalone: true
+    },
+    {
+      id: "cylinder-block-qsb67-6d107",
+      family: "engine-blocks",
+      title: "Cylinder block – Cummins QSB6.7 / 6D107",
+      oem: "4946586 / 4929972 / 4932333 / 4932528 / 4932675 / 4990451 / 4991099 / 4955412 / 5302096",
+      usage: "Cylinder-block references for selected QSB6.7 / 6D107 engines; verify casting and whether the application is road or off-highway.",
+      application: "Cummins QSB6.7 / Komatsu 6D107",
+      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-qsb67-6d107.svg",
+      imageStandalone: true
+    },
+    {
+      id: "cylinder-block-6ct83-single",
+      family: "engine-blocks",
+      title: "Cylinder block – Cummins 6CT8.3 (single thermostat)",
+      oem: "3939313 / 3970752 / 3971387 / 4947363 / 4993493 / 5289666 / 4089241 / 5260561",
+      usage: "Single-thermostat block configuration for selected 6CT8.3 engines; do not mix with the dual-thermostat casting.",
+      application: "Cummins 6CT8.3 – single-thermostat configuration",
+      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6ct83-single-thermostat.svg",
+      imageStandalone: true
+    },
+    {
+      id: "cylinder-block-6ct83-dual",
+      family: "engine-blocks",
+      title: "Cylinder block – Cummins 6CT8.3 (dual thermostat)",
+      oem: "3971411",
+      usage: "Dual-thermostat block configuration for selected 6CT8.3 engines; confirm engine variant and casting before quotation.",
+      application: "Cummins 6CT8.3 – dual-thermostat configuration",
+      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6ct83-dual-thermostat.svg",
+      imageStandalone: true
+    },
+    {
+      id: "egr-valve-isbe-isde-qsb67",
+      family: "fuel-system",
+      title: "EGR valve – Cummins ISBE / ISDE / QSB6.7",
+      oem: "2882045 / 5566895",
+      usage: "Exhaust-gas-recirculation valve references; confirm valve design, electrical connector and engine calibration.",
+      application: "Cummins ISBE / ISDE / QSB6.7",
+      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      imageStandalone: true
+    },
+    {
+      id: "cge-ecu-isf28-isf38",
+      family: "fuel-system",
+      title: "CGE ECU – Cummins ISF2.8 / ISF3.8",
+      oem: "5258889 / 5293524",
+      usage: "Engine-control-unit references for ISF2.8 / ISF3.8; confirm software calibration, voltage, connector and engine specification.",
+      application: "Cummins ISF2.8 / ISF3.8",
+      image: "/assets/images/global-sourcing/reference/cge-ecu-cummins-isf28-isf38.svg",
+      imageStandalone: true
+    },
+    {
+      id: "engine-mount-scania",
+      family: "scania-parts",
+      title: "Engine mounting – Scania",
+      oem: "1469277",
+      usage: "Engine mounting; source dimensions are approximately Ø110 mm × 120 mm and weight 1.2 kg. Confirm mounting position and chassis.",
+      application: "Scania – exact chassis / mounting position to be confirmed",
+      image: "/assets/images/global-sourcing/reference/engine-mount-scania-1469277.svg",
+      imageStandalone: true
+    },
+    {
+      id: "blade-fan-scania",
+      family: "scania-parts",
+      title: "Blade fan – Scania",
+      oem: "1321876",
+      usage: "Separate engine-cooling fan blade reference; source weight is approximately 3.5 kg. Confirm blade count, diameter and hub fitment.",
+      application: "Scania engine cooling system – exact chassis to be confirmed",
+      image: "/assets/images/global-sourcing/reference/blade-fan-scania-1321876.svg",
+      imageStandalone: true
+    },
+    {
+      id: "viscous-drive-fan-scania",
+      family: "scania-parts",
+      title: "Viscous-drive fan coupling – Scania",
+      oem: "1321877 / 1480770",
+      usage: "Viscous fan-drive / coupling reference; confirm whether the required supply is the coupling, hub or complete fan assembly.",
+      application: "Scania engine cooling system – exact chassis to be confirmed",
+      image: "/assets/images/global-sourcing/reference/viscous-drive-fan-scania.svg",
+      imageStandalone: true
+    },
+    {
+      id: "tie-rod-scania",
+      family: "scania-parts",
+      title: "Steering tie rod – Scania",
+      oem: "Not stated in source",
+      usage: "Steering tie-rod reference; source dimensions are L=435 mm, M24×1.5 and K30. Confirm drawing, ends and OE reference before supply.",
+      application: "Scania steering linkage – exact chassis to be confirmed",
+      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      imageStandalone: true
+    },
+    {
+      id: "spring-bushing-scania",
+      family: "scania-parts",
+      title: "Spring bushing – Scania",
+      oem: "Not stated in source",
+      usage: "Suspension spring-bushing reference; source dimensions are D=65 mm, d=30 mm and h=122 mm. Confirm material, bonded sleeves and position.",
+      application: "Scania suspension – exact chassis / position to be confirmed",
+      image: "/assets/images/global-sourcing/reference/spring-bushing-scania.svg",
+      imageStandalone: true
     }
   ];
 
@@ -448,9 +558,10 @@
   function createPartImage(item, size) {
     const image = document.createElement("span");
     image.className = "global-sourcing-catalogue__part-image" +
-      (size === "large" ? " global-sourcing-catalogue__part-image--large" : "");
+      (size === "large" ? " global-sourcing-catalogue__part-image--large" : "") +
+      (item.imageStandalone ? " global-sourcing-catalogue__part-image--standalone" : "");
     image.style.backgroundImage = 'url("' + item.image + '")';
-    image.style.backgroundPosition = item.position;
+    image.style.backgroundPosition = item.imageStandalone ? "center" : item.position;
     image.setAttribute("role", "img");
     image.setAttribute("aria-label", copy.view + ": " + item.title);
     return image;
