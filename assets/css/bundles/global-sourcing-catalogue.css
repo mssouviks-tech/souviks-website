@@ -538,3 +538,39 @@
     transition: none;
   }
 }
+
+/* Centred business-offering tabs and compact, arrow-navigated content cards. */
+.business-offering-tabs-wrap{padding:14px 0 8px}
+.business-offering-tabs{justify-content:center;align-items:center;gap:10px;border:0}
+.business-offering-tab{min-height:42px;border:1px solid var(--border-color,#e5e7eb);border-radius:9px;padding:9px 20px}
+.business-offering-tab.is-active{top:0;border:1px solid var(--color-primary,#d62828);background:var(--color-primary,#d62828);color:#fff}
+.site-page .global-sourcing-browser-section{padding-top:34px;padding-bottom:34px}
+.site-page .global-sourcing-capability-grid.is-story-rail,
+.site-page .global-sourcing-steps.is-story-rail,
+.site-page .global-sourcing-cost-grid.is-story-rail,
+.site-page .global-sourcing-assurance-grid.is-story-rail,
+.site-page .global-sourcing-commercial-grid.is-story-rail,
+.site-page .global-sourcing-commercial-list.is-story-rail{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.site-page .is-story-rail>[hidden]{display:none!important}
+.site-page .global-sourcing-story-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 0}
+.site-page .global-sourcing-story-arrow{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--border-color,#dfe4e8);border-radius:50%;color:var(--text-primary,#243b53);background:var(--bg-card,#fff);font-size:1.5rem;line-height:1;cursor:pointer}
+.site-page .global-sourcing-story-arrow:disabled{opacity:.35;cursor:not-allowed}
+.site-page .global-sourcing-story-position{min-width:48px;color:var(--text-secondary,#627181);font-size:.8rem;font-variant-numeric:tabular-nums;text-align:center}
+.site-page .global-sourcing-catalogue__no-results{display:grid;gap:12px;justify-items:start}
+.site-page .global-sourcing-catalogue__no-results p{margin:0;line-height:1.6}
+.site-page .global-sourcing-catalogue__request-missing{min-height:40px}
+.site-page .global-sourcing-catalogue__result-family{color:var(--color-primary,#d62828);font-size:.7rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.site-page .global-sourcing-catalogue__product-copy{gap:3px}
+.site-page .global-sourcing-catalogue__detail-layout{gap:16px}
+.site-page .global-sourcing-catalogue__fitment-note{margin-top:12px;padding:10px 12px}
+.site-page .global-sourcing-catalogue__add{margin-top:13px}
+@media(max-width:760px){
+  .site-page .global-sourcing-capability-grid.is-story-rail,
+  .site-page .global-sourcing-steps.is-story-rail,
+  .site-page .global-sourcing-cost-grid.is-story-rail,
+  .site-page .global-sourcing-assurance-grid.is-story-rail,
+  .site-page .global-sourcing-commercial-grid.is-story-rail,
+  .site-page .global-sourcing-commercial-list.is-story-rail{grid-template-columns:minmax(0,1fr)}
+  .business-offering-tabs-wrap{padding:10px 0 5px}
+  .business-offering-tab{flex:0 1 auto;min-width:0;padding:9px 15px;font-size:.84rem}
+}
