@@ -9,9 +9,11 @@
     en: {
       family: "Product family",
       products: "Products",
-      search: "Search this family",
-      searchPlaceholder: "Search product, OEM reference or usage",
+      search: "Search all product families",
+      searchPlaceholder: "Search OEM reference, product or application",
       noResults: "No products match this search.",
+      requestNoMatch: "This OEM or product reference is not listed. Send it to us for a sourcing check.",
+      requestPart: "Request this part",
       noProductsTitle: "No individual item is listed in this family yet.",
       noProductsText: "Share the OEM reference, vehicle or engine model, serial number and a photo. We will check the sourcing route.",
       familyEnquiry: "Enquire about this family",
@@ -33,9 +35,11 @@
     bn: {
       family: "পণ্যের পরিবার",
       products: "পণ্য",
-      search: "এই পরিবারে খুঁজুন",
-      searchPlaceholder: "পণ্য, OEM রেফারেন্স বা ব্যবহার খুঁজুন",
+      search: "সব পণ্যের পরিবারে খুঁজুন",
+      searchPlaceholder: "OEM রেফারেন্স, পণ্য বা প্রয়োগ খুঁজুন",
       noResults: "এই অনুসন্ধানের সঙ্গে কোনও পণ্য মেলেনি।",
+      requestNoMatch: "এই OEM বা পণ্যের রেফারেন্সটি তালিকায় নেই। সোর্সিং যাচাইয়ের জন্য আমাদের পাঠান।",
+      requestPart: "এই পণ্যের জন্য অনুরোধ করুন",
       noProductsTitle: "এই পরিবারে এখনও আলাদা পণ্যের রেফারেন্স নেই।",
       noProductsText: "OEM রেফারেন্স, গাড়ি বা ইঞ্জিনের মডেল, সিরিয়াল নম্বর এবং একটি ছবি দিন। আমরা সোর্সিংয়ের সম্ভাবনা যাচাই করব।",
       familyEnquiry: "এই পরিবার সম্পর্কে অনুসন্ধান করুন",
@@ -57,9 +61,11 @@
     hi: {
       family: "उत्पाद परिवार",
       products: "उत्पाद",
-      search: "इस परिवार में खोजें",
-      searchPlaceholder: "उत्पाद, OEM संदर्भ या उपयोग खोजें",
+      search: "सभी उत्पाद परिवारों में खोजें",
+      searchPlaceholder: "OEM संदर्भ, उत्पाद या एप्लिकेशन खोजें",
       noResults: "इस खोज से कोई उत्पाद मेल नहीं खाता।",
+      requestNoMatch: "यह OEM या उत्पाद संदर्भ सूची में नहीं है। सोर्सिंग जाँच के लिए हमें भेजें।",
+      requestPart: "इस पार्ट के लिए अनुरोध करें",
       noProductsTitle: "इस परिवार में अभी कोई अलग उत्पाद संदर्भ सूचीबद्ध नहीं है।",
       noProductsText: "OEM संदर्भ, वाहन या इंजन मॉडल, सीरियल नंबर और एक फोटो साझा करें। हम सोर्सिंग विकल्प जाँचेंगे।",
       familyEnquiry: "इस परिवार के लिए पूछताछ करें",
@@ -81,9 +87,11 @@
   }[language] || {
     family: "Product family",
     products: "Products",
-    search: "Search this family",
-    searchPlaceholder: "Search product, OEM reference or usage",
+    search: "Search all product families",
+    searchPlaceholder: "Search OEM reference, product or application",
     noResults: "No products match this search.",
+    requestNoMatch: "This OEM or product reference is not listed. Send it to us for a sourcing check.",
+    requestPart: "Request this part",
     noProductsTitle: "No individual item is listed in this family yet.",
     noProductsText: "Share the OEM reference, vehicle or engine model, serial number and a photo. We will check the sourcing route.",
     familyEnquiry: "Enquire about this family",
@@ -4061,6 +4069,35 @@
     }
   }
 
+  function requestUnlistedPart(reference) {
+    const requestedReference = String(reference || "").trim();
+    if (!requestedReference) return;
+
+    const productField = document.getElementById("sourceProduct");
+    const referenceField = document.getElementById("sourceReference");
+    const enquiry = document.getElementById("sourcing-enquiry");
+    const requestLine = "Unlisted directory request: " + requestedReference;
+
+    if (productField) {
+      const existing = productField.value.trim();
+      const entries = existing ? existing.split(/\\n+/).map(value => value.trim()) : [];
+      if (!entries.includes(requestLine)) productField.value = existing ? existing + "\\n" + requestLine : requestLine;
+    }
+    if (referenceField) {
+      const existing = referenceField.value.trim();
+      const refs = existing ? existing.split(/[;,]+/).map(value => value.trim().toLowerCase()) : [];
+      if (!refs.includes(requestedReference.toLowerCase())) {
+        referenceField.value = existing ? existing + "; " + requestedReference : requestedReference;
+      }
+    }
+    if (enquiry) {
+      enquiry.scrollIntoView({
+        behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      });
+    }
+  }
+
   function renderFamilies() {
     familyList.replaceChildren();
 
@@ -4106,18 +4143,21 @@
     const family = families.find(item => item.id === activeFamilyId);
     const familyProducts = productsFor(activeFamilyId);
     const query = (productSearch?.value || "").trim().toLowerCase();
-    const filtered = familyProducts.filter(item =>
+    const searchPool = query ? products : familyProducts;
+    const filtered = searchPool.filter(item =>
       [item.title, item.oem, item.usage, item.application].join(" ").toLowerCase().includes(query)
     );
 
     familyTitle.textContent = family ? nameFor(family) : "";
-    familyCount.textContent = familyProducts.length
-      ? familyProducts.length + " " + (language === "bn" || language === "hi" ? copy.items : (familyProducts.length === 1 ? copy.item : copy.items))
-      : copy.enquiryOnly;
+    familyCount.textContent = query
+      ? filtered.length + " " + (language === "bn" || language === "hi" ? copy.items : (filtered.length === 1 ? copy.item : copy.items))
+      : (familyProducts.length
+        ? familyProducts.length + " " + (language === "bn" || language === "hi" ? copy.items : (familyProducts.length === 1 ? copy.item : copy.items))
+        : copy.enquiryOnly);
     familyDescription.textContent = family ? descriptionFor(family) : "";
     productList.replaceChildren();
 
-    if (!familyProducts.length) {
+    if (!familyProducts.length && !query) {
       const empty = document.createElement("div");
       empty.className = "global-sourcing-catalogue__empty";
       const title = document.createElement("h4");
@@ -4135,9 +4175,19 @@
     }
 
     if (!filtered.length) {
-      const empty = document.createElement("p");
+      const empty = document.createElement("div");
       empty.className = "global-sourcing-catalogue__no-results";
-      empty.textContent = copy.noResults;
+      const message = document.createElement("p");
+      message.textContent = copy.noResults + (query ? " " + copy.requestNoMatch : "");
+      empty.appendChild(message);
+      if (query) {
+        const requestButton = document.createElement("button");
+        requestButton.type = "button";
+        requestButton.className = "btn btn-primary global-sourcing-catalogue__request-missing";
+        requestButton.textContent = copy.requestPart;
+        requestButton.addEventListener("click", () => requestUnlistedPart(productSearch.value.trim()));
+        empty.appendChild(requestButton);
+      }
       productList.appendChild(empty);
       return;
     }
@@ -4154,6 +4204,13 @@
       const text = document.createElement("span");
       text.className = "global-sourcing-catalogue__product-copy";
 
+      if (query) {
+        const resultFamily = document.createElement("span");
+        resultFamily.className = "global-sourcing-catalogue__result-family";
+        const resultFamilyData = families.find(entry => entry.id === item.family);
+        resultFamily.textContent = resultFamilyData ? nameFor(resultFamilyData) : "";
+        text.appendChild(resultFamily);
+      }
       const title = document.createElement("strong");
       title.textContent = item.title;
       const reference = document.createElement("span");
@@ -4171,9 +4228,9 @@
       button.append(thumbnail, text, arrow);
 
       button.addEventListener("click", () => {
+        activeFamilyId = item.family;
         activeProductId = item.id;
-        renderProducts();
-        renderDetail();
+        render();
         if (window.matchMedia && window.matchMedia("(max-width: 760px)").matches) {
           detailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
         }
@@ -4274,7 +4331,8 @@
 
   productSearch?.addEventListener("input", () => {
     const query = productSearch.value.trim().toLowerCase();
-    const matches = productsFor(activeFamilyId).filter(item =>
+    const searchPool = query ? products : productsFor(activeFamilyId);
+    const matches = searchPool.filter(item =>
       [item.title, item.oem, item.usage, item.application].join(" ").toLowerCase().includes(query)
     );
     if (!matches.some(item => item.id === activeProductId)) {
@@ -4284,5 +4342,67 @@
     renderDetail();
   });
 
+  function initialiseStoryRails() {
+    const selectors = [
+      ".global-sourcing-capability-grid",
+      ".global-sourcing-steps",
+      ".global-sourcing-cost-grid",
+      ".global-sourcing-assurance-grid",
+      ".global-sourcing-commercial-grid",
+      ".global-sourcing-commercial-list"
+    ];
+    const railLabel = language === "bn" ? "বিষয়বস্তু নেভিগেশন" : language === "hi" ? "सामग्री नेविगेशन" : "Content navigation";
+    const previousLabel = language === "bn" ? "আগের বিষয়" : language === "hi" ? "पिछला विषय" : "Previous items";
+    const nextLabel = language === "bn" ? "পরের বিষয়" : language === "hi" ? "अगला विषय" : "Next items";
+
+    document.querySelectorAll(selectors.join(",")).forEach((grid, railIndex) => {
+      const cards = Array.from(grid.children).filter(card => card.nodeType === 1);
+      if (cards.length < 4) return;
+      grid.classList.add("is-story-rail");
+
+      const controls = document.createElement("nav");
+      controls.className = "global-sourcing-story-controls";
+      controls.setAttribute("aria-label", railLabel);
+      const previous = document.createElement("button");
+      previous.type = "button";
+      previous.className = "global-sourcing-story-arrow";
+      previous.setAttribute("aria-label", previousLabel);
+      previous.textContent = "‹";
+      const position = document.createElement("span");
+      position.className = "global-sourcing-story-position";
+      position.setAttribute("aria-live", "polite");
+      const next = document.createElement("button");
+      next.type = "button";
+      next.className = "global-sourcing-story-arrow";
+      next.setAttribute("aria-label", nextLabel);
+      next.textContent = "›";
+      controls.append(previous, position, next);
+      grid.after(controls);
+
+      let page = 0;
+      const pageSize = () => window.matchMedia && window.matchMedia("(max-width: 760px)").matches ? 1 : 3;
+      const renderRail = () => {
+        const perPage = pageSize();
+        const pageCount = Math.max(1, Math.ceil(cards.length / perPage));
+        page = Math.min(page, pageCount - 1);
+        cards.forEach((card, index) => {
+          card.hidden = index < page * perPage || index >= (page + 1) * perPage;
+        });
+        position.textContent = (page + 1) + " / " + pageCount;
+        previous.disabled = page === 0;
+        next.disabled = page >= pageCount - 1;
+      };
+      previous.addEventListener("click", () => { page = Math.max(0, page - 1); renderRail(); });
+      next.addEventListener("click", () => { page += 1; renderRail(); });
+      if (window.matchMedia) {
+        const media = window.matchMedia("(max-width: 760px)");
+        if (media.addEventListener) media.addEventListener("change", renderRail);
+        else if (media.addListener) media.addListener(renderRail);
+      }
+      renderRail();
+    });
+  }
+
+  initialiseStoryRails();
   render();
 })();
