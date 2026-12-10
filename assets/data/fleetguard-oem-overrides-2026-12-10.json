@@ -267,6 +267,12 @@
           "reference": "252718130145",
           "printed_page": 6,
           "source_document": "fleetguard.pdf"
+        },
+        {
+          "manufacturer": "Eicher",
+          "reference": "ID334686",
+          "printed_page": 23,
+          "source_document": "fleetguard.pdf"
         }
       ]
     },
@@ -344,6 +350,12 @@
           "reference": "F8824500",
           "printed_page": 12,
           "source_document": "fleetguard.pdf"
+        },
+        {
+          "manufacturer": "Eicher",
+          "reference": "ID301958",
+          "printed_page": 22,
+          "source_document": "fleetguard.pdf"
         }
       ]
     },
@@ -397,6 +409,48 @@
           "printed_page": 7,
           "source_document": "fleetguard.pdf"
         }
+      ]
+    }
+  ],
+  "product_updates": [
+    {
+      "id": "SVKS000686",
+      "product_name": "UJ Cross - Spicer Transmission 154.90 x 49.20 mm (Patti / Nut Bolt Type)",
+      "description": "Fleetguard FA00167 is a universal-joint cross for Spicer transmission applications. The Fleetguard catalogue specifies 154.90 x 49.20 mm and the Patti / Nut Bolt Type. The catalogue lists Tata reference 886741000046 and Ashok Leyland reference P4501251 in their respective maker sections. Confirm the exact transmission, bearing dimensions and fixing style before ordering.",
+      "category_id": "suspension-steering",
+      "category_name": "Suspension & Steering",
+      "subcategory_id": "cross-joint",
+      "subcategory_name": "Cross Joint",
+      "append_applications": [
+        "Fleetguard catalogue source (Tata HCV, printed page 10): FA00167 is listed for 2516–4018 Spicer transmission, 154.90 x 49.20 mm, Patti / Nut Bolt Type; Tata cross-reference 886741000046.",
+        "Fleetguard catalogue source (Ashok Leyland, printed page 17): FA00167 is listed for Spicer transmission, 154.90 x 49.20 mm, Patti Type; Ashok Leyland cross-reference P4501251.",
+        "Previous catalogue fitment notes also name TML 3118/4018, Ashok Leyland 4018, AMW 2518 and Eicher Mega 40.40. These additional model-level applications are not corroborated by the two cited Fleetguard rows and require independent verification."
+      ],
+      "hsn_code": "84836090",
+      "hsn_description": "Other clutches and shaft couplings (including universal joints)",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "review_required",
+      "hsn_basis": "The Fleetguard catalogue identifies FA00167 as a universal-joint cross. Tariff heading 8483 includes shaft couplings, including universal joints; 84836090 is the residual 'Other' item under that subheading. This remains a candidate because the supplied article may be a component of a universal joint rather than a complete coupling assembly, and the supplier-invoice HSN 87089900 differs.",
+      "hsn_review_note": "Confirm whether FA00167 is supplied as a complete universal-joint cross/coupling assembly or as the cross/spider component only. If supplied as a component only, review the relevant parts subheading (including 84839000) with the CHA. Reconcile supplier-invoice HSN 87089900 before final approval.",
+      "hsn_reference_date": "2026-12-10",
+      "hsn_research_source": "https://indiacode.ecourtsindia.com/customs-tariff/848360/; https://indiacode.ecourtsindia.com/customs-tariff/8483/"
+    },
+    {
+      "id": "SVKS000289",
+      "append_applications": [
+        "Fleetguard catalogue source (Eicher, printed page 22): FF5540 is listed as an HD Legacy BS III fuel filter; Eicher cross-reference ID328305. The catalogue row does not identify an exact chassis model."
+      ]
+    },
+    {
+      "id": "SVKS000687",
+      "append_applications": [
+        "Fleetguard catalogue source (Eicher, printed page 22): FF5479 is listed as a BS III small/small fuel strainer; Eicher cross-reference ID301958. The catalogue row does not identify an exact chassis model."
+      ]
+    },
+    {
+      "id": "SVKS000347",
+      "append_applications": [
+        "Fleetguard catalogue source (Eicher, printed page 23): LF9028 is listed for HD Legacy E683 BS III; Eicher cross-reference ID334686."
       ]
     }
   ]
