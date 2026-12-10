@@ -516,7 +516,7 @@
       oem: "3637969",
       usage: "Auxiliary engine lubricating primer / pre-lube pump for QSK45 / QSK60; verify supplied assembly.",
       application: "Cummins QSK45 / QSK60",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -690,7 +690,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Hino J05E",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -701,7 +701,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Hino J08E",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -712,7 +712,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Yanmar 4TNV94",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -723,7 +723,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Yanmar 4TNV98",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -734,7 +734,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Yanmar 4TNV106",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -745,7 +745,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Daewoo DB58 (long type)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -756,7 +756,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Daewoo DB58 (short type)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -767,7 +767,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Daewoo D1146",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -778,7 +778,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "DE12 (32-gear configuration)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -789,7 +789,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Mitsubishi 6D34",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -800,7 +800,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Mitsubishi 4D31 (single type)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -811,7 +811,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Mitsubishi 4D31 (double type)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -822,7 +822,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Mitsubishi 6D31",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -833,7 +833,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Mitsubishi 4M40",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -844,7 +844,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Deutz D6D",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -855,7 +855,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Deutz D7D",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -866,7 +866,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Deutz (3-hole mounting)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -877,7 +877,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Deutz (4-hole mounting)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -888,7 +888,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Isuzu 6BG1 (120 mm)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -899,7 +899,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Isuzu 6BD1 (90 mm)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -910,7 +910,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Isuzu 4BD1 (45 mm)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -921,7 +921,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Isuzu 4HK1",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -932,7 +932,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Isuzu 6HK1 (direct-injection)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -943,7 +943,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Isuzu 6HK1 (electronic-injection)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -954,7 +954,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Isuzu 4HF1 (aluminium type)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -965,7 +965,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Isuzu 4JB1 (large-head type)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -976,7 +976,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Isuzu 4BD1 (suction-cup type)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -987,7 +987,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Isuzu 4BD1 / 4BG1 (elbow type)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -998,7 +998,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Kubota V2403",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1009,7 +1009,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Kubota V2403 / 2203 (with gear)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1020,7 +1020,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Caterpillar C9 (2-gear)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1031,7 +1031,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Caterpillar C9 (1-gear)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1042,7 +1042,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Caterpillar C7",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1053,7 +1053,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Caterpillar C12",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1064,7 +1064,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Caterpillar C13",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1075,7 +1075,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Caterpillar 3306-611",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1086,7 +1086,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Caterpillar E320B",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1097,7 +1097,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Caterpillar E200B",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1108,7 +1108,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Caterpillar E320 (without intercooling)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1119,7 +1119,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Caterpillar E320 (with intercooling)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1130,7 +1130,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Hyundai 6D16 (59-gear)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1141,7 +1141,7 @@
       usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
       application: "Hyundai 6D16 (49-gear)",
       source: "YC Auto catalogue, pp. 43–47",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1416,7 +1416,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins 4BT",
       source: "YC Auto catalogue, p. 41",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1427,7 +1427,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins 6BTA / ISBE",
       source: "YC Auto catalogue, p. 41",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1438,7 +1438,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins 6ISBE / 6D102",
       source: "YC Auto catalogue, p. 41",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1449,7 +1449,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins 6BT / 6D107; Komatsu PC200",
       source: "YC Auto catalogue, p. 41",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1460,7 +1460,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins 6BT",
       source: "YC Auto catalogue, p. 41",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1471,7 +1471,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins 6CT",
       source: "YC Auto catalogue, p. 41",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1482,7 +1482,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins ISC",
       source: "YC Auto catalogue, p. 41",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1493,7 +1493,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins 6L / ISLE family",
       source: "YC Auto catalogue, p. 41",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1504,7 +1504,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins M11",
       source: "YC Auto catalogue, p. 42",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1515,7 +1515,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins K38",
       source: "YC Auto catalogue, p. 42",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1526,7 +1526,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins QSX15",
       source: "YC Auto catalogue, p. 42",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1537,7 +1537,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins ISX15",
       source: "YC Auto catalogue, p. 42",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1548,7 +1548,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins NT855",
       source: "YC Auto catalogue, p. 42",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1559,7 +1559,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins N14",
       source: "YC Auto catalogue, p. 42",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1570,7 +1570,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins B3.3 – 21-tooth spur-gear configuration",
       source: "YC Auto catalogue, p. 42",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1581,7 +1581,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Cummins B3.3 – 21-tooth helical-gear configuration",
       source: "YC Auto catalogue, p. 42",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1592,7 +1592,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Komatsu 4D95 – 12 mm variant",
       source: "YC Auto catalogue, p. 43",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1603,7 +1603,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Komatsu 4D95 – 16 mm variant",
       source: "YC Auto catalogue, p. 43",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1614,7 +1614,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Komatsu 6D95 – 21-gear, 32 mm variant",
       source: "YC Auto catalogue, p. 43",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
@@ -1625,7 +1625,7 @@
       usage: "The YC Auto oil-pump catalogue lists these references against the stated engine/configuration. Confirm pump body, drive gear, pickup and serial break before supply.",
       application: "Komatsu 6D95 – 20-gear, 32 mm variant",
       source: "YC Auto catalogue, p. 43",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/oil-pump.webp",
       imageStandalone: true
     },
 {
