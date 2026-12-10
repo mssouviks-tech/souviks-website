@@ -355,7 +355,7 @@
       oem: "4313887 / 3646322 / 3640319 / 3639979 / 4963960",
       usage: "References for large industrial and mining engine applications; confirm engine variant and casting.",
       application: "Cummins K38 / K50 / QSK38 / QSK50",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-k38-k50-qsk38-qsk50.webp",
       imageStandalone: true
     },
     {
@@ -365,7 +365,7 @@
       oem: "5371844 / 4313888 / 3641565 / 3647154 / 5371842",
       usage: "References for large mining, marine and industrial engines; verify model, serial and cylinder-head configuration.",
       application: "Cummins QSK45 / QSK60 / QSK78 / QSK95",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-qsk45-qsk60-qsk78-qsk95.webp",
       imageStandalone: true
     },
     {
@@ -386,7 +386,7 @@
       oem: "3903920",
       usage: "Engine block for Cummins 4BT3.9 diesel engines; confirm casting and engine serial.",
       application: "Cummins 4BT3.9 diesel engine",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6bt59-6d102.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-4bt39.webp",
       imageStandalone: true
     },
 {
@@ -396,7 +396,7 @@
       oem: "5261257 / 5334639",
       usage: "Block / short-block listing for ISF2.8 and QSF2.8; confirm supplied build level and casting.",
       application: "Cummins ISF2.8 / QSF2.8",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6bt59-6d102.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-isf28-qsf28.webp",
       imageStandalone: true
     },
 {
@@ -406,7 +406,7 @@
       oem: "5261375 / 5306413",
       usage: "Block listing for ISF3.8 / QSF3.8; verify whether bare, short or mid-block assembly.",
       application: "Cummins ISF3.8 / QSF3.8",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6bt59-6d102.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-isf38-qsf38.webp",
       imageStandalone: true
     },
 {
@@ -416,7 +416,7 @@
       oem: "3907803 / 3929036",
       usage: "Crankshaft for 4BT3.9 diesel engine; match journals, stroke and revision.",
       application: "Cummins 4BT3.9 diesel engine",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-4bt39.webp",
       imageStandalone: true
     },
 {
@@ -436,7 +436,7 @@
       oem: "5264231 / 5443207",
       usage: "Crankshaft for ISF2.8 / QSF2.8 applications; verify dimensions and revision.",
       application: "Cummins ISF2.8 / QSF2.8",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-isf28-qsf28.webp",
       imageStandalone: true
     },
 {
@@ -446,7 +446,7 @@
       oem: "5261376 / 5561336",
       usage: "Crankshaft for ISF3.8 / QSF3.8; verify journal dimensions and engine revision.",
       application: "Cummins ISF3.8 / QSF3.8",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-isf38-qsf38.webp",
       imageStandalone: true
     },
 {
@@ -526,7 +526,7 @@
       oem: "3054219",
       usage: "Injector reference for NT855 / QSNT855 engines; confirm complete injector versus nozzle-only supply.",
       application: "Cummins NT855 / QSNT855",
-      image: "/assets/images/global-sourcing/reference/catalogue-diesel-injector.svg",
+      image: "/assets/images/global-sourcing/products/fuel-injector-nt855-3054219.webp",
       imageStandalone: true
     },
 {
@@ -606,7 +606,7 @@
       oem: "2882045 / 5566895",
       usage: "Exhaust-gas-recirculation valve references; confirm valve design, electrical connector and engine calibration.",
       application: "Cummins ISBE / ISDE / QSB6.7",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/egr-valve-isbe-isde-qsb67.webp",
       imageStandalone: true
     },
 {
@@ -616,7 +616,7 @@
       oem: "5258889 / 5293524",
       usage: "Engine-control-unit references for ISF2.8 / ISF3.8; confirm software calibration, voltage, connector and engine specification.",
       application: "Cummins ISF2.8 / ISF3.8",
-      image: "/assets/images/global-sourcing/reference/cge-ecu-cummins-isf28-isf38.svg",
+      image: "/assets/images/global-sourcing/products/cge-ecu-isf28-isf38.webp",
       imageStandalone: true
     },
 {
@@ -1284,7 +1284,7 @@
       usage: "References listed for QSB4.5, ISDE4.5, ISBE4.5 and 4D107. Check journal and stroke dimensions.",
       application: "Cummins QSB4.5 / ISDE4.5 / ISBE4.5 – Komatsu 4D107, Dongfeng, Case and Hyundai applications listed",
       source: "YC Auto catalogue, p. 7",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-qsb45-isde45.webp",
       imageStandalone: true
     },
 {
@@ -1372,7 +1372,7 @@
       usage: "Crankshaft reference for QST30; confirm serial range and dimensions.",
       application: "Cummins QST30 – marine, off-highway generator and mining-equipment applications listed",
       source: "YC Auto catalogue, p. 9",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-qst30.webp",
       imageStandalone: true
     },
 {
@@ -1383,7 +1383,7 @@
       usage: "Several K50 references are listed; verify engine build and serial before quotation.",
       application: "Cummins K50 – marine, off-highway generator and mining-equipment applications listed",
       source: "YC Auto catalogue, p. 9",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-k50.webp",
       imageStandalone: true
     },
 {
@@ -1394,7 +1394,7 @@
       usage: "Crankshaft references for QSK45; confirm engine configuration and serial.",
       application: "Cummins QSK45 – marine, off-highway generator and mining-equipment applications listed",
       source: "YC Auto catalogue, p. 9",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-qsk45.webp",
       imageStandalone: true
     },
 {
@@ -1999,7 +1999,7 @@
       usage: "YC Auto lists Bosch 0445110317 against a Nissan pickup application. This is an injector reference; the engine code and model year are not stated on that catalogue row, so verify by VIN and removed-injector code.",
       application: "Nissan pickup – exact engine/model/year not stated",
       source: "YC Auto catalogue, p. 16",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/fuel-injector-0445110317-nissan.webp",
       imageStandalone: true
     },
 {
@@ -2010,7 +2010,7 @@
       usage: "Cummins injector catalogue identifies 4062569 as an HPI injector for ISX / QSX15 applications. Confirm CPL, engine serial, emission level and injector configuration.",
       application: "Cummins ISX / QSX15 / QSX15-C440 – selected ISX1/ISX2 applications",
       source: "YC Auto catalogue, p. 14; ISX-QSX-X15 catalogue",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/fuel-injector-4062569-x15.webp",
       imageStandalone: true
     },
 {
@@ -2021,7 +2021,7 @@
       usage: "Cummins parts catalogues identify 4026222 as an original M11 CELECT2 injector; cross-reference 3081319 is also listed. Verify CPL and CELECT generation.",
       application: "Cummins M11 / ISM11 / QSM11 – CELECT2; selected CPL configurations",
       source: "YC Auto catalogue, p. 14; Cummins M11/QSM11 parts catalogue",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/fuel-injector-4026222-m11.webp",
       imageStandalone: true
     },
 {
@@ -2032,7 +2032,7 @@
       usage: "Independent Cummins injector listings identify 3411754 as an M11 injector and list 3083871/3087772 as alternative references. Confirm CPL, CELECT family and calibration before supply.",
       application: "Cummins M11 / ISM11 / QSM11",
       source: "YC Auto catalogue, p. 14; M11 CELECT injector catalogue",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/fuel-injector-3411754-m11.webp",
       imageStandalone: true
     },
 {
@@ -2054,7 +2054,7 @@
       usage: "Supplier catalogue and independent QSK23 listings identify these as unit-injector references. 4902828 and 4902827 should be checked against the engine serial; 4088431 is another QSK23 injector reference, not an assumed drop-in substitute.",
       application: "Cummins QSK23 / QSK23-G3; Komatsu PC1250 application listed",
       source: "YC Auto catalogue, pp. 13–14; Shilin Diesel QSK23 injector listing; National Power QSK23 parts schedule",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/fuel-injector-4902828-qsk23.webp",
       imageStandalone: true
     },
 {
@@ -2065,7 +2065,7 @@
       usage: "Public QSK23-G3 parts schedule lists 4088431 as the engine injector. Confirm QSK23 serial, CPL and machine variant before quotation.",
       application: "Cummins QSK23-G3 / 6D170 – Komatsu PC1250 applications listed",
       source: "YC Auto catalogue, p. 14; National Power QSK23 parts schedule",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/fuel-injector-4088431-qsk23.webp",
       imageStandalone: true
     },
 {
@@ -2076,7 +2076,7 @@
       usage: "YC Auto lists this reference under the NT855/QSNT855 fuel-system section. The row does not independently identify the component type; verify against the removed part and engine serial before quoting.",
       application: "Cummins NT855 / QSNT855 – Shantui, marine and off-highway generator applications listed",
       source: "YC Auto catalogue, p. 14",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/fuel-injector-4914325-nt855.webp",
       imageStandalone: true
     },
 {
@@ -2109,7 +2109,7 @@
       usage: "Cummins parts catalogue identifies 3977530 as the Bosch common-rail fuel manifold for ISBe6.7 PRIMA; 570107990101 is listed as a reference. Verify rail type, emission level and connector/pressure specification.",
       application: "Cummins ISBe6.7 PRIMA / QSB6.7 – Dongfeng, Case, Hyundai and Komatsu applications in supplier catalogue",
       source: "YC Auto catalogue, p. 13; Cummins India Engine Parts Catalog",
-      image: "/assets/images/global-sourcing/reference/catalogue-fuel-injector-pipes.svg",
+      image: "/assets/images/global-sourcing/products/fuel-manifold-3977530-qsb67.webp",
       imageStandalone: true
     },
 {

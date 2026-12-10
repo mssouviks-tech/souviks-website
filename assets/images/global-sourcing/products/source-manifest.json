@@ -1,0 +1,226 @@
+{
+  "source": "YC Auto catalogue from Winnie.pdf (user-provided supplier catalogue)",
+  "generatedOn": "2026-12-11",
+  "intendedUse": "Small product-list preview thumbnails only. These source photographs are low-resolution embedded catalogue images; use native embedded pixel dimensions and do not upscale them into hero images.",
+  "permission": "Supplier image-use permission should be confirmed before public production use.",
+  "caveat": "Images are supplier catalogue reference photographs. They are not to scale, do not establish exact dimensions, and do not independently prove OEM equivalence or fitment.",
+  "assets": [
+    {
+      "file": "/assets/images/global-sourcing/products/cylinder-block-4bt39.webp",
+      "sourcePdfPage": 3,
+      "nativePixels": {
+        "width": 122,
+        "height": 97
+      },
+      "productId": "cylinder-block-4bt39"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/cylinder-block-isf28-qsf28.webp",
+      "sourcePdfPage": 3,
+      "nativePixels": {
+        "width": 118,
+        "height": 96
+      },
+      "productId": "cylinder-block-isf28-qsf28"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/cylinder-block-isf38-qsf38.webp",
+      "sourcePdfPage": 3,
+      "nativePixels": {
+        "width": 94,
+        "height": 85
+      },
+      "productId": "cylinder-block-isf38-qsf38"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/cylinder-head-k38-k50-qsk38-qsk50.webp",
+      "sourcePdfPage": 6,
+      "nativePixels": {
+        "width": 150,
+        "height": 102
+      },
+      "productId": "cylinder-head-k38-k50-qsk38-qsk50"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/cylinder-head-qsk45-qsk60-qsk78-qsk95.webp",
+      "sourcePdfPage": 6,
+      "nativePixels": {
+        "width": 133,
+        "height": 94
+      },
+      "productId": "cylinder-head-qsk45-qsk60-qsk78-qsk95"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/crankshaft-4bt39.webp",
+      "sourcePdfPage": 7,
+      "nativePixels": {
+        "width": 260,
+        "height": 98
+      },
+      "productId": "crankshaft-4bt39"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/crankshaft-isf28-qsf28.webp",
+      "sourcePdfPage": 7,
+      "nativePixels": {
+        "width": 227,
+        "height": 82
+      },
+      "productId": "crankshaft-isf28-qsf28"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/crankshaft-isf38-qsf38.webp",
+      "sourcePdfPage": 7,
+      "nativePixels": {
+        "width": 251,
+        "height": 82
+      },
+      "productId": "crankshaft-isf38-qsf38"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/crankshaft-qsb45-isde45.webp",
+      "sourcePdfPage": 7,
+      "nativePixels": {
+        "width": 244,
+        "height": 94
+      },
+      "productId": "crankshaft-qsb45-isde45"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/crankshaft-qst30.webp",
+      "sourcePdfPage": 9,
+      "nativePixels": {
+        "width": 225,
+        "height": 61
+      },
+      "productId": "crankshaft-qst30"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/crankshaft-k50.webp",
+      "sourcePdfPage": 9,
+      "nativePixels": {
+        "width": 202,
+        "height": 95
+      },
+      "productId": "crankshaft-k50"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/crankshaft-qsk45.webp",
+      "sourcePdfPage": 9,
+      "nativePixels": {
+        "width": 186,
+        "height": 95
+      },
+      "productId": "crankshaft-qsk45"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/egr-valve-isbe-isde-qsb67.webp",
+      "sourcePdfPage": 10,
+      "nativePixels": {
+        "width": 137,
+        "height": 80
+      },
+      "productId": "egr-valve-isbe-isde-qsb67"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/cge-ecu-isf28-isf38.webp",
+      "sourcePdfPage": 10,
+      "nativePixels": {
+        "width": 118,
+        "height": 97
+      },
+      "productId": "cge-ecu-isf28-isf38"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/fuel-injector-nt855-3054219.webp",
+      "sourcePdfPage": 14,
+      "nativePixels": {
+        "width": 173,
+        "height": 103
+      },
+      "productId": "fuel-injector-nt855"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/fuel-injector-3411754-m11.webp",
+      "sourcePdfPage": 14,
+      "nativePixels": {
+        "width": 196,
+        "height": 78
+      },
+      "productId": "fuel-injector-3411754-m11"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/fuel-injector-4026222-m11.webp",
+      "sourcePdfPage": 14,
+      "nativePixels": {
+        "width": 158,
+        "height": 92
+      },
+      "productId": "fuel-injector-4026222-m11"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/fuel-injector-4902828-qsk23.webp",
+      "sourcePdfPage": 14,
+      "nativePixels": {
+        "width": 192,
+        "height": 38
+      },
+      "productId": "fuel-injector-4902828-qsk23"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/fuel-injector-4062569-x15.webp",
+      "sourcePdfPage": 14,
+      "nativePixels": {
+        "width": 192,
+        "height": 53
+      },
+      "productId": "fuel-injector-4062569-x15"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/fuel-injector-4088431-qsk23.webp",
+      "sourcePdfPage": 14,
+      "nativePixels": {
+        "width": 195,
+        "height": 54
+      },
+      "productId": "fuel-injector-4088431-qsk23"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/fuel-injector-4914325-nt855.webp",
+      "sourcePdfPage": 14,
+      "nativePixels": {
+        "width": 131,
+        "height": 80
+      },
+      "productId": "fuel-injector-4914325-nt855"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/fuel-injector-0445110317-nissan.webp",
+      "sourcePdfPage": 16,
+      "nativePixels": {
+        "width": 200,
+        "height": 76
+      },
+      "productId": "fuel-injector-0445110317-nissan"
+    },
+    {
+      "file": "/assets/images/global-sourcing/products/fuel-manifold-3977530-qsb67.webp",
+      "sourcePdfPage": 13,
+      "nativePixels": {
+        "width": 201,
+        "height": 57
+      },
+      "productId": "fuel-manifold-3977530-qsb67"
+    }
+  ],
+  "exclusions": [
+    {
+      "productId": "gasket-set-isf28",
+      "reason": "YC Auto source pages inspected do not show a matching full gasket-set photograph; retain existing gasket illustration."
+    },
+    {
+      "productId": "gasket-set-isf38",
+      "reason": "YC Auto source pages inspected do not show a matching full gasket-set photograph; retain existing gasket illustration."
+    }
+  ]
+}
