@@ -15,6 +15,7 @@
       noProductsTitle: "No individual item is listed in this family yet.",
       noProductsText: "Share the OEM reference, vehicle or engine model, serial number and a photo. We will check the sourcing route.",
       familyEnquiry: "Enquire about this family",
+      enquiryOnly: "Enquiry-led",
       chooseTitle: "Select a product to view its details",
       chooseText: "Choose an item in the middle column. Its details will open here without sending you to another page.",
       oem: "OEM reference",
@@ -37,6 +38,7 @@
       noProductsTitle: "এই পরিবারে এখনও আলাদা পণ্যের রেফারেন্স নেই।",
       noProductsText: "OEM রেফারেন্স, গাড়ি বা ইঞ্জিনের মডেল, সিরিয়াল নম্বর এবং একটি ছবি দিন। আমরা সোর্সিংয়ের সম্ভাবনা যাচাই করব।",
       familyEnquiry: "এই পরিবার সম্পর্কে অনুসন্ধান করুন",
+      enquiryOnly: "অনুসন্ধান-ভিত্তিক",
       chooseTitle: "বিস্তারিত দেখতে একটি পণ্য নির্বাচন করুন",
       chooseText: "মাঝের কলাম থেকে একটি পণ্য বেছে নিন। অন্য পাতায় না গিয়েই তার বিবরণ এখানে খুলবে।",
       oem: "OEM রেফারেন্স",
@@ -59,6 +61,7 @@
       noProductsTitle: "इस परिवार में अभी कोई अलग उत्पाद संदर्भ सूचीबद्ध नहीं है।",
       noProductsText: "OEM संदर्भ, वाहन या इंजन मॉडल, सीरियल नंबर और एक फोटो साझा करें। हम सोर्सिंग विकल्प जाँचेंगे।",
       familyEnquiry: "इस परिवार के लिए पूछताछ करें",
+      enquiryOnly: "पूछताछ-आधारित",
       chooseTitle: "विवरण देखने के लिए उत्पाद चुनें",
       chooseText: "बीच की सूची से कोई उत्पाद चुनें। उसका विवरण इसी पेज पर खुलेगा; दूसरे पेज पर नहीं जाना होगा।",
       oem: "OEM संदर्भ",
@@ -540,7 +543,7 @@
     familyTitle.textContent = family ? nameFor(family) : "";
     familyCount.textContent = familyProducts.length
       ? familyProducts.length + " " + (language === "bn" || language === "hi" ? copy.items : (familyProducts.length === 1 ? copy.item : copy.items))
-      : copy.familyEnquiry;
+      : copy.enquiryOnly;
     familyDescription.textContent = family ? descriptionFor(family) : "";
     productList.replaceChildren();
 
