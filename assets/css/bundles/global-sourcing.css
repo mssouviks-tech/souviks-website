@@ -1118,3 +1118,21 @@
 .site-page .global-sourcing-commercial-list li{padding:16px;border:1px solid var(--border-color,#e5e7eb);border-radius:12px;background:var(--bg-body,#f8f8f8);line-height:1.65}
 .site-page .global-sourcing-commercial-list strong{display:block;margin-bottom:5px;color:var(--text-primary,#1f2937)}
 @media(max-width:700px){.site-page .global-sourcing-commercial-grid,.site-page .global-sourcing-commercial-list{grid-template-columns:1fr}}
+
+
+/* First import journey milestone */
+.site-page .global-sourcing-journey{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(22px,4vw,42px);align-items:center;padding:clamp(18px,3vw,30px);border:1px solid var(--border-color,#e5e7eb);border-radius:var(--radius-lg,14px);background:var(--bg-card,#fff);box-shadow:var(--shadow-sm,0 2px 8px rgba(0,0,0,.04))}
+.site-page .global-sourcing-journey-image{min-width:0;margin:0;overflow:hidden;border:1px solid var(--border-color,#e5e7eb);border-radius:12px;background:var(--bg-body,#f8f8f8)}
+.site-page .global-sourcing-journey-image img{display:block;width:100%;height:auto;aspect-ratio:25/14;object-fit:contain;background:#f8f8f6}
+.site-page .global-sourcing-journey-image figcaption{padding:9px 12px;color:var(--text-secondary,#5b6472);font-size:.78rem}
+.site-page .global-sourcing-journey-copy{min-width:0}
+.site-page .global-sourcing-journey-copy h2{margin:8px 0 12px;font-size:clamp(1.45rem,3vw,2.05rem);line-height:1.2}
+.site-page .global-sourcing-journey-copy>p{margin:0;color:var(--text-secondary,#5b6472);line-height:1.7}
+.site-page .global-sourcing-journey-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 0}
+.site-page .global-sourcing-journey-details div{min-width:0;padding:12px 14px;border:1px solid var(--border-color,#e5e7eb);border-radius:9px;background:var(--bg-body,#f8f8f8)}
+.site-page .global-sourcing-journey-details div:first-child{grid-column:1/-1}
+.site-page .global-sourcing-journey-details dt{margin-bottom:4px;color:var(--text-secondary,#5b6472);font-size:.76rem;font-weight:700}
+.site-page .global-sourcing-journey-details dd{margin:0;color:var(--text-primary,#1f2937);font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.site-page .global-sourcing-journey-copy .global-sourcing-status{margin-top:18px}
+@media(max-width:760px){.site-page .global-sourcing-journey{grid-template-columns:1fr}.site-page .global-sourcing-journey-image img{aspect-ratio:25/14}}
+@media(max-width:420px){.site-page .global-sourcing-journey-details{grid-template-columns:1fr}.site-page .global-sourcing-journey-details div:first-child{grid-column:auto}}
