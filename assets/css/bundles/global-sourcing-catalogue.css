@@ -1,0 +1,533 @@
+.global-sourcing-browser-section {
+  background: var(--bg-body, #f7f8fa);
+}
+
+.site-page .global-sourcing-browser {
+  display: grid;
+  grid-template-columns: minmax(215px, 250px) minmax(290px, 370px) minmax(330px, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.site-page .global-sourcing-browser__panel,
+.site-page .global-sourcing-browser__detail {
+  min-width: 0;
+  border: 1px solid var(--border-color, #e2e6eb);
+  border-radius: 14px;
+  background: var(--bg-card, #fff);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(15, 35, 55, .05));
+  overflow: hidden;
+}
+
+.site-page .global-sourcing-browser__panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  padding: 15px 17px;
+  color: #fff;
+  background: #102a43;
+}
+
+.site-page .global-sourcing-browser__panel-heading h3 {
+  margin: 0;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.site-page .global-sourcing-browser__family-list {
+  display: grid;
+  gap: 0;
+  max-height: 690px;
+  overflow: auto;
+}
+
+.site-page .global-sourcing-catalogue__family {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 14px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 55px;
+  padding: 11px 13px;
+  border: 0;
+  border-bottom: 1px solid var(--border-color, #e9edf1);
+  color: var(--text-primary, #1f2937);
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease;
+}
+
+.site-page .global-sourcing-catalogue__family:hover,
+.site-page .global-sourcing-catalogue__family:focus-visible {
+  background: #fff7ef;
+}
+
+.site-page .global-sourcing-catalogue__family.is-active {
+  border-left: 4px solid #f47721;
+  padding-left: 9px;
+  background: #fff0e3;
+  color: #102a43;
+  font-weight: 700;
+}
+
+.site-page .global-sourcing-catalogue__family-name {
+  min-width: 0;
+  font-size: .88rem;
+  line-height: 1.35;
+}
+
+.site-page .global-sourcing-catalogue__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 25px;
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid #dce2e7;
+  border-radius: 99px;
+  color: #526170;
+  background: #f4f6f8;
+  font-size: .74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-page .global-sourcing-catalogue__chevron {
+  color: #718096;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.site-page .global-sourcing-browser__list {
+  display: flex;
+  min-height: 560px;
+  flex-direction: column;
+}
+
+.site-page .global-sourcing-browser__list-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 18px 8px;
+}
+
+.site-page .global-sourcing-browser__list-head h3 {
+  margin: 0;
+  color: #102a43;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+.site-page .global-sourcing-browser__list-head p {
+  margin: 7px 0 0;
+  color: var(--text-secondary, #627181);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.site-page .global-sourcing-browser__family-count {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 99px;
+  color: #243b53;
+  background: #edf2f6;
+  font-size: .75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.site-page .global-sourcing-browser__search {
+  display: block;
+  padding: 10px 16px 13px;
+}
+
+.site-page .global-sourcing-browser__search label {
+  display: block;
+  margin: 0 0 5px;
+  color: var(--text-secondary, #627181);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.site-page .global-sourcing-browser__search input {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #d9e0e6;
+  border-radius: 8px;
+  color: var(--text-primary, #1f2937);
+  background: #fff;
+  font: inherit;
+  font-size: .83rem;
+}
+
+.site-page .global-sourcing-browser__search input:focus {
+  border-color: #f47721;
+  outline: 2px solid rgba(244, 119, 33, .18);
+}
+
+.site-page .global-sourcing-browser__product-list {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  max-height: 565px;
+  padding: 0 12px 14px;
+  overflow: auto;
+}
+
+.site-page .global-sourcing-catalogue__product {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 82px;
+  padding: 9px;
+  border: 1px solid #e4e9ed;
+  border-radius: 10px;
+  color: var(--text-primary, #1f2937);
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.site-page .global-sourcing-catalogue__product:hover,
+.site-page .global-sourcing-catalogue__product:focus-visible {
+  border-color: #f6b27e;
+  background: #fffaf6;
+}
+
+.site-page .global-sourcing-catalogue__product.is-active {
+  border-color: #f47721;
+  background: #fff4ea;
+  box-shadow: inset 0 0 0 1px rgba(244, 119, 33, .15);
+}
+
+.site-page .global-sourcing-catalogue__part-image {
+  display: block;
+  width: 66px;
+  height: 62px;
+  border-radius: 8px;
+  background-color: #f3f5f6;
+  background-repeat: no-repeat;
+  background-size: 400% 300%;
+  overflow: hidden;
+}
+
+.site-page .global-sourcing-catalogue__product-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.site-page .global-sourcing-catalogue__product-copy strong {
+  color: #1d2f40;
+  font-size: .83rem;
+  line-height: 1.35;
+}
+
+.site-page .global-sourcing-catalogue__product-oem {
+  color: #526170;
+  font-size: .72rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.site-page .global-sourcing-catalogue__product-usage {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #697887;
+  font-size: .73rem;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.site-page .global-sourcing-catalogue__empty,
+.site-page .global-sourcing-catalogue__no-results {
+  margin: 5px;
+  padding: 22px 17px;
+  border: 1px dashed #d7e0e7;
+  border-radius: 10px;
+  color: var(--text-secondary, #627181);
+  background: #fafbfc;
+}
+
+.site-page .global-sourcing-catalogue__empty h4 {
+  margin: 0 0 8px;
+  color: #243b53;
+  font-size: .98rem;
+}
+
+.site-page .global-sourcing-catalogue__empty p {
+  margin: 0 0 15px;
+  font-size: .83rem;
+  line-height: 1.55;
+}
+
+.site-page .global-sourcing-catalogue__enquiry {
+  min-height: 38px;
+}
+
+.site-page .global-sourcing-browser__detail {
+  position: relative;
+  min-height: 560px;
+  padding: 22px;
+}
+
+.site-page .global-sourcing-catalogue__detail-layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 205px) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.site-page .global-sourcing-catalogue__detail-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 190px;
+  padding: 8px;
+  border: 1px solid #e5eaee;
+  border-radius: 12px;
+  background: #f4f6f7;
+}
+
+.site-page .global-sourcing-catalogue__part-image--large {
+  width: 100%;
+  max-width: 190px;
+  height: 176px;
+  border-radius: 8px;
+  background-color: transparent;
+  background-size: 400% 300%;
+}
+
+.site-page .global-sourcing-catalogue__detail-content {
+  position: relative;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.site-page .global-sourcing-catalogue__close {
+  position: absolute;
+  top: -15px;
+  right: -13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e1e6ea;
+  border-radius: 50%;
+  color: #526170;
+  background: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.site-page .global-sourcing-catalogue__family-tag {
+  display: inline-block;
+  margin: 0 0 9px;
+  padding: 5px 9px;
+  border-radius: 99px;
+  color: #9b4a0a;
+  background: #fff0e3;
+  font-size: .73rem;
+  font-weight: 700;
+}
+
+.site-page .global-sourcing-catalogue__detail-content h3 {
+  margin: 0 30px 13px 0;
+  color: #102a43;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.site-page .global-sourcing-catalogue__detail-reference,
+.site-page .global-sourcing-catalogue__detail-usage {
+  margin: 0 0 12px;
+  color: var(--text-secondary, #526170);
+  font-size: .86rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.site-page .global-sourcing-catalogue__detail-reference strong,
+.site-page .global-sourcing-catalogue__detail-usage strong {
+  color: #243b53;
+}
+
+.site-page .global-sourcing-catalogue__detail-row {
+  display: grid;
+  grid-template-columns: minmax(110px, .7fr) minmax(0, 1.3fr);
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #e8edf1;
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.site-page .global-sourcing-catalogue__detail-row strong {
+  color: #243b53;
+}
+
+.site-page .global-sourcing-catalogue__detail-row span {
+  color: #526170;
+  overflow-wrap: anywhere;
+}
+
+.site-page .global-sourcing-catalogue__fitment-note {
+  margin-top: 16px;
+  padding: 13px 14px;
+  border-left: 3px solid #f47721;
+  border-radius: 0 8px 8px 0;
+  background: #fff7f0;
+  color: #6b5a4b;
+}
+
+.site-page .global-sourcing-catalogue__fitment-note strong {
+  color: #81400f;
+  font-size: .8rem;
+}
+
+.site-page .global-sourcing-catalogue__fitment-note p {
+  margin: 5px 0 0;
+  font-size: .77rem;
+  line-height: 1.55;
+}
+
+.site-page .global-sourcing-catalogue__add {
+  min-height: 42px;
+  margin-top: 18px;
+}
+
+.site-page .global-sourcing-catalogue__detail-empty {
+  display: flex;
+  min-height: 500px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  color: var(--text-secondary, #627181);
+  text-align: center;
+}
+
+.site-page .global-sourcing-catalogue__detail-empty h3 {
+  max-width: 380px;
+  margin: 0 0 8px;
+  color: #102a43;
+  font-size: 1.15rem;
+}
+
+.site-page .global-sourcing-catalogue__detail-empty p {
+  max-width: 420px;
+  margin: 0;
+  font-size: .86rem;
+  line-height: 1.6;
+}
+
+.site-page .global-sourcing-browser__note {
+  margin: 15px 0 0;
+  color: var(--text-secondary, #687787);
+  font-size: .78rem;
+  line-height: 1.6;
+}
+
+.site-page .global-sourcing-catalogue__family:focus-visible,
+.site-page .global-sourcing-catalogue__product:focus-visible,
+.site-page .global-sourcing-catalogue__close:focus-visible,
+.site-page .global-sourcing-catalogue__add:focus-visible {
+  outline: 3px solid rgba(244, 119, 33, .38);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1120px) {
+  .site-page .global-sourcing-browser {
+    grid-template-columns: minmax(190px, 230px) minmax(280px, 1fr);
+  }
+
+  .site-page .global-sourcing-browser__detail {
+    grid-column: 1 / -1;
+    min-height: auto;
+  }
+
+  .site-page .global-sourcing-catalogue__detail-empty {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-page .global-sourcing-browser {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .site-page .global-sourcing-browser__family-list {
+    max-height: 360px;
+  }
+
+  .site-page .global-sourcing-browser__list {
+    min-height: 0;
+  }
+
+  .site-page .global-sourcing-browser__product-list {
+    max-height: 460px;
+  }
+
+  .site-page .global-sourcing-browser__detail {
+    grid-column: auto;
+    min-height: 0;
+    padding: 15px;
+  }
+
+  .site-page .global-sourcing-catalogue__detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .site-page .global-sourcing-catalogue__detail-media {
+    min-height: 165px;
+  }
+
+  .site-page .global-sourcing-catalogue__part-image--large {
+    max-width: 165px;
+    height: 145px;
+  }
+
+  .site-page .global-sourcing-catalogue__detail-empty {
+    min-height: 180px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-page .global-sourcing-catalogue__product {
+    grid-template-columns: 58px minmax(0, 1fr) 10px;
+    gap: 8px;
+  }
+
+  .site-page .global-sourcing-catalogue__part-image {
+    width: 58px;
+    height: 56px;
+  }
+
+  .site-page .global-sourcing-browser__panel-heading,
+  .site-page .global-sourcing-browser__list-head {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-page .global-sourcing-catalogue__family,
+  .site-page .global-sourcing-catalogue__product {
+    transition: none;
+  }
+}
