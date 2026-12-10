@@ -4507,8 +4507,7 @@
       ".global-sourcing-steps",
       ".global-sourcing-cost-grid",
       ".global-sourcing-assurance-grid",
-      ".global-sourcing-commercial-grid",
-      ".global-sourcing-commercial-list"
+      ".global-sourcing-commercial-grid"
     ];
     const railLabel = language === "bn" ? "বিষয়বস্তু নেভিগেশন" : language === "hi" ? "सामग्री नेविगेशन" : "Content navigation";
     const previousLabel = language === "bn" ? "আগের বিষয়" : language === "hi" ? "पिछला विषय" : "Previous items";
