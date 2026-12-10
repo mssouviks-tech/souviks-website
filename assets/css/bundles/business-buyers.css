@@ -38,3 +38,11 @@
 .business-offering-tab:hover{color:var(--color-primary,#d62828);background:var(--bg-card,#fff)}
 .business-offering-tab.is-active{position:relative;top:1px;border-color:var(--border-color,#e5e7eb);border-bottom:1px solid var(--bg-card,#fff);background:var(--bg-card,#fff);color:var(--color-primary,#d62828)}
 @media(max-width:640px){.business-offering-tabs{gap:2px}.business-offering-tab{flex:1;justify-content:center;padding:9px 10px;font-size:.84rem;text-align:center}}
+
+
+/* Centre the Domestic Supply / Global Sourcing tabs on the business landing page. */
+.business-offering-tabs-wrap{padding:14px 0 8px}
+.business-offering-tabs{display:flex;justify-content:center;align-items:center;gap:10px;border:0}
+.business-offering-tab{min-height:42px;border:1px solid var(--border-color,#e5e7eb);border-radius:9px;padding:9px 20px}
+.business-offering-tab.is-active{top:0;border:1px solid var(--color-primary,#d62828);background:var(--color-primary,#d62828);color:#fff}
+@media(max-width:760px){.business-offering-tabs-wrap{padding:10px 0 5px}.business-offering-tab{flex:0 1 auto;min-width:0;padding:9px 15px;font-size:.84rem}}
