@@ -29,13 +29,13 @@ for (const language of ["en", "hi", "bn"]) {
   assert.match(html, /global-sourcing-assurance-grid/, language + " sourcing assurance section missing");
   assert.match(html, /id="reference-range"/, language + " curated sourcing reference range missing");
   assert.match(html, /global-sourcing-reference-grid/, language + " product reference grid missing");
-  assert.equal((html.match(/data-sourcing-reference=/g) || []).length, 8, language + " expected 8 reference enquiry actions");
-  assert.match(html, /assets\\/images\\/global-sourcing\\/reference\\/air-compressor\\.webp/, language + " air compressor reference image missing");
-  assert.match(html, /assets\\/images\\/global-sourcing\\/reference\\/turbocharger\\.webp/, language + " turbocharger reference image missing");
-  assert.match(html, /assets\\/images\\/global-sourcing\\/reference\\/cylinder-head\\.webp/, language + " cylinder head reference image missing");
-  assert.match(html, /assets\\/images\\/global-sourcing\\/reference\\/connecting-rod\\.webp/, language + " connecting rod reference image missing");
-  assert.match(html, /assets\\/images\\/global-sourcing\\/reference\\/fuel-pump\\.webp/, language + " fuel pump reference image missing");
-  assert.match(html, /assets\\/images\\/global-sourcing\\/reference\\/oil-cooler\\.webp/, language + " oil cooler reference image missing");
+  assert.equal((html.match(/data-sourcing-reference=/g) || []).length, 9, language + " expected 9 reference enquiry actions");
+  assert.ok(html.includes("/assets/images/global-sourcing/reference/air-compressor.webp"), language + " air compressor reference image missing");
+  assert.ok(html.includes("/assets/images/global-sourcing/reference/turbocharger.webp"), language + " turbocharger reference image missing");
+  assert.ok(html.includes("/assets/images/global-sourcing/reference/cylinder-head.webp"), language + " cylinder head reference image missing");
+  assert.ok(html.includes("/assets/images/global-sourcing/reference/connecting-rod.webp"), language + " connecting rod reference image missing");
+  assert.ok(html.includes("/assets/images/global-sourcing/reference/fuel-pump.webp"), language + " fuel pump reference image missing");
+  assert.ok(html.includes("/assets/images/global-sourcing/reference/oil-cooler.webp"), language + " oil cooler reference image missing");
 
   assert.match(html, /<dt>HS Code<\/dt><dd>8414100090<\/dd>/, language + " customs-clearing HS code missing");
   assert.doesNotMatch(html, /To be confirmed before import|आयात से पहले पुष्टि की जाएगी|আমদানির আগে নিশ্চিত করা হবে/, language + " stale provisional HS-code copy remains");
