@@ -536,7 +536,7 @@
       oem: "21010-34T29",
       usage: "Engine cooling-water circulation for Nissan TD42; verify housing, impeller and mounting.",
       application: "Nissan TD42 diesel engine",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -546,7 +546,7 @@
       oem: "RE546918",
       usage: "Engine cooling-water pump for listed John Deere applications; confirm engine serial range.",
       application: "Selected John Deere engine applications",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -556,7 +556,7 @@
       oem: "RE505980",
       usage: "Engine cooling-water pump reference for John Deere; confirm exact engine and serial range.",
       application: "Selected John Deere engine applications",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1152,7 +1152,7 @@
       usage: "The catalogue lists an aluminium water-pump entry for KamAZ but no distinct OEM reference. Its adjacent “536” wording is treated as a descriptor, not a verified OEM number; confirm casting and mounting.",
       application: "KamAZ – aluminium-pump listing",
       source: "YC Auto catalogue, p. 29",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1163,7 +1163,7 @@
       usage: "The supplier lists a water-pump application for Massey Ferguson 095 without a separate OEM reference. Confirm tractor model and pump housing.",
       application: "Massey Ferguson 095",
       source: "YC Auto catalogue, p. 29",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1174,7 +1174,7 @@
       usage: "The catalogue distinguishes Ford 5000 large-wheel and small-wheel water-pump versions but gives no OEM reference. Match pulley and housing before supply.",
       application: "Ford 5000 – large-wheel configuration",
       source: "YC Auto catalogue, p. 29",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1185,7 +1185,7 @@
       usage: "The catalogue distinguishes Ford 5000 large-wheel and small-wheel water-pump versions but gives no OEM reference. Match pulley and housing before supply.",
       application: "Ford 5000 – small-wheel configuration",
       source: "YC Auto catalogue, p. 29",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1196,7 +1196,7 @@
       usage: "The supplier lists a D06F water-pump application without an OEM reference. Confirm the engine designation and housing/impeller arrangement.",
       application: "Caterpillar D06F",
       source: "YC Auto catalogue, p. 31",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1207,7 +1207,7 @@
       usage: "The catalogue shows a single-hole C7 water-pump variant but no OEM reference. It is distinct from a separate double-hole listing; verify the mounting pattern.",
       application: "Caterpillar C7 – single-hole configuration",
       source: "YC Auto catalogue, p. 32",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1636,7 +1636,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Scania – exact chassis and pump type to be confirmed",
       source: "YC Auto catalogue, p. 29",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1647,7 +1647,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Scania – exact chassis and assembly version to be confirmed",
       source: "YC Auto catalogue, p. 29",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1658,7 +1658,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "MAN – engine/application to be confirmed against vehicle VIN",
       source: "YC Auto catalogue, p. 29",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1669,7 +1669,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "MAN – engine/application to be confirmed against vehicle VIN",
       source: "YC Auto catalogue, p. 29",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1680,7 +1680,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Navistar T444E",
       source: "YC Auto catalogue, p. 30",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1691,7 +1691,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Detroit Diesel AW2 130 WP3 – verify exact engine serial",
       source: "YC Auto catalogue, p. 30",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1702,7 +1702,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Caterpillar E3208T",
       source: "YC Auto catalogue, p. 31",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1713,7 +1713,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Caterpillar E3204T",
       source: "YC Auto catalogue, p. 31",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1724,7 +1724,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Caterpillar 320C / 3066 / E315D – verify exact pump application",
       source: "YC Auto catalogue, p. 31",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1735,7 +1735,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Caterpillar 320B / E200B",
       source: "YC Auto catalogue, p. 31",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1746,7 +1746,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Caterpillar C7.1",
       source: "YC Auto catalogue, p. 31",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1757,7 +1757,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Caterpillar C4.4 / E315C – check engine serial",
       source: "YC Auto catalogue, p. 31",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1768,7 +1768,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Caterpillar 3306T – several variants; match pump casting",
       source: "YC Auto catalogue, pp. 32–33",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1779,7 +1779,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins 4BT / 6BT / Komatsu 6D102 and PC220-7 applications listed",
       source: "YC Auto catalogue, p. 33",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1790,7 +1790,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins 6BT – multiple pump versions listed; match housing and mounting",
       source: "YC Auto catalogue, pp. 33–34",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1801,7 +1801,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins QSB6.7 / Komatsu 6D107 / PC200-8",
       source: "YC Auto catalogue, p. 34",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1812,7 +1812,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Komatsu PC200-M08",
       source: "YC Auto catalogue, p. 34",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1823,7 +1823,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins 6D114 / Komatsu PC300, PC360 and PC350-7 applications listed",
       source: "YC Auto catalogue, p. 35",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1834,7 +1834,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins QSC / QSB / QSL – multiple pump groups and impeller variants; confirm exact engine",
       source: "YC Auto catalogue, p. 35",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1845,7 +1845,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins NT855",
       source: "YC Auto catalogue, pp. 35–36",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1856,7 +1856,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins N14 / QSN14",
       source: "YC Auto catalogue, p. 35",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1867,7 +1867,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins KTA19 / QSK19",
       source: "YC Auto catalogue, p. 37",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1878,7 +1878,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins KT38",
       source: "YC Auto catalogue, p. 37",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1889,7 +1889,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins KT50",
       source: "YC Auto catalogue, p. 37",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1900,7 +1900,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins ISX15",
       source: "YC Auto catalogue, pp. 37–38",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1911,7 +1911,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins QSX15",
       source: "YC Auto catalogue, p. 37",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
@@ -1922,7 +1922,7 @@
       usage: "Supplier catalogue numbers are grouped by the stated machine/engine application. These may represent different castings, pulleys or serial breaks; verify sample and dimensions before ordering.",
       application: "Cummins M11; Komatsu PC450-7 / 8R450 applications listed",
       source: "YC Auto catalogue, p. 38",
-      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      image: "/assets/images/global-sourcing/products/water-pump.webp",
       imageStandalone: true
     },
 {
