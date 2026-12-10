@@ -146,7 +146,7 @@
         hi: "इंजन ब्लॉक, हेड और आंतरिक पार्ट्स"
       },
       description: {
-        en: "Selected cylinder-block references. Casting, build level and engine revision must be checked.",
+        en: "Selected cylinder-block and cylinder-head references. Match casting, valve layout, build level and engine serial before supply.",
         bn: "নির্বাচিত সিলিন্ডার-ব্লকের রেফারেন্স। কাস্টিং, বিল্ড-লেভেল ও ইঞ্জিনের সংস্করণ যাচাই করতে হবে।",
         hi: "चयनित सिलेंडर-ब्लॉक संदर्भ। कास्टिंग, बिल्ड-लेवल और इंजन संस्करण की जाँच आवश्यक है।"
       }
@@ -221,6 +221,167 @@
   const sprite = "/assets/images/global-sourcing/reference/generated-product-grid.webp";
   const products = [
     {
+      id: "cylinder-head-4bt39",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins 4BT3.9",
+      oem: "3966448 / 3976432",
+      usage: "Cylinder-head assembly for the listed 4BT3.9 engine application; confirm casting, valve layout and engine serial.",
+      application: "Cummins 4BT3.9",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-a2300",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins A2300",
+      oem: "4900995 / 4900715",
+      usage: "Cylinder-head assembly for the listed A2300 application; confirm casting and engine serial.",
+      application: "Cummins A2300",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-6bt59-6d102",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins 6BT5.9 / 6D102",
+      oem: "3966454",
+      usage: "Cylinder-head reference for 6BT5.9 / 6D102 applications; verify casting and configuration.",
+      application: "Cummins 6BT5.9 / Komatsu 6D102",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-qsb67-6d107",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins QSB6.7 / 6D107",
+      oem: "4936081 / 3977225 / 2831474 / 5361593 / 5364892 / 5282703 / 3977222",
+      usage: "Supplier-listed reference group for QSB6.7 / 6D107; confirm exact casting, valve arrangement and serial range.",
+      application: "Cummins QSB6.7 / Komatsu 6D107",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-qsb45-isde45-isbe45-4d107",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins QSB4.5 / ISDE4.5 / ISBE4.5 / 4D107",
+      oem: "4941496 / 4941495 / 5282708 / 5363645 / 5361608 / 5311253 / 4934249 / 3973655",
+      usage: "Multiple references are grouped in the supplier catalogue; confirm engine variant and casting before quotation.",
+      application: "Cummins QSB4.5 / ISDE4.5 / ISBE4.5 / Komatsu 4D107",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-isf28-qsf28",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins ISF2.8 / QSF2.8",
+      oem: "5271176 / 5307154 / 5264128",
+      usage: "Cylinder-head reference for ISF2.8 / QSF2.8; match casting and engine serial.",
+      application: "Cummins ISF2.8 / QSF2.8",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-isf38-qsf38",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins ISF3.8 / QSF3.8",
+      oem: "5258274 / 5271866 / 4995524 / 5258275 / 4995525",
+      usage: "Supplier-listed reference group for ISF3.8 / QSF3.8; confirm exact casting and build revision.",
+      application: "Cummins ISF3.8 / QSF3.8",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-isg12",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins ISG12",
+      oem: "3697216 / 3697215 / 3697214",
+      usage: "Cylinder-head references for ISG12; verify casting, valve train and engine serial.",
+      application: "Cummins ISG12",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-6ct83-l93",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins 6CT8.3 / L9.3",
+      oem: "3973493 / 4938632",
+      usage: "Cylinder-head references for selected 6CT8.3 / L9.3 configurations; confirm casting and revision.",
+      application: "Cummins 6CT8.3 / L9.3",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-6l-isle-qsl93-qsc83",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins 6L / ISLE / QSL9.3 / QSC8.3",
+      oem: "4942138 / 5282720 / 4897984 / 5339588 / 5339592 / 5529512 / 5365711",
+      usage: "Supplier-listed reference group; verify engine family, cylinder-head casting and serial range.",
+      application: "Cummins 6L / ISLE / QSL9.3 / QSC8.3",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-nt855-qsnt855",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins NT855 / QSNT855",
+      oem: "3055098 / 3406734 / 3411809 / 3050418 / 3046760 / 4915442 / 4915441 / 3411798",
+      usage: "References for listed NT855 / QSNT855 applications, including off-highway and marine listings; confirm exact head and configuration.",
+      application: "Cummins NT855 / QSNT855",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-qsm11-ism11-m11-l10",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins QSM11 / ISM11 / M11 / L10",
+      oem: "2864016 / 2864012 / 4952843 / 4952444 / 2864010 / 2864013",
+      usage: "Supplier-listed reference group; verify engine variant, casting and machine application.",
+      application: "Cummins QSM11 / ISM11 / M11 / L10",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-kta19-k19-qsk19",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins KTA19 / K19 / QSK19",
+      oem: "3646323 / 3640320 / 3639984 / 3068400 / 3081066 / 3811981 / 3811985 / 3640321 / 3646324 / 3634258",
+      usage: "Reference group for industrial, marine and generator applications; confirm exact K-series engine build and casting.",
+      application: "Cummins KTA19 / K19 / QSK19",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-k38-k50-qsk38-qsk50",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins K38 / K50 / QSK38 / QSK50",
+      oem: "4313887 / 3646322 / 3640319 / 3639979 / 4963960",
+      usage: "References for large industrial and mining engine applications; confirm engine variant and casting.",
+      application: "Cummins K38 / K50 / QSK38 / QSK50",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-qsk45-qsk60-qsk78-qsk95",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins QSK45 / QSK60 / QSK78 / QSK95",
+      oem: "5371844 / 4313888 / 3641565 / 3647154 / 5371842",
+      usage: "References for large mining, marine and industrial engines; verify model, serial and cylinder-head configuration.",
+      application: "Cummins QSK45 / QSK60 / QSK78 / QSK95",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+    {
+      id: "cylinder-head-x15-isx15-qsx15",
+      family: "engine-blocks",
+      title: "Cylinder head – Cummins X15 / ISX15 / QSX15",
+      oem: "5413782 / 5658283 / 5658287 / 5413784 / 4331387 / 4962732 / 4386011",
+      usage: "Supplier-listed reference group; confirm emissions family, casting, valve arrangement and engine serial.",
+      application: "Cummins X15 / ISX15 / QSX15",
+      image: sprite,
+      position: "33.333% 0%"
+    },
+
+    {
       id: "cylinder-block-4bt39",
       family: "engine-blocks",
       title: "Cylinder block – Cummins 4BT3.9",
@@ -258,7 +419,7 @@
       usage: "Crankshaft for 4BT3.9 diesel engine; match journals, stroke and revision.",
       application: "Cummins 4BT3.9 diesel engine",
       image: sprite,
-      position: "33.333% 0%"
+      position: "66.667% 0%"
     },
 {
       id: "crankshaft-6bt59-6d102",
@@ -268,7 +429,7 @@
       usage: "Crankshaft references listed for 6BT5.9 / 6D102; do not assume cross-reference interchangeability.",
       application: "Cummins 6BT5.9 / 6D102",
       image: sprite,
-      position: "33.333% 0%"
+      position: "66.667% 0%"
     },
 {
       id: "crankshaft-isf28-qsf28",
@@ -278,7 +439,7 @@
       usage: "Crankshaft for ISF2.8 / QSF2.8 applications; verify dimensions and revision.",
       application: "Cummins ISF2.8 / QSF2.8",
       image: sprite,
-      position: "33.333% 0%"
+      position: "66.667% 0%"
     },
 {
       id: "crankshaft-isf38-qsf38",
@@ -288,7 +449,7 @@
       usage: "Crankshaft for ISF3.8 / QSF3.8; verify journal dimensions and engine revision.",
       application: "Cummins ISF3.8 / QSF3.8",
       image: sprite,
-      position: "33.333% 0%"
+      position: "66.667% 0%"
     },
 {
       id: "camshaft-4bt39",
@@ -298,7 +459,7 @@
       usage: "Operates the engine valve train on 4BT3.9 applications.",
       application: "Cummins 4BT3.9 diesel engine",
       image: sprite,
-      position: "66.667% 0%"
+      position: "100% 0%"
     },
 {
       id: "connecting-rod-6bt",
@@ -308,7 +469,7 @@
       usage: "Connects piston to crankshaft in listed 6BT engine applications; verify length and bearing sizes.",
       application: "Cummins 6BT diesel engine",
       image: sprite,
-      position: "100% 0%"
+      position: "0% 50%"
     },
 {
       id: "fuel-injection-pump-isle-qsc-qsl",
@@ -317,8 +478,8 @@
       oem: "3973228",
       usage: "Complete diesel injection-pump reference for selected ISLE / QSC / QSL engines; verify pump calibration.",
       application: "Cummins ISLE / QSC / QSL",
-      image: sprite,
-      position: "0% 50%"
+      image: "/assets/images/global-sourcing/reference/fuel-pump.webp",
+      imageStandalone: true
     },
 {
       id: "fuel-gear-pump-isle-qsc-qsl",
@@ -327,8 +488,8 @@
       oem: "4088866",
       usage: "Fuel gear / transfer-pump reference; supplier must confirm this is the complete pump, not an internal component.",
       application: "Cummins ISLE / QSC / QSL",
-      image: sprite,
-      position: "33.333% 50%"
+      image: "/assets/images/global-sourcing/reference/fuel-pump.webp",
+      imageStandalone: true
     },
 {
       id: "pt-fuel-pump-k19",
@@ -337,8 +498,8 @@
       oem: "3021980",
       usage: "PT fuel-pump reference for K19 marine, generator and off-highway applications; confirm complete assembly.",
       application: "Cummins K19 marine, generator and off-highway engines",
-      image: sprite,
-      position: "0% 50%"
+      image: "/assets/images/global-sourcing/reference/fuel-pump.webp",
+      imageStandalone: true
     },
 {
       id: "pt-fuel-pumps-k38-k50",
@@ -347,8 +508,8 @@
       oem: "3080521 / 3080522",
       usage: "PT fuel-pump references for K38 / K50 engines; confirm configuration and calibration.",
       application: "Cummins K38 / K50",
-      image: sprite,
-      position: "0% 50%"
+      image: "/assets/images/global-sourcing/reference/fuel-pump.webp",
+      imageStandalone: true
     },
 {
       id: "prelube-oil-pump-qsk45-qsk60",
@@ -357,8 +518,8 @@
       oem: "3637969",
       usage: "Auxiliary engine lubricating primer / pre-lube pump for QSK45 / QSK60; verify supplied assembly.",
       application: "Cummins QSK45 / QSK60",
-      image: sprite,
-      position: "0% 100%"
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
     },
 {
       id: "fuel-injector-nt855",
@@ -367,8 +528,8 @@
       oem: "3054219",
       usage: "Injector reference for NT855 / QSNT855 engines; confirm complete injector versus nozzle-only supply.",
       application: "Cummins NT855 / QSNT855",
-      image: sprite,
-      position: "66.667% 50%"
+      image: "/assets/images/global-sourcing/reference/catalogue-diesel-injector.svg",
+      imageStandalone: true
     },
 {
       id: "water-pump-nissan-td42",
@@ -377,8 +538,8 @@
       oem: "21010-34T29",
       usage: "Engine cooling-water circulation for Nissan TD42; verify housing, impeller and mounting.",
       application: "Nissan TD42 diesel engine",
-      image: sprite,
-      position: "100% 50%"
+      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      imageStandalone: true
     },
 {
       id: "water-pump-john-deere-re546918",
@@ -387,8 +548,8 @@
       oem: "RE546918",
       usage: "Engine cooling-water pump for listed John Deere applications; confirm engine serial range.",
       application: "Selected John Deere engine applications",
-      image: sprite,
-      position: "100% 50%"
+      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      imageStandalone: true
     },
 {
       id: "water-pump-john-deere-re505980",
@@ -397,8 +558,8 @@
       oem: "RE505980",
       usage: "Engine cooling-water pump reference for John Deere; confirm exact engine and serial range.",
       application: "Selected John Deere engine applications",
-      image: sprite,
-      position: "100% 50%"
+      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      imageStandalone: true
     },
 {
       id: "cylinder-block-6bt59-6d102",
@@ -4080,8 +4241,8 @@
 
     if (productField) {
       const existing = productField.value.trim();
-      const entries = existing ? existing.split(/\\n+/).map(value => value.trim()) : [];
-      if (!entries.includes(requestLine)) productField.value = existing ? existing + "\\n" + requestLine : requestLine;
+      const entries = existing ? existing.split(/\n+/).map(value => value.trim()) : [];
+      if (!entries.includes(requestLine)) productField.value = existing ? existing + "\n" + requestLine : requestLine;
     }
     if (referenceField) {
       const existing = referenceField.value.trim();
