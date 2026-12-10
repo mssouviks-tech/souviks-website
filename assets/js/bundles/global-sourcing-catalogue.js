@@ -476,7 +476,7 @@
       oem: "3973228",
       usage: "Complete diesel injection-pump reference for selected ISLE / QSC / QSL engines; verify pump calibration.",
       application: "Cummins ISLE / QSC / QSL",
-      image: "/assets/images/global-sourcing/reference/fuel-pump.webp",
+      image: "/assets/images/global-sourcing/products/fuel-injection-pump.webp",
       imageStandalone: true
     },
 {
@@ -496,7 +496,7 @@
       oem: "3021980",
       usage: "PT fuel-pump reference for K19 marine, generator and off-highway applications; confirm complete assembly.",
       application: "Cummins K19 marine, generator and off-highway engines",
-      image: "/assets/images/global-sourcing/reference/fuel-pump.webp",
+      image: "/assets/images/global-sourcing/products/fuel-injection-pump.webp",
       imageStandalone: true
     },
 {
@@ -506,7 +506,7 @@
       oem: "3080521 / 3080522",
       usage: "PT fuel-pump references for K38 / K50 engines; confirm configuration and calibration.",
       application: "Cummins K38 / K50",
-      image: "/assets/images/global-sourcing/reference/fuel-pump.webp",
+      image: "/assets/images/global-sourcing/products/fuel-injection-pump.webp",
       imageStandalone: true
     },
 {
@@ -2043,7 +2043,7 @@
       usage: "Independent parts listings identify 3417677 as the fuel injection pump for ISM11/QSM11; 3090942 and 3960752 are listed references. Do not substitute 3417674 without checking the filter-seat configuration.",
       application: "Cummins ISM11 / QSM11 – Shacman, Shaanxi/Delong and Auman applications listed by supplier",
       source: "YC Auto catalogue, p. 11; Shilin Diesel; Cummins QSM11 parts catalogue",
-      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      image: "/assets/images/global-sourcing/products/fuel-injection-pump.webp",
       imageStandalone: true
     },
 {
