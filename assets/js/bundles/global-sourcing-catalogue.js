@@ -19,6 +19,8 @@
       chooseTitle: "Select a product to view its details",
       chooseText: "Choose an item in the middle column. Its details will open here without sending you to another page.",
       oem: "OEM reference",
+    oemMissing: "Not listed in supplier catalogue",
+      oemMissing: "Not listed in supplier catalogue",
       usage: "Usage",
       application: "Application",
       fitment: "Fitment check",
@@ -42,6 +44,7 @@
       chooseTitle: "বিস্তারিত দেখতে একটি পণ্য নির্বাচন করুন",
       chooseText: "মাঝের কলাম থেকে একটি পণ্য বেছে নিন। অন্য পাতায় না গিয়েই তার বিবরণ এখানে খুলবে।",
       oem: "OEM রেফারেন্স",
+      oemMissing: "সরবরাহকারীর ক্যাটালগে উল্লেখ নেই",
       usage: "ব্যবহার",
       application: "প্রয়োগ",
       fitment: "ফিটমেন্ট যাচাই",
@@ -65,6 +68,7 @@
       chooseTitle: "विवरण देखने के लिए उत्पाद चुनें",
       chooseText: "बीच की सूची से कोई उत्पाद चुनें। उसका विवरण इसी पेज पर खुलेगा; दूसरे पेज पर नहीं जाना होगा।",
       oem: "OEM संदर्भ",
+      oemMissing: "आपूर्तिकर्ता कैटलॉग में नहीं दिया गया",
       usage: "उपयोग",
       application: "एप्लिकेशन",
       fitment: "फिटमेंट जाँच",
@@ -505,7 +509,7 @@
       id: "tie-rod-scania",
       family: "scania-parts",
       title: "Steering tie rod – Scania",
-      oem: "Not stated in source",
+      oem: "",
       usage: "Steering tie-rod reference; source dimensions are L=435 mm, M24×1.5 and K30. Confirm drawing, ends and OE reference before supply.",
       application: "Scania steering linkage – exact chassis to be confirmed",
       image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
@@ -515,10 +519,670 @@
       id: "spring-bushing-scania",
       family: "scania-parts",
       title: "Spring bushing – Scania",
-      oem: "Not stated in source",
+      oem: "",
       usage: "Suspension spring-bushing reference; source dimensions are D=65 mm, d=30 mm and h=122 mm. Confirm material, bonded sleeves and position.",
       application: "Scania suspension – exact chassis / position to be confirmed",
       image: "/assets/images/global-sourcing/reference/spring-bushing-scania.svg",
+      imageStandalone: true
+    },
+    {
+      id: "crankshaft-k19",
+      family: "rotating-components",
+      title: "Crankshaft – Cummins K19",
+      oem: "",
+      usage: "The YC crankshaft catalogue lists the K19 engine application without an OEM reference. The adjacent application notes identify marine, off-highway generator and mining uses; verify engine serial and crankshaft dimensions.",
+      application: "Cummins K19 – marine, off-highway generator and mining equipment",
+      source: "YC Auto catalogue, p. 9",
+      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      imageStandalone: true
+    },
+    {
+      id: "gasket-set-isf28",
+      family: "engine-blocks",
+      title: "Full gasket set – Cummins ISF2.8",
+      oem: "",
+      usage: "The catalogue identifies an ISF2.8 full-gasket set for Foton Auman; no OEM reference is shown. Confirm kit contents and engine variant.",
+      application: "Cummins ISF2.8 – Foton Auman",
+      source: "YC Auto catalogue, p. 17",
+      image: "/assets/images/global-sourcing/reference/catalogue-engine-gasket-set.svg",
+      imageStandalone: true
+    },
+    {
+      id: "gasket-set-isf38",
+      family: "engine-blocks",
+      title: "Full gasket set – Cummins ISF3.8",
+      oem: "",
+      usage: "The catalogue identifies an ISF3.8 full-gasket set for Foton; no OEM reference is shown. Confirm kit contents and engine variant.",
+      application: "Cummins ISF3.8 – Foton",
+      source: "YC Auto catalogue, p. 17",
+      image: "/assets/images/global-sourcing/reference/catalogue-engine-gasket-set.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-hino-j05e",
+      family: "cooling-system",
+      title: "Oil pump – Hino J05E",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Hino J05E",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-hino-j08e",
+      family: "cooling-system",
+      title: "Oil pump – Hino J08E",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Hino J08E",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-yanmar-4tnv94",
+      family: "cooling-system",
+      title: "Oil pump – Yanmar 4TNV94",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Yanmar 4TNV94",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-yanmar-4tnv98",
+      family: "cooling-system",
+      title: "Oil pump – Yanmar 4TNV98",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Yanmar 4TNV98",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-yanmar-4tnv106",
+      family: "cooling-system",
+      title: "Oil pump – Yanmar 4TNV106",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Yanmar 4TNV106",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-daewoo-db58-long",
+      family: "cooling-system",
+      title: "Oil pump – Daewoo DB58 (long type)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Daewoo DB58 (long type)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-daewoo-db58-short",
+      family: "cooling-system",
+      title: "Oil pump – Daewoo DB58 (short type)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Daewoo DB58 (short type)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-daewoo-d1146",
+      family: "cooling-system",
+      title: "Oil pump – Daewoo D1146",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Daewoo D1146",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-daewoo-de12-32gear",
+      family: "cooling-system",
+      title: "Oil pump – DE12 (32-gear configuration)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "DE12 (32-gear configuration)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-mitsubishi-6d34",
+      family: "cooling-system",
+      title: "Oil pump – Mitsubishi 6D34",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Mitsubishi 6D34",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-mitsubishi-4d31-single",
+      family: "cooling-system",
+      title: "Oil pump – Mitsubishi 4D31 (single type)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Mitsubishi 4D31 (single type)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-mitsubishi-4d31-double",
+      family: "cooling-system",
+      title: "Oil pump – Mitsubishi 4D31 (double type)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Mitsubishi 4D31 (double type)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-mitsubishi-6d31",
+      family: "cooling-system",
+      title: "Oil pump – Mitsubishi 6D31",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Mitsubishi 6D31",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-mitsubishi-4m40",
+      family: "cooling-system",
+      title: "Oil pump – Mitsubishi 4M40",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Mitsubishi 4M40",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-deutz-d6d",
+      family: "cooling-system",
+      title: "Oil pump – Deutz D6D",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Deutz D6D",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-deutz-d7d",
+      family: "cooling-system",
+      title: "Oil pump – Deutz D7D",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Deutz D7D",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-deutz-three-hole",
+      family: "cooling-system",
+      title: "Oil pump – Deutz (3-hole mounting)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Deutz (3-hole mounting)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-deutz-four-hole",
+      family: "cooling-system",
+      title: "Oil pump – Deutz (4-hole mounting)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Deutz (4-hole mounting)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-isuzu-6bg1-120mm",
+      family: "cooling-system",
+      title: "Oil pump – Isuzu 6BG1 (120 mm)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Isuzu 6BG1 (120 mm)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-isuzu-6bd1-90mm",
+      family: "cooling-system",
+      title: "Oil pump – Isuzu 6BD1 (90 mm)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Isuzu 6BD1 (90 mm)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-isuzu-4bd1-45mm",
+      family: "cooling-system",
+      title: "Oil pump – Isuzu 4BD1 (45 mm)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Isuzu 4BD1 (45 mm)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-isuzu-4hk1",
+      family: "cooling-system",
+      title: "Oil pump – Isuzu 4HK1",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Isuzu 4HK1",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-isuzu-6hk1-direct",
+      family: "cooling-system",
+      title: "Oil pump – Isuzu 6HK1 (direct-injection)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Isuzu 6HK1 (direct-injection)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-isuzu-6hk1-electronic",
+      family: "cooling-system",
+      title: "Oil pump – Isuzu 6HK1 (electronic-injection)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Isuzu 6HK1 (electronic-injection)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-isuzu-4hf1-aluminium",
+      family: "cooling-system",
+      title: "Oil pump – Isuzu 4HF1 (aluminium type)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Isuzu 4HF1 (aluminium type)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-isuzu-4jb1-big-head",
+      family: "cooling-system",
+      title: "Oil pump – Isuzu 4JB1 (large-head type)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Isuzu 4JB1 (large-head type)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-isuzu-4bd1-suction-cup",
+      family: "cooling-system",
+      title: "Oil pump – Isuzu 4BD1 (suction-cup type)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Isuzu 4BD1 (suction-cup type)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-isuzu-4bd1-4bg1-elbow",
+      family: "cooling-system",
+      title: "Oil pump – Isuzu 4BD1 / 4BG1 (elbow type)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Isuzu 4BD1 / 4BG1 (elbow type)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-kubota-v2403",
+      family: "cooling-system",
+      title: "Oil pump – Kubota V2403",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Kubota V2403",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-kubota-v2403-2203-gear",
+      family: "cooling-system",
+      title: "Oil pump – Kubota V2403 / 2203 (with gear)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Kubota V2403 / 2203 (with gear)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-cat-c9-two-gear",
+      family: "cooling-system",
+      title: "Oil pump – Caterpillar C9 (2-gear)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Caterpillar C9 (2-gear)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-cat-c9-one-gear",
+      family: "cooling-system",
+      title: "Oil pump – Caterpillar C9 (1-gear)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Caterpillar C9 (1-gear)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-cat-c7",
+      family: "cooling-system",
+      title: "Oil pump – Caterpillar C7",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Caterpillar C7",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-cat-c12",
+      family: "cooling-system",
+      title: "Oil pump – Caterpillar C12",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Caterpillar C12",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-cat-c13",
+      family: "cooling-system",
+      title: "Oil pump – Caterpillar C13",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Caterpillar C13",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-cat-3306-611",
+      family: "cooling-system",
+      title: "Oil pump – Caterpillar 3306-611",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Caterpillar 3306-611",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-cat-e320b",
+      family: "cooling-system",
+      title: "Oil pump – Caterpillar E320B",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Caterpillar E320B",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-cat-e200b",
+      family: "cooling-system",
+      title: "Oil pump – Caterpillar E200B",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Caterpillar E200B",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-cat-e320-no-intercooling",
+      family: "cooling-system",
+      title: "Oil pump – Caterpillar E320 (without intercooling)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Caterpillar E320 (without intercooling)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-cat-e320-intercooling",
+      family: "cooling-system",
+      title: "Oil pump – Caterpillar E320 (with intercooling)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Caterpillar E320 (with intercooling)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-hyundai-6d16-59gear",
+      family: "cooling-system",
+      title: "Oil pump – Hyundai 6D16 (59-gear)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Hyundai 6D16 (59-gear)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "oil-pump-hyundai-6d16-49gear",
+      family: "cooling-system",
+      title: "Oil pump – Hyundai 6D16 (49-gear)",
+      oem: "",
+      usage: "The supplier oil-pump catalogue lists this engine/configuration without an OEM reference. Match the exact housing, gear, pickup, mounting and engine revision before quotation.",
+      application: "Hyundai 6D16 (49-gear)",
+      source: "YC Auto catalogue, pp. 43–47",
+      image: "/assets/images/global-sourcing/reference/catalogue-oil-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "water-pump-kamaz-aluminium",
+      family: "cooling-system",
+      title: "Water pump – KamAZ (aluminium type)",
+      oem: "",
+      usage: "The catalogue lists an aluminium water-pump entry for KamAZ but no distinct OEM reference. Its adjacent “536” wording is treated as a descriptor, not a verified OEM number; confirm casting and mounting.",
+      application: "KamAZ – aluminium-pump listing",
+      source: "YC Auto catalogue, p. 29",
+      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "water-pump-massey-ferguson-095",
+      family: "cooling-system",
+      title: "Water pump – Massey Ferguson 095",
+      oem: "",
+      usage: "The supplier lists a water-pump application for Massey Ferguson 095 without a separate OEM reference. Confirm tractor model and pump housing.",
+      application: "Massey Ferguson 095",
+      source: "YC Auto catalogue, p. 29",
+      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "water-pump-ford-5000-large-wheel",
+      family: "cooling-system",
+      title: "Water pump – Ford 5000 (large-wheel)",
+      oem: "",
+      usage: "The catalogue distinguishes Ford 5000 large-wheel and small-wheel water-pump versions but gives no OEM reference. Match pulley and housing before supply.",
+      application: "Ford 5000 – large-wheel configuration",
+      source: "YC Auto catalogue, p. 29",
+      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "water-pump-ford-5000-small-wheel",
+      family: "cooling-system",
+      title: "Water pump – Ford 5000 (small-wheel)",
+      oem: "",
+      usage: "The catalogue distinguishes Ford 5000 large-wheel and small-wheel water-pump versions but gives no OEM reference. Match pulley and housing before supply.",
+      application: "Ford 5000 – small-wheel configuration",
+      source: "YC Auto catalogue, p. 29",
+      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "water-pump-repair-kit-detroit-s60-14",
+      family: "cooling-system",
+      title: "Water pump repair kit – Detroit S60-14",
+      oem: "",
+      usage: "The water-pump catalogue lists a repair kit for Detroit S60-14 without an OEM reference. Confirm kit contents, including seals, bearing, impeller and gasket.",
+      application: "Detroit Diesel Series 60-14",
+      source: "YC Auto catalogue, p. 31",
+      image: "/assets/images/global-sourcing/reference/catalogue-water-pump-repair-kit.svg",
+      imageStandalone: true
+    },
+    {
+      id: "water-pump-cat-d06f",
+      family: "cooling-system",
+      title: "Water pump – Caterpillar D06F",
+      oem: "",
+      usage: "The supplier lists a D06F water-pump application without an OEM reference. Confirm the engine designation and housing/impeller arrangement.",
+      application: "Caterpillar D06F",
+      source: "YC Auto catalogue, p. 31",
+      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "water-pump-cat-c7-single-hole",
+      family: "cooling-system",
+      title: "Water pump – Caterpillar C7 (single-hole)",
+      oem: "",
+      usage: "The catalogue shows a single-hole C7 water-pump variant but no OEM reference. It is distinct from a separate double-hole listing; verify the mounting pattern.",
+      application: "Caterpillar C7 – single-hole configuration",
+      source: "YC Auto catalogue, p. 32",
+      image: "/assets/images/global-sourcing/reference/catalogue-water-pump.svg",
+      imageStandalone: true
+    },
+    {
+      id: "fuel-injector-pipe-liugong",
+      family: "filters-pipes",
+      title: "High-pressure injector pipe – LiuGong application",
+      oem: "",
+      usage: "The YC fuel-pipe catalogue shows an injector-pipe image entry associated with LiuGong but does not state an OEM/part reference or engine model. Confirm tube routing, cylinder position and fittings from the sample.",
+      application: "LiuGong – exact engine/model not stated in catalogue row",
+      source: "YC Auto catalogue, p. 52",
+      image: "/assets/images/global-sourcing/reference/catalogue-fuel-injector-pipes.svg",
+      imageStandalone: true
+    },
+    {
+      id: "fuel-injector-pipe-dongfeng",
+      family: "filters-pipes",
+      title: "High-pressure injector pipes – Dongfeng (DFM)",
+      oem: "",
+      usage: "The catalogue contains several DFM injector-pipe image entries but no OEM/part reference or exact engine model. Confirm tube routing, cylinder position and fittings from the sample.",
+      application: "Dongfeng Motor (DFM) – exact engine/model not stated in catalogue rows",
+      source: "YC Auto catalogue, p. 53",
+      image: "/assets/images/global-sourcing/reference/catalogue-fuel-injector-pipes.svg",
+      imageStandalone: true
+    },
+    {
+      id: "thermostat-isuzu-unreferenced",
+      family: "filters-pipes",
+      title: "Thermostat – Isuzu (catalogue application)",
+      oem: "",
+      usage: "The thermostat catalogue includes an Isuzu application row without an OEM reference or model detail. Match housing and opening temperature before supply.",
+      application: "Isuzu – model not stated in catalogue row",
+      source: "YC Auto catalogue, p. 79",
+      image: "/assets/images/global-sourcing/reference/catalogue-thermostat.svg",
+      imageStandalone: true
+    },
+    {
+      id: "thermostat-kia-unreferenced",
+      family: "filters-pipes",
+      title: "Thermostat – Kia (catalogue application)",
+      oem: "",
+      usage: "The thermostat catalogue includes a Kia application row without an OEM reference or model detail. Match housing and opening temperature before supply.",
+      application: "Kia – model not stated in catalogue row",
+      source: "YC Auto catalogue, p. 80",
+      image: "/assets/images/global-sourcing/reference/catalogue-thermostat.svg",
+      imageStandalone: true
+    },
+    {
+      id: "thermostat-cat-330c-336c",
+      family: "filters-pipes",
+      title: "Thermostat – Caterpillar 330C / 336C",
+      oem: "",
+      usage: "The catalogue lists a thermostat application for CAT 330C/336C without an OEM reference. Confirm exact engine, housing and opening temperature.",
+      application: "Caterpillar 330C / 336C",
+      source: "YC Auto catalogue, p. 90",
+      image: "/assets/images/global-sourcing/reference/catalogue-thermostat.svg",
+      imageStandalone: true
+    },
+    {
+      id: "thermostat-d950",
+      family: "filters-pipes",
+      title: "Thermostat – D950 engine",
+      oem: "",
+      usage: "The catalogue lists a D950 thermostat application without an OEM reference or manufacturer. Confirm engine make, housing and opening temperature.",
+      application: "D950 engine – manufacturer not stated",
+      source: "YC Auto catalogue, p. 91",
+      image: "/assets/images/global-sourcing/reference/catalogue-thermostat.svg",
+      imageStandalone: true
+    },
+    {
+      id: "thermostat-hf",
+      family: "filters-pipes",
+      title: "Thermostat – HF engine",
+      oem: "",
+      usage: "The catalogue contains an HF thermostat entry without an OEM reference or manufacturer. Treat the engine code as provisional until the exact engine identity is supplied.",
+      application: "HF engine code – manufacturer/model not stated",
+      source: "YC Auto catalogue, p. 93",
+      image: "/assets/images/global-sourcing/reference/catalogue-thermostat.svg",
+      imageStandalone: true
+    },
+    {
+      id: "thermostat-d19",
+      family: "filters-pipes",
+      title: "Thermostat – D19 engine",
+      oem: "",
+      usage: "The catalogue contains a D19 thermostat entry without an OEM reference or manufacturer. Confirm the precise engine identity, housing and opening temperature.",
+      application: "D19 engine code – manufacturer/model not stated",
+      source: "YC Auto catalogue, p. 93",
+      image: "/assets/images/global-sourcing/reference/catalogue-thermostat.svg",
       imageStandalone: true
     }
   ];
@@ -699,7 +1363,7 @@
       title.textContent = item.title;
       const reference = document.createElement("span");
       reference.className = "global-sourcing-catalogue__product-oem";
-      reference.textContent = copy.oem + ": " + item.oem;
+      reference.textContent = copy.oem + ": " + (item.oem || copy.oemMissing);
       const usage = document.createElement("span");
       usage.className = "global-sourcing-catalogue__product-usage";
       usage.textContent = item.usage;
@@ -772,7 +1436,7 @@
     reference.className = "global-sourcing-catalogue__detail-reference";
     const refLabel = document.createElement("strong");
     refLabel.textContent = copy.oem + ": ";
-    reference.append(refLabel, document.createTextNode(item.oem));
+    reference.append(refLabel, document.createTextNode(item.oem || copy.oemMissing));
 
     const usage = document.createElement("p");
     usage.className = "global-sourcing-catalogue__detail-usage";
