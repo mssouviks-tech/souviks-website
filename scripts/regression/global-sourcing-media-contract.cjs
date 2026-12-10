@@ -27,6 +27,9 @@ for (const language of ["en", "hi", "bn"]) {
   assert.match(html, /global-sourcing-capability-grid/, language + " capability cards missing");
   assert.match(html, /global-sourcing-cost-grid/, language + " landed-cost section missing");
   assert.match(html, /global-sourcing-assurance-grid/, language + " sourcing assurance section missing");
+  assert.match(html, /<dt>HS Code<\/dt><dd>8414100090<\/dd>/, language + " customs-clearing HS code missing");
+  assert.doesNotMatch(html, /To be confirmed before import|आयात से पहले पुष्टि की जाएगी|আমদানির আগে নিশ্চিত করা হবে/, language + " stale provisional HS-code copy remains");
+  assert.match(html, /src="\/assets\/logo\/souviks-logo\.webp/, language + " approved Souviks logo missing");
 
   assert.match(html, /tus-js-client@4\.3\.1\/dist\/tus\.min\.js/, language + " pinned TUS browser client missing");
   assert.ok(
