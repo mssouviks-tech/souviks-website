@@ -27,6 +27,16 @@ for (const language of ["en", "hi", "bn"]) {
   assert.match(html, /global-sourcing-capability-grid/, language + " capability cards missing");
   assert.match(html, /global-sourcing-cost-grid/, language + " landed-cost section missing");
   assert.match(html, /global-sourcing-assurance-grid/, language + " sourcing assurance section missing");
+  assert.match(html, /id="reference-range"/, language + " curated sourcing reference range missing");
+  assert.match(html, /global-sourcing-reference-grid/, language + " product reference grid missing");
+  assert.equal((html.match(/data-sourcing-reference=/g) || []).length, 8, language + " expected 8 reference enquiry actions");
+  assert.match(html, /assets\\/images\\/global-sourcing\\/reference\\/air-compressor\\.webp/, language + " air compressor reference image missing");
+  assert.match(html, /assets\\/images\\/global-sourcing\\/reference\\/turbocharger\\.webp/, language + " turbocharger reference image missing");
+  assert.match(html, /assets\\/images\\/global-sourcing\\/reference\\/cylinder-head\\.webp/, language + " cylinder head reference image missing");
+  assert.match(html, /assets\\/images\\/global-sourcing\\/reference\\/connecting-rod\\.webp/, language + " connecting rod reference image missing");
+  assert.match(html, /assets\\/images\\/global-sourcing\\/reference\\/fuel-pump\\.webp/, language + " fuel pump reference image missing");
+  assert.match(html, /assets\\/images\\/global-sourcing\\/reference\\/oil-cooler\\.webp/, language + " oil cooler reference image missing");
+
   assert.match(html, /<dt>HS Code<\/dt><dd>8414100090<\/dd>/, language + " customs-clearing HS code missing");
   assert.doesNotMatch(html, /To be confirmed before import|आयात से पहले पुष्टि की जाएगी|আমদানির আগে নিশ্চিত করা হবে/, language + " stale provisional HS-code copy remains");
   assert.match(html, /src="\/assets\/logo\/souviks-logo\.webp/, language + " approved Souviks logo missing");
@@ -94,6 +104,6 @@ assert.ok(client.includes('pdf: "application/pdf"'));
 assert.ok(client.includes('csv: "text/csv"'));
 assert.ok(client.includes('xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"'));
 assert.match(client, /globalSourcingSuccess/);
-assert.match(client, /sourceVehicleMake/);
+assert.match(client, /sourceVehicleMake/);\nassert.match(client, /data-sourcing-reference/);\nassert.match(client, /productField\\.value = existing/);
 
 console.log("Global Sourcing contract passed: multilingual content, private document/media uploads, fitment and confirmation.");
