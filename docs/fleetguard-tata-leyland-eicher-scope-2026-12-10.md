@@ -22,6 +22,9 @@
 - FS1003 appears in Tata and Eicher sections, but the Eicher-page reference is F7B02900. That reference is not being attributed to Eicher until maker ownership is verified.
 - No price, stock, GST, HSN or activation fields are modified by this overlay.
 
+
+- The printed cross-reference `5403508` beside FF5551 is retained as an unassigned catalogue cross-reference, not loaded as a Tata OEM: it is not a 12-digit Tata reference.
+
 ## Remaining work before merge
 1. Extract all eligible Tata, Ashok Leyland and Eicher rows from the source PDF, excluding the requested product families.
 2. Deduplicate common Fleetguard P/Ns and retain all verified maker-specific OEM references.
