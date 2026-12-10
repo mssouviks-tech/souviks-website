@@ -309,6 +309,13 @@
   background-size: 400% 300%;
 }
 
+.site-page .global-sourcing-catalogue__part-image--standalone {
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: #f6f8f9;
+}
+
 .site-page .global-sourcing-catalogue__detail-content {
   position: relative;
   min-width: 0;
