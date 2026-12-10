@@ -1933,7 +1933,7 @@
       usage: "Bosch 120-series reference catalogue identifies 0445120153 as an injector for KamAZ/Russia applications. Verify the engine model, control-valve/nozzle build and injector calibration before ordering.",
       application: "KamAZ – Russian-market application listed; exact engine model and serial not stated",
       source: "YC Auto catalogue, p. 14; Bosch 120 Series catalogue",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/common-rail-injector.webp",
       imageStandalone: true
     },
 {
@@ -1944,7 +1944,7 @@
       usage: "YC Auto lists this Bosch-type injector against a Russian-market/KAMAZ entry. Bosch's product page identifies it as a heavy-duty genuine OE injector, but the exact engine application is not stated in the source row. Verify by removed injector number.",
       application: "Russian-market/KamAZ-style application as listed by supplier; exact engine/model not stated",
       source: "YC Auto catalogue, p. 16; Bosch Genuine OE Injectors product page",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/common-rail-injector.webp",
       imageStandalone: true
     },
 {
@@ -1955,7 +1955,7 @@
       usage: "Bosch/common-rail references associated with Cummins QSB6.7 and ISBE/ISDE applications. Confirm calibration code, nozzle, control valve and engine serial; listed references are for reference only.",
       application: "Cummins QSB6.7 / ISBE / ISDE – Dongfeng, Case, Hyundai and Komatsu applications listed",
       source: "YC Auto catalogue, p. 16; FuelPartsDB Cummins injector cross-reference",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/common-rail-injector.webp",
       imageStandalone: true
     },
 {
@@ -1966,7 +1966,7 @@
       usage: "Bosch 0445120121 is independently listed for Cummins ISLe; the YC supplier catalogue also pairs it with reference 4940640 in the ISLE/QSL9.3 section. Confirm engine serial and nozzle/control-valve revision.",
       application: "Cummins ISLE / QSL9.3; Dongfeng application listed",
       source: "YC Auto catalogue, p. 16; Diesel Injection Supply parts listing",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/common-rail-injector.webp",
       imageStandalone: true
     },
 {
@@ -1977,7 +1977,7 @@
       usage: "Bosch 0445120007 is listed for selected Cummins ISBe and Iveco EuroCargo applications. Multiple manufacturer cross-references are provided for identification only; check engine code and calibration.",
       application: "Cummins ISBe / ISBe4 / ISBe6; selected Iveco EuroCargo, DAF LF and Volkswagen commercial applications listed",
       source: "YC Auto catalogue, p. 16; CR Injectors cross-reference; Bascolin application listing",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/common-rail-injector.webp",
       imageStandalone: true
     },
 {
@@ -1988,7 +1988,7 @@
       usage: "Independent Doosan application guide identifies Bosch 0445120080 as an injector for DL06 EU3/Tier3/EU4/5; YC Auto lists the same injector reference under Korean Daewoo/Doosan. Match emission level and injector calibration.",
       application: "Doosan DL06 – selected EU3/Tier3 and EU4/5 applications",
       source: "YC Auto catalogue, p. 16; DieselGroup Doosan Application Guide",
-      image: "/assets/images/global-sourcing/reference/egr-valve-cummins-isbe-isde-qsb67.svg",
+      image: "/assets/images/global-sourcing/products/common-rail-injector.webp",
       imageStandalone: true
     },
 {
