@@ -636,7 +636,7 @@
       oem: "1321877 / 1480770",
       usage: "Viscous fan-drive / coupling reference; confirm whether the required supply is the coupling, hub or complete fan assembly.",
       application: "Scania engine cooling system – exact chassis to be confirmed",
-      image: "/assets/images/global-sourcing/reference/viscous-drive-fan-scania.svg",
+      image: "/assets/images/global-sourcing/products/fan-clutch.webp",
       imageStandalone: true
     },
 {
