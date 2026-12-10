@@ -37,8 +37,11 @@
 No product image was replaced in this tranche. Fleetguard India's online catalogue is a dynamic search application; indexed pages do not expose a stable downloadable image for every part number. PDF crops, reseller photos and generated illustrations are not represented as current official Fleetguard photography.
 
 ## Validation status
-- The overlay validates record IDs, Fleetguard brand identity, exact repository part-number identity and maker-specific OEM format.
-- This is an initial draft tranche, not a completed catalogue import or merge-ready release.
+- The OEM overlay contains 29 existing Fleetguard product records and four scoped metadata/application updates.
+- The reconciliation ledger contains 34 maker-attributed OEM rows. Tata, Ashok Leyland and Eicher reference-format checks pass; no duplicate SKU/maker/reference rows were found.
+- The inserted Fleetguard product-update block passed a Python syntax check.
+- No GitHub Actions workflow has run for this branch. The full catalogue build, product/category/search projection, static validator and release gates have not been executed.
+- This remains a draft tranche, not a completed catalogue import or merge-ready release.
 
 ## Follow-up source reconciliation — 10 December 2026
 
