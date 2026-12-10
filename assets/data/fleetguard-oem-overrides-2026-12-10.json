@@ -426,14 +426,14 @@
         "Fleetguard catalogue source (Ashok Leyland, printed page 17): FA00167 is listed for Spicer transmission, 154.90 x 49.20 mm, Patti Type; Ashok Leyland cross-reference P4501251.",
         "Previous catalogue fitment notes also name TML 3118/4018, Ashok Leyland 4018, AMW 2518 and Eicher Mega 40.40. These additional model-level applications are not corroborated by the two cited Fleetguard rows and require independent verification."
       ],
-      "hsn_code": "84836090",
-      "hsn_description": "Other clutches and shaft couplings (including universal joints)",
+      "hsn_code": "84839000",
+      "hsn_description": "Parts of the items of heading 8483",
       "hsn_confidence": "low",
       "hsn_classification_status": "review_required",
-      "hsn_basis": "The Fleetguard catalogue identifies FA00167 as a universal-joint cross. Tariff heading 8483 includes shaft couplings, including universal joints; 84836090 is the residual 'Other' item under that subheading. This remains a candidate because the supplied article may be a component of a universal joint rather than a complete coupling assembly, and the supplier-invoice HSN 87089900 differs.",
-      "hsn_review_note": "Confirm whether FA00167 is supplied as a complete universal-joint cross/coupling assembly or as the cross/spider component only. If supplied as a component only, review the relevant parts subheading (including 84839000) with the CHA. Reconcile supplier-invoice HSN 87089900 before final approval.",
+      "hsn_basis": "Fleetguard lists FA00167 as a UJ cross, which is a component of a universal-joint shaft coupling. Heading 8483 covers transmission elements and shaft couplings including universal joints; tariff item 84839000 covers parts of heading 8483. This is a provisional candidate because the exact supplied assembly scope must be confirmed and the supplier-invoice HSN 87089900 differs.",
+      "hsn_review_note": "Confirm the exact imported article and whether FA00167 is supplied as the UJ cross/spider component only or as a complete universal-joint assembly. If the complete assembled coupling is supplied, review tariff item 84836090 instead. Reconcile supplier-invoice HSN 87089900 with the CHA before final approval.",
       "hsn_reference_date": "2026-12-10",
-      "hsn_research_source": "https://indiacode.ecourtsindia.com/customs-tariff/848360/; https://indiacode.ecourtsindia.com/customs-tariff/8483/"
+      "hsn_research_source": "https://indiacode.ecourtsindia.com/customs-tariff/848360/; https://indiacode.ecourtsindia.com/customs-tariff-act-1975/schedule/1/?p=26"
     },
     {
       "id": "SVKS000289",
