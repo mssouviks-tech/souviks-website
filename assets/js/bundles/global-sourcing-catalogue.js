@@ -646,7 +646,7 @@
       oem: "1343283 / 1759691",
       usage: "Steering tie-rod reference; source dimensions are L=435 mm, M24×1.5 and K30. Confirm drawing, ends and OE reference before supply.",
       application: "Scania steering linkage – exact chassis to be confirmed",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2120,7 +2120,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania drag link (1,677 mm). Catalogue specification: L=1,677 mm; M24×1.5; K30; 12 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631 / 2-8632",
       source: "FORALL Scania Product Catalogue 2026, p. 79",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2131,7 +2131,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania drag link (1,736 mm). Catalogue specification: L=1,736 mm; M24×1.5; K30; 11.5 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631 / 2-8632",
       source: "FORALL Scania Product Catalogue 2026, p. 79",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2142,7 +2142,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (m20 thread). Catalogue specification: M20×1.5; K26; 4.32 kg; length not stated. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis not specified",
       source: "FORALL Scania Product Catalogue 2026, p. 79",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2153,7 +2153,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (433 mm). Catalogue specification: L=433 mm; M20×1.5 K26 / M24×1.5 K30; 4.45 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 79",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2164,7 +2164,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (554 mm). Catalogue specification: L=554 mm; M24×1.5; K30; 5.515 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis not specified",
       source: "FORALL Scania Product Catalogue 2026, p. 79",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2175,7 +2175,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (578 mm). Catalogue specification: L=578 mm; M24×1.5; K30; 5.9 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 80",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2186,7 +2186,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (629 mm). Catalogue specification: L=629 mm; M24×1.5; K30; 7 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 80",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2197,7 +2197,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (728 mm). Catalogue specification: L=728 mm; M24×1.5; K30; 6.24 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 80",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2208,7 +2208,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (761 mm). Catalogue specification: L=761 mm; M24×1.5; K30. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 80",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2219,7 +2219,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (765 mm). Catalogue specification: L=765 mm; M24×1.5; K30; 9 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 80",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2230,7 +2230,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (784 mm). Catalogue specification: L=784 mm; M24×1.5; K30; 7.525 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 80",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2241,7 +2241,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (843 mm). Catalogue specification: L=843 mm; M24×1.5; K30; 8.79 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 81",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2252,7 +2252,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (870 mm). Catalogue specification: L=870 mm; M24×1.5; K30; 7.4 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 81",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2263,7 +2263,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (888 mm). Catalogue specification: L=888 mm; M24×1.5; K30; 7.78 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 81",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2274,7 +2274,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (898 mm). Catalogue specification: L=898 mm; M24×1.5; K30. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 81",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2285,7 +2285,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (900 mm). Catalogue specification: L=900 mm; M24×1.5; K30; 9.1 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 81",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2296,7 +2296,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (heavy assembly). Catalogue specification: 24 kg; length not stated. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis and configuration to be checked",
       source: "FORALL Scania Product Catalogue 2026, p. 81",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2307,7 +2307,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (912 mm). Catalogue specification: L=912 mm; M24×1.5; K30; 9.3 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 82",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2318,7 +2318,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (915 mm). Catalogue specification: L=915 mm; M24×1.5; K30; 10.3 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 82",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2329,7 +2329,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (927 mm). Catalogue specification: L=927 mm; M24×1.5; K30; 9.44 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 82",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2340,7 +2340,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (940 mm). Catalogue specification: L=940 mm; M24×1.5; K30; 7.8 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 82",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2351,7 +2351,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (947 mm). Catalogue specification: L=947 mm; M24×1.5; K30; 9.78 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 82",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2362,7 +2362,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (947 mm, variant 2). Catalogue specification: L=947 mm; M24×1.5; K30; 7.64 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 82",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2373,7 +2373,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (947 mm, variant 3). Catalogue specification: L=947 mm; M24×1.5; K30; 7.82 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 83",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2384,7 +2384,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (992 mm). Catalogue specification: L=992 mm; M24×1.5; K30; 8 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 83",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2395,7 +2395,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (992 mm, variant 2). Catalogue specification: L=992 mm; M24×1.5; K30. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 83",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2406,7 +2406,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,015 mm). Catalogue specification: L=1,015 mm; M24×1.5; K30; 10.52 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 83",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2417,7 +2417,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,015 mm, variant 2). Catalogue specification: L=1,015 mm; M24×1.5; K30; 10.63 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 83",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2428,7 +2428,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,044 mm). Catalogue specification: L=1,044 mm; M24×1.5; K30; 11.64 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 83",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2439,7 +2439,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,054 mm). Catalogue specification: L=1,054 mm; M24×1.5; K30; 10 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 84",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2450,7 +2450,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,059 mm). Catalogue specification: L=1,059 mm; M24×1.5; K30; 9.875 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 84",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2461,7 +2461,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,062 mm). Catalogue specification: L=1,062 mm; M24×1.5; K30; 12 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 84",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2472,7 +2472,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,105 mm). Catalogue specification: L=1,105 mm; M24×1.5; K30; 11.04 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 84",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2483,7 +2483,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,055 mm). Catalogue specification: L=1,055 mm; M24×1.5; K30; 10.05 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 84",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2494,7 +2494,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (578 mm, variant). Catalogue specification: L=578 mm; M24×1.5; K30; 5.6 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 84",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2505,7 +2505,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,052 mm). Catalogue specification: L=1,052 mm; M24×1.5; K30; 11 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 85",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2516,7 +2516,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,055 mm, variant). Catalogue specification: L=1,055 mm; M24×1.5; K30; 9.92 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 85",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2527,7 +2527,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (990 mm). Catalogue specification: L=990 mm; M24×1.5; K30; 9.1 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 85",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2538,7 +2538,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,059 mm, variant). Catalogue specification: L=1,059 mm; M24×1.5; K30; 11.16 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 85",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2549,7 +2549,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (990 mm, variant). Catalogue specification: L=990 mm; M24×1.5; K30; 9.5 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 85",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2560,7 +2560,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,000 mm). Catalogue specification: L=1,000 mm; M24×1.5; K30; 10.36 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-8631",
       source: "FORALL Scania Product Catalogue 2026, p. 85",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2571,7 +2571,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (990 mm, type 1-11579). Catalogue specification: L=990 mm; M24×1.5; K30; 10.41 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-11579",
       source: "FORALL Scania Product Catalogue 2026, p. 92",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2582,7 +2582,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,620 mm, type 1-11579). Catalogue specification: L=1,620 mm; M24×1.5; K30; 18.1 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-11579",
       source: "FORALL Scania Product Catalogue 2026, p. 92",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2593,7 +2593,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,743 mm, type 1-12912). Catalogue specification: L=1,743 mm; M24×1.5; K30; 16.621 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-12912",
       source: "FORALL Scania Product Catalogue 2026, p. 92",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2604,7 +2604,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (988 mm, type 1-16706). Catalogue specification: L=988 mm; M24×1.5; K30; 13.2 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-16706",
       source: "FORALL Scania Product Catalogue 2026, p. 92",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2615,7 +2615,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (992 mm, type 1-16706). Catalogue specification: L=992 mm; M24×1.5; K30; 13.9 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-16706",
       source: "FORALL Scania Product Catalogue 2026, p. 92",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2626,7 +2626,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (990 mm, type 1-16707). Catalogue specification: L=990 mm; M24×1.5; K30; 12.8 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-16707",
       source: "FORALL Scania Product Catalogue 2026, p. 92",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2637,7 +2637,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (998 mm, type 1-16706). Catalogue specification: L=998 mm; M24×1.5; K30; 11.2 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-16706",
       source: "FORALL Scania Product Catalogue 2026, p. 93",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2648,7 +2648,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,000 mm, type 1-16706). Catalogue specification: L=1,000 mm; M24×1.5; K30; 12.735 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-16706",
       source: "FORALL Scania Product Catalogue 2026, p. 93",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2659,7 +2659,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (995 mm, type 1-16706). Catalogue specification: L=995 mm; M24×1.5; K30; 13.8 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-16706",
       source: "FORALL Scania Product Catalogue 2026, p. 93",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2670,7 +2670,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (995 mm, type 1-16706 variant). Catalogue specification: L=995 mm; M24×1.5; K30; 12.67 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-16706",
       source: "FORALL Scania Product Catalogue 2026, p. 93",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2681,7 +2681,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (990 mm, heavy variant). Catalogue specification: L=990 mm; M24×1.5; K30; 14 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact model to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 93",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2692,7 +2692,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (heavy variant). Catalogue specification: 11 kg; length not stated. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis and geometry to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 93",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2703,7 +2703,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (long assembly). Catalogue specification: 12 kg; length not stated. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis and geometry to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 94",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2714,7 +2714,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,953 mm). Catalogue specification: L=1,953 mm; M24; K30; 21 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 94",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2725,7 +2725,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (2,783 mm). Catalogue specification: L=2,783 mm; M24; K30; 25 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 94",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2736,7 +2736,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (2,787 mm). Catalogue specification: L=2,787 mm; M24; K30; 33 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 94",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2747,7 +2747,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,927 mm). Catalogue specification: L=1,927 mm; M27; K30; 18 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 94",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2758,7 +2758,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (130 mm). Catalogue specification: L=130 mm; M20×1.5; K26.5; 2.06 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 94",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2769,7 +2769,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (100 mm). Catalogue specification: L=100 mm; M20×1.5; K26; 1.616 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 95",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2780,7 +2780,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (160 mm). Catalogue specification: L=160 mm; M20×1.5; K26; 1.88 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 95",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2791,7 +2791,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (160 mm, variant). Catalogue specification: L=160 mm; M20×1.5; K26; 1.885 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 95",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2802,7 +2802,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (82 mm). Catalogue specification: L=82 mm; M10×1.5; 0.19 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 95",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2813,7 +2813,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (145 mm). Catalogue specification: L=145 mm; Ø15; Ax=90; M20×1.5; 2.438 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-7596",
       source: "FORALL Scania Product Catalogue 2026, p. 95",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2824,7 +2824,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (150 mm). Catalogue specification: L=150 mm; Ø15; Ax=90; M20×1.5; 2.465 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-7596",
       source: "FORALL Scania Product Catalogue 2026, p. 95",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2835,7 +2835,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (150 mm, variant). Catalogue specification: L=150 mm; Ø15; Ax=90; M20×1.5; 2.465 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-7596",
       source: "FORALL Scania Product Catalogue 2026, p. 96",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2846,7 +2846,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (210 mm). Catalogue specification: L=210 mm; M16×1.5; K20; 1.725 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 96",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2857,7 +2857,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (284 mm). Catalogue specification: L=284 mm; M20×1.5; K26; 2.908 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 96",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2868,7 +2868,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (293 mm). Catalogue specification: L=293 mm; Ø15; Ax=90; M20×1.5; 3.468 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – type 1-7596",
       source: "FORALL Scania Product Catalogue 2026, p. 96",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2879,7 +2879,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (538 mm). Catalogue specification: L=538 mm; M24×1.5; K30; 7.964 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 96",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2890,7 +2890,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (603 mm). Catalogue specification: L=603 mm; M20×1.5; K26; 5.27 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 97",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2901,7 +2901,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (2,783 mm). Catalogue specification: L=2,783 mm; M24×1.5; K30; 32.8 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 97",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2912,7 +2912,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (2,783 mm, variant). Catalogue specification: L=2,783 mm; M24×1.5; K30; 25.1 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 97",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2923,7 +2923,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,926 mm). Catalogue specification: L=1,926 mm; M24×1.5; K30; 17.9 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 97",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2934,7 +2934,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,921 mm). Catalogue specification: L=1,921 mm; M24×1.5; K30; 18.14 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 97",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2945,7 +2945,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (601 mm). Catalogue specification: L=601 mm; M20×1.5; K26; 5.27 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 97",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2956,7 +2956,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,077 mm). Catalogue specification: L=1,077 mm; M20–24; K26–30; 14.53 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 98",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2967,7 +2967,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (514 mm). Catalogue specification: L=514 mm; M24×1.5; K30; 6.01 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 98",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2978,7 +2978,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,077 mm, variant). Catalogue specification: L=1,077 mm; M20–24; K26–30; 9.26 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 98",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -2989,7 +2989,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,076 mm). Catalogue specification: L=1,076 mm; M20–24; K26–30; 9.3 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 98",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3000,7 +3000,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (1,580 mm). Catalogue specification: L=1,580 mm; Ø60; K=1/10; 20 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 98",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3011,7 +3011,7 @@
       usage: "FORALL Scania 2026 Steering Group lists this as a tie rod – scania (648.5 mm). Catalogue specification: L=648.5 mm; M24×1.5; K30; 5.165 kg. OE/reference numbers are for reference only; match steering side, axle, drag-link length, thread and chassis/VIN before ordering.",
       application: "Scania steering – exact chassis to be confirmed",
       source: "FORALL Scania Product Catalogue 2026, p. 98",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3418,7 +3418,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=522 mm; Ø17/17; Ax=115/115; 7.5 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 145",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3429,7 +3429,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=522 mm; Ø17/17; Ax=115/115; 10.1 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 145",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3440,7 +3440,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=522 mm; Ø17/17; Ax=115/115; 10.15 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 145",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3451,7 +3451,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=522 mm; Ø19/19; Ax=115/115; 7.788 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 145",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3462,7 +3462,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=522 mm; Ø19/19; Ax=115/115; 8.4 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 145",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3473,7 +3473,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=522 mm; Ø17/17; Ax=115/115; 10.37 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 145",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3484,7 +3484,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=522 mm; Ø19/19; Ax=115/115; 10.012 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 146",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3495,7 +3495,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=532 mm; Ø17/17; Ax=115/115; 10.15 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 146",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3506,7 +3506,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=539 mm; Ø17/17; Ax=115/115; 10.606 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 146",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3517,7 +3517,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=540 mm; Ø17/17; Ax=115/115; 10.25 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 146",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3528,7 +3528,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=552 mm; Ø17/17; Ax=115/115; 8.3 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 146",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3539,7 +3539,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=552 mm; Ø19/19; Ax=115/115; 9.78 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 146",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3550,7 +3550,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=568 mm; Ø17/17; Ax=115/115; 10.35 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 147",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3561,7 +3561,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=568 mm; Ø19/19; Ax=115/115; 8.15 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 147",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3572,7 +3572,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=568 mm; Ø17/17; Ax=115/115; 10.71 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 147",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3583,7 +3583,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=568 mm; Ø19/19; Ax=115/115; 10.62 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 147",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3594,7 +3594,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=568 mm; Ø19/19; Ax=115/115; 10.7 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 147",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3605,7 +3605,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=568.5 mm; Ø19/19; Ax=115/115; 8.145 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 147",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3616,7 +3616,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=568.5 mm; Ø19/19; Ax=115/115; 10.2 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 148",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3627,7 +3627,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=580 mm; Ø17/17; Ax=115/115; 10.4 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 148",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3638,7 +3638,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=580 mm; Ø19/19; Ax=115/115; 8.4 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 148",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3649,7 +3649,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=580 mm; Ø19/19; Ax=115/115; 10.3 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 148",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3660,7 +3660,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=592 mm; Ø19/19; Ax=115/115; 10.9 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 148",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3671,7 +3671,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=571 mm; Ø21/21; Ax=152/152; 20.02 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 148",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3682,7 +3682,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=585 mm; Ø21/21; Ax=152/152; 20.26 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 149",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3693,7 +3693,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=540 mm; Ax=115; Ø19; 10.11 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 149",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3704,7 +3704,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=554 mm; Ax=152/152; Ø21/21; 19.9 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 149",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3715,7 +3715,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=606 mm; Ø19/19; Ax=115/115; 11 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 149",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3726,7 +3726,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=610 mm; Ø21/21; Ax=152/152; 14.034 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 149",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3737,7 +3737,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=616.5 mm; Ø19/19; Ax=115/115; 11.044 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 149",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3748,7 +3748,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=616.5 mm; Ø17/17; Ax=115/115; 11 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 150",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3759,7 +3759,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=629 mm; Ø19/19; Ax=115/115; 11.07 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 150",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3770,7 +3770,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=637 mm; Ø17/17; Ax=115/115; 10.666 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 150",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3781,7 +3781,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=640 mm; Ø19/19; Ax=130/130; 13.084 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 150",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3792,7 +3792,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=650 mm; Ø19/19; Ax=130/130; 13.5 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 150",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3803,7 +3803,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=650 mm; Ø19/19; Ax=130/130; 15.35 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 150",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3814,7 +3814,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=652 mm; Ø17/17; Ax=115/115; 8.4 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 151",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3825,7 +3825,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=670 mm; Ø19/19; Ax=130/130; 14.168 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 151",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3836,7 +3836,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=695 mm; Ax=115; Ø17; 10.94 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 151",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3847,7 +3847,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=650 mm; Ø17; Ax=115; 11.095 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 151",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3858,7 +3858,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=697 mm; Ø17/17; Ax=115/115; 11.07 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 151",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3869,7 +3869,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=600 mm; Ø17/17; Ax=115/115; 9.95 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 151",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3880,7 +3880,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=618 mm; Ø21/21; Ax=152/152; 14.37 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 152",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3891,7 +3891,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=605 mm; Ø21; Ax=152/152; 13.66 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 152",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3902,7 +3902,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=611 mm; Ø21/21; Ax=152/152; 20.35 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 152",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3913,7 +3913,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=750 mm; Ø17/17; Ax=100/100; 7.68 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 152",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3924,7 +3924,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=750 mm; Ø17/17; Ax=100/100; 8.205 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 152",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3935,7 +3935,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=752 mm; Ø17/17; Ax=115/115; 9.36 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 152",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3946,7 +3946,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=752 mm; Ø17/17; Ax=115/115; 9.4 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 153",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3957,7 +3957,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=752 mm; Ø17/17; Ax=115/115; 11.245 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 153",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3968,7 +3968,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=654 mm; Ø17/17; Ax=115/115; 7.9 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 153",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3979,7 +3979,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=705 mm; Ø17; Ax=115; M=30×1.5; 9.13 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 153",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -3990,7 +3990,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=658 mm; Ø19/19; Ax=115/115; 10.79 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 153",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -4001,7 +4001,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: 7.048 kg; dimensions not stated. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 153",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -4012,7 +4012,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: 7.048 kg; dimensions not stated. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 154",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -4023,7 +4023,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: 8.35 kg; dimensions not stated. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 154",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -4034,7 +4034,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: 8.313 kg; dimensions not stated. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 154",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -4045,7 +4045,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=613.5 mm; d=Ø25/19/19; Ax=152/115/115; 19.23 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 155",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -4056,7 +4056,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=902 mm; Ax=130; d=Ø19; 27.53 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 155",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
@@ -4067,7 +4067,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: L=646 mm; Ax=152/115/115; d=Ø25/19; 23.94 kg. OE/reference numbers are for identification only; verify rod length, axle connection diameters, mounting centres and chassis/VIN before ordering.",
       application: "Scania suspension / axle group – exact model and axle position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 155",
-      image: "/assets/images/global-sourcing/reference/tie-rod-scania.svg",
+      image: "/assets/images/global-sourcing/products/scania-tie-rod.webp",
       imageStandalone: true
     },
 {
