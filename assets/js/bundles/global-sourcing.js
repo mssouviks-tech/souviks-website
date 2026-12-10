@@ -105,9 +105,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const selectedReference = link.dataset.sourcingReference?.trim();
       if (!productField || !selectedReference) return;
       const existing = productField.value.trim();
-      const selections = existing ? existing.split(/\\n+/).map(item => item.trim()) : [];
+      const selections = existing ? existing.split(/\n+/).map(item => item.trim()) : [];
       if (!selections.includes(selectedReference)) {
-        productField.value = existing ? existing + "\\n" + selectedReference : selectedReference;
+        productField.value = existing ? existing + "\n" + selectedReference : selectedReference;
       }
     });
   });
