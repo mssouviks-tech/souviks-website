@@ -140,7 +140,7 @@ def reconcile_catalogue_projections():
     fleetguard_oem_override_path = ROOT / "assets/data/fleetguard-oem-overrides-2026-12-10.json"
     if fleetguard_oem_override_path.exists():
         try:
-            fleetguard_oem_data = json.loads(fleetguard_oem_override_path.read_fleetguard_text(encoding="utf-8"))
+            fleetguard_oem_data = json.loads(fleetguard_oem_override_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             raise SystemExit(f"Invalid Fleetguard OEM override file: {exc}")
         fleetguard_records = fleetguard_oem_data.get("records") if isinstance(fleetguard_oem_data, dict) else None
