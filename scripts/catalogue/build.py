@@ -210,98 +210,98 @@ def reconcile_catalogue_projections():
             ))
             product["catalogue_updated_at"] = fleetguard_oem_data.get("research_date", "2026-12-10")
 
-    # Apply narrowly scoped Fleetguard product corrections and source-backed
-    # application notes. Price, stock, images and activation are not mutable here.
-    fleetguard_product_updates = fleetguard_oem_data.get("product_updates", [])
-    if not isinstance(fleetguard_product_updates, list):
-        raise SystemExit("Fleetguard product_updates must be a list")
-    seen_fleetguard_updates = set()
-    allowed_fleetguard_update_fields = {
-        "id", "product_name", "description",
-        "category_id", "category_name", "subcategory_id", "subcategory_name",
-        "append_applications", "hsn_code", "hsn_description", "hsn_confidence",
-        "hsn_classification_status", "hsn_basis", "hsn_review_note",
-        "hsn_reference_date", "hsn_research_source",
-    }
-    for update in fleetguard_product_updates:
-        if not isinstance(update, dict):
-            raise SystemExit("Fleetguard product updates must be objects")
-        unknown_fields = set(update) - allowed_fleetguard_update_fields
-        if unknown_fields:
-            raise SystemExit(
-                "Unsupported Fleetguard product update fields: "
-                + ", ".join(sorted(unknown_fields))
-            )
-        product_id = fleetguard_text(update.get("id"))
-        if not product_id or product_id in seen_fleetguard_updates:
-            raise SystemExit(f"Missing or duplicate Fleetguard product update id: {product_id!r}")
-        seen_fleetguard_updates.add(product_id)
-        product = catalogue_by_id.get(product_id)
-        if not product or fleetguard_text(product.get("brand_id")).casefold() != "fleetguard":
-            raise SystemExit(f"Fleetguard product update identity mismatch: {product_id}")
-        if "product_name" in update:
-            product_name = fleetguard_text(update.get("product_name"))
-            if not product_name:
-                raise SystemExit(f"Fleetguard product name update is blank: {product_id}")
-            product["product_name"] = product_name
-            product["name"] = product_name
-        if "description" in update:
-            description = fleetguard_text(update.get("description"))
-            if not description:
-                raise SystemExit(f"Fleetguard description update is blank: {product_id}")
-            product["description"] = description
-        taxonomy_pairs = (
-            ("category_id", "category_name", "category"),
-            ("subcategory_id", "subcategory_name", "subcategory"),
-        )
-        for id_field, name_field, legacy_field in taxonomy_pairs:
-            if id_field in update or name_field in update:
-                value_id = fleetguard_text(update.get(id_field))
-                value_name = fleetguard_text(update.get(name_field))
-                if not value_id or not value_name:
-                    raise SystemExit(
-                        f"Fleetguard taxonomy update requires {id_field} and {name_field}: {product_id}"
-                    )
-                product[id_field] = value_id
-                product[name_field] = value_name
-                product[legacy_field] = value_name
-        if "append_applications" in update:
-            additions = update.get("append_applications")
-            if not isinstance(additions, list) or not additions:
-                raise SystemExit(f"Fleetguard application notes must be a non-empty list: {product_id}")
-            applications = product.get("applications")
-            if not isinstance(applications, list):
-                applications = []
-            for note in additions:
-                note_text = fleetguard_text(note)
-                if not note_text:
-                    raise SystemExit(f"Fleetguard application note is blank: {product_id}")
-                if note_text not in applications:
-                    applications.append(note_text)
-            product["applications"] = applications
-        hsn_fields = (
-            "hsn_code", "hsn_description", "hsn_confidence",
+        # Apply narrowly scoped Fleetguard product corrections and source-backed
+        # application notes. Price, stock, images and activation are not mutable here.
+        fleetguard_product_updates = fleetguard_oem_data.get("product_updates", [])
+        if not isinstance(fleetguard_product_updates, list):
+            raise SystemExit("Fleetguard product_updates must be a list")
+        seen_fleetguard_updates = set()
+        allowed_fleetguard_update_fields = {
+            "id", "product_name", "description",
+            "category_id", "category_name", "subcategory_id", "subcategory_name",
+            "append_applications", "hsn_code", "hsn_description", "hsn_confidence",
             "hsn_classification_status", "hsn_basis", "hsn_review_note",
             "hsn_reference_date", "hsn_research_source",
-        )
-        for field in hsn_fields:
-            if field in update:
-                value = fleetguard_text(update.get(field))
-                if not value:
-                    raise SystemExit(f"Fleetguard HSN update is blank for {field}: {product_id}")
-                product[field] = value
-        if "hsn_code" in update and not re.fullmatch(r"\d{8}", fleetguard_text(update.get("hsn_code"))):
-            raise SystemExit(f"Fleetguard HSN candidate must be 8 digits: {product_id}")
-        if "hsn_confidence" in update and fleetguard_text(update.get("hsn_confidence")) not in {"high", "medium", "low"}:
-            raise SystemExit(f"Invalid Fleetguard HSN confidence: {product_id}")
-        if "hsn_classification_status" in update and fleetguard_text(update.get("hsn_classification_status")) not in {"classified", "provisional", "review_required"}:
-            raise SystemExit(f"Invalid Fleetguard HSN status: {product_id}")
-        if (
-            fleetguard_text(product.get("hsn_classification_status")) == "review_required"
-            and not fleetguard_text(product.get("hsn_review_note"))
-        ):
-            raise SystemExit(f"Fleetguard HSN review status requires a note: {product_id}")
-        product["catalogue_updated_at"] = fleetguard_text(fleetguard_oem_data.get("research_date")) or "2026-12-10"
+        }
+        for update in fleetguard_product_updates:
+            if not isinstance(update, dict):
+                raise SystemExit("Fleetguard product updates must be objects")
+            unknown_fields = set(update) - allowed_fleetguard_update_fields
+            if unknown_fields:
+                raise SystemExit(
+                    "Unsupported Fleetguard product update fields: "
+                    + ", ".join(sorted(unknown_fields))
+                )
+            product_id = fleetguard_text(update.get("id"))
+            if not product_id or product_id in seen_fleetguard_updates:
+                raise SystemExit(f"Missing or duplicate Fleetguard product update id: {product_id!r}")
+            seen_fleetguard_updates.add(product_id)
+            product = catalogue_by_id.get(product_id)
+            if not product or fleetguard_text(product.get("brand_id")).casefold() != "fleetguard":
+                raise SystemExit(f"Fleetguard product update identity mismatch: {product_id}")
+            if "product_name" in update:
+                product_name = fleetguard_text(update.get("product_name"))
+                if not product_name:
+                    raise SystemExit(f"Fleetguard product name update is blank: {product_id}")
+                product["product_name"] = product_name
+                product["name"] = product_name
+            if "description" in update:
+                description = fleetguard_text(update.get("description"))
+                if not description:
+                    raise SystemExit(f"Fleetguard description update is blank: {product_id}")
+                product["description"] = description
+            taxonomy_pairs = (
+                ("category_id", "category_name", "category"),
+                ("subcategory_id", "subcategory_name", "subcategory"),
+            )
+            for id_field, name_field, legacy_field in taxonomy_pairs:
+                if id_field in update or name_field in update:
+                    value_id = fleetguard_text(update.get(id_field))
+                    value_name = fleetguard_text(update.get(name_field))
+                    if not value_id or not value_name:
+                        raise SystemExit(
+                            f"Fleetguard taxonomy update requires {id_field} and {name_field}: {product_id}"
+                        )
+                    product[id_field] = value_id
+                    product[name_field] = value_name
+                    product[legacy_field] = value_name
+            if "append_applications" in update:
+                additions = update.get("append_applications")
+                if not isinstance(additions, list) or not additions:
+                    raise SystemExit(f"Fleetguard application notes must be a non-empty list: {product_id}")
+                applications = product.get("applications")
+                if not isinstance(applications, list):
+                    applications = []
+                for note in additions:
+                    note_text = fleetguard_text(note)
+                    if not note_text:
+                        raise SystemExit(f"Fleetguard application note is blank: {product_id}")
+                    if note_text not in applications:
+                        applications.append(note_text)
+                product["applications"] = applications
+            hsn_fields = (
+                "hsn_code", "hsn_description", "hsn_confidence",
+                "hsn_classification_status", "hsn_basis", "hsn_review_note",
+                "hsn_reference_date", "hsn_research_source",
+            )
+            for field in hsn_fields:
+                if field in update:
+                    value = fleetguard_text(update.get(field))
+                    if not value:
+                        raise SystemExit(f"Fleetguard HSN update is blank for {field}: {product_id}")
+                    product[field] = value
+            if "hsn_code" in update and not re.fullmatch(r"\d{8}", fleetguard_text(update.get("hsn_code"))):
+                raise SystemExit(f"Fleetguard HSN candidate must be 8 digits: {product_id}")
+            if "hsn_confidence" in update and fleetguard_text(update.get("hsn_confidence")) not in {"high", "medium", "low"}:
+                raise SystemExit(f"Invalid Fleetguard HSN confidence: {product_id}")
+            if "hsn_classification_status" in update and fleetguard_text(update.get("hsn_classification_status")) not in {"classified", "provisional", "review_required"}:
+                raise SystemExit(f"Invalid Fleetguard HSN status: {product_id}")
+            if (
+                fleetguard_text(product.get("hsn_classification_status")) == "review_required"
+                and not fleetguard_text(product.get("hsn_review_note"))
+            ):
+                raise SystemExit(f"Fleetguard HSN review status requires a note: {product_id}")
+            product["catalogue_updated_at"] = fleetguard_text(fleetguard_oem_data.get("research_date")) or "2026-12-10"
 
     def fleetguard_text(v):
         return str(v or "").strip()
