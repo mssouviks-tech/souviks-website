@@ -27,7 +27,6 @@
       view: "Illustrative product view",
       item: "item",
       items: "items",
-      selected: "Selected"
     },
     bn: {
       family: "পণ্যের পরিবার",
@@ -50,7 +49,6 @@
       view: "দৃষ্টান্তমূলক পণ্যের ছবি",
       item: "টি পণ্য",
       items: "টি পণ্য",
-      selected: "নির্বাচিত"
     },
     hi: {
       family: "उत्पाद परिवार",
@@ -73,7 +71,6 @@
       view: "उदाहरणात्मक उत्पाद चित्र",
       item: "उत्पाद",
       items: "उत्पाद",
-      selected: "चयनित"
     }
   }[language] || {
     family: "Product family",
@@ -168,14 +165,14 @@
     {
       id: "cooling-system",
       name: {
-        en: "Cooling pumps and oil coolers",
-        bn: "কুলিং পাম্প ও অয়েল কুলার",
-        hi: "कूलिंग पंप और ऑयल कूलर"
+        en: "Engine oil and cooling pumps",
+        bn: "ইঞ্জিন অয়েল ও কুলিং পাম্প",
+        hi: "इंजन ऑयल और कूलिंग पंप"
       },
       description: {
-        en: "Selected engine water-pump references. Confirm housing, impeller, mounting and engine serial range.",
-        bn: "নির্বাচিত ইঞ্জিন ওয়াটার-পাম্পের রেফারেন্স। হাউজিং, ইম্পেলার, মাউন্টিং ও ইঞ্জিন সিরিয়াল যাচাই করুন।",
-        hi: "चयनित इंजन वाटर-पंप संदर्भ। हाउसिंग, इम्पेलर, माउंटिंग और इंजन सीरियल रेंज की पुष्टि करें।"
+        en: "Pre-lubrication pumps, water pumps and oil-cooler references. Confirm the supplied assembly and engine serial range.",
+        bn: "প্রি-লুব্রিকেশন পাম্প, ওয়াটার পাম্প ও অয়েল-কুলারের রেফারেন্স। সরবরাহকৃত অ্যাসেম্বলি ও ইঞ্জিন সিরিয়াল যাচাই করুন।",
+        hi: "प्री-ल्यूब्रिकेशन पंप, वाटर पंप और ऑयल-कूलर संदर्भ। सप्लाई असेंबली और इंजन सीरियल रेंज की पुष्टि करें।"
       }
     },
     {
@@ -353,7 +350,7 @@
     },
     {
       id: "prelube-oil-pump-qsk45-qsk60",
-      family: "fuel-system",
+      family: "cooling-system",
       title: "Pre-lubrication oil pump – Cummins QSK45 / QSK60",
       oem: "3637969",
       usage: "Auxiliary engine lubricating primer / pre-lube pump for QSK45 / QSK60; verify supplied assembly.",
@@ -420,9 +417,7 @@
   const productList = root.querySelector("[data-product-list]");
   const productSearch = root.querySelector("[data-product-search]");
   const detailPanel = root.querySelector("[data-product-detail]");
-  const detailPlaceholder = root.querySelector("[data-detail-placeholder]");
   const familyLabel = root.querySelector("[data-catalogue-family-label]");
-  const productsLabel = root.querySelector("[data-catalogue-products-label]");
   const searchLabel = root.querySelector("[data-catalogue-search-label]");
 
   if (!familyList || !familyTitle || !familyCount || !familyDescription || !productList || !detailPanel) return;
@@ -511,8 +506,8 @@
 
       const countBadge = document.createElement("span");
       countBadge.className = "global-sourcing-catalogue__count";
-      countBadge.textContent = String(count);
-      countBadge.setAttribute("aria-label", count + " " + (count === 1 ? copy.item : copy.items));
+      countBadge.textContent = count ? String(count) : "RFQ";
+      countBadge.setAttribute("aria-label", count ? count + " " + (count === 1 ? copy.item : copy.items) : copy.familyEnquiry);
 
       const chevron = document.createElement("span");
       chevron.className = "global-sourcing-catalogue__chevron";
@@ -543,8 +538,9 @@
     );
 
     familyTitle.textContent = family ? nameFor(family) : "";
-    familyCount.textContent = familyProducts.length + " " +
-      (language === "bn" ? copy.items : language === "hi" ? copy.items : (familyProducts.length === 1 ? copy.item : copy.items));
+    familyCount.textContent = familyProducts.length
+      ? familyProducts.length + " " + (language === "bn" || language === "hi" ? copy.items : (familyProducts.length === 1 ? copy.item : copy.items))
+      : copy.familyEnquiry;
     familyDescription.textContent = family ? descriptionFor(family) : "";
     productList.replaceChildren();
 
@@ -704,7 +700,15 @@
   }
 
   productSearch?.addEventListener("input", () => {
+    const query = productSearch.value.trim().toLowerCase();
+    const matches = productsFor(activeFamilyId).filter(item =>
+      [item.title, item.oem, item.usage, item.application].join(" ").toLowerCase().includes(query)
+    );
+    if (!matches.some(item => item.id === activeProductId)) {
+      activeProductId = matches[0]?.id || null;
+    }
     renderProducts();
+    renderDetail();
   });
 
   render();
