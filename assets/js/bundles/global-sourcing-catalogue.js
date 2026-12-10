@@ -225,7 +225,7 @@
       oem: "3966448 / 3976432",
       usage: "Cylinder-head assembly for the listed 4BT3.9 engine application; confirm casting, valve layout and engine serial.",
       application: "Cummins 4BT3.9",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-4bt39.webp",
       imageStandalone: true
     },
     {
