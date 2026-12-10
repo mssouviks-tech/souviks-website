@@ -245,7 +245,7 @@
       oem: "3966454",
       usage: "Cylinder-head reference for 6BT5.9 / 6D102 applications; verify casting and configuration.",
       application: "Cummins 6BT5.9 / Komatsu 6D102",
-      image: "/assets/images/global-sourcing/reference/cylinder-head.webp",
+      image: "/assets/images/global-sourcing/products/cylinder-head-6bt59-6d102.webp",
       imageStandalone: true
     },
     {
@@ -426,7 +426,7 @@
       oem: "3929037 / 3903828 / 3905619 / 3907804",
       usage: "Crankshaft references listed for 6BT5.9 / 6D102; do not assume cross-reference interchangeability.",
       application: "Cummins 6BT5.9 / 6D102",
-      image: "/assets/images/global-sourcing/reference/catalogue-crankshaft.svg",
+      image: "/assets/images/global-sourcing/products/crankshaft-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
@@ -456,7 +456,7 @@
       oem: "3929039",
       usage: "Operates the engine valve train on 4BT3.9 applications.",
       application: "Cummins 4BT3.9 diesel engine",
-      image: "/assets/images/global-sourcing/reference/catalogue-camshaft.svg",
+      image: "/assets/images/global-sourcing/products/camshaft-4bt39.webp",
       imageStandalone: true
     },
 {
@@ -566,7 +566,7 @@
       oem: "3928797 / 3916255 / 3929048 / 392798 / 3942162 / 3935934 / 3935942 / 3935936",
       usage: "Cylinder-block references for 6BT5.9 / 6D102 engines; confirm casting, bore and engine serial before supply.",
       application: "Cummins 6BT5.9 / Komatsu 6D102",
-      image: "/assets/images/global-sourcing/reference/cylinder-block-cummins-6bt59-6d102.svg",
+      image: "/assets/images/global-sourcing/products/cylinder-block-6bt59-6d102.webp",
       imageStandalone: true
     },
 {
