@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><defs>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dce3e8"/><stop offset=".48" stop-color="#8b9aa5"/><stop offset="1" stop-color="#52616d"/></linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#586773"/><stop offset="1" stop-color="#1e2d38"/></linearGradient>
+  <linearGradient id="rubber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48545c"/><stop offset="1" stop-color="#151d23"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffae55"/><stop offset="1" stop-color="#e66d20"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="512" height="512" rx="28" fill="#f6f8f9"/>
+<ellipse cx="256" cy="424" rx="170" ry="20" fill="#172b3a" opacity=".12" filter="url(#shadow)"/>
+
+    <g transform="rotate(-18 256 256)" stroke-linejoin="round">
+      <path d="M122 240 h268 v32 H122z" fill="url(#steel)" stroke="#4a5c67" stroke-width="8"/>
+      <path d="M147 222 h35 v68 h-35z M340 222 h36 v68 h-36z" fill="url(#dark)" stroke="#263944" stroke-width="7"/>
+      <path d="M95 217 q-48 6-48 39 q0 37 48 41 l30-18 v-44z" fill="url(#steel)" stroke="#475964" stroke-width="8"/>
+      <path d="M418 217 q48 6 48 39 q0 37-48 41 l-30-18 v-44z" fill="url(#steel)" stroke="#475964" stroke-width="8"/>
+      <circle cx="75" cy="256" r="18" fill="#1e2d37" stroke="#d7dfe3" stroke-width="7"/>
+      <circle cx="437" cy="256" r="18" fill="#1e2d37" stroke="#d7dfe3" stroke-width="7"/>
+      <path d="M196 228 v57 M211 228 v57 M226 228 v57 M241 228 v57" stroke="#394b57" stroke-width="4" opacity=".7"/>
+      <path d="M123 255 h-26 M389 255 h26" stroke="#e88a3e" stroke-width="7"/>
+    </g></svg>
