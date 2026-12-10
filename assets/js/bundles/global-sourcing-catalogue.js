@@ -3022,7 +3022,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=689; Lmin=409; upper ØM14×1.5; lower ØM22×51; 3.306 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 156",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3033,7 +3033,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=950; Lmin=555; upper/lower Ø20×50; 8.07 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 156",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3044,7 +3044,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=690; Lmin=412; upper M16×77; lower Ø21.5×42.5; 4.815 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 156",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3055,7 +3055,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=865; Lmin=495; upper M14×64; lower Ø20×50; 4.73 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 156",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3066,7 +3066,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=548; Lmin=341; upper M14×64; lower Ø20×50; 3.526 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 156",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3077,7 +3077,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=735; Lmin=430; upper M14×64; lower Ø20×50; 4.123 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 156",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3088,7 +3088,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=913; Lmin=543; upper/lower Ø20×50; 7.455 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 157",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3099,7 +3099,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=949; Lmin=563; 6.637 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 157",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3110,7 +3110,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=690; Lmin=410; upper Ø16×63; lower Ø22×50; 5.667 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 157",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3121,7 +3121,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=914; Lmin=544; 6.989 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 157",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3132,7 +3132,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=572; Lmin=363; 3.531 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 157",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3143,7 +3143,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=888; Lmin=577; upper Ø16×100; lower Ø20×50; 4.834 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 157",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3154,7 +3154,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=847; Lmin=487; upper M14×60; lower Ø20×50; 4.058 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 159",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3165,7 +3165,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=690; Lmin=410; upper Ø14×61; lower Ø22×50; 4.028 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 159",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3176,7 +3176,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: 6.277 kg; dimensions not stated. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 159",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3187,7 +3187,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: 6.03 kg; dimensions not stated. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 159",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3198,7 +3198,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Dimensions not stated. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 159",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3209,7 +3209,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Dimensions not stated. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 159",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3220,7 +3220,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=949; Lmin=559; upper Ø16×100; lower Ø20×50; 7.05 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 160",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3231,7 +3231,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: 6.365 kg; dimensions not stated. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 160",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3242,7 +3242,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=602; Lmin=362; upper M14×76; lower M14×72; 4.34 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 160",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3253,7 +3253,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: 4.2 kg; dimensions not stated. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 160",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3264,7 +3264,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=766; Lmin=463; upper Ø16×100; lower Ø20×50; 6.029 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 160",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3275,7 +3275,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=810; Lmin=480; upper Ø16×100; lower Ø20×50; 6.785 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 160",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3286,7 +3286,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=567; Lmin=350; 5.715 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 161",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3297,7 +3297,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=647; Lmin=412; upper M16×72; lower Ø20×50; 5.774 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 161",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3308,7 +3308,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=596; Lmin=361; upper M16×72; lower M16×75; 5.85 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 161",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3319,7 +3319,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: 5.655 kg; dimensions not stated. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 161",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3330,7 +3330,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=921.5; Lmin=541.5; upper Ø16×100; lower Ø20×50; 4.883 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 161",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3341,7 +3341,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=840; Lmin=500; upper Ø16×100; lower Ø20×50; 4.574 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 161",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3352,7 +3352,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=825; Lmin=495; upper Ø16×100; lower Ø20×50; 6.37 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 162",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3363,7 +3363,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=840; Lmin=500; upper Ø16×100; lower Ø20×50; 4.56 kg. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 162",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3374,7 +3374,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=596; Lmin=361; upper M16×72; lower M16×75. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 162",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3385,7 +3385,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=869; Lmin=521; upper Ø16×100; lower Ø20×50. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 162",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3396,7 +3396,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Upper Ø16×100; lower Ø20×50; length not stated. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 162",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
@@ -3407,7 +3407,7 @@
       usage: "FORALL Scania 2026 Suspension Group listing. Catalogue specification: Lmax=823; Lmin=493; upper/lower Ø20×50. OE/reference numbers are for identification only; match axle/position, chassis/VIN, dimensions, mounting and supplied assembly before ordering.",
       application: "Scania suspension / chassis – exact model, axle and position to be verified by chassis/VIN",
       source: "FORALL Scania Product Catalogue 2026, p. 162",
-      image: "/assets/images/global-sourcing/reference/shock-absorber-scania.svg",
+      image: "/assets/images/global-sourcing/products/shock-absorber.webp",
       imageStandalone: true
     },
 {
