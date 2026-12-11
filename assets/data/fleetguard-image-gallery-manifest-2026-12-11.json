@@ -3,8 +3,8 @@
   "source_document": "fleetguard.pdf",
   "scope": "New Fleetguard catalogue products not present in the current website catalogue; existing product galleries must never be overwritten. Excluded by user on 2026-12-11: Air Pre-Cleaner Assembly, Cooling System Cleaner, Fleetguard Engine Coolant Concentrate and RTV Gasket Maker. The two Fleetguard Engine Coolant Premix items remain in scope.",
   "total_new_product_count": 232,
-  "completed_four_view_galleries": 2,
-  "pending_four_view_galleries": 230,
+  "completed_four_view_galleries": 3,
+  "pending_four_view_galleries": 229,
   "records": [
     {
       "sku": "SVKS002760",
@@ -38,6 +38,23 @@
       "image_dimensions": "320x320 WebP each; downscaled from generated 615px source panels",
       "image_type": "AI-generated illustrative views based on supplied Fleetguard catalogue reference; not official OEM photography",
       "identity_rule": "Fleetguard catalogue number is the lookup key; the printed physical part number may differ. Match construction and configuration. Verify with an actual sample before representing as exact OEM photography."
+    },
+    {
+      "sku": "SVKS002762",
+      "fleetguard_catalogue_part_number": "5003498",
+      "physical_product_description": "Breather element for Tata 1612–4023 tipper with HYVA tipping unit, small type",
+      "oem_cross_reference": "275144169901",
+      "source_physical_page": 7,
+      "gallery_path": "assets/images/products/SVKS002762/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated 615px source panels",
+      "image_type": "AI-generated illustrative views based on supplied Fleetguard catalogue crop; not official OEM photography",
+      "identity_rule": "Match the pleated breather element, brown end caps and inner perforated support. Catalogue number 5003498 is the lookup key; the physical filter's manufacturer marking may differ."
     }
   ],
   "excluded_product_count": 37,
