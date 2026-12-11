@@ -127,7 +127,7 @@ def sync_homepage(language: str, products_by_id: dict[str, dict]) -> bool:
         raise ValueError(f"Duplicate featured product IDs on {path.relative_to(ROOT)}")
 
     cards = []
-    for index, product_id in enumerate(featured_ids):
+    for product_id in featured_ids:
         product = products_by_id.get(product_id)
         if product is None:
             raise ValueError(
@@ -139,7 +139,9 @@ def sync_homepage(language: str, products_by_id: dict[str, dict]) -> bool:
                 f"Inactive product {product_id} is still featured on "
                 f"{path.relative_to(ROOT)}"
             )
-        cards.append(product_card_html(product, language, eager=index < 4))
+        # Featured cards sit below the homepage hero; they must not compete
+        # with the hero's high-priority image during the initial paint.
+        cards.append(product_card_html(product, language, eager=False))
 
     rendered = opening.group(0) + "\n" + "".join(cards) + "\n</div>"
     updated = source[:opening.start()] + rendered + source[close_end:]
