@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+
+import hashlib
 """Deterministic Souviks static catalogue build.
 
 This script updates generated catalogue projections and static product markup.
