@@ -5,9 +5,9 @@ This script updates generated catalogue projections and static product markup.
 It never commits or pushes. CI owns version-control operations.
 """
 
-import hashlib
-
 from __future__ import annotations
+
+import hashlib
 
 import pathlib
 import runpy
