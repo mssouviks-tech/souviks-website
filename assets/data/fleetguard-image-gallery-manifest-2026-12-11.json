@@ -3,8 +3,8 @@
   "source_document": "fleetguard.pdf",
   "scope": "New Fleetguard catalogue products not present in the current website catalogue; existing product galleries must never be overwritten. Excluded by user on 2026-12-11: Air Pre-Cleaner Assembly, Cooling System Cleaner, Fleetguard Engine Coolant Concentrate and RTV Gasket Maker. The two Fleetguard Engine Coolant Premix items remain in scope.",
   "total_new_product_count": 232,
-  "completed_four_view_galleries": 4,
-  "pending_four_view_galleries": 228,
+  "completed_four_view_galleries": 5,
+  "pending_four_view_galleries": 227,
   "records": [
     {
       "sku": "SVKS002760",
@@ -74,6 +74,22 @@
       "image_dimensions": "320x320 WebP each",
       "image_type": "AI-generated illustrative views based on the user-supplied reference image; not official OEM photography",
       "identity_rule": "Use Fleetguard catalogue number 1014047 as the catalogue lookup key. The generated gallery is a visual illustration of the supplied reference, not a guaranteed exact OEM image; confirm against a physical sample before representing it as exact OEM photography."
+    },
+    {
+      "sku": "SVKS002763",
+      "fleetguard_catalogue_part_number": "5003795",
+      "physical_product_description": "Cylindrical primary air-filter element with pleated off-white filter media, diamond-pattern metal mesh outer jacket, black end caps and an open central outlet at the service end, based on user-supplied reference image",
+      "source_physical_page": 25,
+      "gallery_path": "assets/images/products/SVKS002763/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated native panels without upscaling",
+      "image_type": "AI-generated illustrative views based on the user-supplied product reference; not official OEM photography",
+      "identity_rule": "Fleetguard catalogue number 5003795 is the lookup key. This gallery illustrates the construction visible in the supplied reference image; confirm exact dimensions, end-cap details and fitment against the actual product before representing the images as exact OEM photography."
     }
   ],
   "excluded_product_count": 37,
