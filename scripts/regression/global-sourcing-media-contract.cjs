@@ -44,7 +44,7 @@ for (const language of ["en", "hi", "bn"]) {
   assert.match(html, /src="\/assets\/logo\/souviks-logo-white\.webp/, language + " approved Souviks logo missing from mobile/footer");
   assert.match(html, /cummins-double-cylinder-air-compressor-milestone\.webp/, language + " first-import milestone image missing");
 
-  assert.match(html, /global-sourcing-catalogue\.css\?v=20261210/, language + " interactive catalogue stylesheet missing");
+  assert.match(html, /global-sourcing-catalogue\.css\?v=[a-f0-9]{12}/, language + " fingerprinted interactive catalogue stylesheet missing");
   const formScriptPosition = html.indexOf('src="/assets/js/bundles/global-sourcing.js');
   const catalogueScriptPosition = html.indexOf('src="/assets/js/bundles/global-sourcing-catalogue.js');
   assert.ok(formScriptPosition >= 0 && catalogueScriptPosition > formScriptPosition, language + " catalogue browser must load after the enquiry/upload client");
