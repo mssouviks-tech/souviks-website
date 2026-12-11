@@ -203,7 +203,7 @@ jobs:
               sys.exit(1)
 
           track_open = re.search(
-              r'''<div\\b(?=[^>]*\\bclass=["'][^"']*\\bhome-product-track\\b[^"']*["'])[^>]*>''',
+              r'''<div\b(?=[^>]*\bclass=["'][^"']*\bhome-product-track\b[^"']*["'])[^>]*>''',
               root_html,
               flags=re.I,
           )
@@ -213,7 +213,7 @@ jobs:
           tail = root_html[track_open.end():]
           depth = 1
           track_end = None
-          for div_match in re.finditer(r'''</?div\\b[^>]*>''', tail, flags=re.I):
+          for div_match in re.finditer(r'''</?div\b[^>]*>''', tail, flags=re.I):
               token = div_match.group(0)
               if token.startswith("</"):
                   depth -= 1
@@ -226,7 +226,7 @@ jobs:
               sys.exit(1)
 
           product_image_tags = re.findall(
-              r'''<img\\b(?=[^>]*\\bclass=["'][^"']*\\bproduct-image-file\\b[^"']*["'])[^>]*>''',
+              r'''<img\b(?=[^>]*\bclass=["'][^"']*\bproduct-image-file\b[^"']*["'])[^>]*>''',
               tail[:track_end],
               flags=re.I | re.S,
           )
@@ -234,8 +234,8 @@ jobs:
               sys.exit(1)
 
           for tag in product_image_tags:
-              loading = re.search(r'''\\bloading=["']([^"']+)["']''', tag, flags=re.I)
-              priority = re.search(r'''\\bfetchpriority=["']([^"']+)["']''', tag, flags=re.I)
+              loading = re.search(r'''\bloading=["']([^"']+)["']''', tag, flags=re.I)
+              priority = re.search(r'''\bfetchpriority=["']([^"']+)["']''', tag, flags=re.I)
               if not loading or loading.group(1).lower() != "lazy":
                   sys.exit(1)
               if priority and priority.group(1).lower() == "high":
