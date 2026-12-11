@@ -134,6 +134,8 @@ def reconcile_catalogue_projections():
     SEARCH_PATH = ROOT / "assets/data/search.json"
     
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+    # Shared normalizer used by the catalogue HSN/approval overlays below.
+    text = lambda value: str(value or "").strip()
 
     # Merge reviewed Fleetguard product additions before building the public
     # product/search projections. The overlay is idempotent: once a product
