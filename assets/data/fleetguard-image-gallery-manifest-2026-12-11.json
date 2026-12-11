@@ -1,0 +1,26 @@
+{
+  "generated_on": "2026-12-11",
+  "source_document": "fleetguard.pdf",
+  "scope": "New Fleetguard catalogue products not present in the current website catalogue; existing product galleries must never be overwritten.",
+  "total_new_product_count": 269,
+  "completed_four_view_galleries": 1,
+  "pending_four_view_galleries": 268,
+  "records": [
+    {
+      "sku": "SVKS002760",
+      "fleetguard_catalogue_part_number": "5000549",
+      "physical_filter_marking_seen_in_catalogue": "FS19662",
+      "configuration": "Fuel-water separator without auto-drain valve",
+      "source_physical_page": 8,
+      "gallery_path": "assets/images/products/SVKS002760/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_type": "AI-generated illustrative views based on the supplied Fleetguard catalogue image; not an official OEM photograph",
+      "identity_rule": "The printed part number on the physical filter may differ from the Fleetguard catalogue lookup number. Match by physical construction and configuration; confirm against a physical sample before representing the image as an exact OEM photograph."
+    }
+  ]
+}
