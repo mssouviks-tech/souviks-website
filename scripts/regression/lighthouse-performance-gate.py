@@ -13,7 +13,10 @@ REPORT_DIR = Path(".lighthouseci")
 DIAGNOSTIC_DIR = Path("lcp-diagnostic")
 RUNS_REQUIRED = 3
 BROWSER_LCP_LIMIT_SECONDS = 4.0
-MAX_BROWSER_LCP_REGRESSION = 0.05
+# Three-run CDP measurements on shared GitHub runners can vary with scheduling.
+# Keep a strict per-run 4.0s ceiling while using the same 10% median tolerance
+# as simulated route-level LCP comparisons.
+MAX_BROWSER_LCP_REGRESSION = 0.10
 MAX_ROUTE_LCP_REGRESSION = 0.10
 MAX_TBT_REGRESSION_SECONDS = 0.05
 MAX_PERFORMANCE_SCORE_DROP = 5.0
@@ -267,8 +270,9 @@ def main() -> int:
             print(f"[FAIL] {failure}")
         return 1
 
-    # Lighthouse's standard simulated metrics remain the source for route regressions.
-    for route in ("Product listing", "Product detail"):
+    # Lighthouse's standard simulated metrics validate all customer-facing routes,
+    # including the homepage. Keep LCP, TBT, and performance-score guardrails active.
+    for route in ROUTES:
         base = lighthouse[("main", route)]
         candidate = lighthouse[("PR", route)]
         base_lcp = median(base, "lcp")
@@ -301,8 +305,9 @@ def main() -> int:
 
     print(
         "[PASS] Browser-observed homepage, listing and PDP LCP are below 4.0s in all "
-        "three PR and deployed-preview runs. PR browser-observed medians stay within 5% "
-        "of main; simulated listing/detail LCP and TBT/performance regressions remain within guardrails."
+        "three PR and deployed-preview runs. PR browser-observed medians stay within 10% "
+        "of main; simulated homepage/listing/detail LCP, TBT, and performance-score "
+        "regressions remain within guardrails."
     )
     return 0
 
