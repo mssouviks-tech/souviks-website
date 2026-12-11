@@ -4165,7 +4165,6 @@
   let activeProductId = products.find(item => item.family === activeFamilyId)?.id || null;
 
   if (familyLabel) familyLabel.textContent = copy.family;
-  if (productsLabel) productsLabel.textContent = copy.products;
   if (searchLabel) searchLabel.textContent = copy.search;
   if (productSearch) productSearch.placeholder = copy.searchPlaceholder;
 
