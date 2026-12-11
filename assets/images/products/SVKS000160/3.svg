@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640"><defs><linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4f5962"/><stop offset=".3" stop-color="#14191e"/><stop offset=".7" stop-color="#293139"/><stop offset="1" stop-color="#080b0f"/></linearGradient><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0af"/><stop offset=".35" stop-color="#bd8b37"/><stop offset=".68" stop-color="#f6d987"/><stop offset="1" stop-color="#7e571f"/></linearGradient><linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4d5862"/><stop offset=".5" stop-color="#11171c"/><stop offset="1" stop-color="#68727b"/></linearGradient><filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter></defs><rect width="640" height="640" fill="#fff"/><ellipse cx="320" cy="515" rx="210" ry="17" fill="#000" opacity=".08" filter="url(#shadow)"/>
+   <path d="M130 265H510V365H130Z" fill="url(#brass)" stroke="#80602b" stroke-width="5"/>
+   <path d="M180 239H445Q485 239 485 277V353Q485 391 445 391H180Q145 391 145 353V277Q145 239 180 239Z" fill="url(#body)" stroke="#68727a" stroke-width="7"/>
+   <path d="M190 234V396 M435 234V396" stroke="#222a31" stroke-width="8" opacity=".7"/>
+   <path d="M250 243V387 M265 243V387" stroke="#68727a" stroke-width="3" opacity=".3"/>
+   <path d="M475 260H520V370H475Z" fill="url(#brass)" stroke="#76521e" stroke-width="6"/>
+   <path d="M520 275H554V355H520Z" fill="url(#brass)" stroke="#76521e" stroke-width="6"/>
+   <ellipse cx="130" cy="315" rx="22" ry="32" fill="#10151b" stroke="#1766a8" stroke-width="7"/>
+   <ellipse cx="130" cy="315" rx="9" ry="18" fill="#05080b"/><text x="610" y="610" text-anchor="end" font-family="Arial,sans-serif" font-size="16" letter-spacing="2" fill="#233b5c" opacity=".20">SOUVIKS</text></svg>

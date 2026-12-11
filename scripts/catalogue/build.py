@@ -10,12 +10,15 @@ from __future__ import annotations
 import pathlib
 import runpy
 import sys
+import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CATALOGUE_SCRIPTS = str(ROOT / "scripts" / "catalogue")
 if CATALOGUE_SCRIPTS not in sys.path:
     sys.path.insert(0, CATALOGUE_SCRIPTS)
+
+from product_page_data import find_product_page_data, replace_product_page_data
 
 from application_display import public_applications
 
@@ -31,9 +34,111 @@ from product_title import (
     unique_vehicle_title_variants,
 )
 from price_history_markup import replace_pdp_pricing_block
-from internal_redirects import replace_exact_redirect_reference
+from internal_redirects import compile_exact_redirect_rewriter
 
 BASE = "https://www.souviks.co.in"
+
+
+def valid_product_image(path: pathlib.Path) -> bool:
+    """Validate a local product image, including safe, well-formed SVG assets."""
+    try:
+        if not path.is_file() or path.stat().st_size < 16:
+            return False
+        with path.open("rb") as stream:
+            header = stream.read(12)
+    except OSError:
+        return False
+
+    suffix = path.suffix.casefold()
+    if suffix == ".webp":
+        return len(header) >= 12 and header[:4] == b"RIFF" and header[8:12] == b"WEBP"
+    if suffix == ".png":
+        return header[:8] == bytes((137, 80, 78, 71, 13, 10, 26, 10))
+    if suffix in {".jpg", ".jpeg"}:
+        return header[:3] == bytes((255, 216, 255))
+    if suffix == ".gif":
+        return header[:6] in {b"GIF87a", b"GIF89a"}
+    if suffix == ".svg":
+        try:
+            root = ET.fromstring(path.read_bytes())
+        except (OSError, ET.ParseError):
+            return False
+        if root.tag.rsplit("}", 1)[-1].casefold() != "svg":
+            return False
+        for element in root.iter():
+            if element.tag.rsplit("}", 1)[-1].casefold() in {"script", "foreignobject"}:
+                return False
+            for attribute, value in element.attrib.items():
+                attribute_name = attribute.rsplit("}", 1)[-1].casefold()
+                if attribute_name in {"href", "src"} and value and not value.startswith("#"):
+                    return False
+                if "javascript:" in value.casefold():
+                    return False
+        return True
+    return False
+
+def select_product_gallery_filenames(
+    current_gallery,
+    image,
+    primary_image,
+    files_by_name: dict[str, pathlib.Path],
+    ordered_files: list[pathlib.Path],
+) -> list[str]:
+    """Select a product's gallery without mixing curated views with stale legacy images.
+
+    A valid, explicit gallery is authoritative. Hash-identical entries are
+    removed, but unrelated legacy primary images are not appended to fill the
+    four-view limit. Legacy image metadata is used only when no valid curated
+    gallery remains.
+    """
+    preferred_names: list[str] = []
+    if isinstance(current_gallery, list):
+        for entry in current_gallery:
+            if isinstance(entry, dict):
+                raw_name = str(entry.get("filename") or entry.get("file") or entry.get("name") or "").strip()
+            else:
+                raw_name = str(entry or "").strip()
+            if raw_name:
+                filename = pathlib.Path(raw_name).name
+                if filename not in preferred_names:
+                    preferred_names.append(filename)
+
+    # A stale or incomplete gallery cannot be treated as a complete curated set.
+    if preferred_names and any(name not in files_by_name for name in preferred_names):
+        preferred_names = []
+
+    if preferred_names:
+        candidate_names = preferred_names
+    else:
+        # Use old primary-image fields only as a fallback for records without a
+        # valid, explicit gallery. Never mix these with a curated gallery.
+        legacy_names: list[str] = []
+        for raw_value in (image, primary_image):
+            value = str(raw_value or "").strip()
+            if value:
+                filename = pathlib.Path(value).name
+                if filename not in legacy_names:
+                    legacy_names.append(filename)
+        candidate_names = legacy_names + [path.name for path in ordered_files]
+
+    selected_names: list[str] = []
+    fingerprints: set[str] = set()
+    for name in candidate_names:
+        path = files_by_name.get(name)
+        if path is None:
+            continue
+        try:
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        except OSError:
+            continue
+        if digest in fingerprints:
+            continue
+        fingerprints.add(digest)
+        selected_names.append(name)
+        if len(selected_names) == 4:
+            break
+    return selected_names
+
 # URL normalization keeps generated catalogue routes canonical.
 # Product title lengths are capped in visible characters; HTML entities are
 # decoded by the SEO validation check before it measures the title length.
@@ -756,6 +861,7 @@ def reconcile_catalogue_projections():
         "SVKS000686": "fleetguard-fa0016700-154-90x49-20mm-spicer-transmission-tml-3118-4018-al-4018-amw-2518-eicher-mega-40-40-patti-type",
         "SVKS000947": "texspin-tx-6638sc-clutch-release-bearing-ashok-leyland-31ton",
         "SVKS000998": "texspin-tx-6647sc-clutch-release-bearing-ashok-leyland-1616",
+        "SVKS000047": "sbam495-10-inch-center-bolt-5-8-leyland-u-truck",
     }
 
     slug_seen = set()
@@ -975,11 +1081,22 @@ def reconcile_catalogue_projections():
                 normalized = {"name": name, "value_mm": value, "source": source}
                 previous = current_by_name.get(name)
                 if previous is not None:
-                    if previous.get("value_mm") != value:
-                        raise SystemExit(
-                            f"Conflicting dimension value for {pid} / {name}: "
-                            f"{previous.get('value_mm')!r} != {value!r}"
-                        )
+                    if previous.get("value_mm") != value or previous.get("source") != source:
+                        if record.get("reconcile_existing_specs") is not True:
+                            if previous.get("value_mm") != value:
+                                raise SystemExit(
+                                    f"Conflicting dimension value for {pid} / {name}: "
+                                    f"{previous.get('value_mm')!r} != {value!r}"
+                                )
+                            continue
+                        # A source-backed manifest record may explicitly supersede
+                        # an older projected measurement after supplier reconciliation.
+                        merged_specs = [
+                            normalized if isinstance(candidate, dict) and text(candidate.get("name")) == name else candidate
+                            for candidate in merged_specs
+                        ]
+                        current_by_name[name] = normalized
+                        dimensions_changed = True
                     continue
                 merged_specs.append(normalized)
                 current_by_name[name] = normalized
@@ -1282,6 +1399,9 @@ def reconcile_catalogue_projections():
                     )
                 current[list_field] = normalized
 
+            if text(override.get("updated_at")):
+                current["catalogue_updated_at"] = text(override.get("updated_at"))
+
             price_updated = False
             for price_field in ("mrp", "selling_price"):
                 if price_field not in field_update:
@@ -1579,31 +1699,11 @@ def reconcile_catalogue_projections():
     import hashlib
 
     image_root = ROOT / "assets" / "images" / "products"
-    supported_image_extensions = {".webp", ".jpg", ".jpeg", ".png", ".gif"}
-
-    def valid_product_image(path):
-        try:
-            if not path.is_file() or path.stat().st_size < 16:
-                return False
-            with path.open("rb") as stream:
-                header = stream.read(12)
-        except OSError:
-            return False
-
-        suffix = path.suffix.casefold()
-        if suffix == ".webp":
-            return len(header) >= 12 and header[:4] == b"RIFF" and header[8:12] == b"WEBP"
-        if suffix == ".png":
-            return header[:8] == b"\x89PNG\r\n\x1a\n"
-        if suffix in {".jpg", ".jpeg"}:
-            return header[:3] == b"\xff\xd8\xff"
-        if suffix == ".gif":
-            return header[:6] in {b"GIF87a", b"GIF89a"}
-        return False
+    supported_image_extensions = {".webp", ".jpg", ".jpeg", ".png", ".gif", ".svg"}
 
     def image_sort_key(path):
         match = re.match(r"^(\d+)", path.stem)
-        extension_rank = {".webp": 0, ".jpg": 1, ".jpeg": 2, ".png": 3, ".gif": 4}
+        extension_rank = {".webp": 0, ".jpg": 1, ".jpeg": 2, ".png": 3, ".gif": 4, ".svg": 5}
         if match:
             return (0, int(match.group(1)), extension_rank.get(path.suffix.casefold(), 9), path.name.casefold())
         return (1, path.name.casefold(), 0, path.name.casefold())
@@ -1632,53 +1732,18 @@ def reconcile_catalogue_projections():
                 ):
                     files_by_name[candidate.name] = candidate
 
-        current_gallery = product.get("gallery")
-        preferred_names = []
-        if isinstance(current_gallery, list):
-            for entry in current_gallery:
-                if isinstance(entry, dict):
-                    raw_name = text(entry.get("filename") or entry.get("file") or entry.get("name"))
-                else:
-                    raw_name = text(entry)
-                if raw_name:
-                    preferred_names.append(pathlib.Path(raw_name).name)
-
-        # If the persisted gallery references a file that no longer exists, its
-        # order is stale (for example, duplicate-content images were compacted).
-        # Fall back to the current folder's sorted, valid files instead of keeping
-        # gaps such as 1.webp, 2.webp, 4.webp in the generated gallery.
-        if any(name not in files_by_name for name in preferred_names):
-            preferred_names = []
-
-        for field in ("image", "primary_image"):
-            raw_name = text(product.get(field))
-            if raw_name:
-                preferred_names.append(pathlib.Path(raw_name).name)
-
         if len(files_by_name) > 1:
             ordered_files = sorted(files_by_name.values(), key=image_sort_key)
         else:
             ordered_files = list(files_by_name.values())
 
-        ordered_names = []
-        for name in preferred_names + [path.name for path in ordered_files]:
-            if name in files_by_name and name not in ordered_names:
-                ordered_names.append(name)
-
-        selected_names = []
-        fingerprints = set()
-        for name in ordered_names:
-            path = files_by_name[name]
-            try:
-                digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            except OSError:
-                continue
-            if digest in fingerprints:
-                continue
-            fingerprints.add(digest)
-            selected_names.append(name)
-            if len(selected_names) == 4:
-                break
+        selected_names = select_product_gallery_filenames(
+            current_gallery=product.get("gallery"),
+            image=product.get("image"),
+            primary_image=product.get("primary_image"),
+            files_by_name=files_by_name,
+            ordered_files=ordered_files,
+        )
 
         was_active = product.get("active") is not False
         old_values = (
@@ -2049,18 +2114,38 @@ def reconcile_catalogue_projections():
 
     def materialize_missing_product_pages(lang, product_dir):
         """Re-create PDPs for products that became active after receiving valid images."""
+        # Repair canonical product URLs whose old static shell has no usable
+        # embedded product record. Leaving such a file in place prevents the
+        # missing-page generator from recreating it, and the strict validator
+        # will correctly reject it later. Restrict cleanup to expected active
+        # slugs so unrelated legacy/orphan pages are handled by the normal
+        # synchronization loop below.
+        for candidate in sorted(product_dir.glob("*.html")):
+            if candidate.stem not in expected_slugs:
+                continue
+            candidate_html = candidate.read_text(encoding="utf-8", errors="ignore")
+            match = find_product_page_data(candidate_html)
+            if match:
+                try:
+                    json.loads(match.group(1))
+                    continue
+                except json.JSONDecodeError:
+                    pass
+            candidate.unlink()
+            changed.add(str(candidate))
+            print(
+                f"Removed malformed active {lang} PDP shell for regeneration: "
+                f"{candidate.name}"
+            )
+
         current_slugs = {path.stem for path in product_dir.glob("*.html")}
-        data_pattern = re.compile(
-            r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-            flags=re.S,
-        )
         # A product may already have a valid page under its former slug.
         # Do not materialize a second page for the same product ID before the
         # later synchronization loop renames the existing page to the new slug.
         current_product_ids = set()
         for candidate in product_dir.glob("*.html"):
             candidate_html = candidate.read_text(encoding="utf-8", errors="ignore")
-            match = data_pattern.search(candidate_html)
+            match = find_product_page_data(candidate_html)
             if not match:
                 continue
             try:
@@ -2082,13 +2167,9 @@ def reconcile_catalogue_projections():
         template_path = None
         template_html = ""
         template_data = None
-        data_pattern = re.compile(
-            r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-            flags=re.S,
-        )
         for candidate in sorted(product_dir.glob("*.html")):
             candidate_html = candidate.read_text(encoding="utf-8", errors="ignore")
-            match = data_pattern.search(candidate_html)
+            match = find_product_page_data(candidate_html)
             if not match:
                 continue
             try:
@@ -2335,10 +2416,10 @@ def reconcile_catalogue_projections():
                 flags=re.I,
             )
 
-            data_match = data_pattern.search(page)
+            data_match = find_product_page_data(page)
             if not data_match:
                 raise SystemExit(f"Generated PDP template has no embedded data: {template_path}")
-            page = page[:data_match.start(1)] + json.dumps(seeded, ensure_ascii=False, indent=2) + page[data_match.end(1):]
+            page = replace_product_page_data(page, seeded, indent=2)
 
             target_path = product_dir / f"{slug}.html"
             if target_path.exists():
@@ -2356,7 +2437,7 @@ def reconcile_catalogue_projections():
         for path in list(product_dir.glob("*.html")):
             html = path.read_text(encoding="utf-8")
             original = html
-            match = re.search(r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});', html, re.S)
+            match = find_product_page_data(html)
 
             if not match:
                 if path.stem not in expected_slugs:
@@ -2390,7 +2471,7 @@ def reconcile_catalogue_projections():
                 path = target_path
                 html = path.read_text(encoding="utf-8")
                 original = html
-                match = re.search(r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});', html, re.S)
+                match = find_product_page_data(html)
                 if not match:
                     raise SystemExit(f"Renamed product page lost embedded data: {path}")
                 data = json.loads(match.group(1))
@@ -2507,7 +2588,7 @@ def reconcile_catalogue_projections():
             data["seo"]["description"] = description
             data["seo"]["canonical"] = canonical
     
-            html = html[:match.start()] + "window.SOUVIKS_PRODUCT_PAGE_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";" + html[match.end():]
+            html = replace_product_page_data(html, data)
             if old_name and old_name != name:
                 html = replace_product_name_markup(html, old_name, name)
 
@@ -3062,11 +3143,7 @@ def sync_static_product_images():
         for path in list(directory.glob("*.html")):
             text = path.read_text(encoding="utf-8")
     
-            data_match = re.search(
-                r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-                text,
-                re.S,
-            )
+            data_match = find_product_page_data(text)
             if not data_match:
                 continue
     
@@ -3209,7 +3286,7 @@ def sync_static_product_images():
     
             new_data = json.dumps(refreshed, ensure_ascii=False, separators=(",", ":"))
             if new_data != data_match.group(1):
-                text = text[:data_match.start(1)] + new_data + text[data_match.end(1):]
+                text = replace_product_page_data(text, refreshed)
     
             main_src = image_url(product, gallery[0])
             text, main_count = re.subn(
@@ -3569,11 +3646,7 @@ def sync_static_product_taxonomy_and_recommendations():
         for path in sorted(directory.glob("*.html")):
             page_html = path.read_text(encoding="utf-8")
             original = page_html
-            data_match = re.search(
-                r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-                page_html,
-                flags=re.S,
-            )
+            data_match = find_product_page_data(page_html)
             if not data_match:
                 continue
             try:
@@ -3608,7 +3681,7 @@ def sync_static_product_taxonomy_and_recommendations():
                 refreshed["subcategory_name"] = subcategory_name
                 refreshed["subcategory"] = subcategory_name
             new_data = json.dumps(refreshed, ensure_ascii=False, separators=(",", ":"))
-            page_html = page_html[:data_match.start(1)] + new_data + page_html[data_match.end(1):]
+            page_html = replace_product_page_data(page_html, refreshed)
 
             page_html, category_url, category_name = sync_visible_taxonomy(
                 page_html, lang, category, subcategory
@@ -3767,11 +3840,7 @@ def sync_product_seo_and_schema():
     for lang in ("en", "hi", "bn"):
         for path in (root / lang / "products").glob("*.html"):
             html = path.read_text(encoding="utf-8")
-            data_match = re.search(
-                r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-                html,
-                re.S,
-            )
+            data_match = find_product_page_data(html)
             if not data_match:
                 continue
             try:
@@ -4324,16 +4393,15 @@ def normalize_internal_redirect_links():
     if not redirects:
         return 0
 
+    # Compile the full concrete redirect map once. Recompiling and scanning
+    # every page once per rule made large catalogue builds needlessly quadratic.
+    rewrite_redirects = compile_exact_redirect_rewriter(redirects, BASE)
     changed = 0
     for path in ROOT.glob("**/*.html"):
         html = path.read_text(encoding="utf-8", errors="ignore")
         original = html
-        for source_path, destination_path in redirects.items():
-            # Redirect source paths are exact URL paths, never substrings of
-            # localized routes or shared product-image asset paths.
-            html = replace_exact_redirect_reference(
-                html, source_path, destination_path, BASE
-            )
+        # One exact-path pass preserves localized PDPs and product-image URLs.
+        html = rewrite_redirects(html)
         if html != original:
             path.write_text(html, encoding="utf-8")
             changed += 1
@@ -4691,18 +4759,51 @@ def sync_catalogue_summary_counts() -> None:
     )
 
 def main() -> None:
+    # Temporary checkpoint for the PDP identified by the latest release gate.
+    # This pinpoints which transformation drops the embedded data assignment.
+    debug_pdp = ROOT / "en/products/ai-425-combination-switch-tata-1109.html"
+
+    def checkpoint(stage: str) -> None:
+        if not debug_pdp.is_file():
+            print(f"[PDP checkpoint] {stage}: target page missing")
+            return
+        page = debug_pdp.read_text(encoding="utf-8", errors="ignore")
+        marker_present = "SOUVIKS_PRODUCT_PAGE_DATA" in page
+        data_match = find_product_page_data(page)
+        print(
+            f"[PDP checkpoint] {stage}: bytes={len(page)} "
+            f"marker={marker_present} parsed_assignment={data_match is not None}"
+        )
+        if not marker_present or data_match is None:
+            raise SystemExit(f"PDP data was lost after build stage: {stage}")
+
     sync_product_listing_meta_descriptions()
+    checkpoint("sync_product_listing_meta_descriptions")
     reconcile_catalogue_projections()
+    checkpoint("initial reconcile_catalogue_projections")
     sync_active_catalogue_counts()
+    checkpoint("sync_active_catalogue_counts")
     sync_catalogue_summary_counts()
+    checkpoint("sync_catalogue_summary_counts")
     sync_static_product_images()
+    checkpoint("sync_static_product_images")
     sync_static_product_taxonomy_and_recommendations()
+    checkpoint("sync_static_product_taxonomy_and_recommendations")
     normalize_blank_part_numbers()
+    checkpoint("normalize_blank_part_numbers")
     sync_product_seo_and_schema()
+    checkpoint("sync_product_seo_and_schema")
     normalize_internal_redirect_links()
+    checkpoint("normalize_internal_redirect_links")
     sync_organization_schema()
+    checkpoint("sync_organization_schema")
     runpy.run_path(str(ROOT / "scripts/catalogue/normalize_page_config.py"), run_name="__main__")
+    checkpoint("normalize_page_config")
     runpy.run_path(str(ROOT / "scripts/catalogue/sync_rfq_module.py"), run_name="__main__")
+    checkpoint("sync_rfq_module")
+    # Reconcile PDPs after the HTML synchronizers have finished.
+    reconcile_catalogue_projections()
+    checkpoint("final reconcile_catalogue_projections")
     runpy.run_path(str(ROOT / "scripts/catalogue/validate.py"), run_name="__main__")
 
 

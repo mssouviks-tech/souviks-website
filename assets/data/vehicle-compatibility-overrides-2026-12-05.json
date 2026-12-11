@@ -2,7 +2,7 @@
   "schema_version": 1,
   "approved_on": "2026-12-05",
   "source": "ASK standard brake-lining technical-details workbook and current catalogue fitment audit",
-  "note": "Normalize the two displaced MAN references, remove the MAN reference from the Tata 407 Turbo / Leyland Partner LCV row suppressed from public vehicle compatibility, and canonicalize Ashok Leyland U-Truck aliases.",
+  "note": "Apply exact-source vehicle compatibility corrections. Bosch Rotating Machines, Starters and Alternators Auto Electrical Spares Manual V6.0 (2023) supports the additional model applications for SKUs SVKS000257, SVKS000259 and SVKS000260; Universal and Tractors remain compatibility-application buckets, not vehicle models. Corrected 8 December 2026: removed unsupported inherited model tags and replaced them only with the exact vehicle applications named by the cited supplier/manufacturer references; model-neutral or unresolved items retain no vehicle mapping.",
   "product_vehicle_overrides": {
     "SVKS002676": [
       "Tata 1618",
@@ -22,6 +22,95 @@
     "SVKS002748": [
       "Man 19488"
     ],
-    "SVKS002749": []
+    "SVKS002749": [],
+    "SVKS000257": [
+      "Tata 407",
+      "Tata 609",
+      "Tata 709",
+      "Tata 909"
+    ],
+    "SVKS000259": [
+      "Tata Sumo Gold"
+    ],
+    "SVKS000260": [
+      "Chevrolet Tavera"
+    ],
+    "SVKS000274": [],
+    "SVKS000281": [
+      "Tata Prima",
+      "Tata 3118"
+    ],
+    "SVKS000309": [],
+    "SVKS000310": [],
+    "SVKS000311": [],
+    "SVKS000312": [],
+    "SVKS000329": [],
+    "SVKS000330": [],
+    "SVKS000404": [],
+    "SVKS000415": [],
+    "SVKS000433": [
+      "Tata 1210",
+      "Tata 1510",
+      "Tata 2515",
+      "Tata 2516",
+      "Tata 2518",
+      "Tata 3118"
+    ],
+    "SVKS000436": [
+      "Tata LPT 1613",
+      "Tata 2515"
+    ],
+    "SVKS000437": [
+      "Tata 4018",
+      "Tata 3118"
+    ],
+    "SVKS000471": [
+      "Tata LPT 1613"
+    ],
+    "SVKS000474": [
+      "Tata LPT"
+    ],
+    "SVKS000477": [
+      "Ashok Leyland LPS 4018",
+      "Ashok Leyland LPS 3516"
+    ],
+    "SVKS000480": [
+      "Ashok Leyland 1616"
+    ],
+    "SVKS000574": [
+      "Mahindra Bolero Marshall MaxiTruck"
+    ],
+    "SVKS000584": [],
+    "SVKS000676": [
+      "Tata 1510",
+      "Tata LPT 1613",
+      "Ashok Leyland Artik 3014",
+      "Ashok Leyland Cheetah",
+      "Ashok Leyland Comet 1616H"
+    ],
+    "SVKS000677": [
+      "Tata LPT 810 Ex2 BS IV",
+      "Tata LPT 909 BS IV",
+      "Tata LPT 1516",
+      "Tata SE 1613 BS IV",
+      "Tata SK 1613 BS IV",
+      "Tata LPT 1613"
+    ],
+    "SVKS000685": [],
+    "SVKS000795": [
+      "Tata 2416",
+      "Tata 2213",
+      "Tata 2515",
+      "Tata 1618",
+      "Tata 1612",
+      "Tata LPT 1613",
+      "Tata 4018",
+      "Tata LPT"
+    ],
+    "SVKS000917": [],
+    "SVKS000986": [
+      "Tata LPK 2518"
+    ],
+    "SVKS001107": []
   }
 }
