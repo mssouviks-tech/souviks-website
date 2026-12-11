@@ -3,8 +3,8 @@
   "source_document": "fleetguard.pdf",
   "scope": "New Fleetguard catalogue products not present in the current website catalogue; existing product galleries must never be overwritten. Excluded by user on 2026-12-11: Air Pre-Cleaner Assembly, Cooling System Cleaner, Fleetguard Engine Coolant Concentrate and RTV Gasket Maker. The two Fleetguard Engine Coolant Premix items remain in scope.",
   "total_new_product_count": 232,
-  "completed_four_view_galleries": 3,
-  "pending_four_view_galleries": 229,
+  "completed_four_view_galleries": 4,
+  "pending_four_view_galleries": 228,
   "records": [
     {
       "sku": "SVKS002760",
@@ -55,6 +55,25 @@
       "image_dimensions": "320x320 WebP each; downscaled from generated 615px source panels",
       "image_type": "AI-generated illustrative views based on supplied Fleetguard catalogue crop; not official OEM photography",
       "identity_rule": "Match the pleated breather element, brown end caps and inner perforated support. Catalogue number 5003498 is the lookup key; the physical filter's manufacturer marking may differ."
+    },
+    {
+      "sku": "SVKS002759",
+      "fleetguard_catalogue_part_number": "1014047",
+      "physical_product_description": "FS1299 drain valve assembly, big-hole type; black valve body with translucent blue tube and wired white connector, matched to user-supplied reference image",
+      "source_physical_pages": [
+        8,
+        9
+      ],
+      "gallery_path": "assets/images/products/SVKS002759/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each",
+      "image_type": "AI-generated illustrative views based on the user-supplied reference image; not official OEM photography",
+      "identity_rule": "Use Fleetguard catalogue number 1014047 as the catalogue lookup key. The generated gallery is a visual illustration of the supplied reference, not a guaranteed exact OEM image; confirm against a physical sample before representing it as exact OEM photography."
     }
   ],
   "excluded_product_count": 37,
