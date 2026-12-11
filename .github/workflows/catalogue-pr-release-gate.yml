@@ -224,6 +224,7 @@ jobs:
           set -euo pipefail
           python3 scripts/audit/test_price_history.py
           node --check scripts/regression/final-matrix.cjs
+          node --check scripts/regression/catalogue-ui-contract.cjs
           node --check scripts/regression/production-browser-smoke.cjs
           node --check scripts/regression/account-orders-contract.cjs
           node --check scripts/regression/hsn-ecommerce-contract.cjs
@@ -262,6 +263,11 @@ jobs:
         env:
           REGRESSION_BASE_URL: http://127.0.0.1:4173
         run: node scripts/regression/final-matrix.cjs
+
+      - name: Run general catalogue UI contract
+        env:
+          REGRESSION_BASE_URL: http://127.0.0.1:4173
+        run: node scripts/regression/catalogue-ui-contract.cjs
 
       - name: Upload browser regression results
         if: always()
