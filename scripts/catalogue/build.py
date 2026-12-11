@@ -76,6 +76,69 @@ def valid_product_image(path: pathlib.Path) -> bool:
                     return False
         return True
     return False
+
+def select_product_gallery_filenames(
+    current_gallery,
+    image,
+    primary_image,
+    files_by_name: dict[str, pathlib.Path],
+    ordered_files: list[pathlib.Path],
+) -> list[str]:
+    """Select a product's gallery without mixing curated views with stale legacy images.
+
+    A valid, explicit gallery is authoritative. Hash-identical entries are
+    removed, but unrelated legacy primary images are not appended to fill the
+    four-view limit. Legacy image metadata is used only when no valid curated
+    gallery remains.
+    """
+    preferred_names: list[str] = []
+    if isinstance(current_gallery, list):
+        for entry in current_gallery:
+            if isinstance(entry, dict):
+                raw_name = str(entry.get("filename") or entry.get("file") or entry.get("name") or "").strip()
+            else:
+                raw_name = str(entry or "").strip()
+            if raw_name:
+                filename = pathlib.Path(raw_name).name
+                if filename not in preferred_names:
+                    preferred_names.append(filename)
+
+    # A stale or incomplete gallery cannot be treated as a complete curated set.
+    if preferred_names and any(name not in files_by_name for name in preferred_names):
+        preferred_names = []
+
+    if preferred_names:
+        candidate_names = preferred_names
+    else:
+        # Use old primary-image fields only as a fallback for records without a
+        # valid, explicit gallery. Never mix these with a curated gallery.
+        legacy_names: list[str] = []
+        for raw_value in (image, primary_image):
+            value = str(raw_value or "").strip()
+            if value:
+                filename = pathlib.Path(value).name
+                if filename not in legacy_names:
+                    legacy_names.append(filename)
+        candidate_names = legacy_names + [path.name for path in ordered_files]
+
+    selected_names: list[str] = []
+    fingerprints: set[str] = set()
+    for name in candidate_names:
+        path = files_by_name.get(name)
+        if path is None:
+            continue
+        try:
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        except OSError:
+            continue
+        if digest in fingerprints:
+            continue
+        fingerprints.add(digest)
+        selected_names.append(name)
+        if len(selected_names) == 4:
+            break
+    return selected_names
+
 # URL normalization keeps generated catalogue routes canonical.
 # Product title lengths are capped in visible characters; HTML entities are
 # decoded by the SEO validation check before it measures the title length.
@@ -1669,53 +1732,18 @@ def reconcile_catalogue_projections():
                 ):
                     files_by_name[candidate.name] = candidate
 
-        current_gallery = product.get("gallery")
-        preferred_names = []
-        if isinstance(current_gallery, list):
-            for entry in current_gallery:
-                if isinstance(entry, dict):
-                    raw_name = text(entry.get("filename") or entry.get("file") or entry.get("name"))
-                else:
-                    raw_name = text(entry)
-                if raw_name:
-                    preferred_names.append(pathlib.Path(raw_name).name)
-
-        # If the persisted gallery references a file that no longer exists, its
-        # order is stale (for example, duplicate-content images were compacted).
-        # Fall back to the current folder's sorted, valid files instead of keeping
-        # gaps such as 1.webp, 2.webp, 4.webp in the generated gallery.
-        if any(name not in files_by_name for name in preferred_names):
-            preferred_names = []
-
-        for field in ("image", "primary_image"):
-            raw_name = text(product.get(field))
-            if raw_name:
-                preferred_names.append(pathlib.Path(raw_name).name)
-
         if len(files_by_name) > 1:
             ordered_files = sorted(files_by_name.values(), key=image_sort_key)
         else:
             ordered_files = list(files_by_name.values())
 
-        ordered_names = []
-        for name in preferred_names + [path.name for path in ordered_files]:
-            if name in files_by_name and name not in ordered_names:
-                ordered_names.append(name)
-
-        selected_names = []
-        fingerprints = set()
-        for name in ordered_names:
-            path = files_by_name[name]
-            try:
-                digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            except OSError:
-                continue
-            if digest in fingerprints:
-                continue
-            fingerprints.add(digest)
-            selected_names.append(name)
-            if len(selected_names) == 4:
-                break
+        selected_names = select_product_gallery_filenames(
+            current_gallery=product.get("gallery"),
+            image=product.get("image"),
+            primary_image=product.get("primary_image"),
+            files_by_name=files_by_name,
+            ordered_files=ordered_files,
+        )
 
         was_active = product.get("active") is not False
         old_values = (
