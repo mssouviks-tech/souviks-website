@@ -195,6 +195,52 @@ jobs:
               if len(preload) != 1:
                   sys.exit(1)
 
+          # The root URL is generated from /en/. Wait for its HTML sync too;
+          # hero assets alone can be current while root product-card markup is stale.
+          try:
+              root_html = show("index.html").decode("utf-8")
+          except (subprocess.CalledProcessError, UnicodeDecodeError):
+              sys.exit(1)
+
+          track_open = re.search(
+              r'''<div\\b(?=[^>]*\\bclass=["'][^"']*\\bhome-product-track\\b[^"']*["'])[^>]*>''',
+              root_html,
+              flags=re.I,
+          )
+          if not track_open:
+              sys.exit(1)
+
+          tail = root_html[track_open.end():]
+          depth = 1
+          track_end = None
+          for div_match in re.finditer(r'''</?div\\b[^>]*>''', tail, flags=re.I):
+              token = div_match.group(0)
+              if token.startswith("</"):
+                  depth -= 1
+                  if depth == 0:
+                      track_end = div_match.start()
+                      break
+              elif not token.rstrip().endswith("/>"):
+                  depth += 1
+          if track_end is None:
+              sys.exit(1)
+
+          product_image_tags = re.findall(
+              r'''<img\\b(?=[^>]*\\bclass=["'][^"']*\\bproduct-image-file\\b[^"']*["'])[^>]*>''',
+              tail[:track_end],
+              flags=re.I | re.S,
+          )
+          if not product_image_tags:
+              sys.exit(1)
+
+          for tag in product_image_tags:
+              loading = re.search(r'''\\bloading=["']([^"']+)["']''', tag, flags=re.I)
+              priority = re.search(r'''\\bfetchpriority=["']([^"']+)["']''', tag, flags=re.I)
+              if not loading or loading.group(1).lower() != "lazy":
+                  sys.exit(1)
+              if priority and priority.group(1).lower() == "high":
+                  sys.exit(1)
+
           for language in ("en", "hi", "bn"):
               path = f"{language}/products.html"
               try:
@@ -217,7 +263,7 @@ jobs:
               exit 0
             fi
 
-            echo "Generated LCP assets, compact browse data or compiled Supabase/GA4 cart runtimes are not committed yet (attempt ${attempt}/540); waiting for the catalogue release gate."
+            echo "Generated LCP assets, synchronized root homepage, compact browse data or compiled Supabase/GA4 cart runtimes are not committed yet (attempt ${attempt}/540); waiting for the catalogue release gate."
             sleep 10
           done
 
