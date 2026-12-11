@@ -1546,7 +1546,7 @@ def validate_robots_and_sitemap_index(errors: list[str]) -> None:
 def validate_sitemaps(records_by_kind, errors: list[str]) -> None:
     static_names = {
         "index", "products", "brands", "categories", "vehicles",
-        "about", "business-buyers", "contact", "privacy-policy", "terms", "refund", "shipping",
+        "about", "business-buyers", "global-sourcing", "contact", "privacy-policy", "terms", "refund", "shipping",
     }
     expected = {
         "pages.xml": {

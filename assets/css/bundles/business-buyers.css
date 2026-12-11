@@ -30,3 +30,19 @@
 .site-page .business-buyer-actions .btn{min-height:44px}
 @media(max-width:1024px){.site-page .business-buyer-grid,.site-page .business-help-grid,.site-page .business-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.site-page .business-cta-panel{align-items:flex-start;flex-direction:column}.site-page .business-cta-panel .business-buyer-actions{justify-content:flex-start}}
 @media(max-width:640px){.site-page .business-buyer-grid,.site-page .business-help-grid,.site-page .business-steps,.site-page .business-checklist{grid-template-columns:minmax(0,1fr)}.site-page .business-buyer-card,.site-page .business-help-card,.site-page .business-step{padding:18px}.site-page .business-checklist-panel,.site-page .business-terms-panel,.site-page .business-cta-panel{padding:20px}.site-page .business-buyer-actions .btn{width:100%;justify-content:center}}
+
+
+.business-offering-tabs-wrap{padding:12px 0 0;background:var(--bg-body,#f8f8f8)}
+.business-offering-tabs{display:flex;gap:6px;align-items:flex-end;border-bottom:1px solid var(--border-color,#e5e7eb)}
+.business-offering-tab{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;color:var(--text-secondary,#5b6472);font-size:.92rem;font-weight:750;text-decoration:none;transition:color .18s ease,background .18s ease}
+.business-offering-tab:hover{color:var(--color-primary,#d62828);background:var(--bg-card,#fff)}
+.business-offering-tab.is-active{position:relative;top:1px;border-color:var(--border-color,#e5e7eb);border-bottom:1px solid var(--bg-card,#fff);background:var(--bg-card,#fff);color:var(--color-primary,#d62828)}
+@media(max-width:640px){.business-offering-tabs{gap:2px}.business-offering-tab{flex:1;justify-content:center;padding:9px 10px;font-size:.84rem;text-align:center}}
+
+
+/* Centre the Domestic Supply / Global Sourcing tabs on the business landing page. */
+.business-offering-tabs-wrap{padding:14px 0 8px}
+.business-offering-tabs{display:flex;justify-content:center;align-items:center;gap:10px;border:0}
+.business-offering-tab{min-height:42px;border:1px solid var(--border-color,#e5e7eb);border-radius:9px;padding:9px 20px}
+.business-offering-tab.is-active{top:0;border:1px solid var(--color-primary,#d62828);background:var(--color-primary,#d62828);color:#fff}
+@media(max-width:760px){.business-offering-tabs-wrap{padding:10px 0 5px}.business-offering-tab{flex:0 1 auto;min-width:0;padding:9px 15px;font-size:.84rem}}

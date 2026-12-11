@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><defs>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dce3e8"/><stop offset=".48" stop-color="#8b9aa5"/><stop offset="1" stop-color="#52616d"/></linearGradient>
+  <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#586773"/><stop offset="1" stop-color="#1e2d38"/></linearGradient>
+  <linearGradient id="rubber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48545c"/><stop offset="1" stop-color="#151d23"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffae55"/><stop offset="1" stop-color="#e66d20"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="512" height="512" rx="28" fill="#f6f8f9"/>
+<ellipse cx="256" cy="424" rx="170" ry="20" fill="#172b3a" opacity=".12" filter="url(#shadow)"/>
+
+    <g transform="translate(256 256)">
+      <ellipse cy="-8" rx="136" ry="111" fill="url(#steel)" stroke="#435660" stroke-width="10"/>
+      <ellipse cy="-8" rx="106" ry="83" fill="url(#rubber)" stroke="#1d2c35" stroke-width="9"/>
+      <ellipse cy="-8" rx="62" ry="48" fill="#c4ced4" stroke="#62727d" stroke-width="10"/>
+      <ellipse cy="-8" rx="31" ry="24" fill="#263843" stroke="#e1e6ea" stroke-width="7"/>
+      <path d="M-129 50 q25 61 74 66 M129 50 q-25 61-74 66" fill="none" stroke="#e88a3e" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-168 -11 h-21 M168 -11 h21" stroke="#435660" stroke-width="12" stroke-linecap="round"/>
+      <path d="M-62 -8 h124" stroke="#84949e" stroke-width="5" opacity=".8"/>
+    </g></svg>

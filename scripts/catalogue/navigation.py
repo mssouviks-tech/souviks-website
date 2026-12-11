@@ -90,6 +90,7 @@ KNOWN_ROUTES = {
     "categories",
     "about",
     "business-buyers",
+    "global-sourcing",
     "contact",
 }
 
@@ -146,6 +147,8 @@ def render_navigation(lang: str, public_path: str) -> str:
 
     labels = LABELS[lang]
     active = _section_for_path(public_path)
+    if active == "global-sourcing":
+        active = "business-buyers"
     prefix = f"/{lang}"
     entries = []
 
