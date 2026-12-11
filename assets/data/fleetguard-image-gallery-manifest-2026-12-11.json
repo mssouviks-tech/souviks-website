@@ -3,8 +3,8 @@
   "source_document": "fleetguard.pdf",
   "scope": "New Fleetguard catalogue products not present in the current website catalogue; existing product galleries must never be overwritten. Excluded by user on 2026-12-11: Air Pre-Cleaner Assembly, Cooling System Cleaner, Fleetguard Engine Coolant Concentrate and RTV Gasket Maker. The two Fleetguard Engine Coolant Premix items remain in scope.",
   "total_new_product_count": 232,
-  "completed_four_view_galleries": 1,
-  "pending_four_view_galleries": 231,
+  "completed_four_view_galleries": 2,
+  "pending_four_view_galleries": 230,
   "records": [
     {
       "sku": "SVKS002760",
@@ -21,6 +21,23 @@
       ],
       "image_type": "AI-generated illustrative views based on the supplied Fleetguard catalogue image; not an official OEM photograph",
       "identity_rule": "The printed part number on the physical filter may differ from the Fleetguard catalogue lookup number. Match by physical construction and configuration; confirm against a physical sample before representing the image as an exact OEM photograph."
+    },
+    {
+      "sku": "SVKS002761",
+      "fleetguard_catalogue_part_number": "5001906",
+      "physical_filter_marking_seen_in_catalogue": "FS19664",
+      "configuration": "Fuel-water separator without automatic drain valve",
+      "source_physical_page": 8,
+      "gallery_path": "assets/images/products/SVKS002761/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated 615px source panels",
+      "image_type": "AI-generated illustrative views based on supplied Fleetguard catalogue reference; not official OEM photography",
+      "identity_rule": "Fleetguard catalogue number is the lookup key; the printed physical part number may differ. Match construction and configuration. Verify with an actual sample before representing as exact OEM photography."
     }
   ],
   "excluded_product_count": 37,
