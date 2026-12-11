@@ -135,6 +135,71 @@ def reconcile_catalogue_projections():
     
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
 
+    # Merge reviewed Fleetguard product additions before building the public
+    # product/search projections. The overlay is idempotent: once a product
+    # has been written to catalogue-index.json, later runs validate identity
+    # and leave the master record untouched.
+    fleetguard_additions_path = ROOT / "assets/data/fleetguard-product-additions-2026-12-11.json"
+    if fleetguard_additions_path.exists():
+        try:
+            additions_data = json.loads(fleetguard_additions_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise SystemExit(f"Invalid Fleetguard product additions file: {exc}")
+        additions = additions_data.get("records") if isinstance(additions_data, dict) else None
+        if (
+            not isinstance(additions_data, dict)
+            or additions_data.get("schema_version") != 1
+            or not isinstance(additions, list)
+            or len(additions) != additions_data.get("record_count")
+        ):
+            raise SystemExit("Fleetguard product additions schema or record count is invalid")
+        existing_by_id = {
+            str(product.get("id") or "").strip(): product
+            for product in catalogue
+            if isinstance(product, dict) and str(product.get("id") or "").strip()
+        }
+        existing_fleetguard_parts = {
+            str(product.get("part_number") or "").strip().casefold()
+            for product in catalogue
+            if isinstance(product, dict)
+            and str(product.get("brand_id") or "").strip().casefold() == "fleetguard"
+        }
+        seen_addition_ids = set()
+        for addition in additions:
+            if not isinstance(addition, dict):
+                raise SystemExit("Fleetguard product additions must be objects")
+            product_id = str(addition.get("id") or "").strip()
+            brand_id = str(addition.get("brand_id") or "").strip().casefold()
+            part = str(addition.get("part_number") or "").strip()
+            slug = str(addition.get("slug") or "").strip()
+            name = str(addition.get("product_name") or addition.get("name") or "").strip()
+            if (
+                not product_id or not part or not slug or not name
+                or brand_id != "fleetguard"
+                or addition.get("active") is False
+                or not addition.get("image_folder")
+                or not addition.get("gallery")
+            ):
+                raise SystemExit(f"Fleetguard product addition is missing required catalogue identity: {product_id!r}")
+            if product_id in seen_addition_ids:
+                raise SystemExit(f"Duplicate Fleetguard product addition id: {product_id}")
+            seen_addition_ids.add(product_id)
+            current = existing_by_id.get(product_id)
+            if current:
+                if (
+                    str(current.get("brand_id") or "").strip().casefold() != "fleetguard"
+                    or str(current.get("part_number") or "").strip() != part
+                ):
+                    raise SystemExit(f"Fleetguard product addition identity conflicts with catalogue: {product_id}")
+                continue
+            if part.casefold() in existing_fleetguard_parts:
+                raise SystemExit(f"Fleetguard product addition duplicates a catalogue part number: {part}")
+            if any(str(product.get("slug") or "").strip() == slug for product in catalogue if isinstance(product, dict)):
+                raise SystemExit(f"Fleetguard product addition duplicates a catalogue slug: {slug}")
+            catalogue.append(addition)
+            existing_by_id[product_id] = addition
+            existing_fleetguard_parts.add(part.casefold())
+
     # Apply source-listed Fleetguard OEM references as an auditable overlay.
     fleetguard_text = lambda value: str(value or "").strip()
     fleetguard_oem_override_path = ROOT / "assets/data/fleetguard-oem-overrides-2026-12-10.json"

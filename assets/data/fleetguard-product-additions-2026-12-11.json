@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "record_count": 1,
+  "source_document": "fleetguard.pdf",
+  "source_date": "2026-12-11",
+  "purpose": "New Fleetguard catalogue products absent from the existing catalogue-index.json; merged by scripts/catalogue/build.py before product/search/page projection generation.",
+  "records": [
+    {
+      "id": "SVKS002769",
+      "slug": "fleetguard-5005190-air-filter-set-tata-407-old-af4058-af1842",
+      "part_number": "5005190",
+      "manufacturer_part_number": "",
+      "manufacturer_part_numbers": [],
+      "alternate_part_numbers": [],
+      "oem_numbers": [
+        "252709130248",
+        "252709130249"
+      ],
+      "cross_references": [
+        "AF4058",
+        "AF1842"
+      ],
+      "mrp": null,
+      "selling_price": null,
+      "discount_percent": null,
+      "product_name": "Air Filter Set for Tata 407 Old (AF4058 + AF1842)",
+      "name": "Air Filter Set for Tata 407 Old (AF4058 + AF1842)",
+      "partNumber": "5005190",
+      "brand_id": "fleetguard",
+      "brand_name": "Fleetguard",
+      "brand": "Fleetguard",
+      "category_id": "filters",
+      "category_name": "Filters",
+      "category": "filters",
+      "subcategory_id": "air-filter",
+      "subcategory_name": "Air Filter",
+      "subcategory": "air-filter",
+      "image": "1.webp",
+      "primary_image": "1.webp",
+      "image_url": "/assets/images/products/SVKS002769/1.webp",
+      "vehicles": [
+        "Tata 407"
+      ],
+      "featured": false,
+      "active": true,
+      "catalogue_updated_at": "2026-12-11",
+      "description": "Fleetguard air-filter set for the Tata 407 Old Model, comprising the AF4058 primary element and AF1842 safety element. Price and availability are on request. Confirm the air-cleaner housing and old-model variant before ordering.",
+      "image_folder": "SVKS002769",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "applications": [
+        "Air intake filtration system",
+        "Set-level catalogue application: Tata 407 Old Model",
+        "Primary element: AF4058",
+        "Safety/secondary element: AF1842"
+      ],
+      "updated_at": "2026-12-11"
+    }
+  ]
+}
