@@ -11,6 +11,8 @@ const css = read("assets/css/bundles/global-sourcing.css");
 const headers = read("_headers");
 const config = read("supabase/config.toml");
 const workflow = read(".github/workflows/catalogue-pr-release-gate.yml");
+const catalogueClient = read("assets/js/bundles/global-sourcing-catalogue.js");
+const catalogueCss = read("assets/css/bundles/global-sourcing-catalogue.css");
 
 for (const language of ["en", "hi", "bn"]) {
   const html = read(language + "/global-sourcing.html");
@@ -28,20 +30,24 @@ for (const language of ["en", "hi", "bn"]) {
   assert.match(html, /global-sourcing-cost-grid/, language + " landed-cost section missing");
   assert.match(html, /global-sourcing-assurance-grid/, language + " sourcing assurance section missing");
   assert.match(html, /id="reference-range"/, language + " curated sourcing reference range missing");
-  assert.match(html, /global-sourcing-reference-grid/, language + " product reference grid missing");
-  assert.equal((html.match(/data-sourcing-reference=/g) || []).length, 9, language + " expected 9 reference enquiry actions");
-  assert.ok(html.includes("/assets/images/global-sourcing/reference/air-compressor.webp"), language + " air compressor reference image missing");
-  assert.ok(html.includes("/assets/images/global-sourcing/reference/turbocharger.webp"), language + " turbocharger reference image missing");
-  assert.ok(html.includes("/assets/images/global-sourcing/reference/cylinder-head.webp"), language + " cylinder head reference image missing");
-  assert.ok(html.includes("/assets/images/global-sourcing/reference/connecting-rod.webp"), language + " connecting rod reference image missing");
-  assert.ok(html.includes("/assets/images/global-sourcing/reference/fuel-pump.webp"), language + " fuel pump reference image missing");
-  assert.ok(html.includes("/assets/images/global-sourcing/reference/oil-cooler.webp"), language + " oil cooler reference image missing");
+  assert.match(html, /data-sourcing-browser/, language + " interactive sourcing browser missing");
+  assert.match(html, /data-family-list/, language + " product-family selector missing");
+  assert.match(html, /data-product-list/, language + " middle product list missing");
+  assert.match(html, /data-product-detail/, language + " in-page product detail panel missing");
+  assert.match(html, /data-product-search/, language + " product search control missing");
 
-  assert.match(html, /<dt>HS Code<\/dt><dd>8414100090<\/dd>/, language + " customs-clearing HS code missing");
-  assert.doesNotMatch(html, /To be confirmed before import|आयात से पहले पुष्टि की जाएगी|আমদানির আগে নিশ্চিত করা হবে/, language + " stale provisional HS-code copy remains");
+  // The compressor tariff is an explicitly provisional candidate, not a final HSN declaration.
+  assert.match(html, /84148019\*/, language + " provisional compressor tariff candidate missing");
+  assert.doesNotMatch(html, /8414100090/, language + " superseded vacuum-pump tariff code remains");
+  assert.doesNotMatch(html, /To be confirmed before import|आयात से पहले पुष्टि की जाएगी|আমদানির আগে নিশ্চিত করা হবে/, language + " stale provisional tariff copy remains");
   assert.match(html, /src="\/assets\/logo\/souviks-logo\.webp/, language + " approved Souviks logo missing");
   assert.match(html, /src="\/assets\/logo\/souviks-logo-white\.webp/, language + " approved Souviks logo missing from mobile/footer");
-  assert.match(html, /cummins-4972994-import-milestone\.webp/, language + " approved product collage missing");
+  assert.match(html, /cummins-double-cylinder-air-compressor-milestone\.webp/, language + " first-import milestone image missing");
+
+  assert.match(html, /global-sourcing-catalogue\.css\?v=20261210/, language + " interactive catalogue stylesheet missing");
+  const formScriptPosition = html.indexOf('src="/assets/js/bundles/global-sourcing.js');
+  const catalogueScriptPosition = html.indexOf('src="/assets/js/bundles/global-sourcing-catalogue.js');
+  assert.ok(formScriptPosition >= 0 && catalogueScriptPosition > formScriptPosition, language + " catalogue browser must load after the enquiry/upload client");
 
   assert.match(html, /tus-js-client@4\.3\.1\/dist\/tus\.min\.js/, language + " pinned TUS browser client missing");
   assert.ok(
@@ -105,7 +111,22 @@ assert.ok(client.includes('csv: "text/csv"'));
 assert.ok(client.includes('xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"'));
 assert.match(client, /globalSourcingSuccess/);
 assert.match(client, /sourceVehicleMake/);
-assert.match(client, /data-sourcing-reference/);
-assert.match(client, /productField\.value = existing/);
 
-console.log("Global Sourcing contract passed: multilingual content, private document/media uploads, fitment and confirmation.");
+// Keep the contract aligned with the current three-panel product-family browser.
+// The old nine-card reference grid was replaced; product data and image mappings now live in this client.
+assert.match(catalogueClient, /const families = \[/);
+assert.match(catalogueClient, /const products = \[/);
+assert.match(catalogueClient, /\[data-sourcing-browser\]/);
+assert.match(catalogueClient, /\[data-family-list\]/);
+assert.match(catalogueClient, /\[data-product-list\]/);
+assert.match(catalogueClient, /\[data-product-search\]/);
+assert.match(catalogueClient, /\[data-product-detail\]/);
+assert.match(catalogueClient, /function addToEnquiry\(/);
+assert.match(catalogueClient, /function requestUnlistedPart\(/);
+assert.match(catalogueClient, /productField\.value = existing \? existing \+ "\\n" \+ line : line/);
+assert.match(catalogueClient, /image: "\/assets\/images\/global-sourcing\/products\//);
+assert.match(catalogueCss, /\.global-sourcing-browser/);
+assert.match(catalogueCss, /\.global-sourcing-catalogue__family/);
+assert.match(catalogueCss, /\.global-sourcing-catalogue__product/);
+
+console.log("Global Sourcing contract passed: multilingual browser, OEM enquiry-prefill, private document/media uploads, fitment and confirmation.");
