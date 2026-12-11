@@ -1,10 +1,10 @@
 {
   "generated_on": "2026-12-11",
   "source_document": "fleetguard.pdf",
-  "scope": "New Fleetguard catalogue products not present in the current website catalogue; existing product galleries must never be overwritten.",
-  "total_new_product_count": 269,
+  "scope": "New Fleetguard catalogue products not present in the current website catalogue; existing product galleries must never be overwritten. Excluded by user on 2026-12-11: Air Pre-Cleaner Assembly, Cooling System Cleaner, Fleetguard Engine Coolant Concentrate and RTV Gasket Maker. The two Fleetguard Engine Coolant Premix items remain in scope.",
+  "total_new_product_count": 232,
   "completed_four_view_galleries": 1,
-  "pending_four_view_galleries": 268,
+  "pending_four_view_galleries": 231,
   "records": [
     {
       "sku": "SVKS002760",
@@ -22,5 +22,13 @@
       "image_type": "AI-generated illustrative views based on the supplied Fleetguard catalogue image; not an official OEM photograph",
       "identity_rule": "The printed part number on the physical filter may differ from the Fleetguard catalogue lookup number. Match by physical construction and configuration; confirm against a physical sample before representing the image as an exact OEM photograph."
     }
-  ]
+  ],
+  "excluded_product_count": 37,
+  "excluded_product_families": {
+    "Air Pre-Cleaner Assembly": 17,
+    "Cooling System Cleaner": 8,
+    "Fleetguard Engine Coolant Concentrate": 7,
+    "RTV Gasket Maker": 5
+  },
+  "excluded_sku_ledger": "docs/fleetguard-excluded-products-2026-12-11.csv"
 }

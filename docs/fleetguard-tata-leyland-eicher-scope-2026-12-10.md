@@ -25,6 +25,16 @@
 
 - The printed cross-reference `5403508` beside FF5551 is retained as an unassigned catalogue cross-reference, not loaded as a Tata OEM: it is not a 12-digit Tata reference.
 
+## Additional product-family exclusions — 11 December 2026
+
+The user requested removal of these product families from the new-product candidate/image work queue:
+- Air Pre-Cleaner Assembly — 17 catalogue entries.
+- Cooling System Cleaner — 8 catalogue entries.
+- Fleetguard Engine Coolant Concentrate — 7 catalogue entries.
+- RTV Gasket Maker — 5 catalogue entries. The request said “RTC”; the source catalogue wording is “RTV”.
+
+Total excluded: 37 of the 269 initial candidate entries. The image work register now contains 232 candidates. The two separately named Fleetguard Engine Coolant Premix entries remain included because the instruction specified Concentrate. Existing assigned SKU numbers are retained; gaps are not renumbered. Excluded source rows are preserved in `fleetguard-excluded-products-2026-12-11.csv`.
+
 ## Remaining work before merge
 1. Extract all eligible Tata, Ashok Leyland and Eicher rows from the source PDF, excluding the requested product families.
 2. Deduplicate common Fleetguard P/Ns and retain all verified maker-specific OEM references.
