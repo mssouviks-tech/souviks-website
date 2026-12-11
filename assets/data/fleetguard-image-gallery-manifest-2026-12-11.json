@@ -3,8 +3,8 @@
   "source_document": "fleetguard.pdf",
   "scope": "New Fleetguard catalogue products not present in the current website catalogue; existing product galleries must never be overwritten. Excluded by user on 2026-12-11: Air Pre-Cleaner Assembly, Cooling System Cleaner, Fleetguard Engine Coolant Concentrate and RTV Gasket Maker. The two Fleetguard Engine Coolant Premix items remain in scope.",
   "total_new_product_count": 232,
-  "completed_four_view_galleries": 10,
-  "pending_four_view_galleries": 222,
+  "completed_four_view_galleries": 11,
+  "pending_four_view_galleries": 221,
   "records": [
     {
       "sku": "SVKS002760",
@@ -188,6 +188,62 @@
       "image_dimensions": "611x611 WebP each; cropped from native 2x2 generated panels, no upscaling",
       "image_type": "AI-generated illustrative views of the two-filter kit based on catalogue and component references; not official Fleetguard photography",
       "identity_rule": "Kit contents are FS19644 + LF16060. Keep distinct from 5005043, which uses LF9028."
+    },
+    {
+      "sku": "SVKS002769",
+      "fleetguard_catalogue_part_number": "5005190",
+      "product_name": "Air Filter Set for 407 Old",
+      "product_family": "air-filter",
+      "set_contents": [
+        {
+          "part_number": "AF4058",
+          "role": "Primary / outer element",
+          "catalogue_cross_reference": "252709130248",
+          "catalogue_application": "407, 709, 1109 (Old Model)",
+          "construction": "Large cylindrical pleated-media element with a diamond-pattern metal mesh outer jacket and metal end rings",
+          "dimensions_reference": {
+            "length_mm": 349.3,
+            "outer_diameter_mm": 164.3,
+            "inner_diameter_mm": 92.1,
+            "source": "EXCO AF4058 cross-reference listing AX20836; external cross-reference data, not a Fleetguard-published dimensional sheet"
+          }
+        },
+        {
+          "part_number": "AF1842",
+          "role": "Safety / secondary inner element",
+          "catalogue_cross_reference": "252709130249",
+          "catalogue_application": "407, 709, 1109 (Old Model)",
+          "construction": "Narrower axial-seal secondary element with smooth white outer media surface, black end caps and internal support visible at the open end",
+          "dimensions_reference": {
+            "height_mm": 344.5,
+            "outer_diameter_mm": 90,
+            "source": "Fleetguard official AF1842 product specification"
+          }
+        }
+      ],
+      "catalogue_set_description": "AF Set for 407 Old",
+      "application": "Set is labelled for 407 Old in the catalogue. Its individual components are separately listed for 407, 709 and 1109 (Old Model); broader set fitment should be verified before publication.",
+      "source_physical_pages": [
+        21,
+        25
+      ],
+      "source_catalogue_identification": "PDF page 21 lists P No. 5005190 — AF Set for 407 Old — AF4058 + AF1842; PDF page 25 lists both component elements and their respective cross references.",
+      "gallery_path": "assets/images/products/SVKS002769/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated 626px native panel crops without upscaling",
+      "view_plan": {
+        "1.webp": "Upright primary and safety elements side by side",
+        "2.webp": "Angled perspective showing axial opening geometry on both elements",
+        "3.webp": "Lower three-quarter perspective with open ends facing camera",
+        "4.webp": "Upright close view of both inlet openings and relative diameter"
+      },
+      "image_type": "AI-generated illustrative product views based on Fleetguard catalogue description and component reference imagery; not official Fleetguard photography",
+      "identity_rule": "The AF4058 primary must remain substantially wider than AF1842 and retain the diamond-pattern metal mesh outer jacket. AF1842 is the narrower smooth-sided safety element with black end caps. Do not depict spin-on filters, threaded mounting plates or unrelated engine-filter canisters. The catalogue gives no set-level cross-reference for 5005190; preserve only component cross references."
     }
   ],
   "excluded_product_count": 37,
