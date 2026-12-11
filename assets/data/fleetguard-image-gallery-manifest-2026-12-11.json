@@ -3,8 +3,8 @@
   "source_document": "fleetguard.pdf",
   "scope": "New Fleetguard catalogue products not present in the current website catalogue; existing product galleries must never be overwritten. Excluded by user on 2026-12-11: Air Pre-Cleaner Assembly, Cooling System Cleaner, Fleetguard Engine Coolant Concentrate and RTV Gasket Maker. The two Fleetguard Engine Coolant Premix items remain in scope.",
   "total_new_product_count": 232,
-  "completed_four_view_galleries": 8,
-  "pending_four_view_galleries": 224,
+  "completed_four_view_galleries": 10,
+  "pending_four_view_galleries": 222,
   "records": [
     {
       "sku": "SVKS002760",
@@ -144,6 +144,50 @@
       "image_dimensions": "320x320 WebP each; downscaled from generated native panels without upscaling",
       "image_type": "AI-generated illustrative views based on the user-supplied kit reference; not official OEM photography",
       "identity_rule": "The kit contains two elements: FS19657 and LF9028. The first two gallery images show the complete pair; the remaining images are component-detail views of those same kit contents."
+    },
+    {
+      "sku": "SVKS002767",
+      "fleetguard_catalogue_part_number": "5005043",
+      "physical_product_description": "Two-element service kit for the BS III application; FS19644 fuel/water separator with drain assembly plus LF9028 lube filter, based on the Fleetguard catalogue illustration",
+      "application": "Catalogue conflict: PDF page 5 says 697 BS III; PDF page 21 says 497 BS III. Same filter contents on both pages.",
+      "oem_cross_reference_candidates": [
+        "885418882516 (PDF page 5)",
+        "885418082516 (PDF page 21)"
+      ],
+      "source_physical_pages": [
+        5,
+        21
+      ],
+      "gallery_path": "assets/images/products/SVKS002767/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "611x611 WebP each; cropped from native 2x2 generated panels, no upscaling",
+      "image_type": "AI-generated illustrative views of the two-filter kit based on catalogue and component references; not official Fleetguard photography",
+      "identity_rule": "Kit contents are FS19644 + LF9028. Preserve the source discrepancy (697 versus 497 and two different cross-reference numbers) for later product-data reconciliation; do not silently select one."
+    },
+    {
+      "sku": "SVKS002768",
+      "fleetguard_catalogue_part_number": "5005044",
+      "physical_product_description": "Two-element 697 BS II filter service kit; FS19644 fuel/water separator with drain assembly plus LF16060 lube filter, based on the Fleetguard catalogue illustration",
+      "application": "697 Kit — FS/LF for BS II",
+      "oem_cross_reference": "885418092516",
+      "source_physical_pages": [
+        5
+      ],
+      "gallery_path": "assets/images/products/SVKS002768/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "611x611 WebP each; cropped from native 2x2 generated panels, no upscaling",
+      "image_type": "AI-generated illustrative views of the two-filter kit based on catalogue and component references; not official Fleetguard photography",
+      "identity_rule": "Kit contents are FS19644 + LF16060. Keep distinct from 5005043, which uses LF9028."
     }
   ],
   "excluded_product_count": 37,
