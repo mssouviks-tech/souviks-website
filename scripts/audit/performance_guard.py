@@ -462,6 +462,69 @@ def check_listing_hydration_waits_for_lcp(errors: list[str]) -> None:
 
 
 
+def check_homepage_featured_image_loading(errors: list[str]) -> None:
+    """Keep below-hero featured product images lazy on every homepage."""
+    pages = (
+        ("root", ROOT / "index.html"),
+        ("en", ROOT / "en" / "index.html"),
+        ("hi", ROOT / "hi" / "index.html"),
+        ("bn", ROOT / "bn" / "index.html"),
+    )
+    track_open_re = re.compile(
+        r'''<div\b(?=[^>]*\bclass=["'][^"']*\bhome-product-track\b[^"']*["'])[^>]*>''',
+        flags=re.I,
+    )
+    div_re = re.compile(r'''</?div\b[^>]*>''', flags=re.I)
+    image_re = re.compile(
+        r'''<img\b(?=[^>]*\bclass=["'][^"']*\bproduct-image-file\b[^"']*["'])[^>]*>''',
+        flags=re.I | re.S,
+    )
+
+    for label, path in pages:
+        if not path.is_file():
+            fail(f"missing {label} homepage for featured-image priority contract", errors)
+            continue
+        raw = path.read_text(encoding="utf-8", errors="ignore")
+        opening = track_open_re.search(raw)
+        if not opening:
+            fail(f"{path.relative_to(ROOT)}: missing .home-product-track", errors)
+            continue
+
+        depth = 1
+        track_end = None
+        for match in div_re.finditer(raw, opening.end()):
+            token = match.group(0)
+            if token.startswith("</"):
+                depth -= 1
+                if depth == 0:
+                    track_end = match.start()
+                    break
+            elif not token.rstrip().endswith("/>"):
+                depth += 1
+        if track_end is None:
+            fail(f"{path.relative_to(ROOT)}: unclosed .home-product-track", errors)
+            continue
+
+        image_tags = image_re.findall(raw[opening.end():track_end])
+        if not image_tags:
+            fail(f"{path.relative_to(ROOT)}: no featured product images found", errors)
+            continue
+
+        for index, tag in enumerate(image_tags, start=1):
+            loading = re.search(r'''\bloading=["']([^"']+)["']''', tag, re.I)
+            priority = re.search(r'''\bfetchpriority=["']([^"']+)["']''', tag, re.I)
+            if not loading or loading.group(1).lower() != "lazy":
+                fail(
+                    f"{path.relative_to(ROOT)}: featured product image {index} must be lazy loaded",
+                    errors,
+                )
+            if priority and priority.group(1).lower() == "high":
+                fail(
+                    f"{path.relative_to(ROOT)}: featured product image {index} must not be high priority",
+                    errors,
+                )
+
+
 def check_listing_critical_image_loading(errors: list[str]) -> None:
     """Keep priority on the LCP hero and defer all product-card images."""
     for language in ("en", "hi", "bn"):
@@ -559,6 +622,7 @@ def main() -> int:
     check_responsive_mobile_hero_assets(errors)
     check_listing_hydration_waits_for_lcp(errors)
     check_listing_critical_image_loading(errors)
+    check_homepage_featured_image_loading(errors)
     check_mobile_listing_hero_assets(errors)
     if errors:
         for error in errors:
