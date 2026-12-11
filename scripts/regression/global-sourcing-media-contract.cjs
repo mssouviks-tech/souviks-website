@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
+const vm = require("node:vm");
 
 const read = path => readFileSync(path, "utf8");
 const edge = read("supabase/functions/global-sourcing-media/index.ts");
@@ -128,5 +129,70 @@ assert.match(catalogueClient, /image: "\/assets\/images\/global-sourcing\/produc
 assert.match(catalogueCss, /\.global-sourcing-browser/);
 assert.match(catalogueCss, /\.global-sourcing-catalogue__family/);
 assert.match(catalogueCss, /\.global-sourcing-catalogue__product/);
+
+// Execute the catalogue client against a minimal DOM. This catches runtime failures
+// that static selector/content assertions cannot detect (for example, an undeclared
+// identifier stopping the first render and leaving all three panels empty).
+function createMockElement() {
+  return {
+    children: [],
+    style: {},
+    attributes: {},
+    listeners: {},
+    value: "",
+    textContent: "",
+    setAttribute(name, value) { this.attributes[name] = String(value); },
+    addEventListener(name, callback) { this.listeners[name] = callback; },
+    appendChild(child) { this.children.push(child); return child; },
+    append(...children) { this.children.push(...children); },
+    replaceChildren(...children) { this.children = [...children]; },
+  };
+}
+
+for (const language of ["en", "bn", "hi"]) {
+  const familyList = createMockElement();
+  const familyTitle = createMockElement();
+  const familyCount = createMockElement();
+  const familyDescription = createMockElement();
+  const productList = createMockElement();
+  const productSearch = createMockElement();
+  const detailPanel = createMockElement();
+  const familyLabel = createMockElement();
+  const searchLabel = createMockElement();
+
+  const nodes = new Map([
+    ["[data-family-list]", familyList],
+    ["[data-active-family-title]", familyTitle],
+    ["[data-active-family-count]", familyCount],
+    ["[data-active-family-description]", familyDescription],
+    ["[data-product-list]", productList],
+    ["[data-product-search]", productSearch],
+    ["[data-product-detail]", detailPanel],
+    ["[data-catalogue-family-label]", familyLabel],
+    ["[data-catalogue-search-label]", searchLabel],
+  ]);
+  const root = { querySelector: selector => nodes.get(selector) || null };
+  const runtimeDocument = {
+    documentElement: { lang: language },
+    querySelector: selector => selector === "[data-sourcing-browser]" ? root : null,
+    querySelectorAll: () => [],
+    createElement: () => createMockElement(),
+    createTextNode: value => ({ nodeType: 3, textContent: String(value) }),
+    getElementById: () => null,
+  };
+  const runtimeWindow = { matchMedia: () => ({ matches: false }) };
+
+  vm.runInNewContext(catalogueClient, {
+    document: runtimeDocument,
+    window: runtimeWindow,
+    console,
+  }, { timeout: 1000 });
+
+  assert.equal(familyList.children.length, 8, language + " product-family buttons did not render");
+  assert.ok(productList.children.length > 0, language + " product records did not render");
+  assert.equal(detailPanel.children.length, 1, language + " initial product detail did not render");
+  assert.ok(familyTitle.textContent, language + " active family title is empty");
+  assert.ok(familyCount.textContent, language + " active family count is empty");
+}
 
 console.log("Global Sourcing contract passed: multilingual browser, OEM enquiry-prefill, private document/media uploads, fitment and confirmation.");
