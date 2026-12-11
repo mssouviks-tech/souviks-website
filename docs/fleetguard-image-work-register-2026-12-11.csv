@@ -4,9 +4,9 @@ SVKS002760,5000549,Fuel-Water Separator - Without Auto Drain Valve,fuel-water-se
 SVKS002761,5001906,Fuel-Water Separator - Without Auto Drain Valve,fuel-water-separator,8,completed
 SVKS002762,5003498,Engine Breather,engine-breather,10,completed
 SVKS002763,5003795,Air Filter Element - Primary,air-filter,25,completed
-SVKS002764,5003796,Air Filter Element - Safety,air-filter,25,pending
-SVKS002765,5005041,Filter Service Kit,filter-assembly,5,pending
-SVKS002766,5005042,Filter Service Kit,filter-assembly,5,pending
+SVKS002764,5003796,Air Filter Element - Safety,air-filter,25,completed
+SVKS002765,5005041,Filter Service Kit,filter-assembly,5,completed
+SVKS002766,5005042,Filter Service Kit,filter-assembly,5,completed
 SVKS002767,5005043,Filter Service Kit,filter-assembly,5;21,pending
 SVKS002768,5005044,Filter Service Kit,filter-assembly,5,pending
 SVKS002769,5005190,Air Filter Set,air-filter,21;25,pending

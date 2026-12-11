@@ -3,8 +3,8 @@
   "source_document": "fleetguard.pdf",
   "scope": "New Fleetguard catalogue products not present in the current website catalogue; existing product galleries must never be overwritten. Excluded by user on 2026-12-11: Air Pre-Cleaner Assembly, Cooling System Cleaner, Fleetguard Engine Coolant Concentrate and RTV Gasket Maker. The two Fleetguard Engine Coolant Premix items remain in scope.",
   "total_new_product_count": 232,
-  "completed_four_view_galleries": 5,
-  "pending_four_view_galleries": 227,
+  "completed_four_view_galleries": 8,
+  "pending_four_view_galleries": 224,
   "records": [
     {
       "sku": "SVKS002760",
@@ -90,6 +90,60 @@
       "image_dimensions": "320x320 WebP each; downscaled from generated native panels without upscaling",
       "image_type": "AI-generated illustrative views based on the user-supplied product reference; not official OEM photography",
       "identity_rule": "Fleetguard catalogue number 5003795 is the lookup key. This gallery illustrates the construction visible in the supplied reference image; confirm exact dimensions, end-cap details and fitment against the actual product before representing the images as exact OEM photography."
+    },
+    {
+      "sku": "SVKS002764",
+      "fleetguard_catalogue_part_number": "5003796",
+      "physical_product_description": "E2 Plus safety air-filter element; smooth white cylindrical filter body with black top and bottom end caps, based on user-supplied reference image",
+      "oem_cross_reference": "ID303249",
+      "application": "Eicher E2 Plus — Safety",
+      "source_physical_page": 25,
+      "gallery_path": "assets/images/products/SVKS002764/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated native panels without upscaling",
+      "image_type": "AI-generated illustrative views based on the user-supplied product reference; not official OEM photography",
+      "identity_rule": "Fleetguard catalogue number 5003796 is the lookup key; Eicher cross-reference ID303249 is listed in the catalogue. Confirm the end-cap and element specification against the actual sample before treating this as exact OEM photography."
+    },
+    {
+      "sku": "SVKS002765",
+      "fleetguard_catalogue_part_number": "5005041",
+      "physical_product_description": "TC service kit — set of three filter elements for BS III; kit contents FF5052 + FS1275 + LF9028, based on user-supplied kit reference image",
+      "oem_cross_reference": "885418062516",
+      "application": "TC Kit — Set of 3 for BS III",
+      "source_physical_page": 5,
+      "gallery_path": "assets/images/products/SVKS002765/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated native panels without upscaling",
+      "image_type": "AI-generated illustrative views based on the user-supplied kit reference; not official OEM photography",
+      "identity_rule": "The kit contains three elements: FF5052, FS1275 and LF9028. The first two gallery images show the full kit; the remaining images are component-detail views of the same kit, not additional kit contents."
+    },
+    {
+      "sku": "SVKS002766",
+      "fleetguard_catalogue_part_number": "5005042",
+      "physical_product_description": "Filter service kit — set of two filter elements for BS III; kit contents FS19657 + LF9028, based on user-supplied kit reference image",
+      "oem_cross_reference": "885418072516",
+      "application": "Kit — Set of 2 for BS III",
+      "source_physical_page": 5,
+      "gallery_path": "assets/images/products/SVKS002766/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated native panels without upscaling",
+      "image_type": "AI-generated illustrative views based on the user-supplied kit reference; not official OEM photography",
+      "identity_rule": "The kit contains two elements: FS19657 and LF9028. The first two gallery images show the complete pair; the remaining images are component-detail views of those same kit contents."
     }
   ],
   "excluded_product_count": 37,
