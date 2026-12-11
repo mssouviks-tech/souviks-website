@@ -42,6 +42,26 @@ class ProductGalleryReconciliationTests(unittest.TestCase):
             self.assertEqual(["1.svg", "3.svg", "4.svg"], selected)
             self.assertFalse(any(name.endswith(".webp") for name in selected))
 
+    def test_curated_gallery_preserves_order_and_caps_at_four_views(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            paths = {}
+            for name in ("1.svg", "2.svg", "3.svg", "4.svg", "5.svg", "1.webp"):
+                path = folder / name
+                path.write_bytes(name.encode("utf-8"))
+                paths[name] = path
+
+            selected = select_product_gallery_filenames(
+                current_gallery=["3.svg", "1.svg", "5.svg", "2.svg", "4.svg"],
+                image="1.webp",
+                primary_image="1.webp",
+                files_by_name=paths,
+                ordered_files=list(paths.values()),
+            )
+
+            self.assertEqual(["3.svg", "1.svg", "5.svg", "2.svg"], selected)
+            self.assertNotIn("1.webp", selected)
+
     def test_missing_curated_gallery_falls_back_to_available_legacy_images(self):
         with tempfile.TemporaryDirectory() as temporary:
             folder = Path(temporary)
