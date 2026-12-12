@@ -74,6 +74,17 @@ Reference records in main:
 
 ## 3. Hreflang and multilingual copy
 
+### Repository evidence checked
+- Sampled English, Hindi and Bengali category pages contained reciprocal alternate links and an `x-default` fallback, but used language-only values `en`, `bn` and `hi`.
+- The PDF explicitly requests `en-IN`, `hi-IN`, `bn-IN` and `x-default`.
+- The draft therefore adds a deterministic synchronization step to normalize only the alternate language codes. The existing localized URLs and `x-default` destination are preserved.
+- The SEO contract now expects the India-targeted codes and verifies each alternate's target file and self-canonical.
+- Generator paths for newly generated brand pages accept both old and new codes until the synchronization pass executes.
+- Unit tests protect URL preservation, only-alternate scope, quote style, idempotence and route mapping.
+
+**Live production state is not verified.** The current web retrieval endpoint could not access the live robots.txt or sitemap URL in this audit session. The draft candidate will be validated by the build/release contract; production fetch and URL Inspection are still required after deployment.
+
+
 ### Repository source checked
 The SEO contract validates the site’s en, bn, hi and x-default alternates, uniqueness, target existence and destination self-canonicalization. Sampled generated pages carry language-specific canonicals and alternates.
 
