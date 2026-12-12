@@ -1,15 +1,15 @@
 # Vehicle Fitment Reference Centre — Editorial Draft
 
-**Status:** Internal draft. Not published, indexed or assigned a final public URL.  
-**Source:** Souviks Consolidated SEO Growth Strategy, pages 8–10 and 13.  
+**Status:** Internal draft. Not published, indexed or assigned a final public URL.
+**Source:** Souviks Consolidated SEO Growth Strategy, pages 8–10 and 13.
 **Purpose:** Make existing evidence-backed vehicle applications easier to explore without creating unsupported fitment claims or thin vehicle × category pages.
 
 ## Proposed role
 
 This asset should be a clear index into the existing vehicle pages and their product groups. It should not be a new unverified database or a promise that every product under a vehicle family fits every generation and variant.
 
-**Proposed URL (not approved):** /en/vehicle-fitment-reference  
-**Primary destinations:** Existing vehicle pages and their verified product cards.  
+**Proposed URL (not approved):** /en/vehicle-fitment-reference
+**Primary destinations:** Existing vehicle pages and their verified product cards.
 **Supporting destinations:** Categories, brands, relevant product pages and Request a Part.
 
 ## Draft page copy
