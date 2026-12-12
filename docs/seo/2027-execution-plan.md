@@ -18,7 +18,7 @@ This file converts the strategy into a controlled delivery backlog. It is not a 
 | Part identification | Acceptance specification and exact-reference regression contract added to the draft gate. | Live behaviour/zero-result measurement and decision whether a guided finder is needed. |
 | Knowledge Centre | Four sourced internal draft guides prepared. | Named technical reviewers, permissioned illustrations, editorial approval and publication QA. |
 | Authority | Chamber/industry prospect research and an outreach pack prepared. | Budget, eligibility confirmation and business approval before contact or spend. |
-| Technical SEO | Repository and historical GSC audit register created. | Live robots/sitemap responses, URL Inspection, current index state, mobile field data and full release validation. |
+| Technical SEO | Repository audit register created; production robots.txt and five sitemap groups fetched on 12 December; staged hreflang synchronizer and contracts added. | Google URL Inspection, index coverage, reciprocal hreflang generated-output verification, mobile field CWV and full release validation. |
 
 **No public articles have been published, no external organisation has been contacted and no Merchant Center feed/account setting has been changed.**
 
@@ -131,7 +131,7 @@ The connected Search Console reporting permission was not available during the i
 - [ ] Review TVS Girling and Tata Genuine Parts pages against their actual query and product coverage.
 - [ ] Review Tata Signa, Tata LPT and Tata Ace pages for verified component groups, accurate fitment and useful first-screen content.
 - [ ] Audit high-impression products (exact references, Texspin grease, WABCO DDU and other product targets) for title/snippet, product data, image, price/availability and Product schema parity.
-- [ ] Verify the raw published robots.txt response before any change.
+- [x] Verify the raw published robots.txt response; the wildcard is valid and no robots.txt change is indicated.
 - [ ] Audit reciprocal hreflang targets and locale-page content. Current code uses language codes en/bn/hi; do not change to locale-region codes without evidence and end-to-end tests.
 - [ ] Reconcile sitemap URLs, canonicals, redirect variants, indexability and parameter URLs.
 - [ ] Verify Product, BreadcrumbList, Organization/LocalBusiness, Offer/availability and image markup.
