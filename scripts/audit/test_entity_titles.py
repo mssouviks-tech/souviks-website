@@ -12,6 +12,8 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 from enrich_entities import (  # noqa: E402
     brand_page_title,
     category_page_title,
+    category_page_h1,
+    update_category_h1,
     entity_meta_description,
     update_meta,
     update_page_title,
@@ -166,6 +168,33 @@ class CategoryPageTitleTests(unittest.TestCase):
             "seo": {"title": "Rubber Parts Parts | Souviks"},
         }
         self.assertEqual(category_page_title(item, "en"), "")
+
+    def test_applies_only_explicitly_approved_english_category_h1(self) -> None:
+        headings = {
+            "filters": "Commercial Vehicle Filters",
+            "brakes": "Truck & Bus Brake Components",
+            "bearings": "Commercial Vehicle Bearings",
+            "clutch-parts": "Truck Clutch Parts & Components",
+            "suspension-steering": "Truck Suspension & Steering Parts",
+        }
+        for category_id, heading in headings.items():
+            with self.subTest(category=category_id):
+                item = {
+                    "id": category_id,
+                    "seo": {"h1": heading, "apply_h1_to_page": True},
+                }
+                self.assertEqual(category_page_h1(item, "en"), heading)
+                self.assertEqual(category_page_h1(item, "hi"), "")
+                self.assertEqual(category_page_h1(item, "bn"), "")
+
+    def test_updates_only_the_category_info_h1(self) -> None:
+        page = (
+            '<div class="category-info"><h1>Filters</h1>'
+            '<p>Existing catalogue introduction.</p></div>'
+        )
+        updated = update_category_h1(page, "Commercial Vehicle Filters")
+        self.assertIn("<h1>Commercial Vehicle Filters</h1>", updated)
+        self.assertIn("<p>Existing catalogue introduction.</p>", updated)
 
     def test_rejects_category_titles_over_the_70_character_limit(self) -> None:
         item = {
