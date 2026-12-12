@@ -71,7 +71,7 @@ The connected Search Console reporting permission was not available during the i
 | Internal links | Product-to-brand/category/vehicle relationships and entity product galleries are generated from catalogue mappings. | Use the SEO report's zero/low inbound-link lists to prioritise real crawl paths. |
 | Image/performance controls | `performance_guard.py`, mobile hero preparation and image optimisation already exist. | Re-test current LCP/INP/CLS on mobile and desktop; fix measured bottlenecks, not historical Lighthouse scores. |
 | GA4 ecommerce | Regression contract covers view_item, view_item_list, select_item, add_to_cart, remove_from_cart, view_cart, begin_checkout, add_shipping_info and server-verified purchase. | Verify live GA4 receipt and deduplication; reconcile event counts with orders. |
-| Contact intent | Contact-intent contract covers email/phone link clicks with privacy safeguards. | Verify WhatsApp/RFQ/Request-a-Part conversion events and lead linkage in production. |
+| Contact intent | Email/phone clicks are recorded as privacy-minimised contact-intent touchpoints; WhatsApp CTA clicks now emit `whatsapp_click` with type only. Actual WhatsApp enquiries remain staff-recorded leads. | Verify live GA4 receipt and lead linkage in production; do not count a click as a confirmed enquiry. |
 | Lead attribution | First/last-touch attribution and CRM lead capture have regression coverage. | Verify reporting in GA4 and the sales funnel; never treat a phone/WhatsApp click as a confirmed enquiry. |
 
 ## Consolidated backlog
@@ -79,7 +79,8 @@ The connected Search Console reporting permission was not available during the i
 ### P0 — Measurement and evidence baseline
 - [ ] Re-export Search Console performance for page-filtered priority URLs and query groups. The original six-month workbook has been analysed, but it is not a URL Inspection or complete query-to-page export.
 - [ ] Inspect sample URLs for index state, user-declared canonical and Google-selected canonical.
-- [ ] Record GA4 organic sessions, landing pages and conversion events; validate event firing once.
+- [x] Add privacy-minimised `whatsapp_click` event tracking for WhatsApp CTAs; preserve distinction between click and received enquiry.
+- [ ] Record GA4 organic sessions, landing pages and conversion events in the live property; validate event receipt and deduplication.
 - [ ] Establish referring-domain baseline and record quality/relevance, not just third-party authority scores. The competitor register records the comparison limitations and the evidence still required.
 - [ ] Capture fresh mobile CrUX/Lighthouse results for homepage, category, brand, vehicle, product and B2B templates.
 - [ ] Save the baseline and limitations in a dated audit record.
