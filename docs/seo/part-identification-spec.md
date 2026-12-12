@@ -1,7 +1,7 @@
 # Part Identification — Requirements and Acceptance Specification
 
-**Source:** Souviks Consolidated SEO Growth Strategy, pages 7–10, 13 and 20.  
-**Purpose:** Improve the path from manufacturer/part reference or vehicle model to a verified product or RFQ.  
+**Source:** Souviks Consolidated SEO Growth Strategy, pages 7–10, 13 and 20.
+**Purpose:** Improve the path from manufacturer/part reference or vehicle model to a verified product or RFQ.
 **Status:** Requirements captured; current search implementation retained and protected by a new regression contract in this PR.
 
 ## Existing capability found in the repository
