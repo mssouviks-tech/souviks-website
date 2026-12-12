@@ -140,23 +140,26 @@ class BrandPageTitleTests(unittest.TestCase):
 
 
 class CategoryPageTitleTests(unittest.TestCase):
-    def test_uses_only_an_explicitly_approved_english_title(self) -> None:
-        item = {
-            "id": "filters",
-            "name": "Filters",
-            "seo": {
-                "title": "Truck Air, Fuel & Oil Filters | Souviks",
-                "apply_title_to_page": True,
-            },
+    def test_uses_only_explicitly_approved_english_category_titles(self) -> None:
+        approved = {
+            "filters": "Commercial Vehicle Filters in India | Souviks",
+            "brakes": "Truck & Bus Brake Components | Souviks",
+            "bearings": "Commercial Vehicle Bearings | Souviks",
+            "clutch-parts": "Truck Clutch Parts & Components | Souviks",
+            "suspension-steering": "Truck Suspension & Steering Parts | Souviks",
         }
-        self.assertEqual(
-            category_page_title(item, "en"),
-            "Truck Air, Fuel & Oil Filters | Souviks",
-        )
-        self.assertEqual(category_page_title(item, "hi"), "")
-        self.assertEqual(category_page_title(item, "bn"), "")
+        for category_id, title in approved.items():
+            with self.subTest(category=category_id):
+                item = {
+                    "id": category_id,
+                    "seo": {"title": title, "apply_title_to_page": True},
+                }
+                self.assertEqual(category_page_title(item, "en"), title)
+                self.assertEqual(category_page_title(item, "hi"), "")
+                self.assertEqual(category_page_title(item, "bn"), "")
+                self.assertLessEqual(len(title), 70)
 
-    def test_ignores_unapproved_legacy_seo_titles(self) -> None:
+    def test_ignores_unapproved_legacy_category_titles(self) -> None:
         item = {
             "id": "rubber-parts",
             "name": "Rubber Parts",
@@ -167,7 +170,6 @@ class CategoryPageTitleTests(unittest.TestCase):
     def test_rejects_category_titles_over_the_70_character_limit(self) -> None:
         item = {
             "id": "filters",
-            "name": "Filters",
             "seo": {
                 "title": "A" * 71,
                 "apply_title_to_page": True,
@@ -175,7 +177,6 @@ class CategoryPageTitleTests(unittest.TestCase):
         }
         with self.assertRaises(ValueError):
             category_page_title(item, "en")
-
 
 class VehiclePageTitleTests(unittest.TestCase):
     def test_titles_are_localized_descriptive_and_bounded(self) -> None:
