@@ -1,0 +1,95 @@
+# Souviks SEO 2027 — Keyword-to-URL Mapping Register
+
+**Source:** Souviks Consolidated SEO Growth Strategy, pages 8–10.  
+**Purpose:** Translate the 60 strategic targets into one intended destination per search intent.  
+**Status:** Working proposal for review; not a verified search-volume forecast or final publication approval.
+
+The PDF explicitly says these are strategic targets, not verified monthly search-volume estimates. Search Console query rows are incomplete. Before content is written or a new indexable page is created, validate the query/URL pair with a page-filtered export and current India SERP review.
+
+**URL rules:** Existing URLs are canonical destinations. Any route labelled *proposed* does not exist yet and must not be created until the keyword-to-URL assignment and content brief are approved. Where several URLs appear, one is the primary page and the other is a supporting internal-link destination, not a duplicate target.
+
+## High-intent commercial targets
+
+| # | Keyword target | Primary destination | Mapping status / next action |
+|---:|---|---|---|
+| 1 | Commercial vehicle spare parts supplier India | `/` | Existing homepage; retain broad commercial positioning. |
+| 2 | Truck spare parts online India | `/en/products` | Existing catalogue; validate title, H1, filters and search-intent fit. |
+| 3 | Commercial vehicle spare parts wholesale India | `/en/business-buyers` | Existing B2B page; verify wholesale wording and fulfilment claims. |
+| 4 | Truck spare parts supplier West Bengal | `/en/business-buyers` | Provisional; assess local business content and Google Business Profile evidence. No city page until address/service area and unique value are verified. |
+| 5 | Tata LPT spare parts | `/en/vehicles/tata-lpt` | Existing vehicle page; validate applications and component clusters. |
+| 6 | Tata Signa spare parts | `/en/vehicles/tata-signa` | Existing vehicle page; validate applications and component clusters. |
+| 7 | Tata Prima spare parts | `/en/vehicles/tata-prima` | Existing vehicle page; validate applications and component clusters. |
+| 8 | Tata Ace spare parts | `/en/vehicles/tata-ace` | Existing vehicle page; validate Ace variants and product mapping. |
+| 9 | Ashok Leyland 2516 spare parts | `/en/vehicles/ashok-leyland-2516` | Existing vehicle page; validate product coverage. |
+| 10 | Eicher Pro Series spare parts | `/en/vehicles/eicher-pro-series` | Existing vehicle page; validate model-family limitations. |
+| 11 | Fleetguard filters price India | `/en/brands/fleetguard` | Existing brand page; support with `/en/categories/filters`; do not imply live price where quote/stock is unconfirmed. |
+| 12 | Fleetguard FF5551 filter | `/en/products/fuel-filter-2515-to-4018-bs-6-isbe-bs-iv-filter` | Exact MPN match exists; audit snippet, product schema, image, price and availability. |
+| 13 | Fleetguard LF9028 filter | `/en/products/lf0902800-lf9028` | Exact alternate/reference match exists; ensure displayed identifiers match catalogue evidence. |
+| 14 | WABCO DDU repair kit | `/en/products/wabco-300003086-ddu-repair-kit` | Existing product; verify WABCO 300003086 / manufacturer reference 885444202516 and exact search intent. |
+| 15 | WABCO slack adjuster repair kit | `/en/brands/wabco` | Provisional brand destination; identify exact matching kit and fitment before assigning a product URL. |
+| 16 | Tata Ace clutch kit 885425092829 | `/en/products/885425092829-set-of-3-cp-pr-crb-190-dia` | Exact-reference product route; preserve the verified component and vehicle description. |
+| 17 | Tata Ace clutch kit 885425102829 | `/en/products/885425102829-kit-clpr-plate-tata-ace-wbrg` | Exact-reference product route; preserve the verified component and vehicle description. |
+| 18 | 554629100109 concentric slave cylinder | `/en/products/554629100109-concentric-slave-cylinder-assy-bs6` | Exact-reference product route; verify product schema and application evidence. |
+| 19 | Texspin grease price | `/en/brands/texspin` | Brand page as initial destination; choose one grease PDP only after confirming the exact Tex-Lube/product identity and commercial state. |
+| 20 | TMGO engine oil price | `/en/products/tmgoeoci14p05c-tmgo-diesel-engine-oil-ci4-15w40-15l` | Existing TMGO product candidate; distinguish pack size/grade and price state. |
+
+## Medium-intent consideration targets
+
+| # | Keyword target | Primary destination | Mapping status / next action |
+|---:|---|---|---|
+| 1 | Tata LPT brake parts list | `/en/vehicles/tata-lpt` | Existing vehicle page; link into the Brakes component group and verified products. |
+| 2 | Tata Signa clutch parts and components | `/en/vehicles/tata-signa` | Existing vehicle page; validate clutch-product coverage before creating a standalone collection. |
+| 3 | Tata Prima suspension parts | `/en/vehicles/tata-prima` | Existing vehicle page; validate suspension products and variants. |
+| 4 | Ashok Leyland 2516 filters | `/en/vehicles/ashok-leyland-2516` | Existing vehicle page; support with Filters category and verified Fleetguard/Bosch/Mahle/Tata products. |
+| 5 | Eicher Pro Series fuel filters | `/en/vehicles/eicher-pro-series` | Existing vehicle page; verify filter fitment for exact models/engines. |
+| 6 | Fleetguard vs OEM truck filters | Proposed: `/en/knowledge/fleetguard-vs-oem-filters` | Comparison article; do not publish until terminology, comparison criteria and source evidence are reviewed. |
+| 7 | Best fuel water separator for Tata trucks | Proposed: `/en/knowledge/fuel-water-separator-selection` | Product-selection guide; must compare only verified products and supported applications. |
+| 8 | Truck air dryer filter replacement | `/en/categories/air-system` | Existing Air System category as primary commercial page; article/guide only if it adds distinct replacement guidance. |
+| 9 | WABCO DDU repair kit compatibility | `/en/products/wabco-300003086-ddu-repair-kit` | Product page primary; compatibility content only from manufacturer/catalogue evidence. |
+| 10 | TVS Girling slack adjuster applications | `/en/brands/tvs-girling` | Existing brand page; verify exact slack-adjuster product/application coverage. |
+| 11 | TVS Girling brake parts catalogue | `/en/brands/tvs-girling` | Existing brand catalogue; consider a curated downloadable resource only after reference disclosure review. |
+| 12 | Alok tie rod end catalogue PDF | `/en/brands/alok` | Existing brand destination candidate; downloadable catalogue is a proposed resource, subject to content and reference permissions. |
+| 13 | Texspin Tex-Lube multipurpose grease | `/en/brands/texspin` | Existing brand page; map the exact Tex-Lube item before assigning a product route. |
+| 14 | Texspin grease for truck bearings | Proposed: `/en/knowledge/grease-for-truck-bearings` | Application guide; requires product/manufacturer documentation and technical review. |
+| 15 | Tata Genuine DEF 20L bucket | `/en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket` | Existing product; ensure description and product schema match pack identity. |
+| 16 | Tata 2518 water pump | `/en/products/886720000004-water-pump-2518-e3-mod-high-flow` | Existing product; exact application needs validation before any broader model claim. |
+| 17 | 4PK 986 SPV V belt Mahindra Bolero | `/en/products/4pk-986spv-v-belt-mahindra-bolero` | Existing product; preserve its actual Fenner brand and supported Bolero applications. |
+| 18 | Commercial vehicle clutch booster | `/en/categories/clutch-parts` | Existing category; use product and vehicle clusters to satisfy selection intent. |
+| 19 | Truck bearing sizes and applications | `/en/categories/bearings` | Existing category; proposed selection guide only after dimensions/specification evidence is reviewed. |
+| 20 | Truck filter cross reference by part number | Proposed: Parts Identification Centre / filter lookup | Requirements first; lookup must resolve verified catalogue references and avoid fabricated equivalents. |
+
+## Low-intent informational targets
+
+The PDF identifies four initial knowledge clusters. Several related queries should be grouped into a genuinely useful guide rather than split into thin near-duplicate pages.
+
+| # | Keyword target | Intended guide / destination | Mapping status / content requirement |
+|---:|---|---|---|
+| 1 | What is a truck slack adjuster? | Proposed: `/en/knowledge/air-brake-systems` | Explain function and terminology; manufacturer references; qualified-inspection boundary. |
+| 2 | How does a truck air brake system work? | Proposed: `/en/knowledge/air-brake-systems` | Illustrated system overview with manufacturer-sourced component roles. |
+| 3 | Manual vs automatic slack adjuster | Proposed: `/en/knowledge/air-brake-systems` | Neutral comparison; no universal fitment claims. |
+| 4 | Signs of a faulty truck brake actuator | Proposed: `/en/knowledge/air-brake-systems` | Safety-focused symptoms and prompt professional inspection; not a repair procedure. |
+| 5 | What causes uneven brake lining wear? | Proposed: `/en/knowledge/air-brake-systems` | Maintenance overview with qualified-inspection advice and sourced causes. |
+| 6 | What is a WABCO DDU air distributor? | Proposed: `/en/knowledge/air-brake-systems` | Component explainer; source WABCO documentation and link to actual DDU products. |
+| 7 | How to identify the correct WABCO repair kit | Proposed: `/en/knowledge/air-brake-systems` | Identification process from exact part/reference and manufacturer data; no guessed substitutions. |
+| 8 | What does a fuel water separator do? | Proposed: `/en/knowledge/filtration` | Technical explainer linked to verified separator products. |
+| 9 | Difference between fuel filter and water separator | Proposed: `/en/knowledge/filtration` | Comparison with clear differences and manufacturer terminology. |
+| 10 | When should truck fuel filters be replaced? | Proposed: `/en/knowledge/filtration` | Manufacturer service-interval references only; no universal interval. |
+| 11 | Difference between air, oil and fuel filters | Proposed: `/en/knowledge/filtration` | Illustrated comparison; links to filter subcategories and products. |
+| 12 | How to identify a genuine Fleetguard filter | Proposed: `/en/knowledge/filtration` | Brand-authenticity guidance only from official Fleetguard information; no unsupported counterfeit claims. |
+| 13 | Symptoms of a failing truck clutch booster | Proposed: `/en/knowledge/clutch-systems` | Symptom overview and qualified-inspection boundary. |
+| 14 | Difference between clutch plate and pressure plate | Proposed: `/en/knowledge/clutch-systems` | Illustrated component explainer and verified product links. |
+| 15 | What is a concentric slave cylinder? | Proposed: `/en/knowledge/clutch-systems` | Technical explainer linked to the exact product/category. |
+| 16 | How to select the correct truck clutch plate | Proposed: `/en/knowledge/clutch-systems` | Selection criteria, diameter and exact-reference verification; no fitment guesses. |
+| 17 | Which grease is suitable for commercial vehicle bearings? | Proposed: Technical Resource Library — lubrication guide | Manufacturer/specification-led selection; no blanket recommendation. |
+| 18 | What do NLGI grease grades mean? | Proposed: Technical Resource Library — lubrication guide | Explain classification from authoritative technical sources. |
+| 19 | How to identify the correct truck fan belt size | Proposed: Technical Resource Library — belt identification guide | Explain printed reference/measurement cross-checks; avoid assuming size compatibility. |
+| 20 | Signs of worn kingpin bushes and tie rod ends | Proposed: `/en/knowledge/suspension-and-steering` | Maintenance/symptom guide; emphasise qualified steering/suspension inspection. |
+
+## Non-duplication and approval controls
+
+- Keep exact part-number intent on the matching product page.
+- Use existing vehicle/brand/category pages for commercial intent; do not create new URLs for minor query variations.
+- Proposed Knowledge Centre routes are placeholders until the final keyword-to-URL map and content briefs are approved.
+- Do not create every possible vehicle × category or brand × category combination.
+- Technical reviewers, source citations and internal links are mandatory before publication.
+- Review the map against current India SERPs and page-filtered Search Console exports before committing to page titles, H1s or new URLs.
