@@ -1,6 +1,6 @@
 # Souviks — Industry Profile Draft
 
-**Status:** Internal one-page profile copy for review. Not sent externally or approved for public distribution.  
+**Status:** Internal one-page profile copy for review. Not sent externally or approved for public distribution.
 **Intended audiences:** Chambers of commerce, suppliers, workshops, fleet and transport businesses, technical institutes and trade publications.
 
 ## Souviks
