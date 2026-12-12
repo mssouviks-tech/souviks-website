@@ -24,6 +24,25 @@ DISTINGUISHING_SUFFIX_RE = re.compile(
 )
 
 
+INCOMPLETE_TRAILING_WORDS = {"and", "or", "with", "of", "for", "plus"}
+
+def _trim_incomplete_product_phrase(fragment: str) -> str:
+    """Avoid SEO titles ending with a dangling operator or an open qualifier."""
+    value = str(fragment or "").rstrip(" ,;:-+&/(")
+
+    # Do not publish a partial parenthetical component list such as
+    # "(CP + PR +" when its closing bracket and remaining items were truncated.
+    opening = value.rfind("(")
+    closing = value.rfind(")")
+    if opening > closing:
+        value = value[:opening].rstrip(" ,;:-+&/(")
+
+    words = value.split()
+    while words and words[-1].casefold() in INCOMPLETE_TRAILING_WORDS:
+        words.pop()
+    return " ".join(words).rstrip(" ,;:-+&/(")
+
+
 def shorten_product_name_for_title(name: str, max_length: int) -> str:
     """Shorten a product name at word boundaries, retaining a terminal variant."""
     value = re.sub(r"\s+", " ", str(name or "")).strip()
@@ -39,16 +58,20 @@ def shorten_product_name_for_title(name: str, max_length: int) -> str:
         stem = value[:match.start()].rstrip(" ,;:-")
         stem_budget = limit - len(suffix)
         if stem_budget >= 3:
-            fragment = stem[:stem_budget].rsplit(" ", 1)[0].rstrip(" ,;:-")
+            fragment = _trim_incomplete_product_phrase(
+                stem[:stem_budget].rsplit(" ", 1)[0]
+            )
             if not fragment:
-                fragment = stem[:stem_budget].rstrip(" ,;:-")
+                fragment = _trim_incomplete_product_phrase(stem[:stem_budget])
             candidate = fragment + suffix
             if candidate and len(candidate) <= limit:
                 return candidate
 
-    fragment = value[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    fragment = _trim_incomplete_product_phrase(
+        value[:limit].rsplit(" ", 1)[0]
+    )
     if not fragment:
-        fragment = value[:limit].rstrip(" ,;:-")
+        fragment = _trim_incomplete_product_phrase(value[:limit])
     return fragment or value[:limit]
 
 
