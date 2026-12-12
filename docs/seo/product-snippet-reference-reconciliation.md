@@ -1,6 +1,6 @@
 # Product Snippet and Reference Reconciliation Worklist
 
-**Source:** Six-month Search Console workbook, current catalogue-index.json and generated English product pages.  
+**Source:** Six-month Search Console workbook, current catalogue-index.json and generated English product pages.
 **Status:** Review queue. Product page metadata and structured data must be generated from reconciled catalogue data; do not hand-edit generated HTML.
 
 ## 1. Exact-reference products with visible search demand
