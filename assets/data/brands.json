@@ -12,8 +12,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 31 active Fleetguard products across Brakes, Filters. The listed range is mapped to applications such as Ashok Leyland 2516, Tata LPT, Tata Signa, Tata 2416, Ashok Leyland Ecomet and more and common replacement areas including Fuel Water Separator, Fuel Filter, Oil Filter, Air Filter, Brake Lining and more.  Current catalogue examples include Filter Assy. Kit, Air Filter Set (AF947 + AF963), Brake Lining (with Rivets). Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Fleetguard products at Souviks cover Brakes, Filters and applications across Ashok Leyland 2516, Tata LPT, Tata Signa and more.",
+    "description": "Souviks currently lists 31 active Fleetguard products across Brakes, Filters. The listed range is mapped to applications such as Ashok Leyland 2516, Tata LPT, Tata Prima, Tata Signa, Tata 3118 and more and common replacement areas including Fuel Water Separator, Fuel Filter, Oil Filter, Air Filter, Brake Lining and more.  Current catalogue examples include Filter Assy. Kit, Air Filter Set (AF947 + AF963), Brake Lining (with Rivets). Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Fleetguard products at Souviks cover Brakes, Filters and applications across Ashok Leyland 2516, Tata LPT, Tata Prima and more.",
     "product_count": 31,
     "categories": [
       "brakes",
@@ -39,7 +39,9 @@
       "Tata 1210",
       "Tata 1312",
       "Tata 1512",
+      "Tata 1612",
       "Tata 2416",
+      "Tata 3118",
       "Tata 407",
       "Tata 709",
       "Tata LPT",
@@ -93,7 +95,7 @@
     "active": true,
     "seo": {
       "title": "Fleetguard Parts | Souviks",
-      "description": "Souviks currently lists 31 active Fleetguard products across Brakes, Filters. The listed range is mapped to applications such as Ashok Leyland 2516, Tata LPT, Tata Signa, Tata 2416, Ashok Leyland Ecomet and more and common replacement areas including Fuel Water Separator, Fuel Filter, Oil Filter, Air Filter, Brake Lining and more.  Current catalogue examples include Filter Assy. Kit, Air Filter Set (AF947 + AF963), Brake Lining (with Rivets). Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 31 active Fleetguard products across Brakes, Filters. The listed range is mapped to applications such as Ashok Leyland 2516, Tata LPT, Tata Prima, Tata Signa, Tata 3118 and more and common replacement areas including Fuel Water Separator, Fuel Filter, Oil Filter, Air Filter, Brake Lining and more.  Current catalogue examples include Filter Assy. Kit, Air Filter Set (AF947 + AF963), Brake Lining (with Rivets). Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Fleetguard",
         "commercial vehicle spare parts",
@@ -118,55 +120,69 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 129 active TVS Girling products across Air System, Brakes, Clutch Parts, Cooling System, Electricals and more. The listed range is mapped to applications such as Universal, Tata LPT, Tata 1109, Tata 1210, Tata 1312 and more and common replacement areas including Washer, Bolt, Air Repair Kit, Clutch Master Cylinder, Nut and more.  Current catalogue examples include 10 mm Benjo Washer, 10 mm Mounting Washer, 10 mm Spring Washer. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "TVS Girling products at Souviks cover Air System, Brakes, Clutch Parts, Cooling System and more and applications across Universal, Tata LPT, Tata 1109 and more.",
+    "description": "Souviks currently lists 129 active TVS Girling products across Air System, Brakes, Clutch Parts, Cooling System, Fasteners & Hardware and more. The listed range is mapped to applications such as Tata LPT, Tata 1109, Tata 1210, Tata 1312, Universal and more and common replacement areas including Washer, Bolt, Clutch Master Cylinder, Air Repair Kit, Nut and more.  Current catalogue examples include 10 mm Benjo Washer, 10 mm Mounting Washer, 10 mm Spring Washer. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "TVS Girling products at Souviks cover Air System, Brakes, Clutch Parts, Cooling System and more and applications across Tata LPT, Tata 1109, Tata 1210 and more.",
     "product_count": 129,
     "categories": [
       "air-system",
       "brakes",
       "clutch-parts",
       "cooling-system",
-      "electricals",
       "fasteners-hardware",
       "lubricants",
       "suspension-steering"
     ],
     "subcategories": [
+      "air-line-fitting",
       "air-repair-kit",
       "air-spring",
       "bolt",
+      "brake-disc",
       "brake-fluid-dot-3",
       "brake-lining",
+      "brake-pad",
       "brake-slack-adjuster",
       "center-bolt",
-      "clutch-cover",
       "clutch-master-cylinder",
-      "clutch-repair-kit",
       "clutch-servo",
       "clutch-slave-cylinder",
       "hub-bolt",
       "lock-nut",
       "nut",
       "radiator",
-      "rotor",
       "spring-washer",
-      "transmission-fluid",
+      "steering-fluid",
       "washer"
     ],
     "vehicles": [
+      "Ashok Leyland 1616",
       "Ashok Leyland 2516",
+      "Ashok Leyland LPS 3516",
+      "Ashok Leyland LPS 4018",
       "Ashok Leyland U-Truck",
       "Eicher Pro Series",
+      "Mahindra Bolero",
+      "Mahindra Maxximo Pickup",
+      "Maruti Suzuki Ciaz",
+      "Maruti Suzuki Dzire",
+      "Maruti Suzuki Ritz",
+      "Maruti Suzuki Swift",
       "Tata 1109",
       "Tata 1210",
       "Tata 1312",
       "Tata 1512",
+      "Tata 207 DI",
+      "Tata 2515",
+      "Tata 3515",
       "Tata 709",
       "Tata Ace",
-      "Tata Intra",
+      "Tata Intra V30",
       "Tata LPT",
+      "Tata LPT 1613",
+      "Tata Magic",
       "Tata Prima",
       "Tata Signa",
+      "Tata Sumo",
       "Tata Ultra",
       "Universal"
     ],
@@ -315,7 +331,7 @@
     "active": true,
     "seo": {
       "title": "TVS Girling Parts | Souviks",
-      "description": "Souviks currently lists 129 active TVS Girling products across Air System, Brakes, Clutch Parts, Cooling System, Electricals and more. The listed range is mapped to applications such as Universal, Tata LPT, Tata 1109, Tata 1210, Tata 1312 and more and common replacement areas including Washer, Bolt, Air Repair Kit, Clutch Master Cylinder, Nut and more.  Current catalogue examples include 10 mm Benjo Washer, 10 mm Mounting Washer, 10 mm Spring Washer. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 129 active TVS Girling products across Air System, Brakes, Clutch Parts, Cooling System, Fasteners & Hardware and more. The listed range is mapped to applications such as Tata LPT, Tata 1109, Tata 1210, Tata 1312, Universal and more and common replacement areas including Washer, Bolt, Clutch Master Cylinder, Air Repair Kit, Nut and more.  Current catalogue examples include 10 mm Benjo Washer, 10 mm Mounting Washer, 10 mm Spring Washer. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "TVS Girling",
         "commercial vehicle spare parts",
@@ -340,23 +356,28 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 31 active Rider products across Air System, Bearings, Rubber Parts. The listed range is mapped to applications such as Universal, Ashok Leyland 2516, Tata Signa, Tata Prima, Tata LPT and common replacement areas including Air Repair Kit, Oil Seal, Brake Pipe, Diesel Cap, Hub Units & Wheel Bearings.  Current catalogue examples include 10mm PU connector socket PVC Straight, 10mm PU connector socket PVC T Type, 10mm PU connector socket Steel Straight. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Rider products at Souviks cover Air System, Bearings, Rubber Parts and applications across Universal, Ashok Leyland 2516, Tata Signa and more.",
+    "description": "Souviks currently lists 31 active Rider products across Air System, Bearings, Clutch Parts, Cooling System, Rubber Parts. The listed range is mapped to applications such as Tata 1312, Universal, Tata Signa, Tata Prima, Tata LPT and more and common replacement areas including Air Repair Kit, Air Line Fitting, Oil Seal, Clutch Pipe, Coolant Pipe Fitting and more.  Current catalogue examples include 10mm PU connector socket PVC Straight, 10mm PU connector socket PVC T Type, 10mm PU connector socket Steel Straight. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Rider products at Souviks cover Air System, Bearings, Clutch Parts, Cooling System and more and applications across Tata 1312, Universal, Tata Signa and more.",
     "product_count": 31,
     "categories": [
       "air-system",
       "bearings",
+      "clutch-parts",
+      "cooling-system",
       "rubber-parts"
     ],
     "subcategories": [
+      "air-line-fitting",
       "air-repair-kit",
-      "brake-pipe",
+      "clutch-pipe",
+      "coolant-pipe-fitting",
       "diesel-cap",
       "hub-units-wheel-bearings",
       "oil-seal"
     ],
     "vehicles": [
       "Ashok Leyland 2516",
+      "Tata 1312",
       "Tata LPT",
       "Tata Prima",
       "Tata Signa",
@@ -409,7 +430,7 @@
     "active": true,
     "seo": {
       "title": "Rider Parts | Souviks",
-      "description": "Souviks currently lists 31 active Rider products across Air System, Bearings, Rubber Parts. The listed range is mapped to applications such as Universal, Ashok Leyland 2516, Tata Signa, Tata Prima, Tata LPT and common replacement areas including Air Repair Kit, Oil Seal, Brake Pipe, Diesel Cap, Hub Units & Wheel Bearings.  Current catalogue examples include 10mm PU connector socket PVC Straight, 10mm PU connector socket PVC T Type, 10mm PU connector socket Steel Straight. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 31 active Rider products across Air System, Bearings, Clutch Parts, Cooling System, Rubber Parts. The listed range is mapped to applications such as Tata 1312, Universal, Tata Signa, Tata Prima, Tata LPT and more and common replacement areas including Air Repair Kit, Air Line Fitting, Oil Seal, Clutch Pipe, Coolant Pipe Fitting and more.  Current catalogue examples include 10mm PU connector socket PVC Straight, 10mm PU connector socket PVC T Type, 10mm PU connector socket Steel Straight. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Rider",
         "commercial vehicle spare parts",
@@ -434,8 +455,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 5 active Roots products across Electricals. The listed range is mapped to applications such as Universal, Tata LPT, Tata Signa, Ashok Leyland 2516 and common replacement areas including Horn.  Current catalogue examples include Vibrosonic Horn 12V, Wind Tone Horn, Vibrosonic Horn. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Roots products at Souviks cover Electricals and applications across Universal, Tata LPT, Tata Signa and more.",
+    "description": "Souviks currently lists 5 active Roots products across Electricals. The listed range is mapped to applications such as Universal and common replacement areas including Horn.  Current catalogue examples include Vibrosonic Horn 12V, Wind Tone Horn, Vibrosonic Horn. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Roots products at Souviks cover Electricals and applications across Universal.",
     "product_count": 5,
     "categories": [
       "electricals"
@@ -444,9 +465,6 @@
       "horn"
     ],
     "vehicles": [
-      "Ashok Leyland 2516",
-      "Tata LPT",
-      "Tata Signa",
       "Universal"
     ],
     "featured_products": [
@@ -467,7 +485,7 @@
     "active": true,
     "seo": {
       "title": "Roots Parts | Souviks",
-      "description": "Souviks currently lists 5 active Roots products across Electricals. The listed range is mapped to applications such as Universal, Tata LPT, Tata Signa, Ashok Leyland 2516 and common replacement areas including Horn.  Current catalogue examples include Vibrosonic Horn 12V, Wind Tone Horn, Vibrosonic Horn. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 5 active Roots products across Electricals. The listed range is mapped to applications such as Universal and common replacement areas including Horn.  Current catalogue examples include Vibrosonic Horn 12V, Wind Tone Horn, Vibrosonic Horn. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Roots",
         "commercial vehicle spare parts",
@@ -585,8 +603,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 4 active Spicer products across Brakes, Suspension & Steering. The listed range is mapped to applications such as Tata Ace, Tata LPT, Ashok Leyland 2516 and common replacement areas including Brake Drum, Differential Kit, Crown Wheel & Pinion, Cross Joint.  Current catalogue examples include ACE Brake Drum, ACE Banjo Diff. Major Kit, ACE Banjo 39/8. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Spicer products at Souviks cover Brakes, Suspension & Steering and applications across Tata Ace, Tata LPT, Ashok Leyland 2516.",
+    "description": "Souviks currently lists 4 active Spicer products across Brakes, Suspension & Steering. The listed range is mapped to applications such as Tata Ace, Tata Magic and common replacement areas including Brake Drum, Differential Kit, Crown Wheel & Pinion, Cross Joint.  Current catalogue examples include ACE Brake Drum, ACE Banjo Diff. Major Kit, ACE Banjo 39/8. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Spicer products at Souviks cover Brakes, Suspension & Steering and applications across Tata Ace, Tata Magic.",
     "product_count": 4,
     "categories": [
       "brakes",
@@ -599,9 +617,8 @@
       "differential-kit"
     ],
     "vehicles": [
-      "Ashok Leyland 2516",
       "Tata Ace",
-      "Tata LPT"
+      "Tata Magic"
     ],
     "featured_products": [
       "SVKS000060",
@@ -619,7 +636,7 @@
     "active": true,
     "seo": {
       "title": "Spicer Parts | Souviks",
-      "description": "Souviks currently lists 4 active Spicer products across Brakes, Suspension & Steering. The listed range is mapped to applications such as Tata Ace, Tata LPT, Ashok Leyland 2516 and common replacement areas including Brake Drum, Differential Kit, Crown Wheel & Pinion, Cross Joint.  Current catalogue examples include ACE Brake Drum, ACE Banjo Diff. Major Kit, ACE Banjo 39/8. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 4 active Spicer products across Brakes, Suspension & Steering. The listed range is mapped to applications such as Tata Ace, Tata Magic and common replacement areas including Brake Drum, Differential Kit, Crown Wheel & Pinion, Cross Joint.  Current catalogue examples include ACE Brake Drum, ACE Banjo Diff. Major Kit, ACE Banjo 39/8. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Spicer",
         "commercial vehicle spare parts",
@@ -644,7 +661,7 @@
     "banner": "",
     "website": "https://www.customercare-cv.tatamotors.com/tata-genuine-parts/tgp-overview.aspx",
     "country": "India",
-    "description": "Souviks currently lists 101 active Tata Genuine Parts products across Bearings, Brakes, Clutch Parts, Cooling System, Electricals and more. The listed range is mapped to applications such as Tata Ace, Tata Magic, Tata LPT, Tata Intra, Tata 1109 and more and common replacement areas including Oil Seal, Timing Belt, Oil Filter, Fuel Filter, Brake Lining and more.  Manufacturer country: India. Current catalogue examples include Timing Belt, Taper Roller Bearing 30204, Assy. Clutch Disc and Cover 200. Use the part number, application and vehicle details when checking fitment.",
+    "description": "Souviks currently lists 101 active Tata Genuine Parts products across Bearings, Brakes, Clutch Parts, Cooling System, Electricals and more. The listed range is mapped to applications such as Tata Ace, Tata Magic, Tata LPT, Universal, Tata Super Ace and more and common replacement areas including Oil Seal, Timing Belt, Oil Filter, Accelerator Cable, Filter Element and more.  Manufacturer country: India. Current catalogue examples include Timing Belt, Taper Roller Bearing 30204, Assy. Clutch Disc and Cover 200. Use the part number, application and vehicle details when checking fitment.",
     "short_description": "Tata Genuine Parts products at Souviks cover Bearings, Brakes, Clutch Parts, Cooling System and more and applications across Tata Ace, Tata Magic, Tata LPT and more.",
     "product_count": 101,
     "categories": [
@@ -654,6 +671,7 @@
       "cooling-system",
       "electricals",
       "engine-components",
+      "fasteners-hardware",
       "filters",
       "lubricants",
       "rubber-parts",
@@ -664,29 +682,32 @@
       "air-filter",
       "brake-disc",
       "brake-lining",
+      "brake-pad",
       "clutch-assembly",
       "clutch-cover",
       "clutch-disc",
       "clutch-kit",
-      "clutch-lever",
       "clutch-master-cylinder",
-      "clutch-plate",
-      "clutch-repair-kit",
-      "clutch-shaft",
       "clutch-slave-cylinder",
       "cross-joint",
+      "crown-wheel-pinion",
       "def-fluid",
+      "differential-kit",
+      "door-latch",
       "engine-bushes-synchronizers",
       "engine-oil",
+      "engine-timing-gear",
+      "engine-valve-components",
       "filter-element",
+      "filter-repair-kit",
       "fuel-filter",
       "gasket",
+      "gear-shift-linkage",
       "gear-top-cover",
       "glow-plug",
       "head-light",
       "hub-units-wheel-bearings",
       "leaf-spring",
-      "o-ring",
       "oil-filter",
       "oil-seal",
       "piston-ring",
@@ -694,26 +715,49 @@
       "suspension-bush",
       "taper-roller-bearing",
       "timing-belt",
-      "timing-components",
+      "v-ribbed-belt",
       "water-pump",
-      "water-pump-bearings",
       "window-regulator"
     ],
     "vehicles": [
       "Ashok Leyland 2516",
       "Ashok Leyland U-Truck",
       "Tata 1109",
-      "Tata 1210",
-      "Tata 1312",
       "Tata 1512",
+      "Tata 207 Pickup",
       "Tata 2416",
+      "Tata 2518 E-III",
+      "Tata 4018",
       "Tata 407",
       "Tata 709",
       "Tata Ace",
+      "Tata Ace Gold",
+      "Tata Ace HT",
+      "Tata Ace HT Diesel",
+      "Tata Ace Mega",
+      "Tata Ace Venture",
+      "Tata Ace XL",
+      "Tata Ace Zip",
+      "Tata Altroz",
+      "Tata Curvv",
       "Tata Intra",
+      "Tata Intra V10",
+      "Tata Intra V20",
+      "Tata Intra V30",
+      "Tata LPK 2518",
       "Tata LPT",
       "Tata Magic",
+      "Tata Magic Express",
+      "Tata Magic Iris",
+      "Tata Magic Mantra",
+      "Tata Nexon",
+      "Tata Prima",
       "Tata Signa",
+      "Tata Super Ace",
+      "Tata V10",
+      "Tata Venture",
+      "Tata Winger",
+      "Tata Yodha",
       "Universal"
     ],
     "featured_products": [
@@ -833,7 +877,7 @@
     "active": true,
     "seo": {
       "title": "Tata Genuine Parts Parts | Souviks",
-      "description": "Souviks currently lists 101 active Tata Genuine Parts products across Bearings, Brakes, Clutch Parts, Cooling System, Electricals and more. The listed range is mapped to applications such as Tata Ace, Tata Magic, Tata LPT, Tata Intra, Tata 1109 and more and common replacement areas including Oil Seal, Timing Belt, Oil Filter, Fuel Filter, Brake Lining and more.  Manufacturer country: India. Current catalogue examples include Timing Belt, Taper Roller Bearing 30204, Assy. Clutch Disc and Cover 200. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 101 active Tata Genuine Parts products across Bearings, Brakes, Clutch Parts, Cooling System, Electricals and more. The listed range is mapped to applications such as Tata Ace, Tata Magic, Tata LPT, Universal, Tata Super Ace and more and common replacement areas including Oil Seal, Timing Belt, Oil Filter, Accelerator Cable, Filter Element and more.  Manufacturer country: India. Current catalogue examples include Timing Belt, Taper Roller Bearing 30204, Assy. Clutch Disc and Cover 200. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Tata Genuine Parts",
         "commercial vehicle spare parts",
@@ -858,8 +902,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 34 active Harish products across Fasteners & Hardware, Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516, Tata Prima, Universal, Tata Signa and more and common replacement areas including Washer, Spring Leaf Side Washer, Suspension Bush, Hydraulic Jack.  Current catalogue examples include 25 mm Spring Leaf Side Washer 4mm Thickness, 25 mm Spring Leaf Side Washer 5mm Thickness, 30 mm Spring Leaf Side Washer 4mm Thickness. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Harish products at Souviks cover Fasteners & Hardware, Suspension & Steering and applications across Tata LPT, Ashok Leyland 2516, Tata Prima and more.",
+    "description": "Souviks currently lists 34 active Harish products across Fasteners & Hardware, Suspension & Steering. The listed range is mapped to applications such as Universal, Tata Prima, Tata LPT, Tata Signa and common replacement areas including Washer, Spring Leaf Side Washer, Suspension Bush, Hydraulic Jack.  Current catalogue examples include 25 mm Spring Leaf Side Washer 4mm Thickness, 25 mm Spring Leaf Side Washer 5mm Thickness, 30 mm Spring Leaf Side Washer 4mm Thickness. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Harish products at Souviks cover Fasteners & Hardware, Suspension & Steering and applications across Universal, Tata Prima, Tata LPT and more.",
     "product_count": 34,
     "categories": [
       "fasteners-hardware",
@@ -872,15 +916,6 @@
       "washer"
     ],
     "vehicles": [
-      "Ashok Leyland 2516",
-      "Eicher 1110",
-      "Eicher Pro Series",
-      "Tata 1109",
-      "Tata 1210",
-      "Tata 1312",
-      "Tata 1512",
-      "Tata 407",
-      "Tata 709",
       "Tata LPT",
       "Tata Prima",
       "Tata Signa",
@@ -936,7 +971,7 @@
     "active": true,
     "seo": {
       "title": "Harish Parts | Souviks",
-      "description": "Souviks currently lists 34 active Harish products across Fasteners & Hardware, Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516, Tata Prima, Universal, Tata Signa and more and common replacement areas including Washer, Spring Leaf Side Washer, Suspension Bush, Hydraulic Jack.  Current catalogue examples include 25 mm Spring Leaf Side Washer 4mm Thickness, 25 mm Spring Leaf Side Washer 5mm Thickness, 30 mm Spring Leaf Side Washer 4mm Thickness. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 34 active Harish products across Fasteners & Hardware, Suspension & Steering. The listed range is mapped to applications such as Universal, Tata Prima, Tata LPT, Tata Signa and common replacement areas including Washer, Spring Leaf Side Washer, Suspension Bush, Hydraulic Jack.  Current catalogue examples include 25 mm Spring Leaf Side Washer 4mm Thickness, 25 mm Spring Leaf Side Washer 5mm Thickness, 30 mm Spring Leaf Side Washer 4mm Thickness. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Harish",
         "commercial vehicle spare parts",
@@ -961,8 +996,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 7 active Anupam products across Electricals. The listed range is mapped to applications such as Tata Ace, Tata 1210, Tata 1512, Ashok Leyland 2516, Tata Magic and more and common replacement areas including Combination Switch.  Current catalogue examples include Combination Switch Leyland N/M, Combination Switch TATA ACE, Combination Switch TATA 1109. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Anupam products at Souviks cover Electricals and applications across Tata Ace, Tata 1210, Tata 1512 and more.",
+    "description": "Souviks currently lists 7 active Anupam products across Electricals. The listed range is mapped to applications such as Tata Ace, Tata 1210, Ashok Leyland Ecomet, Ashok Leyland G45, Tata 207 New Model and more and common replacement areas including Combination Switch.  Current catalogue examples include Combination Switch Leyland N/M, Combination Switch TATA ACE, Combination Switch TATA 1109. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Anupam products at Souviks cover Electricals and applications across Tata Ace, Tata 1210, Ashok Leyland Ecomet and more.",
     "product_count": 7,
     "categories": [
       "electricals"
@@ -971,16 +1006,19 @@
       "combination-switch"
     ],
     "vehicles": [
-      "Ashok Leyland 2516",
-      "Eicher 1110",
+      "Ashok Leyland Ecomet",
+      "Ashok Leyland G45",
+      "Eicher Canter",
       "Tata 1109",
       "Tata 1210",
-      "Tata 1312",
-      "Tata 1512",
+      "Tata 1612",
+      "Tata 207 New Model",
+      "Tata 407 New Model",
       "Tata 709",
+      "Tata 909",
       "Tata Ace",
-      "Tata LPT",
-      "Tata Magic"
+      "Tata Marcopolo",
+      "Tata Spacio"
     ],
     "featured_products": [
       "SVKS000175",
@@ -1004,7 +1042,7 @@
     "active": true,
     "seo": {
       "title": "Anupam Parts | Souviks",
-      "description": "Souviks currently lists 7 active Anupam products across Electricals. The listed range is mapped to applications such as Tata Ace, Tata 1210, Tata 1512, Ashok Leyland 2516, Tata Magic and more and common replacement areas including Combination Switch.  Current catalogue examples include Combination Switch Leyland N/M, Combination Switch TATA ACE, Combination Switch TATA 1109. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 7 active Anupam products across Electricals. The listed range is mapped to applications such as Tata Ace, Tata 1210, Ashok Leyland Ecomet, Ashok Leyland G45, Tata 207 New Model and more and common replacement areas including Combination Switch.  Current catalogue examples include Combination Switch Leyland N/M, Combination Switch TATA ACE, Combination Switch TATA 1109. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Anupam",
         "commercial vehicle spare parts",
@@ -1029,8 +1067,8 @@
     "banner": "",
     "website": "https://www.unominda.com/",
     "country": "India",
-    "description": "Souviks currently lists 31 active UnoMinda products across Air System, Brakes, Electricals. The listed range is mapped to applications such as Universal, Tata LPT, Ashok Leyland 2516, Eicher Pro Series, Tata 1210 and more and common replacement areas including Head Light, Combination Switch, Reverse Switch, Horn, Brake Switch and more.  Manufacturer country: India. Current catalogue examples include 12V Reverse Horn TukTuk, RHIU 12/24V 6 Tone Siren, 24V Melody Trumpet Horn. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "UnoMinda products at Souviks cover Air System, Brakes, Electricals and applications across Universal, Tata LPT, Ashok Leyland 2516 and more.",
+    "description": "Souviks currently lists 31 active UnoMinda products across Air System, Brakes, Electricals. The listed range is mapped to applications such as Universal, Ashok Leyland 2516, Tata LPT, Eicher Pro Series, Tata 1210 and more and common replacement areas including Head Light, Combination Switch, Horn, Brake Switch, Battery Cable and more.  Manufacturer country: India. Current catalogue examples include 12V Reverse Horn TukTuk, RHN 12/24V 6 Tone Siren, 24V Melody Trumpet Horn. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "UnoMinda products at Souviks cover Air System, Brakes, Electricals and applications across Universal, Ashok Leyland 2516, Tata LPT and more.",
     "product_count": 31,
     "categories": [
       "air-system",
@@ -1057,20 +1095,20 @@
     "vehicles": [
       "Ashok Leyland 2516",
       "Ashok Leyland Boss",
-      "Ashok Leyland Captain",
       "Ashok Leyland Ecomet",
       "Ashok Leyland U-Truck",
-      "Eicher 1110",
       "Eicher Pro Series",
-      "Mahindra Blazo",
+      "Mahindra Bolero Marshall MaxiTruck",
       "Tata 1109",
       "Tata 1210",
       "Tata 1312",
+      "Tata 1510",
       "Tata 1512",
-      "Tata 407",
-      "Tata 709",
+      "Tata 2515",
+      "Tata 2516",
+      "Tata 2518",
+      "Tata 3118",
       "Tata LPT",
-      "Tata Prima",
       "Tata Signa",
       "Universal"
     ],
@@ -1121,7 +1159,7 @@
     "active": true,
     "seo": {
       "title": "UnoMinda Parts | Souviks",
-      "description": "Souviks currently lists 31 active UnoMinda products across Air System, Brakes, Electricals. The listed range is mapped to applications such as Universal, Tata LPT, Ashok Leyland 2516, Eicher Pro Series, Tata 1210 and more and common replacement areas including Head Light, Combination Switch, Reverse Switch, Horn, Brake Switch and more.  Manufacturer country: India. Current catalogue examples include 12V Reverse Horn TukTuk, RHIU 12/24V 6 Tone Siren, 24V Melody Trumpet Horn. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 31 active UnoMinda products across Air System, Brakes, Electricals. The listed range is mapped to applications such as Universal, Ashok Leyland 2516, Tata LPT, Eicher Pro Series, Tata 1210 and more and common replacement areas including Head Light, Combination Switch, Horn, Brake Switch, Battery Cable and more.  Manufacturer country: India. Current catalogue examples include 12V Reverse Horn TukTuk, RHN 12/24V 6 Tone Siren, 24V Melody Trumpet Horn. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "UnoMinda",
         "commercial vehicle spare parts",
@@ -1146,8 +1184,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 90 active ASK products across Brakes. The listed range is mapped to applications such as Ashok Leyland Ecomet, Tata LPT, Tata Prima, Tata WTP, AMW and more and common replacement areas including Brake Lining.  Current catalogue examples include Brake Lining with Rivets, Brake Lining with Rivets, Brake Lining with Rivets. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "ASK products at Souviks cover Brakes and applications across Ashok Leyland Ecomet, Tata LPT, Tata Prima and more.",
+    "description": "Souviks currently lists 90 active ASK products across Brakes. The listed range is mapped to applications such as Ashok Leyland Ecomet, Tata Prima, Tata WTP, AMW, York Axle and more and common replacement areas including Brake Lining.  Current catalogue examples include Brake Lining with Rivets, Brake Lining with Rivets, Brake Lining with Rivets. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "ASK products at Souviks cover Brakes and applications across Ashok Leyland Ecomet, Tata Prima, Tata WTP and more.",
     "product_count": 90,
     "categories": [
       "brakes"
@@ -1188,9 +1226,7 @@
       "Tata 709",
       "Tata 909",
       "Tata BS6",
-      "Tata LPT",
       "Tata Prima",
-      "Tata Signa",
       "Tata WTP",
       "Volvo BL 19071",
       "Volvo BL 19090",
@@ -1304,7 +1340,7 @@
     "active": true,
     "seo": {
       "title": "ASK Parts | Souviks",
-      "description": "Souviks currently lists 90 active ASK products across Brakes. The listed range is mapped to applications such as Ashok Leyland Ecomet, Tata LPT, Tata Prima, Tata WTP, AMW and more and common replacement areas including Brake Lining.  Current catalogue examples include Brake Lining with Rivets, Brake Lining with Rivets, Brake Lining with Rivets. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 90 active ASK products across Brakes. The listed range is mapped to applications such as Ashok Leyland Ecomet, Tata Prima, Tata WTP, AMW, York Axle and more and common replacement areas including Brake Lining.  Current catalogue examples include Brake Lining with Rivets, Brake Lining with Rivets, Brake Lining with Rivets. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "ASK",
         "commercial vehicle spare parts",
@@ -1329,8 +1365,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 1 active ABC products across Bearings. The listed range is mapped to applications such as Universal and common replacement areas including Taper Roller Bearing.  Current catalogue examples include Taper Roller Bearing. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "ABC products at Souviks cover Bearings and applications across Universal.",
+    "description": "Souviks currently lists 1 active ABC products across Bearings. The listed range is mapped to applications such as — and common replacement areas including Taper Roller Bearing.  Current catalogue examples include Taper Roller Bearing. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "ABC products at Souviks cover Bearings and applications across —.",
     "product_count": 1,
     "categories": [
       "bearings"
@@ -1338,9 +1374,7 @@
     "subcategories": [
       "taper-roller-bearing"
     ],
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured_products": [
       "SVKS000211"
     ],
@@ -1351,7 +1385,7 @@
     "active": true,
     "seo": {
       "title": "ABC Parts | Souviks",
-      "description": "Souviks currently lists 1 active ABC products across Bearings. The listed range is mapped to applications such as Universal and common replacement areas including Taper Roller Bearing.  Current catalogue examples include Taper Roller Bearing. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 1 active ABC products across Bearings. The listed range is mapped to applications such as — and common replacement areas including Taper Roller Bearing.  Current catalogue examples include Taper Roller Bearing. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "ABC",
         "commercial vehicle spare parts",
@@ -1376,21 +1410,16 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 1 active Delphi-TVS products across Filters. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516, Eicher Pro Series, Eicher 1110 and common replacement areas including Air Filter.  Current catalogue examples include 91 B3-136 Assy. Twin Filter Head. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Delphi-TVS products at Souviks cover Filters and applications across Tata LPT, Ashok Leyland 2516, Eicher Pro Series and more.",
+    "description": "Souviks currently lists 1 active Delphi-TVS products across Filters. The listed range is mapped to applications such as — and common replacement areas including Filter Head.  Current catalogue examples include 91 B3-136 Twin Fuel Filter Head Assembly. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Delphi-TVS products at Souviks cover Filters and applications across —.",
     "product_count": 1,
     "categories": [
       "filters"
     ],
     "subcategories": [
-      "air-filter"
+      "filter-head"
     ],
-    "vehicles": [
-      "Ashok Leyland 2516",
-      "Eicher 1110",
-      "Eicher Pro Series",
-      "Tata LPT"
-    ],
+    "vehicles": [],
     "featured_products": [
       "SVKS000212"
     ],
@@ -1401,7 +1430,7 @@
     "active": true,
     "seo": {
       "title": "Delphi-TVS Parts | Souviks",
-      "description": "Souviks currently lists 1 active Delphi-TVS products across Filters. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516, Eicher Pro Series, Eicher 1110 and common replacement areas including Air Filter.  Current catalogue examples include 91 B3-136 Assy. Twin Filter Head. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 1 active Delphi-TVS products across Filters. The listed range is mapped to applications such as — and common replacement areas including Filter Head.  Current catalogue examples include 91 B3-136 Twin Fuel Filter Head Assembly. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Delphi-TVS",
         "commercial vehicle spare parts",
@@ -1426,8 +1455,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 15 active Alok products across Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Tata 2416, Tata Ace, Ashok Leyland 2516, Tata 709 and more and common replacement areas including Tie Rod End, Drag Link.  Current catalogue examples include Drag Link End T-3178 III, Tie Rod Ends Tata Ace Mega RH/LH Pair, Tie Rod Ends Tata Ace HT RH/LH Pair. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Alok products at Souviks cover Suspension & Steering and applications across Tata LPT, Tata 2416, Tata Ace and more.",
+    "description": "Souviks currently lists 15 active Alok products across Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Tata 2416, Tata Ace Mega, Tata Ace HT, Ashok Leyland 2516 and more and common replacement areas including Tie Rod End, Drag Link.  Current catalogue examples include Drag Link End T-3178 III, Tie Rod Ends Tata Ace Mega RH/LH Pair, Tie Rod Ends Tata Ace HT RH/LH Pair. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Alok products at Souviks cover Suspension & Steering and applications across Tata LPT, Tata 2416, Tata Ace Mega and more.",
     "product_count": 15,
     "categories": [
       "suspension-steering"
@@ -1443,7 +1472,8 @@
       "Ashok Leyland U-Truck",
       "Tata 2416",
       "Tata 709",
-      "Tata Ace",
+      "Tata Ace HT",
+      "Tata Ace Mega",
       "Tata LPT",
       "Tractors"
     ],
@@ -1473,7 +1503,7 @@
     "active": true,
     "seo": {
       "title": "Alok Parts | Souviks",
-      "description": "Souviks currently lists 15 active Alok products across Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Tata 2416, Tata Ace, Ashok Leyland 2516, Tata 709 and more and common replacement areas including Tie Rod End, Drag Link.  Current catalogue examples include Drag Link End T-3178 III, Tie Rod Ends Tata Ace Mega RH/LH Pair, Tie Rod Ends Tata Ace HT RH/LH Pair. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 15 active Alok products across Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Tata 2416, Tata Ace Mega, Tata Ace HT, Ashok Leyland 2516 and more and common replacement areas including Tie Rod End, Drag Link.  Current catalogue examples include Drag Link End T-3178 III, Tie Rod Ends Tata Ace Mega RH/LH Pair, Tie Rod Ends Tata Ace HT RH/LH Pair. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Alok",
         "commercial vehicle spare parts",
@@ -1553,8 +1583,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 2 active BIR products across Engine Components, Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516, Tata Signa and common replacement areas including Suspension Bush, Engine Mount.  Current catalogue examples include Balance Rod Bush, Rear Engine Mount Signa 16mm. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "BIR products at Souviks cover Engine Components, Suspension & Steering and applications across Tata LPT, Ashok Leyland 2516, Tata Signa.",
+    "description": "Souviks currently lists 2 active BIR products across Engine Components, Suspension & Steering. The listed range is mapped to applications such as Tata Signa and common replacement areas including Suspension Bush, Engine Mount.  Current catalogue examples include Balance Rod Bush, Rear Engine Mount Signa 16mm. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "BIR products at Souviks cover Engine Components, Suspension & Steering and applications across Tata Signa.",
     "product_count": 2,
     "categories": [
       "engine-components",
@@ -1565,8 +1595,6 @@
       "suspension-bush"
     ],
     "vehicles": [
-      "Ashok Leyland 2516",
-      "Tata LPT",
       "Tata Signa"
     ],
     "featured_products": [
@@ -1581,7 +1609,7 @@
     "active": true,
     "seo": {
       "title": "BIR Parts | Souviks",
-      "description": "Souviks currently lists 2 active BIR products across Engine Components, Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516, Tata Signa and common replacement areas including Suspension Bush, Engine Mount.  Current catalogue examples include Balance Rod Bush, Rear Engine Mount Signa 16mm. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 2 active BIR products across Engine Components, Suspension & Steering. The listed range is mapped to applications such as Tata Signa and common replacement areas including Suspension Bush, Engine Mount.  Current catalogue examples include Balance Rod Bush, Rear Engine Mount Signa 16mm. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "BIR",
         "commercial vehicle spare parts",
@@ -1606,8 +1634,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 11 active BGL products across Clutch Parts. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516, Mahindra Blazo, Tata Ultra, Tata Signa and more and common replacement areas including Clutch Plate, Flywheel Assembly, Pressure Plate, Clutch Spring, Clutch Cover.  Current catalogue examples include 15 IPL-WP C.P. AL Fan Type 15\" Wider Pad, 380 PTB15-WP Clutch Plate 380 1.5\" Wider Pad, 380 CT Cover Assy. for 380 Dia. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "BGL products at Souviks cover Clutch Parts and applications across Tata LPT, Ashok Leyland 2516, Mahindra Blazo and more.",
+    "description": "Souviks currently lists 11 active BGL products across Clutch Parts. The listed range is mapped to applications such as Mahindra Blazo, Ashok Leyland 4019, Tractors, Tata LPT, Ashok Leyland 2516 and common replacement areas including Clutch Plate, Flywheel Assembly, Pressure Plate, Clutch Spring, Clutch Cover.  Current catalogue examples include 15 IPL-WP C.P. AL Fan Type 15\" Wider Pad, 380 PTB15-WP Clutch Plate 380 1.5\" Wider Pad, 380 CT Cover Assy. for 380 Dia. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "BGL products at Souviks cover Clutch Parts and applications across Mahindra Blazo, Ashok Leyland 4019, Tractors and more.",
     "product_count": 11,
     "categories": [
       "clutch-parts"
@@ -1621,11 +1649,9 @@
     ],
     "vehicles": [
       "Ashok Leyland 2516",
+      "Ashok Leyland 4019",
       "Mahindra Blazo",
       "Tata LPT",
-      "Tata Prima",
-      "Tata Signa",
-      "Tata Ultra",
       "Tractors"
     ],
     "featured_products": [
@@ -1655,7 +1681,7 @@
     "active": true,
     "seo": {
       "title": "BGL Parts | Souviks",
-      "description": "Souviks currently lists 11 active BGL products across Clutch Parts. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516, Mahindra Blazo, Tata Ultra, Tata Signa and more and common replacement areas including Clutch Plate, Flywheel Assembly, Pressure Plate, Clutch Spring, Clutch Cover.  Current catalogue examples include 15 IPL-WP C.P. AL Fan Type 15\" Wider Pad, 380 PTB15-WP Clutch Plate 380 1.5\" Wider Pad, 380 CT Cover Assy. for 380 Dia. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 11 active BGL products across Clutch Parts. The listed range is mapped to applications such as Mahindra Blazo, Ashok Leyland 4019, Tractors, Tata LPT, Ashok Leyland 2516 and common replacement areas including Clutch Plate, Flywheel Assembly, Pressure Plate, Clutch Spring, Clutch Cover.  Current catalogue examples include 15 IPL-WP C.P. AL Fan Type 15\" Wider Pad, 380 PTB15-WP Clutch Plate 380 1.5\" Wider Pad, 380 CT Cover Assy. for 380 Dia. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "BGL",
         "commercial vehicle spare parts",
@@ -1680,8 +1706,8 @@
     "banner": "",
     "website": "https://www.bosch.in/",
     "country": "Germany",
-    "description": "Souviks currently lists 34 active Bosch products across Electricals, Filters. The listed range is mapped to applications such as Universal, Tractors, Eicher Pro Series, Tata LPT, Tata 407 and more and common replacement areas including Fuel Filter, Light Holder, Clutch Drive, Oil Filter, Armature and more.  Manufacturer country: Germany. Current catalogue examples include Diesel Filter (with Water Separator), Fuel Filter, Diesel Filter. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Bosch products at Souviks cover Electricals, Filters and applications across Universal, Tractors, Eicher Pro Series and more.",
+    "description": "Souviks currently lists 34 active Bosch products across Electricals, Filters. The listed range is mapped to applications such as Universal, Tractors, Tata 407, Eicher Jumbo 20.16, Eicher Pro 3013 and more and common replacement areas including Fuel Filter, Light Holder, Clutch Drive, Oil Filter, Armature and more.  Manufacturer country: Germany. Current catalogue examples include Primary Fuel Filter - Spin-On, Fuel Filter, Diesel Filter. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Bosch products at Souviks cover Electricals, Filters and applications across Universal, Tractors, Tata 407 and more.",
     "product_count": 34,
     "categories": [
       "electricals",
@@ -1692,7 +1718,6 @@
       "bulb",
       "clutch-drive",
       "fuel-filter",
-      "fuel-water-separator",
       "gear-train",
       "light-holder",
       "oil-filter",
@@ -1702,11 +1727,47 @@
       "voltage-regulator"
     ],
     "vehicles": [
+      "Ashok Leyland Artik 3014",
       "Ashok Leyland Captain",
+      "Ashok Leyland Cheetah",
+      "Ashok Leyland Comet 1616H",
+      "Ashok Leyland MiTR",
+      "Ashok Leyland Partner",
+      "Chevrolet Tavera",
+      "Eicher 10.75",
+      "Eicher 10.90",
+      "Eicher 10.90 L40",
+      "Eicher 20.15 H BS III",
+      "Eicher E2 Plus",
+      "Eicher Galaxy 30.25",
+      "Eicher Galaxy 30.25 XP",
+      "Eicher Galaxy 33.25",
+      "Eicher Jumbo 15.16",
+      "Eicher Jumbo 20.16",
+      "Eicher Pro 1049",
+      "Eicher Pro 3012 TCI BS IV",
+      "Eicher Pro 3013",
+      "Eicher Pro 3015 TCI BS IV",
       "Eicher Pro Series",
+      "Eicher Pro Series 1075",
+      "Eicher Pro Series 1080",
+      "Mahindra Bolero",
+      "Tata 1210",
+      "Tata 1510",
+      "Tata 1612",
       "Tata 407",
+      "Tata 609",
       "Tata 709",
+      "Tata 909",
       "Tata LPT",
+      "Tata LPT 1516",
+      "Tata LPT 1613",
+      "Tata LPT 810 Ex2 BS IV",
+      "Tata LPT 909 BS IV",
+      "Tata Marcopolo",
+      "Tata SE 1613 BS IV",
+      "Tata SK 1613 BS IV",
+      "Tata Sumo Gold",
       "Tractors",
       "Universal"
     ],
@@ -1760,7 +1821,7 @@
     "active": true,
     "seo": {
       "title": "Bosch Parts | Souviks",
-      "description": "Souviks currently lists 34 active Bosch products across Electricals, Filters. The listed range is mapped to applications such as Universal, Tractors, Eicher Pro Series, Tata LPT, Tata 407 and more and common replacement areas including Fuel Filter, Light Holder, Clutch Drive, Oil Filter, Armature and more.  Manufacturer country: Germany. Current catalogue examples include Diesel Filter (with Water Separator), Fuel Filter, Diesel Filter. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 34 active Bosch products across Electricals, Filters. The listed range is mapped to applications such as Universal, Tractors, Tata 407, Eicher Jumbo 20.16, Eicher Pro 3013 and more and common replacement areas including Fuel Filter, Light Holder, Clutch Drive, Oil Filter, Armature and more.  Manufacturer country: Germany. Current catalogue examples include Primary Fuel Filter - Spin-On, Fuel Filter, Diesel Filter. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Bosch",
         "commercial vehicle spare parts",
@@ -1785,8 +1846,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 2 active Motherson products across Electricals. The listed range is mapped to applications such as Universal and common replacement areas including Wire.  Current catalogue examples include 1.0 sq mm Thin Wall PVC Cbl - black 25m, 1.0 sq mm Thin Wall PVC Cbl - black 25m. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Motherson products at Souviks cover Electricals and applications across Universal.",
+    "description": "Souviks currently lists 2 active Motherson products across Electricals. The listed range is mapped to applications such as — and common replacement areas including Wire.  Current catalogue examples include 1.0 sq mm Thin Wall PVC Cbl - black 25m, 1.0 sq mm Thin Wall PVC Cable - Red, 25 m. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Motherson products at Souviks cover Electricals and applications across —.",
     "product_count": 2,
     "categories": [
       "electricals"
@@ -1794,9 +1855,7 @@
     "subcategories": [
       "wire"
     ],
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured_products": [
       "SVKS000243",
       "SVKS000244"
@@ -1809,7 +1868,7 @@
     "active": true,
     "seo": {
       "title": "Motherson Parts | Souviks",
-      "description": "Souviks currently lists 2 active Motherson products across Electricals. The listed range is mapped to applications such as Universal and common replacement areas including Wire.  Current catalogue examples include 1.0 sq mm Thin Wall PVC Cbl - black 25m, 1.0 sq mm Thin Wall PVC Cbl - black 25m. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 2 active Motherson products across Electricals. The listed range is mapped to applications such as — and common replacement areas including Wire.  Current catalogue examples include 1.0 sq mm Thin Wall PVC Cbl - black 25m, 1.0 sq mm Thin Wall PVC Cable - Red, 25 m. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Motherson",
         "commercial vehicle spare parts",
@@ -1834,19 +1893,16 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 2 active MSL products across Clutch Parts. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516 and common replacement areas including Clutch Spring.  Current catalogue examples include Withdrawal Plate Push Type, Withdrawal Plate GB 75 (6mm). Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "MSL products at Souviks cover Clutch Parts and applications across Tata LPT, Ashok Leyland 2516.",
+    "description": "Souviks currently lists 2 active MSL products across Clutch Parts. The listed range is mapped to applications such as — and common replacement areas including Clutch Release Parts.  Current catalogue examples include Withdrawal Plate Push Type, Withdrawal Plate GB 75 (6mm). Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "MSL products at Souviks cover Clutch Parts and applications across —.",
     "product_count": 2,
     "categories": [
       "clutch-parts"
     ],
     "subcategories": [
-      "clutch-spring"
+      "clutch-release-parts"
     ],
-    "vehicles": [
-      "Ashok Leyland 2516",
-      "Tata LPT"
-    ],
+    "vehicles": [],
     "featured_products": [
       "SVKS000245",
       "SVKS000246"
@@ -1859,7 +1915,7 @@
     "active": true,
     "seo": {
       "title": "MSL Parts | Souviks",
-      "description": "Souviks currently lists 2 active MSL products across Clutch Parts. The listed range is mapped to applications such as Tata LPT, Ashok Leyland 2516 and common replacement areas including Clutch Spring.  Current catalogue examples include Withdrawal Plate Push Type, Withdrawal Plate GB 75 (6mm). Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 2 active MSL products across Clutch Parts. The listed range is mapped to applications such as — and common replacement areas including Clutch Release Parts.  Current catalogue examples include Withdrawal Plate Push Type, Withdrawal Plate GB 75 (6mm). Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "MSL",
         "commercial vehicle spare parts",
@@ -1884,20 +1940,16 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 1 active Compo products across Brakes. The listed range is mapped to applications such as Tata Ace, Tata Magic, Tata Intra and common replacement areas including Brake Disc.  Current catalogue examples include CDP 245 - Disc Brake Pad. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Compo products at Souviks cover Brakes and applications across Tata Ace, Tata Magic, Tata Intra.",
+    "description": "Souviks currently lists 1 active Compo products across Brakes. The listed range is mapped to applications such as — and common replacement areas including Brake Pad.  Current catalogue examples include CDP 245 - Disc Brake Pad. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Compo products at Souviks cover Brakes and applications across —.",
     "product_count": 1,
     "categories": [
       "brakes"
     ],
     "subcategories": [
-      "brake-disc"
+      "brake-pad"
     ],
-    "vehicles": [
-      "Tata Ace",
-      "Tata Intra",
-      "Tata Magic"
-    ],
+    "vehicles": [],
     "featured_products": [
       "SVKS000247"
     ],
@@ -1908,7 +1960,7 @@
     "active": true,
     "seo": {
       "title": "Compo Parts | Souviks",
-      "description": "Souviks currently lists 1 active Compo products across Brakes. The listed range is mapped to applications such as Tata Ace, Tata Magic, Tata Intra and common replacement areas including Brake Disc.  Current catalogue examples include CDP 245 - Disc Brake Pad. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 1 active Compo products across Brakes. The listed range is mapped to applications such as — and common replacement areas including Brake Pad.  Current catalogue examples include CDP 245 - Disc Brake Pad. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Compo",
         "commercial vehicle spare parts",
@@ -1933,8 +1985,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 1 active Comet products across Electricals. The listed range is mapped to applications such as Universal and common replacement areas including Bulb.  Current catalogue examples include Halogen Bulb H1 12V 100W. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Comet products at Souviks cover Electricals and applications across Universal.",
+    "description": "Souviks currently lists 1 active Comet products across Electricals. The listed range is mapped to applications such as — and common replacement areas including Bulb.  Current catalogue examples include Halogen Bulb H1 12V 100W. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Comet products at Souviks cover Electricals and applications across —.",
     "product_count": 1,
     "categories": [
       "electricals"
@@ -1942,9 +1994,7 @@
     "subcategories": [
       "bulb"
     ],
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured_products": [
       "SVKS000249"
     ],
@@ -1955,7 +2005,7 @@
     "active": true,
     "seo": {
       "title": "Comet Parts | Souviks",
-      "description": "Souviks currently lists 1 active Comet products across Electricals. The listed range is mapped to applications such as Universal and common replacement areas including Bulb.  Current catalogue examples include Halogen Bulb H1 12V 100W. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 1 active Comet products across Electricals. The listed range is mapped to applications such as — and common replacement areas including Bulb.  Current catalogue examples include Halogen Bulb H1 12V 100W. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Comet",
         "commercial vehicle spare parts",
@@ -2118,8 +2168,14 @@
       "Ashok Leyland U-Truck",
       "Eicher Pro Series",
       "Tata 1512",
+      "Tata 1612",
+      "Tata 1618",
+      "Tata 2213",
       "Tata 2416",
+      "Tata 2515",
+      "Tata 4018",
       "Tata LPT",
+      "Tata LPT 1613",
       "Tata Prima",
       "Tata Signa",
       "Universal"
@@ -4282,8 +4338,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 24 active Pix products across Engine Components. The listed range is mapped to applications such as Ashok Leyland 2516, Tata 1109, Tata 1312, Tata 1210, Tata 1512 and more and common replacement areas including Timing Belt.  Current catalogue examples include 8PK-1250 EPDM V Belt, 8PK-1397 EPDM V Belt, AUAVX13-1325. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Pix products at Souviks cover Engine Components and applications across Ashok Leyland 2516, Tata 1109, Tata 1312 and more.",
+    "description": "Souviks currently lists 24 active Pix products across Engine Components. The listed range is mapped to applications such as Tata 1109, Ashok Leyland 2516, Tata 1312, Tata 1210, Tata 1512 and more and common replacement areas including Timing Belt.  Current catalogue examples include 8PK-1250 EPDM V Belt, 8PK-1397 EPDM V Belt, AUAVX13-1325. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Pix products at Souviks cover Engine Components and applications across Tata 1109, Ashok Leyland 2516, Tata 1312 and more.",
     "product_count": 24,
     "categories": [
       "engine-components"
@@ -4343,7 +4399,7 @@
     "active": true,
     "seo": {
       "title": "Pix Parts | Souviks",
-      "description": "Souviks currently lists 24 active Pix products across Engine Components. The listed range is mapped to applications such as Ashok Leyland 2516, Tata 1109, Tata 1312, Tata 1210, Tata 1512 and more and common replacement areas including Timing Belt.  Current catalogue examples include 8PK-1250 EPDM V Belt, 8PK-1397 EPDM V Belt, AUAVX13-1325. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 24 active Pix products across Engine Components. The listed range is mapped to applications such as Tata 1109, Ashok Leyland 2516, Tata 1312, Tata 1210, Tata 1512 and more and common replacement areas including Timing Belt.  Current catalogue examples include 8PK-1250 EPDM V Belt, 8PK-1397 EPDM V Belt, AUAVX13-1325. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Pix",
         "commercial vehicle spare parts",
@@ -4449,8 +4505,8 @@
     "banner": "",
     "website": "",
     "country": "",
-    "description": "Souviks currently lists 4 active Sargun products across Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Tata 1312, Ashok Leyland 2516 and common replacement areas including Cross Joint.  Current catalogue examples include UJ Cross 46 mm, UJ Cross 42 x 129, UJ Cross 48 x 135. Use the part number, application and vehicle details when checking fitment.",
-    "short_description": "Sargun products at Souviks cover Suspension & Steering and applications across Tata LPT, Tata 1312, Ashok Leyland 2516.",
+    "description": "Souviks currently lists 4 active Sargun products across Suspension & Steering. The listed range is mapped to applications such as Tata 1312, Tata LPT 1613, Tata 2515, Tata 4018, Tata 3118 and more and common replacement areas including Cross Joint.  Current catalogue examples include UJ Cross 46 mm, UJ Cross 42 x 129, UJ Cross 48 x 135. Use the part number, application and vehicle details when checking fitment.",
+    "short_description": "Sargun products at Souviks cover Suspension & Steering and applications across Tata 1312, Tata LPT 1613, Tata 2515 and more.",
     "product_count": 4,
     "categories": [
       "suspension-steering"
@@ -4459,9 +4515,12 @@
       "cross-joint"
     ],
     "vehicles": [
-      "Ashok Leyland 2516",
       "Tata 1312",
-      "Tata LPT"
+      "Tata 2515",
+      "Tata 3118",
+      "Tata 4018",
+      "Tata LPT",
+      "Tata LPT 1613"
     ],
     "featured_products": [
       "SVKS000428",
@@ -4479,7 +4538,7 @@
     "active": true,
     "seo": {
       "title": "Sargun Parts | Souviks",
-      "description": "Souviks currently lists 4 active Sargun products across Suspension & Steering. The listed range is mapped to applications such as Tata LPT, Tata 1312, Ashok Leyland 2516 and common replacement areas including Cross Joint.  Current catalogue examples include UJ Cross 46 mm, UJ Cross 42 x 129, UJ Cross 48 x 135. Use the part number, application and vehicle details when checking fitment.",
+      "description": "Souviks currently lists 4 active Sargun products across Suspension & Steering. The listed range is mapped to applications such as Tata 1312, Tata LPT 1613, Tata 2515, Tata 4018, Tata 3118 and more and common replacement areas including Cross Joint.  Current catalogue examples include UJ Cross 46 mm, UJ Cross 42 x 129, UJ Cross 48 x 135. Use the part number, application and vehicle details when checking fitment.",
       "keywords": [
         "Sargun",
         "commercial vehicle spare parts",
