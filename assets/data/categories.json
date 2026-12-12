@@ -293,14 +293,15 @@
     "featured": false,
     "active": true,
     "seo": {
-      "title": "Filters Parts | Souviks",
+      "title": "Truck Air, Fuel & Oil Filters | Souviks",
       "description": "Filters covers 113 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland Artik 3014, Ashok Leyland Captain, Ashok Leyland Cheetah, Ashok Leyland Comet 1616H and more. The category includes subcategories such as Air Filter, Coolant Filter, Filter Element, Filter Head, Filter Housing and more and brands including Bosch, Delphi-TVS, Fleetguard, Leyparts, Mahle and more.",
       "keywords": [
         "Filters",
         "commercial vehicle spare parts",
         "truck spare parts"
       ],
-      "canonical": "https://www.souviks.co.in/en/categories/filters"
+      "canonical": "https://www.souviks.co.in/en/categories/filters",
+      "apply_title_to_page": true
     },
     "schema": {},
     "created_at": "2026-10-04T18:42:42.974884",
@@ -1700,14 +1701,15 @@
     "featured": false,
     "active": true,
     "seo": {
-      "title": "Suspension & Steering Parts | Souviks",
+      "title": "Commercial Vehicle Suspension & Steering Parts | Souviks",
       "description": "Suspension & Steering covers 571 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland Stallion and more. The category includes subcategories such as Axle Shaft, Bracket, Center Bolt, Cotter Bolt, Cross Joint and more and brands including Alok, BIR, Everest, GS, Harish and more.",
       "keywords": [
         "Suspension & Steering",
         "commercial vehicle spare parts",
         "truck spare parts"
       ],
-      "canonical": "https://www.souviks.co.in/en/categories/suspension-steering"
+      "canonical": "https://www.souviks.co.in/en/categories/suspension-steering",
+      "apply_title_to_page": true
     },
     "schema": {},
     "created_at": "2026-10-04T18:42:42.974884",
