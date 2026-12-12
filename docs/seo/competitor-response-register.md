@@ -13,6 +13,24 @@
 
 **Additional watchlist:** SSPine Tec is mentioned in the PDF as a site promoting truck-parts e-commerce, vehicle discovery, pricing and fitment help. It is not part of the core three-competitor comparison.
 
+## 1A. Live public-page recheck — 12 December 2026
+
+The three competitors named in the source PDF were rechecked through public page fetches. These are observed page features and website-published claims, not independently audited operating metrics.
+
+| Competitor | Current public-page evidence observed | Verification limitation |
+|---|---|---|
+| PartsDeal | Homepage still presents a “Parts Finder” fast lookup and a four-step journey: intelligent search, expert verification, wholesale order and active tracking. It states 15,000+ products and 30+ OEM brands, and separately refers to “8,000+ available SKUs” in its search copy. | These are PartsDeal's own claims. The two inventory figures may describe different measures; no independent count was performed. The page also advertises 24-hour average dispatch and 2,000+ customers; not audited. |
+| Trendy Automobile Components | The URL named in the PDF, https://www.trucksparepart.in/, returned HTTP 403 to the public fetcher during this recheck. | Its PDF observations (6,500+ assortment claim, catalogue downloads and service claims) remain historical public-crawl findings, not revalidated on 12 December. Do not assume the current site has not changed. |
+| CV Spares | Homepage currently exposes filters for vehicle maker and category, a product catalogue with OE/reference and application details, and a “Commercial Applications” area. The public /parts-index page is titled “Commercial Vehicle OE Part Number Index” and lists OE values, product descriptions and replacement/SKU references. | Public-page feature evidence only. It does not prove data completeness, fitment accuracy, search traffic, sales or backlink strength. |
+
+Live URLs:
+- https://www.partsdeal.com/
+- https://www.trucksparepart.in/ (403 on this fetch)
+- https://cvspares.in/
+- https://cvspares.in/parts-index
+
+**Decision:** PartsDeal and CV Spares continue to demonstrate the specific discovery features highlighted in the PDF. Trendy's download/catalogue capability should remain in the competitor hypothesis set until a human/browser-accessible check can revalidate the 403-blocked page. None of these observations proves why a competitor ranks above a Souviks URL.
+
 ## 2. Strategic lessons translated into Souviks actions
 
 ### PartsDeal — component taxonomy and reference finder
