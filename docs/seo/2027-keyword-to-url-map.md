@@ -24,10 +24,10 @@ The PDF explicitly says these are strategic targets, not verified monthly search
 | 10 | Eicher Pro Series spare parts | `/en/vehicles/eicher-pro-series` | Existing vehicle page; validate model-family limitations. |
 | 11 | Fleetguard filters price India | `/en/brands/fleetguard` | Existing brand page; support with `/en/categories/filters`; do not imply live price where quote/stock is unconfirmed. |
 | 12 | Fleetguard FF5551 filter | `/en/products/fuel-filter-2515-to-4018-bs-6-isbe-bs-iv-filter` | Exact MPN match exists; audit snippet, product schema, image, price and availability. |
-| 13 | Fleetguard LF9028 filter | `/en/products/lf0902800-lf9028` | Exact alternate/reference match exists; ensure displayed identifiers match catalogue evidence. |
+| 13 | Fleetguard LF9028 filter | `/en/products/lf0902800-lf9028` | Candidate destination: page title identifies LF0902800 (LF9028), but its meta description reports a different catalogue part number (252718130145). Reconcile the manufacturer/alternate-reference mapping before claiming an exact cross-reference. |
 | 14 | WABCO DDU repair kit | `/en/products/wabco-300003086-ddu-repair-kit` | Existing product; verify WABCO 300003086 / manufacturer reference 885444202516 and exact search intent. |
 | 15 | WABCO slack adjuster repair kit | `/en/brands/wabco` | Provisional brand destination; identify exact matching kit and fitment before assigning a product URL. |
-| 16 | Tata Ace clutch kit 885425092829 | `/en/products/885425092829-set-of-3-cp-pr-crb-190-dia` | Exact-reference product route; preserve the verified component and vehicle description. |
+| 16 | Tata Ace 3-piece clutch set (CP + PR + CRB) 885425092829 | `/en/products/885425092829-set-of-3-cp-pr-crb-190-dia` | Product H1 identifies a 3-piece CP + PR + CRB set, 190 Dia, for Tata Ace. Keep the mapped query limited to this recorded product identity; do not widen it to other clutch-kit variants. |
 | 17 | Tata Ace clutch kit 885425102829 | `/en/products/885425102829-kit-clpr-plate-tata-ace-wbrg` | Exact-reference product route; preserve the verified component and vehicle description. |
 | 18 | 554629100109 concentric slave cylinder | `/en/products/554629100109-concentric-slave-cylinder-assy-bs6` | Exact-reference product route; verify product schema and application evidence. |
 | 19 | Texspin grease price | `/en/brands/texspin` | Brand page as initial destination; choose one grease PDP only after confirming the exact Tex-Lube/product identity and commercial state. |
