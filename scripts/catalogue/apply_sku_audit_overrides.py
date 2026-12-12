@@ -266,8 +266,6 @@ def main() -> int:
             manufacturer_name = str(addition.get("manufacturer_name") or "").strip()
             if not all((vehicle_id, slug, model, manufacturer_name)):
                 raise SystemExit("Vehicle entity addition needs id, slug, model and manufacturer_name")
-            if vehicle_id in vehicles_by_id:
-                raise SystemExit(f"Vehicle entity already exists: {vehicle_id}")
             if set(addition) - {"id", "slug", "model", "manufacturer_name", "aliases", "vehicle_type"}:
                 raise SystemExit(f"Unsupported vehicle entity addition fields for {vehicle_id}")
             vehicle_type = str(addition.get("vehicle_type") or "Commercial Vehicle").strip()
@@ -276,6 +274,44 @@ def main() -> int:
             addition_aliases = addition.get("aliases", [])
             if not isinstance(addition_aliases, list):
                 raise SystemExit(f"Vehicle aliases must be a list for {vehicle_id}")
+
+            existing = vehicles_by_id.get(vehicle_id)
+            if existing is not None:
+                # A catalogue build may apply this manifest repeatedly. Reuse a
+                # pre-existing entity only when its stable identity matches the
+                # approved manifest; preserve build-generated counts, descriptions
+                # and product membership instead of replacing the entity.
+                existing_manufacturer = str(
+                    (existing.get("manufacturer") or {}).get("name") or ""
+                ).strip().casefold()
+                expected_manufacturer = manufacturer_name.casefold()
+                manufacturer_pair = {existing_manufacturer, expected_manufacturer}
+                manufacturer_matches = (
+                    existing_manufacturer == expected_manufacturer
+                    or manufacturer_pair == {"maruti", "maruti suzuki"}
+                )
+                if (
+                    str(existing.get("slug") or "").strip() != slug
+                    or str(existing.get("model") or "").strip() != model
+                    or str(existing.get("vehicle_type") or "Commercial Vehicle").strip() != vehicle_type
+                    or str(existing.get("entity_type") or "vehicle_model") != "vehicle_model"
+                    or not manufacturer_matches
+                ):
+                    raise SystemExit(
+                        f"Conflicting existing vehicle entity for {vehicle_id}; "
+                        "refusing to overwrite its identity"
+                    )
+                aliases = existing.setdefault("aliases", [])
+                if not isinstance(aliases, list):
+                    raise SystemExit(f"Existing vehicle aliases must be a list for {vehicle_id}")
+                existing_aliases = {str(value).strip().casefold() for value in aliases}
+                for value in addition_aliases:
+                    alias = str(value or "").strip()
+                    if alias and alias.casefold() not in existing_aliases:
+                        aliases.append(alias)
+                        existing_aliases.add(alias.casefold())
+                continue
+
             vehicle = {
                 "id": vehicle_id, "slug": slug,
                 "manufacturer": {"id": "", "name": manufacturer_name, "logo": ""},
