@@ -60,6 +60,48 @@ def main() -> None:
     by_id = {str(product.get("id") or ""): product for product in catalogue if isinstance(product, dict)}
     projection_by_id = {str(product.get("id") or ""): product for product in projection if isinstance(product, dict)}
 
+    # The publisher reapplies the SKU manifest on later builds. Every declared
+    # vehicle entity must therefore already exist with the same stable identity;
+    # approved aliases must survive without duplicating or replacing page data.
+    entity_additions = manifest.get("vehicle_entity_additions", [])
+    entity_ids = [str(item.get("id") or "") for item in entity_additions if isinstance(item, dict)]
+    if len(entity_ids) != len(entity_additions) or len(entity_ids) != len(set(entity_ids)):
+        raise SystemExit("SKU audit vehicle entity additions must have unique, valid IDs.")
+    vehicles_by_id = {
+        str(item.get("id") or ""): item
+        for item in vehicle_master
+        if isinstance(item, dict) and str(item.get("id") or "")
+    }
+    for addition in entity_additions:
+        vehicle_id = str(addition["id"])
+        vehicle = vehicles_by_id.get(vehicle_id)
+        if vehicle is None:
+            raise SystemExit(f"{vehicle_id}: approved SKU audit vehicle entity was not created.")
+        expected_manufacturer = str(addition.get("manufacturer_name") or "").strip().casefold()
+        actual_manufacturer = str((vehicle.get("manufacturer") or {}).get("name") or "").strip().casefold()
+        manufacturer_pair = {expected_manufacturer, actual_manufacturer}
+        manufacturer_matches = (
+            expected_manufacturer == actual_manufacturer
+            or manufacturer_pair == {"maruti", "maruti suzuki"}
+        )
+        if (
+            str(vehicle.get("slug") or "").strip() != str(addition.get("slug") or "").strip()
+            or str(vehicle.get("model") or "").strip() != str(addition.get("model") or "").strip()
+            or str(vehicle.get("vehicle_type") or "Commercial Vehicle").strip()
+                != str(addition.get("vehicle_type") or "Commercial Vehicle").strip()
+            or str(vehicle.get("entity_type") or "vehicle_model") != "vehicle_model"
+            or not manufacturer_matches
+        ):
+            raise SystemExit(f"{vehicle_id}: existing vehicle entity conflicts with the approved SKU audit manifest.")
+        actual_aliases = {str(value).strip().casefold() for value in (vehicle.get("aliases") or [])}
+        missing_aliases = [
+            str(value).strip()
+            for value in (addition.get("aliases") or [])
+            if str(value).strip() and str(value).strip().casefold() not in actual_aliases
+        ]
+        if missing_aliases:
+            raise SystemExit(f"{vehicle_id}: approved vehicle aliases are missing: {missing_aliases}")
+
     canonical = load("catalogue-sku-audit-overrides-first-50-2026-12-05.json")
     if canonical.get("schema_version") != 1 or canonical.get("scope") != "SVKS000001-SVKS000050":
         raise SystemExit("First-batch persistent SKU audit snapshot has an unsupported schema or scope.")
