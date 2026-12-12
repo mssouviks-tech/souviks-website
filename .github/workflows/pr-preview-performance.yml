@@ -487,11 +487,15 @@ jobs:
             scripts/catalogue/enrich_entities.py \
             scripts/catalogue/product_title.py \
             scripts/audit/test_entity_titles.py \
+            scripts/audit/test_local_business_schema.py
             scripts/audit/test_product_seo.py \
             scripts/audit/test_product_title.py
 
       - name: Validate approved category title generation
         run: python scripts/audit/test_entity_titles.py
+
+      - name: Validate public contact and LocalBusiness NAP
+        run: python scripts/audit/test_local_business_schema.py
 
       - name: Validate product snippet generation
         run: python scripts/audit/test_product_seo.py
