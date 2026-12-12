@@ -55,18 +55,22 @@
       "product_name": "Rotor",
       "hsn_code": "87083000",
       "vehicle_applications": [
-        "Tata Ace"
+        "Maruti Suzuki Ciaz",
+        "Maruti Suzuki Dzire",
+        "Maruti Suzuki Ritz",
+        "Maruti Suzuki Swift"
       ],
-      "basis": "Rotor fitment is Tata Ace; not a specified tractor brake assembly."
+      "basis": "The exact TVS Girling code 29390067 is indexed for Maruti Suzuki Ciaz, Dzire, Ritz and Swift; Tata Ace/Magic is indexed under the different code 29390069. The vehicle-use note is aligned to the exact-code application and does not change the HSN or 18% rate."
     },
     {
       "id": "SVKS000111",
       "product_name": "Ventilated Brake Disc 17",
       "hsn_code": "87083000",
       "vehicle_applications": [
-        "Tata Intra"
+        "Tata Ace",
+        "Tata Magic"
       ],
-      "basis": "Ventilated brake disc fitment is Tata Intra; not a specified tractor brake assembly."
+      "basis": "The exact Setco Auto Systems reference 282942103701 / SBDR-2704 lists Tata Ace/Magic; the previous Tata Intra family tag is not supported by this reference. This vehicle-use note does not change the HSN or 18% rate."
     }
   ],
   "note": "The 1,993 products within the recorded 27 November approval have invoice-ready GST rate candidates. Later additions are tracked separately as pending and are not invoice-ready until specifically approved. The default rate remains 18% total and the one specified tractor clutch-assembly exception remains 5%. HSN code verification is a separate catalogue control. This approval does not itself issue tax invoices.",

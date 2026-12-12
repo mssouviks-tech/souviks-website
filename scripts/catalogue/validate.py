@@ -10,6 +10,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
+from product_page_data import find_product_page_data
 LANGUAGES = ("en", "hi", "bn")
 
 CATALOGUE_PATH = ROOT / "assets/data/catalogue-index.json"
@@ -121,11 +124,6 @@ def validate_static_routing_layer():
 def validate_static_pages(active):
     expected = {str(p["slug"]).strip() for p in active}
 
-    embedded_pattern = re.compile(
-        r"window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});",
-        re.S,
-    )
-
     for language in LANGUAGES:
         directory = ROOT / language / "products"
         if not directory.exists():
@@ -142,7 +140,7 @@ def validate_static_pages(active):
 
         for path in directory.glob("*.html"):
             html = path.read_text(encoding="utf-8", errors="ignore")
-            match = embedded_pattern.search(html)
+            match = find_product_page_data(html)
             if not match:
                 fail(f"{path}: missing SOUVIKS_PRODUCT_PAGE_DATA.")
 

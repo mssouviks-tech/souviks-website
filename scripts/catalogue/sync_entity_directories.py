@@ -409,8 +409,9 @@ def main() -> None:
     ]
     active_brands = active_records(brands)
     active_categories = active_records(categories)
+    all_active_vehicles = active_records(vehicles)
     active_vehicles = [
-        item for item in active_records(vehicles)
+        item for item in all_active_vehicles
         if item.get("indexable") is not False
         and item.get("entity_type") != "compatibility_application"
         and int(item.get("product_count") or len(item.get("products") or [])) > 10
@@ -454,9 +455,14 @@ def main() -> None:
         vehicle_path = ROOT / language / "vehicles.html"
         vehicle_html = vehicle_path.read_text(encoding="utf-8")
         vehicle_cards = "".join(vehicle_card(item, language) for item in active_vehicles)
-        universal_vehicle = vehicles_by_id.get("universal")
+        # Universal is intentionally excluded from the indexable model list,
+        # but it still backs the separate "Every Vehicle" directory card.
+        universal_vehicle = next(
+            (item for item in all_active_vehicles if clean(item.get("id")) == "universal"),
+            None,
+        )
         if universal_vehicle is None:
-            raise ValueError("Universal vehicle entry is required for the Every Vehicle directory card.")
+            raise ValueError("Universal compatibility application is required for the Every Vehicle directory card.")
         vehicle_cards += every_vehicle_card(universal_vehicle, language)
         vehicle_html = replace_div_contents(vehicle_html, "vehicle-grid", vehicle_cards)
         vehicle_html = replace_numeric_id(vehicle_html, "visibleVehicles", vehicle_count)

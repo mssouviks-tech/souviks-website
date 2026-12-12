@@ -118,8 +118,10 @@ async function inspectCataloguePage(page, language, viewport) {
       firstBrand: firstCard?.querySelector(".product-brand-label")?.textContent?.trim() || "",
       firstPart: firstCard?.querySelector(".product-part-number")?.textContent?.trim() || "",
       hasPriceBlock: Boolean(firstCard?.querySelector(".product-price")),
+      hasCurrentPrice: Boolean(firstCard?.querySelector(".product-price-current")),
       hasQuantityControl: Boolean(firstCard?.querySelector("[data-product-quantity]")),
       hasCartAction: Boolean(firstCard?.querySelector(".add-to-purchase-cart[data-id]")),
+      hasRequestPartAction: Boolean(firstCard?.querySelector(".product-request-part-link")),
       filterDisplay: filters ? getComputedStyle(filters).display : "",
       filterLayout: filterWrapper ? getComputedStyle(filterWrapper).display : "",
       brandFilterVisible: Boolean(document.querySelector("#brandFilter")?.getClientRects().length),
@@ -152,8 +154,15 @@ async function inspectCataloguePage(page, language, viewport) {
   assert.ok(snapshot.firstBrand, language + "/" + viewport.name + ": first product brand is missing");
   assert.ok(snapshot.firstPart, language + "/" + viewport.name + ": first product part-reference display is missing");
   assert.ok(snapshot.hasPriceBlock, language + "/" + viewport.name + ": product price block is missing");
-  assert.ok(snapshot.hasQuantityControl, language + "/" + viewport.name + ": quantity control is missing");
-  assert.ok(snapshot.hasCartAction, language + "/" + viewport.name + ": add-to-cart control is missing");
+  if (snapshot.hasCurrentPrice) {
+    assert.ok(snapshot.hasQuantityControl, language + "/" + viewport.name + ": priced product card quantity control is missing");
+    assert.ok(snapshot.hasCartAction, language + "/" + viewport.name + ": priced product card add-to-cart control is missing");
+    assert.equal(snapshot.hasRequestPartAction, false, language + "/" + viewport.name + ": priced product card incorrectly offers Request a Part");
+  } else {
+    assert.ok(snapshot.hasRequestPartAction, language + "/" + viewport.name + ": unpriced product card must offer Request a Part instead of checkout");
+    assert.equal(snapshot.hasQuantityControl, false, language + "/" + viewport.name + ": unpriced product card must not expose quantity controls");
+    assert.equal(snapshot.hasCartAction, false, language + "/" + viewport.name + ": unpriced product card must not expose add-to-cart");
+  }
   assert.equal(snapshot.filterDisplay, "flex", language + "/" + viewport.name + ": catalogue filter container is not using its existing flex layout");
   assert.equal(snapshot.filterLayout, "grid", language + "/" + viewport.name + ": catalogue filter controls are not using their existing grid layout");
   assert.ok(snapshot.brandFilterVisible && snapshot.categoryFilterVisible && snapshot.vehicleFilterVisible && snapshot.sortVisible,
