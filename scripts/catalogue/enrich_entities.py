@@ -481,6 +481,59 @@ def entity_group_navigation(kind, item, products, language):
     )
 
 
+def localized_entity_description(kind, item, products, language):
+    """Return factual page-summary copy for the selected language and actual records."""
+    lang = str(language or "en").strip().lower()
+    if lang not in {"en", "hi", "bn"}:
+        lang = "en"
+    if lang == "en":
+        return clean(item.get("description"))
+
+    name = clean(item.get("name") or item.get("model"))
+    count = len(products)
+    categories = list_text(top(arr_products(products, "category_name"), 5), 5)
+    subcategories = list_text(top(arr_products(products, "subcategory_name"), 5), 5)
+    vehicles = list_text(top(arr_products(products, "vehicles"), 5), 5)
+
+    if kind == "category":
+        if lang == "hi":
+            return (
+                f"Souviks की {name} श्रेणी में {count} सक्रिय वाणिज्यिक-वाहन स्पेयर पार्ट्स सूचीबद्ध हैं। "
+                f"उपश्रेणियों में {subcategories or 'संबंधित रिप्लेसमेंट पार्ट्स'} शामिल हैं। "
+                "सही पार्ट पहचानने के लिए पार्ट नंबर, वाहन मॉडल और उपयोग की जानकारी मिलाएँ।"
+            )
+        return (
+            f"Souviks-এর {name} বিভাগে {count}টি সক্রিয় বাণিজ্যিক-যানবাহনের স্পেয়ার পার্ট তালিকাভুক্ত রয়েছে। "
+            f"উপ-বিভাগগুলির মধ্যে {subcategories or 'সংশ্লিষ্ট রিপ্লেসমেন্ট পার্ট'} রয়েছে। "
+            "সঠিক পার্ট শনাক্ত করতে পার্ট নম্বর, গাড়ির মডেল এবং ব্যবহারের তথ্য মিলিয়ে নিন।"
+        )
+
+    if kind == "brand":
+        if lang == "hi":
+            return (
+                f"Souviks के कैटलॉग में {name} के {count} सक्रिय वाणिज्यिक-वाहन पार्ट्स सूचीबद्ध हैं। "
+                f"ये {categories or 'विभिन्न पार्ट श्रेणियों'} और {vehicles or 'वाणिज्यिक-वाहन अनुप्रयोगों'} से जुड़े हैं। "
+                "ऑर्डर से पहले पार्ट नंबर और वाहन/इंजन का विवरण मिलाएँ।"
+            )
+        return (
+            f"Souviks-এর ক্যাটালগে {name}-এর {count}টি সক্রিয় বাণিজ্যিক-যানবাহনের পার্ট তালিকাভুক্ত রয়েছে। "
+            f"এগুলি {categories or 'বিভিন্ন পার্ট বিভাগ'} এবং {vehicles or 'বাণিজ্যিক-যানবাহনের প্রয়োগের'} সঙ্গে যুক্ত। "
+            "অর্ডারের আগে পার্ট নম্বর ও গাড়ি/ইঞ্জিনের বিবরণ মিলিয়ে নিন।"
+        )
+
+    if lang == "hi":
+        return (
+            f"Souviks के कैटलॉग में {name} के लिए {count} सक्रिय स्पेयर पार्ट्स सूचीबद्ध हैं। "
+            f"इनमें {categories or 'विभिन्न पार्ट श्रेणियों'} के पार्ट शामिल हैं। "
+            "ऑर्डर से पहले सही मॉडल/वेरिएंट, वर्ष, इंजन और जहाँ लागू हो एक्सल/पोज़िशन की पुष्टि करें।"
+        )
+    return (
+        f"Souviks-এর ক্যাটালগে {name}-এর জন্য {count}টি সক্রিয় স্পেয়ার পার্ট তালিকাভুক্ত রয়েছে। "
+        f"এর মধ্যে {categories or 'বিভিন্ন পার্ট বিভাগের'} পণ্য রয়েছে। "
+        "অর্ডারের আগে সঠিক মডেল/ভ্যারিয়েন্ট, বছর, ইঞ্জিন এবং প্রযোজ্য হলে অ্যাক্সেল/অবস্থান নিশ্চিত করুন।"
+    )
+
+
 def context_section(kind, item, products, lang, entity_indexes):
     L = LABELS[lang]
     name = clean(item.get("name") or item.get("model"))
@@ -508,8 +561,19 @@ def context_section(kind, item, products, lang, entity_indexes):
             rows.append(f'<div class="entity-context-card"><span>{esc(L["website"])}</span><strong><a href="{esc(item["website"])}" target="_blank" rel="noopener noreferrer">{esc(item["website"])}</a></strong></div>')
         if clean(item.get("country")):
             rows.append(card(L["country"], item["country"]))
-        faq = [(L["faq_brand_1"].format(name=name), f"{name} currently has {len(products)} active products in the Souviks catalogue, grouped by the categories shown on this page."),
-               (L["faq_brand_2"].format(name=name), f"The current catalogue maps {name} products to {list_text(vehicles, 8)}.")]
+        if lang == "hi":
+            faq = [
+                (L["faq_brand_1"].format(name=name), f"Souviks के कैटलॉग में {name} के {len(products)} सक्रिय उत्पाद हैं। इन्हें इस पृष्ठ पर दिखाई गई श्रेणियों में व्यवस्थित किया गया है।"),
+                (L["faq_brand_2"].format(name=name), f"कैटलॉग में {name} के उत्पाद {list_text(top(arr_products(products, 'category_name'), 8), 8)} श्रेणियों और {list_text(vehicles, 8)} वाहन अनुप्रयोगों से जुड़े हैं।"),
+            ]
+        elif lang == "bn":
+            faq = [
+                (L["faq_brand_1"].format(name=name), f"Souviks-এর ক্যাটালগে {name}-এর {len(products)}টি সক্রিয় পণ্য রয়েছে। এই পৃষ্ঠায় দেখানো বিভাগ অনুযায়ী পণ্যগুলি সাজানো হয়েছে।"),
+                (L["faq_brand_2"].format(name=name), f"ক্যাটালগে {name}-এর পণ্য {list_text(top(arr_products(products, 'category_name'), 8), 8)} বিভাগ এবং {list_text(vehicles, 8)} গাড়ির প্রয়োগের সঙ্গে যুক্ত।"),
+            ]
+        else:
+            faq = [(L["faq_brand_1"].format(name=name), f"{name} currently has {len(products)} active products in the Souviks catalogue, grouped by the categories shown on this page."),
+                   (L["faq_brand_2"].format(name=name), f"The current catalogue maps {name} products to {list_text(vehicles, 8)}.")]
     elif kind == "vehicle":
         intro = L["intro_vehicle"].format(name=name, count=len(products))
         manufacturer = clean((item.get("manufacturer") or {}).get("name")) or clean(name.split()[0])
@@ -520,8 +584,19 @@ def context_section(kind, item, products, lang, entity_indexes):
             linked_entity_card(L["brands"], item.get("brands") or [], "brand", lang, entity_indexes),
             card(L["common"], list_text(subs, 5)),
         ]
-        faq = [(L["faq_vehicle_1"].format(name=name), f"Common catalogue areas for {name} include {list_text(subs, 8)}."),
-               (L["faq_vehicle_2"].format(name=name), f"The current catalogue lists {list_text(brands, 8)} for this vehicle application.")]
+        if lang == "hi":
+            faq = [
+                (L["faq_vehicle_1"].format(name=name), f"{name} के लिए कैटलॉग में {list_text(subs, 8)} जैसे पार्ट समूह सूचीबद्ध हैं।"),
+                (L["faq_vehicle_2"].format(name=name), f"इस वाहन अनुप्रयोग के लिए कैटलॉग में {list_text(brands, 8)} ब्रांड सूचीबद्ध हैं।"),
+            ]
+        elif lang == "bn":
+            faq = [
+                (L["faq_vehicle_1"].format(name=name), f"{name}-এর জন্য ক্যাটালগে {list_text(subs, 8)}-এর মতো পার্টের বিভাগ তালিকাভুক্ত রয়েছে।"),
+                (L["faq_vehicle_2"].format(name=name), f"এই গাড়ির প্রয়োগের জন্য ক্যাটালগে {list_text(brands, 8)} ব্র্যান্ড তালিকাভুক্ত রয়েছে।"),
+            ]
+        else:
+            faq = [(L["faq_vehicle_1"].format(name=name), f"Common catalogue areas for {name} include {list_text(subs, 8)}."),
+                   (L["faq_vehicle_2"].format(name=name), f"The current catalogue lists {list_text(brands, 8)} for this vehicle application.")]
     else:
         intro = L["intro_category"].format(name=name, count=len(products))
         brand_values = [
@@ -535,15 +610,26 @@ def context_section(kind, item, products, lang, entity_indexes):
             linked_entity_card(L["vehicles"], arr_products(products, "vehicles"), "vehicle", lang, entity_indexes),
             card(L["common"], list_text(subs, 6)),
         ]
-        faq = [(L["faq_category_1"].format(name=name), f"The current {name} catalogue includes {list_text(subs, 8)}."),
-               (L["faq_category_2"].format(name=name), f"Current catalogue coverage includes {list_text(vehicles, 8)} and brands such as {list_text(brands, 8)}.")]
+        if lang == "hi":
+            faq = [
+                (L["faq_category_1"].format(name=name), f"{name} कैटलॉग में {list_text(subs, 8)} जैसी उपश्रेणियाँ शामिल हैं।"),
+                (L["faq_category_2"].format(name=name), f"कैटलॉग में {list_text(vehicles, 8)} वाहन अनुप्रयोग और {list_text(brands, 8)} जैसे ब्रांड दर्ज हैं।"),
+            ]
+        elif lang == "bn":
+            faq = [
+                (L["faq_category_1"].format(name=name), f"{name} ক্যাটালগে {list_text(subs, 8)}-এর মতো উপ-বিভাগ রয়েছে।"),
+                (L["faq_category_2"].format(name=name), f"ক্যাটালগে {list_text(vehicles, 8)} গাড়ির প্রয়োগ এবং {list_text(brands, 8)}-এর মতো ব্র্যান্ড তালিকাভুক্ত রয়েছে।"),
+            ]
+        else:
+            faq = [(L["faq_category_1"].format(name=name), f"The current {name} catalogue includes {list_text(subs, 8)}."),
+                   (L["faq_category_2"].format(name=name), f"Current catalogue coverage includes {list_text(vehicles, 8)} and brands such as {list_text(brands, 8)}.")]
     faq_html = "".join(f'<details class="entity-faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)
     return f'''
 <section class="entity-context section-spacing">
   <div class="container">
     <div class="section-heading">
       <span class="section-tag">{esc(L["categories"] if kind == "brand" else L["common"])}</span>
-      <h2>{esc(name)} catalogue context</h2>
+      <h2>{esc(name + (" कैटलॉग जानकारी" if lang == "hi" else " ক্যাটালগ তথ্য" if lang == "bn" else " catalogue context"))}</h2>
       <p>{esc(intro)}</p>
     </div>
     <div class="entity-context-grid">{"".join(rows)}</div>
@@ -1123,7 +1209,8 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                 selector = r'(<div class="vehicle-info">\s*<h1>.*?</h1>\s*<p>)[\s\S]*?(</p>)'
             else:
                 selector = r'(<div class="category-info">\s*<h1>.*?</h1>\s*<p>)[\s\S]*?(</p>)'
-            page = re.sub(selector, lambda m: m.group(1) + esc(item.get("description")) + m.group(2), page, count=1, flags=re.I)
+            localized_description = localized_entity_description(kind, item, products, lang)
+            page = re.sub(selector, lambda m: m.group(1) + esc(localized_description) + m.group(2), page, count=1, flags=re.I)
             if kind == "category":
                 page = re.sub(
                     r'(<div>\s*Products:\s*)\d+(\s*</div>)',
