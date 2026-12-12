@@ -1,6 +1,6 @@
 # Competitor Response Register — Souviks SEO 2027
 
-**Source:** Souviks Consolidated SEO Growth Strategy 2027, pages 11–12.  
+**Source:** Souviks Consolidated SEO Growth Strategy 2027, pages 11–12.
 **Scope:** Three competitors selected for overlap with commercial-vehicle parts sourcing, catalogue discovery, fitment and B2B buying. This is a qualitative comparison, not a market-share, domain-authority or backlink ranking.
 
 ## 1. Competitor observations from the strategy
