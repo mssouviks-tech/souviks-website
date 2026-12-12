@@ -1,0 +1,212 @@
+# Technical SEO Audit Register — 12 December 2026
+
+**Scope:** Repository and historical audit review for the Souviks SEO Growth Programme.
+**Evidence boundary:** Production robots.txt and the sitemap index plus five child sitemap groups were fetched and checked on 12 December 2026. This is not a full site crawl or Google index inspection. Live Search Console URL Inspection, current index coverage, field Core Web Vitals and GA4 conversion reconciliation remain unavailable.
+
+## 1. Robots.txt
+
+### Repository source checked
+- User-agent: *
+- Allow: /
+- Disallow: /assets/temp/
+- Disallow: /drafts/
+- Sitemap: https://www.souviks.co.in/sitemap.xml
+
+The repository source is syntactically normal and does not block public catalogue routes.
+
+### Live production fetch checked — 12 December 2026
+The raw published response was fetched from Cloudflare in HTML mode:
+- Both Cloudflare-managed and manually maintained sections use the valid wildcard directive `User-agent: *`.
+- The Cloudflare section declares `Content-Signal: search=yes,ai-train=no,use=reference` and `Allow: /`.
+- Cloudflare's managed section explicitly disallows a set of named training/extended crawlers, including Google-Extended and GPTBot.
+- The manual section retains `Allow: /`, disallows only `/assets/temp/` and `/drafts/`, and declares the public sitemap index.
+- A prior text-only extraction rendered the asterisk as `\\*`; the HTML-mode fetch confirmed the actual served response contains `*` without a literal backslash. This was an extraction escaping artefact, not a robots.txt defect.
+
+**Decision:** No robots.txt change is required by this audit. Do not remove Cloudflare's managed content signals or bot rules without a separate content-rights decision.
+
+
+### LocalBusiness / NAP source review
+The homepage static JSON-LD in the draft branch already declares an Organization + LocalBusiness node, website/logo, founding date, India service area, public email/telephone, PostalAddress, social profiles, sales/support ContactPoints and opening hours.
+
+This is a repository-source check only. Before local authority work:
+- [ ] Reconcile the business name, Andal More address, postal code, public phone numbers, opening hours and service-area statements against the current Google Business Profile and legal/business records.
+- [ ] Confirm map pin and actual public-facing service location; do not infer coordinates.
+- [ ] Confirm telephone/email availability and who handles enquiries.
+- [ ] Ensure the same approved NAP appears consistently on website, Business Profile and selected legitimate directories.
+- [ ] Do not add service-area or branch locations that are not real and supportable.
+
+### Remaining checks
+- [x] Fetch the live production robots.txt response in HTML mode; verify the wildcard directive and effective allow/disallow rules.
+- [ ] Check HTTP status, content type, byte-for-byte body and cache header.
+- [ ] Confirm no redirect or middleware response changes the content.
+- [ ] Confirm all paths disallowed are genuinely private/temporary and not public assets required for rendering.
+
+No robots rule has been changed in this PR.
+
+## 2. Sitemap and canonical architecture
+
+### Live sitemap fetch checked — 12 December 2026
+The production sitemap index and all five child sitemaps were fetched successfully. Each returned the same final URL with no fetch errors:
+- `/sitemap.xml` — sitemap index with five groups.
+- `/sitemaps/pages.xml` — 39 URLs.
+- `/sitemaps/products.xml` — 6,204 URLs (the fetcher's rendered list is capped at 5,000; its sitemap title reports 6,204).
+- `/sitemaps/brands.xml` — 186 URLs.
+- `/sitemaps/categories.xml` — 39 URLs.
+- `/sitemaps/vehicles.xml` — 66 URLs.
+
+The product sitemap count is URL count, not a count of unique products. The site uses three language routes. The exact unique-product count must be reconciled against the generated product catalogue, not inferred by dividing a sitemap URL count when exceptions may exist.
+
+
+### Repository source checked
+- sitemap.xml is a sitemap index.
+- Child sitemap groups include pages, products, brands, categories and vehicles.
+- The entity sitemap generator builds language-prefixed routes for en, bn and hi.
+- Existing critical audits compare generated sitemap membership to active catalogue routes and reject sitemap entries that resolve to noindex pages.
+
+### Historical 24 November 2026 review
+The 23 November Search Console coverage export and repository audit recorded:
+- 602 404 rows.
+- 5 redirect-error rows.
+- 351 “Google chose a different canonical” rows.
+- 166 noindex rows.
+- 65 alternate-page-with-proper-canonical rows.
+- 2 unauthorized-request rows.
+- 306 discovered-not-indexed rows.
+- 213 crawled-not-indexed rows.
+- 1,000 page-with-redirect rows (the export's reported cap).
+
+The historical review documented 20 verified product slug migrations and direct redirect variants. It did not claim that all 404 or redirect issues were resolved. Ambiguous and unmatched legacy product URLs were left unmapped rather than redirected to similar-looking products.
+
+Reference records in main:
+- docs/audit/gsc-coverage-reconciliation-2026-11-23.md
+- docs/audit/gsc-canonical-selection-review-2026-11-24.md
+- docs/audit/gsc-crawled-not-indexed-review-2026-11-24.md
+
+### Current decisions
+- Do not mass-change canonical tags based on old “Google selected a different canonical” exports.
+- Do not canonicalize all Bengali/Hindi pages to English.
+- Keep localized self-canonicals and reciprocal alternates unless fresh URL Inspection proves a route-level defect.
+- Do not request indexing for every historical exclusion. Classify genuine canonical/indexing candidates, legacy routes and intentional noindex URLs separately.
+
+### Remaining checks
+- [x] Fetch the production sitemap index and all five child sitemap groups; record the published URL counts.
+- [ ] Fresh sitemap submitted/discovered/indexed reconciliation by type and locale.
+- [ ] URL Inspection sample for recent clean English/Bengali/Hindi product/entity routes.
+- [ ] Compare Google-selected and user-declared canonicals, last crawl, index verdict and page fetch result.
+- [ ] Verify the 20 known product migration mappings and historical legacy redirects still resolve in one hop on production.
+
+## 3. Hreflang and multilingual copy
+
+### Repository evidence checked
+- Sampled English, Hindi and Bengali category pages contained reciprocal alternate links and an `x-default` fallback, but used language-only values `en`, `bn` and `hi`.
+- The PDF explicitly requests `en-IN`, `hi-IN`, `bn-IN` and `x-default`.
+- The draft therefore adds a deterministic synchronization step to normalize only the alternate language codes. The existing localized URLs and `x-default` destination are preserved.
+- The SEO contract now expects the India-targeted codes and verifies each alternate's target file and self-canonical.
+- Generator paths for newly generated brand pages accept both old and new codes until the synchronization pass executes.
+- Unit tests protect URL preservation, only-alternate scope, quote style, idempotence and route mapping.
+
+**Live production state is not verified.** Production robots.txt and sitemap fetches are recorded above for 12 December 2026. Candidate hreflang output and full reciprocal coverage still require generated-preview and post-release verification; Google URL Inspection remains unavailable.
+
+
+### Repository source checked
+The SEO contract validates the site’s en, bn, hi and x-default alternates, uniqueness, target existence and destination self-canonicalization. Sampled generated pages carry language-specific canonicals and alternates.
+
+### Important interpretation
+The site has language variants, not a separate inventory of country-specific English/Hindi/Bengali pages. Google supports language-only hreflang values when the content is language-specific and there are no distinct regional variants. Do not mechanically replace en/bn/hi with en-IN/bn-IN/hi-IN without a distinct regional page strategy and complete return-link tests.
+
+### Fresh-crawl observation
+A live first-pass content extraction initially returned stale counts for Bengali Filters and Tata Signa (80 and 106). A cache-bypassed HTML fetch (`ttl=0`) then confirmed:
+- Bengali Filters: 113 products and all 113 catalogue cards.
+- Tata Signa: 96 products.
+These match the current `main` repository catalogue projection (Filters 113; Tata Signa 96). The first 80/106 figures were stale extraction results, not a site data discrepancy.
+
+### Remaining checks
+- [ ] Audit reciprocal hreflang completeness across every indexable product/brand/category/vehicle route.
+- [ ] Measure translated body copy, not just metadata and navigation.
+- [ ] Identify Bengali/Hindi pages where the explanatory text is still identical to English.
+- [ ] Translate or rewrite only where a useful, accurate localized experience can be produced and reviewed.
+- [ ] Re-test all locale versions after generator changes.
+
+## 4. Structured data
+
+### Repository source checked
+- scripts/catalogue/build.py generates Product and BreadcrumbList markup.
+- scripts/audit/structured_data.py validates product identity, SKU, brand, MPN, image, INR Offer price, availability rules and canonical alignment.
+- scripts/audit/seo_contract.py checks SEO metadata, hreflang, sitemap discovery and related page contracts.
+
+### Remaining checks
+- [ ] Validate production Product results and merchant listing diagnostics in Search Console.
+- [ ] Check Organization/LocalBusiness information against approved legal/business records.
+- [ ] Check page-visible content and JSON-LD stay consistent for price, condition and stock state.
+- [ ] Never invent reviews, ratings, GTINs, availability or shipping promises.
+- [ ] Keep category pages as CollectionPage/ItemList pages, not Product pages.
+- [ ] Check Product and Offer fields on one representative product page from each product template/availability state, then expand the sample if mismatches appear.
+
+## 5. Core Web Vitals and performance
+
+### Fresh production browser LCP baseline — 12 December 2026
+A successful Production Performance Monitor run (main revision 0b08326b) measured homepage, product-listing and product-detail LCP three times each under CDP-simulated 3G and 4× CPU:
+- Homepage median 1.56s, max 1.60s.
+- Product listing median 1.66s, max 1.68s.
+- Product detail median 1.52s, max 1.53s.
+All passed the repository's 4.0s synthetic browser LCP budget. The homepage/listing LCP elements were eager mobile hero images with high fetch priority; the product page LCP element was the primary product image.
+
+Full details: docs/seo/production-performance-baseline-2026-12-12.md.
+
+This is synthetic browser-observed LCP, not CrUX field data. It provides no current INP/CLS field result and does not prove real-user CWV compliance.
+
+### Monitoring expansion in PR #291
+The Production Performance Monitor and LCP gate are being expanded to category (Filters, Suspension & Steering), brand (TVS Girling, Tata Genuine Parts) and vehicle (Tata Signa, Tata LPT, Tata Ace) pages. The new route-classification regression validates these page templates and the 4.0s gate. The expanded production monitor has not run yet; it will run after the consolidated PR is released.
+
+
+### Repository source checked
+- .lighthouserc.json currently runs one mobile-form-factor Lighthouse collection.
+- Performance, CLS and TBT thresholds are warning-level; INP is not represented by that lab threshold.
+- Performance guard, mobile LCP preparation and image optimisation scripts already exist.
+- The production performance workflow and PR preview performance workflow exist.
+
+Historical Lighthouse figures from 20 October 2026 are not current CrUX evidence.
+
+### Google field targets
+- LCP: 2.5 seconds or less.
+- INP: below 200 milliseconds.
+- CLS: below 0.1.
+
+Google recommends evaluating Core Web Vitals using the Search Console report and field data. A Lighthouse run is useful for diagnosis but is not a substitute for field performance.
+
+### Remaining checks
+- [ ] Capture current CrUX/Search Console field data by device and page group.
+- [ ] Run repeatable mobile lab tests for homepage, category, brand, vehicle, product and B2B templates.
+- [ ] Test desktop separately; the Search Console workbook shows weaker desktop organic position and CTR, but does not prove a UX cause.
+- [ ] Identify the largest LCP element and its request priority on each representative template.
+- [ ] Measure image dimensions, encoding, responsive source, lazy-loading boundaries and alt-text quality.
+- [ ] Add blocking thresholds only after selecting stable, representative metrics and run counts.
+
+## 6. Internal linking and indexable page scope
+
+The existing catalogue/entity generators link product pages to verified brand, category and vehicle records and render product galleries on entity pages. The SEO contract reports direct inbound links to sitemap URLs, including zero-/low-link candidates.
+
+Remaining work:
+- [ ] Run the latest SEO review report on the generated candidate.
+- [ ] Fix internal link gaps for indexable product and entity pages with meaningful search intent.
+- [ ] Ensure new knowledge articles link to one primary category, relevant brand/vehicle pages and a small set of real products.
+- [ ] Avoid every possible vehicle × brand × category combination.
+- [ ] Keep parameter/search pages non-indexable unless a specific, reviewed landing-page case exists.
+
+## 7. Production validation boundary
+
+This PR's current draft validation is separate from the full Catalogue PR Release Gate. The full release gate intentionally skips draft PRs. The final release gate must be run when the consolidated changes are ready for review; it has not been passed yet.
+
+The Cloudflare preview comment confirms a successful preview deployment for an earlier branch commit, not necessarily the latest complete draft head. Verify the latest preview SHA before using it as evidence.
+
+### Final technical completion checklist
+- [ ] Published robots/sitemap responses checked.
+- [ ] Fresh URL Inspection/index coverage evidence captured.
+- [ ] Hreflang/canonical/site-map contracts pass.
+- [ ] Structured data and price/availability parity pass.
+- [ ] Mobile and desktop performance tests recorded.
+- [ ] Browser regression and production smoke pass.
+- [ ] Final catalogue release gate passes.
+- [ ] Latest branch preview and generated HTML checked against intended changes.
+
+No routing, robots, canonical, hreflang or public URL changes are proposed by this audit register.

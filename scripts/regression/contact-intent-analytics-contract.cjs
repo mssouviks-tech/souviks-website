@@ -21,6 +21,22 @@ assert.ok(attribution.includes('href.startsWith("tel:")? "phone"') || attributio
 assert.ok(attribution.includes('supabaseClient.rpc("record_contact_intent"'), "touchpoints must be persisted through the database RPC");
 assert.doesNotMatch(attribution, /p_destination|p_target_email|p_target_phone/, "contact destinations must not be sent to analytics");
 
+assert.ok(
+  attribution.includes('href.startsWith("https://wa.me/")') &&
+  attribution.includes('href.startsWith("https://api.whatsapp.com/send")'),
+  "WhatsApp wa.me and api.whatsapp.com links must be recognised"
+);
+assert.ok(
+  attribution.includes('trackEvent?.("whatsapp_click",{contact_type:"whatsapp"})'),
+  "WhatsApp clicks must be measured as a click event, not a confirmed lead"
+);
+assert.doesNotMatch(
+  attribution,
+  /recordContactIntent\(["']whatsapp["']\)/,
+  "WhatsApp clicks must not be recorded as confirmed contact-intent events"
+);
+
+
 for (const name of ["staff_contact_intent_summary", "staff_list_contact_intents"]) {
   assert.ok(dashboard.includes(name), "dashboard must read " + name);
 }

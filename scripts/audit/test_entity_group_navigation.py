@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Regression tests for evidence-backed quick navigation on entity pages."""
+
+from __future__ import annotations
+
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
+
+from enrich_entities import (  # noqa: E402
+    ENTITY_GROUP_NAV_LIMIT,
+    entity_group_navigation,
+    entity_product_galleries,
+    insert_entity_page_content,
+)
+
+
+class EntityGroupNavigationTests(unittest.TestCase):
+    def test_category_navigation_links_only_to_rendered_subcategory_groups(self) -> None:
+        products = [
+            {
+                "subcategory_id": "fuel-filter",
+                "subcategory_name": "Fuel Filter",
+            }
+            for _ in range(4)
+        ] + [
+            {
+                "subcategory_id": "air-filter",
+                "subcategory_name": "Air Filter",
+            }
+            for _ in range(2)
+        ] + [
+            {
+                "subcategory_id": "",
+                "subcategory_name": "Unlinked legacy group",
+            }
+        ]
+
+        markup = entity_group_navigation(
+            "category",
+            {"id": "filters"},
+            products,
+            "en",
+        )
+
+        self.assertIn('href="#category-filters-fuel-filter"', markup)
+        self.assertIn('href="#category-filters-air-filter"', markup)
+        self.assertIn(">Fuel Filter<span class=\"entity-quick-nav__count\">4</span>", markup)
+        self.assertNotIn("Unlinked legacy group", markup)
+        self.assertLess(
+            markup.index('href="#category-filters-fuel-filter"'),
+            markup.index('href="#category-filters-air-filter"'),
+        )
+
+    def test_brand_and_vehicle_navigation_use_their_actual_gallery_prefixes(self) -> None:
+        products = [
+            {"category_id": "air-system", "category_name": "Air System"},
+            {"category_id": "air-system", "category_name": "Air System"},
+            {"category_id": "brakes", "category_name": "Brakes"},
+        ]
+
+        brand = entity_group_navigation("brand", {"id": "wabco"}, products, "en")
+        vehicle = entity_group_navigation("vehicle", {"id": "tata-signa"}, products, "en")
+
+        self.assertIn('href="#brand-wabco-air-system"', brand)
+        self.assertIn('href="#brand-wabco-brakes"', brand)
+        self.assertIn('href="#vehicle-tata-signa-air-system"', vehicle)
+        self.assertIn('href="#vehicle-tata-signa-brakes"', vehicle)
+
+    def test_quick_navigation_targets_match_actual_generated_gallery_ids(self) -> None:
+        product = {
+            "id": "SVKS-TEST-001",
+            "slug": "test-filter-product",
+            "product_name": "Test Fuel Filter",
+            "name": "Test Fuel Filter",
+            "brand_name": "Fleetguard",
+            "brand_id": "fleetguard",
+            "part_number": "FF-TEST-001",
+            "category_id": "filters",
+            "category_name": "Filters",
+            "subcategory_id": "fuel-filter",
+            "subcategory_name": "Fuel Filter",
+            "selling_price": None,
+        }
+        for kind, item, expected_id in (
+            ("category", {"id": "filters", "name": "Filters"}, "category-filters-fuel-filter"),
+            ("brand", {"id": "fleetguard", "name": "Fleetguard"}, "brand-fleetguard-filters"),
+            ("vehicle", {"id": "tata-signa", "model": "Tata Signa"}, "vehicle-tata-signa-filters"),
+        ):
+            with self.subTest(kind=kind):
+                navigation = entity_group_navigation(kind, item, [product], "en")
+                galleries = entity_product_galleries(kind, item, [product], "en")
+                nav_targets = re.findall(r'href="#([^"]+)"', navigation)
+                gallery_targets = re.findall(r'<section class="entity-product-gallery" id="([^"]+)"', galleries)
+                self.assertEqual(nav_targets, [expected_id])
+                self.assertEqual(gallery_targets, [expected_id])
+                self.assertEqual(nav_targets, gallery_targets)
+
+    def test_navigation_is_bounded_deterministic_and_localized(self) -> None:
+        products = [
+            {
+                "subcategory_id": f"sub-{index:02d}",
+                "subcategory_name": f"Subcategory {index:02d}",
+            }
+            for index in range(ENTITY_GROUP_NAV_LIMIT + 3)
+        ]
+        markup = entity_group_navigation(
+            "category",
+            {"id": "suspension-steering"},
+            products,
+            "bn",
+        )
+        self.assertEqual(markup.count('class="entity-quick-nav__link"'), ENTITY_GROUP_NAV_LIMIT)
+        self.assertIn('aria-label="অনুযায়ী দেখুন"', markup)
+        self.assertIn('href="#category-suspension-steering-sub-00"', markup)
+        self.assertNotIn('href="#category-suspension-steering-sub-11"', markup)
+
+    def test_empty_or_unsupported_entities_do_not_render_empty_navigation(self) -> None:
+        self.assertEqual(entity_group_navigation("category", {}, [], "en"), "")
+        self.assertEqual(entity_group_navigation("unknown", {"id": "x"}, [], "en"), "")
+        self.assertEqual(
+            entity_group_navigation(
+                "category",
+                {"id": "filters"},
+                [{"subcategory_name": "Missing ID"}],
+                "en",
+            ),
+            "",
+        )
+
+    def test_product_galleries_precede_supporting_context_and_quick_links_target_them(self) -> None:
+        products = [
+            {
+                "subcategory_id": "fuel-filter",
+                "subcategory_name": "Fuel Filter",
+                "brand_id": "fleetguard",
+                "brand_name": "Fleetguard",
+                "vehicles": ["Tata LPT"],
+            }
+        ]
+        page = """<main id="main-content">
+<div class="category-info"><h1>Filters</h1><p>Intro</p></div>
+<!-- ==========================================================
+CATEGORY PRODUCTS
+========================================================== -->
+<section class="catalogue-products">
+  <div class="container"><div id="product-grid" data-static-rendered="true">
+    <section class="entity-product-gallery" id="category-filters-fuel-filter"><h2>Fuel Filter</h2></section>
+  </div></div>
+</section>
+</main>"""
+        result = insert_entity_page_content(
+            page,
+            "category",
+            {"id": "filters", "name": "Filters"},
+            products,
+            "en",
+            {"brand": {}, "vehicle": {}, "category": {}},
+        )
+        nav_at = result.index('class="entity-quick-nav"')
+        gallery_at = result.index('id="category-filters-fuel-filter"')
+        context_at = result.index('class="entity-context section-spacing"')
+        self.assertLess(nav_at, gallery_at)
+        self.assertLess(gallery_at, context_at)
+        self.assertLess(context_at, result.index("</main>"))
+        self.assertEqual(result.count('id="category-filters-fuel-filter"'), 1)
+        self.assertIn('href="#category-filters-fuel-filter"', result)
+
+    def test_entity_content_insertion_is_idempotent(self) -> None:
+        products = [
+            {
+                "subcategory_id": "fuel-filter",
+                "subcategory_name": "Fuel Filter",
+            }
+        ]
+        page = """<main id="main-content">
+<!-- CATEGORY PRODUCTS -->
+<section class="catalogue-products"><div id="product-grid">
+<section id="category-filters-fuel-filter"></section>
+</div></section>
+</main>"""
+        args = (
+            page,
+            "category",
+            {"id": "filters", "name": "Filters"},
+            products,
+            "en",
+            {"brand": {}, "vehicle": {}, "category": {}},
+        )
+        once = insert_entity_page_content(*args)
+        twice = insert_entity_page_content(
+            once,
+            "category",
+            {"id": "filters", "name": "Filters"},
+            products,
+            "en",
+            {"brand": {}, "vehicle": {}, "category": {}},
+        )
+        self.assertEqual(twice.count('class="container entity-quick-nav-wrap"'), 1)
+        self.assertEqual(twice.count('class="entity-context section-spacing"'), 1)
+        self.assertEqual(twice.count('id="category-filters-fuel-filter"'), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

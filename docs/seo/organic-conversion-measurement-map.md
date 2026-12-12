@@ -1,0 +1,128 @@
+# Organic Search and Conversion Measurement Map
+
+**Programme:** Souviks SEO Growth Strategy 2027
+**Status:** Implementation mapping based on current repository source and regression contracts. Live GA4 property receipt and sales reconciliation remain unverified.
+
+## 1. Reporting hierarchy
+
+Keep these as separate stages:
+
+1. **Organic visit:** a GA4 session or landing page attributed to organic search.
+2. **Discovery behaviour:** catalogue search, category/brand/vehicle/product views and product selection.
+3. **Contact click:** a user clicks email, telephone or WhatsApp. This is an intent signal, not proof that a call connected, a message was sent or a response was received.
+4. **Submitted enquiry:** a contact, Request-a-Part or RFQ form is successfully submitted and recorded as a lead.
+5. **Qualified enquiry:** a staff member confirms that the enquiry is genuine and has a clear part/vehicle requirement.
+6. **Order / revenue:** order/payment is verified server-side and reconciled with the relevant invoice and freight/payment states.
+
+Do not count all contact clicks as enquiries or all enquiry records as qualified leads.
+
+## 2. Acquisition and attribution
+
+Current repository code in `assets/js/attribution.js` maintains first-touch and last-touch attribution with a 90-day expiry and captures permitted campaign/referral identifiers (UTMs and supported ad click identifiers). Internal navigation does not replace the original landing attribution.
+
+Lead submissions use attribution-aware RPC paths, with lead-type distinctions including:
+- `contact`
+- `request_part`
+- `rfq_guest`
+
+The account/standalone authenticated RFQ paths use an attribution-aware atomic RPC; direct table inserts that bypass attribution are prohibited by regression tests.
+
+**Interpretation:** attribution metadata is a source signal. It does not prove an order or sales value until reconciled with the order system.
+
+## 3. Catalogue discovery and search behaviour
+
+| Event / behaviour | Intended meaning | Privacy rule |
+|---|---|---|
+| `view_item_list` | User views a product list/category selection. | Product/list fields only; no customer-entered search text. |
+| `select_item` | User selects a product from a list. | Product identity/list context only. |
+| `view_item` | User views a product detail page. | Product identity and supported catalogue fields. |
+| `search` | Internal catalogue search occurred. | Send result count, search source and a boolean for query presence; never send raw search term. |
+| `catalogue_interaction` | A catalogue interaction such as filter use. | Interaction category only; avoid user-entered values or personal data. |
+
+The shared GA4 runtime sanitises page location and referrer query strings and strips the internal `q` parameter. The browser-side search event retains only result count, source and `search_query_present`; the raw search text is not sent.
+
+## 4. Contact clicks and actual contact-intent records
+
+### Email and telephone
+The click handler calls the `record_contact_intent` RPC for `email` and `phone` link clicks. The first-party contact-intent table stores a pseudonymous visitor identifier, page path, channel and attribution payload. It deliberately excludes destination email/phone numbers and customer contact data.
+
+Staff reporting labels these as **contact-intent touchpoints** and explicitly states that a click is not proof of a connected call or sent email.
+
+### WhatsApp
+The website now emits the privacy-minimised GA4 event:
+
+`whatsapp_click` with `contact_type=whatsapp`
+
+Only the click type is sent. The wa.me/API destination, phone number and pre-filled message are not sent. WhatsApp clicks are **not** inserted into the email/phone-only contact-intent table and are **not** counted as confirmed leads.
+
+A real WhatsApp enquiry should be recorded in the sales funnel by staff after the conversation or enquiry has actually occurred, using the `whatsapp` source channel and the actual lead details. A web click alone is not a sales lead.
+
+## 5. Enquiry and RFQ conversion events
+
+- `generate_lead` is a high-level GA4 lead signal. Use the first-party lead record to determine what was submitted and whether it qualifies.
+- Contact / Request-a-Part / RFQ form submissions persist a sales lead with the appropriate lead type.
+- Staff may record phone, WhatsApp, email, walk-in or other offline enquiries. These manual records represent an actual received enquiry only when staff has confirmed it.
+- First/last-touch attribution is stored with the lead when supported. Do not infer a successful conversation from a click event.
+
+## 6. Ecommerce funnel
+
+Regression coverage currently protects these funnel events:
+- `view_item_list`
+- `select_item`
+- `view_item`
+- `add_to_cart`
+- `remove_from_cart`
+- `view_cart`
+- `begin_checkout`
+- `add_shipping_info`
+- `purchase`
+
+Purchase is emitted only after the server confirms the payment status is `paid`, and an idempotency guard prevents duplicate return events.
+
+The ecommerce payload:
+- Uses INR.
+- Sends the GST-exclusive net value as GA4 `value`.
+- Sends GST separately as `tax`.
+- Includes item identity, quantity and verified price.
+- Omits financial value/price when the GST metadata is not approved/complete.
+- Must not send an old GST-inclusive gross payload as purchase value.
+
+The GA4 purchase event represents the verified goods/payment event, not a later unverified freight quote. Freight payments and the final invoice flow must be reconciled separately in the order/sales system.
+
+## 7. KPI definitions for the SEO programme
+
+| KPI | Definition | Source |
+|---|---|---|
+| Organic clicks | Search Console clicks by page, query, device and country. | Search Console |
+| Organic sessions | GA4 sessions attributed to organic search. | GA4 |
+| Product discovery rate | Sessions with product-list/product-detail interactions. | GA4 |
+| Search-to-product rate | Internal catalogue searches followed by a product detail view. Use safe aggregate reporting; no raw search terms. | GA4 / first-party event data |
+| Zero-result rate | Internal searches returning zero results divided by all measured searches. | Safe aggregate search instrumentation; do not persist raw PII-containing queries. |
+| Contact-click rate | Email/phone/WhatsApp click events divided by relevant landing sessions. | GA4 and first-party email/phone contact-intent data |
+| Enquiry submission rate | Actual Contact / Request-a-Part / RFQ lead submissions divided by organic sessions. | GA4 + sales leads |
+| Qualified enquiry rate | Sales leads manually qualified by staff divided by received leads. | Sales funnel |
+| Order conversion | Verified paid orders divided by organic sessions or qualified enquiries, with the denominator explicitly named. | Orders/payments + GA4 |
+| Organic revenue | Reconciled net goods revenue from orders attributed to organic search; do not mix goods value with post-order freight quotes. | Sales/order system + GA4 |
+
+## 8. Live GA4 validation still required
+
+The regression contracts verify code structure and payload logic; they do not prove the live GA4 property has received the events or that attribution reconciles to CRM/orders.
+
+- [ ] Confirm the active GA4 Measurement ID and web stream.
+- [ ] Use DebugView/Realtime with test journeys to verify one event per user action.
+- [ ] Confirm the `whatsapp_click` event arrives without phone number, destination URL or pre-filled message.
+- [ ] Confirm email/phone touchpoint events are stored without contact destinations.
+- [ ] Test organic landing → search → product → Request a Part/RFQ → lead record.
+- [ ] Test organic landing → product → cart → goods payment verified → purchase event.
+- [ ] Reconcile GA4 event counts against first-party leads and order records.
+- [ ] Mark only the correct events as GA4 key events/conversions; keep `whatsapp_click` a micro-conversion, not a submitted lead.
+- [ ] Document consent/analytics configuration, event deduplication, data retention and staff reporting ownership.
+
+## 9. Release guardrails
+
+- No raw catalogue search query, customer email, phone, WhatsApp destination or pre-filled message is sent to GA4.
+- No click is described as a confirmed call, sent email, received WhatsApp enquiry or qualified lead.
+- No purchase event is sent before server-side payment verification.
+- No GST-inclusive amount is sent as the GA4 net item value.
+- No freight revenue is invented from a post-order quote.
+- Production reporting must be verified in the actual GA4 property and reconciled to the sales funnel before the SEO programme claims an improvement in enquiries or orders.

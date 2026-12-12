@@ -1,0 +1,97 @@
+# Competitor Response Register — Souviks SEO 2027
+
+**Source:** Souviks Consolidated SEO Growth Strategy 2027, pages 11–12.
+**Scope:** Three competitors selected for overlap with commercial-vehicle parts sourcing, catalogue discovery, fitment and B2B buying. This is a qualitative comparison, not a market-share, domain-authority or backlink ranking.
+
+## 1. Competitor observations from the strategy
+
+| Competitor | Publicly visible strength reported in the PDF | Evidential limitation |
+|---|---|---|
+| PartsDeal | Detailed component taxonomy; navigation across air-brake valves, repair kits, axles, clutch/pressure plate, driveshaft, engine, filters and transmission; parts finder supporting category, subcategory, brand and SKU/OEM/cross-reference input. | Website homepage advertises 15,000+ products, 30+ OEM brands, 24-hour average dispatch and 2,000+ customers. These are PartsDeal's own marketing claims, not independently audited figures. |
+| Trendy Automobile Components | Broad commercial-vehicle assortment, detailed component taxonomy and downloadable catalogue resources; website also markets dispatch assurance, stock availability, packaging and retailer support. | Website advertises 6,500+ products. Counts and service promises are published claims, not independent audit results. |
+| CV Spares | Quick part lookup by OE number, part name or vehicle model; visible wholesale/B2B messaging; public OE part-number index with replacement references, descriptions and vehicle component applications. | Public site content demonstrates the feature set; it does not establish their internal data accuracy, search traffic or conversion performance. |
+
+**Additional watchlist:** SSPine Tec is mentioned in the PDF as a site promoting truck-parts e-commerce, vehicle discovery, pricing and fitment help. It is not part of the core three-competitor comparison.
+
+## 1A. Live public-page recheck — 12 December 2026
+
+The three competitors named in the source PDF were rechecked through public page fetches. These are observed page features and website-published claims, not independently audited operating metrics.
+
+| Competitor | Current public-page evidence observed | Verification limitation |
+|---|---|---|
+| PartsDeal | Homepage still presents a “Parts Finder” fast lookup and a four-step journey: intelligent search, expert verification, wholesale order and active tracking. It states 15,000+ products and 30+ OEM brands, and separately refers to “8,000+ available SKUs” in its search copy. | These are PartsDeal's own claims. The two inventory figures may describe different measures; no independent count was performed. The page also advertises 24-hour average dispatch and 2,000+ customers; not audited. |
+| Trendy Automobile Components | The URL named in the PDF, https://www.trucksparepart.in/, returned HTTP 403 to the public fetcher during this recheck. | Its PDF observations (6,500+ assortment claim, catalogue downloads and service claims) remain historical public-crawl findings, not revalidated on 12 December. Do not assume the current site has not changed. |
+| CV Spares | Homepage currently exposes filters for vehicle maker and category, a product catalogue with OE/reference and application details, and a “Commercial Applications” area. The public /parts-index page is titled “Commercial Vehicle OE Part Number Index” and lists OE values, product descriptions and replacement/SKU references. | Public-page feature evidence only. It does not prove data completeness, fitment accuracy, search traffic, sales or backlink strength. |
+
+Live URLs:
+- https://www.partsdeal.com/
+- https://www.trucksparepart.in/ (403 on this fetch)
+- https://cvspares.in/
+- https://cvspares.in/parts-index
+
+**Decision:** PartsDeal and CV Spares continue to demonstrate the specific discovery features highlighted in the PDF. Trendy's download/catalogue capability should remain in the competitor hypothesis set until a human/browser-accessible check can revalidate the 403-blocked page. None of these observations proves why a competitor ranks above a Souviks URL.
+
+## 2. Strategic lessons translated into Souviks actions
+
+### PartsDeal — component taxonomy and reference finder
+**Observed lesson:** A buyer can move from system/category to subcategory/brand, or start with an SKU/OEM/cross-reference.
+
+**Souviks response**
+- [x] Preserve and regression-test exact part, manufacturer part number, alternate, OEM and cross-reference lookup.
+- [x] Add acceptance criteria for no-result recovery and exact fitment (see docs/seo/part-identification-spec.md).
+- [ ] Improve search filters and result ordering from measured internal-search and Search Console data.
+- [ ] Measure zero-result searches, search-to-product clicks, RFQ starts and completed enquiries without sending raw search strings or personal details to analytics.
+- [ ] Review whether a guided Parts Identification Centre adds meaningful value beyond the current catalogue search before building a new interface.
+
+### Trendy Automobile Components — broad taxonomy and downloadable resources
+**Observed lesson:** Downloadable catalogues can be useful to workshops, parts retailers and B2B buyers when they make the range easier to navigate.
+
+**Souviks response**
+- [ ] Create curated, permissioned brand/category PDFs rather than republishing an entire supplier catalogue.
+- [ ] Prepare the Technical Resource Library with reviewed air-brake, filtration, clutch and suspension/steering resources.
+- [ ] Create useful system/category entry points that link to actual Souviks catalogue records.
+- [ ] Make no public claim about dispatch time, stock depth or retailer support unless the current Souviks operation can substantiate it.
+
+### CV Spares — OE lookup and B2B clarity
+**Observed lesson:** Buyers who already know an OE reference value a fast path from reference to description, application and quotation.
+
+**Souviks response**
+- [x] Retain product-level OEM/manufacturer-reference data and add regression coverage for exact lookups.
+- [ ] Reconcile uncertain cross-references before using them as aliases or public fitment evidence.
+- [ ] Make the commercial route clearer: verify product → confirm fitment/availability → request a quote or proceed to checkout.
+- [ ] Make the B2B page explain the genuine buying workflow, freight quotation, invoice and enquiry process without unsupported service promises.
+- [ ] Create downloadable reference indexes only for approved public fields and after part-number-disclosure review.
+
+## 3. What competitor data must be collected before claiming why they outrank Souviks
+
+The strategy notes that comparable Domain Rating/Authority, referring-domain counts, organic traffic and competitor Search Console data were not available. The current page-feature comparison suggests hypotheses, not confirmed ranking causes.
+
+- [ ] For the 60 target queries, record current India SERP page types, top ranking URLs, intent and observed snippets.
+- [ ] Record competitor page-level content, product taxonomy, internal paths and exact-reference handling for each comparable search intent.
+- [ ] Establish Souviks' current referring-domain baseline using Search Console Links and one third-party backlink index.
+- [ ] Collect the same third-party referring-domain and link-quality indicators for the three competitor domains, annotating tool and date.
+- [ ] Separate link relevance/editorial context from third-party authority scores.
+- [ ] Re-run the comparison quarterly and after major catalogue/content releases.
+
+## 4. Strategic position for Souviks
+
+The PDF's proposed position is an **independent commercial-vehicle parts identification and sourcing partner**, combining:
+- A multi-brand parts catalogue.
+- Evidence-based vehicle applications.
+- OEM/manufacturer reference handling.
+- Practical assistance for workshops, retailers and fleet buyers.
+
+This position must be demonstrated by the actual catalogue and buyer journey. Do not imply manufacturer endorsement, formal authorisation, exact OE equivalence or vehicle fitment without documentary evidence.
+
+## 5. Approval and measurement controls
+
+- [ ] Approve the final 60-keyword-to-URL mapping before assigning new page targets.
+- [ ] Approve public reference disclosure per content format.
+- [ ] Approve downloadable catalogue/reference scope and brand-asset permissions.
+- [ ] Track clicks/impressions/CTR/position by query group and landing-page type.
+- [ ] Track catalogue-search result count, product-page entry, RFQ/Request-a-Part and orders.
+- [ ] Measure relevant referring domains, referral visits and assisted enquiries; do not use DR/DA as a Google ranking KPI.
+
+## 6. Guardrail
+
+Do not rebuild the website simply to copy competitor features. Implement only the parts-finder, catalogue-resource, B2B and content features that solve a measured Souviks buyer problem and can be supported with verified product data.

@@ -165,8 +165,9 @@ def expected_hreflang(path: Path) -> dict[str, str]:
     else:
         return {}
 
+    language_codes = {"en": "en-IN", "bn": "bn-IN", "hi": "hi-IN"}
     alternates = {
-        language: (
+        language_codes[language]: (
             BASE + "/"
             if route == "/" and language == "en"
             else BASE + "/" + language + "/"
@@ -175,7 +176,7 @@ def expected_hreflang(path: Path) -> dict[str, str]:
         )
         for language in ("en", "bn", "hi")
     }
-    alternates["x-default"] = alternates["en"]
+    alternates["x-default"] = alternates["en-IN"]
     return alternates
 
 

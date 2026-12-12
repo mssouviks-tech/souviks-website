@@ -327,7 +327,7 @@ class InternalDiscoveryTests(unittest.TestCase):
     def test_anchor_extractor_ignores_link_tags_and_non_anchor_hrefs(self) -> None:
         raw = (
             '<link rel="canonical" href="https://www.souviks.co.in/en/products">'
-            '<link rel="alternate" hreflang="bn" href="https://www.souviks.co.in/bn/products">'
+            '<link rel="alternate" hreflang="bn-IN" href="https://www.souviks.co.in/bn/products">'
             '<a href="/en/products/part">Part</a>'
             "<a href='https://www.souviks.co.in/hi/products/part'>Hindi</a>"
             '<button data-href="/en/products/other">Other</button>'
@@ -429,9 +429,9 @@ class InternalDiscoveryTests(unittest.TestCase):
 class HreflangContractTests(unittest.TestCase):
     def test_root_homepages_share_the_expected_language_alternates(self) -> None:
         expected = {
-            "en": "https://www.souviks.co.in/",
-            "bn": "https://www.souviks.co.in/bn/",
-            "hi": "https://www.souviks.co.in/hi/",
+            "en-IN": "https://www.souviks.co.in/",
+            "bn-IN": "https://www.souviks.co.in/bn/",
+            "hi-IN": "https://www.souviks.co.in/hi/",
             "x-default": "https://www.souviks.co.in/",
         }
         for relative in ("index.html", "en/index.html", "bn/index.html", "hi/index.html"):
@@ -443,38 +443,38 @@ class HreflangContractTests(unittest.TestCase):
         self.assertEqual(
             product,
             {
-                "en": "https://www.souviks.co.in/en/products/sample-part",
-                "bn": "https://www.souviks.co.in/bn/products/sample-part",
-                "hi": "https://www.souviks.co.in/hi/products/sample-part",
+                "en-IN": "https://www.souviks.co.in/en/products/sample-part",
+                "bn-IN": "https://www.souviks.co.in/bn/products/sample-part",
+                "hi-IN": "https://www.souviks.co.in/hi/products/sample-part",
                 "x-default": "https://www.souviks.co.in/en/products/sample-part",
             },
         )
         listing = expected_hreflang(ROOT / "bn/products.html")
-        self.assertEqual(listing["bn"], "https://www.souviks.co.in/bn/products")
-        self.assertEqual(listing["en"], "https://www.souviks.co.in/en/products")
+        self.assertEqual(listing["bn-IN"], "https://www.souviks.co.in/bn/products")
+        self.assertEqual(listing["en-IN"], "https://www.souviks.co.in/en/products")
 
     def test_alternate_parser_ignores_canonical_and_stylesheet_links(self) -> None:
         raw = (
             '<link rel="canonical" href="https://www.souviks.co.in/en/products">'
             '<link rel="stylesheet" href="/assets/site.css">'
-            '<link rel="alternate" hreflang="en" href="https://www.souviks.co.in/en/products">'
-            '<link rel="alternate" hreflang="bn" href="https://www.souviks.co.in/bn/products">'
+            '<link rel="alternate" hreflang="en-IN" href="https://www.souviks.co.in/en/products">'
+            '<link rel="alternate" hreflang="bn-IN" href="https://www.souviks.co.in/bn/products">'
         )
         self.assertEqual(
             alternate_values(raw),
             {
-                "en": ["https://www.souviks.co.in/en/products"],
-                "bn": ["https://www.souviks.co.in/bn/products"],
+                "en-IN": ["https://www.souviks.co.in/en/products"],
+                "bn-IN": ["https://www.souviks.co.in/bn/products"],
             },
         )
 
     def test_alternate_parser_preserves_duplicate_values_for_validation(self) -> None:
         raw = (
-            '<link rel="alternate" hreflang="en" href="https://www.souviks.co.in/en/a">'
-            '<link rel="alternate" hreflang="en" href="https://www.souviks.co.in/en/a">'
+            '<link rel="alternate" hreflang="en-IN" href="https://www.souviks.co.in/en/a">'
+            '<link rel="alternate" hreflang="en-IN" href="https://www.souviks.co.in/en/a">'
         )
         self.assertEqual(
-            alternate_values(raw)["en"],
+            alternate_values(raw)["en-IN"],
             [
                 "https://www.souviks.co.in/en/a",
                 "https://www.souviks.co.in/en/a",

@@ -11,6 +11,9 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from enrich_entities import (  # noqa: E402
     brand_page_title,
+    category_page_title,
+    category_page_h1,
+    update_category_h1,
     entity_meta_description,
     update_meta,
     update_page_title,
@@ -137,6 +140,72 @@ class BrandPageTitleTests(unittest.TestCase):
         self.assertEqual(updated.count(title), 3)
         self.assertNotIn('content="JAI | Souviks"', updated)
 
+
+class CategoryPageTitleTests(unittest.TestCase):
+    def test_uses_only_explicitly_approved_english_category_titles(self) -> None:
+        approved = {
+            "filters": "Commercial Vehicle Filters in India | Souviks",
+            "brakes": "Truck & Bus Brake Components | Souviks",
+            "bearings": "Commercial Vehicle Bearings | Souviks",
+            "clutch-parts": "Truck Clutch Parts & Components | Souviks",
+            "suspension-steering": "Truck Suspension & Steering Parts | Souviks",
+        }
+        for category_id, title in approved.items():
+            with self.subTest(category=category_id):
+                item = {
+                    "id": category_id,
+                    "seo": {"title": title, "apply_title_to_page": True},
+                }
+                self.assertEqual(category_page_title(item, "en"), title)
+                self.assertEqual(category_page_title(item, "hi"), "")
+                self.assertEqual(category_page_title(item, "bn"), "")
+                self.assertLessEqual(len(title), 70)
+
+    def test_ignores_unapproved_legacy_category_titles(self) -> None:
+        item = {
+            "id": "rubber-parts",
+            "name": "Rubber Parts",
+            "seo": {"title": "Rubber Parts Parts | Souviks"},
+        }
+        self.assertEqual(category_page_title(item, "en"), "")
+
+    def test_applies_only_explicitly_approved_english_category_h1(self) -> None:
+        headings = {
+            "filters": "Commercial Vehicle Filters",
+            "brakes": "Truck & Bus Brake Components",
+            "bearings": "Commercial Vehicle Bearings",
+            "clutch-parts": "Truck Clutch Parts & Components",
+            "suspension-steering": "Truck Suspension & Steering Parts",
+        }
+        for category_id, heading in headings.items():
+            with self.subTest(category=category_id):
+                item = {
+                    "id": category_id,
+                    "seo": {"h1": heading, "apply_h1_to_page": True},
+                }
+                self.assertEqual(category_page_h1(item, "en"), heading)
+                self.assertEqual(category_page_h1(item, "hi"), "")
+                self.assertEqual(category_page_h1(item, "bn"), "")
+
+    def test_updates_only_the_category_info_h1(self) -> None:
+        page = (
+            '<div class="category-info"><h1>Filters</h1>'
+            '<p>Existing catalogue introduction.</p></div>'
+        )
+        updated = update_category_h1(page, "Commercial Vehicle Filters")
+        self.assertIn("<h1>Commercial Vehicle Filters</h1>", updated)
+        self.assertIn("<p>Existing catalogue introduction.</p>", updated)
+
+    def test_rejects_category_titles_over_the_70_character_limit(self) -> None:
+        item = {
+            "id": "filters",
+            "seo": {
+                "title": "A" * 71,
+                "apply_title_to_page": True,
+            },
+        }
+        with self.assertRaises(ValueError):
+            category_page_title(item, "en")
 
 class VehiclePageTitleTests(unittest.TestCase):
     def test_titles_are_localized_descriptive_and_bounded(self) -> None:
