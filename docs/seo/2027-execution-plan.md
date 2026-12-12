@@ -7,6 +7,21 @@
 
 This file converts the strategy into a controlled delivery backlog. It is not a substitute for the source PDF, and it does not mark recommendations complete merely because relevant code already exists. Existing foundations are recorded separately from validation still required.
 
+
+## Draft PR implementation snapshot — 12 December 2026
+
+| Workstream | Work now staged in PR #291 | Still open |
+|---|---|---|
+| Measurement | 91-day strategy baseline and six-month workbook priority-page baseline documented separately. | Live GSC/URL Inspection, GA4 conversion reconciliation, current CrUX/CWV and backlink baseline. |
+| Category landing pages | Five approved English title overrides are implemented through the entity generator. | Generated-output preview verification, title CTR test after deployment and broader content/first-screen review. |
+| Product snippets | Shared title truncation fix and tests staged for long product names. | Audit price, stock, image, schema, feed eligibility and top product query-to-page mapping. |
+| Part identification | Acceptance specification and exact-reference regression contract added to the draft gate. | Live behaviour/zero-result measurement and decision whether a guided finder is needed. |
+| Knowledge Centre | Four sourced internal draft guides prepared. | Named technical reviewers, permissioned illustrations, editorial approval and publication QA. |
+| Authority | Chamber/industry prospect research and an outreach pack prepared. | Budget, eligibility confirmation and business approval before contact or spend. |
+| Technical SEO | Repository and historical GSC audit register created. | Live robots/sitemap responses, URL Inspection, current index state, mobile field data and full release validation. |
+
+**No public articles have been published, no external organisation has been contacted and no Merchant Center feed/account setting has been changed.**
+
 ## Operating principles
 
 1. Improve the catalogue and pages with demonstrated demand before creating new landing pages.
@@ -55,7 +70,7 @@ The connected Search Console reporting permission was not available during the i
 ## Consolidated backlog
 
 ### P0 — Measurement and evidence baseline
-- [ ] Re-export Search Console performance for page-filtered priority URLs and query groups.
+- [ ] Re-export Search Console performance for page-filtered priority URLs and query groups. The original six-month workbook has been analysed, but it is not a URL Inspection or complete query-to-page export.
 - [ ] Inspect sample URLs for index state, user-declared canonical and Google-selected canonical.
 - [ ] Record GA4 organic sessions, landing pages and conversion events; validate event firing once.
 - [ ] Establish referring-domain baseline and record quality/relevance, not just third-party authority scores.
@@ -63,7 +78,7 @@ The connected Search Console reporting permission was not available during the i
 - [ ] Save the baseline and limitations in a dated audit record.
 
 ### P1 — Existing landing pages and technical SEO
-- [ ] Apply approved title directions to Filters, Brakes, Bearings, Clutch Parts and Suspension & Steering through the entity generator.
+- [x] Stage the five approved category title directions for Filters, Brakes, Bearings, Clutch Parts and Suspension & Steering through the entity generator in draft PR #291. Pending generated-page preview and production verification.
 - [ ] Review TVS Girling and Tata Genuine Parts pages against their actual query and product coverage.
 - [ ] Review Tata Signa, Tata LPT and Tata Ace pages for verified component groups, accurate fitment and useful first-screen content.
 - [ ] Audit high-impression products (exact references, Texspin grease, WABCO DDU and other product targets) for title/snippet, product data, image, price/availability and Product schema parity.
@@ -75,18 +90,18 @@ The connected Search Console reporting permission was not available during the i
 - [ ] Fix verified mobile CWV bottlenecks and add regression thresholds only when they reflect stable measurements.
 
 ### P1 — Part identification and commercial discovery
-- [ ] Document acceptance criteria for exact part number, manufacturer reference, cross-reference and vehicle-model lookup.
+- [x] Document acceptance criteria for exact part number, manufacturer reference, cross-reference and vehicle-model lookup in docs/seo/part-identification-spec.md.
 - [ ] Measure current catalogue-search behaviour, zero-result searches and part-request abandonment.
-- [ ] Ensure lookup results point only to verified catalogue records and preserve manufacturer references.
+- [x] Add a blocking draft/release regression contract for exact part number, manufacturer reference, alternate/OEM/cross-reference, punctuation normalisation, strict long identifiers and Indic numerals. The current implementation is retained; CI result is pending.
 - [ ] Add useful paths from a match to product detail, fitment confirmation and RFQ/Request-a-Part.
 - [ ] Do not expose private or unapproved reference data in public marketing formats.
 
 ### P2 — Knowledge Centre
-Initial clusters from the strategy:
-- [ ] Air-brake systems.
-- [ ] Filtration.
-- [ ] Clutch systems.
-- [ ] Suspension and steering.
+Initial clusters from the strategy have internal draft articles and source registers in docs/seo/content-drafts/knowledge-centre-drafts.md:
+- [x] Air-brake systems — internal draft prepared; reviewer and publication approval pending.
+- [x] Filtration — internal draft prepared; reviewer and publication approval pending.
+- [x] Clutch systems — internal draft prepared; reviewer and publication approval pending.
+- [x] Suspension and steering — internal draft prepared; reviewer and publication approval pending.
 
 Each resource needs a genuine user need, source references, named technical reviewer, approved target URL, appropriate internal links and a visible review/update method. Prepare original diagrams/photos where possible. The strategy's safety note applies to brake and steering content: source manufacturer documentation and do not replace qualified inspection advice.
 
