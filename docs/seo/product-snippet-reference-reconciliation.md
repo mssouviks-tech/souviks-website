@@ -64,3 +64,18 @@ Current active Texspin catalogue records include:
 - Diameter/size suffixes such as “190 Dia” are preserved where possible.
 - The 885425102829 meta-description fixture protects the full product identity and reference.
 - Full structured data and catalogue parity tests remain part of the full Catalogue PR Release Gate.
+
+
+## 5. SVKS000142 — washer title, dimensions and legacy URL correction
+
+The SKU's canonical catalogue name and dimension manifest identify a **50 mm bell-crank washer with 6 mm thickness**, but its prior public slug used `45-mm`. The product record has no manufacturer part number or chassis-specific OE cross-reference, and its canonical vehicle list is empty; do not assert Tata Signa or another vehicle-specific fitment from the old static page.
+
+Staged correction in PR #291:
+- [x] Add a canonical slug override to `50-mm-bell-crank-washer-6mm-thickness`.
+- [x] Correct the SKU-audit description to retain the 50 mm size and 6 mm thickness, remove empty dimension placeholders, and state fitment verification requirements.
+- [x] Keep vehicle applications empty and retain the explicit no-vehicle-specific-fitment qualification.
+- [x] Add direct 301 rules for the former root, English, Hindi and Bengali routes (clean and `.html` forms).
+- [x] Add a full release-gate redirect contract for catalogue regeneration, dimensions, localized PDP files and redirect-chain prevention.
+- [x] Add a lightweight Draft Validation source contract for the slug override, dimensions, fitment guardrail and all eight redirect paths.
+
+**Release verification still required:** the full Catalogue PR Release Gate is intentionally skipped while PR #291 is Draft. Once the PR is marked ready, its generated catalogue must prove the three localized `50-mm-bell-crank-washer-6mm-thickness.html` pages exist, contain the corrected product data, and pass the legacy redirect contract. Do not treat the source correction as production-published before that gate and deployment.
