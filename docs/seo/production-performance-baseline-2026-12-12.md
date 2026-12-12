@@ -1,9 +1,9 @@
 # Production Browser LCP Baseline — 12 December 2026
 
-**Source:** GitHub Actions Production Performance Monitor, run 48951284271  
-**Main revision measured:** 0b08326bef25e9d7cde1a99756a9c46ba21604dc  
-**Completed:** 12 December 2026, 08:15–08:20 UTC  
-**Environment:** Cloudflare Pages production hostname, Playwright Chromium, CDP simulated 3G and 4× CPU, three repetitions per route.  
+**Source:** GitHub Actions Production Performance Monitor, run 48951284271
+**Main revision measured:** 0b08326bef25e9d7cde1a99756a9c46ba21604dc
+**Completed:** 12 December 2026, 08:15–08:20 UTC
+**Environment:** Cloudflare Pages production hostname, Playwright Chromium, CDP simulated 3G and 4× CPU, three repetitions per route.
 **Important:** These are synthetic browser-observed LCP measurements, not CrUX field Core Web Vitals.
 
 ## Results
