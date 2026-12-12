@@ -54,6 +54,13 @@ These are historical baseline values, not live performance. The underlying Queri
 
 The connected Search Console reporting permission was not available during the initial audit. Do not represent historic exports as a live account connection.
 
+## Performance measurement update — 12 December 2026
+
+- [x] Retrieved the latest successful Production Performance Monitor job from 12 December: homepage median LCP 1.56s, product listing 1.66s, product detail 1.52s in three CDP 3G/4× CPU browser runs; each below 4.0s.
+- [x] Added a detailed baseline record at docs/seo/production-performance-baseline-2026-12-12.md.
+- [x] Extended the scheduled production monitor and hard gate to cover Filters, Suspension & Steering, TVS Girling, Tata Genuine Parts, Tata Signa, Tata LPT and Tata Ace; added route/element classification tests.
+- [ ] Expanded production monitor will execute after release. Fresh CrUX field LCP/INP/CLS data remains required; synthetic LCP is not field CWV.
+
 ## Product-reference audit additions — 12 December 2026
 
 - [x] Checked mapped PDP identity/MPN against generated Product JSON-LD and visible title/description for FF5551, WABCO DDU, Tata DEF, Tata 2518 water pump, Fenner 4PK-986SPV, LF9028 and Tata 278618999994.
