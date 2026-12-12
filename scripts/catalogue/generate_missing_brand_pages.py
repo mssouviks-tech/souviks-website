@@ -73,9 +73,14 @@ def find_brand_shell(directory: Path, target: Path) -> tuple[str, Path]:
 def update_brand_routes(page: str, slug: str, language: str) -> str:
     current_url = f"{SITE}/{language}/brands/{slug}"
     language_urls = {
+        # Accept the prior language-only tags while the shared sync pass
+        # normalizes copied shells to the India-targeted language-region codes.
         "en": f"{SITE}/en/brands/{slug}",
         "hi": f"{SITE}/hi/brands/{slug}",
         "bn": f"{SITE}/bn/brands/{slug}",
+        "en-IN": f"{SITE}/en/brands/{slug}",
+        "hi-IN": f"{SITE}/hi/brands/{slug}",
+        "bn-IN": f"{SITE}/bn/brands/{slug}",
         "x-default": f"{SITE}/en/brands/{slug}",
     }
 
