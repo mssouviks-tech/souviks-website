@@ -85,6 +85,19 @@ The PDF identifies four initial knowledge clusters. Several related queries shou
 | 19 | How to identify the correct truck fan belt size | Proposed: Technical Resource Library — belt identification guide | Explain printed reference/measurement cross-checks; avoid assuming size compatibility. |
 | 20 | Signs of worn kingpin bushes and tie rod ends | Proposed: `/en/knowledge/suspension-and-steering` | Maintenance/symptom guide; emphasise qualified steering/suspension inspection. |
 
+## Destination existence audit — 12 December 2026
+
+All currently existing destinations in the three 20-target groups were checked against generated HTML files on the working branch. **No existing destination path in this register was missing.** This is a repository existence check, not a guarantee that each page is the best query match or that Google has indexed it.
+
+The following are the existing destination families verified:
+- Homepage and B2B/catalogue entry points.
+- Tata LPT, Tata Signa, Tata Prima, Tata Ace, Ashok Leyland 2516 and Eicher Pro Series vehicle pages.
+- Fleetguard, WABCO, TVS Girling, Tata Genuine Parts, Texspin and Alok brand pages.
+- Filters, Air System, Clutch Parts and Bearings categories.
+- The mapped exact-reference PDPs for FF5551, LF9028, WABCO DDU, the two Tata Ace clutch sets, concentric slave cylinder, TMGO oil, Tata Genuine DEF 20L, Tata 2518 water pump and Fenner 4PK-986SPV.
+
+The four Knowledge Centre cluster routes and the proposed comparison/selection pages remain placeholders and were deliberately not created or added to the sitemap. They require approved content briefs and reviewer/source clearance.
+
 ## Non-duplication and approval controls
 
 - Keep exact part-number intent on the matching product page.
