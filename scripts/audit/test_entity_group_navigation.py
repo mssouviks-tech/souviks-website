@@ -12,8 +12,8 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from enrich_entities import (  # noqa: E402
     ENTITY_GROUP_NAV_LIMIT,
-    context_section,
     entity_group_navigation,
+    insert_entity_page_content,
 )
 
 
@@ -101,7 +101,7 @@ class EntityGroupNavigationTests(unittest.TestCase):
             "",
         )
 
-    def test_context_section_places_quick_navigation_before_catalogue_context_cards(self) -> None:
+    def test_product_galleries_precede_supporting_context_and_quick_links_target_them(self) -> None:
         products = [
             {
                 "subcategory_id": "fuel-filter",
@@ -111,18 +111,67 @@ class EntityGroupNavigationTests(unittest.TestCase):
                 "vehicles": ["Tata LPT"],
             }
         ]
-        section = context_section(
+        page = """<main id="main-content">
+<div class="category-info"><h1>Filters</h1><p>Intro</p></div>
+<!-- ==========================================================
+CATEGORY PRODUCTS
+========================================================== -->
+<section class="catalogue-products">
+  <div class="container"><div id="product-grid" data-static-rendered="true">
+    <section class="entity-product-gallery" id="category-filters-fuel-filter"><h2>Fuel Filter</h2></section>
+  </div></div>
+</section>
+</main>"""
+        result = insert_entity_page_content(
+            page,
             "category",
             {"id": "filters", "name": "Filters"},
             products,
             "en",
             {"brand": {}, "vehicle": {}, "category": {}},
         )
-        self.assertIn('href="#category-filters-fuel-filter"', section)
-        self.assertLess(
-            section.index('class="entity-quick-nav"'),
-            section.index('class="entity-context-grid"'),
+        nav_at = result.index('class="entity-quick-nav"')
+        gallery_at = result.index('id="category-filters-fuel-filter"')
+        context_at = result.index('class="entity-context section-spacing"')
+        self.assertLess(nav_at, gallery_at)
+        self.assertLess(gallery_at, context_at)
+        self.assertLess(context_at, result.index("</main>"))
+        self.assertEqual(result.count('id="category-filters-fuel-filter"'), 1)
+        self.assertIn('href="#category-filters-fuel-filter"', result)
+
+    def test_entity_content_insertion_is_idempotent(self) -> None:
+        products = [
+            {
+                "subcategory_id": "fuel-filter",
+                "subcategory_name": "Fuel Filter",
+            }
+        ]
+        page = """<main id="main-content">
+<!-- CATEGORY PRODUCTS -->
+<section class="catalogue-products"><div id="product-grid">
+<section id="category-filters-fuel-filter"></section>
+</div></section>
+</main>"""
+        args = (
+            page,
+            "category",
+            {"id": "filters", "name": "Filters"},
+            products,
+            "en",
+            {"brand": {}, "vehicle": {}, "category": {}},
         )
+        once = insert_entity_page_content(*args)
+        twice = insert_entity_page_content(
+            once,
+            "category",
+            {"id": "filters", "name": "Filters"},
+            products,
+            "en",
+            {"brand": {}, "vehicle": {}, "category": {}},
+        )
+        self.assertEqual(twice.count('class="entity-quick-nav-wrap"'), 1)
+        self.assertEqual(twice.count('class="entity-context section-spacing"'), 1)
+        self.assertEqual(twice.count('id="category-filters-fuel-filter"'), 1)
 
 
 if __name__ == "__main__":
