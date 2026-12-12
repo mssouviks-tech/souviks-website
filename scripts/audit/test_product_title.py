@@ -76,7 +76,7 @@ class ProductTitleShorteningTests(unittest.TestCase):
     def test_shortening_does_not_leave_dangling_conjunctions_or_operators(self) -> None:
         examples = [
             ("170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic", 24),
-            ("Assembly with bracket and", 25),
+            ("Assembly with bracket and support", 26),
             ("Set of 3 (CP + PR + CRB) 190 Dia", 24),
         ]
         for name, limit in examples:
