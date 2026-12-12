@@ -1,0 +1,152 @@
+# Souviks SEO Growth Programme — Execution Control
+
+**Strategy source:** Souviks Consolidated SEO Growth Strategy, prepared 12 December 2026  
+**Strategy window:** January–June 2027  
+**Working branch:** `seo/priority-category-titles-2026-12-12`  
+**Pull request:** #291 — Draft; consolidated merge only
+
+This file converts the strategy into a controlled delivery backlog. It is not a substitute for the source PDF, and it does not mark recommendations complete merely because relevant code already exists. Existing foundations are recorded separately from validation still required.
+
+## Operating principles
+
+1. Improve the catalogue and pages with demonstrated demand before creating new landing pages.
+2. Approve a keyword-to-URL map before publishing content or creating an indexable route.
+3. Use only verified catalogue/manufacturer evidence for product identity, fitment, OEM equivalence, specifications, stock and availability.
+4. No URL, routing, robots, canonical or hreflang changes without evidence, regression tests and production validation.
+5. Technical content must have traceable sources and a named subject-matter reviewer. Brake and steering material must not present general information as a substitute for qualified inspection.
+6. Do not buy ranking links, use PBNs, automate bulk links, condition partner work on followed links, or publish unsupported authorisation/endorsement claims.
+7. Review actual enquiries and orders alongside search traffic; clicks alone are not the business outcome.
+
+## Evidence baseline and limitations
+
+### Search Console baseline recorded in the strategy
+- Reporting window: 11 September–10 December 2026 (91 days).
+- Clicks: 1,050.
+- Impressions: 43,322.
+- Weighted CTR: 2.42%.
+- Impression-weighted average position: 8.34.
+- Latest 30-day clicks: 665; first 30-day clicks: 110.
+- Latest 30-day impressions: 28,469; first 30-day impressions: 5,100.
+
+These are historical baseline values, not live performance. The underlying Queries and Pages exports are capped and incomplete; query totals must not be treated as the complete search-demand inventory, and separate Query/Page tables do not prove exclusive query-to-URL attribution.
+
+### Baselines still required
+- Fresh Search Console export and URL Inspection sample for priority URLs, indexation and Google-selected canonicals.
+- GA4 reporting baseline tied to website enquiries, WhatsApp, phone, RFQ, cart and completed orders.
+- Fresh mobile CrUX and repeatable Lighthouse/Web Vitals baseline by page template.
+- Current referring-domain baseline from Search Console Links and one third-party backlink index.
+- Merchant Center diagnostics and free-listing eligibility for products that satisfy its requirements.
+
+The connected Search Console reporting permission was not available during the initial audit. Do not represent historic exports as a live account connection.
+
+## Existing foundations to preserve and verify
+
+| Area | Existing implementation found | Remaining verification |
+|---|---|---|
+| SEO contracts | `scripts/audit/seo_contract.py` checks title/snippet issues, canonicals, hreflang contracts, internal links and sitemap discovery diagnostics. | Run on the final generated candidate; triage warnings rather than blindly rewriting pages. |
+| Structured data | `scripts/audit/structured_data.py` validates Product and BreadcrumbList data against catalogue projections. | Review Organization/LocalBusiness and offer/availability consistency; inspect live rich-result and Merchant Center diagnostics. |
+| Sitemap system | Sitemap index separates pages, products, brands, categories and vehicles; entity/product generators create language routes. | Reconcile current submitted URLs, GSC index state and live responses. |
+| Internal links | Product-to-brand/category/vehicle relationships and entity product galleries are generated from catalogue mappings. | Use the SEO report's zero/low inbound-link lists to prioritise real crawl paths. |
+| Image/performance controls | `performance_guard.py`, mobile hero preparation and image optimisation already exist. | Re-test current LCP/INP/CLS on mobile and desktop; fix measured bottlenecks, not historical Lighthouse scores. |
+| GA4 ecommerce | Regression contract covers view_item, view_item_list, select_item, add_to_cart, remove_from_cart, view_cart, begin_checkout, add_shipping_info and server-verified purchase. | Verify live GA4 receipt and deduplication; reconcile event counts with orders. |
+| Contact intent | Contact-intent contract covers email/phone link clicks with privacy safeguards. | Verify WhatsApp/RFQ/Request-a-Part conversion events and lead linkage in production. |
+| Lead attribution | First/last-touch attribution and CRM lead capture have regression coverage. | Verify reporting in GA4 and the sales funnel; never treat a phone/WhatsApp click as a confirmed enquiry. |
+
+## Consolidated backlog
+
+### P0 — Measurement and evidence baseline
+- [ ] Re-export Search Console performance for page-filtered priority URLs and query groups.
+- [ ] Inspect sample URLs for index state, user-declared canonical and Google-selected canonical.
+- [ ] Record GA4 organic sessions, landing pages and conversion events; validate event firing once.
+- [ ] Establish referring-domain baseline and record quality/relevance, not just third-party authority scores.
+- [ ] Capture fresh mobile CrUX/Lighthouse results for homepage, category, brand, vehicle, product and B2B templates.
+- [ ] Save the baseline and limitations in a dated audit record.
+
+### P1 — Existing landing pages and technical SEO
+- [ ] Apply approved title directions to Filters, Brakes, Bearings, Clutch Parts and Suspension & Steering through the entity generator.
+- [ ] Review TVS Girling and Tata Genuine Parts pages against their actual query and product coverage.
+- [ ] Review Tata Signa, Tata LPT and Tata Ace pages for verified component groups, accurate fitment and useful first-screen content.
+- [ ] Audit high-impression products (exact references, Texspin grease, WABCO DDU and other product targets) for title/snippet, product data, image, price/availability and Product schema parity.
+- [ ] Verify the raw published robots.txt response before any change.
+- [ ] Audit reciprocal hreflang targets and locale-page content. Current code uses language codes en/bn/hi; do not change to locale-region codes without evidence and end-to-end tests.
+- [ ] Reconcile sitemap URLs, canonicals, redirect variants, indexability and parameter URLs.
+- [ ] Verify Product, BreadcrumbList, Organization/LocalBusiness, Offer/availability and image markup.
+- [ ] Re-test current image priority, dimensions, compression, alt text and loading boundaries.
+- [ ] Fix verified mobile CWV bottlenecks and add regression thresholds only when they reflect stable measurements.
+
+### P1 — Part identification and commercial discovery
+- [ ] Document acceptance criteria for exact part number, manufacturer reference, cross-reference and vehicle-model lookup.
+- [ ] Measure current catalogue-search behaviour, zero-result searches and part-request abandonment.
+- [ ] Ensure lookup results point only to verified catalogue records and preserve manufacturer references.
+- [ ] Add useful paths from a match to product detail, fitment confirmation and RFQ/Request-a-Part.
+- [ ] Do not expose private or unapproved reference data in public marketing formats.
+
+### P2 — Knowledge Centre
+Initial clusters from the strategy:
+- [ ] Air-brake systems.
+- [ ] Filtration.
+- [ ] Clutch systems.
+- [ ] Suspension and steering.
+
+Each resource needs a genuine user need, source references, named technical reviewer, approved target URL, appropriate internal links and a visible review/update method. Prepare original diagrams/photos where possible. The strategy's safety note applies to brake and steering content: source manufacturer documentation and do not replace qualified inspection advice.
+
+### P2 — Link-worthy assets
+- [ ] Commercial Vehicle Parts Identification Centre.
+- [ ] Vehicle Fitment Reference Centre.
+- [ ] Technical Resource Library (illustrated PDFs, maintenance checklists and system glossaries).
+- [ ] India Commercial Vehicle Parts Insights Report, based on permissioned original interviews/survey data.
+
+Each asset must add original, verifiable value. Obtain permission for partner names, logos, photos, client identities and testimonials.
+
+### P2 — Partnerships, local authority and digital PR
+Prospect categories from the strategy:
+- [ ] The Bengal Chamber of Commerce & Industry.
+- [ ] Durgapur Chamber of Commerce & Industry.
+- [ ] Indian Chamber of Commerce.
+- [ ] Existing suppliers/brand channel partners (only where the claimed relationship is documented).
+- [ ] Workshops, fleets and transport businesses.
+- [ ] ITIs and technical institutes.
+- [ ] Relevant trade publications.
+
+For each prospect, validate current eligibility, contact, relationship context and a specific collaboration. No membership, sponsorship, paid placement or outreach is initiated by this backlog without business-owner approval. Directory and editorial links must be editorially justified; paid links must be qualified.
+
+### P3 — Original research and iteration
+- [ ] Conduct permission-based interviews/survey on parts sourcing, identification and fitment-verification friction.
+- [ ] Publish the Insights Report only when the sample, methodology and findings are supportable.
+- [ ] Measure new/lost relevant domains, referrals, content use and assisted conversions.
+- [ ] Refresh, expand or stop each content/outreach workstream based on monthly evidence.
+
+## Six-month delivery sequence
+
+| Period | Strategy phase | Expected outputs |
+|---|---|---|
+| January 2027 | Baseline and quick wins | Baseline pack; technical validation log; priority landing-page updates; competitor SERP sample; outreach prospect database. |
+| February 2027 | Discovery and partnerships | Part-finder specification; outreach pack; 2–3 expert-reviewed resources drafted; initial qualified partnership conversations after approval. |
+| March 2027 | Core content launch | Parts Identification Centre foundation; first vehicle fitment reference coverage; first technical PDF; internal-link map. |
+| April 2027 | Industry participation | Permission-based knowledge session; trade-publication pitches; workshop/fleet engagement; clutch and filtration guides. |
+| May 2027 | Original research / digital PR | Interview/survey; Insights Report; media pitch kit; documented partner case study. |
+| June 2027 | Audit and consolidate | Six-month authority report; link register; content/performance review; next roadmap. |
+
+## Effort allocation (not an approved cash budget)
+
+| Workstream | Share of effort |
+|---|---:|
+| Industry partnerships | 30% |
+| Link-worthy content | 30% |
+| Digital PR and outreach | 25% |
+| Local business authority | 15% |
+
+Memberships, event costs, design, software and backlink-tool expenditure require separate costing and approval.
+
+## Approval gates still open
+
+- [ ] Confirm cash budget for memberships, design, research, events and backlink tooling.
+- [ ] Name technical reviewers for air-brake, filtration, clutch and steering resources.
+- [ ] Confirm which part numbers/references may appear in each public format.
+- [ ] Decide whether export-market SEO is secondary or should receive a dedicated campaign after fulfilment/support readiness is confirmed.
+- [ ] Approve the first five commercial landing pages and first four technical guides.
+- [ ] Approve each qualified partnership/outreach action before it is initiated.
+
+## Final consolidated merge gate
+
+PR #291 remains draft until the workstreams above have been addressed to an agreed completion state, all user approval gates are respected, the generated website is validated end-to-end, and the final full release/regression/performance checks pass. External activity that requires business approval must be clearly recorded as awaiting approval—not falsely marked complete.
