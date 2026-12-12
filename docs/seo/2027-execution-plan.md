@@ -54,6 +54,13 @@ These are historical baseline values, not live performance. The underlying Queri
 
 The connected Search Console reporting permission was not available during the initial audit. Do not represent historic exports as a live account connection.
 
+## Competitor and landing-page response registers
+
+- Competitor observations and the response backlog are recorded in docs/seo/competitor-response-register.md. The three competitors from the PDF remain a qualitative set; no market-share, backlink or ranking-cause claim is inferred.
+- Seven page-specific briefs based on the Search Console workbook and current catalogue relationships are recorded in docs/seo/priority-landing-page-briefs.md.
+- The 60 keyword targets are mapped in docs/seo/2027-keyword-to-url-map.md; proposed knowledge routes remain unapproved until the content and URL assignment is reviewed.
+- Existing homepage Organization/LocalBusiness markup is present in index.html. Name, address, contacts, hours, service area and profile consistency still require business-owner/Google Business Profile verification before local citation expansion.
+
 ## Existing foundations to preserve and verify
 
 | Area | Existing implementation found | Remaining verification |
@@ -73,7 +80,7 @@ The connected Search Console reporting permission was not available during the i
 - [ ] Re-export Search Console performance for page-filtered priority URLs and query groups. The original six-month workbook has been analysed, but it is not a URL Inspection or complete query-to-page export.
 - [ ] Inspect sample URLs for index state, user-declared canonical and Google-selected canonical.
 - [ ] Record GA4 organic sessions, landing pages and conversion events; validate event firing once.
-- [ ] Establish referring-domain baseline and record quality/relevance, not just third-party authority scores.
+- [ ] Establish referring-domain baseline and record quality/relevance, not just third-party authority scores. The competitor register records the comparison limitations and the evidence still required.
 - [ ] Capture fresh mobile CrUX/Lighthouse results for homepage, category, brand, vehicle, product and B2B templates.
 - [ ] Save the baseline and limitations in a dated audit record.
 
