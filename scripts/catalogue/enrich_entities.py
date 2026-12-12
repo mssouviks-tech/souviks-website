@@ -564,6 +564,38 @@ def category_page_title(item, language):
     return title
 
 
+def category_page_h1(item, language):
+    """Return an explicitly approved English category H1."""
+    if str(language or "").strip().lower() != "en":
+        return ""
+    seo = item.get("seo") if isinstance(item.get("seo"), dict) else {}
+    if seo.get("apply_h1_to_page") is not True:
+        return ""
+    heading = clean(seo.get("h1"))
+    if not heading:
+        return ""
+    if len(heading) > 80:
+        raise ValueError(
+            f"Category H1 for {clean(item.get('id'))!r} exceeds 80 characters."
+        )
+    return heading
+
+
+def update_category_h1(page, heading):
+    """Update exactly one category H1 without changing generated content around it."""
+    escaped = html.escape(clean(heading), quote=False)
+    page, replacements = re.subn(
+        r'(<div class="category-info">\\s*<h1>).*?(</h1>)',
+        lambda match: match.group(1) + escaped + match.group(2),
+        page,
+        count=1,
+        flags=re.I | re.S,
+    )
+    if replacements != 1:
+        raise ValueError("Expected exactly one category-info H1.")
+    return page
+
+
 def update_page_title(page, title):
     """Keep the document title and social preview titles in sync."""
     escaped = html.escape(clean(title), quote=False)
@@ -929,6 +961,9 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                 approved_category_title = category_page_title(item, lang)
                 if approved_category_title:
                     page = update_page_title(page, approved_category_title)
+                approved_category_h1 = category_page_h1(item, lang)
+                if approved_category_h1:
+                    page = update_category_h1(page, approved_category_h1)
             page = update_meta(page, entity_meta_description(kind, item, products, lang))
             gallery_html = entity_product_galleries(kind, item, products, lang)
             page = replace_static_product_grid(page, gallery_html)
