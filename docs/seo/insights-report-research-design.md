@@ -1,7 +1,7 @@
 # India Commercial Vehicle Parts Insights Report — Research Design
 
-**Programme:** Souviks SEO Growth Strategy 2027  
-**Status:** Proposed methodology and questionnaire; no survey/interview has been conducted.  
+**Programme:** Souviks SEO Growth Strategy 2027
+**Status:** Proposed methodology and questionnaire; no survey/interview has been conducted.
 **Purpose:** Prepare an original, evidence-backed resource on parts sourcing friction, part identification and fitment verification.
 
 ## 1. Research objective
