@@ -70,7 +70,7 @@ class ProductTitleShorteningTests(unittest.TestCase):
         title_name = shorten_product_name_for_title(
             "Set of 3 (CP + PR + CRB) 190 Dia", 24
         )
-        self.assertEqual(title_name, "Set of 3")
+        self.assertEqual(title_name, "Set of 3 190 Dia")
         self.assertFalse(title_name.endswith(("(", "+", "&", "and")))
 
     def test_shortening_does_not_leave_dangling_conjunctions_or_operators(self) -> None:
@@ -110,6 +110,20 @@ class ProductTitleShorteningTests(unittest.TestCase):
                 self.assertLessEqual(len(title), 70)
                 self.assertIn(expected, title)
                 self.assertFalse(title.endswith(("(", "+", "&", "and", "with", "of", "for")))
+
+    def test_diameter_qualifier_survives_parenthetical_component_list_shortening(self) -> None:
+        shortened = shorten_product_name_for_title(
+            "Set of 3 (CP + PR + CRB) 190 Dia", 24
+        )
+        self.assertEqual(shortened, "Set of 3 190 Dia")
+        title = build_product_page_title(
+            "Tata Genuine Parts",
+            "885425092829",
+            "Set of 3 (CP + PR + CRB) 190 Dia",
+        )
+        self.assertLessEqual(len(title), 70)
+        self.assertIn("190 Dia", title)
+        self.assertNotIn("(CP +", title)
 
     def test_shared_part_identity_uses_distinct_recorded_vehicle_qualifiers(self) -> None:
         products = [
