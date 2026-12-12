@@ -66,6 +66,51 @@ class ProductTitleShorteningTests(unittest.TestCase):
         self.assertLessEqual(len(title), 24)
         self.assertFalse(title.endswith((" ", ",", ";", ":", "-", ".")))
 
+    def test_shortening_removes_incomplete_parenthetical_component_lists(self) -> None:
+        title_name = shorten_product_name_for_title(
+            "Set of 3 (CP + PR + CRB) 190 Dia", 24
+        )
+        self.assertEqual(title_name, "Set of 3")
+        self.assertFalse(title_name.endswith(("(", "+", "&", "and")))
+
+    def test_shortening_does_not_leave_dangling_conjunctions_or_operators(self) -> None:
+        examples = [
+            ("170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic", 24),
+            ("Assembly with bracket and", 25),
+            ("Set of 3 (CP + PR + CRB) 190 Dia", 24),
+        ]
+        for name, limit in examples:
+            with self.subTest(name=name):
+                shortened = shorten_product_name_for_title(name, limit)
+                self.assertLessEqual(len(shortened), limit)
+                self.assertFalse(
+                    shortened.casefold().endswith((" and", " or", " with", " of", " for", "+", "&", "/")),
+                    shortened,
+                )
+                self.assertFalse(shortened.endswith("("), shortened)
+
+    def test_product_page_title_stays_readable_for_long_clutch_product_names(self) -> None:
+        cases = [
+            (
+                "Tata Genuine Parts",
+                "885425092829",
+                "Set of 3 (CP + PR + CRB) 190 Dia",
+                "Set of 3",
+            ),
+            (
+                "Tata Genuine Parts",
+                "885425102829",
+                "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic",
+                "170 mm Clutch Cover",
+            ),
+        ]
+        for brand, part, name, expected in cases:
+            with self.subTest(part=part):
+                title = build_product_page_title(brand, part, name)
+                self.assertLessEqual(len(title), 70)
+                self.assertIn(expected, title)
+                self.assertFalse(title.endswith(("(", "+", "&", "and", "with", "of", "for")))
+
     def test_shared_part_identity_uses_distinct_recorded_vehicle_qualifiers(self) -> None:
         products = [
             {
