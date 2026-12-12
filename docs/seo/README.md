@@ -1,0 +1,41 @@
+# Souviks SEO 2027 — Working Documents
+
+**Strategy source:** Souviks Consolidated SEO Growth Strategy, 12 December 2026.  
+**Working PR:** #291 — Draft; one consolidated release after all scope and approvals.
+
+## Programme controls
+
+- [2027 execution plan](2027-execution-plan.md) — backlog, phases, current work and release gates.
+- [Keyword-to-URL map](2027-keyword-to-url-map.md) — all 60 strategic targets with candidate destinations and approval states.
+- [Search Console baseline](search-console-priority-page-baseline-2026-12-12.md) — six-month workbook metrics and seven priority landing pages.
+- [Priority landing-page briefs](priority-landing-page-briefs.md) — page-specific work for categories, brand and vehicle targets.
+- [Technical SEO audit register](technical-seo-audit-register-2026-12-12.md) — robots, sitemap, hreflang, canonical, schema, performance and live-verification evidence.
+- [Merchant Center readiness](merchant-center-readiness.md) — product rich-result and free-listing conditions; live account/feed checks remain open.
+- [Competitor response register](competitor-response-register.md) — PartsDeal, Trendy Automobile Components and CV Spares feature comparison and response actions.
+
+## Product discovery and fitment
+
+- [Part identification specification](part-identification-spec.md) — search journeys, acceptance criteria and privacy safeguards.
+- [Fitment evidence template](fitment-evidence-template.md) — source, exact variant, reviewer, public wording and reference-disclosure record.
+
+## Content drafts — internal only
+
+- [Parts Identification Centre](content-drafts/parts-identification-centre.md) — proposed central part-identification resource; no route created.
+- [Vehicle Fitment Reference Centre](content-drafts/vehicle-fitment-reference-centre.md) — proposed index into existing vehicle/product records; no route created.
+- [Knowledge Centre drafts](content-drafts/knowledge-centre-drafts.md) — air brakes, filtration, clutch systems, suspension/steering; technical reviewers still required.
+- [Insights Report research design](insights-report-research-design.md) — research questions, sample, survey and consent controls; no interviews or survey conducted.
+
+## Authority and business profile
+
+- [Authority outreach pack](authority-outreach-pack.md) — BCC&I, DCCI, ICC and industry-prospect research; draft outreach messages; no contact or spend initiated.
+- [Souviks industry profile draft](souviks-industry-profile-draft.md) — factual internal profile; confirm business details before external distribution.
+
+## Working rules
+
+1. This is an internal working pack, not evidence that all tasks are complete.
+2. Proposed routes are not created until the keyword map, content brief and owner approval are complete.
+3. Technical/fitment claims require source evidence and named review.
+4. Do not publish partner names/logos/testimonials without written permission.
+5. No paid memberships, sponsorships, link placements or external outreach without approval.
+6. Do not invent stock, prices, delivery, author credentials, reviews or manufacturer authorisation.
+7. Keep PR #291 Draft until the final consolidated release and approvals are ready.
