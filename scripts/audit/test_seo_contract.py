@@ -450,15 +450,15 @@ class HreflangContractTests(unittest.TestCase):
             },
         )
         listing = expected_hreflang(ROOT / "bn/products.html")
-        self.assertEqual(listing["bn"], "https://www.souviks.co.in/bn/products")
-        self.assertEqual(listing["en"], "https://www.souviks.co.in/en/products")
+        self.assertEqual(listing["bn-IN"], "https://www.souviks.co.in/bn/products")
+        self.assertEqual(listing["en-IN"], "https://www.souviks.co.in/en/products")
 
     def test_alternate_parser_ignores_canonical_and_stylesheet_links(self) -> None:
         raw = (
             '<link rel="canonical" href="https://www.souviks.co.in/en/products">'
             '<link rel="stylesheet" href="/assets/site.css">'
             '<link rel="alternate" hreflang="en-IN" href="https://www.souviks.co.in/en/products">'
-            '<link rel="alternate" hreflang="bn" href="https://www.souviks.co.in/bn/products">'
+            '<link rel="alternate" hreflang="bn-IN" href="https://www.souviks.co.in/bn/products">'
         )
         self.assertEqual(
             alternate_values(raw),
@@ -474,7 +474,7 @@ class HreflangContractTests(unittest.TestCase):
             '<link rel="alternate" hreflang="en-IN" href="https://www.souviks.co.in/en/a">'
         )
         self.assertEqual(
-            alternate_values(raw)["en"],
+            alternate_values(raw)["en-IN"],
             [
                 "https://www.souviks.co.in/en/a",
                 "https://www.souviks.co.in/en/a",
