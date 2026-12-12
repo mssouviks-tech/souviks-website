@@ -1,17 +1,17 @@
 # Commercial Vehicle Parts Identification Centre — Editorial Draft
 
-**Status:** Internal editorial draft. Not published, indexed or assigned a final URL.  
-**Source:** Souviks Consolidated SEO Growth Strategy, pages 8–10 and 13–15.  
-**Primary audience:** Workshops, parts retailers, fleet maintenance teams and commercial-vehicle buyers.  
+**Status:** Internal editorial draft. Not published, indexed or assigned a final URL.
+**Source:** Souviks Consolidated SEO Growth Strategy, pages 8–10 and 13–15.
+**Primary audience:** Workshops, parts retailers, fleet maintenance teams and commercial-vehicle buyers.
 **Purpose:** Help a buyer move from the information they have to a correct catalogue match or a well-formed Request a Part enquiry.
 
 ## Proposed page role
 
 This should become the central entry point for part-identification help, not a second copy of the product catalogue. It should explain how to identify a replacement, expose the existing catalogue-search route, and provide a safe fallback when the reference or fitment is uncertain.
 
-**Proposed URL (not approved):** /en/parts-identification  
-**Primary destination:** Existing catalogue search and Request a Part/RFQ workflow.  
-**Supporting destinations:** Verified category, brand, vehicle and product pages.  
+**Proposed URL (not approved):** /en/parts-identification
+**Primary destination:** Existing catalogue search and Request a Part/RFQ workflow.
+**Supporting destinations:** Verified category, brand, vehicle and product pages.
 **Keyword themes:** commercial vehicle parts identification; truck spare part number search; OE part reference lookup; truck part by vehicle model.
 
 ## Draft page copy
