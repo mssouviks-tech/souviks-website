@@ -1,6 +1,6 @@
 # Souviks SEO 2027 — Working Documents
 
-**Strategy source:** Souviks Consolidated SEO Growth Strategy, 12 December 2026.  
+**Strategy source:** Souviks Consolidated SEO Growth Strategy, 12 December 2026.
 **Working PR:** #291 — Draft; one consolidated release after all scope and approvals.
 
 ## Programme controls
