@@ -169,7 +169,7 @@ CATEGORY PRODUCTS
             "en",
             {"brand": {}, "vehicle": {}, "category": {}},
         )
-        self.assertEqual(twice.count('class="entity-quick-nav-wrap"'), 1)
+        self.assertEqual(twice.count('class="container entity-quick-nav-wrap"'), 1)
         self.assertEqual(twice.count('class="entity-context section-spacing"'), 1)
         self.assertEqual(twice.count('id="category-filters-fuel-filter"'), 1)
 
