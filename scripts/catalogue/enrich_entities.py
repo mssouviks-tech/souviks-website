@@ -585,7 +585,7 @@ def update_category_h1(page, heading):
     """Update exactly one category H1 without changing generated content around it."""
     escaped = html.escape(clean(heading), quote=False)
     page, replacements = re.subn(
-        r'(<div class="category-info">\\s*<h1>).*?(</h1>)',
+        r'(<div class="category-info">\s*<h1>).*?(</h1>)',
         lambda match: match.group(1) + escaped + match.group(2),
         page,
         count=1,
