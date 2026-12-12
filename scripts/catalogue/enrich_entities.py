@@ -420,6 +420,67 @@ def entity_product_galleries(kind, item, products, lang):
         )
     return "\n".join(sections)
 
+ENTITY_GROUP_NAV_LABELS = {
+    "en": "Browse by",
+    "hi": "इनके अनुसार देखें",
+    "bn": "অনুযায়ী দেখুন",
+}
+ENTITY_GROUP_NAV_LIMIT = 8
+
+
+def entity_group_navigation(kind, item, products, language):
+    """Link to the strongest real product groups rendered on this entity page."""
+    if kind not in {"category", "brand", "vehicle"}:
+        return ""
+
+    item_id = clean(item.get("id"))
+    if not item_id:
+        return ""
+
+    prefix = {"category": "category", "brand": "brand", "vehicle": "vehicle"}[kind]
+    groups = {}
+    for product in products:
+        if kind == "category":
+            group_id = clean(product.get("subcategory_id"))
+            group_name = clean(product.get("subcategory_name") or product.get("subcategory"))
+        else:
+            group_id = clean(product.get("category_id"))
+            group_name = clean(product.get("category_name") or product.get("category"))
+
+        # The corresponding gallery is keyed by the source group ID. Do not
+        # create a quick link if the generated gallery cannot expose a target.
+        if not group_id or not group_name:
+            continue
+        entry = groups.setdefault(group_id, {"name": group_name, "count": 0})
+        if not entry["name"] and group_name:
+            entry["name"] = group_name
+        entry["count"] += 1
+
+    ranked = sorted(
+        groups.items(),
+        key=lambda pair: (-pair[1]["count"], pair[1]["name"].casefold(), pair[0]),
+    )[:ENTITY_GROUP_NAV_LIMIT]
+    if not ranked:
+        return ""
+
+    links = []
+    for group_id, details in ranked:
+        target_id = f"{prefix}-{item_id}-{group_id}"
+        links.append(
+            f'<a class="entity-quick-nav__link" href="#{esc(target_id)}">'
+            f'{esc(details["name"])}'
+            f'<span class="entity-quick-nav__count">{details["count"]}</span></a>'
+        )
+
+    lang = language if language in ENTITY_GROUP_NAV_LABELS else "en"
+    label = ENTITY_GROUP_NAV_LABELS[lang]
+    return (
+        f'<nav class="entity-quick-nav" aria-label="{esc(label)}">'
+        f'<span class="entity-quick-nav__label">{esc(label)}</span>'
+        f'{"".join(links)}</nav>'
+    )
+
+
 def context_section(kind, item, products, lang, entity_indexes):
     L = LABELS[lang]
     name = clean(item.get("name") or item.get("model"))
@@ -485,6 +546,7 @@ def context_section(kind, item, products, lang, entity_indexes):
       <h2>{esc(name)} catalogue context</h2>
       <p>{esc(intro)}</p>
     </div>
+    {entity_group_navigation(kind, item, products, lang)}
     <div class="entity-context-grid">{"".join(rows)}</div>
     <div class="entity-guidance"><h3>{esc(L["guidance"])}</h3><p>{esc(L["guidance_text"])}</p>{"<p>" + esc(L["vehicle_fitment_note"]) + "</p>" if kind == "vehicle" else ""}</div>
     <div class="entity-faq"><h3>{esc(L["faq"])}</h3>{faq_html}</div>
