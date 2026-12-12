@@ -1,8 +1,8 @@
 # Souviks SEO Growth Programme — Execution Control
 
-**Strategy source:** Souviks Consolidated SEO Growth Strategy, prepared 12 December 2026  
-**Strategy window:** January–June 2027  
-**Working branch:** `seo/priority-category-titles-2026-12-12`  
+**Strategy source:** Souviks Consolidated SEO Growth Strategy, prepared 12 December 2026
+**Strategy window:** January–June 2027
+**Working branch:** `seo/priority-category-titles-2026-12-12`
 **Pull request:** #291 — Draft; consolidated merge only
 
 This file converts the strategy into a controlled delivery backlog. It is not a substitute for the source PDF, and it does not mark recommendations complete merely because relevant code already exists. Existing foundations are recorded separately from validation still required.
