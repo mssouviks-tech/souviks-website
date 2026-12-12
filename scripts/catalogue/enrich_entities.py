@@ -544,6 +544,26 @@ def vehicle_page_title(name, language):
     return f"{vehicle[:vehicle_budget].rstrip()}{suffix}"
 
 
+def category_page_title(item, language):
+    """Return an explicitly approved English category title, never an unreviewed default."""
+    lang = str(language or "").strip().lower()
+    if lang != "en":
+        return ""
+
+    seo = item.get("seo") if isinstance(item.get("seo"), dict) else {}
+    if seo.get("apply_title_to_page") is not True:
+        return ""
+
+    title = clean(seo.get("title"))
+    if not title:
+        return ""
+    if len(title) > 70:
+        raise ValueError(
+            f"Category SEO title for {clean(item.get('id'))!r} exceeds 70 characters."
+        )
+    return title
+
+
 def update_page_title(page, title):
     """Keep the document title and social preview titles in sync."""
     escaped = html.escape(clean(title), quote=False)
@@ -905,6 +925,10 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                     page,
                     vehicle_page_title(item.get("model") or item.get("name"), lang),
                 )
+            elif kind == "category":
+                approved_category_title = category_page_title(item, lang)
+                if approved_category_title:
+                    page = update_page_title(page, approved_category_title)
             page = update_meta(page, entity_meta_description(kind, item, products, lang))
             gallery_html = entity_product_galleries(kind, item, products, lang)
             page = replace_static_product_grid(page, gallery_html)
