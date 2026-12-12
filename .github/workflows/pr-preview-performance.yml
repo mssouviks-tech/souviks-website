@@ -491,6 +491,7 @@ jobs:
             scripts/catalogue/sync_hreflang.py \
             scripts/audit/test_hreflang_sync.py \
             scripts/audit/test_local_business_schema.py \
+            scripts/audit/test_entity_localized_copy.py \
             scripts/audit/test_product_seo.py \
             scripts/audit/test_product_title.py
 
@@ -505,6 +506,9 @@ jobs:
 
       - name: Validate public contact and LocalBusiness NAP
         run: python scripts/audit/test_local_business_schema.py
+
+      - name: Validate localized entity page copy
+        run: python scripts/audit/test_entity_localized_copy.py
 
       - name: Validate product snippet generation
         run: python scripts/audit/test_product_seo.py
