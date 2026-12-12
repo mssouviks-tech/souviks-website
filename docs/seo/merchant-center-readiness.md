@@ -1,6 +1,6 @@
 # Merchant Center and Product Rich-Result Readiness — SEO 2027
 
-**Status:** Repository-side review complete; connected Merchant Center account diagnostics and feed status not accessed in this phase.  
+**Status:** Repository-side review complete; connected Merchant Center account diagnostics and feed status not accessed in this phase.
 **Scope:** Google Search product snippets, Merchant listings structured data and free listings.
 
 ## Google requirements that affect Souviks
