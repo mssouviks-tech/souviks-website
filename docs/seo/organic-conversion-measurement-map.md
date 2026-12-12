@@ -1,6 +1,6 @@
 # Organic Search and Conversion Measurement Map
 
-**Programme:** Souviks SEO Growth Strategy 2027  
+**Programme:** Souviks SEO Growth Strategy 2027
 **Status:** Implementation mapping based on current repository source and regression contracts. Live GA4 property receipt and sales reconciliation remain unverified.
 
 ## 1. Reporting hierarchy
