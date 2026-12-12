@@ -103,10 +103,7 @@ def main() -> None:
         )
         normalized_page_phones = {
             re.sub(r"[^+0-9]", "", href)
-            for href in re.findall(r'href=["\'](tel:[^"\']+)["\']', page, re.I)
-        }
-        normalized_page_phones = {
-            value.removeprefix("tel:") for value in normalized_page_phones
+            for href in re.findall(r'href=["\\']tel:([^"\\']+)["\\']', page, re.I)
         }
         assert EXPECTED_PHONES.issubset(normalized_page_phones), (
             f"{language}/contact.html is missing a public contact phone: "
