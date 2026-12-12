@@ -102,6 +102,7 @@ The connected Search Console reporting permission was not available during the i
 
 ### P1 — Part identification and commercial discovery
 - [x] Document acceptance criteria for exact part number, manufacturer reference, cross-reference and vehicle-model lookup in docs/seo/part-identification-spec.md.
+- [x] Include `manufacturer_part_numbers` in the product listing's searchable field allowlist, matching the existing browse-index projection and shared search engine.
 - [ ] Measure current catalogue-search behaviour, zero-result searches and part-request abandonment.
 - [x] Add a blocking draft/release regression contract for exact part number, manufacturer reference, alternate/OEM/cross-reference, punctuation normalisation, strict long identifiers and Indic numerals. The current implementation is retained; CI result is pending.
 - [ ] Add useful paths from a match to product detail, fitment confirmation and RFQ/Request-a-Part.
