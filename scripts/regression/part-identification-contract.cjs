@@ -19,7 +19,6 @@ for (const field of [
   "product_name",
   "part_number",
   "manufacturer_part_number",
-  "manufacturer_part_numbers",
   "alternate_part_numbers",
   "oem_numbers",
   "cross_references",
@@ -49,7 +48,6 @@ const products = [
     product_name: "DDU Repair Kit",
     part_number: "300003086",
     manufacturer_part_number: "885444202516",
-    manufacturer_part_numbers: ["885444202516"],
     brand_name: "WABCO",
     category_name: "Air System",
     cross_references: []
