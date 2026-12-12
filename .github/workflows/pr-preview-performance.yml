@@ -457,3 +457,50 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
           include-hidden-files: true
+
+  seo-draft-validation:
+    # Lightweight generator/search contracts run during draft development.
+    # Full catalogue, browser and Lighthouse gates remain deferred until the
+    # owner marks this consolidated PR ready for final review.
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out candidate with base history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Compile SEO generators and tests
+        run: |
+          python -m py_compile \
+            scripts/catalogue/enrich_entities.py \
+            scripts/catalogue/product_title.py \
+            scripts/audit/test_entity_titles.py \
+            scripts/audit/test_product_seo.py \
+            scripts/audit/test_product_title.py
+
+      - name: Validate approved category title generation
+        run: python scripts/audit/test_entity_titles.py
+
+      - name: Validate product snippet generation
+        run: python scripts/audit/test_product_seo.py
+
+      - name: Validate product title truncation
+        run: python scripts/audit/test_product_title.py
+
+      - name: Validate exact-reference part identification
+        run: node scripts/regression/part-identification-contract.cjs
+
+      - name: Check whitespace errors
+        run: git diff --check ${{ github.event.pull_request.base.sha }}...HEAD
