@@ -10,6 +10,7 @@ from typing import Any
 DISTINGUISHING_SUFFIX_RE = re.compile(
     r"(?P<suffix>\s+(?:"
     r"\d+(?:\.\d+)?\s*mm\s+THICKNESS|"
+    r"\d+(?:\.\d+)?\s+(?:MM|DIA)|"
     r"\d+(?:st|nd|rd|th)\s+(?:O/S|U/S)|"
     r"STANDARD|STD|"
     r"P\d+\s+(?:LH|RH)|"
