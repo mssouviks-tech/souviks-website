@@ -50,6 +50,33 @@ class ProductSeoTests(unittest.TestCase):
         self.assertIn("Tata Prima 430", improved)
         self.assertNotIn("before ordering", improved.lower())
 
+    def test_clutch_set_meta_description_does_not_end_in_a_partial_component_list(self) -> None:
+        product = {
+            "id": "SVKS000181",
+            "brand_name": "Tata Genuine Parts",
+            "product_name": "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic",
+            "name": "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic",
+            "part_number": "885425102829",
+            "category_name": "Clutch Parts",
+            "subcategory_name": "Clutch Kit",
+            "description": (
+                "The Tata Genuine Parts 170 mm clutch cover and disc kit with release "
+                "bearing and bush combines the main friction and release components used "
+                "to engage and disengage engine power at the gearbox. The clutch disc "
+                "transfers torque when engaged, while the pressure plate and release "
+                "bearing support smooth clutch operation. Confirm the engine, gearbox, "
+                "spline and supplied bearing/bush configuration before ordering."
+            ),
+            "vehicles": ["Tata Ace", "Tata Magic"],
+            "applications": ["Clutch Transmission System"],
+        }
+        snippet = build_product_meta_description(product, language="en")
+        self.assertGreaterEqual(len(snippet), 70)
+        self.assertLessEqual(len(snippet), 158)
+        self.assertIn("885425102829", snippet)
+        self.assertNotIn("Bearing and (Part No.", snippet)
+        self.assertFalse(snippet.casefold().endswith((" and", " with", " of", " for")))
+
     def test_existing_specific_description_is_preserved_for_product_content(self) -> None:
         product = dict(self.product)
         product["description"] = (
