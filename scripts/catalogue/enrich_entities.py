@@ -546,7 +546,6 @@ def context_section(kind, item, products, lang, entity_indexes):
       <h2>{esc(name)} catalogue context</h2>
       <p>{esc(intro)}</p>
     </div>
-    {entity_group_navigation(kind, item, products, lang)}
     <div class="entity-context-grid">{"".join(rows)}</div>
     <div class="entity-guidance"><h3>{esc(L["guidance"])}</h3><p>{esc(L["guidance_text"])}</p>{"<p>" + esc(L["vehicle_fitment_note"]) + "</p>" if kind == "vehicle" else ""}</div>
     <div class="entity-faq"><h3>{esc(L["faq"])}</h3>{faq_html}</div>
@@ -890,6 +889,64 @@ def replace_static_product_grid(page: str, gallery_html: str) -> str:
     raise ValueError("Entity page has an unclosed #product-grid container.")
 
 
+def insert_entity_page_content(page, kind, item, products, language, entity_indexes):
+    """Place verified product-group navigation before galleries and context after them."""
+    marker = f'<!-- ENTITY_CONTEXT_{kind.upper()} -->'
+    context_pattern = re.compile(
+        r'<section class=["\']entity-context section-spacing["\'][^>]*>[\s\S]*?</section>',
+        flags=re.I,
+    )
+    page = context_pattern.sub("", page)
+    page = re.sub(re.escape(marker), "", page, flags=re.I)
+    page = re.sub(
+        r'<div class=["\']container entity-quick-nav-wrap["\'][^>]*>[\s\S]*?</div>',
+        "",
+        page,
+        flags=re.I,
+    )
+    page = ensure_main_landmark(page)
+
+    quick_nav = entity_group_navigation(kind, item, products, language)
+    if quick_nav:
+        nav_block = f'<div class="container entity-quick-nav-wrap">{quick_nav}</div>\n'
+        product_anchor_labels = {
+            "category": "CATEGORY PRODUCTS",
+            "brand": "BRAND PRODUCTS",
+            "vehicle": "COMPATIBLE PRODUCTS",
+        }
+        label = product_anchor_labels[kind]
+        anchor_match = re.search(
+            rf'<!--\s*=+\s*{re.escape(label)}\s*=+\s*-->',
+            page,
+            flags=re.I,
+        )
+        if anchor_match:
+            insert_at = anchor_match.end()
+        else:
+            products_section = re.search(
+                r'<section\b(?=[^>]*\bclass=["\'][^"\']*\bcatalogue-products\b)',
+                page,
+                flags=re.I,
+            )
+            insert_at = products_section.start() if products_section else -1
+
+        if insert_at >= 0:
+            page = page[:insert_at] + "\n" + nav_block + page[insert_at:]
+
+    section = context_section(kind, item, products, language, entity_indexes)
+    context_block = f"{marker}\n{section}\n"
+    main_end = re.search(r"</main\s*>", page, flags=re.I)
+    if main_end:
+        page = page[:main_end.start()] + "\n" + context_block + "\n" + page[main_end.start():]
+    else:
+        footer_match = re.search(r"<footer\b", page, flags=re.I)
+        if footer_match:
+            page = page[:footer_match.start()] + context_block + "\n" + page[footer_match.start():]
+        else:
+            page = page.replace("</body>", context_block + "</body>", 1)
+    return page
+
+
 def enrich_entity_pages(kind, data, catalogue, entity_indexes):
     for item in data:
         if item.get("active") is False:
@@ -1075,35 +1132,9 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                     count=1,
                     flags=re.I,
                 )
-            marker = f'<!-- ENTITY_CONTEXT_{kind.upper()} -->'
+            page = insert_entity_page_content(page, kind, item, products, lang, entity_indexes)
             if kind == "vehicle":
-                section = context_section(kind, item, products, lang, entity_indexes)
-                # Vehicle context belongs after compatible products and before
-                # </main>. Older generated pages may already have the marker
-                # after the footer, so always remove and rebuild this section.
-                context_pattern = re.compile(
-                    r'<section class=["\']entity-context section-spacing["\'][^>]*>[\s\S]*?</section>',
-                    flags=re.I,
-                )
-                page = context_pattern.sub("", page)
-                page = re.sub(re.escape(marker), "", page, flags=re.I)
-
-                # Establish the main landmark before choosing the insertion point.
-                page = ensure_main_landmark(page)
-                context_block = f"{marker}\n{section}\n"
-                main_end = re.search(r"</main\s*>", page, flags=re.I)
-                if main_end:
-                    page = page[:main_end.start()] + "\n" + context_block + "\n" + page[main_end.start():]
-                else:
-                    # Defensive fallback for unusual legacy templates.
-                    footer_match = re.search(r"<footer\b", page, flags=re.I)
-                    if footer_match:
-                        page = page[:footer_match.start()] + context_block + "\n" + page[footer_match.start():]
-                    else:
-                        page = page.replace("</body>", context_block + "</body>", 1)
-
-                # The vehicle summary and context section must use the same
-                # active-product set; do not leave a stale count in the hero card.
+                # Keep the visible summary synchronized with the generated gallery set.
                 page, summary_replacements = re.subn(
                     r'(<div class=["\']vehicle-info["\'][\s\S]*?<div>\s*Products:\s*)\d+(\s*</div>)',
                     lambda m: m.group(1) + str(len(products)) + m.group(2),
@@ -1113,24 +1144,7 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                 )
                 if summary_replacements != 1:
                     raise ValueError(f"{path}: vehicle product count could not be synchronized.")
-            else:
-                # Rebuild existing brand/category context as well as new pages;
-                # otherwise previously published plain-text cards would remain stale.
-                context_pattern = re.compile(
-                    r'<section class=["\']entity-context section-spacing["\'][^>]*>[\s\S]*?</section>',
-                    flags=re.I,
-                )
-                page = context_pattern.sub("", page)
-                page = re.sub(re.escape(marker), "", page, flags=re.I)
-                section = context_section(kind, item, products, lang, entity_indexes)
-                anchor_pattern = rf'<!--\s*=+\s*{kind.upper()} PRODUCTS\s*=+\s*-->'
-                anchor_match = re.search(anchor_pattern, page, flags=re.I)
-                if anchor_match:
-                    page = page[:anchor_match.start()] + marker + "\n" + section + "\n" + page[anchor_match.start():]
-                else:
-                    page = page.replace("</body>", marker + "\n" + section + "\n</body>", 1)
             page = deduplicate_entity_product_galleries(page)
-            page = ensure_main_landmark(page)
             path.write_text(page, encoding="utf-8")
 
 def replace_static_grid(page: str, element_id: str, inner_html: str) -> str:
