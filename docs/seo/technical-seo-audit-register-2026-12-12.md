@@ -14,6 +14,16 @@
 
 The repository source is syntactically normal and does not block public catalogue routes. Its content alone does not prove that Cloudflare is serving the same response.
 
+### LocalBusiness / NAP source review
+The homepage static JSON-LD in the draft branch already declares an Organization + LocalBusiness node, website/logo, founding date, India service area, public email/telephone, PostalAddress, social profiles, sales/support ContactPoints and opening hours.
+
+This is a repository-source check only. Before local authority work:
+- [ ] Reconcile the business name, Andal More address, postal code, public phone numbers, opening hours and service-area statements against the current Google Business Profile and legal/business records.
+- [ ] Confirm map pin and actual public-facing service location; do not infer coordinates.
+- [ ] Confirm telephone/email availability and who handles enquiries.
+- [ ] Ensure the same approved NAP appears consistently on website, Business Profile and selected legitimate directories.
+- [ ] Do not add service-area or branch locations that are not real and supportable.
+
 ### Remaining checks
 - [ ] Fetch the raw production response from https://www.souviks.co.in/robots.txt.
 - [ ] Check HTTP status, content type, byte-for-byte body and cache header.
