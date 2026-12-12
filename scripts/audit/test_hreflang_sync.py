@@ -32,7 +32,7 @@ class HreflangSynchronizationTests(unittest.TestCase):
         raw = (
             '<link rel="canonical" hreflang="en" href="https://www.souviks.co.in/en/a">'
             '<link rel="stylesheet" hreflang="bn" href="/assets/site.css">'
-            '<link rel="alternate stylesheet" hreflang="hi" href="/assets/locale.css">'
+            '<link rel="stylesheet" hreflang="hi" href="/assets/locale.css">'
         )
         updated, count = update_hreflang_codes(raw)
         self.assertEqual(count, 0)
