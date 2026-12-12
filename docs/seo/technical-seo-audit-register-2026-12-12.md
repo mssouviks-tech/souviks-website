@@ -12,7 +12,18 @@
 - Disallow: /drafts/
 - Sitemap: https://www.souviks.co.in/sitemap.xml
 
-The repository source is syntactically normal and does not block public catalogue routes. Its content alone does not prove that Cloudflare is serving the same response.
+The repository source is syntactically normal and does not block public catalogue routes.
+
+### Live production fetch checked — 12 December 2026
+The raw published response was fetched from Cloudflare in HTML mode:
+- Both Cloudflare-managed and manually maintained sections use the valid wildcard directive `User-agent: *`.
+- The Cloudflare section declares `Content-Signal: search=yes,ai-train=no,use=reference` and `Allow: /`.
+- Cloudflare's managed section explicitly disallows a set of named training/extended crawlers, including Google-Extended and GPTBot.
+- The manual section retains `Allow: /`, disallows only `/assets/temp/` and `/drafts/`, and declares the public sitemap index.
+- A prior text-only extraction rendered the asterisk as `\\*`; the HTML-mode fetch confirmed the actual served response contains `*` without a literal backslash. This was an extraction escaping artefact, not a robots.txt defect.
+
+**Decision:** No robots.txt change is required by this audit. Do not remove Cloudflare's managed content signals or bot rules without a separate content-rights decision.
+
 
 ### LocalBusiness / NAP source review
 The homepage static JSON-LD in the draft branch already declares an Organization + LocalBusiness node, website/logo, founding date, India service area, public email/telephone, PostalAddress, social profiles, sales/support ContactPoints and opening hours.
@@ -33,6 +44,18 @@ This is a repository-source check only. Before local authority work:
 No robots rule has been changed in this PR.
 
 ## 2. Sitemap and canonical architecture
+
+### Live sitemap fetch checked — 12 December 2026
+The production sitemap index and all five child sitemaps were fetched successfully. Each returned the same final URL with no fetch errors:
+- `/sitemap.xml` — sitemap index with five groups.
+- `/sitemaps/pages.xml` — 39 URLs.
+- `/sitemaps/products.xml` — 6,204 URLs (the fetcher's rendered list is capped at 5,000; its sitemap title reports 6,204).
+- `/sitemaps/brands.xml` — 186 URLs.
+- `/sitemaps/categories.xml` — 39 URLs.
+- `/sitemaps/vehicles.xml` — 66 URLs.
+
+The product sitemap count is URL count, not a count of unique products. The site uses three language routes. The exact unique-product count must be reconciled against the generated product catalogue, not inferred by dividing a sitemap URL count when exceptions may exist.
+
 
 ### Repository source checked
 - sitemap.xml is a sitemap index.
@@ -90,6 +113,12 @@ The SEO contract validates the site’s en, bn, hi and x-default alternates, uni
 
 ### Important interpretation
 The site has language variants, not a separate inventory of country-specific English/Hindi/Bengali pages. Google supports language-only hreflang values when the content is language-specific and there are no distinct regional variants. Do not mechanically replace en/bn/hi with en-IN/bn-IN/hi-IN without a distinct regional page strategy and complete return-link tests.
+
+### Fresh-crawl observation
+A live first-pass content extraction initially returned stale counts for Bengali Filters and Tata Signa (80 and 106). A cache-bypassed HTML fetch (`ttl=0`) then confirmed:
+- Bengali Filters: 113 products and all 113 catalogue cards.
+- Tata Signa: 96 products.
+These match the current `main` repository catalogue projection (Filters 113; Tata Signa 96). The first 80/106 figures were stale extraction results, not a site data discrepancy.
 
 ### Remaining checks
 - [ ] Audit reciprocal hreflang completeness across every indexable product/brand/category/vehicle route.
