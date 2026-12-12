@@ -142,6 +142,17 @@ For each prospect, validate current eligibility, contact, relationship context a
 - [ ] Measure new/lost relevant domains, referrals, content use and assisted conversions.
 - [ ] Refresh, expand or stop each content/outreach workstream based on monthly evidence.
 
+## Product-level snippet and reference audit
+
+A dated reconciliation worklist is staged in `docs/seo/product-snippet-reference-reconciliation.md`. It records exact catalogue identities for the high-intent references and specific source-review gates:
+- FF5551 is a direct Fleetguard `part_number` match.
+- LF9028 is a direct Fleetguard `part_number` match, while the current `manufacturer_part_number` field contains a Tata Genuine Parts reference; field semantics require source confirmation.
+- WABCO DDU kit carries part number 300003086 and manufacturer reference 885444202516.
+- Tata Genuine Parts clutch references 885425092829 and 885425102829 have verified, distinct catalogue product IDs.
+- Texspin TXL 3 grease has multiple pack-size records and two active 5 kg records sharing the same reference but carrying different names/fitment labels. Supplier/manufacturer reconciliation is required before snippet or cross-reference changes.
+
+These are catalogue-data reconciliation items; do not silently rewrite manufacturer references, application or pack-size details to improve search snippets.
+
 ## Six-month delivery sequence
 
 | Period | Strategy phase | Expected outputs |
