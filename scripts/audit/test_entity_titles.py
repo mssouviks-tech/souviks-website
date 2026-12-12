@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from enrich_entities import (  # noqa: E402
     brand_page_title,
+    category_page_title,
     entity_meta_description,
     update_meta,
     update_page_title,
@@ -136,6 +137,44 @@ class BrandPageTitleTests(unittest.TestCase):
         updated = update_page_title(page, title)
         self.assertEqual(updated.count(title), 3)
         self.assertNotIn('content="JAI | Souviks"', updated)
+
+
+class CategoryPageTitleTests(unittest.TestCase):
+    def test_uses_only_an_explicitly_approved_english_title(self) -> None:
+        item = {
+            "id": "filters",
+            "name": "Filters",
+            "seo": {
+                "title": "Truck Air, Fuel & Oil Filters | Souviks",
+                "apply_title_to_page": True,
+            },
+        }
+        self.assertEqual(
+            category_page_title(item, "en"),
+            "Truck Air, Fuel & Oil Filters | Souviks",
+        )
+        self.assertEqual(category_page_title(item, "hi"), "")
+        self.assertEqual(category_page_title(item, "bn"), "")
+
+    def test_ignores_unapproved_legacy_seo_titles(self) -> None:
+        item = {
+            "id": "rubber-parts",
+            "name": "Rubber Parts",
+            "seo": {"title": "Rubber Parts Parts | Souviks"},
+        }
+        self.assertEqual(category_page_title(item, "en"), "")
+
+    def test_rejects_category_titles_over_the_70_character_limit(self) -> None:
+        item = {
+            "id": "filters",
+            "name": "Filters",
+            "seo": {
+                "title": "A" * 71,
+                "apply_title_to_page": True,
+            },
+        }
+        with self.assertRaises(ValueError):
+            category_page_title(item, "en")
 
 
 class VehiclePageTitleTests(unittest.TestCase):
