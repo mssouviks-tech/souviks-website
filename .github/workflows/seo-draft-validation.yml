@@ -1,0 +1,61 @@
+name: SEO Draft Validation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "assets/data/categories.json"
+      - "scripts/catalogue/enrich_entities.py"
+      - "scripts/audit/test_entity_titles.py"
+      - "scripts/audit/test_product_seo.py"
+      - "assets/js/products/products-page.js"
+      - "assets/js/products/search-engine.js"
+      - "scripts/regression/part-identification-contract.cjs"
+      - "docs/seo/**"
+      - ".github/workflows/seo-draft-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: souviks-seo-draft-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    # Intentionally runs for draft PRs; the full catalogue release gate remains
+    # reserved for final ready-for-review validation.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Compile SEO generator and regression tests
+        run: |
+          python -m py_compile \
+            scripts/catalogue/enrich_entities.py \
+            scripts/audit/test_entity_titles.py \
+            scripts/audit/test_product_seo.py
+
+      - name: Validate approved category title generation
+        run: python scripts/audit/test_entity_titles.py
+
+      - name: Validate product snippet generation
+        run: python scripts/audit/test_product_seo.py
+
+      - name: Validate exact-reference part identification
+        run: node scripts/regression/part-identification-contract.cjs
+
+      - name: Check whitespace errors
+        run: git diff --check ${{ github.event.pull_request.base.sha }}...HEAD
