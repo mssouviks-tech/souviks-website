@@ -144,6 +144,21 @@ These match the current `main` repository catalogue projection (Filters 113; Tat
 
 ## 5. Core Web Vitals and performance
 
+### Fresh production browser LCP baseline — 12 December 2026
+A successful Production Performance Monitor run (main revision 0b08326b) measured homepage, product-listing and product-detail LCP three times each under CDP-simulated 3G and 4× CPU:
+- Homepage median 1.56s, max 1.60s.
+- Product listing median 1.66s, max 1.68s.
+- Product detail median 1.52s, max 1.53s.
+All passed the repository's 4.0s synthetic browser LCP budget. The homepage/listing LCP elements were eager mobile hero images with high fetch priority; the product page LCP element was the primary product image.
+
+Full details: docs/seo/production-performance-baseline-2026-12-12.md.
+
+This is synthetic browser-observed LCP, not CrUX field data. It provides no current INP/CLS field result and does not prove real-user CWV compliance.
+
+### Monitoring expansion in PR #291
+The Production Performance Monitor and LCP gate are being expanded to category (Filters, Suspension & Steering), brand (TVS Girling, Tata Genuine Parts) and vehicle (Tata Signa, Tata LPT, Tata Ace) pages. The new route-classification regression validates these page templates and the 4.0s gate. The expanded production monitor has not run yet; it will run after the consolidated PR is released.
+
+
 ### Repository source checked
 - .lighthouserc.json currently runs one mobile-form-factor Lighthouse collection.
 - Performance, CLS and TBT thresholds are warning-level; INP is not represented by that lab threshold.
