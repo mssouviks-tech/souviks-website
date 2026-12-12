@@ -466,10 +466,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check out candidate with base history
+      - name: Check out candidate
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -514,5 +514,8 @@ jobs:
       - name: Validate ecommerce analytics
         run: node scripts/regression/analytics-ecommerce-contract.cjs
 
+      - name: Fetch PR base commit for diff validation
+        run: git fetch --no-tags --depth=1 origin "${{ github.event.pull_request.base.sha }}"
+
       - name: Check whitespace errors
-        run: git diff --check ${{ github.event.pull_request.base.sha }}...HEAD
+        run: git diff --check "${{ github.event.pull_request.base.sha }}" HEAD
