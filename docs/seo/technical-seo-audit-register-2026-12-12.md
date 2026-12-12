@@ -1,7 +1,7 @@
 # Technical SEO Audit Register — 12 December 2026
 
 **Scope:** Repository and historical audit review for the Souviks SEO Growth Programme.
-**Not a live crawl:** Production robots, sitemap and page responses could not be independently retrieved during this audit session. Repository configuration and prior dated audit records are therefore identified separately from live validation.
+**Evidence boundary:** Production robots.txt and the sitemap index plus five child sitemap groups were fetched and checked on 12 December 2026. This is not a full site crawl or Google index inspection. Live Search Console URL Inspection, current index coverage, field Core Web Vitals and GA4 conversion reconciliation remain unavailable.
 
 ## 1. Robots.txt
 
@@ -36,7 +36,7 @@ This is a repository-source check only. Before local authority work:
 - [ ] Do not add service-area or branch locations that are not real and supportable.
 
 ### Remaining checks
-- [ ] Fetch the raw production response from https://www.souviks.co.in/robots.txt.
+- [x] Fetch the live production robots.txt response in HTML mode; verify the wildcard directive and effective allow/disallow rules.
 - [ ] Check HTTP status, content type, byte-for-byte body and cache header.
 - [ ] Confirm no redirect or middleware response changes the content.
 - [ ] Confirm all paths disallowed are genuinely private/temporary and not public assets required for rendering.
@@ -89,7 +89,7 @@ Reference records in main:
 - Do not request indexing for every historical exclusion. Classify genuine canonical/indexing candidates, legacy routes and intentional noindex URLs separately.
 
 ### Remaining checks
-- [ ] Fresh sitemap fetch and status verification.
+- [x] Fetch the production sitemap index and all five child sitemap groups; record the published URL counts.
 - [ ] Fresh sitemap submitted/discovered/indexed reconciliation by type and locale.
 - [ ] URL Inspection sample for recent clean English/Bengali/Hindi product/entity routes.
 - [ ] Compare Google-selected and user-declared canonicals, last crawl, index verdict and page fetch result.
@@ -105,7 +105,7 @@ Reference records in main:
 - Generator paths for newly generated brand pages accept both old and new codes until the synchronization pass executes.
 - Unit tests protect URL preservation, only-alternate scope, quote style, idempotence and route mapping.
 
-**Live production state is not verified.** The current web retrieval endpoint could not access the live robots.txt or sitemap URL in this audit session. The draft candidate will be validated by the build/release contract; production fetch and URL Inspection are still required after deployment.
+**Live production state is not verified.** Production robots.txt and sitemap fetches are recorded above for 12 December 2026. Candidate hreflang output and full reciprocal coverage still require generated-preview and post-release verification; Google URL Inspection remains unavailable.
 
 
 ### Repository source checked
