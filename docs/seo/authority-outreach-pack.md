@@ -1,7 +1,7 @@
 # Souviks SEO 2027 — Industry Authority and Outreach Pack
 
-**Status:** Research and preparation only. No organisation has been contacted, no membership application has been submitted, and no sponsorship/paid placement has been purchased.  
-**Source:** Consolidated SEO Growth Strategy, pages 13–18 and 21.  
+**Status:** Research and preparation only. No organisation has been contacted, no membership application has been submitted, and no sponsorship/paid placement has been purchased.
+**Source:** Consolidated SEO Growth Strategy, pages 13–18 and 21.
 **Authority target:** 12–20 relevant new referring domains over six months is a proposal in the strategy; establish the existing baseline before treating it as a target.
 
 ## 1. Link-worthy assets to prepare
@@ -92,7 +92,7 @@ We are also interested in understanding whether there are opportunities to contr
 
 Please share the appropriate membership information and the next steps for an initial discussion.
 
-Regards,  
+Regards,
 Souviks
 
 **Use only after approval:** Confirm the legal/business profile details and sender identity before dispatch.
@@ -111,7 +111,7 @@ We would also be interested in discussing a narrowly scoped technical contributi
 
 Could you point us to the appropriate technical or channel-partner contact?
 
-Regards,  
+Regards,
 Souviks
 
 **Do not add:** A request for a followed backlink, unsupported retailer/authorised-dealer claims, or an implication of endorsement.
