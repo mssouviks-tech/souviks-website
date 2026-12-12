@@ -3858,13 +3858,13 @@
     {
       "id": "SVKS000096",
       "part_number": "272425000235",
-      "product_name": "Clutch Disc Assy. (Dia 275) BS6",
-      "dimensions_label": "Named component or fitment specifications (mm); not shipping-carton dimensions",
+      "product_name": "Clutch Set Assy. Dia 215 BS6",
+      "dimensions_label": "Manufacturer-confirmed clutch set specification (mm); not shipping-carton dimensions",
       "specs": [
         {
           "name": "Nominal clutch/pressure-plate diameter",
-          "value_mm": 275,
-          "source": "product_name"
+          "value_mm": 215,
+          "source": "Valeo Clutches 2024 catalogue; exact OE reference 272425000235; Intra V30 1.5 L diesel, application 843662"
         }
       ]
     },
@@ -7463,7 +7463,7 @@
       "id": "SVKS000179",
       "part_number": "885425052829",
       "product_name": "170 mm Clutch Cover & Disc Set - Tata Ace/Magic",
-      "dimensions_label": "Manufacturer-confirmed component specification (mm); not shipping-carton dimensions",
+      "dimensions_label": "Manufacturer-confirmed clutch set specification (mm); not shipping-carton dimensions",
       "specs": [
         {
           "name": "Nominal clutch set diameter",
@@ -7476,7 +7476,7 @@
       "id": "SVKS000180",
       "part_number": "885425092829",
       "product_name": "Set of 3 (CP + PR + CRB) 190 Dia",
-      "dimensions_label": "Manufacturer-confirmed component specification (mm); not shipping-carton dimensions",
+      "dimensions_label": "Manufacturer-confirmed clutch set specification (mm); not shipping-carton dimensions",
       "specs": [
         {
           "name": "Nominal clutch set diameter",
@@ -7489,7 +7489,7 @@
       "id": "SVKS000181",
       "part_number": "885425102829",
       "product_name": "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic",
-      "dimensions_label": "Manufacturer-confirmed component specification (mm); not shipping-carton dimensions",
+      "dimensions_label": "Manufacturer-confirmed clutch set specification (mm); not shipping-carton dimensions",
       "specs": [
         {
           "name": "Nominal clutch set diameter",
