@@ -71,6 +71,7 @@ on:
       - "scripts/audit/test_hreflang_sync.py"
       - "scripts/audit/test_catalogue_dimension_specifications.py"
       - "scripts/audit/test_entity_titles.py"
+      - "scripts/audit/test_entity_localized_copy.py"
       - "scripts/audit/build_hsn_verification_worklist.py"
       - "scripts/audit/test_hsn_verification_worklist.py"
       - "scripts/audit/test_application_public_display.py"
@@ -179,6 +180,7 @@ jobs:
               "scripts/audit/test_seo_contract.py",
               "scripts/audit/test_product_breadcrumb_home.py",
               "scripts/audit/test_entity_titles.py",
+              "scripts/audit/test_entity_localized_copy.py",
               "scripts/audit/test_hreflang_sync.py",
               "scripts/audit/build_hsn_verification_worklist.py",
               "scripts/audit/test_hsn_verification_worklist.py",
@@ -214,6 +216,7 @@ jobs:
             python3 scripts/audit/test_hreflang_sync.py
             python3 scripts/audit/test_product_breadcrumb_home.py
             python3 scripts/audit/test_entity_titles.py
+            python3 scripts/audit/test_entity_localized_copy.py
             python3 scripts/audit/test_hsn_verification_worklist.py
             python3 scripts/audit/test_application_public_display.py
             node scripts/regression/hsn-candidate-overrides.cjs
@@ -299,6 +302,7 @@ jobs:
             python3 scripts/audit/test_hreflang_sync.py
             python3 scripts/audit/test_product_breadcrumb_home.py
             python3 scripts/audit/test_entity_titles.py
+            python3 scripts/audit/test_entity_localized_copy.py
             python3 scripts/audit/test_hsn_verification_worklist.py
             python3 scripts/audit/test_application_public_display.py
             node scripts/regression/hsn-candidate-overrides.cjs
