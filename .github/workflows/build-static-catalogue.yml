@@ -233,9 +233,10 @@ jobs:
             python3 scripts/catalogue/apply_product_workbook_import.py
             python3 scripts/catalogue/apply_leykart_catalogue_import.py
             python3 scripts/audit/optimize_static_images.py
-            python3 scripts/catalogue/enrich_entities.py
-            python3 scripts/catalogue/build.py
+            # Apply reviewed fitment/category corrections before build-time GST,
+            # vehicle and sitemap validation reads the canonical catalogue.
             python3 scripts/catalogue/apply_sku_audit_overrides.py
+            python3 scripts/catalogue/enrich_entities.py
             python3 scripts/catalogue/build.py
             python3 scripts/audit/build_hsn_verification_worklist.py
             python3 scripts/catalogue/sync_checkout_pages.py
@@ -339,9 +340,10 @@ jobs:
             python3 scripts/catalogue/apply_product_workbook_import.py
             python3 scripts/catalogue/apply_leykart_catalogue_import.py
             python3 scripts/audit/optimize_static_images.py
-            python3 scripts/catalogue/enrich_entities.py
-            python3 scripts/catalogue/build.py
+            # Apply reviewed fitment/category corrections before build-time GST,
+            # vehicle and sitemap validation reads the canonical catalogue.
             python3 scripts/catalogue/apply_sku_audit_overrides.py
+            python3 scripts/catalogue/enrich_entities.py
             python3 scripts/catalogue/build.py
             python3 scripts/audit/build_hsn_verification_worklist.py
             python3 scripts/catalogue/sync_checkout_pages.py

@@ -11,8 +11,8 @@
       400
     ],
     "banner": "",
-    "description": "Filters covers 113 active spare parts used across Ashok Leyland 2516, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland U-Truck, Eicher 1110 and more. The category includes subcategories such as Air Filter, Coolant Filter, Filter Element, Filter Housing, Filter Repair Kit and more and brands including Bosch, Delphi-TVS, Fleetguard, Leyparts, Mahle and more.",
-    "short_description": "Filters: 113 active parts across Air Filter, Coolant Filter, Filter Element, Filter Housing and more.",
+    "description": "Filters covers 113 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland Artik 3014, Ashok Leyland Captain, Ashok Leyland Cheetah, Ashok Leyland Comet 1616H and more. The category includes subcategories such as Air Filter, Coolant Filter, Filter Element, Filter Head, Filter Housing and more and brands including Bosch, Delphi-TVS, Fleetguard, Leyparts, Mahle and more.",
+    "short_description": "Filters: 113 active parts across Air Filter, Coolant Filter, Filter Element, Filter Head and more.",
     "parent_category": "",
     "subcategories": [
       {
@@ -26,6 +26,10 @@
       {
         "id": "filter-element",
         "name": "Filter Element"
+      },
+      {
+        "id": "filter-head",
+        "name": "Filter Head"
       },
       {
         "id": "filter-housing",
@@ -91,30 +95,74 @@
       }
     ],
     "vehicles": [
-      "Tata Signa",
-      "Tata LPT",
       "Ashok Leyland 2516",
-      "Eicher Pro Series",
+      "Ashok Leyland Artik 3014",
+      "Ashok Leyland Captain",
+      "Ashok Leyland Cheetah",
+      "Ashok Leyland Comet 1616H",
+      "Ashok Leyland Ecomet",
+      "Ashok Leyland MiTR",
+      "Ashok Leyland Partner",
+      "Ashok Leyland U-Truck",
+      "Eicher 10.75",
+      "Eicher 10.90",
+      "Eicher 10.90 L40",
       "Eicher 1110",
-      "Universal",
-      "Tata Ace",
-      "Tata 407",
-      "Tata 709",
+      "Eicher 20.15 H BS III",
+      "Eicher E2 Plus",
+      "Eicher Galaxy 30.25",
+      "Eicher Galaxy 30.25 XP",
+      "Eicher Galaxy 33.25",
+      "Eicher Jumbo 15.16",
+      "Eicher Jumbo 20.16",
+      "Eicher Pro 1049",
+      "Eicher Pro 3012 TCI BS IV",
+      "Eicher Pro 3013",
+      "Eicher Pro 3015 TCI BS IV",
+      "Eicher Pro Series",
+      "Eicher Pro Series 1075",
+      "Eicher Pro Series 1080",
+      "Mahindra Blazo",
+      "Mahindra Bolero",
+      "Mahindra Furio",
       "Tata 1109",
       "Tata 1210",
       "Tata 1312",
+      "Tata 1510",
       "Tata 1512",
-      "Tata Magic",
-      "Tata Prima",
-      "Mahindra Blazo",
-      "Tractors",
-      "Ashok Leyland Ecomet",
-      "Tata 2416",
-      "Ashok Leyland U-Truck",
-      "Ashok Leyland Captain",
-      "Mahindra Furio",
       "Tata 1612",
-      "3118"
+      "Tata 2416",
+      "Tata 3118",
+      "Tata 407",
+      "Tata 709",
+      "Tata Ace",
+      "Tata Ace Gold",
+      "Tata Ace Mega",
+      "Tata Ace XL",
+      "Tata Ace Zip",
+      "Tata Altroz",
+      "Tata Curvv",
+      "Tata Intra",
+      "Tata LPT",
+      "Tata LPT 1516",
+      "Tata LPT 1613",
+      "Tata LPT 810 Ex2 BS IV",
+      "Tata LPT 909 BS IV",
+      "Tata Magic",
+      "Tata Magic Express",
+      "Tata Magic Iris",
+      "Tata Magic Mantra",
+      "Tata Marcopolo",
+      "Tata Nexon",
+      "Tata Prima",
+      "Tata SE 1613 BS IV",
+      "Tata SK 1613 BS IV",
+      "Tata Signa",
+      "Tata V10",
+      "Tata Winger",
+      "Tata Yodha",
+      "Tractors",
+      "Universal"
     ],
     "featured_products": [
       "SVKS000001",
@@ -246,7 +294,7 @@
     "active": true,
     "seo": {
       "title": "Filters Parts | Souviks",
-      "description": "Filters covers 113 active spare parts used across Ashok Leyland 2516, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland U-Truck, Eicher 1110 and more. The category includes subcategories such as Air Filter, Coolant Filter, Filter Element, Filter Housing, Filter Repair Kit and more and brands including Bosch, Delphi-TVS, Fleetguard, Leyparts, Mahle and more.",
+      "description": "Filters covers 113 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland Artik 3014, Ashok Leyland Captain, Ashok Leyland Cheetah, Ashok Leyland Comet 1616H and more. The category includes subcategories such as Air Filter, Coolant Filter, Filter Element, Filter Head, Filter Housing and more and brands including Bosch, Delphi-TVS, Fleetguard, Leyparts, Mahle and more.",
       "keywords": [
         "Filters",
         "commercial vehicle spare parts",
@@ -270,8 +318,8 @@
       400
     ],
     "banner": "",
-    "description": "Fasteners & Hardware covers 95 active spare parts used across Ashok Leyland 2516, Eicher 1110, Eicher Pro Series, Tata 1109, Tata 1210 and more. The category includes subcategories such as Bolt, Cotter Bolt, Cotter Pin, Lock Nut, Nut and more and brands including Harish, JMP, Nirmal, TVS Girling.",
-    "short_description": "Fasteners & Hardware: 95 active parts across Bolt, Cotter Bolt, Cotter Pin, Lock Nut and more.",
+    "description": "Fasteners & Hardware covers 95 active commercial-vehicle spare parts used across Tata 1109, Tata 1210, Tata 1312, Tata 709, Tata Ace and more. The category includes subcategories such as Bolt, Cotter Bolt, Cotter Pin, Door Latch, Lock Nut and more and brands including Harish, JMP, Nirmal, TVS Girling, Tata Genuine Parts.",
+    "short_description": "Fasteners & Hardware: 95 active parts across Bolt, Cotter Bolt, Cotter Pin, Door Latch and more.",
     "parent_category": "",
     "subcategories": [
       {
@@ -285,6 +333,10 @@
       {
         "id": "cotter-pin",
         "name": "Cotter Pin"
+      },
+      {
+        "id": "door-latch",
+        "name": "Door Latch"
       },
       {
         "id": "lock-nut",
@@ -301,10 +353,6 @@
       {
         "id": "washer",
         "name": "Washer"
-      },
-      {
-        "id": "door-latch",
-        "name": "Door Latch"
       }
     ],
     "brands": [
@@ -321,23 +369,23 @@
         "name": "Nirmal"
       },
       {
-        "id": "tvs-girling",
-        "name": "TVS Girling"
-      },
-      {
         "id": "tata-genuine-parts",
         "name": "Tata Genuine Parts"
+      },
+      {
+        "id": "tvs-girling",
+        "name": "TVS Girling"
       }
     ],
     "vehicles": [
-      "Tata Signa",
-      "Tata LPT",
-      "Universal",
-      "Tata Ace",
-      "Tata 709",
       "Tata 1109",
       "Tata 1210",
-      "Tata 1312"
+      "Tata 1312",
+      "Tata 709",
+      "Tata Ace",
+      "Tata LPT",
+      "Tata Signa",
+      "Universal"
     ],
     "featured_products": [
       "SVKS000002",
@@ -451,7 +499,7 @@
     "active": true,
     "seo": {
       "title": "Fasteners & Hardware Parts | Souviks",
-      "description": "Fasteners & Hardware covers 95 active spare parts used across Ashok Leyland 2516, Eicher 1110, Eicher Pro Series, Tata 1109, Tata 1210 and more. The category includes subcategories such as Bolt, Cotter Bolt, Cotter Pin, Lock Nut, Nut and more and brands including Harish, JMP, Nirmal, TVS Girling.",
+      "description": "Fasteners & Hardware covers 95 active commercial-vehicle spare parts used across Tata 1109, Tata 1210, Tata 1312, Tata 709, Tata Ace and more. The category includes subcategories such as Bolt, Cotter Bolt, Cotter Pin, Door Latch, Lock Nut and more and brands including Harish, JMP, Nirmal, TVS Girling, Tata Genuine Parts.",
       "keywords": [
         "Fasteners & Hardware",
         "commercial vehicle spare parts",
@@ -475,8 +523,8 @@
       400
     ],
     "banner": "",
-    "description": "Air System covers 243 active spare parts used across Ashok Leyland 2516, Ashok Leyland U-Truck, Eicher 1110, Eicher Pro Series, Tata 1109 and more. The category includes subcategories such as Air Compressor, Air Dryer, Air Repair Kit, Air Spring, Valve and brands including GS, Knorr-Bremse, Leyparts, Rane, Rider and more.",
-    "short_description": "Air System: 243 active parts across Air Compressor, Air Dryer, Air Repair Kit, Air Spring and more.",
+    "description": "Air System covers 242 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland U-Truck, Eicher 1110, Eicher Pro Series, Tata 1109 and more. The category includes subcategories such as Air Compressor, Air Dryer, Air Line Fitting, Air Repair Kit, Air Spring and more and brands including GS, Knorr-Bremse, Leyparts, Rane, Rider and more.",
+    "short_description": "Air System: 242 active parts across Air Compressor, Air Dryer, Air Line Fitting, Air Repair Kit and more.",
     "parent_category": "",
     "subcategories": [
       {
@@ -486,6 +534,10 @@
       {
         "id": "air-dryer",
         "name": "Air Dryer"
+      },
+      {
+        "id": "air-line-fitting",
+        "name": "Air Line Fitting"
       },
       {
         "id": "air-repair-kit",
@@ -498,10 +550,6 @@
       {
         "id": "valve",
         "name": "Valve"
-      },
-      {
-        "id": "air-line-fitting",
-        "name": "Air Line Fitting"
       }
     ],
     "brands": [
@@ -539,17 +587,17 @@
       }
     ],
     "vehicles": [
-      "Tata Signa",
-      "Tata LPT",
       "Ashok Leyland 2516",
-      "Eicher Pro Series",
+      "Ashok Leyland U-Truck",
       "Eicher 1110",
-      "Universal",
-      "Tata 709",
+      "Eicher Pro Series",
       "Tata 1109",
       "Tata 1512",
+      "Tata 709",
+      "Tata LPT",
       "Tata Prima",
-      "Ashok Leyland U-Truck"
+      "Tata Signa",
+      "Universal"
     ],
     "featured_products": [
       "SVKS000012",
@@ -610,7 +658,6 @@
       "SVKS000215",
       "SVKS000216",
       "SVKS000217",
-      "SVKS000250",
       "SVKS000371",
       "SVKS000577",
       "SVKS000578",
@@ -806,12 +853,12 @@
       "SVKS002652",
       "SVKS002668"
     ],
-    "product_count": 243,
+    "product_count": 242,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Air System Parts | Souviks",
-      "description": "Air System covers 243 active spare parts used across Ashok Leyland 2516, Ashok Leyland U-Truck, Eicher 1110, Eicher Pro Series, Tata 1109 and more. The category includes subcategories such as Air Compressor, Air Dryer, Air Repair Kit, Air Spring, Valve and brands including GS, Knorr-Bremse, Leyparts, Rane, Rider and more.",
+      "description": "Air System covers 242 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland U-Truck, Eicher 1110, Eicher Pro Series, Tata 1109 and more. The category includes subcategories such as Air Compressor, Air Dryer, Air Line Fitting, Air Repair Kit, Air Spring and more and brands including GS, Knorr-Bremse, Leyparts, Rane, Rider and more.",
       "keywords": [
         "Air System",
         "commercial vehicle spare parts",
@@ -835,7 +882,7 @@
       400
     ],
     "banner": "",
-    "description": "Suspension & Steering covers 571 active spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland Stallion and more. The category includes subcategories such as Axle Shaft, Bracket, Center Bolt, Cotter Bolt, Cross Joint and more and brands including Alok, BIR, Everest, GS, Harish and more.",
+    "description": "Suspension & Steering covers 571 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland Stallion and more. The category includes subcategories such as Axle Shaft, Bracket, Center Bolt, Cotter Bolt, Cross Joint and more and brands including Alok, BIR, Everest, GS, Harish and more.",
     "short_description": "Suspension & Steering: 571 active parts across Axle Shaft, Bracket, Center Bolt, Cotter Bolt and more.",
     "parent_category": "",
     "subcategories": [
@@ -1027,33 +1074,44 @@
       }
     ],
     "vehicles": [
-      "Tata Signa",
-      "Tata LPT",
       "Ashok Leyland 2516",
-      "Eicher Pro Series",
+      "Ashok Leyland Boss",
+      "Ashok Leyland Captain",
+      "Ashok Leyland Ecomet",
+      "Ashok Leyland Stallion",
+      "Ashok Leyland U-Truck",
       "Eicher 1110",
-      "Universal",
-      "Tata Ace",
-      "Tata 407",
-      "Tata 709",
+      "Eicher Pro Series",
+      "Mahindra Blazo",
+      "Mahindra Bolero MaXX Pik-Up",
+      "Mahindra Bolero Pik-Up",
       "Tata 1109",
       "Tata 1210",
       "Tata 1312",
       "Tata 1512",
-      "Tata Magic",
+      "Tata 1612",
+      "Tata 1618",
+      "Tata 2213",
+      "Tata 2416",
+      "Tata 2515",
+      "Tata 3118",
+      "Tata 4018",
+      "Tata 407",
+      "Tata 709",
+      "Tata Ace",
+      "Tata Ace Gold",
+      "Tata Ace HT",
+      "Tata Ace Mega",
       "Tata Intra",
+      "Tata LPK 2518",
+      "Tata LPT",
+      "Tata LPT 1613",
+      "Tata Magic",
       "Tata Prima",
-      "Mahindra Blazo",
+      "Tata Signa",
       "Tata Ultra",
       "Tractors",
-      "Ashok Leyland Ecomet",
-      "Mahindra Bolero Pik-Up",
-      "Mahindra Bolero MaXX Pik-Up",
-      "Tata 2416",
-      "Ashok Leyland U-Truck",
-      "Ashok Leyland Captain",
-      "Ashok Leyland Boss",
-      "Ashok Leyland Stallion"
+      "Universal"
     ],
     "featured_products": [
       "SVKS000015",
@@ -1643,7 +1701,7 @@
     "active": true,
     "seo": {
       "title": "Suspension & Steering Parts | Souviks",
-      "description": "Suspension & Steering covers 571 active spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland Stallion and more. The category includes subcategories such as Axle Shaft, Bracket, Center Bolt, Cotter Bolt, Cross Joint and more and brands including Alok, BIR, Everest, GS, Harish and more.",
+      "description": "Suspension & Steering covers 571 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland Stallion and more. The category includes subcategories such as Axle Shaft, Bracket, Center Bolt, Cotter Bolt, Cross Joint and more and brands including Alok, BIR, Everest, GS, Harish and more.",
       "keywords": [
         "Suspension & Steering",
         "commercial vehicle spare parts",
@@ -1667,7 +1725,7 @@
       400
     ],
     "banner": "",
-    "description": "Electricals covers 239 active spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland Stallion and more. The category includes subcategories such as Armature, Battery Cable, Brake Light, Bulb, Clutch Drive and more and brands including Anupam, AutoPly, Bapi, Bosch, Comet and more.",
+    "description": "Electricals covers 239 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland G45 and more. The category includes subcategories such as Armature, Battery Cable, Brake Light, Bulb, Clutch Drive and more and brands including Anupam, AutoPly, Bapi, Bosch, Comet and more.",
     "short_description": "Electricals: 239 active parts across Armature, Battery Cable, Brake Light, Bulb and more.",
     "parent_category": "",
     "subcategories": [
@@ -1742,10 +1800,6 @@
       {
         "id": "reverse-switch",
         "name": "Reverse Switch"
-      },
-      {
-        "id": "rotor",
-        "name": "Rotor"
       },
       {
         "id": "self-starter",
@@ -1850,10 +1904,6 @@
         "name": "Tata Genuine Parts"
       },
       {
-        "id": "tvs-girling",
-        "name": "TVS Girling"
-      },
-      {
         "id": "unominda",
         "name": "UnoMinda"
       },
@@ -1867,31 +1917,41 @@
       }
     ],
     "vehicles": [
-      "Tata Signa",
-      "Tata LPT",
       "Ashok Leyland 2516",
+      "Ashok Leyland Boss",
+      "Ashok Leyland Captain",
+      "Ashok Leyland Ecomet",
+      "Ashok Leyland G45",
+      "Ashok Leyland Stallion",
+      "Ashok Leyland U-Truck",
+      "Chevrolet Tavera",
+      "Eicher Canter",
       "Eicher Pro Series",
-      "Eicher 1110",
-      "Universal",
-      "Tata Ace",
-      "Tata 407",
-      "Tata 709",
+      "Mahindra Bolero MaXX Pik-Up",
+      "Mahindra Bolero Marshall MaxiTruck",
+      "Mahindra Bolero Pik-Up",
       "Tata 1109",
       "Tata 1210",
       "Tata 1312",
       "Tata 1512",
-      "Tata Magic",
+      "Tata 1612",
+      "Tata 207 New Model",
+      "Tata 2416",
+      "Tata 407",
+      "Tata 407 New Model",
+      "Tata 609",
+      "Tata 709",
+      "Tata 909",
+      "Tata Ace",
+      "Tata LPT",
+      "Tata Marcopolo",
       "Tata Prima",
+      "Tata Signa",
+      "Tata Spacio",
+      "Tata Sumo Gold",
       "Tata Ultra",
       "Tractors",
-      "Ashok Leyland Ecomet",
-      "Mahindra Bolero Pik-Up",
-      "Mahindra Bolero MaXX Pik-Up",
-      "Tata 2416",
-      "Ashok Leyland U-Truck",
-      "Ashok Leyland Captain",
-      "Ashok Leyland Boss",
-      "Ashok Leyland Stallion"
+      "Universal"
     ],
     "featured_products": [
       "SVKS000030",
@@ -2148,7 +2208,7 @@
     "active": true,
     "seo": {
       "title": "Electricals Parts | Souviks",
-      "description": "Electricals covers 239 active spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland Stallion and more. The category includes subcategories such as Armature, Battery Cable, Brake Light, Bulb, Clutch Drive and more and brands including Anupam, AutoPly, Bapi, Bosch, Comet and more.",
+      "description": "Electricals covers 239 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland G45 and more. The category includes subcategories such as Armature, Battery Cable, Brake Light, Bulb, Clutch Drive and more and brands including Anupam, AutoPly, Bapi, Bosch, Comet and more.",
       "keywords": [
         "Electricals",
         "commercial vehicle spare parts",
@@ -2172,7 +2232,7 @@
       400
     ],
     "banner": "",
-    "description": "Brakes covers 412 active spare parts used across 3118, 3718, 4329, AMW, Ashok Leyland 2516 and more. The category includes subcategories such as Air Spring, Brake Actuator, Brake Anchor Pin, Brake Assembly, Brake Bracket and more and brands including AMW, ASK, Compo, Fleetguard, JMP and more.",
+    "description": "Brakes covers 412 active commercial-vehicle spare parts used across 3118, 3718, 4329, AMW, Ashok Leyland 2516 and more. The category includes subcategories such as Air Spring, Brake Actuator, Brake Anchor Pin, Brake Assembly, Brake Bracket and more and brands including AMW, ASK, Compo, Fleetguard, JMP and more.",
     "short_description": "Brakes: 412 active parts across Air Spring, Brake Actuator, Brake Anchor Pin, Brake Assembly and more.",
     "parent_category": "",
     "subcategories": [
@@ -2229,6 +2289,10 @@
         "name": "Brake Linkage"
       },
       {
+        "id": "brake-pad",
+        "name": "Brake Pad"
+      },
+      {
         "id": "brake-pedal",
         "name": "Brake Pedal"
       },
@@ -2259,10 +2323,6 @@
       {
         "id": "exhaust-brake",
         "name": "Exhaust Brake"
-      },
-      {
-        "id": "brake-pad",
-        "name": "Brake Pad"
       }
     ],
     "brands": [
@@ -2324,53 +2384,74 @@
       }
     ],
     "vehicles": [
-      "Tata Signa",
-      "Tata LPT",
-      "Ashok Leyland 2516",
-      "Eicher Pro Series",
-      "Universal",
-      "Tata Ace",
-      "Tata 407",
-      "Tata 709",
-      "Tata 1109",
-      "Tata 1512",
-      "Tata Magic",
-      "Tata Intra",
-      "Tata Prima",
-      "Tata Ultra",
-      "Ashok Leyland Ecomet",
-      "Ashok Leyland U-Truck",
-      "Ashok Leyland Captain",
-      "Tata 608",
-      "Tata 909",
-      "Tata 1618",
-      "Ashok Leyland Stag",
-      "Bharat Benz 1613",
-      "Bharat Benz 2123",
-      "Bharat Benz 2523",
-      "Mahindra Navistar",
-      "Tata 1510",
-      "Tata 1612",
-      "Tata 2515",
-      "Tata 3516",
-      "Tata 4018",
-      "Eicher Jumbo 2016",
       "3118",
       "3718",
       "4329",
-      "Tata WTP",
       "AMW",
-      "York Axle",
+      "Ashok Leyland 2516",
+      "Ashok Leyland Captain",
+      "Ashok Leyland Ecomet",
+      "Ashok Leyland Stag",
+      "Ashok Leyland U-Truck",
+      "Bharat Benz 1613",
+      "Bharat Benz 2123",
+      "Bharat Benz 2523",
+      "Eicher Jumbo 2016",
+      "Eicher Pro Series",
       "Fuwa Axle",
-      "Volvo BL 19938",
-      "Volvo BL 19090",
-      "Volvo BL 19939",
-      "Volvo BL 19071",
+      "Mahindra Bolero",
+      "Mahindra Maxximo Pickup",
+      "Mahindra Navistar",
+      "Man 19488",
+      "Man 19496",
+      "Maruti Suzuki Ciaz",
+      "Maruti Suzuki Dzire",
+      "Maruti Suzuki Ritz",
+      "Maruti Suzuki Swift",
       "Scania BL 19932",
       "Scania BL 19933",
-      "Man 19496",
-      "Man 19488",
-      "Tata BS6"
+      "Tata 1109",
+      "Tata 1210",
+      "Tata 1510",
+      "Tata 1512",
+      "Tata 1612",
+      "Tata 1618",
+      "Tata 207 DI",
+      "Tata 207 Pickup",
+      "Tata 2515",
+      "Tata 2516",
+      "Tata 2518",
+      "Tata 3118",
+      "Tata 3516",
+      "Tata 4018",
+      "Tata 407",
+      "Tata 608",
+      "Tata 709",
+      "Tata 909",
+      "Tata Ace",
+      "Tata Ace Venture",
+      "Tata BS6",
+      "Tata Intra",
+      "Tata Intra V10",
+      "Tata Intra V20",
+      "Tata Intra V30",
+      "Tata LPT",
+      "Tata Magic",
+      "Tata Magic Express",
+      "Tata Magic Mantra",
+      "Tata Prima",
+      "Tata Signa",
+      "Tata Sumo",
+      "Tata Super Ace",
+      "Tata Ultra",
+      "Tata Venture",
+      "Tata WTP",
+      "Universal",
+      "Volvo BL 19071",
+      "Volvo BL 19090",
+      "Volvo BL 19938",
+      "Volvo BL 19939",
+      "York Axle"
     ],
     "featured_products": [
       "SVKS000060",
@@ -2801,7 +2882,7 @@
     "active": true,
     "seo": {
       "title": "Brakes Parts | Souviks",
-      "description": "Brakes covers 412 active spare parts used across 3118, 3718, 4329, AMW, Ashok Leyland 2516 and more. The category includes subcategories such as Air Spring, Brake Actuator, Brake Anchor Pin, Brake Assembly, Brake Bracket and more and brands including AMW, ASK, Compo, Fleetguard, JMP and more.",
+      "description": "Brakes covers 412 active commercial-vehicle spare parts used across 3118, 3718, 4329, AMW, Ashok Leyland 2516 and more. The category includes subcategories such as Air Spring, Brake Actuator, Brake Anchor Pin, Brake Assembly, Brake Bracket and more and brands including AMW, ASK, Compo, Fleetguard, JMP and more.",
       "keywords": [
         "Brakes",
         "commercial vehicle spare parts",
@@ -2825,8 +2906,8 @@
       400
     ],
     "banner": "",
-    "description": "Engine Components covers 94 active spare parts used across Ashok Leyland 2516, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland U-Truck, Eicher Pro Series and more. The category includes subcategories such as Accelerator Cable, Engine Bushes & Synchronizers, Engine Mount, Engine Valve Components, Gasket and more and brands including BIR, Fenner, KFL, Leyparts, Pix and more.",
-    "short_description": "Engine Components: 94 active parts across Accelerator Cable, Engine Bushes & Synchronizers, Engine Mount, Engine Valve Components and more.",
+    "description": "Engine Components covers 94 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland U-Truck, Eicher Pro Series and more. The category includes subcategories such as Accelerator Cable, Engine Bushes & Synchronizers, Engine Mount, Engine Timing Gear, Engine Valve Components and more and brands including BIR, Fenner, KFL, Leyparts, Pix and more.",
+    "short_description": "Engine Components: 94 active parts across Accelerator Cable, Engine Bushes & Synchronizers, Engine Mount, Engine Timing Gear and more.",
     "parent_category": "",
     "subcategories": [
       {
@@ -2842,12 +2923,20 @@
         "name": "Engine Mount"
       },
       {
+        "id": "engine-timing-gear",
+        "name": "Engine Timing Gear"
+      },
+      {
         "id": "engine-valve-components",
         "name": "Engine Valve Components"
       },
       {
         "id": "gasket",
         "name": "Gasket"
+      },
+      {
+        "id": "gear-shift-linkage",
+        "name": "Gear Shift Linkage"
       },
       {
         "id": "gear-top-cover",
@@ -2866,16 +2955,12 @@
         "name": "Turbo Connector"
       },
       {
+        "id": "v-ribbed-belt",
+        "name": "V-Ribbed Belt"
+      },
+      {
         "id": "valve-stem-seal",
         "name": "Valve Stem Seal"
-      },
-      {
-        "id": "engine-timing-gear",
-        "name": "Engine Timing Gear"
-      },
-      {
-        "id": "gear-shift-linkage",
-        "name": "Gear Shift Linkage"
       }
     ],
     "brands": [
@@ -2917,27 +3002,35 @@
       }
     ],
     "vehicles": [
-      "Tata Signa",
-      "Tata LPT",
       "Ashok Leyland 2516",
+      "Ashok Leyland Captain",
+      "Ashok Leyland Ecomet",
+      "Ashok Leyland U-Truck",
       "Eicher Pro Series",
-      "Universal",
-      "Tata Ace",
-      "Tata 407",
-      "Tata 709",
+      "Mahindra Blazo",
+      "Mahindra Bolero MaXX Pik-Up",
+      "Mahindra Bolero Pik-Up",
       "Tata 1109",
       "Tata 1210",
       "Tata 1312",
       "Tata 1512",
-      "Tata Magic",
-      "Mahindra Blazo",
-      "Tractors",
-      "Ashok Leyland Ecomet",
-      "Mahindra Bolero Pik-Up",
-      "Mahindra Bolero MaXX Pik-Up",
       "Tata 2416",
-      "Ashok Leyland U-Truck",
-      "Ashok Leyland Captain"
+      "Tata 4018",
+      "Tata 407",
+      "Tata 709",
+      "Tata Ace",
+      "Tata Ace Gold",
+      "Tata Ace HT",
+      "Tata Ace HT Diesel",
+      "Tata Ace XL",
+      "Tata LPT",
+      "Tata Magic",
+      "Tata Magic Mantra",
+      "Tata Prima",
+      "Tata Signa",
+      "Tata Super Ace",
+      "Tractors",
+      "Universal"
     ],
     "featured_products": [
       "SVKS000063",
@@ -3050,7 +3143,7 @@
     "active": true,
     "seo": {
       "title": "Engine Components Parts | Souviks",
-      "description": "Engine Components covers 94 active spare parts used across Ashok Leyland 2516, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland U-Truck, Eicher Pro Series and more. The category includes subcategories such as Accelerator Cable, Engine Bushes & Synchronizers, Engine Mount, Engine Valve Components, Gasket and more and brands including BIR, Fenner, KFL, Leyparts, Pix and more.",
+      "description": "Engine Components covers 94 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland U-Truck, Eicher Pro Series and more. The category includes subcategories such as Accelerator Cable, Engine Bushes & Synchronizers, Engine Mount, Engine Timing Gear, Engine Valve Components and more and brands including BIR, Fenner, KFL, Leyparts, Pix and more.",
       "keywords": [
         "Engine Components",
         "commercial vehicle spare parts",
@@ -3074,7 +3167,7 @@
       400
     ],
     "banner": "",
-    "description": "Bearings covers 161 active spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland U-Truck and more. The category includes subcategories such as Ball Bearings, Center Bearing, Clutch Release Bearing, Hub Units & Wheel Bearings, Kingpin Bearings and more and brands including ABC, KFL, Leyparts, NBC, Rane and more.",
+    "description": "Bearings covers 161 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland U-Truck and more. The category includes subcategories such as Ball Bearings, Center Bearing, Clutch Release Bearing, Hub Units & Wheel Bearings, Kingpin Bearings and more and brands including ABC, KFL, Leyparts, NBC, Rane and more.",
     "short_description": "Bearings: 161 active parts across Ball Bearings, Center Bearing, Clutch Release Bearing, Hub Units & Wheel Bearings and more.",
     "parent_category": "",
     "subcategories": [
@@ -3101,14 +3194,6 @@
       {
         "id": "taper-roller-bearing",
         "name": "Taper Roller Bearing"
-      },
-      {
-        "id": "timing-components",
-        "name": "Timing Components"
-      },
-      {
-        "id": "water-pump-bearings",
-        "name": "Water Pump Bearings"
       }
     ],
     "brands": [
@@ -3154,28 +3239,28 @@
       }
     ],
     "vehicles": [
-      "Tata Signa",
-      "Tata LPT",
       "Ashok Leyland 2516",
-      "Eicher Pro Series",
+      "Ashok Leyland Boss",
+      "Ashok Leyland Captain",
+      "Ashok Leyland Ecomet",
+      "Ashok Leyland U-Truck",
       "Eicher 1110",
-      "Universal",
-      "Tata Ace",
-      "Tata 407",
-      "Tata 709",
+      "Eicher Pro Series",
+      "Mahindra Bolero Pik-Up",
       "Tata 1109",
       "Tata 1210",
       "Tata 1312",
       "Tata 1512",
+      "Tata 2416",
+      "Tata 407",
+      "Tata 709",
+      "Tata Ace",
+      "Tata LPT",
       "Tata Magic",
       "Tata Prima",
+      "Tata Signa",
       "Tractors",
-      "Ashok Leyland Ecomet",
-      "Mahindra Bolero Pik-Up",
-      "Tata 2416",
-      "Ashok Leyland U-Truck",
-      "Ashok Leyland Captain",
-      "Ashok Leyland Boss"
+      "Universal"
     ],
     "featured_products": [
       "SVKS000064",
@@ -3349,7 +3434,7 @@
     "active": true,
     "seo": {
       "title": "Bearings Parts | Souviks",
-      "description": "Bearings covers 161 active spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland U-Truck and more. The category includes subcategories such as Ball Bearings, Center Bearing, Clutch Release Bearing, Hub Units & Wheel Bearings, Kingpin Bearings and more and brands including ABC, KFL, Leyparts, NBC, Rane and more.",
+      "description": "Bearings covers 161 active commercial-vehicle spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Captain, Ashok Leyland Ecomet, Ashok Leyland U-Truck and more. The category includes subcategories such as Ball Bearings, Center Bearing, Clutch Release Bearing, Hub Units & Wheel Bearings, Kingpin Bearings and more and brands including ABC, KFL, Leyparts, NBC, Rane and more.",
       "keywords": [
         "Bearings",
         "commercial vehicle spare parts",
@@ -3373,14 +3458,10 @@
       400
     ],
     "banner": "",
-    "description": "Rubber Parts covers 16 active spare parts used across Ashok Leyland 2516, Tata 2416, Tata Ace, Tata LPT, Tata Magic and more. The category includes subcategories such as Brake Pipe, DEF Tank Cap, Diesel Cap, Gasket, O Ring and more and brands including CI, JMP, Leyparts, Rider, Tata Genuine Parts and more.",
-    "short_description": "Rubber Parts: 16 active parts across Brake Pipe, DEF Tank Cap, Diesel Cap, Gasket and more.",
+    "description": "Rubber Parts covers 15 active commercial-vehicle spare parts used across Ashok Leyland 2516, Tata 1312, Tata 2416, Tata Ace, Tata Ace HT Diesel and more. The category includes subcategories such as DEF Tank Cap, Diesel Cap, Gasket, O Ring, Oil Seal and more and brands including CI, JMP, Leyparts, Rider, Tata Genuine Parts and more.",
+    "short_description": "Rubber Parts: 15 active parts across DEF Tank Cap, Diesel Cap, Gasket, O Ring and more.",
     "parent_category": "",
     "subcategories": [
-      {
-        "id": "brake-pipe",
-        "name": "Brake Pipe"
-      },
       {
         "id": "def-tank-cap",
         "name": "DEF Tank Cap"
@@ -3433,26 +3514,27 @@
       }
     ],
     "vehicles": [
-      "Tata LPT",
       "Ashok Leyland 2516",
-      "Universal",
+      "Tata 1312",
+      "Tata 2416",
       "Tata Ace",
+      "Tata Ace HT Diesel",
+      "Tata LPT",
       "Tata Magic",
       "Tata Prima",
-      "Tata 2416"
+      "Tata Super Ace",
+      "Universal"
     ],
     "featured_products": [
       "SVKS000093",
       "SVKS000105",
       "SVKS000117",
-      "SVKS000242",
       "SVKS000253"
     ],
     "products": [
       "SVKS000093",
       "SVKS000105",
       "SVKS000117",
-      "SVKS000242",
       "SVKS000253",
       "SVKS000331",
       "SVKS000460",
@@ -3466,12 +3548,12 @@
       "SVKS000830",
       "SVKS000831"
     ],
-    "product_count": 16,
+    "product_count": 15,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Rubber Parts Parts | Souviks",
-      "description": "Rubber Parts covers 16 active spare parts used across Ashok Leyland 2516, Tata 2416, Tata Ace, Tata LPT, Tata Magic and more. The category includes subcategories such as Brake Pipe, DEF Tank Cap, Diesel Cap, Gasket, O Ring and more and brands including CI, JMP, Leyparts, Rider, Tata Genuine Parts and more.",
+      "description": "Rubber Parts covers 15 active commercial-vehicle spare parts used across Ashok Leyland 2516, Tata 1312, Tata 2416, Tata Ace, Tata Ace HT Diesel and more. The category includes subcategories such as DEF Tank Cap, Diesel Cap, Gasket, O Ring, Oil Seal and more and brands including CI, JMP, Leyparts, Rider, Tata Genuine Parts and more.",
       "keywords": [
         "Rubber Parts",
         "commercial vehicle spare parts",
@@ -3495,8 +3577,8 @@
       400
     ],
     "banner": "",
-    "description": "Clutch Parts covers 82 active spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Ecomet, Ashok Leyland Stallion, Eicher Pro Series and more. The category includes subcategories such as Clutch Assembly, Clutch Booster, Clutch Cover, Clutch Disc, Clutch Kit and more and brands including BGL, CI, Leyparts, MEI, MSL and more.",
-    "short_description": "Clutch Parts: 82 active parts across Clutch Assembly, Clutch Booster, Clutch Cover, Clutch Disc and more.",
+    "description": "Clutch Parts covers 83 active commercial-vehicle spare parts used across Ashok Leyland 1616, Ashok Leyland 2516, Ashok Leyland 4019, Ashok Leyland Boss, Ashok Leyland Ecomet and more. The category includes subcategories such as Clutch Assembly, Clutch Booster, Clutch Cover, Clutch Disc, Clutch Kit and more and brands including BGL, CI, Leyparts, MEI, MSL and more.",
+    "short_description": "Clutch Parts: 83 active parts across Clutch Assembly, Clutch Booster, Clutch Cover, Clutch Disc and more.",
     "parent_category": "",
     "subcategories": [
       {
@@ -3528,6 +3610,10 @@
         "name": "Clutch Master Cylinder"
       },
       {
+        "id": "clutch-pipe",
+        "name": "Clutch Pipe"
+      },
+      {
         "id": "clutch-plate",
         "name": "Clutch Plate"
       },
@@ -3536,16 +3622,16 @@
         "name": "Clutch Release Bearing"
       },
       {
+        "id": "clutch-release-parts",
+        "name": "Clutch Release Parts"
+      },
+      {
         "id": "clutch-repair-kit",
         "name": "Clutch Repair Kit"
       },
       {
         "id": "clutch-servo",
         "name": "Clutch Servo"
-      },
-      {
-        "id": "clutch-shaft",
-        "name": "Clutch Shaft"
       },
       {
         "id": "clutch-slave-cylinder",
@@ -3594,6 +3680,10 @@
         "name": "MSL"
       },
       {
+        "id": "rider",
+        "name": "Rider"
+      },
+      {
         "id": "setco",
         "name": "Setco"
       },
@@ -3611,27 +3701,37 @@
       }
     ],
     "vehicles": [
-      "Tata Signa",
-      "Tata LPT",
+      "Ashok Leyland 1616",
       "Ashok Leyland 2516",
+      "Ashok Leyland 4019",
+      "Ashok Leyland Boss",
+      "Ashok Leyland Ecomet",
+      "Ashok Leyland LPS 3516",
+      "Ashok Leyland LPS 4018",
+      "Ashok Leyland Stallion",
       "Eicher Pro Series",
-      "Universal",
-      "Tata Ace",
-      "Tata 407",
-      "Tata 709",
+      "Mahindra Blazo",
       "Tata 1109",
       "Tata 1210",
       "Tata 1312",
       "Tata 1512",
+      "Tata 2515",
+      "Tata 3515",
+      "Tata 407",
+      "Tata 709",
+      "Tata Ace",
+      "Tata Intra V10",
+      "Tata Intra V30",
+      "Tata LPT",
+      "Tata LPT 1613",
       "Tata Magic",
-      "Tata Intra",
       "Tata Prima",
-      "Mahindra Blazo",
+      "Tata Signa",
+      "Tata Super Ace",
       "Tata Ultra",
+      "Tata Venture",
       "Tractors",
-      "Ashok Leyland Ecomet",
-      "Ashok Leyland Boss",
-      "Ashok Leyland Stallion"
+      "Universal"
     ],
     "featured_products": [
       "SVKS000094",
@@ -3657,6 +3757,7 @@
       "SVKS000232",
       "SVKS000233",
       "SVKS000234",
+      "SVKS000242",
       "SVKS000245",
       "SVKS000246",
       "SVKS000248",
@@ -3724,12 +3825,12 @@
       "SVKS001007",
       "SVKS001134"
     ],
-    "product_count": 82,
+    "product_count": 83,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Clutch Parts Parts | Souviks",
-      "description": "Clutch Parts covers 82 active spare parts used across Ashok Leyland 2516, Ashok Leyland Boss, Ashok Leyland Ecomet, Ashok Leyland Stallion, Eicher Pro Series and more. The category includes subcategories such as Clutch Assembly, Clutch Booster, Clutch Cover, Clutch Disc, Clutch Kit and more and brands including BGL, CI, Leyparts, MEI, MSL and more.",
+      "description": "Clutch Parts covers 83 active commercial-vehicle spare parts used across Ashok Leyland 1616, Ashok Leyland 2516, Ashok Leyland 4019, Ashok Leyland Boss, Ashok Leyland Ecomet and more. The category includes subcategories such as Clutch Assembly, Clutch Booster, Clutch Cover, Clutch Disc, Clutch Kit and more and brands including BGL, CI, Leyparts, MEI, MSL and more.",
       "keywords": [
         "Clutch Parts",
         "commercial vehicle spare parts",
@@ -3753,7 +3854,7 @@
       400
     ],
     "banner": "",
-    "description": "Lubricants covers 34 active spare parts used across Ashok Leyland 2516, Tata LPT, Universal. The category includes subcategories such as Brake Fluid / Dot 3, Coolant, DEF, Def Fluid, Engine Oil and more and brands including Gulf, HP, Rane, TVS Girling, Tata AutoComp and more.",
+    "description": "Lubricants covers 34 active commercial-vehicle spare parts used across Ashok Leyland 2516, Tata LPT, Universal. The category includes subcategories such as Brake Fluid / Dot 3, Coolant, DEF, Def Fluid, Engine Oil and more and brands including Gulf, HP, Rane, TVS Girling, Tata AutoComp and more.",
     "short_description": "Lubricants: 34 active parts across Brake Fluid / Dot 3, Coolant, DEF, Def Fluid and more.",
     "parent_category": "",
     "subcategories": [
@@ -3833,8 +3934,8 @@
       }
     ],
     "vehicles": [
-      "Tata LPT",
       "Ashok Leyland 2516",
+      "Tata LPT",
       "Universal"
     ],
     "featured_products": [
@@ -3888,7 +3989,7 @@
     "active": true,
     "seo": {
       "title": "Lubricants Parts | Souviks",
-      "description": "Lubricants covers 34 active spare parts used across Ashok Leyland 2516, Tata LPT, Universal. The category includes subcategories such as Brake Fluid / Dot 3, Coolant, DEF, Def Fluid, Engine Oil and more and brands including Gulf, HP, Rane, TVS Girling, Tata AutoComp and more.",
+      "description": "Lubricants covers 34 active commercial-vehicle spare parts used across Ashok Leyland 2516, Tata LPT, Universal. The category includes subcategories such as Brake Fluid / Dot 3, Coolant, DEF, Def Fluid, Engine Oil and more and brands including Gulf, HP, Rane, TVS Girling, Tata AutoComp and more.",
       "keywords": [
         "Lubricants",
         "commercial vehicle spare parts",
@@ -3912,10 +4013,14 @@
       400
     ],
     "banner": "",
-    "description": "Cooling System covers 8 active spare parts used across Tata Ace, Tata LPT, Tata Magic, Universal. The category includes subcategories such as Radiator, Water Pump and brands including KFL, TVS Girling, Tata Genuine Parts.",
-    "short_description": "Cooling System: 8 active parts across Radiator, Water Pump.",
+    "description": "Cooling System covers 9 active commercial-vehicle spare parts used across Tata 2518 E-III, Tata Ace, Tata Magic, Tata Prima, Tata Signa and more. The category includes subcategories such as Coolant Pipe Fitting, Radiator, Water Pump and brands including KFL, Rider, TVS Girling, Tata Genuine Parts.",
+    "short_description": "Cooling System: 9 active parts across Coolant Pipe Fitting, Radiator, Water Pump.",
     "parent_category": "",
     "subcategories": [
+      {
+        "id": "coolant-pipe-fitting",
+        "name": "Coolant Pipe Fitting"
+      },
       {
         "id": "radiator",
         "name": "Radiator"
@@ -3931,6 +4036,10 @@
         "name": "KFL"
       },
       {
+        "id": "rider",
+        "name": "Rider"
+      },
+      {
         "id": "tata-genuine-parts",
         "name": "Tata Genuine Parts"
       },
@@ -3940,10 +4049,14 @@
       }
     ],
     "vehicles": [
-      "Tata Signa",
-      "Universal",
+      "Tata 2518 E-III",
       "Tata Ace",
-      "Tata Magic"
+      "Tata Magic",
+      "Tata Prima",
+      "Tata Signa",
+      "Tata Super Ace",
+      "Tata Venture",
+      "Universal"
     ],
     "featured_products": [
       "SVKS000466",
@@ -3955,17 +4068,18 @@
       "SVKS000151",
       "SVKS000188",
       "SVKS000189",
+      "SVKS000250",
       "SVKS000466",
       "SVKS000748",
       "SVKS000808",
       "SVKS000809"
     ],
-    "product_count": 8,
+    "product_count": 9,
     "featured": false,
     "active": true,
     "seo": {
       "title": "Cooling System Parts | Souviks",
-      "description": "Cooling System covers 8 active spare parts used across Tata Ace, Tata LPT, Tata Magic, Universal. The category includes subcategories such as Radiator, Water Pump and brands including KFL, TVS Girling, Tata Genuine Parts.",
+      "description": "Cooling System covers 9 active commercial-vehicle spare parts used across Tata 2518 E-III, Tata Ace, Tata Magic, Tata Prima, Tata Signa and more. The category includes subcategories such as Coolant Pipe Fitting, Radiator, Water Pump and brands including KFL, Rider, TVS Girling, Tata Genuine Parts.",
       "keywords": [
         "Cooling System",
         "commercial vehicle spare parts",
@@ -3985,7 +4099,7 @@
     "icon": "/assets/images/products/SVKS000748/1.webp",
     "image": "/assets/images/products/SVKS000748/1.webp",
     "banner": "",
-    "description": "Cooling Pump covers 0 active spare parts used across —. The category includes subcategories such as — and brands including —.",
+    "description": "Cooling Pump covers 0 active commercial-vehicle spare parts used across —. The category includes subcategories such as — and brands including —.",
     "short_description": "Cooling Pump: 0 active parts across —.",
     "parent_category": "",
     "subcategories": [],
@@ -3998,7 +4112,7 @@
     "active": true,
     "seo": {
       "title": "Cooling Pump Parts | Souviks",
-      "description": "Cooling Pump covers 0 active spare parts used across —. The category includes subcategories such as — and brands including —.",
+      "description": "Cooling Pump covers 0 active commercial-vehicle spare parts used across —. The category includes subcategories such as — and brands including —.",
       "keywords": [
         "Cooling Pump",
         "Water Pump",
