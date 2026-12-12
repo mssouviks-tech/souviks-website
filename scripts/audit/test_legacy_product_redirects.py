@@ -251,6 +251,30 @@ def main() -> None:
             f"root legacy redirect chain: {source} -> {destination} -> {rules[destination][0]}"
         )
 
+    # SVKS000142's former URL said 45 mm although its canonical product name
+    # and dimension specification say 50 mm × 6 mm. Preserve every old route.
+    washer = products.get("SVKS000142")
+    assert washer is not None, "SVKS000142 must remain an active catalogue product"
+    assert washer.get("product_name") == "50 mm Bell Crank Washer 6mm Thickness"
+    assert washer.get("slug") == "50-mm-bell-crank-washer-6mm-thickness"
+    assert not washer.get("vehicles"), "the washer has no verified vehicle-specific fitment"
+    old_washer_slug = "45-mm-bell-crank-washer-6mm-thickness"
+    new_washer_slug = "50-mm-bell-crank-washer-6mm-thickness"
+    washer_redirects = [
+        (f"/products/{old_washer_slug}", f"/en/products/{new_washer_slug}"),
+        (f"/products/{old_washer_slug}.html", f"/en/products/{new_washer_slug}"),
+    ]
+    for language in LANGUAGES:
+        washer_redirects.extend([
+            (f"/{language}/products/{old_washer_slug}", f"/{language}/products/{new_washer_slug}"),
+            (f"/{language}/products/{old_washer_slug}.html", f"/{language}/products/{new_washer_slug}"),
+        ])
+    for source, destination in washer_redirects:
+        assert rules.get(source) == (destination, "301"), (
+            f"missing direct 301 for SVKS000142 route: {source} -> {destination}"
+        )
+        assert destination not in rules, f"SVKS000142 redirect chain: {source} -> {destination}"
+
     chains = [
         (source, destination, rules[destination][0])
         for source, (destination, _status) in rules.items()
