@@ -23,14 +23,14 @@ The PDF explicitly says these are strategic targets, not verified monthly search
 | 9 | Ashok Leyland 2516 spare parts | `/en/vehicles/ashok-leyland-2516` | Existing vehicle page; validate product coverage. |
 | 10 | Eicher Pro Series spare parts | `/en/vehicles/eicher-pro-series` | Existing vehicle page; validate model-family limitations. |
 | 11 | Fleetguard filters price India | `/en/brands/fleetguard` | Existing brand page; support with `/en/categories/filters`; do not imply live price where quote/stock is unconfirmed. |
-| 12 | Fleetguard FF5551 filter | `/en/products/fuel-filter-2515-to-4018-bs-6-isbe-bs-iv-filter` | Exact MPN match exists; audit snippet, product schema, image, price and availability. |
+| 12 | Fleetguard FF5551 filter | `/en/products/fuel-filter-2515-to-4018-bs-6-isbe-bs-iv-filter` | Exact catalogue `part_number` FF5551 match (SVKS000689); audit title/snippet, product schema, image, price and availability. |
 | 13 | Fleetguard LF9028 filter | `/en/products/lf0902800-lf9028` | Candidate destination: page title identifies LF0902800 (LF9028), but its meta description reports a different catalogue part number (252718130145). Reconcile the manufacturer/alternate-reference mapping before claiming an exact cross-reference. |
 | 14 | WABCO DDU repair kit | `/en/products/wabco-300003086-ddu-repair-kit` | Existing product; verify WABCO 300003086 / manufacturer reference 885444202516 and exact search intent. |
 | 15 | WABCO slack adjuster repair kit | `/en/brands/wabco` | Provisional brand destination; identify exact matching kit and fitment before assigning a product URL. |
 | 16 | Tata Ace 3-piece clutch set (CP + PR + CRB) 885425092829 | `/en/products/885425092829-set-of-3-cp-pr-crb-190-dia` | Product H1 identifies a 3-piece CP + PR + CRB set, 190 Dia, for Tata Ace. Keep the mapped query limited to this recorded product identity; do not widen it to other clutch-kit variants. |
 | 17 | Tata Ace clutch kit 885425102829 | `/en/products/885425102829-kit-clpr-plate-tata-ace-wbrg` | Exact-reference product route; preserve the verified component and vehicle description. |
 | 18 | 554629100109 concentric slave cylinder | `/en/products/554629100109-concentric-slave-cylinder-assy-bs6` | Exact-reference product route; verify product schema and application evidence. |
-| 19 | Texspin grease price | `/en/brands/texspin` | Brand page as initial destination; choose one grease PDP only after confirming the exact Tex-Lube/product identity and commercial state. |
+| 19 | Texspin grease price | `/en/brands/texspin` | Multi-pack brand destination while the 5 kg duplicate records and exact product/pack intent are reconciled. Direct exact-reference searches should land on the matching grease product page. |
 | 20 | TMGO engine oil price | `/en/products/tmgoeoci14p05c-tmgo-diesel-engine-oil-ci4-15w40-15l` | Existing TMGO product candidate; distinguish pack size/grade and price state. |
 
 ## Medium-intent consideration targets
@@ -49,7 +49,7 @@ The PDF explicitly says these are strategic targets, not verified monthly search
 | 10 | TVS Girling slack adjuster applications | `/en/brands/tvs-girling` | Existing brand page; verify exact slack-adjuster product/application coverage. |
 | 11 | TVS Girling brake parts catalogue | `/en/brands/tvs-girling` | Existing brand catalogue; consider a curated downloadable resource only after reference disclosure review. |
 | 12 | Alok tie rod end catalogue PDF | `/en/brands/alok` | Existing brand destination candidate; downloadable catalogue is a proposed resource, subject to content and reference permissions. |
-| 13 | Texspin Tex-Lube multipurpose grease | `/en/brands/texspin` | Existing brand page; map the exact Tex-Lube item before assigning a product route. |
+| 13 | Texspin Tex-Lube multipurpose grease | `/en/brands/texspin` | Existing brand destination pending confirmation that TXL 3 Superior Grease records are the same Tex-Lube family described by the query. Candidate product records include 1 kg TXL 3 - 1SG + 1KG and 5 kg TXL 3 - 5SG + 5KG; do not assert a cross-reference without supplier/manufacturer evidence. |
 | 14 | Texspin grease for truck bearings | Proposed: `/en/knowledge/grease-for-truck-bearings` | Application guide; requires product/manufacturer documentation and technical review. |
 | 15 | Tata Genuine DEF 20L bucket | `/en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket` | Existing product; ensure description and product schema match pack identity. |
 | 16 | Tata 2518 water pump | `/en/products/886720000004-water-pump-2518-e3-mod-high-flow` | Existing product; exact application needs validation before any broader model claim. |
