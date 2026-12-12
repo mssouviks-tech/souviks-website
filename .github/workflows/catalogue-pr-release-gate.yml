@@ -104,6 +104,7 @@ jobs:
               "scripts/audit/test_entity_group_navigation.py",
               "scripts/audit/test_local_business_schema.py",
               "scripts/audit/test_entity_localized_copy.py",
+              "scripts/audit/test_production_browser_lcp_gate.py",
               "scripts/audit/test_vehicle_page_layout.py",
               "scripts/audit/test_application_public_display.py",
               "scripts/catalogue/normalize_page_config.py",
@@ -215,6 +216,7 @@ jobs:
           python3 scripts/audit/test_entity_group_navigation.py
           python3 scripts/audit/test_local_business_schema.py
           python3 scripts/audit/test_entity_localized_copy.py
+          python3 scripts/audit/test_production_browser_lcp_gate.py
           python3 scripts/audit/test_vehicle_page_layout.py
           python3 scripts/audit/test_sku_audit_compatibility.py
           python3 scripts/audit/structured_data.py
