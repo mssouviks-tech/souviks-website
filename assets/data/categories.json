@@ -301,7 +301,9 @@
         "truck spare parts"
       ],
       "canonical": "https://www.souviks.co.in/en/categories/filters",
-      "apply_title_to_page": true
+      "apply_title_to_page": true,
+      "h1": "Commercial Vehicle Filters",
+      "apply_h1_to_page": true
     },
     "schema": {},
     "created_at": "2026-10-04T18:42:42.974884",
@@ -1709,7 +1711,9 @@
         "truck spare parts"
       ],
       "canonical": "https://www.souviks.co.in/en/categories/suspension-steering",
-      "apply_title_to_page": true
+      "apply_title_to_page": true,
+      "h1": "Truck Suspension & Steering Parts",
+      "apply_h1_to_page": true
     },
     "schema": {},
     "created_at": "2026-10-04T18:42:42.974884",
@@ -2891,7 +2895,9 @@
         "truck spare parts"
       ],
       "canonical": "https://www.souviks.co.in/en/categories/brakes",
-      "apply_title_to_page": true
+      "apply_title_to_page": true,
+      "h1": "Truck & Bus Brake Components",
+      "apply_h1_to_page": true
     },
     "schema": {},
     "created_at": "2026-10-04T18:42:42.974884",
@@ -3444,7 +3450,9 @@
         "truck spare parts"
       ],
       "canonical": "https://www.souviks.co.in/en/categories/bearings",
-      "apply_title_to_page": true
+      "apply_title_to_page": true,
+      "h1": "Commercial Vehicle Bearings",
+      "apply_h1_to_page": true
     },
     "schema": {},
     "created_at": "2026-10-04T18:42:42.974884",
@@ -3841,7 +3849,9 @@
         "truck spare parts"
       ],
       "canonical": "https://www.souviks.co.in/en/categories/clutch-parts",
-      "apply_title_to_page": true
+      "apply_title_to_page": true,
+      "h1": "Truck Clutch Parts & Components",
+      "apply_h1_to_page": true
     },
     "schema": {},
     "created_at": "2026-10-04T18:42:42.974884",
