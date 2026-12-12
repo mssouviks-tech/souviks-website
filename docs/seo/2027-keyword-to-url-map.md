@@ -1,7 +1,7 @@
 # Souviks SEO 2027 — Keyword-to-URL Mapping Register
 
-**Source:** Souviks Consolidated SEO Growth Strategy, pages 8–10.  
-**Purpose:** Translate the 60 strategic targets into one intended destination per search intent.  
+**Source:** Souviks Consolidated SEO Growth Strategy, pages 8–10.
+**Purpose:** Translate the 60 strategic targets into one intended destination per search intent.
 **Status:** Working proposal for review; not a verified search-volume forecast or final publication approval.
 
 The PDF explicitly says these are strategic targets, not verified monthly search-volume estimates. Search Console query rows are incomplete. Before content is written or a new indexable page is created, validate the query/URL pair with a page-filtered export and current India SERP review.
