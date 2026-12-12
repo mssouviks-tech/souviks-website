@@ -1,6 +1,6 @@
 # Priority Landing-Page Optimisation Briefs — 12 December 2026
 
-**Source:** Six-month Search Console workbook, 13 June–10 December 2026; repository catalogue/entity records on the draft branch; Consolidated SEO Growth Strategy 2027.  
+**Source:** Six-month Search Console workbook, 13 June–10 December 2026; repository catalogue/entity records on the draft branch; Consolidated SEO Growth Strategy 2027.
 **Status:** Evidence-based briefs for implementation. The Query and Pages exports are separate and capped, so query-to-URL associations beyond exact reference matches remain provisional.
 
 ## Performance baseline
@@ -22,15 +22,15 @@ The seven pages received 4,586 impressions and 45 clicks (0.98% combined CTR). A
 
 ## 1. Filters category
 
-**URL:** /en/categories/filters  
-**Performance:** 1,138 impressions · 5 clicks · 0.44% CTR · avg. position 7.76  
+**URL:** /en/categories/filters
+**Performance:** 1,138 impressions · 5 clicks · 0.44% CTR · avg. position 7.76
 **Catalogue:** 113 active products; 11 subcategories; 8 recorded brands.
 
 Verified subcategories include Air Filter, Coolant Filter, Filter Element, Filter Head, Filter Housing, Filter Repair Kit, Fuel Filter, Fuel Water Separator, Hydraulic Filter, Lube Filter and Oil Filter.
 
 Recorded brands include Bosch, Delphi-TVS, Fleetguard, Leyparts, Mahle, Tata Autocomp, Tata Genuine Parts and Valueparts.
 
-**Approved title in PR:** Commercial Vehicle Filters in India | Souviks  
+**Approved title in PR:** Commercial Vehicle Filters in India | Souviks
 **Existing H1:** Filters
 
 ### Recommended page treatment
@@ -46,15 +46,15 @@ Do not state that all filters fit a named vehicle family. Do not publish univers
 
 ## 2. Suspension & Steering category
 
-**URL:** /en/categories/suspension-steering  
-**Performance:** 381 impressions · 1 click · 0.26% CTR · avg. position 15.86  
+**URL:** /en/categories/suspension-steering
+**Performance:** 381 impressions · 1 click · 0.26% CTR · avg. position 15.86
 **Catalogue:** 571 active products; 26 subcategories; 20 recorded brands.
 
 Verified subcategories include Leaf Spring, Spring Pin, Tie Rod End, King Pin Kit, Drag Link, Steering Cross, Suspension Bush, U Bolt, Shackle Plate, Spring Hanger, Cross Joint, Axle Shaft and differential-related components.
 
 Recorded brands include Alok, BIR, Everest, GS, Harish, JAI, JMP, KFL, Leyparts, Manu, Nirmal, Rane, RKI, Sargun, Spicer, Tata Genuine Parts, Texspin, Toyo, TVS Girling and Valueparts.
 
-**Approved title in PR:** Truck Suspension & Steering Parts | Souviks  
+**Approved title in PR:** Truck Suspension & Steering Parts | Souviks
 **Existing H1:** Suspension & Steering
 
 ### Recommended page treatment
@@ -70,8 +70,8 @@ Steering and suspension components are safety-critical. Do not publish adjustmen
 
 ## 3. TVS Girling brand page
 
-**URL:** /en/brands/tvs-girling  
-**Performance:** 739 impressions · 9 clicks · 1.22% CTR · avg. position 7.07  
+**URL:** /en/brands/tvs-girling
+**Performance:** 739 impressions · 9 clicks · 1.22% CTR · avg. position 7.07
 **Catalogue:** 129 active products. Current generated description groups the range across Fasteners & Hardware, Air System, Clutch Parts, Brakes, Lubricants and more.
 
 The current page already includes category grouping and sample products, and the repository title is descriptive: TVS Girling Commercial Vehicle Parts | Souviks.
@@ -88,8 +88,8 @@ Do not claim authorised dealership, OEM endorsement, official service-part statu
 
 ## 4. Tata Genuine Parts brand page
 
-**URL:** /en/brands/tata-genuine-parts  
-**Performance:** 1,002 impressions · 15 clicks · 1.50% CTR · avg. position 28.18  
+**URL:** /en/brands/tata-genuine-parts
+**Performance:** 1,002 impressions · 15 clicks · 1.50% CTR · avg. position 28.18
 **Catalogue:** 101 active products across 11 categories.
 
 Recorded category coverage includes Bearings, Brakes, Clutch Parts, Cooling System, Electricals, Engine Components, Fasteners & Hardware, Filters, Lubricants, Rubber Parts and Suspension & Steering. Recorded vehicle labels include Tata Ace, Tata Magic, Tata LPT, Tata Super Ace and additional applications.
@@ -108,8 +108,8 @@ Use “Tata Genuine Parts” as the catalogue brand identity only where the sour
 
 ## 5. Tata Signa vehicle page
 
-**URL:** /en/vehicles/tata-signa  
-**Performance:** 549 impressions · 5 clicks · 0.91% CTR · avg. position 7.16  
+**URL:** /en/vehicles/tata-signa
+**Performance:** 549 impressions · 5 clicks · 0.91% CTR · avg. position 7.16
 **Catalogue:** 96 active products across recorded categories including Air System, Bearings, Brakes, Clutch Parts, Cooling System, Electricals, Engine Components, Fasteners & Hardware, Filters and Suspension & Steering.
 
 The current generated page already groups compatible products by category and shows a catalogue count.
@@ -126,8 +126,8 @@ Do not treat “Tata Signa” as one identical fitment set across every year, en
 
 ## 6. Tata LPT vehicle page
 
-**URL:** /en/vehicles/tata-lpt  
-**Performance:** 389 impressions · 5 clicks · 1.29% CTR · avg. position 7.58  
+**URL:** /en/vehicles/tata-lpt
+**Performance:** 389 impressions · 5 clicks · 1.29% CTR · avg. position 7.58
 **Catalogue:** 262 active products across 11 recorded categories.
 
 The existing page includes grouped compatible products and recorded components such as Spring Pin, Cross Joint, U Bolt, Flange and Leaf Spring. The Search Console history and older page snapshots can show different product counts; use the current candidate catalogue count and preserve dated historical baselines separately.
@@ -144,8 +144,8 @@ Do not merge distinct LPT variants or treat historical product counts as current
 
 ## 7. Tata Ace vehicle page
 
-**URL:** /en/vehicles/tata-ace  
-**Performance:** 388 impressions · 5 clicks · 1.29% CTR · avg. position 22.25  
+**URL:** /en/vehicles/tata-ace
+**Performance:** 388 impressions · 5 clicks · 1.29% CTR · avg. position 22.25
 **Catalogue:** 74 active products across 10 recorded categories.
 
 The current page lists groups including Bearings, Brakes, Clutch Parts, Cooling System, Electricals, Engine Components, Fasteners & Hardware, Filters, Rubber Parts and Suspension & Steering.
