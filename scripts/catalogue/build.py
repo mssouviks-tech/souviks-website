@@ -864,6 +864,7 @@ def reconcile_catalogue_projections():
         "SVKS000947": "texspin-tx-6638sc-clutch-release-bearing-ashok-leyland-31ton",
         "SVKS000998": "texspin-tx-6647sc-clutch-release-bearing-ashok-leyland-1616",
         "SVKS000047": "sbam495-10-inch-center-bolt-5-8-leyland-u-truck",
+        "SVKS000142": "50-mm-bell-crank-washer-6mm-thickness",
     }
 
     slug_seen = set()
