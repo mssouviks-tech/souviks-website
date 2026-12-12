@@ -176,7 +176,7 @@ def expected_hreflang(path: Path) -> dict[str, str]:
         )
         for language in ("en", "bn", "hi")
     }
-    alternates["x-default"] = alternates["en"]
+    alternates["x-default"] = alternates["en-IN"]
     return alternates
 
 
