@@ -135,6 +135,8 @@ document.addEventListener("click",event=>{
  const href=String(anchor.getAttribute("href")||"").trim().toLowerCase();
  const contactType=href.startsWith("mailto:")?"email":href.startsWith("tel:")?"phone":null;
  if(contactType)void recordContactIntent(contactType);
+ const isWhatsApp=href.startsWith("https://wa.me/")||href.startsWith("https://api.whatsapp.com/send");
+ if(isWhatsApp)window.souviksAnalytics?.trackEvent?.("whatsapp_click",{contact_type:"whatsapp"});
 },true);
 
 const approvedEcommerceRate=product=>{
