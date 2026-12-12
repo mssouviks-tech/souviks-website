@@ -1,6 +1,6 @@
 # Fitment Evidence Record — Internal Template
 
-**Purpose:** Provide a consistent evidence trail for every product-to-vehicle application used in product data, SEO copy, downloadable assets or customer-facing guidance.  
+**Purpose:** Provide a consistent evidence trail for every product-to-vehicle application used in product data, SEO copy, downloadable assets or customer-facing guidance.
 **Status:** Internal QA template. It is not a public fitment claim.
 
 ## Product identity
