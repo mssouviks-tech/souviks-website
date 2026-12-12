@@ -1,8 +1,8 @@
 # Search Console Priority-Page Baseline — 12 December 2026
 
-**Source:** User-uploaded six-month Google Search Console workbook, souviks.co.in-Performance-on-Search-2026-12-12 (1).xlsx.  
-**Search type:** Web.  
-**Date range in workbook:** 13 June–10 December 2026.  
+**Source:** User-uploaded six-month Google Search Console workbook, souviks.co.in-Performance-on-Search-2026-12-12 (1).xlsx.
+**Search type:** Web.
+**Date range in workbook:** 13 June–10 December 2026.
 **Status:** Historical export snapshot; not a live Search Console query or URL Inspection result.
 
 ## Six-month property totals
