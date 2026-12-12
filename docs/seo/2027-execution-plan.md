@@ -84,6 +84,13 @@ The connected Search Console reporting permission was not available during the i
 - [x] Final Regression Matrix passed on the same candidate; Business/Accessibility contract passed on the immediately preceding validation candidate.
 - [ ] Full Catalogue PR Release Gate and Lighthouse A/B remain deliberately deferred while PR #291 is Draft.
 
+## Additional content assets staged — 12 December 2026
+
+- [x] Draft the Commercial Vehicle Parts Identification Centre for internal review; it reuses existing catalogue search and Request a Part rather than creating a second search index.
+- [x] Draft the Vehicle Fitment Reference Centre as an index into existing vehicle/product pages; it explicitly avoids unsupported variant-wide fitment claims and new duplicate routes.
+- [x] Add docs/seo/fitment-evidence-template.md so product-to-vehicle claims can be tied to a source, exact variant, limitations, reviewer and public-disclosure approval.
+- [ ] Both Centre drafts remain internal pending keyword/URL approval, named reviewer, asset permissions and public part-number disclosure decision.
+
 ## Existing foundations to preserve and verify
 
 | Area | Existing implementation found | Remaining verification |
