@@ -1,6 +1,6 @@
 # Technical SEO Audit Register — 12 December 2026
 
-**Scope:** Repository and historical audit review for the Souviks SEO Growth Programme.  
+**Scope:** Repository and historical audit review for the Souviks SEO Growth Programme.
 **Not a live crawl:** Production robots, sitemap and page responses could not be independently retrieved during this audit session. Repository configuration and prior dated audit records are therefore identified separately from live validation.
 
 ## 1. Robots.txt
