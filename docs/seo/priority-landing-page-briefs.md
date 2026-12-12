@@ -142,6 +142,19 @@ The existing page includes grouped compatible products and recorded components s
 ### Guardrails
 Do not merge distinct LPT variants or treat historical product counts as current. Do not expand fitment beyond the current evidence.
 
+## Product-reference checks informing the landing-page queue
+
+The mapped PDP destinations have been checked against the current generated product HTML:
+- Fleetguard FF5551: Product JSON-LD `mpn=FF5551`, SKU SVKS000689, title and meta description match the search reference.
+- WABCO DDU repair kit: product identity WABCO 300003086; Product JSON-LD `mpn=885444202516`, SKU SVKS001020. Keep the manufacturer number and reference distinct in copy.
+- Tata Genuine Parts DEF 20L: MPN 886399000003; catalogue record labels fitment Universal.
+- Tata Genuine Parts Water Pump 2518 E3 Mod. High Flow: MPN 886720000004; source description identifies the Tata 2518 E-III application. Do not generalize to unrelated 2518 variants.
+- Fenner 4PK-986SPV V Belt: Product JSON-LD MPN 4PK-986SPV; recorded applications are Mahindra Bolero PIK UP and Mahindra Bolero Maxx PIK UP. Avoid a broad all-Bolero fitment claim.
+- Fleetguard LF0902800 (LF9028): product title/H1 shows LF0902800 (LF9028), while Product JSON-LD `mpn` is 252718130145 and product description says it is cross-referenced to Tata Genuine Parts 252718130145. The source evidence for whether this field is the primary MPN or a cross-reference still needs reconciliation; keep the query mapping provisional.
+- Tata 278618999994 oil filter element: exact Product JSON-LD MPN 278618999994. Product description records Tata Ace and Tata Magic applications.
+
+These checks confirm product identity/metadata in the generated page; they do not independently prove all vehicle fitments. Fitment still depends on the source catalogues and controlled product record.
+
 ## 7. Tata Ace vehicle page
 
 **URL:** /en/vehicles/tata-ace
