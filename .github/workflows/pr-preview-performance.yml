@@ -18,6 +18,7 @@ on:
       - "scripts/regression/**"
 
 permissions:
+  actions: read
   contents: read
   checks: read
   pull-requests: read
@@ -89,187 +90,78 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 1
 
-      - name: Wait for generated LCP assets on the PR branch
-        env:
-          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+      - name: Wait for the validated generated catalogue candidate
+        id: candidate
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const expectedSha = pr.head.sha;
+            const expectedArtifact = `catalogue-candidate-${expectedSha}`;
+            const deadline = Date.now() + 100 * 60 * 1000;
+
+            while (Date.now() < deadline) {
+              const { data } = await github.rest.actions.listWorkflowRuns({
+                owner,
+                repo,
+                workflow_id: "catalogue-pr-release-gate.yml",
+                branch: pr.head.ref,
+                event: "pull_request",
+                per_page: 100
+              });
+              const run = data.workflow_runs.find(item => item.head_sha === expectedSha);
+
+              if (run && run.status === "completed" && run.conclusion !== "success") {
+                core.setFailed(`Catalogue release gate for ${expectedSha.slice(0, 7)} completed with ${run.conclusion}.`);
+                return;
+              }
+
+              if (run && run.status === "completed" && run.conclusion === "success") {
+                const { data: artifactData } = await github.rest.actions.listWorkflowRunArtifacts({
+                  owner,
+                  repo,
+                  run_id: run.id,
+                  per_page: 100
+                });
+                const artifact = artifactData.artifacts.find(item =>
+                  item.name === expectedArtifact && !item.expired
+                );
+                if (artifact) {
+                  core.setOutput("run_id", String(run.id));
+                  core.setOutput("artifact_name", artifact.name);
+                  core.info(`Found candidate artifact for exact PR commit ${expectedSha} in run ${run.id}.`);
+                  return;
+                }
+              }
+
+              core.info(`Waiting for the catalogue candidate artifact for ${expectedSha.slice(0, 7)}.`);
+              await new Promise(resolve => setTimeout(resolve, 15000));
+            }
+
+            core.setFailed(`No validated catalogue candidate artifact was produced for PR commit ${expectedSha.slice(0, 7)} within 100 minutes.`);
+
+      - name: Download generated catalogue candidate
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.candidate.outputs.artifact_name }}
+          path: /tmp/catalogue-candidate
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ steps.candidate.outputs.run_id }}
+
+      - name: Apply generated catalogue candidate locally
         shell: bash
         run: |
           set -euo pipefail
-
-          # The catalogue release gate builds responsive assets and publishes them
-          # from the real PR head. Wait for that output before measuring either the
-          # local candidate or the Cloudflare branch preview.
-          # Catalogue candidate generation is a full-site build and can exceed 20 minutes.
-          # Leave time for Lighthouse itself after that publisher finishes.
-          for attempt in $(seq 1 540); do
-            git fetch --no-tags --depth=1 origin "+refs/heads/${PR_HEAD_REF}:refs/remotes/origin/${PR_HEAD_REF}"
-            candidate_sha="$(git rev-parse "refs/remotes/origin/${PR_HEAD_REF}")"
-            export CANDIDATE_SHA="${candidate_sha}"
-
-            if python3 - <<'PY'
-          import hashlib
-          import json
-          import os
-          import re
-          import subprocess
-          import sys
-
-          sha = os.environ["CANDIDATE_SHA"]
-
-          def show(path: str) -> bytes:
-              return subprocess.check_output(["git", "show", f"{sha}:{path}"])
-
-          try:
-              hero_avif = show("assets/images/hero/index-hero-mobile-crop.avif")
-              hero_webp = show("assets/images/hero/index-hero-mobile-crop.webp")
-              supabase_loader = show("assets/js/supabase-loader.js")
-              cart_runtime = show("assets/js/cart/cart.js")
-              browse_payload = show("assets/data/catalogue-browse.json")
-              master_payload = show("assets/data/catalogue-index.json")
-          except subprocess.CalledProcessError:
-              sys.exit(1)
-
-          # The listing now uses a generated compact projection. Do not run
-          # a performance comparison against the temporary full-master fallback.
-          try:
-              browse_records = json.loads(browse_payload)
-          except (UnicodeDecodeError, json.JSONDecodeError):
-              sys.exit(1)
-          if (
-              not isinstance(browse_records, list)
-              or not browse_records
-              or len(browse_payload) >= len(master_payload)
-          ):
-              sys.exit(1)
-
-          # The performance run serves checked-in runtimes directly. Do not
-          # proceed with an old minified loader just because the hero images
-          # already exist from an earlier PR.
-          try:
-              supabase_loader_text = supabase_loader.decode("utf-8")
-          except UnicodeDecodeError:
-              sys.exit(1)
-          if "fetchPublicTable" not in supabase_loader_text:
-              sys.exit(1)
-
-          loader_hash = hashlib.sha256(supabase_loader).hexdigest()[:12]
-          if (
-              b"begin_checkout" not in cart_runtime
-              or b"souviks:ga4-purchase-context:" not in cart_runtime
-          ):
-              sys.exit(1)
-          cart_hash = hashlib.sha256(cart_runtime).hexdigest()[:12]
-          for language in ("en", "hi", "bn"):
-              path = f"{language}/products/10-x-15-nut.html"
-              try:
-                  html = show(path).decode("utf-8")
-              except (subprocess.CalledProcessError, UnicodeDecodeError):
-                  sys.exit(1)
-              if f"supabase-loader.js?v={loader_hash}" not in html:
-                  sys.exit(1)
-              if f"cart/cart.js?v={cart_hash}" not in html:
-                  sys.exit(1)
-
-          if max(len(hero_avif), len(hero_webp)) > 80_000:
-              sys.exit(1)
-
-          avif_hash = hashlib.sha256(hero_avif).hexdigest()[:12]
-          webp_hash = hashlib.sha256(hero_webp).hexdigest()[:12]
-          for path in ("index.html", "en/index.html", "hi/index.html", "bn/index.html"):
-              try:
-                  html = show(path).decode("utf-8")
-              except (subprocess.CalledProcessError, UnicodeDecodeError):
-                  sys.exit(1)
-              if f"index-hero-mobile-crop.avif?v={avif_hash}" not in html:
-                  sys.exit(1)
-              if f"index-hero-mobile-crop.webp?v={webp_hash}" not in html:
-                  sys.exit(1)
-              tags = re.findall(r"<link[^>]*>", html, flags=re.I)
-              preload = [
-                  tag for tag in tags
-                  if 'rel="preload"' in tag
-                  and 'as="image"' in tag
-                  and "index-hero-mobile-crop.avif" in tag
-                  and 'type="image/avif"' in tag
-                  and 'media="(max-width: 768px)"' in tag
-              ]
-              if len(preload) != 1:
-                  sys.exit(1)
-
-          # The root URL is generated from /en/. Wait for its HTML sync too;
-          # hero assets alone can be current while root product-card markup is stale.
-          try:
-              root_html = show("index.html").decode("utf-8")
-          except (subprocess.CalledProcessError, UnicodeDecodeError):
-              sys.exit(1)
-
-          track_open = re.search(
-              r'''<div\b(?=[^>]*\bclass=["'][^"']*\bhome-product-track\b[^"']*["'])[^>]*>''',
-              root_html,
-              flags=re.I,
-          )
-          if not track_open:
-              sys.exit(1)
-
-          tail = root_html[track_open.end():]
-          depth = 1
-          track_end = None
-          for div_match in re.finditer(r'''</?div\b[^>]*>''', tail, flags=re.I):
-              token = div_match.group(0)
-              if token.startswith("</"):
-                  depth -= 1
-                  if depth == 0:
-                      track_end = div_match.start()
-                      break
-              elif not token.rstrip().endswith("/>"):
-                  depth += 1
-          if track_end is None:
-              sys.exit(1)
-
-          product_image_tags = re.findall(
-              r'''<img\b(?=[^>]*\bclass=["'][^"']*\bproduct-image-file\b[^"']*["'])[^>]*>''',
-              tail[:track_end],
-              flags=re.I | re.S,
-          )
-          if not product_image_tags:
-              sys.exit(1)
-
-          for tag in product_image_tags:
-              loading = re.search(r'''\bloading=["']([^"']+)["']''', tag, flags=re.I)
-              priority = re.search(r'''\bfetchpriority=["']([^"']+)["']''', tag, flags=re.I)
-              if not loading or loading.group(1).lower() != "lazy":
-                  sys.exit(1)
-              if priority and priority.group(1).lower() == "high":
-                  sys.exit(1)
-
-          for language in ("en", "hi", "bn"):
-              path = f"{language}/products.html"
-              try:
-                  html = show(path).decode("utf-8")
-              except (subprocess.CalledProcessError, UnicodeDecodeError):
-                  sys.exit(1)
-              tags = re.findall(r"<link[^>]*>", html, flags=re.I)
-              preload = [
-                  tag for tag in tags
-                  if 'rel="preload"' in tag
-                  and 'as="image"' in tag
-                  and "product-hero-mobile" in tag
-              ]
-              if len(preload) != 1 or "product-hero-mobile-crop.avif" not in preload[0]:
-                  sys.exit(1)
-          PY
-            then
-              git checkout --detach "${candidate_sha}"
-              echo "Testing generated PR head ${candidate_sha} with current responsive LCP assets, Supabase public-review runtime and GA4 cart runtime."
-              exit 0
-            fi
-
-            echo "Generated LCP assets, synchronized root homepage, compact browse data or compiled Supabase/GA4 cart runtimes are not committed yet (attempt ${attempt}/540); waiting for the catalogue release gate."
-            sleep 10
-          done
-
-          echo "The PR branch did not receive the validated responsive LCP assets within ninety minutes."
-          exit 1
+          patch_file="/tmp/catalogue-candidate/catalogue-candidate.patch"
+          test -f "${patch_file}"
+          if [ -s "${patch_file}" ]; then
+            git apply --binary "${patch_file}"
+            echo "Applied validated generated catalogue output to the local PR performance workspace."
+          else
+            echo "No generated file delta was needed; testing the checked-out PR tree unchanged."
+          fi
 
       - name: Set up Node for browser-level LCP diagnostics
         uses: actions/setup-node@v4
