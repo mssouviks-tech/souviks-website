@@ -36,6 +36,7 @@ on:
       - "scripts/catalogue/enrich_entities.py"
       - "scripts/catalogue/generate_missing_brand_pages.py"
       - "scripts/catalogue/sync_entity_sitemaps.py"
+      - "scripts/catalogue/sync_hreflang.py"
       - "scripts/audit/critical_build.py"
       - "scripts/audit/test_catalogue_browse_index.py"
       - "scripts/audit/performance_guard.py"
@@ -67,6 +68,7 @@ on:
       - "scripts/audit/test_product_checkout_actions.py"
       - "scripts/audit/test_navigation_dropdowns.py"
       - "scripts/audit/test_seo_contract.py"
+      - "scripts/audit/test_hreflang_sync.py"
       - "scripts/audit/test_catalogue_dimension_specifications.py"
       - "scripts/audit/test_entity_titles.py"
       - "scripts/audit/build_hsn_verification_worklist.py"
@@ -148,6 +150,7 @@ jobs:
               "scripts/catalogue/sync_entity_directories.py",
               "scripts/catalogue/sync_pdp_recommendation_cards.py",
               "scripts/catalogue/sync_entity_sitemaps.py",
+              "scripts/catalogue/sync_hreflang.py",
               "scripts/catalogue/validate.py",
               "scripts/catalogue/navigation.py",
               "scripts/catalogue/sync_navigation.py",
@@ -176,6 +179,7 @@ jobs:
               "scripts/audit/test_seo_contract.py",
               "scripts/audit/test_product_breadcrumb_home.py",
               "scripts/audit/test_entity_titles.py",
+              "scripts/audit/test_hreflang_sync.py",
               "scripts/audit/build_hsn_verification_worklist.py",
               "scripts/audit/test_hsn_verification_worklist.py",
               "scripts/audit/test_application_public_display.py",
@@ -207,6 +211,7 @@ jobs:
             python3 scripts/audit/test_product_seo.py
             python3 scripts/audit/test_product_title.py
             python3 scripts/audit/test_seo_contract.py
+            python3 scripts/audit/test_hreflang_sync.py
             python3 scripts/audit/test_product_breadcrumb_home.py
             python3 scripts/audit/test_entity_titles.py
             python3 scripts/audit/test_hsn_verification_worklist.py
@@ -260,6 +265,7 @@ jobs:
             python3 scripts/audit/prepare_mobile_listing_lcp.py
             python3 scripts/js/refresh_versions.py
             python3 scripts/catalogue/sync_root_homepage.py
+            python3 scripts/catalogue/sync_hreflang.py
             run_candidate_checks
           }
 
@@ -290,6 +296,7 @@ jobs:
             python3 scripts/audit/test_product_seo.py
             python3 scripts/audit/test_product_title.py
             python3 scripts/audit/test_seo_contract.py
+            python3 scripts/audit/test_hreflang_sync.py
             python3 scripts/audit/test_product_breadcrumb_home.py
             python3 scripts/audit/test_entity_titles.py
             python3 scripts/audit/test_hsn_verification_worklist.py
@@ -366,6 +373,7 @@ jobs:
             python3 scripts/audit/prepare_mobile_listing_lcp.py
             python3 scripts/js/refresh_versions.py
             python3 scripts/catalogue/sync_root_homepage.py
+            python3 scripts/catalogue/sync_hreflang.py
             run_candidate_checks
           done
 
