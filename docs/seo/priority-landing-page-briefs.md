@@ -1,0 +1,175 @@
+# Priority Landing-Page Optimisation Briefs — 12 December 2026
+
+**Source:** Six-month Search Console workbook, 13 June–10 December 2026; repository catalogue/entity records on the draft branch; Consolidated SEO Growth Strategy 2027.  
+**Status:** Evidence-based briefs for implementation. The Query and Pages exports are separate and capped, so query-to-URL associations beyond exact reference matches remain provisional.
+
+## Performance baseline
+
+| Page | Clicks | Impressions | CTR | Avg. position |
+|---|---:|---:|---:|---:|
+| Filters | 5 | 1,138 | 0.44% | 7.76 |
+| Tata Genuine Parts | 15 | 1,002 | 1.50% | 28.18 |
+| TVS Girling | 9 | 739 | 1.22% | 7.07 |
+| Tata Signa | 5 | 549 | 0.91% | 7.16 |
+| Tata LPT | 5 | 389 | 1.29% | 7.58 |
+| Tata Ace | 5 | 388 | 1.29% | 22.25 |
+| Suspension & Steering | 1 | 381 | 0.26% | 15.86 |
+| **Combined** | **45** | **4,586** | **0.98%** | — |
+
+The seven pages received 4,586 impressions and 45 clicks (0.98% combined CTR). Average positions differ materially, so do not apply one generic CTR/title solution to all pages.
+
+---
+
+## 1. Filters category
+
+**URL:** /en/categories/filters  
+**Performance:** 1,138 impressions · 5 clicks · 0.44% CTR · avg. position 7.76  
+**Catalogue:** 113 active products; 11 subcategories; 8 recorded brands.
+
+Verified subcategories include Air Filter, Coolant Filter, Filter Element, Filter Head, Filter Housing, Filter Repair Kit, Fuel Filter, Fuel Water Separator, Hydraulic Filter, Lube Filter and Oil Filter.
+
+Recorded brands include Bosch, Delphi-TVS, Fleetguard, Leyparts, Mahle, Tata Autocomp, Tata Genuine Parts and Valueparts.
+
+**Approved title in PR:** Commercial Vehicle Filters in India | Souviks  
+**Existing H1:** Filters
+
+### Recommended page treatment
+- Retain the existing category URL and catalogue-generated product galleries.
+- Use a more specific H1 such as “Commercial Vehicle Filters” only if the five-category H1 update is approved in the final content review.
+- Make the first paragraph explain the principal filter types represented in the actual catalogue, and direct the buyer to filter subcategories.
+- Put a short part-identification prompt near the top: use the existing filter/manufacturer reference, engine model and vehicle variant; confirm the exact application before ordering.
+- Expose actual brand and subcategory navigation as crawlable links, not only JavaScript filter controls.
+- Prioritise Fleetguard and exact filter references only where the product record has verified MPN/alternate-reference data.
+
+### Guardrails
+Do not state that all filters fit a named vehicle family. Do not publish universal micron, efficiency or replacement-interval claims. Those require exact manufacturer/engine documentation.
+
+## 2. Suspension & Steering category
+
+**URL:** /en/categories/suspension-steering  
+**Performance:** 381 impressions · 1 click · 0.26% CTR · avg. position 15.86  
+**Catalogue:** 571 active products; 26 subcategories; 20 recorded brands.
+
+Verified subcategories include Leaf Spring, Spring Pin, Tie Rod End, King Pin Kit, Drag Link, Steering Cross, Suspension Bush, U Bolt, Shackle Plate, Spring Hanger, Cross Joint, Axle Shaft and differential-related components.
+
+Recorded brands include Alok, BIR, Everest, GS, Harish, JAI, JMP, KFL, Leyparts, Manu, Nirmal, Rane, RKI, Sargun, Spicer, Tata Genuine Parts, Texspin, Toyo, TVS Girling and Valueparts.
+
+**Approved title in PR:** Truck Suspension & Steering Parts | Souviks  
+**Existing H1:** Suspension & Steering
+
+### Recommended page treatment
+- Retain the category URL and existing grouped product cards.
+- Explain that the catalogue spans steering linkage, spring/suspension hardware and axle/differential-related parts; keep each group distinct.
+- Make high-value groups easier to reach: Leaf Spring, Spring Pin, Tie Rod End, King Pin Kit, Drag Link and U Bolt.
+- Add a short identification checklist: exact vehicle/variant, axle position, LH/RH orientation, reference, mounting and manufacturer-specified dimensions.
+- Link to Alok, JAI, KFL, Spicer and other recorded brands where the product records genuinely belong to them.
+- Link to vehicle pages only where the exact product-to-vehicle relationship is recorded.
+
+### Guardrails
+Steering and suspension components are safety-critical. Do not publish adjustment, torque, inspection thresholds or vehicle fitment claims without exact source evidence and a qualified reviewer.
+
+## 3. TVS Girling brand page
+
+**URL:** /en/brands/tvs-girling  
+**Performance:** 739 impressions · 9 clicks · 1.22% CTR · avg. position 7.07  
+**Catalogue:** 129 active products. Current generated description groups the range across Fasteners & Hardware, Air System, Clutch Parts, Brakes, Lubricants and more.
+
+The current page already includes category grouping and sample products, and the repository title is descriptive: TVS Girling Commercial Vehicle Parts | Souviks.
+
+### Recommended page treatment
+- Keep the existing title pattern; no title rewrite is required purely for consistency.
+- Improve first-screen brand context by exposing the actual recorded category groups and a direct route to each group's product set.
+- Prioritise Brake, Air System and Clutch Parts only as category groups if the corresponding product count supports their inclusion.
+- Show manufacturer part/reference identity on internal product detail pages and ensure cards lead to the correct product record.
+- Review the visible 84-impression “kit pad assy TVS” query candidate against the two distinct Kit Pad Assy product pages before deciding which card or brand/category link should be promoted.
+
+### Guardrails
+Do not claim authorised dealership, OEM endorsement, official service-part status or a manufacturer relationship beyond evidence the business holds. The current brand label is not itself proof of authorisation.
+
+## 4. Tata Genuine Parts brand page
+
+**URL:** /en/brands/tata-genuine-parts  
+**Performance:** 1,002 impressions · 15 clicks · 1.50% CTR · avg. position 28.18  
+**Catalogue:** 101 active products across 11 categories.
+
+Recorded category coverage includes Bearings, Brakes, Clutch Parts, Cooling System, Electricals, Engine Components, Fasteners & Hardware, Filters, Lubricants, Rubber Parts and Suspension & Steering. Recorded vehicle labels include Tata Ace, Tata Magic, Tata LPT, Tata Super Ace and additional applications.
+
+The page currently has product examples, category context and brand product groups.
+
+### Recommended page treatment
+- Diagnose query mix and Google-selected canonical/index coverage before assuming that metadata alone explains the weak average position.
+- Ensure the first screen communicates what the Souviks catalogue actually contains: 101 listed products across the recorded categories.
+- Use a compact set of category entry points and selected product cards with exact product identities.
+- Prioritise queries that resolve to specific product pages (for example, DEF 20L, water pump, timing belt or filter references) rather than expecting a brand page to rank for every product-specific query.
+- Keep product detail snippets and Product JSON-LD aligned with the actual product record, price and availability.
+
+### Guardrails
+Use “Tata Genuine Parts” as the catalogue brand identity only where the source record supports it. Do not add “authorised”, “official stockist”, “genuine from manufacturer” or equivalent claims without current documentary approval.
+
+## 5. Tata Signa vehicle page
+
+**URL:** /en/vehicles/tata-signa  
+**Performance:** 549 impressions · 5 clicks · 0.91% CTR · avg. position 7.16  
+**Catalogue:** 96 active products across recorded categories including Air System, Bearings, Brakes, Clutch Parts, Cooling System, Electricals, Engine Components, Fasteners & Hardware, Filters and Suspension & Steering.
+
+The current generated page already groups compatible products by category and shows a catalogue count.
+
+### Recommended page treatment
+- Keep the exact model name prominent.
+- Put the supported component groups ahead of generic prose.
+- Add a brief note asking buyers to confirm the exact Signa variant, year, engine and axle/position before selecting a part.
+- Ensure product cards and group headings use crawlable links to the matching product and category routes.
+- Prioritise query groups that identify a system/component, and use product detail pages for exact part-number intent.
+
+### Guardrails
+Do not treat “Tata Signa” as one identical fitment set across every year, engine, chassis and axle.
+
+## 6. Tata LPT vehicle page
+
+**URL:** /en/vehicles/tata-lpt  
+**Performance:** 389 impressions · 5 clicks · 1.29% CTR · avg. position 7.58  
+**Catalogue:** 262 active products across 11 recorded categories.
+
+The existing page includes grouped compatible products and recorded components such as Spring Pin, Cross Joint, U Bolt, Flange and Leaf Spring. The Search Console history and older page snapshots can show different product counts; use the current candidate catalogue count and preserve dated historical baselines separately.
+
+### Recommended page treatment
+- Retain the 262-product count only if the final release candidate generates the same count from the active catalogue.
+- Make the common component groups accessible above the long catalogue.
+- Use the page to route into Filters, Brakes, Bearings, Clutch Parts, Air System and Suspension & Steering when the group has actual records.
+- Ask buyers to supply exact LPT series/model, year, engine and axle/position where relevant.
+- Review high-impression component queries separately from broad Tata LPT searches.
+
+### Guardrails
+Do not merge distinct LPT variants or treat historical product counts as current. Do not expand fitment beyond the current evidence.
+
+## 7. Tata Ace vehicle page
+
+**URL:** /en/vehicles/tata-ace  
+**Performance:** 388 impressions · 5 clicks · 1.29% CTR · avg. position 22.25  
+**Catalogue:** 74 active products across 10 recorded categories.
+
+The current page lists groups including Bearings, Brakes, Clutch Parts, Cooling System, Electricals, Engine Components, Fasteners & Hardware, Filters, Rubber Parts and Suspension & Steering.
+
+### Recommended page treatment
+- Improve visibility of the actual Ace categories and the products supported for those variants.
+- Make product-level applications explicit and distinguish Tata Ace, Ace Mega, Ace HT, Ace Gold and other variants only where the catalogue evidence permits.
+- Use exact reference/product pages for searches involving specific part numbers.
+- Ensure the title/H1 and first-screen context do not imply every product fits every Tata Ace variant.
+
+### Guardrails
+Do not generalise “Tata Ace” fitment to all generations, engines or submodels. Where the product mapping lacks variant-level evidence, require confirmation before ordering.
+
+---
+
+## Shared QA before a page change is considered complete
+
+- [ ] Compare page-filtered query exports and device segments for the exact URL.
+- [ ] Review the title, H1 and description together, not title in isolation.
+- [ ] Validate the first-screen content and real product/card links in the generated preview.
+- [ ] Confirm active counts match the candidate catalogue.
+- [ ] Verify every visible fitment and brand relationship from product records/manufacturer sources.
+- [ ] Inspect canonical, robots, hreflang and JSON-LD without modifying them unnecessarily.
+- [ ] Check performance and mobile usability.
+- [ ] Record the post-release Search Console baseline and compare an equivalent window after deployment.
+
+The category and brand/vehicle pages are already generator-driven. Any copy or page-layout work must be made in the canonical generator/data source and tested against the generated page, never by hand-editing generated HTML.
