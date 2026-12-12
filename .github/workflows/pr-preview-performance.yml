@@ -488,6 +488,8 @@ jobs:
             scripts/catalogue/product_title.py \
             scripts/audit/test_entity_titles.py \
             scripts/audit/test_entity_group_navigation.py \
+            scripts/catalogue/sync_hreflang.py \
+            scripts/audit/test_hreflang_sync.py \
             scripts/audit/test_local_business_schema.py \
             scripts/audit/test_product_seo.py \
             scripts/audit/test_product_title.py
@@ -497,6 +499,9 @@ jobs:
 
       - name: Validate entity product-group navigation
         run: python scripts/audit/test_entity_group_navigation.py
+
+      - name: Validate India-targeted hreflang synchronization
+        run: python scripts/audit/test_hreflang_sync.py
 
       - name: Validate public contact and LocalBusiness NAP
         run: python scripts/audit/test_local_business_schema.py
