@@ -224,6 +224,7 @@ jobs:
           node scripts/regression/gst-rate-candidate-contract.cjs
           node scripts/regression/leykart-catalogue-import-contract.cjs
           node scripts/regression/entity-directory-sync-contract.cjs
+          node scripts/regression/part-identification-contract.cjs
           node scripts/regression/hsn-stock-reference-crosswalk.cjs
           node scripts/regression/gst-invoice-generator-contract.cjs
           node scripts/regression/minified-source-contract.cjs
