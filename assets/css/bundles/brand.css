@@ -301,6 +301,67 @@
 
 
 /* ==========================================================
+   ENTITY QUICK NAVIGATION
+   Links to real catalogue groups rendered below the entity summary.
+========================================================== */
+.entity-quick-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 18px;
+}
+.entity-quick-nav__label {
+    margin-right: 4px;
+    color: var(--text-secondary);
+    font-size: .8rem;
+    font-weight: 700;
+}
+.entity-quick-nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--text-primary);
+    font-size: .82rem;
+    line-height: 1.2;
+    text-decoration: none;
+}
+.entity-quick-nav__link:hover,
+.entity-quick-nav__link:focus-visible {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+.entity-quick-nav__link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+.entity-quick-nav__count {
+    color: var(--text-secondary);
+    font-size: .72rem;
+    font-variant-numeric: tabular-nums;
+}
+.entity-product-gallery {
+    scroll-margin-top: 112px;
+}
+@media (max-width: 600px) {
+    .entity-quick-nav {
+        gap: 7px;
+        margin-bottom: 14px;
+    }
+    .entity-quick-nav__link {
+        min-height: 32px;
+        padding: 6px 9px;
+        font-size: .78rem;
+    }
+}
+
+
+/* ==========================================================
    ENTITY PRODUCT GALLERIES
 ========================================================== */
 .entity-product-galleries {
