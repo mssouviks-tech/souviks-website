@@ -61,6 +61,16 @@ The connected Search Console reporting permission was not available during the i
 - The 60 keyword targets are mapped in docs/seo/2027-keyword-to-url-map.md; proposed knowledge routes remain unapproved until the content and URL assignment is reviewed.
 - Existing homepage Organization/LocalBusiness markup is present in index.html. Name, address, contacts, hours, service area and profile consistency still require business-owner/Google Business Profile verification before local citation expansion.
 
+## Additional implementation staged — 12 December 2026
+
+- [x] Improve entity page discovery: quick navigation above category/brand/vehicle product galleries now links to the largest real catalogue groups and shows current group counts.
+- [x] Correct category and brand page content order: actual product galleries come before supporting context cards and FAQs; vehicle pages retain product-first ordering and gain the same quick navigation.
+- [x] Add localized, bounded and idempotent navigation regression tests.
+- [x] Align staged hreflang codes with the PDF's India-targeted `en-IN`, `bn-IN`, `hi-IN` values while preserving existing URLs and `x-default`. The shared synchronizer is wired into both candidate build and publication workflow paths; final generated candidate reciprocity check remains pending.
+- [x] Draft validation passed on commit `91bb2c953190aacfb53f5836bc6711c9f9bf6473`: category title tests, entity navigation tests, hreflang synchronizer tests, LocalBusiness NAP, product SEO snippets, product title truncation, part identification, analytics privacy, lead attribution, contact intent, ecommerce analytics, whitespace check.
+- [x] Final Regression Matrix passed on the same candidate; Business/Accessibility contract passed on the immediately preceding validation candidate.
+- [ ] Full Catalogue PR Release Gate and Lighthouse A/B remain deliberately deferred while PR #291 is Draft.
+
 ## Existing foundations to preserve and verify
 
 | Area | Existing implementation found | Remaining verification |
