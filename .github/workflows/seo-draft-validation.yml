@@ -7,7 +7,9 @@ on:
       - "assets/data/categories.json"
       - "scripts/catalogue/enrich_entities.py"
       - "scripts/audit/test_entity_titles.py"
-      - "scripts/audit/test_product_seo.py"
+            scripts/audit/test_product_seo.py \
+            scripts/catalogue/product_title.py \
+            scripts/audit/test_product_title.py
       - "scripts/audit/test_product_title.py"
       - "scripts/catalogue/product_title.py"
       - "assets/js/products/products-page.js"
