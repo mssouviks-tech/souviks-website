@@ -304,6 +304,10 @@
    ENTITY QUICK NAVIGATION
    Links to real catalogue groups rendered below the entity summary.
 ========================================================== */
+.entity-quick-nav-wrap {
+    padding-top: 0;
+    padding-bottom: 10px;
+}
 .entity-quick-nav {
     display: flex;
     align-items: center;
