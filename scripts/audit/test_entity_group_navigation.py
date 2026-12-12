@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -13,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 from enrich_entities import (  # noqa: E402
     ENTITY_GROUP_NAV_LIMIT,
     entity_group_navigation,
+    entity_product_galleries,
     insert_entity_page_content,
 )
 
@@ -68,6 +70,35 @@ class EntityGroupNavigationTests(unittest.TestCase):
         self.assertIn('href="#brand-wabco-brakes"', brand)
         self.assertIn('href="#vehicle-tata-signa-air-system"', vehicle)
         self.assertIn('href="#vehicle-tata-signa-brakes"', vehicle)
+
+    def test_quick_navigation_targets_match_actual_generated_gallery_ids(self) -> None:
+        product = {
+            "id": "SVKS-TEST-001",
+            "slug": "test-filter-product",
+            "product_name": "Test Fuel Filter",
+            "name": "Test Fuel Filter",
+            "brand_name": "Fleetguard",
+            "brand_id": "fleetguard",
+            "part_number": "FF-TEST-001",
+            "category_id": "filters",
+            "category_name": "Filters",
+            "subcategory_id": "fuel-filter",
+            "subcategory_name": "Fuel Filter",
+            "selling_price": None,
+        }
+        for kind, item, expected_id in (
+            ("category", {"id": "filters", "name": "Filters"}, "category-filters-fuel-filter"),
+            ("brand", {"id": "fleetguard", "name": "Fleetguard"}, "brand-fleetguard-filters"),
+            ("vehicle", {"id": "tata-signa", "model": "Tata Signa"}, "vehicle-tata-signa-filters"),
+        ):
+            with self.subTest(kind=kind):
+                navigation = entity_group_navigation(kind, item, [product], "en")
+                galleries = entity_product_galleries(kind, item, [product], "en")
+                nav_targets = re.findall(r'href="#([^"]+)"', navigation)
+                gallery_targets = re.findall(r'<section class="entity-product-gallery" id="([^"]+)"', galleries)
+                self.assertEqual(nav_targets, [expected_id])
+                self.assertEqual(gallery_targets, [expected_id])
+                self.assertEqual(nav_targets, gallery_targets)
 
     def test_navigation_is_bounded_deterministic_and_localized(self) -> None:
         products = [
