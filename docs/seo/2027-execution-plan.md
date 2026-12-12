@@ -89,7 +89,7 @@ The connected Search Console reporting permission was not available during the i
 - [x] Align the visible contact-page address in English, Hindi and Bengali with the existing homepage LocalBusiness structured data; add a regression contract for address, phones, email, hours and map presence.
 - [ ] Confirm the same NAP, map pin and hours against the current Google Business Profile and legal business records. No GBP edits were made.
 
-- [x] Stage the five approved category title directions for Filters, Brakes, Bearings, Clutch Parts and Suspension & Steering through the entity generator in draft PR #291. Pending generated-page preview and production verification.
+- [x] Stage the five approved English title and H1 directions for Filters, Brakes, Bearings, Clutch Parts and Suspension & Steering through the entity generator in draft PR #291. Hindi/Bengali headings and titles remain unchanged; pending generated-page preview and production verification.
 - [ ] Review TVS Girling and Tata Genuine Parts pages against their actual query and product coverage.
 - [ ] Review Tata Signa, Tata LPT and Tata Ace pages for verified component groups, accurate fitment and useful first-screen content.
 - [ ] Audit high-impression products (exact references, Texspin grease, WABCO DDU and other product targets) for title/snippet, product data, image, price/availability and Product schema parity.
