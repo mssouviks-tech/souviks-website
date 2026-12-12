@@ -3,14 +3,20 @@
 
 from __future__ import annotations
 
-import sys
+import importlib.util
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts" / "regression"))
+GATE_PATH = ROOT / "scripts" / "regression" / "production-browser-lcp-gate.py"
+SPEC = importlib.util.spec_from_file_location("production_browser_lcp_gate", GATE_PATH)
+if SPEC is None or SPEC.loader is None:
+    raise RuntimeError(f"Could not load production LCP gate from {GATE_PATH}")
+GATE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(GATE)
 
-from production_browser_lcp_gate import classify, expected_lcp_element  # noqa: E402
+classify = GATE.classify
+expected_lcp_element = GATE.expected_lcp_element
 
 
 class ProductionBrowserLCPRouteTests(unittest.TestCase):
