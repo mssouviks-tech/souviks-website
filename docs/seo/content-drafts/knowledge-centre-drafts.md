@@ -1,7 +1,7 @@
 # Knowledge Centre — Technical Content Drafts for Review
 
-**Programme:** Souviks SEO Growth Strategy 2027  
-**Status:** Internal editorial drafts only — not approved for public publication  
+**Programme:** Souviks SEO Growth Strategy 2027
+**Status:** Internal editorial drafts only — not approved for public publication
 **Required before publication:** Named technical reviewer, source verification against the relevant vehicle/manufacturer documentation, final keyword-to-URL approval, internal-link review, analytics QA and public part-number disclosure review.
 
 These drafts are deliberately written as buyer/technician education. They do not provide repair procedures, universal service intervals, pressure settings, torque values, fitment substitutions or safety-critical maintenance instructions. Those must come from the exact vehicle and component manufacturer documentation.
@@ -10,10 +10,10 @@ These drafts are deliberately written as buyer/technician education. They do not
 
 ## Draft 1 — Commercial Vehicle Air-Brake Systems: Components and Part Identification
 
-**Proposed title:** Commercial Vehicle Air-Brake Systems: A Guide to Key Components  
-**Proposed URL:** `/en/knowledge/air-brake-systems`  
-**Primary intent:** Understand component roles and identify the correct replacement part.  
-**Relevant existing destinations:** [Air System category](/en/categories/air-system), [WABCO brand](/en/brands/wabco), [TVS Girling brand](/en/brands/tvs-girling).  
+**Proposed title:** Commercial Vehicle Air-Brake Systems: A Guide to Key Components
+**Proposed URL:** `/en/knowledge/air-brake-systems`
+**Primary intent:** Understand component roles and identify the correct replacement part.
+**Relevant existing destinations:** [Air System category](/en/categories/air-system), [WABCO brand](/en/brands/wabco), [TVS Girling brand](/en/brands/tvs-girling).
 **Review status:** Technical reviewer not yet named.
 
 ### Working draft
@@ -63,10 +63,10 @@ Link to the Air System category and WABCO/TVS Girling brand pages where the prod
 
 ## Draft 2 — Truck and Bus Filters: Air, Fuel, Oil and Water Separation
 
-**Proposed title:** Truck and Bus Filters: How to Identify the Correct Replacement  
-**Proposed URL:** `/en/knowledge/filtration`  
-**Primary intent:** Understand filter types and identify a correct application/reference.  
-**Relevant existing destinations:** [Filters category](/en/categories/filters), [Fleetguard brand](/en/brands/fleetguard), [Tata Genuine Parts brand](/en/brands/tata-genuine-parts).  
+**Proposed title:** Truck and Bus Filters: How to Identify the Correct Replacement
+**Proposed URL:** `/en/knowledge/filtration`
+**Primary intent:** Understand filter types and identify a correct application/reference.
+**Relevant existing destinations:** [Filters category](/en/categories/filters), [Fleetguard brand](/en/brands/fleetguard), [Tata Genuine Parts brand](/en/brands/tata-genuine-parts).
 **Review status:** Technical reviewer not yet named.
 
 ### Working draft
@@ -119,10 +119,10 @@ Link to Filters and its relevant subcategories (Air Filter, Fuel Filter, Fuel Wa
 
 ## Draft 3 — Commercial Vehicle Clutch Systems: Components and Identification
 
-**Proposed title:** Commercial Vehicle Clutch Components: A Practical Identification Guide  
-**Proposed URL:** `/en/knowledge/clutch-systems`  
-**Primary intent:** Understand clutch component names and identify the correct product before requesting a replacement.  
-**Relevant existing destinations:** [Clutch Parts category](/en/categories/clutch-parts), relevant vehicle pages and verified clutch product pages.  
+**Proposed title:** Commercial Vehicle Clutch Components: A Practical Identification Guide
+**Proposed URL:** `/en/knowledge/clutch-systems`
+**Primary intent:** Understand clutch component names and identify the correct product before requesting a replacement.
+**Relevant existing destinations:** [Clutch Parts category](/en/categories/clutch-parts), relevant vehicle pages and verified clutch product pages.
 **Review status:** Technical reviewer not yet named.
 
 ### Working draft
@@ -185,10 +185,10 @@ Link to the Clutch Parts category, the exact vehicle page and only the product p
 
 ## Draft 4 — Commercial Vehicle Suspension and Steering: Components and Fitment
 
-**Proposed title:** Truck Suspension and Steering Components: Identification and Fitment  
-**Proposed URL:** `/en/knowledge/suspension-and-steering`  
-**Primary intent:** Understand common steering/suspension components and identify a correctly matched replacement.  
-**Relevant existing destinations:** [Suspension & Steering category](/en/categories/suspension-steering), verified vehicle pages and related brand pages.  
+**Proposed title:** Truck Suspension and Steering Components: Identification and Fitment
+**Proposed URL:** `/en/knowledge/suspension-and-steering`
+**Primary intent:** Understand common steering/suspension components and identify a correctly matched replacement.
+**Relevant existing destinations:** [Suspension & Steering category](/en/categories/suspension-steering), verified vehicle pages and related brand pages.
 **Review status:** Technical reviewer not yet named.
 
 ### Working draft
