@@ -48,13 +48,17 @@ jobs:
           python -m py_compile \
             scripts/catalogue/enrich_entities.py \
             scripts/audit/test_entity_titles.py \
-            scripts/audit/test_product_seo.py
+            scripts/audit/test_product_seo.py \\
+            scripts/audit/test_product_title.py
 
       - name: Validate approved category title generation
         run: python scripts/audit/test_entity_titles.py
 
       - name: Validate product snippet generation
         run: python scripts/audit/test_product_seo.py
+
+      - name: Validate product title truncation
+        run: python scripts/audit/test_product_title.py
 
       - name: Validate exact-reference part identification
         run: node scripts/regression/part-identification-contract.cjs
