@@ -495,6 +495,7 @@ jobs:
             scripts/audit/test_production_browser_lcp_gate.py \
             scripts/audit/test_product_seo.py \
             scripts/audit/test_product_title.py
+            scripts/audit/test_seo_product_slug_overrides.py
 
       - name: Validate approved category title generation
         run: python scripts/audit/test_entity_titles.py
@@ -519,6 +520,9 @@ jobs:
 
       - name: Validate product title truncation
         run: python scripts/audit/test_product_title.py
+
+      - name: Validate SVKS000142 washer slug and redirect source data
+        run: python scripts/audit/test_seo_product_slug_overrides.py
 
       - name: Validate exact-reference part identification
         run: node scripts/regression/part-identification-contract.cjs
