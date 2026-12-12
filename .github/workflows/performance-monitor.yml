@@ -80,6 +80,9 @@ jobs:
           "production=https://souviks-website.pages.dev/en/vehicles/tata-lpt"
           "production=https://souviks-website.pages.dev/en/vehicles/tata-ace"
 
+      - name: Validate production LCP route coverage
+        run: python3 scripts/audit/test_production_browser_lcp_gate.py
+
       - name: Enforce the production browser-observed LCP budget
         run: python3 scripts/regression/production-browser-lcp-gate.py
 
