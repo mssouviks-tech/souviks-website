@@ -54,6 +54,12 @@ These are historical baseline values, not live performance. The underlying Queri
 
 The connected Search Console reporting permission was not available during the initial audit. Do not represent historic exports as a live account connection.
 
+## Product-reference audit additions — 12 December 2026
+
+- [x] Checked mapped PDP identity/MPN against generated Product JSON-LD and visible title/description for FF5551, WABCO DDU, Tata DEF, Tata 2518 water pump, Fenner 4PK-986SPV, LF9028 and Tata 278618999994.
+- [x] Narrowed the Fenner 4PK-986SPV fitment wording to the recorded Bolero PIK UP and Bolero Maxx PIK UP applications.
+- [ ] Reconcile LF0902800/LF9028 versus Tata reference 252718130145 against the source catalogue before presenting 252718130145 as either the primary manufacturer part number or a cross-reference.
+
 ## Competitor and landing-page response registers
 
 - Competitor observations and the response backlog are recorded in docs/seo/competitor-response-register.md. The three competitors from the PDF remain a qualitative set; no market-share, backlink or ranking-cause claim is inferred.
