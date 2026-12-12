@@ -61,6 +61,13 @@ The connected Search Console reporting permission was not available during the i
 - The 60 keyword targets are mapped in docs/seo/2027-keyword-to-url-map.md; proposed knowledge routes remain unapproved until the content and URL assignment is reviewed.
 - Existing homepage Organization/LocalBusiness markup is present in index.html. Name, address, contacts, hours, service area and profile consistency still require business-owner/Google Business Profile verification before local citation expansion.
 
+## Live technical validation — 12 December 2026
+
+- [x] Fetched the published robots.txt in HTML mode. The wildcard is valid `User-agent: *`; a text-only extraction escape was not a served backslash. Cloudflare's content signals and named crawler restrictions are intact; no robots change is indicated.
+- [x] Fetched the sitemap index and all five child groups successfully: pages 39, products 6,204, brands 186, categories 39, vehicles 66 URLs. Product count here means sitemap URLs, not unique catalogue products.
+- [x] Rechecked the Bengali Filters and Tata Signa pages with a cache-bypassed production fetch. Their current product counts (113 and 96) match the repository; the earlier 80/106 extraction was stale.
+- [ ] Fresh Google Search Console URL Inspection and CWV field-data access remain unavailable. Do not use the historical workbook as current performance data.
+
 ## Additional implementation staged — 12 December 2026
 
 - [x] Improve entity page discovery: quick navigation above category/brand/vehicle product galleries now links to the largest real catalogue groups and shows current group counts.
