@@ -89,6 +89,12 @@ assert.ok(
   requestEmailSend >= 0 && requestSubmitEvent > requestEmailSend && requestLeadRecord > requestSubmitEvent,
   "Request a Part submit analytics must fire only after successful enquiry delivery"
 );
+const requestFormReset = requestPartBundle.indexOf("form.reset();");
+const nextRequestStartReset = requestPartBundle.indexOf("requestPartStarted = false;", requestFormReset);
+assert.ok(
+  requestFormReset >= 0 && nextRequestStartReset > requestFormReset,
+  "A successfully submitted and reset form must begin a new measurable journey on its next use"
+);
 for (const marker of ["payload.name", "payload.phone", "payload.email", "payload.partnumber", "payload.requirement"]) {
   const eventStart = requestPartBundle.indexOf('trackEvent?.("request_part_start"');
   const eventSubmit = requestPartBundle.indexOf('trackEvent?.("request_part_submit"');
