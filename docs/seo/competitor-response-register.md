@@ -68,7 +68,7 @@ The strategy notes that comparable Domain Rating/Authority, referring-domain cou
 
 - [ ] For the 60 target queries, record current India SERP page types, top ranking URLs, intent and observed snippets.
 - [ ] Record competitor page-level content, product taxonomy, internal paths and exact-reference handling for each comparable search intent.
-- [ ] Establish Souviks' current referring-domain baseline using Search Console Links and one third-party backlink index.
+- [x] Establish Souviks' referring-domain baseline and obtain the same third-party index snapshot for the three named competitors. The 13 December DataForSEO comparison is recorded below. Search Console Links remains unavailable as a separate first-party data source.
 - [ ] Collect the same third-party referring-domain and link-quality indicators for the three competitor domains, annotating tool and date.
 - [ ] Separate link relevance/editorial context from third-party authority scores.
 - [ ] Re-run the comparison quarterly and after major catalogue/content releases.
@@ -95,3 +95,29 @@ This position must be demonstrated by the actual catalogue and buyer journey. Do
 ## 6. Guardrail
 
 Do not rebuild the website simply to copy competitor features. Implement only the parts-finder, catalogue-resource, B2B and content features that solve a measured Souviks buyer problem and can be supported with verified product data.
+## 7. Third-party domain and backlink comparison — 13 December 2026
+
+**Provider and scope:** DataForSEO Live Backlinks summary and DataForSEO Labs Google India / English Domain Rank Overview, fetched on 13 December 2026. These are third-party index counts and estimates, not verified Search Console clicks, actual sessions, conversions or a Google ranking-factor score.
+
+| Domain | Live backlinks | Referring domains | Provider backlink spam score | Tracked India organic keywords | Estimated traffic value | Keywords in Google top 10 |
+|---|---:|---:|---:|---:|---:|---:|
+| Souviks (souviks.co.in) | 10 | 1 | 5 | 9 | 16.65 | 0 |
+| PartsDeal (partsdeal.com) | 89 | 70 | 47 | 44 | 279.76 | 0 |
+| Trendy (trucksparepart.in) | 2,494 | 235 | 18 | 202 | 849.78 | 26 |
+| CV Spares (cvspares.in) | No summary record | No summary record | — | 2 | 1.73 | 1 |
+
+The backlink spam-score field is a provider signal, not a Google penalty or evidence of manipulative links. PartsDeal's target-level spam score was 0 despite a backlink spam score of 47; Trendy's target-level spam score was also 0. Trendy also had 2,223 provider-detected broken backlinks and 30 broken pages. Those are index diagnostics to inspect, not evidence that every broken link is valuable or recoverable.
+
+### What this comparison supports
+
+1. **Trendy is the strongest of the three strategy competitors in this snapshot.** Its indexed authority footprint (235 referring domains) and Google India keyword coverage (202) materially exceed the other two, with 26 tracked keywords in positions 1–10.
+2. **PartsDeal has a meaningful referring-domain footprint but a smaller India ranking footprint.** It has 70 referring domains and 44 tracked keywords, but none in the provider's top 10 for the India/English database at the time of capture.
+3. **CV Spares is underrepresented in this third-party keyword index.** It returned two tracked keywords; the backlink summary returned no record. Neither observation proves there are no backlinks, no search visibility or no business traction.
+4. **Souviks' sampled gap is material.** The provider detected one referring domain and nine India/English keywords. The single Souviks referring domain was independently reviewed in the technical audit and its sampled source/target paths returned HTTP 404; it is not a useful editorial link.
+
+### Decision and next actions
+
+- Prioritise legitimate, contextually relevant referring domains from suppliers with documented relationships, trade bodies, workshops, fleets, ITIs and technical publications. Do not pursue volume-only directories or bulk low-quality link packages.
+- Investigate Trendy's strongest ranking URLs and keyword themes before selecting content gaps; do not copy its product catalogue or assume its backlink count alone causes rankings.
+- Review PartsDeal's category/reference-finder pages against Souviks' own buyer journey, then test only improvements supported by internal-search and GSC data.
+- Recheck the same provider/database after a comparable period and use Search Console for first-party click/impression movement. Do not use ETV as traffic or revenue and do not use the provider spam score as a disavow instruction.
