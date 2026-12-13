@@ -137,9 +137,9 @@ The connected Search Console reporting permission was not available during the i
 - [ ] Run fresh URL Inspection on representative product, category, brand and vehicle URLs; compare verdict, fetch state, last crawl, user canonical and Google-selected canonical. Historical coverage CSVs are not a current substitute.
 - [x] Add privacy-minimised `whatsapp_click` event tracking for WhatsApp CTAs; preserve distinction between click and received enquiry.
 - [ ] Record GA4 organic sessions, landing pages and conversion events in the live property; validate event receipt, deduplication and lead/order reconciliation. No usable GA4 export was found in the SEO/GSC archive.
-- [ ] Establish a referring-domain baseline and assess link quality/relevance. The archived 16 November GSC Links CSVs contain headers only; this is not evidence of zero backlinks.
+- [x] Establish a third-party referring-domain baseline and assess detected link quality/relevance. DataForSEO returned one nofollow referring domain; the five listed links and their target/source pages were checked on 13 December and were stale 404s. See docs/seo/technical-seo-audit-register-2026-12-12.md. The archived 16 November GSC Links CSVs contain headers only and remain a separate historical limitation.
 - [x] Capture a synthetic browser LCP baseline for homepage, listing and product templates (12 December 2026); it is recorded separately from field Core Web Vitals.
-- [ ] Capture fresh mobile and desktop CrUX field LCP/INP/CLS data and extend template coverage. Synthetic Lighthouse/CDP results are not field CWV.
+- [ ] Complete mobile and desktop CrUX field LCP/INP/CLS data and extend page-template coverage. A phone-only origin dataset is now available for 14 November–11 December: p75 LCP 2.049 s, INP 128 ms and CLS 0; FCP 1.870 s and TTFB 1.185 s need improvement. Desktop has no CrUX data; synthetic Lighthouse/CDP results are not field CWV.
 - [x] Save the archive findings and evidence limitations in the dated Search Console priority-page and technical SEO audit registers.
 
 ### P1 — Existing landing pages and technical SEO
@@ -297,14 +297,15 @@ This is a transparent count of the explicit checklist items in the Consolidated 
 
 | Strategy phase | Completed | Total | Progress |
 |---|---:|---:|---:|
-| P0 — Measurement and evidence | 5 | 10 | 50% |
+| P0 — Measurement and evidence | 6 | 10 | 60% |
 | P1 — Existing pages, technical SEO and part discovery | 6 | 18 | 33% |
 | P2 — Knowledge/content assets and authority | 4 | 15 | 27% |
 | P3 — Original research and iteration | 0 | 4 | 0% |
-| **Total tracked backlog** | **15** | **47** | **32%** |
+| **Total tracked backlog** | **16** | **47** | **34%** |
 
-**Overall checklist completion: 15 / 47 = 31.9%, rounded to 32%.**
+**Overall checklist completion: 16 / 47 = 34.0%, rounded to 34%.**
 
 The PDF's separate resource allocation table assigns 30% to industry partnerships, 30% to link-worthy content, 25% to digital PR/outreach and 15% to local business authority. Those are effort allocations across workstreams, not completion weights for P0–P3, so they are not used to calculate the overall percentage.
 
 This is not a measure of ranking, traffic, organic leads or order uplift. No SEO outcome improvement is attributed to PR #291. Internal content drafts remain drafts; link-worthy assets and outreach have not been published or initiated. PR #291 remains Draft and unmerged, so its consolidated changes have not been released to production.
+
