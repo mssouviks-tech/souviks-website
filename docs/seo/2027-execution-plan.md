@@ -266,6 +266,16 @@ The targeted crawl used 80 Firecrawl credits. Full details and limits are in `do
 
 A fresh fetch of the five PR preview pages showed that the category-title generator and mock-based unit tests passed, but the generated pages still served generic titles. The category records did not contain the five approval flags/titles, so the code path had nothing to apply. Added the approved title values and `apply_title_to_page` flags to the five canonical category records, and added a regression test that reads `assets/data/categories.json` rather than relying only on fixture objects. H1 changes remain disabled (`apply_h1_to_page: false`) pending separate content approval. The draft-safe preview build completed and generated HTML was verified at Cloudflare preview `https://e65b4de2.souviks-website.pages.dev` on 13 December 2026: all five pages return HTTP 200; document, Open Graph and Twitter titles match; canonicals retain their production URLs; robots remain indexable; and the existing H1s are unchanged. Production is not updated because PR #291 remains a draft.
 
+
+## Priority landing-page preview refresh — 13 December 2026
+
+- [x] Updated `docs/seo/priority-landing-page-briefs.md` with the 13 December Search Console export. All seven per-page metrics are refreshed in both the summary and individual briefs; the export's 182-day daily range and capped, unpaired Query/Pages tables are documented.
+- [x] Rechecked the PR branch preview for Filters, Suspension & Steering, TVS Girling, Tata Genuine Parts, Tata Signa, Tata LPT and Tata Ace. All seven returned HTTP 200 and indexable robots metadata. Their candidate title metadata and product-group sections were present; section counts are recorded in the landing-page brief.
+- [x] Verified the five approved category title overrides through candidate title metadata; H1 values remain unchanged because `apply_h1_to_page` is intentionally disabled pending content approval.
+- [ ] Obtain page-filtered query exports for the seven URLs before rewriting H1s or first-screen copy. A preview HTML check is not evidence of query intent or a substitute for visual mobile QA, URL Inspection, Google-selected canonical checks or production monitoring.
+- [ ] Re-run the full candidate checks and inspect the regenerated preview after all remaining work is complete. Keep PR #291 Draft and do not merge or publish the candidate.
+
+
 ## Source-level HTML and product-sitemap audit — 13 December 2026
 
 - [x] Read the live product sitemap: 6,204 language-specific URLs, split evenly across English, Bengali and Hindi (2,068 per locale). This is not a count of distinct products.
