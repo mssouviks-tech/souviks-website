@@ -55,3 +55,5 @@ See:
 - [SKU candidate pool](sku-candidate-pool.csv)
 - [Initial market research](market-research-initial.md)
 - [Keyword seed bank](keyword-seed-bank.csv)
+- [Page content briefs](page-content-briefs.md)
+- [Export RFQ specification](export-rfq-specification.md)
