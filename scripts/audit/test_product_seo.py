@@ -15,6 +15,8 @@ from product_seo import (  # noqa: E402
     build_product_schema_description,
     is_weak_product_description,
     schema_availability_url,
+    sync_product_page_identity_markup,
+    sync_product_page_vehicle_summary_markup,
 )
 
 
@@ -280,6 +282,48 @@ class ProductSeoTests(unittest.TestCase):
         )
         self.assertIsNone(schema_availability_url({"availability": "available on request"}))
         self.assertIsNone(schema_availability_url({"selling_price": 95}))
+
+
+    def test_stale_static_h1_and_primary_image_alt_are_synced_even_when_embedded_name_is_current(self) -> None:
+        source = (
+            '<div class="pdp-main-image" role="button" '
+            'aria-label="Enlarge 14&amp;quot; Center Bolt 5/8 image">'
+            '<img id="pdpMainImage" src="/image.webp" alt="14&amp;quot; Center Bolt 5/8">'
+            '</div>'
+            '<h1 class="pdp-title">14&amp;quot; Center Bolt 5/8</h1>'
+        )
+        product = {"product_name": '10" Center Bolt 5/8', "name": '10" Center Bolt 5/8'}
+
+        updated = sync_product_page_identity_markup(source, product)
+
+        self.assertIn('<h1 class="pdp-title">10&quot; Center Bolt 5/8</h1>', updated)
+        self.assertIn('alt="10&quot; Center Bolt 5/8"', updated)
+        self.assertIn('aria-label="Enlarge 10&amp;quot; Center Bolt 5/8 image"', updated)
+        self.assertNotIn("14&amp;quot;", updated)
+
+    def test_visible_compatible_vehicle_row_uses_canonical_catalogue_fitment(self) -> None:
+        source = (
+            '<div class="pdp-row"><strong>Compatible Vehicles</strong>'
+            '<span>Tata LPT</span></div>'
+        )
+
+        updated = sync_product_page_vehicle_summary_markup(
+            source, ["Ashok Leyland U-Truck"], language="en"
+        )
+
+        self.assertIn("<span>Ashok Leyland U-Truck</span>", updated)
+        self.assertNotIn("Tata LPT", updated)
+
+    def test_missing_vehicle_list_uses_confirmation_not_an_inferred_fitment(self) -> None:
+        source = (
+            '<div class="pdp-row"><strong>Compatible Vehicles</strong>'
+            '<span>Tata LPT</span></div>'
+        )
+
+        updated = sync_product_page_vehicle_summary_markup(source, [], language="en")
+
+        self.assertIn("<span>Confirm vehicle application</span>", updated)
+        self.assertNotIn("Tata LPT", updated)
 
 
 if __name__ == "__main__":
