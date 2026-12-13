@@ -311,9 +311,12 @@ The current live English PDP for GS part SBAM 495 has inconsistent visible and e
 This is a genuine generated-markup synchronization defect. PR #291 now:
 - refreshes the PDP H1 and primary-image accessibility labels directly from the canonical catalogue name on every build, even when the embedded product name is already current;
 - refreshes the embedded `vehicles` array and visible Compatible Vehicles summary from the canonical catalogue fitment;
-- adds regression tests for stale H1/image alt and stale fitment markup.
+- updates the English, Hindi and Bengali static SBAM 495 pages in the branch so the H1, image alt/aria-label, visible vehicle row, embedded vehicle array and Product JSON-LD all match the verified catalogue record;
+- adds regression tests for stale H1/image alt, English and Bengali vehicle labels, and the no-fitment fallback.
 
-**Release boundary:** The generator correction is staged in PR #291. It has not been deployed to production. The generated candidate must be rebuilt and its English, Bengali and Hindi SBAM 495 pages re-crawled before this item can be marked production-verified.
+The three branch HTML files were read back and checked: all show the 10-inch product name and Ashok Leyland U-Truck fitment; no stale 14-inch or Tata LPT value remains in the inspected fields. The latest SEO draft-validation job passed all 16 Product SEO tests, including the Bengali vehicle-label test, and `git diff --check` passed.
+
+**Release boundary:** These corrections are staged in PR #291 only. They are not deployed to production. The Catalogue PR Release Gate and Lighthouse remain skipped because the PR is Draft; re-crawl the deployed English, Bengali and Hindi pages after the consolidated release before marking this item production-verified.
 
 ### Bosch F002-H27-738-4AR canonical route check
 
