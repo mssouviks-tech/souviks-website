@@ -5,11 +5,17 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - "assets/data/categories.json"
+      - "assets/data/catalogue-index.json"
       - "scripts/catalogue/enrich_entities.py"
       - "scripts/catalogue/product_card.py"
       - "scripts/catalogue/application_display.py"
+      - "scripts/catalogue/build.py"
+      - "scripts/catalogue/product_seo.py"
+      - "scripts/catalogue/apply_def_product_accuracy_correction.py"
       - "scripts/audit/test_entity_category_rendered_output.py"
+      - "scripts/audit/test_def_product_page_output.py"
       - "en/categories/**"
+      - "en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html"
 
 permissions:
   contents: write
@@ -37,11 +43,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Correct the Tata Genuine DEF source record
+        run: python3 scripts/catalogue/apply_def_product_accuracy_correction.py
+
       - name: Generate entity pages from canonical catalogue data
         run: python3 scripts/catalogue/enrich_entities.py
 
+      - name: Generate product pages and SEO projections
+        run: python3 scripts/catalogue/build.py
+
       - name: Verify generated category SEO output
         run: python3 scripts/audit/test_entity_category_rendered_output.py
+
+      - name: Verify generated Tata Genuine DEF product page
+        run: python3 scripts/audit/test_def_product_page_output.py
 
       - name: Check generated diff
         run: git diff --check
@@ -53,11 +68,17 @@ jobs:
         run: |
           set -euo pipefail
           git add -- \
+            assets/data/catalogue-index.json \
+            assets/data/products.json \
+            assets/data/search.json \
             en/categories/filters.html \
             en/categories/brakes.html \
             en/categories/bearings.html \
             en/categories/clutch-parts.html \
-            en/categories/suspension-steering.html
+            en/categories/suspension-steering.html \
+            en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
+            hi/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
+            bn/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html
 
           if git diff --cached --quiet; then
             echo "Generated category HTML already matches the approved source data."
