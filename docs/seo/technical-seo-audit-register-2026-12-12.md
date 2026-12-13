@@ -82,6 +82,17 @@ Reference records in main:
 - docs/audit/gsc-canonical-selection-review-2026-11-24.md
 - docs/audit/gsc-crawled-not-indexed-review-2026-11-24.md
 
+### Archived URL coverage classification detail — reviewed 13 December 2026
+
+The archived classification files were re-read alongside the historical coverage summary:
+
+- `gsc-discovered-306-classified.csv` contains 306 discovered-not-indexed URLs: 298 product routes, 4 brand routes and 4 static pages. All rows use `1970-01-01` as a no-crawl sentinel; this must not be interpreted as a real crawl date.
+- `gsc-canonical-351-classified.csv` contains 351 historical “Google chose a different canonical” rows: 324 products, 16 brands, 8 vehicles, 1 category and 2 other URLs.
+- Of those canonical rows, 268 use an `.html` alias and 83 use clean extensionless paths. The classification proposed 249 existing clean-route redirects, 79 clean URLs for which Google's selected canonical still needed comparison, 22 routes that were awaiting PR #268 host/path normalization in that historical export, and 1 existing Pages redirect.
+- The files are historical exports (coverage review dated 23–24 November; row-level crawls range through November). They are useful for triage and route-pattern classification, not a current count of Google index exclusions.
+
+**No bulk canonical rewrite or blanket indexing request is justified by these archives.** Preserve the current clean routes and locale-specific canonicals unless fresh URL Inspection on the affected URL proves a specific mismatch.
+
 ### Current decisions
 - Do not mass-change canonical tags based on old “Google selected a different canonical” exports.
 - Do not canonicalize all Bengali/Hindi pages to English.
