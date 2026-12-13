@@ -4030,9 +4030,12 @@ def sync_product_seo_and_schema():
                         existing_properties = []
                     product_schema["additionalProperty"] = existing_properties + partial_dimension_properties
 
-                mpn = str(product.get("manufacturer_part_number") or "").strip()
+                # Product.mpn identifies the branded part. OEM /
+                # vehicle references stay in identifier and catalogue reference
+                # fields; they must not replace the component manufacturer's code.
+                mpn = str(product.get("part_number") or product.get("partNumber") or "").strip()
                 if not mpn:
-                    mpn = str(product.get("part_number") or "").strip()
+                    mpn = str(product.get("manufacturer_part_number") or "").strip()
                 if mpn:
                     product_schema["mpn"] = mpn
                 if identifiers:
@@ -4201,9 +4204,9 @@ def sync_product_seo_and_schema():
                     # repair path updated other schema fields but left stale or
                     # blank MPNs untouched.
                     mpn = str(
-                        product.get("manufacturer_part_number")
-                        or product.get("part_number")
+                        product.get("part_number")
                         or product.get("partNumber")
+                        or product.get("manufacturer_part_number")
                         or ""
                     ).strip()
                     if mpn:
