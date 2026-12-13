@@ -305,4 +305,3 @@ This is a weighted completion estimate of the explicit Consolidated backlog abov
 **Weighted programme estimate: 35%.** Calculation: (50% × 30%) + (33.3% × 40%) + (26.7% × 25%) + (0% × 5%) ≈ 35%.
 
 The estimate measures strategy execution readiness. It does not mean 35% of SEO results have been achieved: no ranking, organic-lead or order uplift is attributed to PR #291. Internal drafts and branch-preview output are not published assets. PR #291 remains Draft and unmerged, so the consolidated PR changes have not been released to production.
-
