@@ -314,6 +314,19 @@ class ProductSeoTests(unittest.TestCase):
         self.assertIn("<span>Ashok Leyland U-Truck</span>", updated)
         self.assertNotIn("Tata LPT", updated)
 
+    def test_bengali_compatible_vehicle_label_is_updated_from_catalogue_fitment(self) -> None:
+        source = (
+            '<div class="pdp-row"><strong>সামঞ্জস্যপূর্ণ যানবাহন</strong>'
+            '<span>Tata LPT</span></div>'
+        )
+
+        updated = sync_product_page_vehicle_summary_markup(
+            source, ["Ashok Leyland U-Truck"], language="bn"
+        )
+
+        self.assertIn("<span>Ashok Leyland U-Truck</span>", updated)
+        self.assertNotIn("Tata LPT", updated)
+
     def test_missing_vehicle_list_uses_confirmation_not_an_inferred_fitment(self) -> None:
         source = (
             '<div class="pdp-row"><strong>Compatible Vehicles</strong>'
