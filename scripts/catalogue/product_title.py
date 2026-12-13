@@ -19,6 +19,8 @@ DISTINGUISHING_SUFFIX_RE = re.compile(
     r"(?:MAIN|AUX)\s+LEAF\s+AUX-[A-Z0-9]+|"
     r"TYPE\s+[A-Z0-9]+|"
     r"AUX-[A-Z0-9]+|"
+    r"SPINON(?:\\s+BS[0-9]+)?|"
+    r"HIGH\\s+FLOW|"
     r"(?:LH|RH|LHS|RHS|L/H|R/H|LEFT(?:-HAND)?|RIGHT(?:-HAND)?|N/S|O/S)"
     r")\s*[.)]?)$",
     flags=re.IGNORECASE,
@@ -160,7 +162,7 @@ def build_product_page_title(
     lead = " - ".join(lead_parts)
 
     if vehicle and lead:
-        joiner = " - " if name else ""
+        joiner = " " if has_part_identity and brand and name else (" - " if name else "")
         vehicle_suffix = f" for {vehicle}"
         available_name = max_length - len(suffix) - len(lead) - len(joiner) - len(vehicle_suffix)
         if available_name > 0:
@@ -170,7 +172,7 @@ def build_product_page_title(
                 return candidate
 
     if lead:
-        joiner = " - " if name else ""
+        joiner = " " if has_part_identity and brand and name else (" - " if name else "")
         available_name = max_length - len(suffix) - len(lead) - len(joiner)
         if available_name > 0:
             name_part = shorten_product_name_for_title(name, available_name)
