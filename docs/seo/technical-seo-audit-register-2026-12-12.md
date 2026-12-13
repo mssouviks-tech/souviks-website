@@ -233,9 +233,9 @@ No routing, robots, canonical, hreflang or public URL changes are proposed by th
 
 ## 8. Production content crawl — 13 December 2026
 
-**Crawler:** Firecrawl live crawl, with cache disabled for the selected pages (`maxAge=0`).  
-**Scope:** 18 requested English/Bengali/Hindi category, brand and vehicle landing-page paths; 16 pages were returned as completed.  
-**URL discovery:** The site map returned 1,000 URLs at the configured result limit. This is a capped inventory, not proof that 1,000 is the full site URL count. The public sitemap index and category sitemap were reachable.  
+**Crawler:** Firecrawl live crawl, with cache disabled for the selected pages (`maxAge=0`).
+**Scope:** 18 requested English/Bengali/Hindi category, brand and vehicle landing-page paths; 16 pages were returned as completed.
+**URL discovery:** The site map returned 1,000 URLs at the configured result limit. This is a capped inventory, not proof that 1,000 is the full site URL count. The public sitemap index and category sitemap were reachable.
 **Crawl usage:** 80 credits for the 16 returned pages.
 
 ### Crawl result
