@@ -168,8 +168,8 @@ The Pages export also includes the homepage at `wwe.souviks.co.in/` with 62 impr
 
 ## Latest Search Console export follow-up — 13 December 2026
 
-**Source:** User-uploaded workbook `souviks.co.in-Performance-on-Search-2026-12-13.xlsx`.  
-**Workbook filters:** Search type = Web (text-based); Date = Last 12 months.  
+**Source:** User-uploaded workbook `souviks.co.in-Performance-on-Search-2026-12-13.xlsx`.
+**Workbook filters:** Search type = Web (text-based); Date = Last 12 months.
 **Actual daily Chart rows:** 182 dates, 13 June–11 December 2026. The workbook's filter label says Last 12 months, but the exported daily chart contains only this 182-day interval. Do not describe these chart metrics as a complete 12-month history or infer that earlier dates had zero traffic.
 
 ### Property-level performance
