@@ -46,7 +46,7 @@ This file converts the strategy into a controlled delivery backlog. It is not a 
 These are historical baseline values, not live performance. The underlying Queries and Pages exports are capped and incomplete; query totals must not be treated as the complete search-demand inventory, and separate Query/Page tables do not prove exclusive query-to-URL attribution.
 
 ### Baselines still required
-- Fresh Search Console export and URL Inspection sample for priority URLs, indexation and Google-selected canonicals.
+- Fresh page-filtered Search Console query exports and URL Inspection sample for priority URLs, indexation and Google-selected canonicals. The 13 December aggregate export refreshes property/page performance totals but does not provide page-filtered query evidence.
 - GA4 reporting baseline tied to website enquiries, WhatsApp, phone, RFQ, cart and completed orders.
 - Fresh mobile CrUX and repeatable Lighthouse/Web Vitals baseline by page template.
 - Current referring-domain baseline from Search Console Links and one third-party backlink index.
@@ -101,9 +101,9 @@ The connected Search Console reporting permission was not available during the i
 ## P0 evidence audit from the archive — 13 December 2026
 
 ### Search Console performance export
-- [x] Reconciled the six-month Search Console workbook (Web; 13 June–10 December 2026) and the separate 91-day report (11 September–10 December 2026). The six-month baseline is 1,184 clicks / 50,197 impressions / 2.36% CTR / position 8.82; the 91-day baseline remains 1,050 / 43,322 / 2.42% / 8.34. Detailed monthly, device, country, search-appearance, page and visible-query tables are in docs/seo/search-console-priority-page-baseline-2026-12-12.md.
+- [x] Reconciled the six-month Search Console workbook (Web; 13 June–10 December 2026), the separate 91-day report (11 September–10 December 2026), and the 13 December 2026 aggregate export. The latest workbook filter is Last 12 months, but its daily Chart contains 182 dates only (13 June–11 December); latest totals are 1,208 clicks / 51,392 impressions / 2.35% CTR / position 8.81. It adds only 11 December (24 clicks / 1,195 impressions) to the earlier six-month series. The 91-day baseline remains 1,050 / 43,322 / 2.42% / 8.34. Updated priority-page, device, country, search-appearance and visible-query evidence is in docs/seo/search-console-priority-page-baseline-2026-12-12.md.
 - [ ] Export Queries with an individual page filter for each of the seven priority URLs and compare the same device/date/search-type scope. The archived workbook has separate top-1,000 Queries and Pages sheets; it is not a query-by-page matrix. Do not assign a visible query to a target URL without this evidence.
-- [x] Record archive limitations: visible query rows total 73 clicks / 5,766 impressions, substantially below property totals; the page-row sum exceeds the chart click total and is not additive. Use daily Chart totals for property-level reporting and individual Pages rows for page ranking.
+- [x] Record export limitations: the 13 December visible top-1,000 query rows total 74 clicks / 5,862 impressions, substantially below property totals; the visible Pages rows sum to 1,251 clicks / 48,043 impressions and are not additive to Chart totals. Use daily Chart totals for property-level reporting and individual Pages rows for page ranking.
 
 ### Historical index coverage / canonical evidence
 - [x] Re-read the archived 23–24 November coverage classifications. The 306 discovered-not-indexed set contains 298 products, 4 brands and 4 static pages; all are marked with a 1970-01-01 no-crawl sentinel, not an actual crawl date.
@@ -131,7 +131,7 @@ The connected Search Console reporting permission was not available during the i
 ## Consolidated backlog
 
 ### P0 — Measurement and evidence baseline
-- [x] Reconcile the archived six-month GSC workbook (13 June–10 December 2026) and the separate 91-day workbook/report (11 September–10 December 2026). Detailed property, device, country, page, query and search-appearance evidence is recorded in docs/seo/search-console-priority-page-baseline-2026-12-12.md.
+- [x] Reconcile the archived six-month GSC workbook (13 June–10 December 2026), the separate 91-day workbook/report (11 September–10 December 2026), and the new 13 December aggregate export (daily chart 13 June–11 December). Detailed property, device, country, page, visible-query and search-appearance evidence is recorded in docs/seo/search-console-priority-page-baseline-2026-12-12.md. Page-filtered query evidence remains open.
 - [ ] Export Queries with an individual page filter for each of the seven priority URLs. The archive's Queries and Pages tabs are separate top-1,000 reports; they do not form a query-by-page matrix.
 - [x] Review archived index coverage classifications: 306 discovered-not-indexed URLs and 351 historical Google-selected-canonical-difference rows. Their route/language composition and staleness limitations are recorded in docs/seo/technical-seo-audit-register-2026-12-12.md.
 - [ ] Run fresh URL Inspection on representative product, category, brand and vehicle URLs; compare verdict, fetch state, last crawl, user canonical and Google-selected canonical. Historical coverage CSVs are not a current substitute.
