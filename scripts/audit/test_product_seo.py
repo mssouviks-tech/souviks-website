@@ -296,7 +296,7 @@ class ProductSeoTests(unittest.TestCase):
 
         updated = sync_product_page_identity_markup(source, product)
 
-        self.assertIn('<h1 class="pdp-title">10&quot; Center Bolt 5/8</h1>', updated)
+        self.assertIn('<h1 class="pdp-title">10" Center Bolt 5/8</h1>', updated)
         self.assertIn('alt="10&quot; Center Bolt 5/8"', updated)
         self.assertIn('aria-label="Enlarge 10&quot; Center Bolt 5/8 image"', updated)
         self.assertNotIn("14&quot;", updated)
