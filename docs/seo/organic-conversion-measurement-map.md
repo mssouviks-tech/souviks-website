@@ -61,6 +61,9 @@ A real WhatsApp enquiry should be recorded in the sales funnel by staff after th
 
 - `generate_lead` is a high-level GA4 lead signal. Use the first-party lead record to determine what was submitted and whether it qualifies.
 - Contact / Request-a-Part / RFQ form submissions persist a sales lead with the appropriate lead type.
+- `request_part_start` fires once on the first user interaction with a Request a Part field. After a successful send and form reset, a new request journey can record a new start.
+- `request_part_submit` fires only after EmailJS accepts the Request a Part submission. It is a form-delivery signal, not proof that staff has reviewed or qualified the enquiry.
+- `request_part_start` and `request_part_submit` carry `form_type=request_part` plus the standard GA4 page metadata; they do not include names, phones, email addresses, vehicle details, part numbers or requirement text.
 - Staff may record phone, WhatsApp, email, walk-in or other offline enquiries. These manual records represent an actual received enquiry only when staff has confirmed it.
 - First/last-touch attribution is stored with the lead when supported. Do not infer a successful conversation from a click event.
 
@@ -113,6 +116,8 @@ The regression contracts verify code structure and payload logic; they do not pr
 - [ ] Confirm the `whatsapp_click` event arrives without phone number, destination URL or pre-filled message.
 - [ ] Confirm email/phone touchpoint events are stored without contact destinations.
 - [ ] Test organic landing → search → product → Request a Part/RFQ → lead record.
+- [ ] Verify one `request_part_start` on first field interaction, one `request_part_submit` after successful EmailJS delivery, and a new start after a successful form reset.
+- [ ] Compare Request a Part starts, successful submissions and first-party lead records; calculate abandonment only after event receipt and lead reconciliation are confirmed.
 - [ ] Test organic landing → product → cart → goods payment verified → purchase event.
 - [ ] Reconcile GA4 event counts against first-party leads and order records.
 - [ ] Mark only the correct events as GA4 key events/conversions; keep `whatsapp_click` a micro-conversion, not a submitted lead.
