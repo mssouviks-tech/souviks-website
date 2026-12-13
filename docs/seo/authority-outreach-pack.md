@@ -31,7 +31,21 @@ Public source links:
 
 These are prospecting leads, not recommendations to purchase memberships. Public pages may change; re-check membership terms, contact information and eligibility before any approach.
 
-## 3. Other prospect categories
+## 3. Current public prospect routes — rechecked 13 December 2026
+
+These routes are for qualification and owner-approved enquiries only. No membership application, contact or outreach has been made.
+
+| Prospect | Public route/contact | What to ask | Qualification / cost boundary |
+|---|---|---|---|
+| **Durgapur Chamber of Commerce & Industry (DCCI)** | [Official contact page](https://dcci.org.in/contact); `info@dcci.org.in`; `+91-343-258-2342`; Nachan Road, Benachity, Durgapur-13. | Proprietorship membership category and eligibility, annual/admission fee, member listing, relevant logistics/MSME/industrial events and practical knowledge-session opportunities. | Request the current written fee schedule and member benefits before considering spend. The public members page is not proof of Souviks membership. |
+| **The Bengal Chamber of Commerce & Industry (BCC&I)** | [Official membership page](https://bengalchamber.com/memberships.html); published membership contacts: `subhodip@bengalchamber.com`, `angana@bengalchamber.com`, `sambit@bengalchamber.com`, `tapan@bengalchamber.com`. | Whether a Durgapur proprietorship qualifies, the membership/fee schedule, Durgapur–Asansol Focus Committee eligibility, MSME participation and any directory/profile options. | Expert Committee participation is not assumed to be included with ordinary membership. Confirm eligibility and fees in writing. |
+| **Indian Chamber of Commerce (ICC)** | [Official membership page](https://indianchamber.org/membership); membership desk `membership@indianchamber.net`; `033-22534207 / 033-22534315`; ICC Towers, 4 India Exchange Place, Kolkata-700001. | Compare Corporate, Standard, Associate and Affiliation eligibility and ask about MSME, logistics and external-trade activities relevant to Souviks. | The published Executive Membership PDF lists ₹1,00,000 annual fee plus ₹15,000 admission fee and GST for that tier only. This is not a general membership price. No spend is recommended without budget approval. |
+| **Government ITI Durgapur, Muchipara** | Public PBSSD contact listing: `9434538468`, `itidgp1959@gmail.com`; government ITI directory also lists `0343-2557371`, `itidgp@rediffmail.com`. | Whether an educational session for automotive/commercial-vehicle trainees is appropriate, who reviews technical content, and the permission process for training materials. | The public directories list differing contact routes; verify the current preferred contact before any approach. No course or institutional relationship is implied. |
+| **MotorIndia — Aftermarket & Service / trade publication** | [Official advertising/contact route](https://www.motorindiaonline.in/advertise/); N. Balasubramanian, `bala@motorindiaonline.in`, `+91 9840597082`. | Ask for the editorial submissions/contact route and technical contribution guidelines for a sourced parts-identification or aftermarket explainer. | This is an advertising enquiry route, not confirmed editorial acceptance. Do not buy advertorials or links as an SEO tactic. Any paid placement must be qualified and separately approved. |
+
+**Verification boundary:** public pages and contact routes were checked on 13 December 2026. Reconfirm details before use. Public contact information is not a relationship, endorsement or agreement to publish a link.
+
+## 4. Other prospect categories
 
 Do not populate organisation names until they are qualified and a public relationship/contact is verified.
 
@@ -43,7 +57,7 @@ Do not populate organisation names until they are qualified and a public relatio
 | Automotive/trade publications | Offer original technical commentary, parts-identification explainers or evidence-backed research findings. | Publisher editorial approval; disclose commercial interests; qualify paid placements. |
 | Local business directories | Accurate business profile, address, category, website and contact details. | Verify consistency with legal/business records and Google Business Profile; no bulk directory blasts. |
 
-## 4. Six-month outreach sequence
+## 5. Six-month outreach sequence
 
 ### January — prepare the foundation
 - Establish the current referring-domain and lost-link baseline.
@@ -78,7 +92,7 @@ Do not populate organisation names until they are qualified and a public relatio
 - Record which activities produced real leads or useful relationships.
 - Prepare a six-month authority report and next-phase plan.
 
-## 5. Outreach message template — chamber / industry body
+## 6. Outreach message template — chamber / industry body
 
 Subject: Enquiry about membership, MSME participation and technical knowledge initiatives
 
@@ -97,7 +111,7 @@ Souviks
 
 **Use only after approval:** Confirm the legal/business profile details and sender identity before dispatch.
 
-## 6. Outreach message template — supplier / brand partner
+## 7. Outreach message template — supplier / brand partner
 
 Subject: Exploring a technical resource or parts-identification collaboration
 
@@ -116,7 +130,7 @@ Souviks
 
 **Do not add:** A request for a followed backlink, unsupported retailer/authorised-dealer claims, or an implication of endorsement.
 
-## 7. Outreach measurement register — required fields
+## 8. Outreach measurement register — required fields
 
 - Organisation / prospect class
 - Public URL and date verified
@@ -133,7 +147,7 @@ Souviks
 - Permission status for name/logo/quote/image/testimonial
 - Follow-up date and owner
 
-## 8. Non-negotiable link-acquisition controls
+## 9. Non-negotiable link-acquisition controls
 
 - No purchased ranking links, PBNs, automated link creation or mass directory blasts.
 - No paid dofollow guest posts or advertorials. Paid placements must use appropriate `rel="sponsored"` or `rel="nofollow"` qualification.
@@ -143,7 +157,7 @@ Souviks
 - Every partner claim, logo, photograph, quote and testimonial needs permission and factual review.
 - Do not claim formal manufacturer authorisation without documentation.
 
-## 9. Budget and approval state
+## 10. Budget and approval state
 
 The PDF's effort model is 30% industry partnerships, 30% link-worthy content, 25% digital PR/outreach and 15% local business authority. It is an allocation of effort, not an approved cash budget.
 
