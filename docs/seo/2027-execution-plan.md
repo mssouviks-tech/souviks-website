@@ -161,7 +161,9 @@ The connected Search Console reporting permission was not available during the i
 ### P1 — Part identification and commercial discovery
 - [x] Document acceptance criteria for exact part number, manufacturer reference, cross-reference and vehicle-model lookup in docs/seo/part-identification-spec.md.
 - [x] Include `manufacturer_part_numbers` in the product listing's searchable field allowlist, matching the existing browse-index projection and shared search engine.
-- [ ] Measure current catalogue-search behaviour, zero-result searches and part-request abandonment.
+- [x] Add privacy-minimised catalogue-search analytics for query-present state, result count (including zero) and source. Search text itself is not sent to GA4.
+- [x] Add Request a Part funnel events for first user interaction and successful submission. Events contain form type and standard page metadata only; no customer or part-request field values are sent.
+- [ ] Validate live GA4 receipt and use observed event counts to quantify zero-result searches and Request a Part start-to-success abandonment. Code-level event instrumentation is not a measured funnel baseline.
 - [x] Add a blocking draft/release regression contract for exact part number, manufacturer reference, alternate/OEM/cross-reference, punctuation normalisation, strict long identifiers and Indic numerals. The current implementation is retained; CI result is pending.
 - [ ] Add useful paths from a match to product detail, fitment confirmation and RFQ/Request-a-Part.
 - [ ] Do not expose private or unapproved reference data in public marketing formats.
@@ -298,12 +300,12 @@ This is a transparent count of the explicit checklist items in the Consolidated 
 | Strategy phase | Completed | Total | Progress |
 |---|---:|---:|---:|
 | P0 — Measurement and evidence | 6 | 10 | 60% |
-| P1 — Existing pages, technical SEO and part discovery | 6 | 18 | 33% |
+| P1 — Existing pages, technical SEO and part discovery | 8 | 20 | 40% |
 | P2 — Knowledge/content assets and authority | 4 | 15 | 27% |
 | P3 — Original research and iteration | 0 | 4 | 0% |
-| **Total tracked backlog** | **16** | **47** | **34%** |
+| **Total tracked backlog** | **18** | **49** | **37%** |
 
-**Overall checklist completion: 16 / 47 = 34.0%, rounded to 34%.**
+**Overall checklist completion: 18 / 49 = 36.7%, rounded to 37%.**
 
 The PDF's separate resource allocation table assigns 30% to industry partnerships, 30% to link-worthy content, 25% to digital PR/outreach and 15% to local business authority. Those are effort allocations across workstreams, not completion weights for P0–P3, so they are not used to calculate the overall percentage.
 
