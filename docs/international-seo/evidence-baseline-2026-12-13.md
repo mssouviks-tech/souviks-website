@@ -87,6 +87,25 @@ Source: `assets/data/catalogue-index.json` (main snapshot fetched 13 December 20
 
 The 30 entries in `sku-candidate-pool.csv` are a screening pool only. They are not approved pilot products. The shortlist intentionally exposes the data gaps that must be filled before SKU-level sign-off.
 
+### 30-candidate pool screening (internal-only)
+
+The provisional pool has 30 unique active catalogue IDs across the four specified families. Its current source-field completeness is:
+
+| Field | Candidates with data |
+|---|---:|
+| Internal part reference | 30 / 30 |
+| Catalogue vehicle application | 28 / 30 |
+| HSN candidate field | 30 / 30 |
+| Domestic selling-price field | 30 / 30 |
+| Approximate unit weight | 8 / 30 |
+| Product dimensions | 1 / 30 |
+| Image path | 30 / 30 |
+| Supplier/stock-route evidence | 0 / 30 in the canonical catalogue |
+| Country-of-origin evidence | 0 / 30 in the canonical catalogue |
+| Packed weight and carton dimensions | 0 / 30 recorded in the candidate register |
+
+This confirms that the candidate pool is not yet a pilot-ready SKU register. Before any product is called export-ready, verify exact fitment, supplier availability, brand provenance, origin, customs tariff line, packed weight/carton dimensions and export economics. Do not use website prices as export quote prices.
+
 ## 5. Repository / deployment boundaries
 
 - Repository: `mssouviks-tech/souviks-website`, default branch `main`.
