@@ -111,3 +111,19 @@ For the eight exact-reference records (FF5551, LF9028, 885425092829, 88542510282
 - [x] Wire that rendered-output check into the draft SEO category preview build and stage the five product HTML files only after generation and validation.
 - [ ] Complete the current draft preview build, inspect its generated HTML and confirm all five corrections in the deployed PR preview. The production pages remain unchanged until the consolidated PR is released.
 - [ ] Run the full Catalogue PR Release Gate after the PR is legitimately marked ready for review; do not treat this lightweight preview contract as a substitute for the full release gate.
+## 7. Branded part number versus OEM/reference number — 13 December 2026
+
+A schema/snippet audit found that the product SEO helper and JSON-LD generator preferred `manufacturer_part_number` over `part_number`. That is incorrect for records where the displayed brand part number is the manufacturer's product code and the other field is an OEM/vehicle reference. Two checked examples show the page's visible field semantics:
+
+| Product | Branded Part Number | OEM / Manufacturer Reference | Previous `Product.mpn` | Correct `Product.mpn` |
+|---|---|---|---|---|
+| Fleetguard LF9028 (`SVKS000347`) | `LF9028` | `252718130145` (Tata reference) | `252718130145` | `LF9028` |
+| WABCO DDU Repair Kit (`SVKS001020`) | `300003086` | `885444202516` | `885444202516` | `300003086` |
+
+**Implementation in PR #291:** `product_part_number()` and the Product JSON-LD generator now select `part_number`/`partNumber` first, falling back to `manufacturer_part_number` only when the branded part number is absent. The schema auditor and SEO contract use the same order. Existing `manufacturer_part_number(s)`, `oem_numbers`, `alternate_part_numbers` and `cross_references` values are retained for exact-reference search and visible reference display. No product reference value was deleted or bulk-relabelled.
+
+**Regression:** the product-snippet helper tests assert LF9028/WABCO product numbers take precedence over OEM references; the rendered-page output test checks `Product.mpn` and separately verifies that `252718130145` and `885444202516` remain visible in their OEM/reference rows.
+
+**Data-quality scope:** 141 of 2,083 catalogue records (across 18 brands) have a non-empty `manufacturer_part_number` that differs from `part_number`. This is a review queue, not proof that all 141 records have the same field semantics. Do not bulk-convert them. Each supplier/brand family must be reconciled against its own source catalogue before changing source fields or field labels.
+
+**Release gate:** generated LF9028 and WABCO pages are included in the PR preview's rendered SEO test and generated-file staging list. The full Catalogue PR Release Gate remains required before the consolidated release.
