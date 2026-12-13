@@ -30,6 +30,8 @@ from product_seo import (
     build_product_schema_description,
     is_weak_product_description,
     schema_availability_url,
+    sync_product_page_identity_markup,
+    sync_product_page_vehicle_summary_markup,
 )
 from product_title import (
     build_product_page_title,
@@ -2509,6 +2511,7 @@ def reconcile_catalogue_projections():
             data["product_name"] = name
             data["name"] = name
             data["applications"] = public_applications(product.get("applications"))
+            data["vehicles"] = arr(product.get("vehicles"))
     
             data["subcategory_id"] = text(product.get("subcategory_id"))
             data["subcategory_name"] = text(product.get("subcategory_name") or product.get("subcategory"))
@@ -2594,6 +2597,14 @@ def reconcile_catalogue_projections():
             html = replace_product_page_data(html, data)
             if old_name and old_name != name:
                 html = replace_product_name_markup(html, old_name, name)
+
+            # The embedded record may already contain the corrected name while
+            # the old static shell still has a stale H1/image alt. Always sync
+            # visible identity and fitment from the canonical catalogue record.
+            html = sync_product_page_identity_markup(html, product)
+            html = sync_product_page_vehicle_summary_markup(
+                html, product.get("vehicles"), language=lang
+            )
 
             # Keep server-rendered product prices in sync with the canonical
             # catalogue. The client hydrates these fields later, but prices
