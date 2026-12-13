@@ -107,7 +107,7 @@ The connected Search Console reporting permission was not available during the i
 
 ### Historical index coverage / canonical evidence
 - [x] Re-read the archived 23–24 November coverage classifications. The 306 discovered-not-indexed set contains 298 products, 4 brands and 4 static pages; all are marked with a 1970-01-01 no-crawl sentinel, not an actual crawl date.
-- [x] Re-read the archived 351 Google-selected-canonical-difference set. It contains 324 product, 16 brand, 8 vehicle, 1 category and 2 other URLs; 268 are `.html` aliases and 83 are clean extensionless URLs. The classification file records 249 existing clean-route redirects, 79 clean URLs requiring Google-selected-canonical comparison, 22 routes previously awaiting PR #268 host/path normalization, and 1 existing Pages redirect.
+- [x] Re-read the archived 351 Google-selected-canonical-difference set. It contains 324 product, 16 brand, 8 vehicle, 1 category and 2 other URLs; 268 are `.html` aliases and 83 are clean extensionless URLs. The classification file records 249 existing clean-route redirects, 79 clean URLs requiring Google-selected-canonical comparison, 22 routes that were awaiting PR #268 at export time, and 1 existing Pages redirect. PR #268 merged on 24 November; its middleware normalization and representative production smoke checks passed. Those 22 are code-level remediated, while Google's current canonical selection remains unverified.
 - [ ] Run fresh URL Inspection on representative product, category, brand and vehicle pages. The archived coverage exports are historical and do not provide current indexing verdicts, fetch state, last crawl or Google-selected canonical.
 
 ### GA4, backlinks and field performance
