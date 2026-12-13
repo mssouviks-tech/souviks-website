@@ -37,6 +37,29 @@ document.addEventListener("DOMContentLoaded", () => {
     emailjs.init("HYXrRpK5XSEAGf5s2");
 
     let submitting = false;
+    let requestPartStarted = false;
+
+    const trackRequestPartStart = () => {
+        if (requestPartStarted) return;
+        requestPartStarted = true;
+        // Do not send any field values, part references or customer data.
+        window.souviksAnalytics?.trackEvent?.("request_part_start", {
+            form_type: "request_part"
+        });
+    };
+
+    const isRequestPartUserField = target =>
+        target instanceof Element &&
+        target.closest("#requestPartForm") === form &&
+        target.matches("input:not(#website), textarea, select");
+
+    form.addEventListener("input", event => {
+        if (isRequestPartUserField(event.target)) trackRequestPartStart();
+    }, true);
+
+    form.addEventListener("change", event => {
+        if (isRequestPartUserField(event.target)) trackRequestPartStart();
+    }, true);
 
     form.addEventListener("submit", async event => {
         event.preventDefault();
@@ -74,6 +97,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 payload
             );
 
+            // Count a successful service submission separately from form start.
+            // The event intentionally contains no submitted field values.
+            window.souviksAnalytics?.trackEvent?.("request_part_submit", {
+                form_type: "request_part"
+            });
             await window.SouviksAttribution?.recordLead?.(payload.lead_id, "request_part", payload);
             window.souviksAnalytics?.trackLead("request_part");
             form.reset();
