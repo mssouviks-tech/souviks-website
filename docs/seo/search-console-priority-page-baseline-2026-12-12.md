@@ -220,3 +220,46 @@ Product snippets contributed 573 clicks / 23,485 impressions (2.44% CTR; positio
 - Queries and Pages remain independent capped tables. These query examples are **not attributed to any particular URL**. Query-to-page mapping and device segmentation for each priority URL still require page-filtered exports from Search Console.
 
 **P0 decision:** The new workbook refreshes the aggregate performance and page-priority evidence only. It does not close the page-filtered query export, live URL Inspection, GA4 lead/order reconciliation, referring-domain baseline or CrUX field Core Web Vitals requirements.
+
+## Latest aggregate export — 13 December 2026
+
+**Workbook:** `souviks.co.in-Performance-on-Search-2026-12-13.xlsx`  
+**Search type:** Web.  
+**Daily chart range:** 13 June–11 December 2026 (182 daily rows). The workbook's filter label says “Last 12 months”, but the supplied daily series spans only these 182 dates; do not describe this as a full year of data.  
+**Status:** Latest archived export, not a live Search Console connection or URL Inspection result.
+
+### Property-level trend
+
+| Metric | Daily chart total |
+|---|---:|
+| Clicks | 1,208 |
+| Impressions | 51,392 |
+| Weighted CTR | 2.35% |
+| Impression-weighted average position | 8.81 |
+
+The latest 30 days in this export (12 November–11 December 2026) account for 669 clicks and 29,031 impressions (2.30% CTR; impression-weighted average position 7.82). Compare only equivalent dates when assessing change against earlier exports.
+
+### Seven priority landing pages
+
+| Page | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| Filters | 5 | 1,166 | 0.43% | 7.93 |
+| Tata Genuine Parts | 15 | 1,019 | 1.47% | 27.97 |
+| TVS Girling | 10 | 779 | 1.28% | 6.90 |
+| Tata Signa | 6 | 567 | 1.06% | 7.17 |
+| Tata LPT | 5 | 395 | 1.27% | 7.55 |
+| Tata Ace | 5 | 412 | 1.21% | 21.79 |
+| Suspension & Steering | 1 | 393 | 0.25% | 15.92 |
+| **Combined** | **47** | **4,731** | **0.99%** | — |
+
+Combined CTR is 47 clicks divided by 4,731 impressions; it is not the unweighted mean of the seven page CTRs. The seven-page subtotal is a subset of property-level totals and must not be added to them.
+
+### Updated priority interpretation
+
+- **Filters and Suspension & Steering** still have the weakest CTRs in this target set (0.43% and 0.25%). Improve relevance and first-screen usefulness only after page-filtered queries confirm intent.
+- **Tata Genuine Parts and Tata Ace** remain the weakest average-position targets (27.97 and 21.79). Investigate query mix, index state, product/fitment coverage and competing results rather than assuming a title change alone will move them.
+- **TVS Girling, Tata Signa and Tata LPT** have average positions near page one but CTR remains modest; validate brand/model query coverage and snippet fit before content changes.
+
+### Evidence boundaries
+
+The Queries and Pages tabs remain separate, capped top-1,000 tables. This export does not create a query-by-page matrix, so no visible query should be attributed to one of these seven URLs without a page-filtered export. This workbook also does not replace fresh URL Inspection, GA4 conversion reconciliation, referring-domain analysis or field Core Web Vitals evidence. Keep those as separate open P0 items.
