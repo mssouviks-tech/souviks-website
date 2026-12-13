@@ -134,6 +134,13 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 self.assertEqual(product.get("mpn"), expected["part"])
                 self.assertEqual(product.get("brand", {}).get("name"), expected["brand"])
                 self.assertTrue(product.get("sku"), "Missing catalogue SKU")
+                offers = product.get("offers")
+                if isinstance(offers, dict):
+                    self.assertNotIn(
+                        "availability",
+                        offers,
+                        "Do not infer stock availability when the catalogue has no verified stock state.",
+                    )
 
 
 if __name__ == "__main__":
