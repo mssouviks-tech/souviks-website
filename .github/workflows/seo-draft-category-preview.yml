@@ -88,11 +88,11 @@ jobs:
             en/categories/suspension-steering.html \
             en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
             hi/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
-            bn/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \\
-            en/products/885425092829-set-of-3-cp-pr-crb-190-dia.html \\
-            en/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html \\
-            en/products/554629100109-concentric-slave-cylinder-assy-bs6.html \\
-            en/products/278618999994-oil-filter-element-spinon-bs4.html \\
+            bn/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
+            en/products/885425092829-set-of-3-cp-pr-crb-190-dia.html \
+            en/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html \
+            en/products/554629100109-concentric-slave-cylinder-assy-bs6.html \
+            en/products/278618999994-oil-filter-element-spinon-bs4.html \
             en/products/886720000004-water-pump-2518-e3-mod-high-flow.html
 
           if git diff --cached --quiet; then
