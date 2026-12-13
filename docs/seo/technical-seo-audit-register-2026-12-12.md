@@ -422,4 +422,3 @@ The origin-level Core Web Vitals assessment passes because LCP, INP and CLS are 
 **Page-level coverage check:** CrUX URL-level PHONE lookups for homepage, product listing, Filters, TVS Girling, Tata LPT and a Tata Genuine Parts clutch PDP all returned no data on 13 December. This means there is not enough independently available CrUX traffic to report page-template metrics; the origin-level phone result remains the only field CWV measurement.
 
 **Action:** retain the mobile template work already recorded, investigate origin response latency/TTFB and FCP, and recheck CrUX after release. Do not claim desktop field CWV or page-level template coverage from this origin-only, phone-only result.
-
