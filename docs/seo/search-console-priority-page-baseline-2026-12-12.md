@@ -5,6 +5,10 @@
 **Date range in workbook:** 13 June–10 December 2026.
 **Status:** Historical export snapshot; not a live Search Console query or URL Inspection result.
 
+## Archive file integrity
+
+The Library contains three similarly named Search Console workbooks. The six-month file is distinct. The two three-month files, `souviks.co.in-Performance-on-Search-2026-12-12.xlsx` and `souviks.co.in-Performance-on-Search-2026-12-12(1).xlsx`, are byte-identical copies (same SHA-256). They are one 91-day source, not two independent exports, and must never be counted twice.
+
 ## Six-month property totals
 
 | Metric | Reported / recalculated value |
