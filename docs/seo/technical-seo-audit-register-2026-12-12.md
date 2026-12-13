@@ -109,7 +109,7 @@ Reference records in main:
 
 
 ### Repository source checked
-The SEO contract validates the site’s en, bn, hi and x-default alternates, uniqueness, target existence and destination self-canonicalization. Sampled generated pages carry language-specific canonicals and alternates.
+The SEO contract validates the India-targeted `en-IN`, `bn-IN`, `hi-IN` and `x-default` hreflang values, uniqueness, target existence and destination self-canonicalization. The URL prefixes remain `/en/`, `/bn/` and `/hi/`; hreflang values do not require changing those paths. Sampled generated pages carry language-specific canonicals and alternate destinations.
 
 ### Interpretation and decision
 The strategy PDF explicitly targets the current language routes to India with `en-IN`, `hi-IN` and `bn-IN`. These are valid language-region values: Google defines the region as an optional second code and permits a language/region target such as `en-IN`. Language-only values (`en`, `hi`, `bn`) are also valid, but are geographically broader.
