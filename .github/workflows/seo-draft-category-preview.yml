@@ -1,0 +1,70 @@
+name: SEO Draft Category Preview Build
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "assets/data/categories.json"
+      - "scripts/catalogue/enrich_entities.py"
+      - "scripts/catalogue/product_card.py"
+      - "scripts/catalogue/application_display.py"
+      - "scripts/audit/test_entity_category_rendered_output.py"
+      - "en/categories/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: souviks-seo-category-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    if: ${{ github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'github-actions[bot]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out PR head
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate entity pages from canonical catalogue data
+        run: python3 scripts/catalogue/enrich_entities.py
+
+      - name: Verify generated category SEO output
+        run: python3 scripts/audit/test_entity_category_rendered_output.py
+
+      - name: Check generated diff
+        run: git diff --check
+
+      - name: Commit only the five approved English category pages
+        shell: bash
+        env:
+          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          git add -- \
+            en/categories/filters.html \
+            en/categories/brakes.html \
+            en/categories/bearings.html \
+            en/categories/clutch-parts.html \
+            en/categories/suspension-steering.html
+
+          if git diff --cached --quiet; then
+            echo "Generated category HTML already matches the approved source data."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build approved SEO category preview pages"
+          git push origin "HEAD:${HEAD_BRANCH}"
