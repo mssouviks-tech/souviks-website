@@ -229,3 +229,41 @@ The Cloudflare preview comment confirms a successful preview deployment for an e
 - [ ] Latest branch preview and generated HTML checked against intended changes.
 
 No routing, robots, canonical, hreflang or public URL changes are proposed by this audit register.
+
+
+## 8. Production content crawl — 13 December 2026
+
+**Crawler:** Firecrawl live crawl, with cache disabled for the selected pages (`maxAge=0`).  
+**Scope:** 18 requested English/Bengali/Hindi category, brand and vehicle landing-page paths; 16 pages were returned as completed.  
+**URL discovery:** The site map returned 1,000 URLs at the configured result limit. This is a capped inventory, not proof that 1,000 is the full site URL count. The public sitemap index and category sitemap were reachable.  
+**Crawl usage:** 80 credits for the 16 returned pages.
+
+### Crawl result
+
+All 16 returned pages responded with HTTP 200 and page metadata reported `index,follow,max-image-preview:large`. Each returned page had a non-empty, page-specific title and meta description. English/Bengali/Hindi metadata descriptions were localized on the sampled locale versions. Entity H1 headings matched the page entity. The category and brand templates exposed their catalogue context, part-identification guidance, FAQs and product gallery; vehicle templates exposed grouped compatible-product galleries.
+
+| Page group | English page | Rendered product links/cards |
+|---|---|---:|
+| Category | Filters | 113 |
+| Category | Suspension & Steering | 571 |
+| Category | Brakes | 412 |
+| Category | Bearings | 161 |
+| Category | Clutch Parts | 83 |
+| Brand | TVS Girling | 129 |
+| Brand | Tata Genuine Parts | 101 |
+| Vehicle | Tata Signa | 96 |
+| Vehicle | Tata LPT | 262 |
+| Vehicle | Tata Ace | 74 |
+
+The sampled Bengali and Hindi pages returned matching product-link counts for Filters (113), TVS Girling (129) and Tata Genuine Parts (101). Localized descriptions and supporting FAQ/part-identification text were present; official product, brand and component terms remained in catalogue form.
+
+### Reconciliation flags and evidence boundary
+
+- **Tata LPT:** the live crawl rendered 262 product links, while an earlier URL-map search snippet reported 330 active products.
+- **Tata Ace:** the live crawl rendered 74 product links, while an earlier URL-map search snippet reported 80 active products.
+- Treat the live crawl as the current rendered-page observation, not as the source of truth for the catalogue. Reconcile both counts against the production catalogue projection/build output and the actual card DOM before editing page copy or counts.
+- The Bengali and Hindi Suspension & Steering paths were requested but were not returned in this crawl. This does not establish a 404 or noindex condition; fetch each route directly and verify its sitemap entry.
+- HTML and raw HTML were omitted because the crawl was run with PII redaction. Consequently this run does **not** verify canonical tags, reciprocal hreflang tags, structured-data JSON-LD or exact HTML heading hierarchy. Those remain separate checks.
+- A successful public crawl does not provide Google indexing verdicts, Google-selected canonicals, Search Console query-to-page data, GA4 events, Core Web Vitals field data or backlink coverage.
+
+**Decision:** Public site crawl access is working. The crawl confirms that the selected page templates return indexable-looking content and real product galleries, but it does not close the outstanding Search Console/GA4/CrUX P0 evidence requirements or replace the full-site SEO audit.
