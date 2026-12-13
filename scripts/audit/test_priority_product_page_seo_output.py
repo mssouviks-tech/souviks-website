@@ -114,7 +114,7 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 for term in expected["required_title_terms"]:
                     self.assertIn(term.casefold(), title.casefold())
                 self.assertFalse(
-                    re.search(r"\\b(?:and|or|with|of|for|plus|[&+])\\s*(?:\\|\\s*)souviks$",
+                    re.search(r"\b(?:and|or|with|of|for|plus|[&+])\s*(?:\|\s*)souviks$",
                                title, flags=re.IGNORECASE),
                     title,
                 )
