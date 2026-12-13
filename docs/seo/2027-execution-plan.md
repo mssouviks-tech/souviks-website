@@ -259,3 +259,18 @@ PR #291 remains draft until the workstreams above have been addressed to an agre
 - [ ] Keep Google URL Inspection, page-filtered queries, GA4 lead/order reconciliation, backlink baseline and CrUX field CWV as separate P0 requirements. Public crawlability does not verify those data sources.
 
 The targeted crawl used 80 Firecrawl credits. Full details and limits are in `docs/seo/technical-seo-audit-register-2026-12-12.md`.
+
+
+## Source-level HTML and product-sitemap audit — 13 December 2026
+
+- [x] Read the live product sitemap: 6,204 language-specific URLs, split evenly across English, Bengali and Hindi (2,068 per locale). This is not a count of distinct products.
+- [x] Crawl a stratified 15-URL product sample (five product records across three locales). Sampled pages returned HTTP 200, self-canonicals, indexable robots directives, reciprocal `en`/`bn`/`hi`/`x-default` alternates and consistent Product JSON-LD identity and INR price across language variants.
+- [x] Verify category, brand, vehicle and product structured-data types in raw source HTML. Entity pages use CollectionPage/ItemList/BreadcrumbList with Brand or Vehicle where appropriate; Product JSON-LD is confined to PDPs in the inspected sample. The crawler's initial AI summary was a false positive; it is not used as defect evidence.
+- [x] Confirm Offer availability is intentionally emitted only from explicit recognized stock-state fields. Do not infer `InStock` or another status from price or an “availability subject to confirmation” message.
+- [x] Identify GS SBAM 495 stale PDP markup: H1/image alt say 14-inch while canonical product name says 10-inch; visible vehicle row says Tata LPT while canonical catalogue data says Ashok Leyland U-Truck. PR #291 now stages generator synchronization of H1, primary-image labels, embedded vehicles and the visible fitment row, with regression tests. Production regeneration and three-locale re-crawl remain pending.
+- [x] Check the Bosch F002-H27-738-4AR legacy URL and current catalogue destination. The declared canonical target `...0-5-litre-diesel-filter-kit-cloth-coil` returns 200 and is in the product sitemap; the unused intermediate 404 is not the canonical.
+- [ ] Re-crawl the generated candidate after its final build, including the corrected SBAM 495 PDPs in en/bn/hi.
+- [ ] Reconcile Tata LPT/Ace rendered card-count differences and directly verify Bengali/Hindi Suspension & Steering.
+- [ ] Keep live URL Inspection, page-filtered queries, GA4 lead/order reconciliation, backlink baseline and CrUX field CWV open; a public HTML crawl cannot provide those measurements.
+
+Full sample scope, evidence boundaries and the SBAM 495 repair are recorded in `docs/seo/technical-seo-audit-register-2026-12-12.md`.
