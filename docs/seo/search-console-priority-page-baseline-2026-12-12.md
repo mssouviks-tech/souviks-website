@@ -59,8 +59,8 @@ Do not use this historical snapshot as a live baseline after the site changes; s
 
 ## Archived six-month export detail — reconciled 13 December 2026
 
-**Workbook:** `souviks.co.in-Performance-on-Search-2026-12-12 (1).xlsx`  
-**Workbook filters:** Search type = Web (text-based); Date = Last 6 months.  
+**Workbook:** `souviks.co.in-Performance-on-Search-2026-12-12 (1).xlsx`
+**Workbook filters:** Search type = Web (text-based); Date = Last 6 months.
 **Daily chart:** 181 dates, 13 June–10 December 2026.
 
 ### Monthly trend
