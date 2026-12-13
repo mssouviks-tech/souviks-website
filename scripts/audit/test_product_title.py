@@ -125,6 +125,34 @@ class ProductTitleShorteningTests(unittest.TestCase):
         self.assertIn("190 Dia", title)
         self.assertNotIn("(CP +", title)
 
+    def test_high_impression_product_titles_preserve_distinguishing_terms(self) -> None:
+        cases = [
+            (
+                "Tata Genuine Parts",
+                "886720000004",
+                "Water Pump 2518 E3 Mod. High Flow",
+                ("Water Pump 2518", "High Flow"),
+            ),
+            (
+                "Tata Genuine Parts",
+                "278618999994",
+                "Oil Filter Element Spinon BS4",
+                ("Oil Filter", "Spinon BS4"),
+            ),
+            (
+                "Tata Genuine Parts",
+                "554629100109",
+                "Concentric Slave Cylinder Assy. BS6",
+                ("Concentric Slave Cylinder",),
+            ),
+        ]
+        for brand, part, name, required_terms in cases:
+            with self.subTest(part=part):
+                title = build_product_page_title(brand, part, name)
+                self.assertLessEqual(len(title), 70)
+                for term in required_terms:
+                    self.assertIn(term, title)
+
     def test_shared_part_identity_uses_distinct_recorded_vehicle_qualifiers(self) -> None:
         products = [
             {
