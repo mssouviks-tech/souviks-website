@@ -111,5 +111,3 @@ For the eight exact-reference records (FF5551, LF9028, 885425092829, 88542510282
 - [x] Wire that rendered-output check into the draft SEO category preview build and stage the five product HTML files only after generation and validation.
 - [ ] Complete the current draft preview build, inspect its generated HTML and confirm all five corrections in the deployed PR preview. The production pages remain unchanged until the consolidated PR is released.
 - [ ] Run the full Catalogue PR Release Gate after the PR is legitimately marked ready for review; do not treat this lightweight preview contract as a substitute for the full release gate.
-
-
