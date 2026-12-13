@@ -438,3 +438,10 @@ DataForSEO also returned a target-level spam score of 0 for PartsDeal and Trendy
 **Interpretation:** Trendy currently has the largest measurable authority and keyword footprint among the strategy's three named competitors in this index; PartsDeal has a smaller but material link footprint; CV Spares is poorly represented in this index, which does not prove a lack of backlinks. Souviks' detected footprint is much smaller than Trendy's and PartsDeal's. This comparison supports building relevant authority and stronger category/brand/product intent coverage, but does not establish that backlink volume is the cause of any ranking gap.
 
 **Limitations:** DataForSEO's keyword index is a sample of tracked India/English terms. Its ETV is an estimate, not actual traffic, and the keyword index can change. Search Console remains the source for Souviks' actual organic clicks/impressions. Competitor Search Console data is not available; no direct-traffic or conversion comparisons are made.
+## 14. Product identifier semantics and schema audit — 13 December 2026
+
+The catalogue contains 2,083 records; 141 have both `part_number` and `manufacturer_part_number` populated with different values, across 18 brands. This divergence is a review signal, not proof that every alternate value is an OEM reference. The current rendered product UI distinguishes **Part Number** from **OEM / Manufacturer Reference**.
+
+Source-backed checks on Fleetguard LF9028 and WABCO DDU Repair Kit confirm that the branded product number should populate Schema.org `Product.mpn`, while the OEM/vehicle reference remains an additional identifier and visible reference. PR #291 corrects the helper, generator, SEO-contract checker and structured-data validator to use `part_number` first and retains all reference arrays. Targeted regressions verify the OEM values remain visible.
+
+Do not bulk-relabel the remaining 139 divergent records. Reconcile each brand/supplier family against its official catalogue or invoice source before changing the source field or public label. The full catalogue audit remains open.
