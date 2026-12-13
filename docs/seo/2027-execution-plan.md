@@ -131,13 +131,16 @@ The connected Search Console reporting permission was not available during the i
 ## Consolidated backlog
 
 ### P0 — Measurement and evidence baseline
-- [ ] Re-export Search Console performance for page-filtered priority URLs and query groups. The original six-month workbook has been analysed, but it is not a URL Inspection or complete query-to-page export.
-- [ ] Inspect sample URLs for index state, user-declared canonical and Google-selected canonical.
+- [x] Reconcile the archived six-month GSC workbook (13 June–10 December 2026) and the separate 91-day workbook/report (11 September–10 December 2026). Detailed property, device, country, page, query and search-appearance evidence is recorded in docs/seo/search-console-priority-page-baseline-2026-12-12.md.
+- [ ] Export Queries with an individual page filter for each of the seven priority URLs. The archive's Queries and Pages tabs are separate top-1,000 reports; they do not form a query-by-page matrix.
+- [x] Review archived index coverage classifications: 306 discovered-not-indexed URLs and 351 historical Google-selected-canonical-difference rows. Their route/language composition and staleness limitations are recorded in docs/seo/technical-seo-audit-register-2026-12-12.md.
+- [ ] Run fresh URL Inspection on representative product, category, brand and vehicle URLs; compare verdict, fetch state, last crawl, user canonical and Google-selected canonical. Historical coverage CSVs are not a current substitute.
 - [x] Add privacy-minimised `whatsapp_click` event tracking for WhatsApp CTAs; preserve distinction between click and received enquiry.
-- [ ] Record GA4 organic sessions, landing pages and conversion events in the live property; validate event receipt and deduplication.
-- [ ] Establish referring-domain baseline and record quality/relevance, not just third-party authority scores. The competitor register records the comparison limitations and the evidence still required.
-- [ ] Capture fresh mobile CrUX/Lighthouse results for homepage, category, brand, vehicle, product and B2B templates.
-- [ ] Save the baseline and limitations in a dated audit record.
+- [ ] Record GA4 organic sessions, landing pages and conversion events in the live property; validate event receipt, deduplication and lead/order reconciliation. No usable GA4 export was found in the SEO/GSC archive.
+- [ ] Establish a referring-domain baseline and assess link quality/relevance. The archived 16 November GSC Links CSVs contain headers only; this is not evidence of zero backlinks.
+- [x] Capture a synthetic browser LCP baseline for homepage, listing and product templates (12 December 2026); it is recorded separately from field Core Web Vitals.
+- [ ] Capture fresh mobile and desktop CrUX field LCP/INP/CLS data and extend template coverage. Synthetic Lighthouse/CDP results are not field CWV.
+- [x] Save the archive findings and evidence limitations in the dated Search Console priority-page and technical SEO audit registers.
 
 ### P1 — Existing landing pages and technical SEO
 ### Local business identity
