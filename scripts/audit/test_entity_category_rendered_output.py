@@ -108,6 +108,10 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                 self.assertEqual(parser.title, expected["title"])
                 self.assertEqual(parser.metadata.get("og:title"), expected["title"])
                 self.assertEqual(parser.metadata.get("twitter:title"), expected["title"])
+                description = parser.metadata.get("description", "").strip()
+                self.assertGreaterEqual(len(description), 70)
+                self.assertLessEqual(len(description), 158)
+                self.assertNotIn("The listed range.", description)
                 self.assertEqual(parser.h1, expected["h1"])
                 self.assertEqual(
                     parser.canonical,
