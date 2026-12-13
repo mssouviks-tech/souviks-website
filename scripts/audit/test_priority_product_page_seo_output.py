@@ -38,6 +38,18 @@ TARGETS = {
         "brand": "Tata Genuine Parts",
         "required_title_terms": ("High Flow",),
     },
+    "lf0902800-lf9028": {
+        "part": "LF9028",
+        "brand": "Fleetguard",
+        "required_title_terms": ("LF9028",),
+        "oem_reference": "252718130145",
+    },
+    "wabco-300003086-ddu-repair-kit": {
+        "part": "300003086",
+        "brand": "WABCO",
+        "required_title_terms": ("DDU Repair Kit",),
+        "oem_reference": "885444202516",
+    },
 }
 
 
@@ -49,6 +61,8 @@ class ProductMetadataParser(HTMLParser):
         self.jsonld_scripts: list[str] = []
         self.canonical = ""
         self.in_title = False
+        self.in_script = False
+        self.visible_text_parts: list[str] = []
         self.current_script: list[str] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -61,21 +75,27 @@ class ProductMetadataParser(HTMLParser):
             self.canonical = values.get("href", "")
         elif tag == "title":
             self.in_title = True
-        elif tag == "script" and values.get("type", "").casefold() == "application/ld+json":
-            self.current_script = []
+        elif tag == "script":
+            self.in_script = True
+            if values.get("type", "").casefold() == "application/ld+json":
+                self.current_script = []
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self.in_title = False
-        elif tag == "script" and self.current_script is not None:
-            self.jsonld_scripts.append("".join(self.current_script))
-            self.current_script = None
+        elif tag == "script":
+            if self.current_script is not None:
+                self.jsonld_scripts.append("".join(self.current_script))
+                self.current_script = None
+            self.in_script = False
 
     def handle_data(self, data: str) -> None:
         if self.in_title:
             self.title_parts.append(data)
         if self.current_script is not None:
             self.current_script.append(data)
+        elif not self.in_script and not self.in_title:
+            self.visible_text_parts.append(data)
 
 
 def _structured_product(parser: ProductMetadataParser) -> dict:
@@ -134,6 +154,13 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 self.assertEqual(product.get("mpn"), expected["part"])
                 self.assertEqual(product.get("brand", {}).get("name"), expected["brand"])
                 self.assertTrue(product.get("sku"), "Missing catalogue SKU")
+                visible_text = " ".join(parser.visible_text_parts)
+                if expected.get("oem_reference"):
+                    self.assertIn(
+                        expected["oem_reference"],
+                        visible_text,
+                        "OEM reference must remain visible separately from Product.mpn.",
+                    )
                 offers = product.get("offers")
                 if isinstance(offers, dict):
                     self.assertNotIn(
