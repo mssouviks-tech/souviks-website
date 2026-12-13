@@ -14,6 +14,7 @@ from product_seo import (  # noqa: E402
     build_product_meta_description,
     build_product_schema_description,
     is_weak_product_description,
+    product_part_number,
     schema_availability_url,
     sync_product_page_identity_markup,
     sync_product_page_vehicle_summary_markup,
@@ -51,6 +52,46 @@ class ProductSeoTests(unittest.TestCase):
         self.assertIn("Clutch Accessories", improved)
         self.assertIn("Tata Prima 430", improved)
         self.assertNotIn("before ordering", improved.lower())
+
+    def test_brand_part_number_precedes_oem_cross_reference_in_snippet(self) -> None:
+        product = {
+            "id": "SVKS000347",
+            "brand_name": "Fleetguard",
+            "product_name": "LF0902800 (LF9028)",
+            "name": "LF0902800 (LF9028)",
+            "part_number": "LF9028",
+            "partNumber": "LF9028",
+            "manufacturer_part_number": "252718130145",
+            "manufacturer_part_numbers": ["252718130145"],
+            "description": (
+                "Genuine Fleetguard lube oil filter cross-referenced to Tata Genuine "
+                "Parts 252718130145. Designed for heavy-duty diesel engine lubrication "
+                "systems; confirm the filter housing and engine variant before ordering."
+            ),
+            "vehicles": ["Tata LPT"],
+        }
+        self.assertEqual(product_part_number(product), "LF9028")
+        snippet = build_product_meta_description(product, language="en")
+        self.assertIn("LF9028", snippet)
+        self.assertNotIn("Part No. 252718130145", snippet)
+        self.assertNotIn("(Part No. 252718130145)", snippet)
+
+    def test_oem_reference_remains_separate_from_brand_part_number(self) -> None:
+        product = {
+            "brand_name": "WABCO",
+            "product_name": "DDU Repair Kit",
+            "part_number": "300003086",
+            "manufacturer_part_number": "885444202516",
+            "manufacturer_part_numbers": ["885444202516"],
+            "description": (
+                "WABCO DDU Repair Kit is catalogued under WABCO product reference "
+                "300003086 and carries the vehicle/OE reference 885444202516."
+            ),
+        }
+        self.assertEqual(product_part_number(product), "300003086")
+        snippet = build_product_meta_description(product, language="en")
+        self.assertIn("300003086", snippet)
+        self.assertNotIn("Part No. 885444202516", snippet)
 
     def test_clutch_set_meta_description_does_not_end_in_a_partial_component_list(self) -> None:
         product = {
