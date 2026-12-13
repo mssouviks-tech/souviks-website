@@ -79,3 +79,37 @@ Staged correction in PR #291:
 - [x] Add a lightweight Draft Validation source contract for the slug override, dimensions, fitment guardrail and all eight redirect paths.
 
 **Release verification still required:** the full Catalogue PR Release Gate is intentionally skipped while PR #291 is Draft. Once the PR is marked ready, its generated catalogue must prove the three localized `50-mm-bell-crank-washer-6mm-thickness.html` pages exist, contain the corrected product data, and pass the legacy redirect contract. Do not treat the source correction as production-published before that gate and deployment.
+
+
+## 6. Production SEO metadata audit — 13 December 2026
+
+**Scope:** Eight exact-reference product pages and two additional commercial product pages were fetched from production on 13 December. The pages returned HTTP 200, declared index/follow, self-canonicalized and exposed Product plus BreadcrumbList JSON-LD with four image URLs in the sampled records. This is a targeted sample, not a complete catalogue crawl or a Google rich-result validation.
+
+### Confirmed metadata defects
+
+| Reference | Production defect observed | PR #291 correction staged |
+|---|---|---|
+| 885425092829 | Title ends in a partial parenthetical component list: `Set of 3 (CP + PR +`. | Product-title truncation guard keeps the recorded 190 Dia terminal qualifier and removes incomplete parentheses. |
+| 885425102829 | Title ends with a dangling ampersand; meta description ends `Bearing and (Part No. ...)`. | Title truncation guard plus meta-description finalizer; regression now checks case-insensitively for the exact broken phrase and a dangling connector before the part-number label. |
+| 554629100109 | Title truncates after “Concentric Slave”, omitting “Cylinder”. | Title-budget adjustment and rendered output assertion require “Concentric Slave Cylinder”. |
+| 278618999994 | Title omits the distinguishing “Spinon BS4” variant. | Terminal variant handling and rendered output assertion require “Spinon BS4”. |
+| 886720000004 | Title omits the distinguishing “High Flow” variant. | Terminal variant handling and rendered output assertion require “High Flow”. |
+
+The product-name generator change preserves the recorded brand and public catalogue reference while leaving more of the product identity in the 70-character title budget. No product name, MPN, vehicle fitment, price or availability was edited by this SEO-only correction.
+
+### Structured-data parity sample
+
+For the eight exact-reference records (FF5551, LF9028, 885425092829, 885425102829, 554629100109, WABCO DDU repair kit, 278618999994 and 886720000004), the live Product JSON-LD exposed the expected catalogue SKU, brand, recorded MPN field and INR offer price. Four image URLs were present per sampled product. The offer did not expose an explicit `availability` value in this sample; do not infer stock from the existence of an Offer or price.
+
+**Unresolved identity review:** LF9028 remains a data-governance question: the product title identifies Fleetguard LF0902800 (LF9028), while `mpn` is currently 252718130145. The worklist already flags that value as a possible Tata OE cross-reference rather than a Fleetguard manufacturer part number. Do not change the field without the manufacturer's cross-reference evidence.
+
+### Regression and rendered-output gate
+
+- [x] Add the three terminal-variant title cases to `scripts/audit/test_product_title.py`.
+- [x] Make the 885425102829 snippet assertion case-insensitive so it catches the actual lowercase production defect.
+- [x] Add `scripts/audit/test_priority_product_page_seo_output.py` to compare generated title, description, social metadata, canonical, Product JSON-LD brand, MPN and SKU for the five corrected pages.
+- [x] Wire that rendered-output check into the draft SEO category preview build and stage the five product HTML files only after generation and validation.
+- [ ] Complete the current draft preview build, inspect its generated HTML and confirm all five corrections in the deployed PR preview. The production pages remain unchanged until the consolidated PR is released.
+- [ ] Run the full Catalogue PR Release Gate after the PR is legitimately marked ready for review; do not treat this lightweight preview contract as a substitute for the full release gate.
+
+
