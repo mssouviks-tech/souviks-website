@@ -98,6 +98,23 @@ The connected Search Console reporting permission was not available during the i
 - [x] Add docs/seo/fitment-evidence-template.md so product-to-vehicle claims can be tied to a source, exact variant, limitations, reviewer and public-disclosure approval.
 - [ ] Both Centre drafts remain internal pending keyword/URL approval, named reviewer, asset permissions and public part-number disclosure decision.
 
+## P0 evidence audit from the archive — 13 December 2026
+
+### Search Console performance export
+- [x] Reconciled the six-month Search Console workbook (Web; 13 June–10 December 2026) and the separate 91-day report (11 September–10 December 2026). The six-month baseline is 1,184 clicks / 50,197 impressions / 2.36% CTR / position 8.82; the 91-day baseline remains 1,050 / 43,322 / 2.42% / 8.34. Detailed monthly, device, country, search-appearance, page and visible-query tables are in docs/seo/search-console-priority-page-baseline-2026-12-12.md.
+- [ ] Export Queries with an individual page filter for each of the seven priority URLs and compare the same device/date/search-type scope. The archived workbook has separate top-1,000 Queries and Pages sheets; it is not a query-by-page matrix. Do not assign a visible query to a target URL without this evidence.
+- [x] Record archive limitations: visible query rows total 73 clicks / 5,766 impressions, substantially below property totals; the page-row sum exceeds the chart click total and is not additive. Use daily Chart totals for property-level reporting and individual Pages rows for page ranking.
+
+### Historical index coverage / canonical evidence
+- [x] Re-read the archived 23–24 November coverage classifications. The 306 discovered-not-indexed set contains 298 products, 4 brands and 4 static pages; all are marked with a 1970-01-01 no-crawl sentinel, not an actual crawl date.
+- [x] Re-read the archived 351 Google-selected-canonical-difference set. It contains 324 product, 16 brand, 8 vehicle, 1 category and 2 other URLs; 268 are `.html` aliases and 83 are clean extensionless URLs. The classification file records 249 existing clean-route redirects, 79 clean URLs requiring Google-selected-canonical comparison, 22 routes previously awaiting PR #268 host/path normalization, and 1 existing Pages redirect.
+- [ ] Run fresh URL Inspection on representative product, category, brand and vehicle pages. The archived coverage exports are historical and do not provide current indexing verdicts, fetch state, last crawl or Google-selected canonical.
+
+### GA4, backlinks and field performance
+- [ ] GA4: no usable GA4 event/session/lead export was surfaced in the SEO/GSC archive. Verify the linked GA4 property, event receipt, deduplication and lead/order reconciliation in the live property before reporting organic conversions.
+- [ ] Backlinks: the two archived 16 November GSC Links CSVs (`Latest links` and `More sample links`) contain headers only and zero data rows. This is an empty export, not evidence that Souviks has zero backlinks. Obtain a complete Search Console Links export plus one third-party referring-domain index before setting an authority baseline.
+- [ ] Core Web Vitals: the 12 December synthetic CDP LCP baseline is already recorded, but it is not CrUX field data. Fresh mobile and desktop field LCP/INP/CLS remains open.
+
 ## Existing foundations to preserve and verify
 
 | Area | Existing implementation found | Remaining verification |
