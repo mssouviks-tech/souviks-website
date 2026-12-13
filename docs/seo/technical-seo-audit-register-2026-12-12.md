@@ -327,6 +327,95 @@ The live legacy English URL `/en/products/f002-h27-738-4ar-diesel-filter-kit` re
 ### Remaining limits
 
 - Production hreflang values in the sampled pages are currently `en`, `bn`, `hi` and `x-default`. The India-targeted `en-IN`, `bn-IN`, `hi-IN` values exist only in the PR #291 candidate until its release.
-- This crawl does not provide Google URL Inspection verdicts or Google-selected canonicals, Search Console query-to-page rows, GA4 lead/order reconciliation, CrUX field Core Web Vitals or a backlink baseline.
+- This crawl does not provide Google URL Inspection verdicts or Google-selected canonicals, Search Console query-to-page rows, or GA4 lead/order reconciliation. A third-party backlink baseline and origin-level PHONE CrUX field data were added on 13 December 2026; desktop CrUX and page-template coverage remain unavailable.
 - Tata LPT (262 rendered cards) and Tata Ace (74 rendered cards) still require reconciliation against the earlier crawler-map snippets (330 and 80 respectively).
 - Bengali and Hindi Suspension & Steering pages remain unverified because PII-redacted extraction exceeded the crawler size limit.
+
+
+## 10. Third-party organic visibility and competitor baseline — 13 December 2026
+
+**Provider:** DataForSEO, Google India database, English language. These are third-party estimates, not Search Console observations, actual sessions or orders.
+
+### Domain visibility
+
+| Metric | Provider result |
+|---|---:|
+| Tracked organic keywords | 9 |
+| Estimated traffic value (ETV) | 16.65 (provider estimate) |
+| Keywords in positions 1–10 | 0 |
+| Keywords in positions 11–20 | 1 |
+| Keywords in positions 21–30 | 1 |
+| Keywords in positions 31–50 | 3 |
+| Keywords in positions 51–100 | 4 |
+| Tracked paid keywords | 0 |
+
+The nine tracked keywords were:
+
+| Keyword | Search-volume estimate | Position | Ranking URL |
+|---|---:|---:|---|
+| Knorr-Bremse | 9,900 | 93 | Bengali Knorr-Bremse brand page |
+| Tata Genuine Parts | 6,600 | 66 | English Tata Genuine Parts brand page |
+| Texspin bearing | 2,900 | 27 | English Texspin brand page |
+| Texspin bearings ltd | 2,900 | 45 | English Texspin brand page |
+| Texspin | 1,600 | 34 | English Texspin brand page |
+| TVS Girling | 1,600 | 18 | English TVS Girling brand page |
+| Danblock brakes | 1,000 | 70 | English Brakes category |
+| Jai Automotive Components Limited | 1,000 | 81 | English JAI brand page |
+| Clutch assembly price | 880 | 40 | English Clutch Parts category |
+
+**Interpretation:** TVS Girling is the clearest tracked ranking opportunity in positions 11–20. Texspin bearing is the next practical target at position 27. Tata Genuine Parts has a larger search-volume estimate but is much further back at position 66. The provider found only nine tracked keywords, so this is a limited market-index sample, not a complete keyword inventory. The apparent difference from Search Console's property-level average position of 8.81 is not a contradiction that can be resolved by averaging: the sources, keyword coverage and calculation methods differ. Continue to use GSC as the first-party performance source.
+
+### Search competitors and benchmark domains
+
+The DataForSEO competitor endpoint returned 198 domains with Google India keyword overlap. Several are broad marketplaces/directories rather than direct product-page competitors. The following are useful scale benchmarks only:
+
+| Domain | Shared keywords | Tracked organic keywords on domain | Organic ETV estimate |
+|---|---:|---:|---:|
+| Boodmo | 7 | 20,504 | 289,190 |
+| Moglix | 5 | 131,313 | 868,399 |
+| IndiaMART | 4 | 1,132,123 | 15,160,019 |
+| PartsBigBoss | 2 | 4,556 | 15,957 |
+
+ETV is a provider-estimated traffic-value metric, not verified traffic or revenue. These figures do not replace the strategy's qualitative competitor shortlist (PartsDeal, Trendy Automobile Components and CV Spares); do not rename them as the definitive top three direct competitors without a separate intent and product-range comparison.
+
+## 11. Referring-domain baseline and link verification — 13 December 2026
+
+**Provider:** DataForSEO live backlinks endpoints, supplemented by live page fetches.
+
+| Metric | DataForSEO result |
+|---|---:|
+| Backlinks in summary | 10 |
+| Referring domains | 1 |
+| Referring pages | 5 |
+| Referring pages marked nofollow | 5 |
+| Referring-domain spam score | 5 |
+| First seen | 21 September 2026 |
+
+The only returned referring domain was `agenttru.st`. Its five listed rows were all nofollow, rank 0, and pointed to Souviks' `/.well-known/agent-card.json` at the root or malformed host variants (`ww`, `wwww`, `qqq`, `wwe`). The listed last-seen dates were the same as their September first-seen dates.
+
+A current fetch on 13 December returned HTTP 404 for the three sampled source pages (`/agent/souviks.co.in`, `/agent/ww.souviks.co.in` and `/agent/wwww.souviks.co.in`). Both the root and www `/.well-known/agent-card.json` targets also returned HTTP 404. These are not usable editorial links or evidence of meaningful authority. Do not submit a disavow file on this evidence alone; there is no verified manipulative followed link here to disavow.
+
+**Working assessment:** one provider-detected referring domain, zero verified valuable editorial referring domains in this sample. Recheck the link index periodically and prioritise earning relevant followed links from suppliers, trade bodies, workshops, fleets and technical institutes. The archived 16 November GSC Links exports still contain headers only; that historical export is not evidence of zero links.
+
+### Moz data-quality note
+
+Moz's domain-metrics endpoint returned a nominal Domain Authority/Page Authority of 1, but also returned HTTP code 0, no crawl date, no title and zero link counts. Treat this as an unpopulated provider record, not a reliable authority score. No Moz-based DA claim is made in this register.
+
+## 12. Chrome UX Report field Core Web Vitals — 13 December 2026
+
+**Source:** Chrome UX Report (CrUX), Google, CC BY 4.0. **Collection period:** 14 November–11 December 2026 (trailing 28 days). This is field data from real Chrome users, distinct from the synthetic CDP/Lighthouse baseline.
+
+The origin-level record contained phone traffic only (100% PHONE). The desktop-specific CrUX request returned no data, indicating insufficient data for that form factor.
+
+| PHONE metric | p75 | Rating |
+|---|---:|---|
+| Largest Contentful Paint | 2,049 ms | Good |
+| Interaction to Next Paint | 128 ms | Good |
+| Cumulative Layout Shift | 0.00 | Good |
+| First Contentful Paint | 1,870 ms | Needs improvement |
+| Time to First Byte | 1,185 ms | Needs improvement |
+
+The origin-level Core Web Vitals assessment passes because LCP, INP and CLS are all good at p75. However, FCP and TTFB remain above their good thresholds. Images accounted for 75.21% of LCP resource types in the returned distribution; the p75 LCP image resource load duration was 533 ms and element render delay was 288 ms.
+
+**Action:** retain the mobile template work already recorded, investigate origin response latency/TTFB and FCP, and recheck CrUX after release. Do not claim desktop field CWV or page-level template coverage from this origin-only, phone-only result.
+\n
