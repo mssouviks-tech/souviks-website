@@ -61,9 +61,11 @@ A real WhatsApp enquiry should be recorded in the sales funnel by staff after th
 
 - `generate_lead` is a high-level GA4 lead signal. Use the first-party lead record to determine what was submitted and whether it qualifies.
 - Contact / Request-a-Part / RFQ form submissions persist a sales lead with the appropriate lead type.
+- `request_part_click` is a CTA-click signal that a visitor opened the Request a Part journey; it is not a form start or submitted lead.
 - `request_part_start` fires once on the first user interaction with a Request a Part field. After a successful send and form reset, a new request journey can record a new start.
 - `request_part_submit` fires only after EmailJS accepts the Request a Part submission. It is a form-delivery signal, not proof that staff has reviewed or qualified the enquiry.
 - `request_part_start` and `request_part_submit` carry `form_type=request_part` plus the standard GA4 page metadata; they do not include names, phones, email addresses, vehicle details, part numbers or requirement text.
+- Use the `request_part_start` → `request_part_submit` relationship to calculate a start-to-submit rate and an abandonment estimate. Define the observation window (for example, within the same session or within 24 hours) before comparing periods. Do not treat a start with no same-session submit as proof that the visitor never contacted Souviks elsewhere.
 - Staff may record phone, WhatsApp, email, walk-in or other offline enquiries. These manual records represent an actual received enquiry only when staff has confirmed it.
 - First/last-touch attribution is stored with the lead when supported. Do not infer a successful conversation from a click event.
 
@@ -103,6 +105,8 @@ The GA4 purchase event represents the verified goods/payment event, not a later 
 | Zero-result rate | Internal searches returning zero results divided by all measured searches. | Safe aggregate search instrumentation; do not persist raw PII-containing queries. |
 | Contact-click rate | Email/phone/WhatsApp click events divided by relevant landing sessions. | GA4 and first-party email/phone contact-intent data |
 | Enquiry submission rate | Actual Contact / Request-a-Part / RFQ lead submissions divided by organic sessions. | GA4 + sales leads |
+| Request-a-Part start-to-submit rate | `request_part_submit` divided by `request_part_start`, using the same observation window and deduplication rule. | GA4; reconcile to first-party leads |
+| Request-a-Part abandonment estimate | Starts without a successful submit within the defined window divided by all starts; do not assume this means no offline enquiry occurred. | GA4; interpret alongside sales leads |
 | Qualified enquiry rate | Sales leads manually qualified by staff divided by received leads. | Sales funnel |
 | Order conversion | Verified paid orders divided by organic sessions or qualified enquiries, with the denominator explicitly named. | Orders/payments + GA4 |
 | Organic revenue | Reconciled net goods revenue from orders attributed to organic search; do not mix goods value with post-order freight quotes. | Sales/order system + GA4 |
