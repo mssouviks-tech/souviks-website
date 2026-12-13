@@ -246,3 +246,16 @@ Memberships, event costs, design, software and backlink-tool expenditure require
 ## Final consolidated merge gate
 
 PR #291 remains draft until the workstreams above have been addressed to an agreed completion state, all user approval gates are respected, the generated website is validated end-to-end, and the final full release/regression/performance checks pass. External activity that requires business approval must be clearly recorded as awaiting approval—not falsely marked complete.
+
+
+## Production content crawl — 13 December 2026
+
+- [x] Confirmed Firecrawl can reach the public site and its sitemaps. URL mapping returned 1,000 entries at the configured cap; this is not a complete URL census.
+- [x] Completed a cache-bypassed targeted crawl of 16 selected English/Bengali/Hindi category, brand and vehicle pages. All 16 returned HTTP 200 and `index,follow,max-image-preview:large`; sampled pages exposed product galleries and page-specific title/description metadata.
+- [x] Recorded rendered product-link counts: Filters 113; Suspension & Steering 571; Brakes 412; Bearings 161; Clutch Parts 83; TVS Girling 129; Tata Genuine Parts 101; Tata Signa 96; Tata LPT 262; Tata Ace 74.
+- [ ] Reconcile live rendered Tata LPT (262) and Tata Ace (74) counts against the production catalogue projection. Earlier URL-map snippets reported 330 and 80 respectively; do not change copy or counts until the source-of-truth comparison is complete.
+- [ ] Fetch Bengali and Hindi Suspension & Steering directly; those two requested locale paths were not returned in this crawl.
+- [ ] Re-run selected pages with HTML preserved to verify canonical, reciprocal hreflang and JSON-LD. PII-redacted markdown crawl did not expose raw HTML or those tags.
+- [ ] Keep Google URL Inspection, page-filtered queries, GA4 lead/order reconciliation, backlink baseline and CrUX field CWV as separate P0 requirements. Public crawlability does not verify those data sources.
+
+The targeted crawl used 80 Firecrawl credits. Full details and limits are in `docs/seo/technical-seo-audit-register-2026-12-12.md`.
