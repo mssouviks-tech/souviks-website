@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 import json
+import sys
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
+from application_display import public_applications
+
 PRODUCT_ID = "SVKS000981"
 PART_NUMBER = "886399000003"
 SLUG = "tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket"
@@ -128,6 +132,19 @@ class DefProductPageTests(unittest.TestCase):
         self.assertNotIn("lubrication", product.get("description", "").casefold())
         self.assertTrue(
             any("fitment qualification" in item.casefold() for item in product.get("applications", []))
+        )
+
+    def test_internal_fitment_qualification_is_not_exposed_as_a_public_application(self) -> None:
+        catalogue = json.loads(
+            (ROOT / "assets" / "data" / "catalogue-index.json").read_text(encoding="utf-8")
+        )
+        product = next(item for item in catalogue if item.get("id") == PRODUCT_ID)
+        self.assertEqual(
+            public_applications(product.get("applications", [])),
+            [
+                "Diesel Exhaust Fluid (DEF)",
+                "Selective Catalytic Reduction (SCR) exhaust-aftertreatment system",
+            ],
         )
 
     def test_generated_english_page_uses_correct_def_application_and_no_universal_fitment(self) -> None:
