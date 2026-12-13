@@ -450,7 +450,7 @@ def sync_product_page_identity_markup(source_html: str, product: dict[str, Any])
     escaped_attr = html.escape(name, quote=True)
 
     h1_pattern = re.compile(
-        r'(<h1\\b[^>]*class=["\\'][^"\\']*\\bpdp-title\\b[^"\\']*["\\'][^>]*>)(.*?)(</h1>)',
+        r'(<h1\b[^>]*class=["\'][^"\']*\bpdp-title\b[^"\']*["\'][^>]*>)(.*?)(</h1>)',
         flags=re.I | re.S,
     )
     source_html = h1_pattern.sub(
@@ -460,7 +460,7 @@ def sync_product_page_identity_markup(source_html: str, product: dict[str, Any])
     )
 
     image_alt_pattern = re.compile(
-        r'(<img\\b(?=[^>]*\\bid=["\\']pdpMainImage["\\'])[^>]*\\balt=["\\'])([^"\\']*)(["\\'])',
+        r'(<img\b(?=[^>]*\bid=["\']pdpMainImage["\'])[^>]*\balt=["\'])([^"\']*)(["\'])',
         flags=re.I | re.S,
     )
     source_html = image_alt_pattern.sub(
@@ -470,7 +470,7 @@ def sync_product_page_identity_markup(source_html: str, product: dict[str, Any])
     )
 
     main_image_label_pattern = re.compile(
-        r'(<div\\b(?=[^>]*class=["\\'][^"\\']*\\bpdp-main-image\\b[^"\\']*["\\'])[^>]*\\baria-label=["\\'])([^"\\']*)(["\\'])',
+        r'(<div\b(?=[^>]*class=["\'][^"\']*\bpdp-main-image\b[^"\']*["\'])[^>]*\baria-label=["\'])([^"\']*)(["\'])',
         flags=re.I | re.S,
     )
     source_html = main_image_label_pattern.sub(
@@ -500,8 +500,8 @@ def sync_product_page_vehicle_summary_markup(
     summary = ", ".join(vehicle_values) if vehicle_values else fallback
 
     row_pattern = re.compile(
-        r'(<div\\b[^>]*class=["\\'][^"\\']*\\bpdp-row\\b[^"\\']*["\\'][^>]*>\\s*'
-        r'<strong>\\s*(?:Compatible Vehicles|संगत वाहन|उपयुक्त वाहन|সামঞ্জস্যপূর্ণ গাড়ি|উপযুক্ত গাড়ি)\\s*</strong>\\s*<span>)(.*?)(</span>)',
+        r'(<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>\s*'
+        r'<strong>\s*(?:Compatible Vehicles|संगत वाहन|उपयुक्त वाहन|সামঞ্জস্যপূর্ণ গাড়ি|উপযুক্ত গাড়ি)\s*</strong>\s*<span>)(.*?)(</span>)',
         flags=re.I | re.S,
     )
     return row_pattern.sub(
