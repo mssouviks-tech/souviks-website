@@ -262,7 +262,7 @@ The sampled Bengali and Hindi pages returned matching product-link counts for Fi
 - **Tata LPT:** the live crawl rendered 262 product links, while an earlier URL-map search snippet reported 330 active products.
 - **Tata Ace:** the live crawl rendered 74 product links, while an earlier URL-map search snippet reported 80 active products.
 - Treat the live crawl as the current rendered-page observation, not as the source of truth for the catalogue. Reconcile both counts against the production catalogue projection/build output and the actual card DOM before editing page copy or counts.
-- The Bengali and Hindi Suspension & Steering paths were requested but were not returned in this crawl. This does not establish a 404 or noindex condition; fetch each route directly and verify its sitemap entry.
+- The Bengali and Hindi Suspension & Steering paths were requested but were not returned in this crawl. Direct follow-up extraction was attempted, but the crawler aborted because the page exceeded its PII-redaction size limit. This does not establish a 404 or noindex condition; route availability remains unverified.
 - HTML and raw HTML were omitted because the crawl was run with PII redaction. Consequently this run does **not** verify canonical tags, reciprocal hreflang tags, structured-data JSON-LD or exact HTML heading hierarchy. Those remain separate checks.
 - A successful public crawl does not provide Google indexing verdicts, Google-selected canonicals, Search Console query-to-page data, GA4 events, Core Web Vitals field data or backlink coverage.
 
