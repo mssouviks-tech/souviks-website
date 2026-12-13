@@ -417,5 +417,9 @@ The origin-level record contained phone traffic only (100% PHONE). The desktop-s
 
 The origin-level Core Web Vitals assessment passes because LCP, INP and CLS are all good at p75. However, FCP and TTFB remain above their good thresholds. Images accounted for 75.21% of LCP resource types in the returned distribution; the p75 LCP image resource load duration was 533 ms and element render delay was 288 ms.
 
+**Weekly history:** The CrUX History API returned 12 overlapping weekly 28-day windows from 23 August–5 December 2026 (phone only). The first eight windows had no complete Core Web Vitals pass data; from the window ending 14 November onward, all assessed LCP/INP/CLS records pass. p75 LCP changed from 2,144 ms (10 October) to 2,582 ms (24 October, needs improvement), then recovered to 2,003 ms (5 December, good). p75 FCP fell from 2,423 ms (7 November) to 1,861 ms (5 December) but remained just above the 1,800 ms good threshold. p75 TTFB peaked at 1,659 ms (7 November) and improved to 1,181 ms (5 December), still above the 800 ms good threshold. p75 INP was 116 ms on 14 November and 127 ms on 5 December (good); CLS remained 0 from the window ending 10 October onward.
+
+**Page-level coverage check:** CrUX URL-level PHONE lookups for homepage, product listing, Filters, TVS Girling, Tata LPT and a Tata Genuine Parts clutch PDP all returned no data on 13 December. This means there is not enough independently available CrUX traffic to report page-template metrics; the origin-level phone result remains the only field CWV measurement.
+
 **Action:** retain the mobile template work already recorded, investigate origin response latency/TTFB and FCP, and recheck CrUX after release. Do not claim desktop field CWV or page-level template coverage from this origin-only, phone-only result.
-\n
+
