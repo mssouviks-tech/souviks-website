@@ -6,7 +6,7 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 |---|---|---|---|
 | CP-00 Scope and baseline lock | 13–14 Dec 2026 | In Progress | Separate workstream/branch; Bangladesh and Sri Lanka only; Nepal monitoring; GSC archive date limitation documented; existing import and domestic routes classified correctly |
 | CP-01 Product and export readiness | 14–27 Dec | Blocked by owner / operational evidence | Up to 30 candidates individually verified for saleability, supplier route, brand/provenance, identity, fitment, origin, HS line, weights/packed dimensions, export price, MOQ and margin |
-| CP-02 Market and keyword validation | 28 Dec–10 Jan | Not Started | 30–50 target phrases researched separately per country; Keyword Planner volumes/trends/competition/CPC where available; dated SERPs; verifiable competitors; keyword-to-URL map |
+| CP-02 Market and keyword validation | 28 Dec–10 Jan | In Progress — initial web discovery only | 30–50 target phrases researched separately per country; Keyword Planner volumes/trends/competition/CPC where available; dated SERPs; verifiable competitors; keyword-to-URL map |
 | CP-03 Architecture and RFQ | 11–24 Jan | Not Started | Export hub, two distinct country pages and export RFQ in staging; required fields, validation, spam protection, email/CRM routing, consent, unique RFQ ID; domestic checkout regression passes |
 | CP-04 Product/content rollout | 25 Jan–7 Feb | Not Started | Only approved SKU/product data published; two expert-reviewed technical guides; unique destination context; internal links; no unsupported technical or authorisation claims |
 | CP-05 Technical SEO QA | 8–21 Feb | Not Started | HTTP 200, indexable, self-canonical, correct sitemap, valid reciprocal en-BD/en-LK only for genuine equivalent pages, accurate schema, mobile RFQ, privacy/security, analytics and performance evidence |
@@ -22,10 +22,10 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [x] Retrieve and analyse archived 13 December GSC workbook.
 - [x] Use connected website crawler to check proposed export URLs and existing B2B/import/Request a Part pages.
 - [x] Identify canonical catalogue source and quantify missing export-readiness fields.
-- [ ] Confirm owner-side export/compliance facts in `open-decisions.md`.
+- [x] Capture initial Bangladesh/Sri Lanka competitor discovery and record evidence limits.\n- [ ] Confirm owner-side export/compliance facts in `open-decisions.md`.
 - [ ] Agree baseline reporting owner and whether a refreshed GSC export can be supplied.
 
-## CP-01 tasks opened
+## CP-02 tasks opened\n\n- [x] Build country-specific seed bank (36 phrases from the strategy; volumes not validated).\n- [x] Complete first-pass company-page discovery for both markets.\n- [ ] Complete reproducible country Google SERP capture and competitor validation.\n- [ ] Import country-specific Keyword Planner volumes/trends where available.\n\n## CP-01 tasks opened
 
 - [x] Generate a 30-record *candidate* pool from active catalogue rows.
 - [ ] Check duplicate identifiers, fitment and technical source evidence.
