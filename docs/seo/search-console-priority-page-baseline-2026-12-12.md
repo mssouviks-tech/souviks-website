@@ -138,6 +138,23 @@ The query strings above are retained as source evidence. Do not assign them to a
 
 Treat these as review candidates, not automatic title rewrites. For each page, inspect its own query mix, current first-screen content, competing intent, product-data parity and canonical/index state before changing copy.
 
+### URL-variant signals in the Pages export
+
+The six-month Pages tab contains multiple historical URL forms that resolve to the same likely content route after normalising host, language-prefix and `.html` alias patterns. These are route groups derived from string normalisation, not proof of a live redirect failure or Google's selected canonical.
+
+| Likely content route | Variant rows in the archived Pages tab | Combined visible row clicks | Combined visible row impressions |
+|---|---|---:|---:|
+| 4PK-986SPV V-belt | www clean + www `.html` | 4 | 798 |
+| Tata Ace clutch plate kit (885425102829) | www English-prefixed + www root + apex root | 39 | 592 |
+| Clutch master cylinder (554629100110) | www English-prefixed + www `.html` + www root | 17 | 563 |
+| Tata Intra vehicle page | www English-prefixed + www `.html` + www root | 6 | 430 |
+| Ace crown wheel/pinion set | www clean + www `.html` | 6 | 417 |
+| Tata Ace vehicle page | www English-prefixed + www `.html` | 5 | 406 |
+
+The Pages export also includes the homepage at `wwe.souviks.co.in/` with 62 impressions and no clicks, alongside the canonical www homepage and the apex homepage. Current `main` middleware explicitly includes `wwe.souviks.co.in` in its legacy-host redirect set and redirects to `www.souviks.co.in`.
+
+**Interpretation:** these historical rows are a useful sample set for redirect and canonical validation. PR #268 addressed root-level apex entity paths with a single-hop host/path redirect, and its production-smoke check passed for representative product, brand and vehicle paths. The current middleware also normalizes known legacy hostnames. Do not sum these variant rows into a replacement property total or assume that each group is still separately indexable. Retest a small sample of the exact URLs on production and use fresh URL Inspection to verify Google-selected canonicals.
+
 ### Export aggregation caveats
 
 - The Pages tab is also a top-1,000 table. Its visible rows total 1,224 clicks and 46,879 impressions, while the daily property chart totals 1,184 clicks and 50,197 impressions. Do not add page rows to establish property totals; use the daily chart for the property baseline and page rows for page-level prioritisation.
