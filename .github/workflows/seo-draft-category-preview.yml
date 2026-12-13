@@ -11,11 +11,18 @@ on:
       - "scripts/catalogue/application_display.py"
       - "scripts/catalogue/build.py"
       - "scripts/catalogue/product_seo.py"
+      - "scripts/catalogue/product_title.py"
+      - "scripts/audit/test_priority_product_page_seo_output.py"
       - "scripts/catalogue/apply_def_product_accuracy_correction.py"
       - "scripts/audit/test_entity_category_rendered_output.py"
       - "scripts/audit/test_def_product_page_output.py"
       - "en/categories/**"
       - "en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html"
+      - "en/products/885425092829-set-of-3-cp-pr-crb-190-dia.html"
+      - "en/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html"
+      - "en/products/554629100109-concentric-slave-cylinder-assy-bs6.html"
+      - "en/products/278618999994-oil-filter-element-spinon-bs4.html"
+      - "en/products/886720000004-water-pump-2518-e3-mod-high-flow.html"
 
 permissions:
   contents: write
@@ -58,6 +65,9 @@ jobs:
       - name: Verify generated Tata Genuine DEF product page
         run: python3 scripts/audit/test_def_product_page_output.py
 
+      - name: Verify generated priority product SEO output
+        run: python3 scripts/audit/test_priority_product_page_seo_output.py
+
       - name: Check generated diff
         run: git diff --check
 
@@ -78,7 +88,12 @@ jobs:
             en/categories/suspension-steering.html \
             en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
             hi/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
-            bn/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html
+            bn/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \\
+            en/products/885425092829-set-of-3-cp-pr-crb-190-dia.html \\
+            en/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html \\
+            en/products/554629100109-concentric-slave-cylinder-assy-bs6.html \\
+            en/products/278618999994-oil-filter-element-spinon-bs4.html \\
+            en/products/886720000004-water-pump-2518-e3-mod-high-flow.html
 
           if git diff --cached --quiet; then
             echo "Generated category/product HTML and catalogue projections already match the approved source data."
