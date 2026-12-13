@@ -111,8 +111,14 @@ Reference records in main:
 ### Repository source checked
 The SEO contract validates the site’s en, bn, hi and x-default alternates, uniqueness, target existence and destination self-canonicalization. Sampled generated pages carry language-specific canonicals and alternates.
 
-### Important interpretation
-The site has language variants, not a separate inventory of country-specific English/Hindi/Bengali pages. Google supports language-only hreflang values when the content is language-specific and there are no distinct regional variants. Do not mechanically replace en/bn/hi with en-IN/bn-IN/hi-IN without a distinct regional page strategy and complete return-link tests.
+### Interpretation and decision
+The strategy PDF explicitly targets the current language routes to India with `en-IN`, `hi-IN` and `bn-IN`. These are valid language-region values: Google defines the region as an optional second code and permits a language/region target such as `en-IN`. Language-only values (`en`, `hi`, `bn`) are also valid, but are geographically broader.
+
+For this programme, retain the PDF-aligned India-targeted values in the candidate generator. This is a targeting annotation, not a claim that separate regional page content or separate country inventories exist. Do not create duplicate regional URLs or change canonicals, routes, sitemap membership or page language as part of this change.
+
+The codes alone do not establish that the pages are correctly localized. Before release, verify that every alternate target exists, each page emits the same complete reciprocal set including itself and `x-default`, each target has its own self-canonical, and the visible page language is appropriate. If any generated route fails those checks, fix the generator/output rather than reverting to language-only values by default.
+
+**Reference:** Google Search Central, [Tell Google about localized versions of your page](https://developers.google.com/search/docs/specialty/international/localized-versions) (language-region syntax, reciprocal annotations and supported codes).
 
 ### Fresh-crawl observation
 A live first-pass content extraction initially returned stale counts for Bengali Filters and Tata Signa (80 and 106). A cache-bypassed HTML fetch (`ttl=0`) then confirmed:
