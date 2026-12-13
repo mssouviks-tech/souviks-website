@@ -61,7 +61,7 @@ jobs:
       - name: Check generated diff
         run: git diff --check
 
-      - name: Commit only the five approved English category pages
+      - name: Commit generated SEO category and product pages
         shell: bash
         env:
           HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
@@ -81,7 +81,7 @@ jobs:
             bn/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html
 
           if git diff --cached --quiet; then
-            echo "Generated category HTML already matches the approved source data."
+            echo "Generated category/product HTML and catalogue projections already match the approved source data."
             exit 0
           fi
 
