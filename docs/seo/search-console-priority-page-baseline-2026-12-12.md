@@ -223,9 +223,9 @@ Product snippets contributed 573 clicks / 23,485 impressions (2.44% CTR; positio
 
 ## Latest aggregate export — 13 December 2026
 
-**Workbook:** `souviks.co.in-Performance-on-Search-2026-12-13.xlsx`  
-**Search type:** Web.  
-**Daily chart range:** 13 June–11 December 2026 (182 daily rows). The workbook's filter label says “Last 12 months”, but the supplied daily series spans only these 182 dates; do not describe this as a full year of data.  
+**Workbook:** `souviks.co.in-Performance-on-Search-2026-12-13.xlsx`
+**Search type:** Web.
+**Daily chart range:** 13 June–11 December 2026 (182 daily rows). The workbook's filter label says “Last 12 months”, but the supplied daily series spans only these 182 dates; do not describe this as a full year of data.
 **Status:** Latest archived export, not a live Search Console connection or URL Inspection result.
 
 ### Property-level trend
