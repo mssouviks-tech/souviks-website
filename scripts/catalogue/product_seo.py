@@ -269,7 +269,23 @@ def build_product_meta_description(
     part = product_part_number(product)
 
     def finalize(candidate: str) -> str:
-        """Preserve a complete catalogue part number on every return path."""
+        """Preserve a complete part number and remove dangling text before it."""
+        reference = re.search(r"\\s+\\(Part No\\.", candidate, flags=re.IGNORECASE)
+        if reference:
+            identity_fragment = candidate[: reference.start()].rstrip()
+            # A bounded snippet can hit the middle of a component list. Do not
+            # leave a conjunction/operator immediately before the part reference.
+            identity_fragment = re.sub(
+                r"(?:\\b(?:and|or|with|of|for|plus)|[&+])\\s*$",
+                "",
+                identity_fragment,
+                flags=re.IGNORECASE,
+            ).rstrip()
+            opening = identity_fragment.rfind("(")
+            closing = identity_fragment.rfind(")")
+            if opening > closing:
+                identity_fragment = identity_fragment[:opening].rstrip()
+            candidate = identity_fragment + candidate[reference.start():]
         if part and part.casefold() not in candidate.casefold():
             safe_identity = _part_number_safe_meta_identity(
                 identity_lead or identity or detail,
