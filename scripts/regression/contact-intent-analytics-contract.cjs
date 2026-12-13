@@ -6,6 +6,7 @@ const path = require("node:path");
 const ROOT = path.resolve(__dirname, "../..");
 const read = relative => fs.readFileSync(path.join(ROOT, relative), "utf8");
 const attribution = read("assets/js/attribution.js");
+const requestPartBundle = read("assets/js/bundles/request-part.js");
 const dashboard = read("assets/js/account/analytics-lead-dashboard.js");
 const page = read("en/admin/channel-attribution.html");
 const migration = read("supabase/migrations/20261020170000_contact_intent_touchpoints.sql");
@@ -60,5 +61,49 @@ assert.match(migration, /AFTER INSERT OR UPDATE OF contact_intent_visitor_id/, "
 assert.match(englishPrivacy, /contact-intent analytics/i);
 assert.match(hindiPrivacy, /संपर्क-इरादा विश्लेषण/);
 assert.match(bengaliPrivacy, /যোগাযোগের অভিপ্রায় বিশ্লেষণ/);
+
+assert.ok(
+  requestPartBundle.includes('window.souviksAnalytics?.trackEvent?.("request_part_start", {\n            form_type: "request_part"\n        })'),
+  "Request a Part start must carry only its form type"
+);
+assert.ok(
+  requestPartBundle.includes('window.souviksAnalytics?.trackEvent?.("request_part_submit", {\n                form_type: "request_part"\n            })'),
+  "Request a Part success must carry only its form type"
+);
+assert.ok(
+  requestPartBundle.includes("let requestPartStarted = false") &&
+  requestPartBundle.includes("if (requestPartStarted) return") &&
+  requestPartBundle.includes("requestPartStarted = true"),
+  "Request a Part start must be recorded once per form interaction journey"
+);
+assert.ok(
+  requestPartBundle.includes('form.addEventListener("input", event =>') &&
+  requestPartBundle.includes('form.addEventListener("change", event =>') &&
+  requestPartBundle.includes('target.matches("input:not(#website), textarea, select")'),
+  "Request a Part start must follow a real user-field interaction and exclude the honeypot"
+);
+const requestEmailSend = requestPartBundle.indexOf("await emailjs.send(");
+const requestSubmitEvent = requestPartBundle.indexOf('trackEvent?.("request_part_submit"');
+const requestLeadRecord = requestPartBundle.indexOf('recordLead?.(payload.lead_id, "request_part", payload)');
+assert.ok(
+  requestEmailSend >= 0 && requestSubmitEvent > requestEmailSend && requestLeadRecord > requestSubmitEvent,
+  "Request a Part submit analytics must fire only after successful enquiry delivery"
+);
+for (const marker of ["payload.name", "payload.phone", "payload.email", "payload.partnumber", "payload.requirement"]) {
+  const eventStart = requestPartBundle.indexOf('trackEvent?.("request_part_start"');
+  const eventSubmit = requestPartBundle.indexOf('trackEvent?.("request_part_submit"');
+  assert.ok(eventStart >= 0 && eventSubmit > eventStart, "both Request a Part events must exist");
+  const eventBlocks = [
+    requestPartBundle.slice(eventStart, requestPartBundle.indexOf(");", eventStart) + 2),
+    requestPartBundle.slice(eventSubmit, requestPartBundle.indexOf(");", eventSubmit) + 2)
+  ];
+  assert.ok(eventBlocks.every(block => !block.includes(marker)), "analytics event must not include " + marker);
+}
+assert.match(englishPrivacy, /request a part form.*first interact.*successfully submitted/is);
+assert.match(englishPrivacy, /search terms themselves are not sent/i);
+assert.match(hindiPrivacy, /Request a Part फ़ॉर्म/);
+assert.match(hindiPrivacy, /खोज शब्द.*नहीं भेजे जाते/);
+assert.match(bengaliPrivacy, /Request a Part ফর্ম/);
+assert.match(bengaliPrivacy, /সার্চ শব্দ.*পাঠানো হয় না/);
 
 console.log("[Contact intent analytics contract] PASS — anonymous visitor ID, email/phone click capture, staff-only reporting, lead linkage, and privacy disclosure.");
