@@ -2,6 +2,7 @@
 """Regression tests for localized brand-page title generation."""
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -142,6 +143,28 @@ class BrandPageTitleTests(unittest.TestCase):
 
 
 class CategoryPageTitleTests(unittest.TestCase):
+    def test_repository_records_include_only_the_five_approved_english_titles(self) -> None:
+        categories = json.loads(
+            (ROOT / "assets" / "data" / "categories.json").read_text(encoding="utf-8")
+        )
+        by_id = {item.get("id"): item for item in categories}
+        approved = {
+            "filters": "Commercial Vehicle Filters in India | Souviks",
+            "brakes": "Truck & Bus Brake Components | Souviks",
+            "bearings": "Commercial Vehicle Bearings | Souviks",
+            "clutch-parts": "Truck Clutch Parts & Components | Souviks",
+            "suspension-steering": "Truck Suspension & Steering Parts | Souviks",
+        }
+        self.assertEqual(set(approved), {key for key in by_id if key in approved})
+        for category_id, title in approved.items():
+            with self.subTest(category=category_id):
+                item = by_id[category_id]
+                self.assertEqual(category_page_title(item, "en"), title)
+                self.assertEqual(category_page_title(item, "hi"), "")
+                self.assertEqual(category_page_title(item, "bn"), "")
+                self.assertEqual(category_page_h1(item, "en"), "")
+                self.assertFalse(item.get("seo", {}).get("apply_h1_to_page", False))
+
     def test_uses_only_explicitly_approved_english_category_titles(self) -> None:
         approved = {
             "filters": "Commercial Vehicle Filters in India | Souviks",
