@@ -76,7 +76,11 @@ class ProductSeoTests(unittest.TestCase):
         self.assertGreaterEqual(len(snippet), 70)
         self.assertLessEqual(len(snippet), 158)
         self.assertIn("885425102829", snippet)
-        self.assertNotIn("Bearing and (Part No.", snippet)
+        self.assertNotIn("bearing and (part no.", snippet.casefold())
+        self.assertNotRegex(
+            snippet.casefold(),
+            r"\\b(?:and|or|with|of|for|plus|[&+])\\s+\\(part no\\.",
+        )
         self.assertFalse(snippet.casefold().endswith((" and", " with", " of", " for")))
 
     def test_existing_specific_description_is_preserved_for_product_content(self) -> None:
