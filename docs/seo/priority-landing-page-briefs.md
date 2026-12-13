@@ -3,21 +3,26 @@
 **Source:** Six-month Search Console workbook, 13 June–10 December 2026; repository catalogue/entity records on the draft branch; Consolidated SEO Growth Strategy 2027.
 **Status:** Evidence-based briefs for implementation. The Query and Pages exports are separate and capped, so query-to-URL associations beyond exact reference matches remain provisional.
 
-## Performance baseline
+## Performance baseline — refreshed 13 December 2026
 
-| Page | Clicks | Impressions | CTR | Avg. position |
+**Source:** `souviks.co.in-Performance-on-Search-2026-12-13.xlsx`, Google Search Console Web performance export. The daily Chart contains 182 dates from 13 June–11 December 2026. Although the workbook filter says “Last 12 months”, the available daily series begins on 13 June; treat it as the available six-month-plus-one-day history, not a full 12-month baseline.
+
+| Page | Clicks | Impressions | CTR | Average position |
 |---|---:|---:|---:|---:|
-| Filters | 5 | 1,138 | 0.44% | 7.76 |
-| Tata Genuine Parts | 15 | 1,002 | 1.50% | 28.18 |
-| TVS Girling | 9 | 739 | 1.22% | 7.07 |
-| Tata Signa | 5 | 549 | 0.91% | 7.16 |
-| Tata LPT | 5 | 389 | 1.29% | 7.58 |
-| Tata Ace | 5 | 388 | 1.29% | 22.25 |
-| Suspension & Steering | 1 | 381 | 0.26% | 15.86 |
-| **Combined** | **45** | **4,586** | **0.98%** | — |
+| Filters | 5 | 1,166 | 0.43% | 7.93 |
+| Tata Genuine Parts | 15 | 1,019 | 1.47% | 27.97 |
+| TVS Girling | 10 | 779 | 1.28% | 6.90 |
+| Tata Signa | 6 | 567 | 1.06% | 7.17 |
+| Tata LPT | 5 | 395 | 1.27% | 7.55 |
+| Tata Ace | 5 | 412 | 1.21% | 21.79 |
+| Suspension & Steering | 1 | 393 | 0.25% | 15.92 |
+| **Combined** | **47** | **4,731** | **0.99%** | — |
 
-The seven pages received 4,586 impressions and 45 clicks (0.98% combined CTR). Average positions differ materially, so do not apply one generic CTR/title solution to all pages.
+The current property-level daily Chart totals are 1,208 clicks, 51,392 impressions, 2.35% weighted CTR and 8.81 impression-weighted average position. The latest 30 days in the chart (12 November–11 December) produced 669 clicks from 29,031 impressions (2.30% CTR; average position 7.82). These property totals and time windows are not interchangeable with the seven URL rows above.
 
+**Interpretation:** Filters and Suspension & Steering remain the weakest category snippets by CTR (0.43% and 0.25% respectively). Tata Genuine Parts (27.97) and Tata Ace (21.79) remain the weakest average-position pages in this priority set. TVS Girling, Tata Signa and Tata LPT are nearer page-one positions but still have modest CTR. The appropriate change must be page-specific; do not apply a uniform title or copy treatment.
+
+**Data limitation:** Queries and Pages remain separate, capped top-1,000 tables. The visible query examples cannot be assigned to these URLs from this workbook alone. Obtain a page-filtered Search Console query export for each target before deciding the dominant intent or changing the H1/first-screen copy.
 ---
 
 ## 1. Filters category
