@@ -102,8 +102,8 @@ for (const marker of ["payload.name", "payload.phone", "payload.email", "payload
 assert.match(englishPrivacy, /request a part form.*first interact.*successfully submitted/is);
 assert.match(englishPrivacy, /search terms themselves are not sent/i);
 assert.match(hindiPrivacy, /Request a Part फ़ॉर्म/);
-assert.match(hindiPrivacy, /खोज शब्द.*नहीं भेजे जाते/);
+assert.match(hindiPrivacy, /Search terms स्वयं.*नहीं भेजे जाते/);
 assert.match(bengaliPrivacy, /Request a Part ফর্ম/);
-assert.match(bengaliPrivacy, /সার্চ শব্দ.*পাঠানো হয় না/);
+assert.match(bengaliPrivacy, /সার্চের শব্দগুলি.*পাঠানো হয় না/);
 
 console.log("[Contact intent analytics contract] PASS — anonymous visitor ID, email/phone click capture, staff-only reporting, lead linkage, and privacy disclosure.");
