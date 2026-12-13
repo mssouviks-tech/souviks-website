@@ -270,13 +270,13 @@ def build_product_meta_description(
 
     def finalize(candidate: str) -> str:
         """Preserve a complete part number and remove dangling text before it."""
-        reference = re.search(r"\\s+\\(Part No\\.", candidate, flags=re.IGNORECASE)
+        reference = re.search(r"\s+\(Part No\.", candidate, flags=re.IGNORECASE)
         if reference:
             identity_fragment = candidate[: reference.start()].rstrip()
             # A bounded snippet can hit the middle of a component list. Do not
             # leave a conjunction/operator immediately before the part reference.
             identity_fragment = re.sub(
-                r"(?:\\b(?:and|or|with|of|for|plus)|[&+])\\s*$",
+                r"(?:\b(?:and|or|with|of|for|plus)|[&+])\s*$",
                 "",
                 identity_fragment,
                 flags=re.IGNORECASE,
