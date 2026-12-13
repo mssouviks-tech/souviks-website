@@ -267,3 +267,63 @@ The sampled Bengali and Hindi pages returned matching product-link counts for Fi
 - A successful public crawl does not provide Google indexing verdicts, Google-selected canonicals, Search Console query-to-page data, GA4 events, Core Web Vitals field data or backlink coverage.
 
 **Decision:** Public site crawl access is working. The crawl confirms that the selected page templates return indexable-looking content and real product galleries, but it does not close the outstanding Search Console/GA4/CrUX P0 evidence requirements or replace the full-site SEO audit.
+
+
+## 9. Source-level HTML and product-sitemap audit — 13 December 2026
+
+### Product sitemap and sample scope
+
+The live `/sitemaps/products.xml` response returned HTTP 200 and exactly **6,204** `<loc>` entries:
+- English: 2,068 URLs.
+- Bengali: 2,068 URLs.
+- Hindi: 2,068 URLs.
+
+This is the count of language-specific product URLs, not 6,204 distinct product records.
+
+A stratified, sitemap-derived sample of 15 URLs covered five product records across all three language routes (five English, five Bengali and five Hindi URLs). Each sampled URL returned HTTP 200, had a self-referencing canonical, an `index,follow,max-image-preview:large` robots directive and the four reciprocal alternates `en`, `bn`, `hi` and `x-default`. The Product JSON-LD identity fields (name, SKU, MPN, brand) and INR Offer prices were consistent across the language variants of the same record.
+
+Additional direct source checks sampled product pages outside the sitemap-derived batch, including WABCO, Bosch, Setco, Fleetguard, GS, RKI, Leyparts, Timken, UnoMinda and other catalogue records. This remains a bounded sample, not a full crawl of all 6,204 URLs.
+
+### Entity-template JSON-LD verification
+
+Raw HTML—not an AI-generated crawl summary—was inspected on representative live production templates:
+- Category page: `CollectionPage`, `ItemList` and `BreadcrumbList`.
+- Brand page: `CollectionPage`, `Brand`, `ItemList` and `BreadcrumbList`.
+- Vehicle page: `CollectionPage`, `Vehicle`, `ItemList` and `BreadcrumbList`.
+- Product page: `Product`, `Brand`, `Offer` and `BreadcrumbList`.
+
+No Product node was found on the sampled category, brand or vehicle listing pages. An initial crawler-generated JSON summary had incorrectly described a Product node on entity pages; direct source inspection disproved that result. Do not open a defect against those templates on the basis of the AI summary.
+
+### Offer availability decision
+
+The sampled priced Product Offers carry price and `INR` currency but omit `availability`. Source inspection of `scripts/catalogue/build.py` and `scripts/catalogue/product_seo.py` confirms this is deliberate: the builder adds Schema.org availability only when one of the catalogue's explicit stock fields contains a recognized stock state. A price or a generic message such as “availability subject to confirmation” is not converted into `InStock` or another stock assertion.
+
+**Decision:** Treat the omission as a data-integrity safeguard, not a schema defect. Do not add availability values unless the catalogue contains an explicit, current and recognized stock state.
+
+### Verified exception: GS SBAM 495 stale visible product identity
+
+The current live English PDP for GS part SBAM 495 has inconsistent visible and embedded identity:
+- Page title, description and Product JSON-LD identify **10-inch Center Bolt 5/8**.
+- The visible H1 and primary-image alt still say **14-inch Center Bolt 5/8**.
+- The visible Compatible Vehicles row still says **Tata LPT**.
+- The canonical catalogue record `SVKS000047` identifies 10-inch / 250 mm × 16 mm (5/8 inch) and lists **Ashok Leyland U-Truck**. Its description and dimension specifications cite the GS Auto International price lists dated 5 May 2025 and 22 September 2025 and explicitly state that the earlier 14-inch / Tata LPT description was corrected.
+
+This is a genuine generated-markup synchronization defect. PR #291 now:
+- refreshes the PDP H1 and primary-image accessibility labels directly from the canonical catalogue name on every build, even when the embedded product name is already current;
+- refreshes the embedded `vehicles` array and visible Compatible Vehicles summary from the canonical catalogue fitment;
+- adds regression tests for stale H1/image alt and stale fitment markup.
+
+**Release boundary:** The generator correction is staged in PR #291. It has not been deployed to production. The generated candidate must be rebuilt and its English, Bengali and Hindi SBAM 495 pages re-crawled before this item can be marked production-verified.
+
+### Bosch F002-H27-738-4AR canonical route check
+
+The live legacy English URL `/en/products/f002-h27-738-4ar-diesel-filter-kit` returns HTTP 200 and declares the current catalogue URL `/en/products/f002-h27-738-4ar-0-5-litre-diesel-filter-kit-cloth-coil` as canonical. That canonical target also returns HTTP 200, self-canonicalizes and is present in the product sitemap. The shorter intermediate slug `/en/products/f002-h27-738-4ar-0-5-litre-diesel-filter-kit` returns 404/noindex and is not in the sitemap; it is not the declared canonical and is not a valid route target.
+
+**Decision:** No current canonical/sitemap defect was found for this Bosch SKU. Preserve the canonical catalogue slug ending in `-cloth-coil`.
+
+### Remaining limits
+
+- Production hreflang values in the sampled pages are currently `en`, `bn`, `hi` and `x-default`. The India-targeted `en-IN`, `bn-IN`, `hi-IN` values exist only in the PR #291 candidate until its release.
+- This crawl does not provide Google URL Inspection verdicts or Google-selected canonicals, Search Console query-to-page rows, GA4 lead/order reconciliation, CrUX field Core Web Vitals or a backlink baseline.
+- Tata LPT (262 rendered cards) and Tata Ace (74 rendered cards) still require reconciliation against the earlier crawler-map snippets (330 and 80 respectively).
+- Bengali and Hindi Suspension & Steering pages remain unverified because PII-redacted extraction exceeded the crawler size limit.
