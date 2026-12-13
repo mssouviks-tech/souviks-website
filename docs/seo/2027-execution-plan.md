@@ -132,7 +132,7 @@ The connected Search Console reporting permission was not available during the i
 - [ ] Review Tata Signa, Tata LPT and Tata Ace pages for verified component groups, accurate fitment and useful first-screen content.
 - [ ] Audit high-impression products (exact references, Texspin grease, WABCO DDU and other product targets) for title/snippet, product data, image, price/availability and Product schema parity.
 - [x] Verify the raw published robots.txt response; the wildcard is valid and no robots.txt change is indicated.
-- [ ] Audit reciprocal hreflang targets and locale-page content. Current code uses language codes en/bn/hi; do not change to locale-region codes without evidence and end-to-end tests.
+- [ ] Audit reciprocal hreflang targets and locale-page content. The PDF-aligned candidate uses India-targeted `en-IN`, `bn-IN` and `hi-IN` annotations on the existing language URLs; verify complete reciprocal sets, target existence, self-canonicals and visible language on the final generated output. Do not create new regional URLs or change canonicals/routes as part of this annotation.
 - [ ] Reconcile sitemap URLs, canonicals, redirect variants, indexability and parameter URLs.
 - [ ] Verify Product, BreadcrumbList, Organization/LocalBusiness, Offer/availability and image markup.
 - [ ] Re-test current image priority, dimensions, compression, alt text and loading boundaries.
