@@ -289,3 +289,20 @@ A fresh fetch of the five PR preview pages showed that the category-title genera
 - [ ] Keep live URL Inspection, page-filtered queries, GA4 lead/order reconciliation, backlink baseline and CrUX field CWV open; a public HTML crawl cannot provide those measurements.
 
 Full sample scope, evidence boundaries and the SBAM 495 repair are recorded in `docs/seo/technical-seo-audit-register-2026-12-12.md`.
+
+
+## Programme progress estimate — 13 December 2026
+
+This is a weighted completion estimate of the explicit Consolidated backlog above, not a count of commits or changed files.
+
+| Strategy phase | Backlog evidence | Phase progress | Weight |
+|---|---:|---:|---:|
+| P0 — Measurement and evidence | 5 of 10 items checked; live URL Inspection, GA4 reconciliation, referring-domain baseline and field CWV remain open. | 50% | 30% |
+| P1 — Existing pages, technical SEO and part discovery | 6 of 18 items checked (3/12 landing-page and technical items; 3/6 part-identification items). | 33% | 40% |
+| P2 — Knowledge/content assets and authority | 4 of 15 items checked. The four Knowledge Centre items are internal drafts only; the four link-worthy assets and seven partnership categories remain open. | 27% | 25% |
+| P3 — Original research and iteration | 0 of 4 items checked; interviews, survey, Insights Report and outcome-led iteration remain open. | 0% | 5% |
+
+**Weighted programme estimate: 35%.** Calculation: (50% × 30%) + (33.3% × 40%) + (26.7% × 25%) + (0% × 5%) ≈ 35%.
+
+The estimate measures strategy execution readiness. It does not mean 35% of SEO results have been achieved: no ranking, organic-lead or order uplift is attributed to PR #291. Internal drafts and branch-preview output are not published assets. PR #291 remains Draft and unmerged, so the consolidated PR changes have not been released to production.
+
