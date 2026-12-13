@@ -293,15 +293,18 @@ Full sample scope, evidence boundaries and the SBAM 495 repair are recorded in `
 
 ## Programme progress estimate — 13 December 2026
 
-This is a weighted completion estimate of the explicit Consolidated backlog above, not a count of commits or changed files.
+This is a transparent count of the explicit checklist items in the Consolidated backlog above. Each tracked item is counted once; draft preparation is not counted as publication, and technical implementation is not counted as a measured SEO result.
 
-| Strategy phase | Backlog evidence | Phase progress | Weight |
+| Strategy phase | Completed | Total | Progress |
 |---|---:|---:|---:|
-| P0 — Measurement and evidence | 5 of 10 items checked; live URL Inspection, GA4 reconciliation, referring-domain baseline and field CWV remain open. | 50% | 30% |
-| P1 — Existing pages, technical SEO and part discovery | 6 of 18 items checked (3/12 landing-page and technical items; 3/6 part-identification items). | 33% | 40% |
-| P2 — Knowledge/content assets and authority | 4 of 15 items checked. The four Knowledge Centre items are internal drafts only; the four link-worthy assets and seven partnership categories remain open. | 27% | 25% |
-| P3 — Original research and iteration | 0 of 4 items checked; interviews, survey, Insights Report and outcome-led iteration remain open. | 0% | 5% |
+| P0 — Measurement and evidence | 5 | 10 | 50% |
+| P1 — Existing pages, technical SEO and part discovery | 6 | 18 | 33% |
+| P2 — Knowledge/content assets and authority | 4 | 15 | 27% |
+| P3 — Original research and iteration | 0 | 4 | 0% |
+| **Total tracked backlog** | **15** | **47** | **32%** |
 
-**Weighted programme estimate: 35%.** Calculation: (50% × 30%) + (33.3% × 40%) + (26.7% × 25%) + (0% × 5%) ≈ 35%.
+**Overall checklist completion: 15 / 47 = 31.9%, rounded to 32%.**
 
-The estimate measures strategy execution readiness. It does not mean 35% of SEO results have been achieved: no ranking, organic-lead or order uplift is attributed to PR #291. Internal drafts and branch-preview output are not published assets. PR #291 remains Draft and unmerged, so the consolidated PR changes have not been released to production.
+The PDF's separate resource allocation table assigns 30% to industry partnerships, 30% to link-worthy content, 25% to digital PR/outreach and 15% to local business authority. Those are effort allocations across workstreams, not completion weights for P0–P3, so they are not used to calculate the overall percentage.
+
+This is not a measure of ranking, traffic, organic leads or order uplift. No SEO outcome improvement is attributed to PR #291. Internal content drafts remain drafts; link-worthy assets and outreach have not been published or initiated. PR #291 remains Draft and unmerged, so its consolidated changes have not been released to production.
