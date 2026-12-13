@@ -19,8 +19,8 @@ DISTINGUISHING_SUFFIX_RE = re.compile(
     r"(?:MAIN|AUX)\s+LEAF\s+AUX-[A-Z0-9]+|"
     r"TYPE\s+[A-Z0-9]+|"
     r"AUX-[A-Z0-9]+|"
-    r"SPINON(?:\\s+BS[0-9]+)?|"
-    r"HIGH\\s+FLOW|"
+    r"SPINON(?:\s+BS[0-9]+)?|"
+    r"HIGH\s+FLOW|"
     r"(?:LH|RH|LHS|RHS|L/H|R/H|LEFT(?:-HAND)?|RIGHT(?:-HAND)?|N/S|O/S)"
     r")\s*[.)]?)$",
     flags=re.IGNORECASE,
