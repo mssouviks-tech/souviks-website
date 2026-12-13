@@ -1,0 +1,39 @@
+# International Export SEO — Checkpoint Register
+
+Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed**, **Not Started**. A task is not complete on code creation alone; the exit gate must be evidenced.
+
+| Checkpoint | Target window | Current status | Acceptance / exit gate |
+|---|---|---|---|
+| CP-00 Scope and baseline lock | 13–14 Dec 2026 | In Progress | Separate workstream/branch; Bangladesh and Sri Lanka only; Nepal monitoring; GSC archive date limitation documented; existing import and domestic routes classified correctly |
+| CP-01 Product and export readiness | 14–27 Dec | Blocked by owner / operational evidence | Up to 30 candidates individually verified for saleability, supplier route, brand/provenance, identity, fitment, origin, HS line, weights/packed dimensions, export price, MOQ and margin |
+| CP-02 Market and keyword validation | 28 Dec–10 Jan | Not Started | 30–50 target phrases researched separately per country; Keyword Planner volumes/trends/competition/CPC where available; dated SERPs; verifiable competitors; keyword-to-URL map |
+| CP-03 Architecture and RFQ | 11–24 Jan | Not Started | Export hub, two distinct country pages and export RFQ in staging; required fields, validation, spam protection, email/CRM routing, consent, unique RFQ ID; domestic checkout regression passes |
+| CP-04 Product/content rollout | 25 Jan–7 Feb | Not Started | Only approved SKU/product data published; two expert-reviewed technical guides; unique destination context; internal links; no unsupported technical or authorisation claims |
+| CP-05 Technical SEO QA | 8–21 Feb | Not Started | HTTP 200, indexable, self-canonical, correct sitemap, valid reciprocal en-BD/en-LK only for genuine equivalent pages, accurate schema, mobile RFQ, privacy/security, analytics and performance evidence |
+| CP-06 Launch readiness | Before 22 Feb | Blocked until all operational gates pass | Commercial, product, compliance, fulfilment, digital and claims gates approved |
+| CP-07 Controlled launch | 22 Feb–14 Mar | Not Started | Launch only after CP-06; baseline scorecard by market; end-to-end RFQ traceability |
+| CP-08 Observation | 15 Mar–13 May | Not Started | Hold scope steady for ~60 days; weekly technical/indexing/RFQ failure review; monthly country, lead-quality, quotation, order and margin review |
+| CP-09 Expansion decision | After observation | Not Started | Separate Continue / Scale / Hold / Stop decision for each market using qualified enquiries, quote-to-order, contribution margin and compliance/fulfilment evidence |
+
+## CP-00 tasks in progress
+
+- [x] Confirm repository and default branch.
+- [x] Create separate international work branch.
+- [x] Retrieve and analyse archived 13 December GSC workbook.
+- [x] Use connected website crawler to check proposed export URLs and existing B2B/import/Request a Part pages.
+- [x] Identify canonical catalogue source and quantify missing export-readiness fields.
+- [ ] Confirm owner-side export/compliance facts in `open-decisions.md`.
+- [ ] Agree baseline reporting owner and whether a refreshed GSC export can be supplied.
+
+## CP-01 tasks opened
+
+- [x] Generate a 30-record *candidate* pool from active catalogue rows.
+- [ ] Check duplicate identifiers, fitment and technical source evidence.
+- [ ] Verify supplier/stock availability, brand provenance and country of origin.
+- [ ] Reconfirm HS classification at SKU level with the customs adviser/broker.
+- [ ] Populate packed weight, dimensions, packaging and export quote economics.
+- [ ] Business owner and product reviewer approve the final maximum-30 pilot.
+
+## Global no-go rule
+
+No page copy, schema or sales response may claim product availability, origin, vehicle compatibility, authorisation, shipping coverage, delivery time, landed duty or DDP service unless the claim is supported by current evidence and approved. The live launch also depends on the compliance and fulfilment checks; a website being technically ready cannot override them.
