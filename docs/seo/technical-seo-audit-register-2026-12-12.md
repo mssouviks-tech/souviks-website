@@ -422,3 +422,19 @@ The origin-level Core Web Vitals assessment passes because LCP, INP and CLS are 
 **Page-level coverage check:** CrUX URL-level PHONE lookups for homepage, product listing, Filters, TVS Girling, Tata LPT and a Tata Genuine Parts clutch PDP all returned no data on 13 December. This means there is not enough independently available CrUX traffic to report page-template metrics; the origin-level phone result remains the only field CWV measurement.
 
 **Action:** retain the mobile template work already recorded, investigate origin response latency/TTFB and FCP, and recheck CrUX after release. Do not claim desktop field CWV or page-level template coverage from this origin-only, phone-only result.
+## 13. Strategy competitor domain baseline — 13 December 2026
+
+**Source:** DataForSEO Live Backlinks summary and DataForSEO Labs Google India / English Domain Rank Overview. The Souviks values are from the same provider/database and collection date. These are third-party index measurements, not Search Console outcomes, direct traffic, conversions, or a statement of causal ranking factors.
+
+| Domain | Backlinks | Referring domains | Backlink spam score | India/English keywords | ETV estimate | Top-10 keyword count |
+|---|---:|---:|---:|---:|---:|---:|
+| souviks.co.in | 10 | 1 | 5 | 9 | 16.65 | 0 |
+| partsdeal.com | 89 | 70 | 47 | 44 | 279.76 | 0 |
+| trucksparepart.in | 2,494 | 235 | 18 | 202 | 849.78 | 26 |
+| cvspares.in | No backlink-summary record | No backlink-summary record | — | 2 | 1.73 | 1 |
+
+DataForSEO also returned a target-level spam score of 0 for PartsDeal and Trendy. Do not interpret the backlink spam score as a Google penalty or as an instruction to disavow. Trendy had 2,223 provider-detected broken backlinks and 30 broken pages; those counts require link-level quality review before considering reclamation.
+
+**Interpretation:** Trendy currently has the largest measurable authority and keyword footprint among the strategy's three named competitors in this index; PartsDeal has a smaller but material link footprint; CV Spares is poorly represented in this index, which does not prove a lack of backlinks. Souviks' detected footprint is much smaller than Trendy's and PartsDeal's. This comparison supports building relevant authority and stronger category/brand/product intent coverage, but does not establish that backlink volume is the cause of any ranking gap.
+
+**Limitations:** DataForSEO's keyword index is a sample of tracked India/English terms. Its ETV is an estimate, not actual traffic, and the keyword index can change. Search Console remains the source for Souviks' actual organic clicks/impressions. Competitor Search Console data is not available; no direct-traffic or conversion comparisons are made.
