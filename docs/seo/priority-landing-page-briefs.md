@@ -38,7 +38,7 @@ A live HTML check was run against the Cloudflare PR preview (not the production 
 | Tata LPT | Tata LPT Spare Parts | Tata LPT | 11 |
 | Tata Ace | Tata Ace Spare Parts | Tata Ace | 10 |
 
-The preview therefore verifies that descriptive title metadata and the product-group sections are generated for this sample. The H1s remain unchanged; the category H1 overrides are intentionally disabled until content approval. This is a template/output check, not a Google URL Inspection, a full visual mobile QA, proof of query-to-page relevance, or a production deployment. The `og:url` metadata points to each canonical production URL; no routing or canonical change is proposed here.
+The preview therefore verifies that descriptive title metadata and the product-group sections are generated for this sample. The H1s remain unchanged; the category H1 overrides are intentionally disabled until content approval. This is a template/output check, not a Google URL Inspection, a full visual mobile QA, proof of query-to-page relevance, or a production deployment. The Open Graph URL metadata points to each production URL. This check did not independently establish the HTML `rel=canonical` target or Google's selected canonical; no routing or canonical change is proposed here.
 
 **Next gate:** keep the page-specific content/H1 recommendations open until page-filtered query exports are available and the first-screen copy/fitment claims are reviewed.
 ---
