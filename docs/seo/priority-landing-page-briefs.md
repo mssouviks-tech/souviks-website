@@ -23,6 +23,24 @@ The current property-level daily Chart totals are 1,208 clicks, 51,392 impressio
 **Interpretation:** Filters and Suspension & Steering remain the weakest category snippets by CTR (0.43% and 0.25% respectively). Tata Genuine Parts (27.97) and Tata Ace (21.79) remain the weakest average-position pages in this priority set. TVS Girling, Tata Signa and Tata LPT are nearer page-one positions but still have modest CTR. The appropriate change must be page-specific; do not apply a uniform title or copy treatment.
 
 **Data limitation:** Queries and Pages remain separate, capped top-1,000 tables. The visible query examples cannot be assigned to these URLs from this workbook alone. Obtain a page-filtered Search Console query export for each target before deciding the dominant intent or changing the H1/first-screen copy.
+
+## PR preview verification — 13 December 2026
+
+A live HTML check was run against the Cloudflare PR preview (not the production domain) for the seven priority URLs below. All seven returned HTTP 200 with `index,follow,max-image-preview:large`. The title metadata and generated entity galleries were present in the preview.
+
+| Page | Candidate title metadata | Current H1 | Rendered product-group sections |
+|---|---|---|---:|
+| Filters | Commercial Vehicle Filters in India | Filters | 11 |
+| Suspension & Steering | Truck Suspension & Steering Parts | Suspension & Steering | 26 |
+| TVS Girling | TVS Girling Commercial Vehicle Parts | TVS Girling | 7 |
+| Tata Genuine Parts | Tata Genuine Parts Commercial Vehicle Parts | Tata Genuine Parts | 11 |
+| Tata Signa | Tata Signa Spare Parts | Tata Signa | 10 |
+| Tata LPT | Tata LPT Spare Parts | Tata LPT | 11 |
+| Tata Ace | Tata Ace Spare Parts | Tata Ace | 10 |
+
+The preview therefore verifies that descriptive title metadata and the product-group sections are generated for this sample. The H1s remain unchanged; the category H1 overrides are intentionally disabled until content approval. This is a template/output check, not a Google URL Inspection, a full visual mobile QA, proof of query-to-page relevance, or a production deployment. The `og:url` metadata points to each canonical production URL; no routing or canonical change is proposed here.
+
+**Next gate:** keep the page-specific content/H1 recommendations open until page-filtered query exports are available and the first-screen copy/fitment claims are reviewed.
 ---
 
 ## 1. Filters category
