@@ -52,4 +52,4 @@ See:
 - [Checkpoint register](checkpoint-register.md)
 - [Evidence baseline](evidence-baseline-2026-12-13.md)
 - [Open decisions](open-decisions.md)
-- [SKU candidate pool](sku-candidate-pool.csv)
+- [SKU candidate pool](sku-candidate-pool.csv)\n- [Initial market research](market-research-initial.md)\n- [Keyword seed bank](keyword-seed-bank.csv)
