@@ -2593,6 +2593,16 @@ def reconcile_catalogue_projections():
             data["description"] = content_description
             data["seo"]["description"] = description
             data["seo"]["canonical"] = canonical
+            data["seo"]["keywords"] = [
+                value
+                for value in (
+                    name,
+                    part,
+                    "commercial vehicle spare parts",
+                    "truck spare parts",
+                )
+                if value
+            ]
     
             html = replace_product_page_data(html, data)
             if old_name and old_name != name:
