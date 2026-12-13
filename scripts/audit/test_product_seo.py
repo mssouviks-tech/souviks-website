@@ -79,7 +79,7 @@ class ProductSeoTests(unittest.TestCase):
         self.assertNotIn("bearing and (part no.", snippet.casefold())
         self.assertNotRegex(
             snippet.casefold(),
-            r"\\b(?:and|or|with|of|for|plus|[&+])\\s+\\(part no\\.",
+            r"\b(?:and|or|with|of|for|plus|[&+])\s+\(part no\.",
         )
         self.assertFalse(snippet.casefold().endswith((" and", " with", " of", " for")))
 
