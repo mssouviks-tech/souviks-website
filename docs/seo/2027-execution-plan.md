@@ -147,7 +147,7 @@ The connected Search Console reporting permission was not available during the i
 - [x] Align the visible contact-page address in English, Hindi and Bengali with the existing homepage LocalBusiness structured data; add a regression contract for address, phones, email, hours and map presence.
 - [ ] Confirm the same NAP, map pin and hours against the current Google Business Profile and legal business records. No GBP edits were made.
 
-- [x] Stage the five approved English title and H1 directions for Filters, Brakes, Bearings, Clutch Parts and Suspension & Steering through the entity generator in draft PR #291. Hindi/Bengali headings and titles remain unchanged; pending generated-page preview and production verification.
+- [x] Apply the five approved English category title overrides for Filters, Brakes, Bearings, Clutch Parts and Suspension & Steering in the live category records consumed by the entity generator; add a regression test against those repository records. Hindi/Bengali titles remain unchanged. The H1 rewrite remains disabled until the separate content-review condition in the strategy is approved.
 - [ ] Review TVS Girling and Tata Genuine Parts pages against their actual query and product coverage.
 - [ ] Review Tata Signa, Tata LPT and Tata Ace pages for verified component groups, accurate fitment and useful first-screen content.
 - [ ] Audit high-impression products (exact references, Texspin grease, WABCO DDU and other product targets) for title/snippet, product data, image, price/availability and Product schema parity.
@@ -260,6 +260,11 @@ PR #291 remains draft until the workstreams above have been addressed to an agre
 
 The targeted crawl used 80 Firecrawl credits. Full details and limits are in `docs/seo/technical-seo-audit-register-2026-12-12.md`.
 
+
+
+## Category title source-data correction — 13 December 2026
+
+A fresh fetch of the five PR preview pages showed that the category-title generator and mock-based unit tests passed, but the generated pages still served generic titles. The category records did not contain the five approval flags/titles, so the code path had nothing to apply. Added the approved title values and `apply_title_to_page` flags to the five canonical category records, and added a regression test that reads `assets/data/categories.json` rather than relying only on fixture objects. H1 changes remain disabled (`apply_h1_to_page: false`) pending separate content approval. Final generated-preview verification is still required after the build completes.
 
 ## Source-level HTML and product-sitemap audit — 13 December 2026
 
