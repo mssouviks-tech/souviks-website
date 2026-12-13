@@ -105,6 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
             await window.SouviksAttribution?.recordLead?.(payload.lead_id, "request_part", payload);
             window.souviksAnalytics?.trackLead("request_part");
             form.reset();
+            requestPartStarted = false;
             setStatus(
                 status,
                 getMessage("success", `Request submitted successfully. Reference: ${payload.lead_id}`),
