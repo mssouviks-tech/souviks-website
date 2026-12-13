@@ -727,9 +727,9 @@ def main() -> int:
             product_name = str(product_record.get("product_name") or product_record.get("name") or "")
             product_brand = str(product_record.get("brand_name") or product_record.get("brand") or "")
             product_part = str(
-                product_record.get("manufacturer_part_number")
-                or product_record.get("part_number")
+                product_record.get("part_number")
                 or product_record.get("partNumber")
+                or product_record.get("manufacturer_part_number")
                 or ""
             )
             canonical = str(
