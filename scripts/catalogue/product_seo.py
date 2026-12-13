@@ -86,10 +86,12 @@ def product_identity(product: dict[str, Any]) -> str:
 
 
 def product_part_number(product: dict[str, Any]) -> str:
+    # The catalogue's part_number is the branded product number. The
+    # manufacturer_part_number field is often an OEM/vehicle cross-reference.
     return clean_text(
-        product.get("manufacturer_part_number")
-        or product.get("part_number")
+        product.get("part_number")
         or product.get("partNumber")
+        or product.get("manufacturer_part_number")
     )
 
 
