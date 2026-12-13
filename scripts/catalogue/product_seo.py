@@ -501,7 +501,7 @@ def sync_product_page_vehicle_summary_markup(
 
     row_pattern = re.compile(
         r'(<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>\s*'
-        r'<strong>\s*(?:Compatible Vehicles|संगत वाहन|उपयुक्त वाहन|সামঞ্জস্যপূর্ণ গাড়ি|উপযুক্ত গাড়ি)\s*</strong>\s*<span>)(.*?)(</span>)',
+        r'<strong>\s*(?:Compatible Vehicles|संगत वाहन|उपयुक्त वाहन|सामंजস্যপূর্ণ যানবাহন|সামঞ্জস্যপূর্ণ গাড়ি|উপযুক্ত যানবাহন|উপযুক্ত গাড়ি)\s*</strong>\s*<span>)(.*?)(</span>)',
         flags=re.I | re.S,
     )
     return row_pattern.sub(
