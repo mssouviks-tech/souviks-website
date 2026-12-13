@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Validate rendered SEO metadata for priority, high-intent product pages."""
+from __future__ import annotations
+
+import json
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = "https://www.souviks.co.in"
+
+TARGETS = {
+    "885425092829-set-of-3-cp-pr-crb-190-dia": {
+        "part": "885425092829",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("190 Dia",),
+    },
+    "885425102829-kit-clpr-plate-tata-ace-wbrg": {
+        "part": "885425102829",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("170 mm Clutch Cover",),
+        "forbid_description": ("bearing and (part no.",),
+    },
+    "554629100109-concentric-slave-cylinder-assy-bs6": {
+        "part": "554629100109",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Concentric Slave Cylinder",),
+    },
+    "278618999994-oil-filter-element-spinon-bs4": {
+        "part": "278618999994",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Spinon BS4",),
+    },
+    "886720000004-water-pump-2518-e3-mod-high-flow": {
+        "part": "886720000004",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("High Flow",),
+    },
+}
+
+
+class ProductMetadataParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.metadata: dict[str, str] = {}
+        self.title_parts: list[str] = []
+        self.jsonld_scripts: list[str] = []
+        self.canonical = ""
+        self.in_title = False
+        self.current_script: list[str] | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = {key.casefold(): value or "" for key, value in attrs}
+        if tag == "meta":
+            key = values.get("name") or values.get("property")
+            if key:
+                self.metadata[key.casefold()] = values.get("content", "")
+        elif tag == "link" and "canonical" in values.get("rel", "").casefold().split():
+            self.canonical = values.get("href", "")
+        elif tag == "title":
+            self.in_title = True
+        elif tag == "script" and values.get("type", "").casefold() == "application/ld+json":
+            self.current_script = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.in_title = False
+        elif tag == "script" and self.current_script is not None:
+            self.jsonld_scripts.append("".join(self.current_script))
+            self.current_script = None
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title:
+            self.title_parts.append(data)
+        if self.current_script is not None:
+            self.current_script.append(data)
+
+
+def _structured_product(parser: ProductMetadataParser) -> dict:
+    for raw in parser.jsonld_scripts:
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        objects = payload if isinstance(payload, list) else payload.get("@graph", [payload])
+        if isinstance(objects, dict):
+            objects = [objects]
+        for item in objects:
+            if isinstance(item, dict) and item.get("@type") == "Product":
+                return item
+    return {}
+
+
+class PriorityProductSeoOutputTests(unittest.TestCase):
+    def test_rendered_product_metadata_is_complete_and_consistent(self) -> None:
+        for slug, expected in TARGETS.items():
+            with self.subTest(slug=slug):
+                path = ROOT / "en" / "products" / f"{slug}.html"
+                self.assertTrue(path.is_file(), f"Missing generated product page: {path}")
+                parser = ProductMetadataParser()
+                parser.feed(path.read_text(encoding="utf-8"))
+
+                title = "".join(parser.title_parts).strip()
+                description = parser.metadata.get("description", "").strip()
+                self.assertTrue(title, "Missing document title")
+                self.assertLessEqual(len(title), 70, title)
+                self.assertGreaterEqual(len(description), 70, description)
+                self.assertLessEqual(len(description), 158, description)
+                self.assertIn(expected["part"], description)
+                self.assertIn(expected["brand"].casefold(), title.casefold())
+                self.assertIn(expected["part"], title)
+                for term in expected["required_title_terms"]:
+                    self.assertIn(term.casefold(), title.casefold())
+                self.assertFalse(
+                    re.search(r"\\b(?:and|or|with|of|for|plus|[&+])\\s*(?:\\|\\s*)souviks$",
+                               title, flags=re.IGNORECASE),
+                    title,
+                )
+                self.assertEqual(parser.metadata.get("og:title"), title)
+                self.assertEqual(parser.metadata.get("twitter:title"), title)
+                self.assertEqual(parser.metadata.get("og:description"), description)
+                self.assertEqual(parser.metadata.get("twitter:description"), description)
+                self.assertEqual(
+                    parser.canonical,
+                    f"{BASE}/en/products/{slug}",
+                )
+                lower_description = description.casefold()
+                for forbidden in expected.get("forbid_description", ()):
+                    self.assertNotIn(forbidden, lower_description)
+                product = _structured_product(parser)
+                self.assertTrue(product, "Missing Product JSON-LD")
+                self.assertEqual(product.get("mpn"), expected["part"])
+                self.assertEqual(product.get("brand", {}).get("name"), expected["brand"])
+                self.assertTrue(product.get("sku"), "Missing catalogue SKU")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
