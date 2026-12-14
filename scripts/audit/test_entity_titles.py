@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from enrich_entities import (  # noqa: E402
     brand_page_title,
+    category_hero_description,
     category_page_title,
     category_page_h1,
     update_category_h1,
@@ -37,6 +38,13 @@ class BrandPageTitleTests(unittest.TestCase):
                 self.assertIn("JAI", title)
                 self.assertIn("Souviks", title)
                 self.assertIn(term, title)
+
+    def test_tata_genuine_parts_title_avoids_redundant_parts_wording(self) -> None:
+        title = brand_page_title("Tata Genuine Parts", "en")
+        self.assertEqual(title, "Tata Genuine Parts for Commercial Vehicles | Souviks")
+        self.assertLessEqual(len(title), 70)
+        self.assertEqual(brand_page_title("Tata Genuine Parts", "hi"), "Tata Genuine Parts ट्रक स्पेयर पार्ट्स | Souviks")
+        self.assertEqual(brand_page_title("Tata Genuine Parts", "bn"), "Tata Genuine Parts ট্রাক স্পেয়ার পার্টস | Souviks")
 
     def test_long_brand_name_stays_within_title_contract(self) -> None:
         for language in ("en", "hi", "bn"):
@@ -143,6 +151,17 @@ class BrandPageTitleTests(unittest.TestCase):
 
 
 class CategoryPageTitleTests(unittest.TestCase):
+    def test_priority_category_hero_copy_uses_verified_catalogue_groups(self) -> None:
+        filters = category_hero_description("filters", 113, "fallback")
+        suspension = category_hero_description("suspension-steering", 571, "fallback")
+        self.assertIn("113 active commercial-vehicle filter parts", filters)
+        self.assertIn("fuel-water separators", filters)
+        self.assertIn("571 active truck suspension and steering parts", suspension)
+        self.assertIn("tie-rod ends, drag links", suspension)
+        self.assertIn("cross holders and half-yokes", suspension)
+        self.assertNotIn("steering yokes", suspension)
+        self.assertEqual(category_hero_description("brakes", 42, "Existing copy"), "Existing copy")
+
     def test_repository_records_include_only_the_five_approved_english_titles(self) -> None:
         categories = json.loads(
             (ROOT / "assets" / "data" / "categories.json").read_text(encoding="utf-8")
