@@ -49989,6 +49989,28 @@
         "invoice_ready": false,
         "accountant_approval_status": "pending"
       }
+    },
+    {
+      "id": "SVKS002769",
+      "gst_rate_candidate": {
+        "total_rate_percent": 18,
+        "cgst_rate_percent": 9,
+        "sgst_rate_percent": 9,
+        "igst_rate_percent": 18,
+        "status": "candidate_for_accountant_review",
+        "effective_from": "2025-09-22",
+        "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+        "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+        "source_references": [
+          "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+          "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf"
+        ],
+        "last_checked_on": "2026-12-11",
+        "review_note": "New Fleetguard 5005190 air-filter element set. 18% default-rate candidate under the current catalogue policy, but outside the recorded accountant approval scope. HSN is not assigned pending confirmation of the filter-media constituent material. Obtain specific HSN/tax confirmation before making the candidate invoice-ready.",
+        "accountant_approval_required": true,
+        "invoice_ready": false,
+        "accountant_approval_status": "pending"
+      }
     }
   ],
   "accountant_approval_history": [

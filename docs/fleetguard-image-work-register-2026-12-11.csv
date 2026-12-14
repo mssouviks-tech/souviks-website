@@ -1,0 +1,233 @@
+sku,fleetguard_catalogue_part_number,product_name,subcategory,source_pdf_pages,four_view_gallery_status
+SVKS002759,1014047,Drain Valve,filter-component,8;9,completed
+SVKS002760,5000549,Fuel-Water Separator - Without Auto Drain Valve,fuel-water-separator,8,completed
+SVKS002761,5001906,Fuel-Water Separator - Without Auto Drain Valve,fuel-water-separator,8,completed
+SVKS002762,5003498,Engine Breather,engine-breather,10,completed
+SVKS002763,5003795,Air Filter Element - Primary,air-filter,25,completed
+SVKS002764,5003796,Air Filter Element - Safety,air-filter,25,completed
+SVKS002765,5005041,Filter Service Kit,filter-assembly,5,completed
+SVKS002766,5005042,Filter Service Kit,filter-assembly,5,completed
+SVKS002767,5005043,Filter Service Kit,filter-assembly,5;21,completed
+SVKS002768,5005044,Filter Service Kit,filter-assembly,5,completed
+SVKS002769,5005190,Air Filter Set,air-filter,21;25,completed
+SVKS002770,5005191,Air Filter Set,air-filter,21,pending
+SVKS002771,5005192,Air Filter Set,air-filter,21,pending
+SVKS002772,5005194,Air Filter Set,air-filter,5;14,pending
+SVKS002773,5006231,Air Filter Element - Safety,air-filter,15,pending
+SVKS002774,5006232,Air Filter Element - Primary,air-filter,15,pending
+SVKS002775,5006457,Steering Filter Element - Plain Type,steering-filter,10;17;27,pending
+SVKS002776,5006821,Fuel-Water Separator with 3-Pole Sensor,fuel-water-separator,26,pending
+SVKS002777,5007109,Steering Filter Element - Collar Type,steering-filter,10;17,pending
+SVKS002778,5010377,Air Filter Set,air-filter,25,pending
+SVKS002779,5012155,Steering Filter Element,steering-filter,10;17,pending
+SVKS002780,5014094,Fuel-Water Separator - Without Auto Drain Valve,fuel-water-separator,22,pending
+SVKS002782,5021136,Fuel-Water Separator,fuel-water-separator,16,pending
+SVKS002784,5022865,Filter Service Kit,filter-assembly,5,pending
+SVKS002788,5026219,Air Filter Set,air-filter,14;21;30,pending
+SVKS002789,5026220,Air Filter Set,air-filter,14;30,pending
+SVKS002792,5027967,Fuel-Water Separator,fuel-water-separator,26,pending
+SVKS002793,5027978,Steering Filter Element,steering-filter,23,pending
+SVKS002794,5028649,Filter Service Kit,filter-assembly,25,pending
+SVKS002795,5028804,Lube Filter,lube-filter,9,pending
+SVKS002797,5030529,Fuel Filter Element,fuel-filter,8,pending
+SVKS002798,5030530,Fuel-Water Separator,fuel-water-separator,26,pending
+SVKS002799,5031351,Fuel-Water Separator,fuel-water-separator,30,pending
+SVKS002800,5031391,Fuel Filter Element,fuel-filter,30,pending
+SVKS002801,5031872,Air Filter Set,air-filter,5,pending
+SVKS002802,5031949,Air Filter Element - Primary,air-filter,14,pending
+SVKS002803,5031950,Air Filter Element - Safety,air-filter,14,pending
+SVKS002805,5034989,Drain Valve,filter-component,9,pending
+SVKS002806,8050134,Fuel-Water Separator - Without Auto Drain Valve,fuel-water-separator,8;22,pending
+SVKS002807,8200068,Air Filter Set,air-filter,5,pending
+SVKS002808,8200225,Air Filter Element - Safety,air-filter,6,pending
+SVKS002809,8200422,Air Filter Element - Safety,air-filter,31,pending
+SVKS002810,8200423,Air Filter Element - Primary,air-filter,31,pending
+SVKS002811,8260093,Fuel Filter Set,fuel-filter,14;21,pending
+SVKS002812,8260094,Fuel Filter Set,fuel-filter,5,pending
+SVKS002813,8260269,Fuel Filter Set,fuel-filter,14;21,pending
+SVKS002814,8260270,Fuel Filter Set,fuel-filter,5,pending
+SVKS002815,8260271,Filter Service Kit,filter-assembly,14,pending
+SVKS002816,8260272,Filter Service Kit,filter-assembly,5,pending
+SVKS002817,8260273,Filter Service Kit,filter-assembly,14,pending
+SVKS002818,8260274,Filter Service Kit,filter-assembly,5,pending
+SVKS002820,8260534,Air Filter Set,air-filter,21,pending
+SVKS002821,8261513,Filter Service Kit,filter-assembly,5,pending
+SVKS002822,8320157,Water-in-Fuel Indicator,water-in-fuel-indicator,10,pending
+SVKS002823,8321007,Drain Valve,filter-component,9;16,pending
+SVKS002824,8321030,Drain Valve,filter-component,8;22,pending
+SVKS002825,8321036,Fuel-Water Separator Controller Assembly,fuel-water-separator,8,pending
+SVKS002826,8390912,Drain Valve,filter-component,9;22,pending
+SVKS002844,AF04560,Air Filter Element - Primary,air-filter,31,pending
+SVKS002845,AF1842,Air Filter Element - Safety,air-filter,21;25,pending
+SVKS002846,AF25155,Air Filter Element - Safety,air-filter,30,pending
+SVKS002847,AF25156,Air Filter Element - Primary,air-filter,30,pending
+SVKS002848,AF25884,Air Filter Element - Primary,air-filter,6,pending
+SVKS002849,AF25885,Air Filter Element - Safety,air-filter,6,pending
+SVKS002850,AF25901,Air Filter Element - Primary,air-filter,15,pending
+SVKS002851,AF25902,Air Filter Element,air-filter,6,pending
+SVKS002852,AF25908,Air Filter Element - Safety,air-filter,15,pending
+SVKS002853,AF25921,Air Filter Element - Primary,air-filter,14,pending
+SVKS002854,AF25922,Air Filter Element - Primary,air-filter,25,pending
+SVKS002855,AF25930,Air Filter Element - Safety,air-filter,14,pending
+SVKS002856,AF25931,Air Filter Element - Safety,air-filter,25,pending
+SVKS002857,AF25939,Air Filter Element - Primary,air-filter,14,pending
+SVKS002858,AF25948,Air Filter Element - Safety,air-filter,14,pending
+SVKS002859,AF25963,Air Filter Element - Safety,air-filter,14;21;30,pending
+SVKS002860,AF26002,Air Filter Element - Primary,air-filter,15,pending
+SVKS002861,AF26004,Air Filter Element - Primary,air-filter,25,pending
+SVKS002862,AF26006,Air Filter Element - Safety,air-filter,15,pending
+SVKS002863,AF26008,Air Filter Element - Safety,air-filter,25,pending
+SVKS002864,AF26010,Air Filter Element - Primary,air-filter,15,pending
+SVKS002865,AF26012,Air Filter Element - Safety,air-filter,15,pending
+SVKS002866,AF26027,Air Filter Element - Primary,air-filter,6;15,pending
+SVKS002867,AF26028,Air Filter Element - Safety,air-filter,6;15,pending
+SVKS002868,AF26033,Air Filter Element - Primary,air-filter,15,pending
+SVKS002869,AF26034,Air Filter Element - Safety,air-filter,15,pending
+SVKS002870,AF26058,Air Filter Element - Safety,air-filter,21,pending
+SVKS002871,AF26059,Air Filter Element - Primary,air-filter,21,pending
+SVKS002872,AF26060,Air Filter Element - Safety,air-filter,29,pending
+SVKS002873,AF26061,Air Filter Element - Primary,air-filter,29,pending
+SVKS002874,AF26063,Air Filter Element - Primary,air-filter,6,pending
+SVKS002875,AF26069,Air Filter Element - Safety,air-filter,15,pending
+SVKS002876,AF26070,Air Filter Element - Primary,air-filter,15,pending
+SVKS002877,AF26074,Air Filter Element - Safety,air-filter,21,pending
+SVKS002878,AF26075,Air Filter Element - Primary,air-filter,21,pending
+SVKS002879,AF26077,Air Filter Element - Safety,air-filter,25,pending
+SVKS002880,AF26078,Air Filter Element - Primary,air-filter,25,pending
+SVKS002881,AF26083,Air Filter Element - Safety,air-filter,31,pending
+SVKS002882,AF26084,Air Filter Element - Primary,air-filter,31,pending
+SVKS002883,AF26089,Air Filter Element - Safety,air-filter,29,pending
+SVKS002884,AF26090,Air Filter Element - Primary,air-filter,29,pending
+SVKS002885,AF26095,Air Filter Element - Safety,air-filter,6,pending
+SVKS002886,AF26096,Air Filter Element - Primary,air-filter,6,pending
+SVKS002887,AF26121,Air Filter Element - Safety,air-filter,14;30,pending
+SVKS002888,AF26125,Air Filter Element - Safety,air-filter,5;14;31,pending
+SVKS002889,AF26339,Air Filter Element - Safety,air-filter,6,pending
+SVKS002890,AF26481,Air Filter Element - Primary,air-filter,14;30,pending
+SVKS002891,AF26483,Air Filter Element - Primary,air-filter,14;21;30,pending
+SVKS002892,AF26485,Air Filter Element - Primary,air-filter,5;14;31,pending
+SVKS002893,AF26676,Air Filter Element - Primary,air-filter,6,pending
+SVKS002894,AF4058,Air Filter Element - Primary,air-filter,21;25,pending
+SVKS002895,AF4669,Air Filter Element - Primary,air-filter,5;25;29,pending
+SVKS002896,AF4670,Air Filter Element - Safety,air-filter,6;25;29,pending
+SVKS002897,AF947,Air Filter Element - Primary,air-filter,6,pending
+SVKS002898,AF963,Air Filter Element - Safety,air-filter,6,pending
+SVKS002899,AS2474,Air Filter Element,air-filter,6;25,pending
+SVKS002900,CC8947,Fleetguard Engine Coolant Premix,engine-coolant,33,pending
+SVKS002901,CC8950,Fleetguard Engine Coolant Premix,engine-coolant,33,pending
+SVKS002907,FA00164,Universal Joint Cross 135x47.64mm,universal-joint-cross,12;20;29,pending
+SVKS002908,FA00165,Universal Joint Cross 126x41.25mm,universal-joint-cross,13;20,pending
+SVKS002909,FA00168,Universal Joint Cross 120x46.05mm,universal-joint-cross,12,pending
+SVKS002910,FA00169,Universal Joint Cross 129x42mm,universal-joint-cross,12,pending
+SVKS002911,FA00171,Universal Joint Cross 81.60x30.06mm,universal-joint-cross,24,pending
+SVKS002912,FA00172,Universal Joint Cross 104.50x38.05mm,universal-joint-cross,13;24,pending
+SVKS002913,FA00173,Universal Joint Cross 106.15x30.19mm,universal-joint-cross,24;29,pending
+SVKS002914,FA00174,Universal Joint Cross 126.10X34.91mm,universal-joint-cross,20;29,pending
+SVKS002915,FA00259,Front Brake Lining,brake-lining,11;27,pending
+SVKS002916,FA00260,Rear Brake Lining,brake-lining,11;27,pending
+SVKS002917,FA00266,Universal Joint Cross 120x42mm,universal-joint-cross,12,pending
+SVKS002918,FA00268,Brake Lining for 12M Bus,brake-lining,17,pending
+SVKS002919,FA00269,Front Brake Lining,brake-lining,17,pending
+SVKS002920,FA00270,Rear Brake Lining,brake-lining,18,pending
+SVKS002921,FA00271,Front Brake Lining,brake-lining,11;27,pending
+SVKS002922,FA00272,Rear Brake Lining,brake-lining,11;27,pending
+SVKS002923,FA00306,Universal Joint Cross 120x46.05mm,universal-joint-cross,12,pending
+SVKS002924,FA00307,Universal Joint Cross 126x41.25mm,universal-joint-cross,13;20,pending
+SVKS002925,FA00321,Brake Lining for 12M Bus,brake-lining,17,pending
+SVKS002926,FA00322,Front Brake Lining,brake-lining,18,pending
+SVKS002927,FA00323,Rear Brake Lining,brake-lining,18,pending
+SVKS002928,FA00324,Rear Brake Lining,brake-lining,18,pending
+SVKS002929,FA00329,Universal Joint Cross,universal-joint-cross,19,pending
+SVKS002930,FA00342,Front / Rear Brake Lining,brake-lining,23,pending
+SVKS002931,FA00348,Front / Rear Brake Lining,brake-lining,23;27,pending
+SVKS002932,FA00367,Front / Rear Brake Lining,brake-lining,23,pending
+SVKS002933,FA00368,Front / Rear Brake Lining,brake-lining,23,pending
+SVKS002935,FA00468,Universal Joint Cross,universal-joint-cross,19,pending
+SVKS002936,FA00474,Universal Joint Cross,universal-joint-cross,19,pending
+SVKS002938,FA00536,Universal Joint Cross 126.10X34.91mm,universal-joint-cross,20;29,pending
+SVKS002941,FA00620,Commercial Vehicle Brake Lining,brake-lining,23,pending
+SVKS002942,FA00668,Front Brake Lining,brake-lining,18,pending
+SVKS002943,FA00669,Rear Brake Lining,brake-lining,18,pending
+SVKS002944,FA00676,Commercial Vehicle Brake Lining,brake-lining,18,pending
+SVKS002945,FA00677,Commercial Vehicle Brake Lining,brake-lining,18,pending
+SVKS002946,FA00680,Front / Rear Brake Lining,brake-lining,11;18;28,pending
+SVKS002947,FA00681,Rear Brake Lining,brake-lining,11;28,pending
+SVKS002948,FA00682,Commercial Vehicle Brake Lining,brake-lining,23,pending
+SVKS002949,FA00683,Commercial Vehicle Brake Lining,brake-lining,23;27,pending
+SVKS002950,FA00686,Commercial Vehicle Brake Lining,brake-lining,18,pending
+SVKS002951,FA00687,Commercial Vehicle Brake Lining,brake-lining,11;18,pending
+SVKS002952,FA00688,Commercial Vehicle Brake Lining,brake-lining,11,pending
+SVKS002954,FA00695,Universal Joint Cross,universal-joint-cross,12;20,pending
+SVKS002955,FA00696,Universal Joint Cross 106.30x34.94mm,universal-joint-cross,24,pending
+SVKS002956,FA00698,Commercial Vehicle Brake Lining,brake-lining,23,pending
+SVKS002957,FA5533,Fuel Filter - Coil Type,fuel-filter,15;21,pending
+SVKS002958,FA5534,Fuel Filter - Coil Type,fuel-filter,7;16;21;26,pending
+SVKS002959,FF05272,Fuel Filter Element,fuel-filter,32,pending
+SVKS002960,FF5052,Fuel-Water Separator,fuel-water-separator,7,pending
+SVKS002961,FF5479,Fuel Strainer,fuel-water-separator,7;15;26,pending
+SVKS002962,FF5485,Fuel-Water Separator,fuel-water-separator,7,pending
+SVKS002963,FF5522,Fuel Strainer,fuel-water-separator,7,pending
+SVKS002964,FF5532,Fuel Filter Element,fuel-filter,15,pending
+SVKS002965,FF5539,Fuel Filter Element,fuel-filter,21,pending
+SVKS002966,FF5550,Fuel-Water Separator,fuel-water-separator,7,pending
+SVKS002967,FS1275,Fuel-Water Separator,fuel-water-separator,8,pending
+SVKS002968,FS1275V,Fuel-Water Separator with Drain Valve,fuel-water-separator,8,pending
+SVKS002969,FS1299,Fuel-Water Separator,fuel-water-separator,8,pending
+SVKS002970,FS19634,Fuel-Water Separator with Drain Valve,fuel-water-separator,26,pending
+SVKS002971,FS19641,Fuel-Water Separator,fuel-water-separator,9;22,pending
+SVKS002972,FS19644,Fuel-Water Separator without Drain Valve,fuel-water-separator,9;22;26,pending
+SVKS002973,FS19644V,Fuel-Water Separator with Drain Valve,fuel-water-separator,9;22,pending
+SVKS002974,FS19645,Fuel-Water Separator,fuel-water-separator,8;9,pending
+SVKS002975,FS19645V,Fuel-Water Separator with Drain Valve,fuel-water-separator,9,pending
+SVKS002976,FS19650,Fuel-Water Separator,fuel-water-separator,16,pending
+SVKS002977,FS19657,Fuel-Water Separator without Drain Valve,fuel-water-separator,8,pending
+SVKS002978,FS19657V,Fuel-Water Separator with Drain Valve,fuel-water-separator,8,pending
+SVKS002979,FS19660,Fuel-Water Separator with Automatic Drain Valve,fuel-water-separator,8;22,pending
+SVKS002980,FS19662,Fuel-Water Separator with Automatic Drain Valve,fuel-water-separator,8,pending
+SVKS002981,FS19664,Fuel-Water Separator with Automatic Drain Valve,fuel-water-separator,8,pending
+SVKS002982,FS19665,Fuel-Water Separator with Automatic Drain Valve,fuel-water-separator,22,pending
+SVKS002983,FS19670,Fuel-Water Separator,fuel-water-separator,26,pending
+SVKS002984,FS19672,Fuel-Water Separator,fuel-water-separator,22,pending
+SVKS002985,FS19674,Fuel-Water Separator,fuel-water-separator,16;22;27,pending
+SVKS002986,FS19732,Fuel-Water Separator with Drain Valve,fuel-water-separator,8,pending
+SVKS002987,FS20282,Fuel-Water Separator,fuel-water-separator,16,pending
+SVKS002988,FS20283,Fuel-Water Separator,fuel-water-separator,16,pending
+SVKS002989,FS20308,Fuel-Water Separator,fuel-water-separator,7;16,pending
+SVKS002990,FS20309,Fuel-Water Separator,fuel-water-separator,7;16,pending
+SVKS002991,HF28804,Hydraulic Filter,hydraulic-filter,32,pending
+SVKS002992,HF35469,Steering Filter Element - ZF Type,steering-filter,10;17;27,pending
+SVKS002993,HF35470,Steering Filter Element - ZF Type,steering-filter,10;17;27,pending
+SVKS002994,LF03321,Lube Filter,lube-filter,32,pending
+SVKS002995,LF03654,Lube Filter,lube-filter,32,pending
+SVKS002996,LF16015,Lube Filter,lube-filter,10,pending
+SVKS002997,LF16051,Lube Filter,lube-filter,10,pending
+SVKS002998,LF16052,Lube Filter,lube-filter,17,pending
+SVKS002999,LF16056,Lube Filter,lube-filter,23,pending
+SVKS003000,LF16057,Lube Filter,lube-filter,17,pending
+SVKS003001,LF16059,Lube Filter,lube-filter,23,pending
+SVKS003002,LF16060,Lube Filter,lube-filter,10,pending
+SVKS003003,LF16061,Lube Filter,lube-filter,22,pending
+SVKS003004,LF16069,Lube Filter,lube-filter,27,pending
+SVKS003005,LF16070,Lube Filter,lube-filter,23,pending
+SVKS003006,LF16073,Lube Filter,lube-filter,10,pending
+SVKS003007,LF16074,Lube Filter,lube-filter,17,pending
+SVKS003008,LF16082,Lube Filter,lube-filter,27,pending
+SVKS003009,LF16085,Lube Filter,lube-filter,27,pending
+SVKS003010,LF16088,Lube Filter,lube-filter,9,pending
+SVKS003011,LF16090,Lube Filter,lube-filter,27,pending
+SVKS003012,LF16091,Lube Filter,lube-filter,22,pending
+SVKS003013,LF16238,Lube Filter,lube-filter,17,pending
+SVKS003014,LF16304,Lube Filter,lube-filter,17,pending
+SVKS003015,LF16306,Lube Filter,lube-filter,9,pending
+SVKS003016,LF16316,Lube Filter,lube-filter,9,pending
+SVKS003017,LF16340,Lube Filter,lube-filter,31,pending
+SVKS003018,LF16341,Lube Filter,lube-filter,27,pending
+SVKS003019,LF16405,Lube Filter,lube-filter,9,pending
+SVKS003020,LF3894,Lube Filter,lube-filter,10,pending
+SVKS003021,LF3959,Lube Filter,lube-filter,10,pending
+SVKS003022,LF9009,Lube Filter,lube-filter,10,pending
+SVKS003023,LF9053,Lube Filter,lube-filter,27,pending
+SVKS003024,LF9667,Lube Filter,lube-filter,10;22;27,pending
+SVKS003025,NG5900,Fuel-Water Separator,fuel-water-separator,7,pending
+SVKS003026,WF2152,Coolant Filter,coolant-filter,17,pending
+SVKS003027,WF2155,Coolant Filter,coolant-filter,17,pending

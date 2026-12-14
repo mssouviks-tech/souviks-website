@@ -241,8 +241,243 @@ def reconcile_catalogue_projections():
     SEARCH_PATH = ROOT / "assets/data/search.json"
     
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+    # Shared normalizer used by the catalogue HSN/approval overlays below.
+    text = lambda value: str(value or "").strip()
 
-    def text(v):
+    # Merge reviewed Fleetguard product additions before building the public
+    # product/search projections. The overlay is idempotent: once a product
+    # has been written to catalogue-index.json, later runs validate identity
+    # and leave the master record untouched.
+    fleetguard_additions_path = ROOT / "assets/data/fleetguard-product-additions-2026-12-11.json"
+    if fleetguard_additions_path.exists():
+        try:
+            additions_data = json.loads(fleetguard_additions_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise SystemExit(f"Invalid Fleetguard product additions file: {exc}")
+        additions = additions_data.get("records") if isinstance(additions_data, dict) else None
+        if (
+            not isinstance(additions_data, dict)
+            or additions_data.get("schema_version") != 1
+            or not isinstance(additions, list)
+            or len(additions) != additions_data.get("record_count")
+        ):
+            raise SystemExit("Fleetguard product additions schema or record count is invalid")
+        existing_by_id = {
+            str(product.get("id") or "").strip(): product
+            for product in catalogue
+            if isinstance(product, dict) and str(product.get("id") or "").strip()
+        }
+        existing_fleetguard_parts = {
+            str(product.get("part_number") or "").strip().casefold()
+            for product in catalogue
+            if isinstance(product, dict)
+            and str(product.get("brand_id") or "").strip().casefold() == "fleetguard"
+        }
+        seen_addition_ids = set()
+        for addition in additions:
+            if not isinstance(addition, dict):
+                raise SystemExit("Fleetguard product additions must be objects")
+            product_id = str(addition.get("id") or "").strip()
+            brand_id = str(addition.get("brand_id") or "").strip().casefold()
+            part = str(addition.get("part_number") or "").strip()
+            slug = str(addition.get("slug") or "").strip()
+            name = str(addition.get("product_name") or addition.get("name") or "").strip()
+            if (
+                not product_id or not part or not slug or not name
+                or brand_id != "fleetguard"
+                or addition.get("active") is False
+                or not addition.get("image_folder")
+                or not addition.get("gallery")
+            ):
+                raise SystemExit(f"Fleetguard product addition is missing required catalogue identity: {product_id!r}")
+            if product_id in seen_addition_ids:
+                raise SystemExit(f"Duplicate Fleetguard product addition id: {product_id}")
+            seen_addition_ids.add(product_id)
+            current = existing_by_id.get(product_id)
+            if current:
+                if (
+                    str(current.get("brand_id") or "").strip().casefold() != "fleetguard"
+                    or str(current.get("part_number") or "").strip() != part
+                ):
+                    raise SystemExit(f"Fleetguard product addition identity conflicts with catalogue: {product_id}")
+                continue
+            if part.casefold() in existing_fleetguard_parts:
+                raise SystemExit(f"Fleetguard product addition duplicates a catalogue part number: {part}")
+            if any(str(product.get("slug") or "").strip() == slug for product in catalogue if isinstance(product, dict)):
+                raise SystemExit(f"Fleetguard product addition duplicates a catalogue slug: {slug}")
+            catalogue.append(addition)
+            existing_by_id[product_id] = addition
+            existing_fleetguard_parts.add(part.casefold())
+
+    # Apply source-listed Fleetguard OEM references as an auditable overlay.
+    fleetguard_text = lambda value: str(value or "").strip()
+    fleetguard_oem_override_path = ROOT / "assets/data/fleetguard-oem-overrides-2026-12-10.json"
+    if fleetguard_oem_override_path.exists():
+        try:
+            fleetguard_oem_data = json.loads(fleetguard_oem_override_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise SystemExit(f"Invalid Fleetguard OEM override file: {exc}")
+        fleetguard_records = fleetguard_oem_data.get("records") if isinstance(fleetguard_oem_data, dict) else None
+        if (
+            not isinstance(fleetguard_oem_data, dict)
+            or fleetguard_oem_data.get("schema_version") != 1
+            or not isinstance(fleetguard_records, list)
+            or len(fleetguard_records) != fleetguard_oem_data.get("record_count")
+        ):
+            raise SystemExit("Fleetguard OEM override schema or record count is invalid")
+        catalogue_by_id = {
+            fleetguard_text(product.get("id")): product
+            for product in catalogue
+            if isinstance(product, dict) and fleetguard_text(product.get("id"))
+        }
+        seen_fleetguard_ids = set()
+        for record in fleetguard_records:
+            if not isinstance(record, dict):
+                raise SystemExit("Fleetguard OEM override records must be objects")
+            product_id = fleetguard_text(record.get("id"))
+            if not product_id or product_id in seen_fleetguard_ids:
+                raise SystemExit(f"Missing or duplicate Fleetguard OEM override id: {product_id!r}")
+            seen_fleetguard_ids.add(product_id)
+            product = catalogue_by_id.get(product_id)
+            if (
+                not product
+                or fleetguard_text(product.get("brand_id")).casefold() != "fleetguard"
+                or fleetguard_text(product.get("part_number")) != fleetguard_text(record.get("repository_part_number"))
+            ):
+                raise SystemExit(f"Fleetguard OEM override product identity mismatch: {product_id}")
+            oem_refs = record.get("oem_references")
+            if not isinstance(oem_refs, list) or not oem_refs:
+                raise SystemExit(f"Fleetguard OEM override has no OEM references: {product_id}")
+            new_refs = []
+            for oem in oem_refs:
+                if not isinstance(oem, dict):
+                    raise SystemExit(f"Invalid Fleetguard OEM reference object: {product_id}")
+                maker = fleetguard_text(oem.get("manufacturer"))
+                reference = fleetguard_text(oem.get("reference"))
+                if not maker or not reference:
+                    raise SystemExit(f"Blank Fleetguard OEM maker/reference: {product_id}")
+                if maker == "Tata" and not re.fullmatch(r"\d{12}", reference):
+                    raise SystemExit(f"Tata OEM reference must be 12 digits: {product_id} / {reference}")
+                if maker == "Ashok Leyland" and not re.fullmatch(r"(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]+", reference):
+                    raise SystemExit(f"Ashok Leyland OEM reference must be alphanumeric: {product_id} / {reference}")
+                if maker == "Eicher" and not re.fullmatch(r"[A-Za-z0-9]{8,9}", reference):
+                    raise SystemExit(f"Eicher OEM reference must be 8–9 characters: {product_id} / {reference}")
+                if maker not in {"Tata", "Ashok Leyland", "Eicher"}:
+                    raise SystemExit(f"Unsupported Fleetguard OEM manufacturer: {maker}")
+                new_refs.append(reference)
+            existing_refs = product.get("manufacturer_part_numbers")
+            if not isinstance(existing_refs, list):
+                existing_refs = []
+            existing_primary = fleetguard_text(product.get("manufacturer_part_number"))
+            merged_refs = list(dict.fromkeys(
+                [fleetguard_text(value) for value in existing_refs if fleetguard_text(value)]
+                + ([existing_primary] if existing_primary else [])
+                + new_refs
+            ))
+            product["manufacturer_part_numbers"] = merged_refs
+            product["manufacturer_part_number"] = merged_refs[0] if merged_refs else ""
+            existing_oem_numbers = product.get("oem_numbers")
+            if not isinstance(existing_oem_numbers, list):
+                existing_oem_numbers = []
+            product["oem_numbers"] = list(dict.fromkeys(
+                [fleetguard_text(value) for value in existing_oem_numbers if fleetguard_text(value)] + new_refs
+            ))
+            product["catalogue_updated_at"] = fleetguard_oem_data.get("research_date", "2026-12-10")
+
+        # Apply narrowly scoped Fleetguard product corrections and source-backed
+        # application notes. Price, stock, images and activation are not mutable here.
+        fleetguard_product_updates = fleetguard_oem_data.get("product_updates", [])
+        if not isinstance(fleetguard_product_updates, list):
+            raise SystemExit("Fleetguard product_updates must be a list")
+        seen_fleetguard_updates = set()
+        allowed_fleetguard_update_fields = {
+            "id", "product_name", "description",
+            "category_id", "category_name", "subcategory_id", "subcategory_name",
+            "append_applications", "hsn_code", "hsn_description", "hsn_confidence",
+            "hsn_classification_status", "hsn_basis", "hsn_review_note",
+            "hsn_reference_date", "hsn_research_source",
+        }
+        for update in fleetguard_product_updates:
+            if not isinstance(update, dict):
+                raise SystemExit("Fleetguard product updates must be objects")
+            unknown_fields = set(update) - allowed_fleetguard_update_fields
+            if unknown_fields:
+                raise SystemExit(
+                    "Unsupported Fleetguard product update fields: "
+                    + ", ".join(sorted(unknown_fields))
+                )
+            product_id = fleetguard_text(update.get("id"))
+            if not product_id or product_id in seen_fleetguard_updates:
+                raise SystemExit(f"Missing or duplicate Fleetguard product update id: {product_id!r}")
+            seen_fleetguard_updates.add(product_id)
+            product = catalogue_by_id.get(product_id)
+            if not product or fleetguard_text(product.get("brand_id")).casefold() != "fleetguard":
+                raise SystemExit(f"Fleetguard product update identity mismatch: {product_id}")
+            if "product_name" in update:
+                product_name = fleetguard_text(update.get("product_name"))
+                if not product_name:
+                    raise SystemExit(f"Fleetguard product name update is blank: {product_id}")
+                product["product_name"] = product_name
+                product["name"] = product_name
+            if "description" in update:
+                description = fleetguard_text(update.get("description"))
+                if not description:
+                    raise SystemExit(f"Fleetguard description update is blank: {product_id}")
+                product["description"] = description
+            taxonomy_pairs = (
+                ("category_id", "category_name", "category"),
+                ("subcategory_id", "subcategory_name", "subcategory"),
+            )
+            for id_field, name_field, legacy_field in taxonomy_pairs:
+                if id_field in update or name_field in update:
+                    value_id = fleetguard_text(update.get(id_field))
+                    value_name = fleetguard_text(update.get(name_field))
+                    if not value_id or not value_name:
+                        raise SystemExit(
+                            f"Fleetguard taxonomy update requires {id_field} and {name_field}: {product_id}"
+                        )
+                    product[id_field] = value_id
+                    product[name_field] = value_name
+                    product[legacy_field] = value_name
+            if "append_applications" in update:
+                additions = update.get("append_applications")
+                if not isinstance(additions, list) or not additions:
+                    raise SystemExit(f"Fleetguard application notes must be a non-empty list: {product_id}")
+                applications = product.get("applications")
+                if not isinstance(applications, list):
+                    applications = []
+                for note in additions:
+                    note_text = fleetguard_text(note)
+                    if not note_text:
+                        raise SystemExit(f"Fleetguard application note is blank: {product_id}")
+                    if note_text not in applications:
+                        applications.append(note_text)
+                product["applications"] = applications
+            hsn_fields = (
+                "hsn_code", "hsn_description", "hsn_confidence",
+                "hsn_classification_status", "hsn_basis", "hsn_review_note",
+                "hsn_reference_date", "hsn_research_source",
+            )
+            for field in hsn_fields:
+                if field in update:
+                    value = fleetguard_text(update.get(field))
+                    if not value:
+                        raise SystemExit(f"Fleetguard HSN update is blank for {field}: {product_id}")
+                    product[field] = value
+            if "hsn_code" in update and not re.fullmatch(r"\d{8}", fleetguard_text(update.get("hsn_code"))):
+                raise SystemExit(f"Fleetguard HSN candidate must be 8 digits: {product_id}")
+            if "hsn_confidence" in update and fleetguard_text(update.get("hsn_confidence")) not in {"high", "medium", "low"}:
+                raise SystemExit(f"Invalid Fleetguard HSN confidence: {product_id}")
+            if "hsn_classification_status" in update and fleetguard_text(update.get("hsn_classification_status")) not in {"classified", "provisional", "review_required"}:
+                raise SystemExit(f"Invalid Fleetguard HSN status: {product_id}")
+            if (
+                fleetguard_text(product.get("hsn_classification_status")) == "review_required"
+                and not fleetguard_text(product.get("hsn_review_note"))
+            ):
+                raise SystemExit(f"Fleetguard HSN review status requires a note: {product_id}")
+            product["catalogue_updated_at"] = fleetguard_text(fleetguard_oem_data.get("research_date")) or "2026-12-10"
+
+    def fleetguard_text(v):
         return str(v or "").strip()
 
     # Apply Souviks' dated verification of the 90 ASK brake-lining SKUs.

@@ -1,0 +1,262 @@
+{
+  "generated_on": "2026-12-11",
+  "source_document": "fleetguard.pdf",
+  "scope": "New Fleetguard catalogue products not present in the current website catalogue; existing product galleries must never be overwritten. Excluded by user on 2026-12-11: Air Pre-Cleaner Assembly, Cooling System Cleaner, Fleetguard Engine Coolant Concentrate and RTV Gasket Maker. The two Fleetguard Engine Coolant Premix items remain in scope.",
+  "total_new_product_count": 232,
+  "completed_four_view_galleries": 11,
+  "pending_four_view_galleries": 221,
+  "records": [
+    {
+      "sku": "SVKS002760",
+      "fleetguard_catalogue_part_number": "5000549",
+      "physical_filter_marking_seen_in_catalogue": "FS19662",
+      "configuration": "Fuel-water separator without auto-drain valve",
+      "source_physical_page": 8,
+      "gallery_path": "assets/images/products/SVKS002760/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_type": "AI-generated illustrative views based on the supplied Fleetguard catalogue image; not an official OEM photograph",
+      "identity_rule": "The printed part number on the physical filter may differ from the Fleetguard catalogue lookup number. Match by physical construction and configuration; confirm against a physical sample before representing the image as an exact OEM photograph."
+    },
+    {
+      "sku": "SVKS002761",
+      "fleetguard_catalogue_part_number": "5001906",
+      "physical_filter_marking_seen_in_catalogue": "FS19664",
+      "configuration": "Fuel-water separator without automatic drain valve",
+      "source_physical_page": 8,
+      "gallery_path": "assets/images/products/SVKS002761/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated 615px source panels",
+      "image_type": "AI-generated illustrative views based on supplied Fleetguard catalogue reference; not official OEM photography",
+      "identity_rule": "Fleetguard catalogue number is the lookup key; the printed physical part number may differ. Match construction and configuration. Verify with an actual sample before representing as exact OEM photography."
+    },
+    {
+      "sku": "SVKS002762",
+      "fleetguard_catalogue_part_number": "5003498",
+      "physical_product_description": "Breather element for Tata 1612–4023 tipper with HYVA tipping unit, small type",
+      "oem_cross_reference": "275144169901",
+      "source_physical_page": 7,
+      "gallery_path": "assets/images/products/SVKS002762/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated 615px source panels",
+      "image_type": "AI-generated illustrative views based on supplied Fleetguard catalogue crop; not official OEM photography",
+      "identity_rule": "Match the pleated breather element, brown end caps and inner perforated support. Catalogue number 5003498 is the lookup key; the physical filter's manufacturer marking may differ."
+    },
+    {
+      "sku": "SVKS002759",
+      "fleetguard_catalogue_part_number": "1014047",
+      "physical_product_description": "FS1299 drain valve assembly, big-hole type; black valve body with translucent blue tube and wired white connector, matched to user-supplied reference image",
+      "source_physical_pages": [
+        8,
+        9
+      ],
+      "gallery_path": "assets/images/products/SVKS002759/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each",
+      "image_type": "AI-generated illustrative views based on the user-supplied reference image; not official OEM photography",
+      "identity_rule": "Use Fleetguard catalogue number 1014047 as the catalogue lookup key. The generated gallery is a visual illustration of the supplied reference, not a guaranteed exact OEM image; confirm against a physical sample before representing it as exact OEM photography."
+    },
+    {
+      "sku": "SVKS002763",
+      "fleetguard_catalogue_part_number": "5003795",
+      "physical_product_description": "Cylindrical primary air-filter element with pleated off-white filter media, diamond-pattern metal mesh outer jacket, black end caps and an open central outlet at the service end, based on user-supplied reference image",
+      "source_physical_page": 25,
+      "gallery_path": "assets/images/products/SVKS002763/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated native panels without upscaling",
+      "image_type": "AI-generated illustrative views based on the user-supplied product reference; not official OEM photography",
+      "identity_rule": "Fleetguard catalogue number 5003795 is the lookup key. This gallery illustrates the construction visible in the supplied reference image; confirm exact dimensions, end-cap details and fitment against the actual product before representing the images as exact OEM photography."
+    },
+    {
+      "sku": "SVKS002764",
+      "fleetguard_catalogue_part_number": "5003796",
+      "physical_product_description": "E2 Plus safety air-filter element; smooth white cylindrical filter body with black top and bottom end caps, based on user-supplied reference image",
+      "oem_cross_reference": "ID303249",
+      "application": "Eicher E2 Plus — Safety",
+      "source_physical_page": 25,
+      "gallery_path": "assets/images/products/SVKS002764/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated native panels without upscaling",
+      "image_type": "AI-generated illustrative views based on the user-supplied product reference; not official OEM photography",
+      "identity_rule": "Fleetguard catalogue number 5003796 is the lookup key; Eicher cross-reference ID303249 is listed in the catalogue. Confirm the end-cap and element specification against the actual sample before treating this as exact OEM photography."
+    },
+    {
+      "sku": "SVKS002765",
+      "fleetguard_catalogue_part_number": "5005041",
+      "physical_product_description": "TC service kit — set of three filter elements for BS III; kit contents FF5052 + FS1275 + LF9028, based on user-supplied kit reference image",
+      "oem_cross_reference": "885418062516",
+      "application": "TC Kit — Set of 3 for BS III",
+      "source_physical_page": 5,
+      "gallery_path": "assets/images/products/SVKS002765/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated native panels without upscaling",
+      "image_type": "AI-generated illustrative views based on the user-supplied kit reference; not official OEM photography",
+      "identity_rule": "The kit contains three elements: FF5052, FS1275 and LF9028. The first two gallery images show the full kit; the remaining images are component-detail views of the same kit, not additional kit contents."
+    },
+    {
+      "sku": "SVKS002766",
+      "fleetguard_catalogue_part_number": "5005042",
+      "physical_product_description": "Filter service kit — set of two filter elements for BS III; kit contents FS19657 + LF9028, based on user-supplied kit reference image",
+      "oem_cross_reference": "885418072516",
+      "application": "Kit — Set of 2 for BS III",
+      "source_physical_page": 5,
+      "gallery_path": "assets/images/products/SVKS002766/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated native panels without upscaling",
+      "image_type": "AI-generated illustrative views based on the user-supplied kit reference; not official OEM photography",
+      "identity_rule": "The kit contains two elements: FS19657 and LF9028. The first two gallery images show the complete pair; the remaining images are component-detail views of those same kit contents."
+    },
+    {
+      "sku": "SVKS002767",
+      "fleetguard_catalogue_part_number": "5005043",
+      "physical_product_description": "Two-element service kit for the BS III application; FS19644 fuel/water separator with drain assembly plus LF9028 lube filter, based on the Fleetguard catalogue illustration",
+      "application": "Catalogue conflict: PDF page 5 says 697 BS III; PDF page 21 says 497 BS III. Same filter contents on both pages.",
+      "oem_cross_reference_candidates": [
+        "885418882516 (PDF page 5)",
+        "885418082516 (PDF page 21)"
+      ],
+      "source_physical_pages": [
+        5,
+        21
+      ],
+      "gallery_path": "assets/images/products/SVKS002767/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "611x611 WebP each; cropped from native 2x2 generated panels, no upscaling",
+      "image_type": "AI-generated illustrative views of the two-filter kit based on catalogue and component references; not official Fleetguard photography",
+      "identity_rule": "Kit contents are FS19644 + LF9028. Preserve the source discrepancy (697 versus 497 and two different cross-reference numbers) for later product-data reconciliation; do not silently select one."
+    },
+    {
+      "sku": "SVKS002768",
+      "fleetguard_catalogue_part_number": "5005044",
+      "physical_product_description": "Two-element 697 BS II filter service kit; FS19644 fuel/water separator with drain assembly plus LF16060 lube filter, based on the Fleetguard catalogue illustration",
+      "application": "697 Kit — FS/LF for BS II",
+      "oem_cross_reference": "885418092516",
+      "source_physical_pages": [
+        5
+      ],
+      "gallery_path": "assets/images/products/SVKS002768/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "611x611 WebP each; cropped from native 2x2 generated panels, no upscaling",
+      "image_type": "AI-generated illustrative views of the two-filter kit based on catalogue and component references; not official Fleetguard photography",
+      "identity_rule": "Kit contents are FS19644 + LF16060. Keep distinct from 5005043, which uses LF9028."
+    },
+    {
+      "sku": "SVKS002769",
+      "fleetguard_catalogue_part_number": "5005190",
+      "product_name": "Air Filter Set for 407 Old",
+      "product_family": "air-filter",
+      "set_contents": [
+        {
+          "part_number": "AF4058",
+          "role": "Primary / outer element",
+          "catalogue_cross_reference": "252709130248",
+          "catalogue_application": "407, 709, 1109 (Old Model)",
+          "construction": "Large cylindrical pleated-media element with a diamond-pattern metal mesh outer jacket and metal end rings",
+          "dimensions_reference": {
+            "length_mm": 349.3,
+            "outer_diameter_mm": 164.3,
+            "inner_diameter_mm": 92.1,
+            "source": "EXCO AF4058 cross-reference listing AX20836; external cross-reference data, not a Fleetguard-published dimensional sheet"
+          }
+        },
+        {
+          "part_number": "AF1842",
+          "role": "Safety / secondary inner element",
+          "catalogue_cross_reference": "252709130249",
+          "catalogue_application": "407, 709, 1109 (Old Model)",
+          "construction": "Narrower axial-seal secondary element with smooth white outer media surface, black end caps and internal support visible at the open end",
+          "dimensions_reference": {
+            "height_mm": 344.5,
+            "outer_diameter_mm": 90,
+            "source": "Fleetguard official AF1842 product specification"
+          }
+        }
+      ],
+      "catalogue_set_description": "AF Set for 407 Old",
+      "application": "Set is labelled for 407 Old in the catalogue. Its individual components are separately listed for 407, 709 and 1109 (Old Model); broader set fitment should be verified before publication.",
+      "source_physical_pages": [
+        21,
+        25
+      ],
+      "source_catalogue_identification": "PDF page 21 lists P No. 5005190 — AF Set for 407 Old — AF4058 + AF1842; PDF page 25 lists both component elements and their respective cross references.",
+      "gallery_path": "assets/images/products/SVKS002769/",
+      "gallery": [
+        "1.webp",
+        "2.webp",
+        "3.webp",
+        "4.webp"
+      ],
+      "image_dimensions": "320x320 WebP each; downscaled from generated 626px native panel crops without upscaling",
+      "view_plan": {
+        "1.webp": "Upright primary and safety elements side by side",
+        "2.webp": "Angled perspective showing axial opening geometry on both elements",
+        "3.webp": "Lower three-quarter perspective with open ends facing camera",
+        "4.webp": "Upright close view of both inlet openings and relative diameter"
+      },
+      "image_type": "AI-generated illustrative product views based on Fleetguard catalogue description and component reference imagery; not official Fleetguard photography",
+      "identity_rule": "The AF4058 primary must remain substantially wider than AF1842 and retain the diamond-pattern metal mesh outer jacket. AF1842 is the narrower smooth-sided safety element with black end caps. Do not depict spin-on filters, threaded mounting plates or unrelated engine-filter canisters. The catalogue gives no set-level cross-reference for 5005190; preserve only component cross references.",
+      "catalogue_entry_status": "Included in assets/data/fleetguard-product-additions-2026-12-11.json; scripts/catalogue/build.py merges it idempotently into the master catalogue and generates product/search/page projections.",
+      "price_status": "No MRP or selling price supplied; product action is Request a Part (no placeholder price).",
+      "hsn_status": "Unassigned pending filter-media composition confirmation. CBEC Circular 24/2013-Customs states filter elements are classified according to constituent material.",
+      "hsn_review_source": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00042_196252_1534829466423&filename=Circular+No.24-2013.pdf&type=circular",
+      "set_level_fitment": "Tata 407 Old Model only, as explicitly listed for the set. The source separately lists AF4058 and AF1842 individually for 407, 709 and 1109 Old Model; broader fitment is not assumed for the set."
+    }
+  ],
+  "excluded_product_count": 37,
+  "excluded_product_families": {
+    "Air Pre-Cleaner Assembly": 17,
+    "Cooling System Cleaner": 8,
+    "Fleetguard Engine Coolant Concentrate": 7,
+    "RTV Gasket Maker": 5
+  },
+  "excluded_sku_ledger": "docs/fleetguard-excluded-products-2026-12-11.csv"
+}
