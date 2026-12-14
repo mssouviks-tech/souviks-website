@@ -11,6 +11,60 @@ const read = relative => fs.readFileSync(path.join(ROOT, relative), "utf8");
 const listingSource = read("assets/js/products/products-page.js");
 const engineSource = read("assets/js/products/search-engine.js");
 
+const homepageSearchSource = read("assets/js/bundles/index.js");
+const cataloguePageHtml = read("en/products.html");
+const productDetailHtml = read(
+  "en/products/885425092829-set-of-3-cp-pr-crb-190-dia.html"
+);
+
+// Search matches must lead to the canonical entity route for their type.
+for (const [type, route] of [
+  ["product", "`/${LANG}/products/${item.slug}`"],
+  ["brand", "`/${LANG}/brands/${item.slug}`"],
+  ["category", "`/${LANG}/categories/${item.slug}`"],
+  ["vehicle", "`/${LANG}/vehicles/${item.slug}`"]
+]) {
+  assert.ok(
+    homepageSearchSource.includes(`case"${type}":return${route}`),
+    type + " search matches must link to their corresponding detail page"
+  );
+}
+assert.ok(
+  homepageSearchSource.includes('href="${getSearchUrl(item)}"') &&
+    homepageSearchSource.includes('class="search-result"'),
+  "homepage search matches must render as actionable links to the typed result route"
+);
+
+// The catalogue's empty-result state must offer an identification path,
+// without copying the user's raw search text into a URL.
+const noResultsStart = cataloguePageHtml.indexOf('id="noResults"');
+const noResultsEnd = cataloguePageHtml.indexOf("<!-- CALL TO ACTION -->", noResultsStart);
+assert.ok(noResultsStart >= 0 && noResultsEnd > noResultsStart,
+  "product listing must contain its static no-results recovery panel");
+const noResultsHtml = cataloguePageHtml.slice(noResultsStart, noResultsEnd);
+assert.ok(noResultsHtml.includes('href="/en/request-part"'),
+  "zero-result catalogue searches must offer Request a Part");
+assert.ok(noResultsHtml.includes('id="resetNoResultsFilters"'),
+  "zero-result catalogue searches must retain the filter-reset action");
+assert.ok(noResultsHtml.includes("data-empty-state-message"),
+  "zero-result catalogue searches must provide an accessible explanation");
+
+// A product match must continue into the PDP's fitment and enquiry paths.
+assert.ok(productDetailHtml.includes('id="vehicles-section"'),
+  "product detail must expose the compatible-vehicle section");
+assert.ok(productDetailHtml.includes('data-vehicle-name="Tata Ace"') &&
+  productDetailHtml.includes('data-vehicle-name="Tata Magic"'),
+  "product detail must present only the recorded vehicle applications");
+assert.ok(productDetailHtml.includes('class="pdp-inquiry"') &&
+  productDetailHtml.includes("Request Quote"),
+  "product detail must expose the Request Quote enquiry path");
+assert.ok(productDetailHtml.includes('href="/en/request-part"'),
+  "product detail must retain a direct Request a Part fallback");
+
+// Customer input must not be copied to search or recovery URLs.
+assert.ok(!noResultsHtml.includes("search_query") && !noResultsHtml.includes("?q="),
+  "no-results recovery must not propagate the raw search query into a URL");
+
 const searchFieldsMatch = listingSource.match(/const SEARCH_FIELDS = \[([\s\S]*?)\];/);
 assert.ok(searchFieldsMatch, "catalogue listing must declare its searchable product fields");
 const searchFields = [...searchFieldsMatch[1].matchAll(/"([^"]+)"/g)].map(match => match[1]);
