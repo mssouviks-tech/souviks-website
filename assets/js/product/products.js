@@ -1554,35 +1554,30 @@ ${galleryHtml}
 
                 <input
                     id="pdpInquiryName"
-                    name="name"
                     type="text"
                     autocomplete="name"
                     placeholder="Name">
 
                 <input
                     id="pdpInquiryPhone"
-                    name="phone"
                     type="tel"
                     autocomplete="tel"
                     placeholder="Phone">
 
                 <input
                     id="pdpInquiryVehicle"
-                    name="vehicle"
                     type="text"
                     autocomplete="off"
                     placeholder="Vehicle">
 
                 <input
                     id="pdpInquiryPartNumber"
-                    name="partNumber"
                     type="text"
                     value="${product.part_number || ""}"
                     placeholder="Part Number">
 
                 <textarea
                     id="pdpInquiryRequirement"
-                    name="requirement"
                     placeholder="Requirement"></textarea>
 
                 <button

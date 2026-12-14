@@ -6,6 +6,8 @@ function bindPdpInquiryHandoff(){
  window.__SOUVIKS_PDP_INQUIRY_HANDOFF_BOUND__=true;
  const field=(form,id,name)=>form.querySelector("#"+id)||form.querySelector('[name="'+name+'"]');
  const value=(form,id,name,max)=>cleanPdpInquiryValue(field(form,id,name)?.value,max);
+ const stripNativeFieldNames=form=>{if(!form?.querySelectorAll)return;form.querySelectorAll("input[name],textarea[name],select[name]").forEach(control=>{if(control.id)control.removeAttribute("name")})};
+ document.querySelectorAll(".pdp-inquiry form").forEach(stripNativeFieldNames);
  const findInquiryForm=target=>target instanceof Element?target.closest(".pdp-inquiry form"):null;
  const trackStart=form=>{
   if(form.dataset.pdpInquiryStarted==="true")return;
@@ -18,6 +20,7 @@ function bindPdpInquiryHandoff(){
   const form=event.target;
   if(!(form instanceof HTMLFormElement)||!form.matches(".pdp-inquiry form"))return;
   event.preventDefault();
+  stripNativeFieldNames(form);
   trackStart(form);
   const action=form.closest(".pdp-hero")?.querySelector('.pdp-actions [data-id], .pdp-actions a[href*="/request-part"]')||document.querySelector('.pdp-actions [data-id], .pdp-actions a[href*="/request-part"]');
   let actionParams=new URLSearchParams();

@@ -114,6 +114,28 @@ def _structured_product(parser: ProductMetadataParser) -> dict:
 
 
 class PriorityProductSeoOutputTests(unittest.TestCase):
+    def test_generated_priority_pdp_enquiry_fields_are_not_form_serialized(self) -> None:
+        for slug in TARGETS:
+            with self.subTest(slug=slug):
+                path = ROOT / "en" / "products" / f"{slug}.html"
+                source = path.read_text(encoding="utf-8")
+                aside = re.search(
+                    r'(<aside\b(?=[^>]*\bclass=["\'][^"\']*\bpdp-inquiry\b[^"\']*["\'])[^>]*>)([\s\S]*?)(</aside\s*>)',
+                    source,
+                    flags=re.I | re.S,
+                )
+                self.assertIsNotNone(aside, "Missing PDP enquiry panel")
+                controls = re.findall(
+                    r'<(?:input|textarea|select)\b[^>]*>',
+                    aside.group(2),
+                    flags=re.I,
+                )
+                self.assertTrue(controls, "PDP enquiry controls should be present")
+                for control in controls:
+                    with self.subTest(control=control[:100]):
+                        self.assertRegex(control, r'\bid=["\'][^"\']+["\']')
+                        self.assertNotRegex(control, r'\bname\s*=')
+
     def test_rendered_product_metadata_is_complete_and_consistent(self) -> None:
         for slug, expected in TARGETS.items():
             with self.subTest(slug=slug):

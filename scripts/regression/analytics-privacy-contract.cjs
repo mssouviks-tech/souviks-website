@@ -175,10 +175,17 @@ const requestPartBundle = fs.readFileSync(path.join(ROOT, "assets/js/bundles/req
 assert.match(siteCore, /pdp-inquiry form/);
 assert.match(siteCore, /event\.preventDefault\(\)/);
 assert.match(siteCore, /sessionStorage\.setItem\(PDP_INQUIRY_HANDOFF_KEY/);
+assert.match(siteCore, /stripNativeFieldNames/);
+assert.match(siteCore, /control\.removeAttribute\("name"\)/);
 assert.match(requestPartBundle, /sessionStorage\.removeItem\(PDP_INQUIRY_HANDOFF_KEY\)/);
 assert.match(requestPartBundle, /let requestPartStarted = false;[\s\S]*if \(pdpHandoff\) requestPartStarted = true;/);
-assert.match(pdpModule, /id="pdpInquiryName"[\s\S]*name="name"/);
-assert.match(pdpModule, /id="pdpInquiryPhone"[\s\S]*name="phone"/);
+const pdpFormStart = pdpModule.indexOf('<form id="pdpInquiryForm"');
+const pdpFormEnd = pdpModule.indexOf("</form>", pdpFormStart);
+assert.ok(pdpFormStart >= 0 && pdpFormEnd > pdpFormStart, "dynamic PDP form must exist");
+const pdpFormMarkup = pdpModule.slice(pdpFormStart, pdpFormEnd);
+assert.match(pdpFormMarkup, /id="pdpInquiryName"/);
+assert.match(pdpFormMarkup, /id="pdpInquiryPhone"/);
+assert.doesNotMatch(pdpFormMarkup, /\\bname\\s*=/i, "dynamic PDP fields must not be natively serializable");
 
 const transmitted = JSON.stringify({ calls, events: dispatched.map(event => ({ type: event.type, detail: event.detail })) });
 assert.doesNotMatch(transmitted, /customer@example\.com|0000000000|Test Customer|Test Truck|Test request|%40|\?q=|brand_id=/i,

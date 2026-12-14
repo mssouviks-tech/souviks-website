@@ -43,6 +43,48 @@ from internal_redirects import compile_exact_redirect_rewriter
 BASE = "https://www.souviks.co.in"
 
 
+def strip_pdp_inquiry_field_names(source: str) -> str:
+    """Prevent PDP enquiry fields from being serialized into native GET URLs.
+
+    The enquiry handler reads these controls by their stable IDs. Removing
+    their HTML name attributes makes a fallback browser form submission unable
+    to put customer-entered values into the address bar or GA4 page location.
+    """
+    import re
+
+    aside_pattern = re.compile(
+        r'(<aside\b[^>]*>)([\s\S]*?)(</aside\s*>)',
+        flags=re.I,
+    )
+
+    def clean_aside(match: re.Match[str]) -> str:
+        opening, body, closing = match.groups()
+        if not re.search(
+            r'\bclass\s*=\s*(?:"[^"]*\bpdp-inquiry\b[^"]*"|\'[^\']*\bpdp-inquiry\b[^\']*\')',
+            opening,
+            flags=re.I,
+        ):
+            return match.group(0)
+
+        def clean_control(control_match: re.Match[str]) -> str:
+            return re.sub(
+                r'\s+name\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)',
+                "",
+                control_match.group(0),
+                flags=re.I,
+            )
+
+        body = re.sub(
+            r'<(?:input|textarea|select)\b[^>]*>',
+            clean_control,
+            body,
+            flags=re.I,
+        )
+        return opening + body + closing
+
+    return aside_pattern.sub(clean_aside, source)
+
+
 def valid_product_image(path: pathlib.Path) -> bool:
     """Validate a local product image, including safe, well-formed SVG assets."""
     try:
@@ -3062,6 +3104,7 @@ def reconcile_catalogue_projections():
                     html, count=1, flags=re.I
                 )
     
+            html = strip_pdp_inquiry_field_names(html)
             if html != original:
                 path.write_text(html, encoding="utf-8")
                 changed.add(str(path))
