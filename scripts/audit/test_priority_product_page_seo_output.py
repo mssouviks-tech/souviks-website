@@ -53,12 +53,16 @@ TARGETS = {
         "brand": "Fleetguard",
         "required_title_terms": ("LF9028",),
         "oem_reference": "252718130145",
+        "required_meta_part_number": "LF9028",
+        "forbidden_meta_part_number": "252718130145",
     },
     "wabco-300003086-ddu-repair-kit": {
         "part": "300003086",
         "brand": "WABCO",
         "required_title_terms": ("DDU Repair Kit",),
         "oem_reference": "885444202516",
+        "required_meta_part_number": "300003086",
+        "forbidden_meta_part_number": "885444202516",
     },
 }
 
@@ -181,6 +185,27 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 lower_description = description.casefold()
                 for forbidden in expected.get("forbid_description", ()):
                     self.assertNotIn(forbidden, lower_description)
+
+                required_meta_part_number = expected.get("required_meta_part_number")
+                if required_meta_part_number:
+                    labelled_part = re.search(
+                        r"\\(Part No\\.\\s*([^)]+)\\)",
+                        description,
+                        flags=re.IGNORECASE,
+                    )
+                    self.assertIsNotNone(
+                        labelled_part,
+                        "Meta description must identify its primary catalogue part number.",
+                    )
+                    self.assertEqual(
+                        labelled_part.group(1).strip(),
+                        required_meta_part_number,
+                        "Part No. must use the branded catalogue number, not its OE/cross-reference.",
+                    )
+                    self.assertNotEqual(
+                        labelled_part.group(1).strip(),
+                        expected.get("forbidden_meta_part_number"),
+                    )
                 product = _structured_product(parser)
                 self.assertTrue(product, "Missing Product JSON-LD")
                 self.assertEqual(product.get("mpn"), expected["part"])
