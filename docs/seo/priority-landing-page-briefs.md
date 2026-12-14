@@ -21,9 +21,9 @@ Search Console is now authenticated for `sc-domain:souviks.co.in`. Individual We
 
 ### What the URL-filtered queries change
 
-- **Filters:** `truck filters india aftermarket` (41 impressions, position 16.54) and `filter gasket kit` (22, position 36.05) are the most visible identifiable recent terms. The first-screen copy should explain the actual commercial-vehicle filter range and route to fuel, oil and filter-element groups.
-- **Suspension & Steering:** `steering yoke & teeth supplier` (15, position 32.27) and `drag link manufacturer in india` (11, position 42.82) are the strongest identifiable recent terms. Promote real steering-yoke/teeth, drag-link and linkage groups where records exist; never turn a query containing “manufacturer” into a claim that Souviks manufactures parts.
-- **Tata Genuine Parts:** Broad brand phrases such as `tata genuine parts` (7, position 50.43) and `tata ace spare parts` (7, position 59.43) are weak, while exact catalogue-reference searches include a click. Narrow the brand page to its recorded commercial-vehicle catalogue and improve category/vehicle routes; do not add authorisation claims.
+- **Filters:** `truck filters india aftermarket` (41 impressions, position 16.54) is the strongest identifiable recent term; `filter gasket kit` has 22 impressions but the current catalogue has no matching filter-gasket product name. The generator now stages a clearer commercial-vehicle filter introduction and snippet covering the recorded air, fuel, oil, coolant, hydraulic, element, head, housing and separator groups. Do not imply a filter-gasket line unless matching products are verified.
+- **Suspension & Steering:** `steering yoke & teeth supplier` (15, position 32.27) and `drag link manufacturer in india` (11, position 42.82) are the strongest identifiable recent terms. The active catalogue has no product named “steering yoke”; “yoke” results resolve to half-yokes/cross holders under Cross Joint. The generator now stages copy around verified leaf spring, spring pin, tie-rod-end, drag-link, king-pin, U-bolt and cross-joint groups. Never convert the “manufacturer” query wording into a claim that Souviks manufactures parts.
+- **Tata Genuine Parts:** Broad brand phrases such as `tata genuine parts` (7, position 50.43) and `tata ace spare parts` (7, position 59.43) are weak, while exact catalogue-reference searches include a click. A clearer title, `Tata Genuine Parts for Commercial Vehicles | Souviks`, is now staged in the brand-title generator to remove the redundant “Parts Parts” wording; review the rendered snippet and category/vehicle routes before release. Do not add authorisation claims.
 - **Tata Ace:** Broad terms such as `tata ace spare parts list` (15, position 45.47) and `tata ace accessories online` (25, position 42.36) are weak. Make supported product groups and model-variant qualifications easier to reach.
 - **Tata Signa:** `tata signa parts` (14, position 12.43), `tata signa spare parts price list` (11, position 11.55) and catalogue terms dominate. Keep supported product galleries prominent and present a current quotation route rather than implying a complete, static price list.
 - **TVS Girling:** `tvs girling` appears at position 7.14 with 35 impressions; catalogue and part-search terms also appear. Retain the existing title and strengthen access to verified product groups.
@@ -64,14 +64,14 @@ A live HTML check was run against the Cloudflare PR preview (not the production 
 | Filters | Commercial Vehicle Filters in India | Filters | 11 |
 | Suspension & Steering | Truck Suspension & Steering Parts | Suspension & Steering | 26 |
 | TVS Girling | TVS Girling Commercial Vehicle Parts | TVS Girling | 7 |
-| Tata Genuine Parts | Tata Genuine Parts Commercial Vehicle Parts | Tata Genuine Parts | 11 |
+| Tata Genuine Parts | Tata Genuine Parts for Commercial Vehicles | Tata Genuine Parts | 11 |
 | Tata Signa | Tata Signa Spare Parts | Tata Signa | 10 |
 | Tata LPT | Tata LPT Spare Parts | Tata LPT | 11 |
 | Tata Ace | Tata Ace Spare Parts | Tata Ace | 10 |
 
 The preview therefore verifies that descriptive title metadata and the product-group sections are generated for this sample. The H1s remain unchanged; the category H1 overrides are intentionally disabled until content approval. This is a template/output check, not a Google URL Inspection, a full visual mobile QA, proof of query-to-page relevance, or a production deployment. The Open Graph URL metadata points to each production URL. This check did not independently establish the HTML `rel=canonical` target or Google's selected canonical; no routing or canonical change is proposed here.
 
-**Next gate:** keep the page-specific content/H1 recommendations open until page-filtered query exports are available and the first-screen copy/fitment claims are reviewed.
+**Next gate:** page-filtered query evidence is now available. Query-informed English first-screen copy is staged for Filters and Suspension & Steering, and a clearer Tata Genuine Parts title is staged. Verify all generated outputs, inspect visual mobile rendering, and review every fitment/product-group claim before release; H1 changes remain approval-gated.
 ---
 
 ## 1. Filters category
@@ -90,7 +90,7 @@ Recorded brands include Bosch, Delphi-TVS, Fleetguard, Leyparts, Mahle, Tata Aut
 ### Recommended page treatment
 - Retain the existing category URL and catalogue-generated product galleries.
 - Use a more specific H1 such as “Commercial Vehicle Filters” only if the five-category H1 update is approved in the final content review.
-- Make the first paragraph explain the principal filter types represented in the actual catalogue, and direct the buyer to filter subcategories.
+- The generator now replaces the generic first-screen vehicle list with a factual filter-range introduction covering the catalogue's actual air, coolant, fuel, hydraulic and oil filters, filter elements, heads, housings and fuel-water separators.
 - Put a short part-identification prompt near the top: use the existing filter/manufacturer reference, engine model and vehicle variant; confirm the exact application before ordering.
 - Expose actual brand and subcategory navigation as crawlable links, not only JavaScript filter controls.
 - Prioritise Fleetguard and exact filter references only where the product record has verified MPN/alternate-reference data.
@@ -113,7 +113,7 @@ Recorded brands include Alok, BIR, Everest, GS, Harish, JAI, JMP, KFL, Leyparts,
 
 ### Recommended page treatment
 - Retain the category URL and existing grouped product cards.
-- Explain that the catalogue spans steering linkage, spring/suspension hardware and axle/differential-related parts; keep each group distinct.
+- The generator now uses a query-informed first-screen description focused on recorded leaf springs, spring pins, tie-rod ends, drag links, king-pin kits, U-bolts and cross-joint components. The catalogue's yoke entries are half-yokes/cross holders within Cross Joint, not an independently verified steering-yoke line.
 - Make high-value groups easier to reach: Leaf Spring, Spring Pin, Tie Rod End, King Pin Kit, Drag Link and U Bolt.
 - Add a short identification checklist: exact vehicle/variant, axle position, LH/RH orientation, reference, mounting and manufacturer-specified dimensions.
 - Link to Alok, JAI, KFL, Spicer and other recorded brands where the product records genuinely belong to them.
