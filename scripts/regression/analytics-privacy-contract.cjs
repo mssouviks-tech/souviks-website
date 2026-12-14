@@ -176,7 +176,7 @@ assert.match(siteCore, /pdp-inquiry form/);
 assert.match(siteCore, /event\.preventDefault\(\)/);
 assert.match(siteCore, /sessionStorage\.setItem\(PDP_INQUIRY_HANDOFF_KEY/);
 assert.match(requestPartBundle, /sessionStorage\.removeItem\(PDP_INQUIRY_HANDOFF_KEY\)/);
-assert.match(requestPartBundle, /requestPartStarted = Boolean\(pdpHandoff\)/);
+assert.match(requestPartBundle, /let requestPartStarted = false;[\s\S]*if \(pdpHandoff\) requestPartStarted = true;/);
 assert.match(pdpModule, /id="pdpInquiryName"[\s\S]*name="name"/);
 assert.match(pdpModule, /id="pdpInquiryPhone"[\s\S]*name="phone"/);
 
