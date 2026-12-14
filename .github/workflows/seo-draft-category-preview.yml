@@ -24,6 +24,8 @@ on:
       - "en/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html"
       - "en/products/554629100109-concentric-slave-cylinder-assy-bs6.html"
       - "en/products/278618999994-oil-filter-element-spinon-bs4.html"
+      - "en/products/886335000005-ace-crown-wheel-and-pinion-set-39x8.html"
+      - "en/products/886720000003-assy-water-pump-tata-acemagic.html"
       - "en/products/886720000004-water-pump-2518-e3-mod-high-flow.html"
       - "en/products/lf0902800-lf9028.html"
       - "en/products/wabco-300003086-ddu-repair-kit.html"
@@ -100,6 +102,8 @@ jobs:
             en/products/278618999994-oil-filter-element-spinon-bs4.html \
             en/products/lf0902800-lf9028.html \
             en/products/wabco-300003086-ddu-repair-kit.html \
+            en/products/886335000005-ace-crown-wheel-and-pinion-set-39x8.html \
+            en/products/886720000003-assy-water-pump-tata-acemagic.html \
             en/products/886720000004-water-pump-2518-e3-mod-high-flow.html
 
           if git diff --cached --quiet; then
