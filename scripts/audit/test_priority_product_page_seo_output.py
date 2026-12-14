@@ -189,7 +189,7 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 required_meta_part_number = expected.get("required_meta_part_number")
                 if required_meta_part_number:
                     labelled_part = re.search(
-                        r"\\(Part No\\.\\s*([^)]+)\\)",
+                        r"\(Part No\.\s*([^)]+)\)",
                         description,
                         flags=re.IGNORECASE,
                     )
