@@ -339,13 +339,13 @@ This estimate counts the explicit checked/unchecked action items in the Consolid
 
 | Strategy phase | Completed | Total | Progress |
 |---|---:|---:|---:|
-| P0 — Measurement and evidence | 9 | 12 | 75% |
-| P1 — Existing pages, technical SEO and part discovery | 7 | 14 | 50% |
-| P2 — Knowledge/content assets and authority | 0 | 7 | 0% |
+| P0 — Measurement and evidence | 9 | 12 | 75.0% |
+| P1 — Existing pages, technical SEO and part discovery | 11 | 26 | 42.3% |
+| P2 — Knowledge Centre and authority assets | 4 | 15 | 26.7% |
 | P3 — Original research and iteration | 0 | 4 | 0% |
-| **Total tracked backlog** | **16** | **37** | **43.2%** |
+| **Total tracked backlog** | **24** | **57** | **42.1%** |
 
-This is a transparent checklist count, not a weighted assessment of SEO outcomes. It does not measure rankings, organic traffic, submitted leads or sales uplift. The prior 13 December progress table used an outdated 49-item denominator and has been replaced with a count of the current explicit backlog. PR #291 remains Draft and unmerged; no programme outcome improvement is attributed to these staged changes.
+This is a transparent checklist count across the four phases and all seven backlog headings, not a weighted assessment of SEO outcomes. It does not measure rankings, organic traffic, submitted leads or sales uplift. Counts are 9/12 for P0; 11/26 across both P1 headings; 4/15 across the Knowledge Centre and link-worthy/authority P2 headings; and 0/4 for P3. PR #291 remains Draft and unmerged; no programme outcome improvement is attributed to these staged changes.
 ## Authenticated live Search Console page-query refresh — 14 December 2026
 
 - [x] Owner completed Google Search Console authentication for `sc-domain:souviks.co.in` through the read-only Supermetrics connector.
@@ -356,7 +356,8 @@ This is a transparent checklist count, not a weighted assessment of SEO outcomes
 - [ ] Resolve the unclassified page/device totals before drawing full mobile-versus-desktop performance conclusions; run non-overlapping period comparisons before trend claims.
 - [ ] Complete Google URL Inspection and verify index status, last crawl and Google-selected canonical for representative and priority URLs.
 - [x] Implement query-informed first-screen descriptions/snippets for Filters and Suspension & Steering and a non-redundant Tata Genuine Parts title in the canonical generator; retain catalogue-backed group names and leave H1s unchanged.
-- [ ] Verify the regenerated hero/meta/Open Graph/Twitter outputs in the latest preview, complete visual mobile QA and obtain fitment/content approval before considering these page changes complete.
+- [x] Verify the generated hero/meta/Open Graph/Twitter outputs for all seven priority landing pages in the Cloudflare branch preview on 14 December; all pages returned HTTP 200 with indexable robots, production self-canonicals and `en`/`bn`/`hi`/`x-default` alternates. See `priority-landing-page-briefs.md`.
+- [ ] Complete visual mobile QA and obtain fitment/content approval before release.
 
 The new live GSC baseline is distinct from the historical 13 December workbook. The two reporting sources must retain their own date windows and aggregation scope.
 
