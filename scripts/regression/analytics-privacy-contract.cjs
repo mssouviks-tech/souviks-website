@@ -124,7 +124,7 @@ documentListeners.submit({
 });
 assert.equal(pdpPrevented, true, "PDP enquiry must not submit through the browser's GET behaviour");
 assert.ok(historyCalls.length > 0, "legacy sensitive query parameters must be removed from the address bar");
-assert.equal(historyCalls[0], "/en/products?brand_id=bosch&utm_source=newsletter");
+assert.equal(historyCalls[0], "/en/products?brand_id=bosch&utm_source=newsletter#results");
 assert.ok(windowStub.redirectedTo, "PDP enquiry must route to the existing Request a Part flow");
 const handoffUrl = new URL(windowStub.redirectedTo, "https://www.souviks.co.in");
 assert.equal(handoffUrl.pathname, "/en/request-part");
