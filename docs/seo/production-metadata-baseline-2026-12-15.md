@@ -1,9 +1,9 @@
 # Production SEO Metadata Baseline — 15 December 2026
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Pull request:** #291 — `seo/priority-category-titles-2026-12-12` (Draft)  
-**Source:** Authenticated Google Search Console reporting connector, landing-page tag fields (`page_title_tag`, `page_h1_tag`, `page_tag_meta_description`, `page_tag_canonical`, `page_tag_meta_robots`).  
-**Retrieved:** 15 December 2026  
+**Programme:** Souviks SEO Growth Programme 2027
+**Pull request:** #291 — `seo/priority-category-titles-2026-12-12` (Draft)
+**Source:** Authenticated Google Search Console reporting connector, landing-page tag fields (`page_title_tag`, `page_h1_tag`, `page_tag_meta_description`, `page_tag_canonical`, `page_tag_meta_robots`).
+**Retrieved:** 15 December 2026
 **Query window supplied to connector:** 1–14 December 2026. The page-tag fields are crawl-extracted page metadata, not performance totals.
 
 ## Scope and interpretation
