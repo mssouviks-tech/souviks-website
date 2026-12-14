@@ -120,7 +120,7 @@ Identifiable recent queries were sparse: `tata 1512 spare parts price list` (1 i
 | `steering linkage` | 0 | 1 | 70.00 |
 | `tata intra v30 king pin set price` | 0 | 1 | 48.00 |
 
-**Interpretation:** The identifiable impressions cluster around steering yokes/teeth, drag links and steering linkage, while the page-level average position remains around 19–20. Add prominent entry points for those groups only where active catalogue records support them. Do not use “manufacturer” as a Souviks claim; a query containing that term is not evidence that Souviks manufactures the component.
+**Interpretation:** The identifiable impressions cluster around searches for steering yoke/teeth, drag links and steering linkage, while the page-level average position remains around 19–20. A catalogue check found no product named “steering yoke”; current “yoke” matches are half-yokes/cross holders under Cross Joint. Do not treat the query as proof of a distinct steering-yoke product line. The visible catalogue supports drag-link, tie-rod-end, leaf-spring, spring-pin, king-pin, U-bolt and cross-joint groups. Do not use “manufacturer” as a Souviks claim; a query containing that term is not evidence that Souviks manufactures the component.
 
 ## 3. Prioritised on-page actions
 
