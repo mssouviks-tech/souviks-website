@@ -639,9 +639,55 @@ def context_section(kind, item, products, lang, entity_indexes):
 </section>
 '''
 
+CATEGORY_HERO_COPY = {
+    "filters": {
+        "description": (
+            "Souviks lists {count} active commercial-vehicle filter parts. Browse air, coolant, "
+            "fuel, hydraulic and oil filters, filter elements, heads, housings and fuel-water "
+            "separators. Confirm the reference, engine and exact vehicle application before ordering."
+        ),
+        "short_description": (
+            "Commercial-vehicle filters: {count} active parts across air, fuel, oil, coolant "
+            "and hydraulic filter groups."
+        ),
+    },
+    "suspension-steering": {
+        "description": (
+            "Souviks lists {count} active truck suspension and steering parts, including leaf "
+            "springs, spring pins, tie-rod ends, drag links, king-pin kits, U-bolts and cross-joint "
+            "components such as cross holders and half-yokes. Confirm the exact vehicle, axle "
+            "position, dimensions and part reference before ordering."
+        ),
+        "short_description": (
+            "Truck suspension and steering: {count} active parts across leaf springs, spring pins, "
+            "tie-rod ends, drag links and cross-joint components."
+        ),
+    },
+}
+
+
+def category_hero_description(category_id, product_count, fallback):
+    """Use query-informed English landing-page copy only where catalogue coverage is verified."""
+    copy = CATEGORY_HERO_COPY.get(clean(category_id))
+    if not copy:
+        return clean(fallback)
+    return copy["description"].format(count=int(product_count))
+
+
+def category_short_description(category_id, product_count, fallback):
+    """Return a concise summary for the two evidence-prioritised category pages."""
+    copy = CATEGORY_HERO_COPY.get(clean(category_id))
+    if not copy:
+        return clean(fallback)
+    return copy["short_description"].format(count=int(product_count))
+
+
 def brand_page_title(name, language):
     """Return a localized, descriptive brand-page title under the 70-character review cap."""
     brand = clean(name)
+    lang = str(language or "en").strip().lower()
+    if brand.casefold() == "tata genuine parts" and lang == "en":
+        return "Tata Genuine Parts for Commercial Vehicles | Souviks"
     descriptors = {
         "en": "Commercial Vehicle Parts",
         "hi": "ट्रक स्पेयर पार्ट्स",
@@ -803,6 +849,18 @@ def entity_meta_description(kind, item, products, language):
     count = len(products)
     categories = top(arr_products(products, "category_name"), 3)
     subcategories = top(arr_products(products, "subcategory_name"), 3)
+
+    if lang == "en" and kind == "category":
+        if clean(item.get("id")) == "filters":
+            return (
+                f"Truck and commercial-vehicle filters at Souviks: {count} active parts for "
+                "air, fuel, oil, coolant and hydraulic filtration. Check the part reference and fitment."
+            )
+        if clean(item.get("id")) == "suspension-steering":
+            return (
+                f"Truck suspension and steering parts at Souviks: {count} active items, including "
+                "leaf springs, spring pins, tie-rod ends and drag links. Confirm vehicle fitment."
+            )
 
     if lang == "en":
         if kind == "brand":
@@ -1145,6 +1203,8 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
             item.setdefault("seo", {})
             item["description"] = f'{clean(item.get("name"))} covers {len(products)} active commercial-vehicle spare parts used across {list_text(sorted(vehicle_names), 5) or "truck, bus and commercial-vehicle applications"}. The category includes subcategories such as {list_text(sorted(set(sub_pairs.values())), 5) or "related replacement parts"} and brands including {list_text(sorted(set(brands)), 5) or "multiple suppliers"}.'
             item["short_description"] = f'{clean(item.get("name"))}: {len(products)} active parts across {list_text(sorted(set(sub_pairs.values())), 4) or "related replacement parts"}.'
+            item["description"] = category_hero_description(item_id, len(products), item["description"])
+            item["short_description"] = category_short_description(item_id, len(products), item["short_description"])
             item["seo"]["description"] = item["description"]
 
         for lang in LANGUAGES:
