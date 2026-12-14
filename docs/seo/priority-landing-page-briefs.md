@@ -1,7 +1,7 @@
 # Priority Landing-Page Optimisation Briefs — 12 December 2026
 
 **Source:** Search Console workbooks through 13 December 2026 (latest daily data through 11 December); repository catalogue/entity records on the draft branch; Consolidated SEO Growth Strategy 2027.
-**Status:** Evidence-based briefs for implementation. The Query and Pages exports are separate and capped, so query-to-URL associations beyond exact reference matches remain provisional.
+**Status:** Evidence-based briefs for implementation. The archived Query and Pages exports remain separate/capped; the 14 December live GSC report now establishes exact query-to-page relationships for these seven individually filtered URLs.
 
 ## Current live GSC page-query refresh — 14 December 2026
 
@@ -31,7 +31,7 @@ Search Console is now authenticated for `sc-domain:souviks.co.in`. Individual We
 
 Rows marked `(unknown)` in the connector output are not search phrases. They represent query data that GSC does not expose at an identifiable query level; do not use them as keyword targets.
 
-Full query-level rows, page-level totals, interpretation and reporting caveats are recorded in [the 14 December live GSC baseline](gsc-live-page-query-baseline-2026-12-14.md). This report does not provide URL Inspection or Google-selected canonical evidence. Device-segmented URL/query reports remain open.
+Full query-level rows, page-level totals, device-filtered query examples and reporting caveats are recorded in [the 14 December live GSC baseline](gsc-live-page-query-baseline-2026-12-14.md). The device query samples are available for all seven URLs, but full page-level device totals remain incomplete because most metrics are returned in an unclassified `(unknown),(unknown)` row. URL Inspection and Google-selected canonical evidence remain open.
 
 
 ## Archived performance baseline — refreshed 13 December 2026 (historical)
@@ -53,7 +53,7 @@ The current property-level daily Chart totals are 1,208 clicks, 51,392 impressio
 
 **Interpretation:** Filters and Suspension & Steering remain the weakest category snippets by CTR (0.43% and 0.25% respectively). Tata Genuine Parts (27.97) and Tata Ace (21.79) remain the weakest average-position pages in this priority set. TVS Girling, Tata Signa and Tata LPT are nearer page-one positions but still have modest CTR. The appropriate change must be page-specific; do not apply a uniform title or copy treatment.
 
-**Data limitation:** Queries and Pages remain separate, capped top-1,000 tables. The visible query examples cannot be assigned to these URLs from this workbook alone. Obtain a page-filtered Search Console query export for each target before deciding the dominant intent or changing the H1/first-screen copy.
+**Archive limitation:** The historical workbook's Query and Pages tabs remain separate, capped top-1,000 tables and cannot pair terms to URLs. The 14 December live GSC page-filtered export now establishes query-to-page relationships for the seven priority targets only; do not generalise those mappings to the rest of the site.
 
 ## PR preview verification — 13 December 2026
 
@@ -151,7 +151,7 @@ Recorded category coverage includes Bearings, Brakes, Clutch Parts, Cooling Syst
 The page currently has product examples, category context and brand product groups.
 
 ### Recommended page treatment
-- Diagnose query mix and Google-selected canonical/index coverage before assuming that metadata alone explains the weak average position.
+- Live page-filtered GSC queries show broad Tata brand terms remain weak while exact product-reference queries can earn clicks. The title generator now stages `Tata Genuine Parts for Commercial Vehicles | Souviks`; verify its rendered metadata and inspect Google's selected canonical/index status before attributing ranking performance to metadata.
 - Ensure the first screen communicates what the Souviks catalogue actually contains: 101 listed products across the recorded categories.
 - Use a compact set of category entry points and selected product cards with exact product identities.
 - Prioritise queries that resolve to specific product pages (for example, DEF 20L, water pump, timing belt or filter references) rather than expecting a brand page to rank for every product-specific query.
