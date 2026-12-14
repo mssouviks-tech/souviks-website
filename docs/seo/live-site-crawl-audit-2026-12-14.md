@@ -1,9 +1,9 @@
 # Live Website Crawl and PR Preview Audit — 14 December 2026
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Production origin:** `https://www.souviks.co.in`  
-**PR preview:** `https://seo-priority-category-titles.souviks-website.pages.dev`  
-**Crawler:** Firecrawl, live fetch requested with cache bypass (`maxAge: 0`).  
+**Programme:** Souviks SEO Growth Programme 2027
+**Production origin:** `https://www.souviks.co.in`
+**PR preview:** `https://seo-priority-category-titles.souviks-website.pages.dev`
+**Crawler:** Firecrawl, live fetch requested with cache bypass (`maxAge: 0`).
 **Status:** Focused public crawl and representative raw-HTML checks completed. This is not Google URL Inspection, a complete crawl of every catalogue URL, or a field Core Web Vitals test.
 
 ## 1. Crawl coverage
@@ -73,4 +73,3 @@ The repository SEO contract currently reviews meta descriptions against a 50–1
 - Resolve the KFL reference-label wording at the SEO metadata layer without changing the source identifiers.
 - Obtain live GSC page-filtered query exports and representative URL Inspection results; the public crawl cannot substitute for either.
 - Continue separate mobile/desktop CrUX and repeatable Lighthouse testing. The crawler did not measure LCP, INP or CLS.
-
