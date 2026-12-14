@@ -20,7 +20,7 @@ TARGETS = {
     "885425102829-kit-clpr-plate-tata-ace-wbrg": {
         "part": "885425102829",
         "brand": "Tata Genuine Parts",
-        "required_title_terms": ("170 mm Clutch Cover",),
+        "required_title_terms": ("170 mm Clutch Cover & Disc",),
         "forbid_description": ("bearing and (part no.",),
     },
     "554629100109-concentric-slave-cylinder-assy-bs6": {
@@ -32,6 +32,16 @@ TARGETS = {
         "part": "278618999994",
         "brand": "Tata Genuine Parts",
         "required_title_terms": ("Spinon BS4",),
+    },
+    "886335000005-ace-crown-wheel-and-pinion-set-39x8": {
+        "part": "886335000005",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Crown Wheel & Pinion",),
+    },
+    "886720000003-assy-water-pump-tata-acemagic": {
+        "part": "886720000003",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Water Pump",),
     },
     "886720000004-water-pump-2518-e3-mod-high-flow": {
         "part": "886720000004",
