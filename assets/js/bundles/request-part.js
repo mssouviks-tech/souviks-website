@@ -1,3 +1,5 @@
+/* Shared core is loaded by the HTML page before this bundle. */
+
 const PDP_INQUIRY_HANDOFF_KEY = "souviks:pdp-inquiry-handoff:v1";
 const PDP_INQUIRY_HANDOFF_MAX_AGE_MS = 10 * 60 * 1000;
 
