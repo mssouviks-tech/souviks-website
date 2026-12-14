@@ -1,10 +1,10 @@
 # Live GSC Product-Page Query Audit — 14 December 2026
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Source:** Authenticated Google Search Console performance through the read-only Supermetrics connector.  
-**Property:** `sc-domain:souviks.co.in`  
-**Search type:** Web  
-**Window:** 14 November–13 December 2026 (30 days, inclusive).  
+**Programme:** Souviks SEO Growth Programme 2027
+**Source:** Authenticated Google Search Console performance through the read-only Supermetrics connector.
+**Property:** `sc-domain:souviks.co.in`
+**Search type:** Web
+**Window:** 14 November–13 December 2026 (30 days, inclusive).
 **Scope:** High-impression English product-detail URLs surfaced in a 500-row page performance export, followed by exact page-filtered query reports. This is a selected product-page audit, not a complete catalogue export.
 
 ## 1. Product landing-page performance
