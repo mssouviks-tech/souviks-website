@@ -13,7 +13,7 @@ This file converts the strategy into a controlled delivery backlog. It is not a 
 | Workstream | Work now staged in PR #291 | Still open |
 |---|---|---|
 | Measurement | Archived GSC baselines reconciled; authenticated live page-filtered GSC query snapshot, initial GA4 baseline and 80-resource public crawl recorded on 14 December. | URL Inspection/index coverage, GA4 canonical-property confirmation and lead/order reconciliation, CrUX/CWV and a complete backlink baseline. |
-| Category landing pages | Five approved English title overrides are implemented through the entity generator. | Generated-output preview verification, title CTR test after deployment and broader content/first-screen review. |
+| Category landing pages | Five approved English category title overrides, query-informed Filters and Suspension & Steering hero/snippet copy, and a clearer Tata Genuine Parts title are staged through canonical generators. | Generated-output verification, preview/mobile review, fitment/claim review and post-release CTR measurement. |
 | Product snippets | Shared title truncation fix and tests staged for long product names. | Audit price, stock, image, schema, feed eligibility and top product query-to-page mapping. |
 | Part identification | Acceptance specification and exact-reference regression contract added to the draft gate. | Live behaviour/zero-result measurement and decision whether a guided finder is needed. |
 | Knowledge Centre | Four sourced internal draft guides prepared. | Named technical reviewers, permissioned illustrations, editorial approval and publication QA. |
@@ -160,8 +160,8 @@ Evidence and implementation detail: [GA4 live baseline and privacy finding](ga4-
 ## Consolidated backlog
 
 ### P0 — Measurement and evidence baseline
-- [x] Reconcile the archived six-month GSC workbook (13 June–10 December 2026), the separate 91-day workbook/report (11 September–10 December 2026), and the new 13 December aggregate export (daily chart 13 June–11 December). Detailed property, device, country, page, visible-query and search-appearance evidence is recorded in docs/seo/search-console-priority-page-baseline-2026-12-12.md. Page-filtered query evidence remains open.
-- [ ] Export Queries with an individual page filter for each of the seven priority URLs. The archive's Queries and Pages tabs are separate top-1,000 reports; they do not form a query-by-page matrix.
+- [x] Reconcile the archived six-month GSC workbook (13 June–10 December 2026), the separate 91-day workbook/report (11 September–10 December 2026), and the 13 December aggregate export (daily chart 13 June–11 December). Detailed historical property, device, country, page, visible-query and search-appearance evidence is recorded in `docs/seo/search-console-priority-page-baseline-2026-12-12.md`.
+- [x] Complete page-filtered Web query exports for all seven priority URLs after GSC authentication on 14 December. Keep them separate from the archived, unpaired Queries/Pages workbook; full page-level figures, identifiable terms and limitations are in `docs/seo/gsc-live-page-query-baseline-2026-12-14.md`.
 - [x] Review archived index coverage classifications: 306 discovered-not-indexed URLs and 351 historical Google-selected-canonical-difference rows. Their route/language composition and staleness limitations are recorded in docs/seo/technical-seo-audit-register-2026-12-12.md.
 - [ ] Run fresh URL Inspection on representative product, category, brand and vehicle URLs; compare verdict, fetch state, last crawl, user canonical and Google-selected canonical. Historical coverage CSVs are not a current substitute.
 - [x] Add privacy-minimised `whatsapp_click` event tracking for WhatsApp CTAs; preserve distinction between click and received enquiry.
@@ -303,7 +303,9 @@ A fresh fetch of the five PR preview pages showed that the category-title genera
 - [x] Updated `docs/seo/priority-landing-page-briefs.md` with the 13 December Search Console export. All seven per-page metrics are refreshed in both the summary and individual briefs; the export's 182-day daily range and capped, unpaired Query/Pages tables are documented.
 - [x] Rechecked the PR branch preview for Filters, Suspension & Steering, TVS Girling, Tata Genuine Parts, Tata Signa, Tata LPT and Tata Ace. All seven returned HTTP 200 and indexable robots metadata. Their candidate title metadata and product-group sections were present; section counts are recorded in the landing-page brief.
 - [x] Verified the five approved category title overrides through candidate title metadata; H1 values remain unchanged because `apply_h1_to_page` is intentionally disabled pending content approval.
-- [ ] Obtain page-filtered query exports for the seven URLs before rewriting H1s or first-screen copy. A preview HTML check is not evidence of query intent or a substitute for visual mobile QA, URL Inspection, Google-selected canonical checks or production monitoring.
+- [x] Obtain page-filtered query exports for the seven URLs before making query-informed copy decisions; the completed evidence is recorded in `gsc-live-page-query-baseline-2026-12-14.md`.
+- [x] Stage query-informed English first-screen copy for Filters and Suspension & Steering plus a clearer Tata Genuine Parts title through `scripts/catalogue/enrich_entities.py`. Tests cover catalogue-backed product-group wording and bounded snippets. H1s remain unchanged.
+- [ ] Verify the regenerated pages and social snippets in the latest preview, complete visual mobile review and obtain content/fitment approval. A preview HTML check is not a substitute for URL Inspection, Google-selected canonical checks or production monitoring.
 - [ ] Re-run the full candidate checks and inspect the regenerated preview after all remaining work is complete. Keep PR #291 Draft and do not merge or publish the candidate.
 
 
