@@ -117,3 +117,33 @@ The finding is recorded without reproducing any actual customer values. It is a 
 
 
 **Additional native-form safeguard:** Static PDPs keep stable IDs for client-side field lookup, but their customer-input controls have their HTML `name` attributes removed during the catalogue build. The shared runtime also strips names from existing PDP controls at page initialisation and immediately before submit. This means a native browser GET cannot serialize those values into the address bar after the shared runtime has loaded. The post-build priority-product test checks the generated static output. The handoff still uses short-lived same-tab storage and the Request-a-Part submission flow.
+
+## 7. Seven-day production event pulse — 7–13 December 2026
+
+**Property:** `556058033` / Measurement ID `G-FDLYP5QB8V` / stream `15850488562`
+**Filter:** `hostName == www.souviks.co.in`
+**Date window:** 7 December–13 December 2026, inclusive.
+
+| Event | Event count |
+|---|---:|
+| `page_view` | 1,427 |
+| `session_start` | 1,192 |
+| `first_visit` | 1,167 |
+| `user_engagement` | 406 |
+| `view_item` | 333 |
+| `search` | 87 |
+| `scroll` | 55 |
+| `select_item` | 40 |
+| `view_item_list` | 37 |
+| `view_search_results` | 10 |
+| `add_to_cart` | 6 |
+| `form_start` | 5 |
+| `request_part_click` | 2 |
+| `click` | 1 |
+| `whatsapp_click` | 1 |
+
+Separate queries for `request_part_start`, `request_part_submit`, `generate_lead` and `purchase` did not return event rows. The conversion report and the property-specific key-event metrics (`qualify_lead`, `purchase`, `close_convert_lead`) also returned no rows for this window.
+
+**Interpretation:** Discovery and contact-intent events are being received on the configured production property. The expected submitted-enquiry and purchase events remain unverified/unobserved in these reports. A missing event row is not proof of zero enquiries or orders; reconcile the GA4 event stream to the actual first-party lead and paid-order records.
+
+This seven-day pulse is a separate operational check, not a replacement for the 91-day baseline above and not a period-on-period performance claim. It does not prove successful form delivery, lead qualification or payment completion.
