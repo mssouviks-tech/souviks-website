@@ -1,9 +1,9 @@
 # Live GA4 Measurement Baseline — 14 December 2026
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Source:** Authenticated Google Analytics 4 connector through Supermetrics (read-only reporting).  
-**Reporting window:** 11 September–10 December 2026, inclusive (91 days).  
-**Scope filter:** `hostName == www.souviks.co.in`.  
+**Programme:** Souviks SEO Growth Programme 2027
+**Source:** Authenticated Google Analytics 4 connector through Supermetrics (read-only reporting).
+**Reporting window:** 11 September–10 December 2026, inclusive (91 days).
+**Scope filter:** `hostName == www.souviks.co.in`.
 **Status:** Initial live baseline captured; canonical-property ownership, event debugging and sales/order reconciliation remain open.
 
 ## 1. Property selection and limitations
