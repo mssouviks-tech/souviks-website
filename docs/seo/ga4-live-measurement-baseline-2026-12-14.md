@@ -4,15 +4,22 @@
 **Source:** Authenticated Google Analytics 4 connector through Supermetrics (read-only reporting).
 **Reporting window:** 11 September–10 December 2026, inclusive (91 days).
 **Scope filter:** `hostName == www.souviks.co.in`.
-**Status:** Initial live baseline captured; canonical-property ownership, event debugging and sales/order reconciliation remain open.
+**Status:** The active production Measurement ID and GA4 web stream have been matched to property `556058033`; event debugging and first-party lead/order reconciliation remain open.
 
 ## 1. Property selection and limitations
 
-The connected account exposes two GA4 properties both named **Souviks**. Both return sessions for the production hostname. One property returns only four generic event names (`page_view`, `session_start`, `first_visit`, `user_engagement`); the other returns a richer 19-event set including catalogue discovery, cart and contact-intent events.
+The connected account exposes two GA4 web properties both named **Souviks**. The configured Measurement ID was extracted from the repository's `assets/js/site-core.js` on both `main` and the SEO draft branch, then independently verified in the live production homepage's referenced `site-core.js` asset.
 
-This report uses the richer property provisionally because its event taxonomy matches the website's current measurement contract. This is not proof that it is the sole canonical production property. Its unfiltered host breakdown also contains substantial `127.0.0.1` and Cloudflare Pages preview traffic. All figures below therefore use the exact production hostname filter. Confirm the intended GA4 property and web stream before this becomes the permanent reporting source.
+| Property ID | Stream ID | Stream name | Measurement ID | Default URI | Match to current production code |
+|---|---:|---|---|---|---|
+| `556058033` | `15850488562` | Souviks | `G-FDLYP5QB8V` | `https://souviks.co.in` | **Yes — active production Measurement ID** |
+| `545011344` | `15238500829` | Souviks Website | `G-1JKLCL794E` | `https://www.souviks.co.in` | No — different Measurement ID, not referenced by the current production script |
 
-Google Search Console remains a separate data source. The GSC connector was not authenticated in the connected reporting workspace on 14 December; this report does not replace page-filtered GSC queries or URL Inspection.
+**Canonical reporting choice:** use property `556058033` / stream `15850488562` / Measurement ID `G-FDLYP5QB8V`. This is the one the currently deployed website actually configures. Do not combine the other identically named property into SEO reporting. Note that the selected stream's Admin default URI is the apex domain while the live website canonical host and reporting scope are `www.souviks.co.in`; retain the exact `hostName == www.souviks.co.in` filter used for all metrics in this report.
+
+The selected property's unfiltered host breakdown also contains substantial `127.0.0.1` and Cloudflare Pages preview traffic. All reported figures below therefore use the exact production hostname filter.
+
+Google Search Console remains a separate data source. It is now authenticated for `sc-domain:souviks.co.in`; page-filtered Web query reports for seven priority URLs are recorded separately in the live GSC baseline. Search Console performance reporting does not provide URL Inspection verdicts or Google's selected canonical.
 
 ## 2. Organic acquisition
 
@@ -60,7 +67,7 @@ Separate queries for the configured key-event counts (`qualify_lead`, `purchase`
 
 Actions required before reporting organic conversions:
 
-- Confirm the canonical property, Measurement ID and web stream; keep the production hostname filter and exclude local/preview hosts.
+- Keep property `556058033` / Measurement ID `G-FDLYP5QB8V` and the exact production hostname filter; exclude local/preview hosts.
 - Use GA4 DebugView/Realtime on controlled journeys to determine whether `request_part_start` and `request_part_submit` fire once and only after the intended actions.
 - Verify that `request_part_submit` corresponds to successful form delivery, then reconcile it with first-party lead records. A generic `form_submit` event is not enough.
 - Confirm server-verified `purchase` receipt and deduplication, then reconcile against paid orders/invoices. Do not infer purchases from `add_to_cart` or RFQ clicks.
@@ -85,7 +92,7 @@ These are examples from the returned landing-page rows, not a complete landing-p
 
 1. Keep GSC clicks and GA4 sessions in separate columns.
 2. Retain the exact production hostname filter in every GA4 query.
-3. Do not combine the two identically named GA4 properties until the canonical property is confirmed.
+3. Use the production-configured property `556058033` / Measurement ID `G-FDLYP5QB8V`; do not combine the second property `545011344`.
 4. Do not report contact clicks as leads, form clicks as submissions, or carts as orders.
 5. Reconcile submitted enquiries to first-party lead records and purchases to paid orders/invoices before attributing business outcomes to organic search.
 6. Treat this as a dated 91-day baseline; refresh with the same date logic and filters before period-on-period comparisons.
