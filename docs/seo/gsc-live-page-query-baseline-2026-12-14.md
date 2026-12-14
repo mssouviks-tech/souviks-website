@@ -1,0 +1,145 @@
+# Live Google Search Console Page-Query Baseline — 14 December 2026
+
+**Programme:** Souviks SEO Growth Programme 2027  
+**Source:** Authenticated Google Search Console property through the read-only Supermetrics reporting connector.  
+**Property:** `sc-domain:souviks.co.in`  
+**Search type:** Web  
+**Primary window:** 15 September–13 December 2026 (90 days, inclusive).  
+**Recent window:** 14 November–13 December 2026 (30 days, inclusive).  
+**Scope:** Seven priority URLs from the strategy's landing-page queue.  
+**Status:** Page-filtered page/query reports retrieved after the owner completed GSC authentication on 14 December. This is reporting data, not URL Inspection or Indexing API evidence.
+
+## 1. Page-level performance
+
+Each page row is an individual URL filter on the exact page URL. Clicks, impressions, CTR and position below are the page-level metrics returned by GSC, not sums of the visible query rows.
+
+| Priority URL | 90-day clicks | 90-day impressions | 90-day CTR | 90-day position | 30-day clicks | 30-day impressions | 30-day CTR | 30-day position |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Filters | 5 | 1,294 | 0.39% | 10.60 | 4 | 1,001 | 0.40% | 10.12 |
+| Tata Genuine Parts | 15 | 1,097 | 1.37% | 28.64 | 8 | 458 | 1.75% | 18.65 |
+| TVS Girling | 9 | 846 | 1.06% | 7.78 | 6 | 618 | 0.97% | 8.23 |
+| Tata Signa | 8 | 694 | 1.15% | 11.51 | 8 | 622 | 1.29% | 11.49 |
+| Tata LPT | 5 | 463 | 1.08% | 10.95 | 4 | 387 | 1.03% | 11.45 |
+| Tata Ace | 5 | 535 | 0.93% | 23.76 | 5 | 470 | 1.06% | 21.39 |
+| Suspension & Steering | 1 | 563 | 0.18% | 20.15 | 1 | 511 | 0.20% | 19.48 |
+| **Seven-page total** | **48** | **5,492** | — | — | **36** | **4,067** | — | — |
+
+The 30-day window is contained within the 90-day window. These columns are overlapping periods, not a month-on-month comparison. Use a non-overlapping comparison or GSC's previous-period comparison before making a trend claim.
+
+## 2. Page-filtered query evidence — latest 30 days
+
+The connector was queried separately for each target URL with the same exact URL filter and date window. Query rows below are the identifiable search terms returned by GSC. Positions and CTR are GSC's pre-aggregated values for each query row; do not average them across terms.
+
+### Filters — `/en/categories/filters`
+
+| Identifiable query | Clicks | Impressions | Avg. position |
+|---|---:|---:|---:|
+| `truck filters india aftermarket` | 0 | 41 | 16.54 |
+| `filter gasket kit` | 0 | 22 | 36.05 |
+| `diesel filter assembly` | 0 | 2 | 37.50 |
+| `oil filter` | 0 | 3 | 129.67 |
+| `filter element price` | 0 | 1 | 30.00 |
+| `filter part number` | 0 | 1 | 1.00 |
+
+**Interpretation:** The broadest identifiable demand is the India aftermarket truck-filter phrase, followed by filter-gasket intent. The query mix supports clearer first-screen wording around commercial-vehicle/truck filters and the actual fuel, oil and filter-element groups. It does not support generic performance claims or a claim that the page manufactures filters.
+
+### Tata Genuine Parts — `/en/brands/tata-genuine-parts`
+
+| Identifiable query | Clicks | Impressions | Avg. position |
+|---|---:|---:|---:|
+| `tata genuine parts` | 0 | 7 | 50.43 |
+| `tata ace spare parts` | 0 | 7 | 59.43 |
+| `tata motors genuine parts` | 0 | 7 | 65.29 |
+| `tata super ace accessories` | 0 | 6 | 57.67 |
+| `tata motors parts` | 0 | 1 | 67.00 |
+| `885425092829` | 1 | 13 | 7.08 |
+| `554629100109` | 0 | 7 | 6.86 |
+| `571005116302` | 0 | 3 | 7.67 |
+| `ori parts tata` | 0 | 3 | 6.67 |
+
+**Interpretation:** Broad Tata brand phrases currently place the brand page deep in results, while some exact catalogue references appear at materially stronger positions. The brand landing page should explain its actual commercial-vehicle catalogue scope and provide clear category/vehicle routes. Exact references are internal query evidence only; this report does not approve additional public part-number disclosure or support unsupported authorised-dealer claims.
+
+### TVS Girling — `/en/brands/tvs-girling`
+
+| Identifiable query | Clicks | Impressions | Avg. position |
+|---|---:|---:|---:|
+| `tvs girling` | 0 | 35 | 7.14 |
+| `tvs girling catalogue` | 0 | 5 | 13.60 |
+| `tvs girling master cylinder price` | 0 | 2 | 67.00 |
+| `tvs girling part number search` | 0 | 2 | 13.50 |
+| `tvs girling parts catalogue` | 0 | 2 | 17.50 |
+| `tvs girling master cylinder` | 0 | 1 | 25.00 |
+| `tvs girling caliper grease` | 0 | 1 | 43.00 |
+
+**Interpretation:** The brand term is already close to page one, and catalogue/part-search intent is visible. Retain the existing descriptive title; improve the first-screen navigation into the verified Brakes, Air System and Clutch product groups rather than rewriting the brand proposition.
+
+### Tata Signa — `/en/vehicles/tata-signa`
+
+| Identifiable query | Clicks | Impressions | Avg. position |
+|---|---:|---:|---:|
+| `tata signa parts` | 0 | 14 | 12.43 |
+| `tata signa spare parts price list` | 0 | 11 | 11.55 |
+| `tata signa parts catalogue` | 0 | 8 | 22.13 |
+| `tata signa parts catalogue pdf` | 0 | 4 | 9.25 |
+| `tata signa body parts` | 0 | 3 | 11.00 |
+| `tata signa accessories` | 0 | 2 | 9.00 |
+
+**Interpretation:** Search intent is directly aligned to a vehicle-parts catalogue and price/availability research. Keep the page's supported category galleries prominent; make it easy to request a current quotation instead of implying a static, exhaustive or always-current public price list.
+
+### Tata LPT — `/en/vehicles/tata-lpt`
+
+Identifiable recent queries were sparse: `tata 1512 spare parts price list` (1 impression, position 12), `tata 2518 spare parts list` (2 impressions, position 33), plus individual model/specification/reference fragments with one or two impressions each.
+
+**Interpretation:** The sample is too thin for a new H1 or broad copy rewrite. Retain the specific model/series qualifier and current product groups; collect more evidence before changing the page's intent.
+
+### Tata Ace — `/en/vehicles/tata-ace`
+
+| Identifiable query | Clicks | Impressions | Avg. position |
+|---|---:|---:|---:|
+| `tata ace spare parts list` | 0 | 15 | 45.47 |
+| `tata ace accessories online` | 0 | 25 | 42.36 |
+| `tata super ace accessories` | 0 | 25 | 50.60 |
+| `tata ace spare parts` | 0 | 6 | 33.33 |
+| `tata ace parts price list` | 0 | 4 | 40.50 |
+| `tata ace body parts price list` | 1 | 6 | 26.50 |
+| `885425092829` | 1 | 10 | 9.70 |
+| `tata ace ht spare parts price list` | 1 | 1 | 11.00 |
+| `kf5110` | 0 | 31 | 6.23 |
+
+**Interpretation:** Broad Ace spare-parts/list/accessories terms are currently weak, while product/reference searches can perform better. Surface actual supported product groups and distinguish Ace, Ace HT, Super Ace and other variants only where the catalogue record supports that fitment. Do not promise a complete price list or universal model coverage.
+
+### Suspension & Steering — `/en/categories/suspension-steering`
+
+| Identifiable query | Clicks | Impressions | Avg. position |
+|---|---:|---:|---:|
+| `steering yoke & teeth manufacturer` | 0 | 19 | 44.21 |
+| `steering yoke & teeth supplier` | 0 | 15 | 32.27 |
+| `drag link manufacturer in india` | 0 | 11 | 42.82 |
+| `suspension yoke` | 0 | 4 | 39.00 |
+| `suspension rod` | 0 | 2 | 96.00 |
+| `steering linkage` | 0 | 1 | 70.00 |
+| `tata intra v30 king pin set price` | 0 | 1 | 48.00 |
+
+**Interpretation:** The identifiable impressions cluster around steering yokes/teeth, drag links and steering linkage, while the page-level average position remains around 19–20. Add prominent entry points for those groups only where active catalogue records support them. Do not use “manufacturer” as a Souviks claim; a query containing that term is not evidence that Souviks manufactures the component.
+
+## 3. Prioritised on-page actions
+
+1. **Filters:** Keep the staged title. Improve the first-screen paragraph and navigation around commercial-vehicle filters, fuel/oil filters and the actual filter-element groups. Measure the title/snippet separately from the page's average position.
+2. **Suspension & Steering:** Keep the staged title. Prioritise crawlable links and clear group labels for steering yokes/teeth, drag links, steering linkage, tie-rod ends and king-pin components where product records exist. Do not claim manufacturing.
+3. **Tata Genuine Parts:** Avoid a generic title rewrite. Tighten the brand page's scope to the verified commercial-vehicle catalogue, improve category/vehicle entry points and retain product-specific reference searches on the corresponding PDPs.
+4. **Tata Ace:** Improve model-specific first-screen navigation and variant qualification. The broad spare-parts queries have poor positions; ensure supported categories and product groups are visible before generic supporting copy.
+5. **Tata Signa:** Maintain product-first category groups and make quotation/availability next steps clear for catalogue and price-list intent. Do not promise a universal price list.
+6. **TVS Girling:** Keep the existing title; improve first-screen routes into its verified product groups and catalogue intent.
+7. **Tata LPT:** Hold broad copy changes pending stronger query evidence; preserve model/series specificity.
+
+Any copy change must use canonical generators/data sources, be checked against the generated preview, preserve supported fitment/brand claims, and pass SEO/accessibility/analytics regressions. No public part-number disclosure decision is made by this internal query report.
+
+## 4. Data interpretation and limitations
+
+- Page totals and query rows are different aggregations. GSC omits anonymised queries from visible query text; rows labelled `(unknown)` in the connector output are not search phrases and must not be used as content targets.
+- Page-level CTR and position are source-reported metrics. Do not average query-level position or CTR to recreate page totals.
+- The two windows overlap; this report does not label their difference as a trend.
+- Results were retrieved on 14 December after GSC authentication. Supermetrics reused identical cached results for some repeated page-metric requests (cache timestamps around 12:10 UTC); query rows were requested page-by-page with the stated date scope.
+- This is the connected Search Console performance report only. It does not return URL Inspection verdicts, Google-selected canonical, coverage/indexing reasons, Merchant Center diagnostics or live CWV.
+- Device segmentation was not included in this page-filtered export; run separate mobile/desktop page-filtered comparisons before diagnosing a device-specific CTR or ranking issue.
+- The old 13 December workbook remains a separate historical export. Do not replace it with, or combine it into, this live-query snapshot without preserving the reporting dates and filters.
