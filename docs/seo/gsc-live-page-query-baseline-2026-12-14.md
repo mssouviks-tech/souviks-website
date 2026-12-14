@@ -143,3 +143,35 @@ Any copy change must use canonical generators/data sources, be checked against t
 - This is the connected Search Console performance report only. It does not return URL Inspection verdicts, Google-selected canonical, coverage/indexing reasons, Merchant Center diagnostics or live CWV.
 - Device segmentation was not included in this page-filtered export; run separate mobile/desktop page-filtered comparisons before diagnosing a device-specific CTR or ranking issue.
 - The old 13 December workbook remains a separate historical export. Do not replace it with, or combine it into, this live-query snapshot without preserving the reporting dates and filters.
+
+## 5. Device-filtered query sample — recent 30 days
+
+**Window:** 14 November–13 December 2026 (Web search). Queries were retrieved for each exact page URL with an additional `device == MOBILE` or `device == DESKTOP` filter. The following are identifiable search terms returned in those filtered reports; this is not a complete query universe.
+
+| Page | Mobile query evidence | Desktop query evidence |
+|---|---|---|
+| Filters | `truck filters india aftermarket`: 39 impressions, position 16.18; `oil filter air filter`: 2, position 17.50 | `filter gasket kit`: 22, position 36.05; `diesel filter assembly`: 2, position 37.50; `truck filters india aftermarket`: 2, position 23.50 |
+| Tata Genuine Parts | `885425092829`: 1 click / 13 impressions, position 7.08; `tata genuine parts`: 1, position 10.00; `tata commercial parts`: 2, position 11.00 | `tata genuine parts`: 6 impressions, position 57.17; `tata motors genuine parts`: 6, position 74.50; `554629100109`: 4, position 5.50 |
+| TVS Girling | `tvs girling`: 25 impressions, position 6.52; `tvs girling catalogue`: 1, position 10.00 | `tvs girling`: 10 impressions, position 8.70; `tvs girling catalogue`: 4, position 14.50; `tvs girling parts catalogue`: 2, position 17.50 |
+| Tata Signa | `tata signa parts`: 14 impressions, position 12.43; `tata signa spare parts price list`: 11, position 11.55; `tata signa parts catalogue`: 6, position 22.00 | `tata signa parts catalogue`: 2 impressions, position 22.50 |
+| Tata LPT | `tata 1512 spare parts price list`: 1 impression, position 12.00; other terms are isolated variant/specification fragments | `tata 2518 spare parts list`: 2 impressions, position 33.00; other terms are isolated references |
+| Tata Ace | `885425092829`: 1 click / 8 impressions, position 10.38; `tata ace body parts price list`: 1 click / 2, position 9.00; `tata ace ht spare parts price list`: 1 click / 1, position 11.00; `tata ace accessories online`: 18, position 42.17 | `tata ace spare parts list`: 7 impressions, position 42.14; `tata ace spare parts`: 5, position 37.40; `kf5110`: 13, position 6.54 |
+| Suspension & Steering | `suspension yoke`: 2 impressions, position 39.50; `straight axle steering components`: 1, position 87.00 | `steering yoke & teeth manufacturer`: 19 impressions, position 44.21; `steering yoke & teeth supplier`: 15, position 32.27; `drag link manufacturer in india`: 11, position 42.82 |
+
+### Known device-dimension page rows and coverage limitation
+
+The connector's page + device reports also returned an unclassified `(unknown),(unknown)` row for most page impressions. The explicit page/device rows therefore represent only a subset of the direct page totals.
+
+| Page | Mobile known impressions / clicks / position | Desktop known impressions / clicks / position | Unknown page+device impressions / clicks |
+|---|---:|---:|---:|
+| Filters | 51 / 0 / 19.59 | 43 / 0 / 42.37 | 907 / 4 |
+| Tata Genuine Parts | 38 / 1 / 18.34 | 73 / 0 / 55.44 | 346 / 7 (plus tablet 1 / 0) |
+| TVS Girling | 74 / 0 / 6.35 | 45 / 0 / 28.02 | 499 / 6 |
+| Tata Signa | 45 / 0 / 13.16 | 3 / 0 / 16.00 | 574 / 8 |
+| Tata LPT | 3 / 0 / 5.33 | 5 / 0 / 32.40 | 379 / 4 |
+| Tata Ace | 99 / 3 / 29.99 | 51 / 0 / 37.35 | 310 / 2 (plus tablet 10 / 0) |
+| Suspension & Steering | 11 / 0 / 44.73 | 55 / 0 / 43.07 | 445 / 1 |
+
+**Interpretation:** Identifiable mobile query demand is clearest for Filters, Tata Signa, Tata Ace and TVS Girling. Tata Genuine Parts has a mobile exact-reference click and one mobile branded query, while broader Tata-branded queries are more visible on desktop. The identifiable Suspension & Steering yoke/teeth and drag-link manufacturer/supplier terms are desktop-only in this recent sample; the mobile query sample is sparse.
+
+**Limitation:** The unknown page/device row accounts for a large share of impressions and all or most clicks for several URLs. Do not calculate full mobile-versus-desktop CTR, share-of-impressions, or ranking gaps from the explicit rows above. The device-filtered query examples are useful for page-intent diagnosis, not a substitute for reconciled device totals. Keep any mobile prioritisation grounded in the known query sample and independent GA4/CrUX evidence.
