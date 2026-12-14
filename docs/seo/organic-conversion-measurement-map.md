@@ -1,7 +1,7 @@
 # Organic Search and Conversion Measurement Map
 
 **Programme:** Souviks SEO Growth Strategy 2027
-**Status:** Implementation mapping based on repository contracts and a 14 December live GA4 event snapshot. Production-host event receipt is partially confirmed; canonical-property ownership, successful lead/purchase event receipt and sales reconciliation remain open. A live page-path report also identified customer form fields in PDP GET URLs; a draft-side handoff and URL-sanitisation fix is staged in PR #291.
+**Status:** Implementation mapping based on repository contracts and a 14 December live GA4 event snapshot. The production Measurement ID has been matched to property `556058033`; successful lead/purchase event receipt and first-party sales reconciliation remain open. A live page-path report also identified customer form fields in PDP GET URLs; a draft-side handoff and URL-sanitisation fix is staged in PR #291.
 
 ## 1. Reporting hierarchy
 
@@ -113,11 +113,12 @@ The GA4 purchase event represents the verified goods/payment event, not a later 
 
 ## 8. Live GA4 validation — evidence captured 14 December 2026
 
-A read-only Supermetrics query confirmed that at least one connected GA4 property returns production-host events. The richer of two identically named Souviks properties returned 1,050 Organic Search sessions and 607 engaged sessions for 11 September–10 December 2026. It returned `view_item`, `search`, `add_to_cart`, `request_part_click`, `whatsapp_click`, `phone_click`, `email_click`, `rfq_click` and generic `form_submit` events. The event report did not return `request_part_start`, `request_part_submit`, `generate_lead` or `purchase`; configured key-event and ecommerce-purchase queries returned no rows. Full counts and limitations are recorded in [the live GA4 baseline](ga4-live-measurement-baseline-2026-12-14.md).
+A read-only Supermetrics query confirmed that the production-configured property `556058033` / Measurement ID `G-FDLYP5QB8V` returns production-host events. It returned 1,050 Organic Search sessions and 607 engaged sessions for 11 September–10 December 2026. It returned `view_item`, `search`, `add_to_cart`, `request_part_click`, `whatsapp_click`, `phone_click`, `email_click`, `rfq_click` and generic `form_submit` events. The event report did not return `request_part_start`, `request_part_submit`, `generate_lead` or `purchase`; configured key-event and ecommerce-purchase queries returned no rows. Full counts and limitations are recorded in [the live GA4 baseline](ga4-live-measurement-baseline-2026-12-14.md).
 
 - [x] Confirm that the authenticated GA4 connector can query events on `www.souviks.co.in`; every report must retain this production-host filter.
+- [x] Match the current production code's Measurement ID to the connected GA4 web stream and select the corresponding property for reporting; see the stream identity table in the GA4 baseline.
 - [x] Capture organic sessions, engaged sessions, device breakdown, landing pages and available event counts for the dated 91-day window.
-- [ ] Confirm which of the two identically named Souviks GA4 properties and web streams is canonical. The richer property includes local/preview host traffic outside the production-host filter.
+- [x] Confirmed the production-configured GA4 property/web stream by matching `G-FDLYP5QB8V` in both repository `main` and the live production `site-core.js` to property `556058033`, stream `15850488562`. The second property `545011344` / `G-1JKLCL794E` is not configured by the current production script; keep it separate.
 - [ ] Use DebugView/Realtime with controlled journeys to verify one event per action and determine why the expected lead and purchase events are absent.
 - [ ] Confirm that `whatsapp_click` arrives without phone number, destination URL or pre-filled message.
 - [ ] Confirm email/phone touchpoint events are stored without contact destinations.
