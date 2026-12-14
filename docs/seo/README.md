@@ -11,6 +11,7 @@
 - [Priority landing-page briefs](priority-landing-page-briefs.md) — page-specific work for categories, brand and vehicle targets.
 - [Technical SEO audit register](technical-seo-audit-register-2026-12-12.md) — robots, sitemap, hreflang, canonical, schema and live-verification evidence.
 - [Production performance baseline](production-performance-baseline-2026-12-12.md) — current synthetic browser LCP and expanded monitor scope.
+- [Production metadata baseline](production-metadata-baseline-2026-12-15.md) — live production tag audit for seven priority landing pages and seven PDPs; separates production state from PR preview.
 - [Merchant Center readiness](merchant-center-readiness.md) — product rich-result and free-listing conditions; live account/feed checks remain open.
 - [Competitor response register](competitor-response-register.md) — PartsDeal, Trendy Automobile Components and CV Spares feature comparison and response actions.
 
