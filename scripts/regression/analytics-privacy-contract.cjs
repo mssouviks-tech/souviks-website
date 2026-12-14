@@ -29,7 +29,7 @@ const windowStub = {
     state: null,
     replaceState(state, title, url) {
       historyCalls.push(url);
-      windowStub.location = new URL(url, pageUrl.origin);
+      windowStub.location.href = new URL(url, pageUrl.origin).href;
     }
   },
   sessionStorage: {
