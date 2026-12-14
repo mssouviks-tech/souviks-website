@@ -389,3 +389,11 @@ The new live GSC baseline is distinct from the historical 13 December workbook. 
 - [ ] Complete mobile visual QA and the final candidate build/release checks.
 
 Full page-by-page values and evidence boundaries: [production metadata baseline — 15 December 2026](production-metadata-baseline-2026-12-15.md).
+
+## GA4 one-day production pulse — 15 December 2026
+
+- [x] Queried 14 December event counts on the verified production property `556058033`, filtered to `www.souviks.co.in`. The report returned 99 `session_start`, 118 `page_view`, 36 `view_item`, 23 `search` and 2 `whatsapp_click` events, among the 11 event types recorded.
+- [x] Confirmed the report still returned no `request_part_start`, `request_part_submit`, `generate_lead` or `purchase` rows; the conversion metric was null across the returned rows. This is an analytics observation, not evidence of zero real enquiries/orders.
+- [ ] Debug the live form and checkout journeys and reconcile successful submissions and verified paid orders to first-party records. Keep PR #291 Draft until the privacy fix has passed candidate validation and the final release gates.
+
+Detailed single-day counts: [GA4 live measurement baseline](ga4-live-measurement-baseline-2026-12-14.md).
