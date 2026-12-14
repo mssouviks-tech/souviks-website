@@ -59,6 +59,13 @@ class ProductTitleShorteningTests(unittest.TestCase):
         self.assertTrue(size_variant.endswith("4mm Thickness"), size_variant)
         self.assertTrue(oversize_variant.endswith("1st O/S"), oversize_variant)
 
+    def test_exact_word_boundary_preserves_the_complete_final_word(self) -> None:
+        name = "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic"
+        self.assertEqual(
+            shorten_product_name_for_title(name, 26),
+            "170 mm Clutch Cover & Disc",
+        )
+
     def test_shortening_does_not_leave_dangling_punctuation(self) -> None:
         title = shorten_product_name_for_title(
             "Very Long Commercial Vehicle Component Description, RH", 24
@@ -101,7 +108,7 @@ class ProductTitleShorteningTests(unittest.TestCase):
                 "Tata Genuine Parts",
                 "885425102829",
                 "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic",
-                "170 mm Clutch Cover",
+                "170 mm Clutch Cover & Disc",
             ),
         ]
         for brand, part, name, expected in cases:
