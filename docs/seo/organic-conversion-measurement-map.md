@@ -1,7 +1,7 @@
 # Organic Search and Conversion Measurement Map
 
 **Programme:** Souviks SEO Growth Strategy 2027
-**Status:** Implementation mapping based on current repository source and regression contracts. Live GA4 property receipt and sales reconciliation remain unverified.
+**Status:** Implementation mapping based on repository contracts and a 14 December live GA4 event snapshot. Production-host event receipt is partially confirmed; canonical-property ownership, successful lead/purchase event receipt and sales reconciliation remain open.
 
 ## 1. Reporting hierarchy
 
@@ -111,20 +111,19 @@ The GA4 purchase event represents the verified goods/payment event, not a later 
 | Order conversion | Verified paid orders divided by organic sessions or qualified enquiries, with the denominator explicitly named. | Orders/payments + GA4 |
 | Organic revenue | Reconciled net goods revenue from orders attributed to organic search; do not mix goods value with post-order freight quotes. | Sales/order system + GA4 |
 
-## 8. Live GA4 validation still required
+## 8. Live GA4 validation — evidence captured 14 December 2026
 
-The regression contracts verify code structure and payload logic; they do not prove the live GA4 property has received the events or that attribution reconciles to CRM/orders.
+A read-only Supermetrics query confirmed that at least one connected GA4 property returns production-host events. The richer of two identically named Souviks properties returned 1,050 Organic Search sessions and 607 engaged sessions for 11 September–10 December 2026. It returned `view_item`, `search`, `add_to_cart`, `request_part_click`, `whatsapp_click`, `phone_click`, `email_click`, `rfq_click` and generic `form_submit` events. The event report did not return `request_part_start`, `request_part_submit`, `generate_lead` or `purchase`; configured key-event and ecommerce-purchase queries returned no rows. Full counts and limitations are recorded in [the live GA4 baseline](ga4-live-measurement-baseline-2026-12-14.md).
 
-- [ ] Confirm the active GA4 Measurement ID and web stream.
-- [ ] Use DebugView/Realtime with test journeys to verify one event per user action.
-- [ ] Confirm the `whatsapp_click` event arrives without phone number, destination URL or pre-filled message.
+- [x] Confirm that the authenticated GA4 connector can query events on `www.souviks.co.in`; every report must retain this production-host filter.
+- [x] Capture organic sessions, engaged sessions, device breakdown, landing pages and available event counts for the dated 91-day window.
+- [ ] Confirm which of the two identically named Souviks GA4 properties and web streams is canonical. The richer property includes local/preview host traffic outside the production-host filter.
+- [ ] Use DebugView/Realtime with controlled journeys to verify one event per action and determine why the expected lead and purchase events are absent.
+- [ ] Confirm that `whatsapp_click` arrives without phone number, destination URL or pre-filled message.
 - [ ] Confirm email/phone touchpoint events are stored without contact destinations.
-- [ ] Test organic landing → search → product → Request a Part/RFQ → lead record.
-- [ ] Verify one `request_part_start` on first field interaction, one `request_part_submit` after successful EmailJS delivery, and a new start after a successful form reset.
-- [ ] Compare Request a Part starts, successful submissions and first-party lead records; calculate abandonment only after event receipt and lead reconciliation are confirmed.
-- [ ] Test organic landing → product → cart → goods payment verified → purchase event.
-- [ ] Reconcile GA4 event counts against first-party leads and order records.
-- [ ] Mark only the correct events as GA4 key events/conversions; keep `whatsapp_click` a micro-conversion, not a submitted lead.
+- [ ] Verify `request_part_start` on first field interaction and `request_part_submit` only after successful EmailJS delivery; reconcile successful submissions to first-party lead records.
+- [ ] Test organic landing → product → cart → server-verified payment → `purchase`; reconcile against paid orders/invoices.
+- [ ] Mark only semantically correct events as GA4 key events/conversions. Keep `whatsapp_click`, `phone_click` and `email_click` as contact-intent events, not submitted leads.
 - [ ] Document consent/analytics configuration, event deduplication, data retention and staff reporting ownership.
 
 ## 9. Release guardrails
