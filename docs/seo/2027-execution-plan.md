@@ -203,7 +203,7 @@ Evidence and implementation detail: [GA4 live baseline and privacy finding](ga4-
 - [ ] Reconcile the two active `29068117` records (same TVS Girling part and manufacturer reference, different recorded applications) against supplier catalogues before merging records or changing public fitment.
 - [ ] Review anomalous page-filtered GSC query associations for references absent from the corresponding product records; verify any possible cross-reference with supplier evidence before adding it.
 - [ ] Run a focused product snippet/CTR review for high-impression, low-CTR pages including 4PK-986SPV, 886399000003, 886720000003 and 29068161 without inventing fitment or part aliases.
-- [ ] Add useful paths from a match to product detail, fitment confirmation and RFQ/Request-a-Part.
+- [x] Verify and protect the path from homepage search matches to typed product/brand/category/vehicle routes, catalogue no-result Request-a-Part recovery, PDP compatible-vehicle evidence and Request Quote/Request a Part actions. The extended `scripts/regression/part-identification-contract.cjs` blocks regressions.
 - [ ] Do not expose private or unapproved reference data in public marketing formats.
 
 ### P2 — Knowledge Centre
