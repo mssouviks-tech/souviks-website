@@ -2,7 +2,7 @@
 
 **Source:** Souviks Consolidated SEO Growth Strategy, pages 7–10, 13 and 20.
 **Purpose:** Improve the path from manufacturer/part reference or vehicle model to a verified product or RFQ.
-**Status:** Requirements captured; current search implementation retained and protected by a new regression contract in this PR.
+**Status:** Core exact-reference search, typed result routing, catalogue zero-result recovery, PDP fitment presentation and Request Quote/Request a Part paths are implemented and now protected by the part-identification regression contract. Live lead attribution and source reconciliation remain open.
 
 ## Existing capability found in the repository
 
@@ -95,5 +95,7 @@ The test is added to the blocking Catalogue PR Release Gate.
 - [ ] Validate all manufacturer and cross-reference mappings against source evidence.
 - [ ] Run browser tests across English, Hindi and Bengali on mobile and desktop.
 - [ ] Confirm request-part submission, RFQ attribution and successful enquiry reporting end-to-end.
+
+The current search-match journey is implemented without a new public route: homepage matches route to typed entity pages; product listing no-results offers Request a Part and Reset Filters; PDPs expose recorded compatible vehicles, Request Quote and Request a Part. The regression contract checks these connections while prohibiting raw search-query propagation into recovery URLs.
 
 No new public route or external reference database is introduced by this specification.
