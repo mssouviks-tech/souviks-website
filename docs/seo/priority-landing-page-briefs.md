@@ -3,7 +3,38 @@
 **Source:** Search Console workbooks through 13 December 2026 (latest daily data through 11 December); repository catalogue/entity records on the draft branch; Consolidated SEO Growth Strategy 2027.
 **Status:** Evidence-based briefs for implementation. The Query and Pages exports are separate and capped, so query-to-URL associations beyond exact reference matches remain provisional.
 
-## Performance baseline — refreshed 13 December 2026
+## Current live GSC page-query refresh — 14 December 2026
+
+Search Console is now authenticated for `sc-domain:souviks.co.in`. Individual Web-search query exports were retrieved for each of the seven exact priority URLs.
+
+| Page | 90-day clicks / impressions | 90-day CTR / position | Recent 30-day clicks / impressions | Recent 30-day CTR / position |
+|---|---:|---:|---:|---:|
+| Filters | 5 / 1,294 | 0.39% / 10.60 | 4 / 1,001 | 0.40% / 10.12 |
+| Tata Genuine Parts | 15 / 1,097 | 1.37% / 28.64 | 8 / 458 | 1.75% / 18.65 |
+| TVS Girling | 9 / 846 | 1.06% / 7.78 | 6 / 618 | 0.97% / 8.23 |
+| Tata Signa | 8 / 694 | 1.15% / 11.51 | 8 / 622 | 1.29% / 11.49 |
+| Tata LPT | 5 / 463 | 1.08% / 10.95 | 4 / 387 | 1.03% / 11.45 |
+| Tata Ace | 5 / 535 | 0.93% / 23.76 | 5 / 470 | 1.06% / 21.39 |
+| Suspension & Steering | 1 / 563 | 0.18% / 20.15 | 1 / 511 | 0.20% / 19.48 |
+
+**Date scope:** 90 days = 15 September–13 December 2026; recent 30 days = 14 November–13 December 2026. The windows overlap; they are not a sequential comparison. Page-level totals are returned directly by GSC and should not be recreated by summing visible query rows.
+
+### What the URL-filtered queries change
+
+- **Filters:** `truck filters india aftermarket` (41 impressions, position 16.54) and `filter gasket kit` (22, position 36.05) are the most visible identifiable recent terms. The first-screen copy should explain the actual commercial-vehicle filter range and route to fuel, oil and filter-element groups.
+- **Suspension & Steering:** `steering yoke & teeth supplier` (15, position 32.27) and `drag link manufacturer in india` (11, position 42.82) are the strongest identifiable recent terms. Promote real steering-yoke/teeth, drag-link and linkage groups where records exist; never turn a query containing “manufacturer” into a claim that Souviks manufactures parts.
+- **Tata Genuine Parts:** Broad brand phrases such as `tata genuine parts` (7, position 50.43) and `tata ace spare parts` (7, position 59.43) are weak, while exact catalogue-reference searches include a click. Narrow the brand page to its recorded commercial-vehicle catalogue and improve category/vehicle routes; do not add authorisation claims.
+- **Tata Ace:** Broad terms such as `tata ace spare parts list` (15, position 45.47) and `tata ace accessories online` (25, position 42.36) are weak. Make supported product groups and model-variant qualifications easier to reach.
+- **Tata Signa:** `tata signa parts` (14, position 12.43), `tata signa spare parts price list` (11, position 11.55) and catalogue terms dominate. Keep supported product galleries prominent and present a current quotation route rather than implying a complete, static price list.
+- **TVS Girling:** `tvs girling` appears at position 7.14 with 35 impressions; catalogue and part-search terms also appear. Retain the existing title and strengthen access to verified product groups.
+- **Tata LPT:** Recent identifiable query volume is sparse; hold broad copy changes until more evidence accumulates and preserve series/model specificity.
+
+Rows marked `(unknown)` in the connector output are not search phrases. They represent query data that GSC does not expose at an identifiable query level; do not use them as keyword targets.
+
+Full query-level rows, page-level totals, interpretation and reporting caveats are recorded in [the 14 December live GSC baseline](gsc-live-page-query-baseline-2026-12-14.md). This report does not provide URL Inspection or Google-selected canonical evidence. Device-segmented URL/query reports remain open.
+
+
+## Archived performance baseline — refreshed 13 December 2026 (historical)
 
 **Source:** `souviks.co.in-Performance-on-Search-2026-12-13.xlsx`, Google Search Console Web performance export. The daily Chart contains 182 dates from 13 June–11 December 2026. Although the workbook filter says “Last 12 months”, the available daily series begins on 13 June; treat it as the available six-month-plus-one-day history, not a full 12-month baseline.
 
@@ -46,7 +77,7 @@ The preview therefore verifies that descriptive title metadata and the product-g
 ## 1. Filters category
 
 **URL:** /en/categories/filters
-**Performance:** 1,166 impressions · 5 clicks · 0.43% CTR · avg. position 7.93
+**Archived workbook performance (13 June–11 December):** 1,166 impressions · 5 clicks · 0.43% CTR · avg. position 7.93
 **Catalogue:** 113 active products; 11 subcategories; 8 recorded brands.
 
 Verified subcategories include Air Filter, Coolant Filter, Filter Element, Filter Head, Filter Housing, Filter Repair Kit, Fuel Filter, Fuel Water Separator, Hydraulic Filter, Lube Filter and Oil Filter.
@@ -70,7 +101,7 @@ Do not state that all filters fit a named vehicle family. Do not publish univers
 ## 2. Suspension & Steering category
 
 **URL:** /en/categories/suspension-steering
-**Performance:** 393 impressions · 1 click · 0.25% CTR · avg. position 15.92
+**Archived workbook performance (13 June–11 December):** 393 impressions · 1 click · 0.25% CTR · avg. position 15.92
 **Catalogue:** 571 active products; 26 subcategories; 20 recorded brands.
 
 Verified subcategories include Leaf Spring, Spring Pin, Tie Rod End, King Pin Kit, Drag Link, Steering Cross, Suspension Bush, U Bolt, Shackle Plate, Spring Hanger, Cross Joint, Axle Shaft and differential-related components.
@@ -94,7 +125,7 @@ Steering and suspension components are safety-critical. Do not publish adjustmen
 ## 3. TVS Girling brand page
 
 **URL:** /en/brands/tvs-girling
-**Performance:** 779 impressions · 10 clicks · 1.28% CTR · avg. position 6.90
+**Archived workbook performance (13 June–11 December):** 779 impressions · 10 clicks · 1.28% CTR · avg. position 6.90
 **Catalogue:** 129 active products. Current generated description groups the range across Fasteners & Hardware, Air System, Clutch Parts, Brakes, Lubricants and more.
 
 The current page already includes category grouping and sample products, and the repository title is descriptive: TVS Girling Commercial Vehicle Parts | Souviks.
@@ -112,7 +143,7 @@ Do not claim authorised dealership, OEM endorsement, official service-part statu
 ## 4. Tata Genuine Parts brand page
 
 **URL:** /en/brands/tata-genuine-parts
-**Performance:** 1,019 impressions · 15 clicks · 1.47% CTR · avg. position 27.97
+**Archived workbook performance (13 June–11 December):** 1,019 impressions · 15 clicks · 1.47% CTR · avg. position 27.97
 **Catalogue:** 101 active products across 11 categories.
 
 Recorded category coverage includes Bearings, Brakes, Clutch Parts, Cooling System, Electricals, Engine Components, Fasteners & Hardware, Filters, Lubricants, Rubber Parts and Suspension & Steering. Recorded vehicle labels include Tata Ace, Tata Magic, Tata LPT, Tata Super Ace and additional applications.
@@ -132,7 +163,7 @@ Use “Tata Genuine Parts” as the catalogue brand identity only where the sour
 ## 5. Tata Signa vehicle page
 
 **URL:** /en/vehicles/tata-signa
-**Performance:** 567 impressions · 6 clicks · 1.06% CTR · avg. position 7.17
+**Archived workbook performance (13 June–11 December):** 567 impressions · 6 clicks · 1.06% CTR · avg. position 7.17
 **Catalogue:** 96 active products across recorded categories including Air System, Bearings, Brakes, Clutch Parts, Cooling System, Electricals, Engine Components, Fasteners & Hardware, Filters and Suspension & Steering.
 
 The current generated page already groups compatible products by category and shows a catalogue count.
@@ -150,7 +181,7 @@ Do not treat “Tata Signa” as one identical fitment set across every year, en
 ## 6. Tata LPT vehicle page
 
 **URL:** /en/vehicles/tata-lpt
-**Performance:** 395 impressions · 5 clicks · 1.27% CTR · avg. position 7.55
+**Archived workbook performance (13 June–11 December):** 395 impressions · 5 clicks · 1.27% CTR · avg. position 7.55
 **Catalogue:** 262 active products across 11 recorded categories.
 
 The existing page includes grouped compatible products and recorded components such as Spring Pin, Cross Joint, U Bolt, Flange and Leaf Spring. The Search Console history and older page snapshots can show different product counts; use the current candidate catalogue count and preserve dated historical baselines separately.
@@ -181,7 +212,7 @@ These checks confirm product identity/metadata in the generated page; they do no
 ## 7. Tata Ace vehicle page
 
 **URL:** /en/vehicles/tata-ace
-**Performance:** 412 impressions · 5 clicks · 1.21% CTR · avg. position 21.79
+**Archived workbook performance (13 June–11 December):** 412 impressions · 5 clicks · 1.21% CTR · avg. position 21.79
 **Catalogue:** 74 active products across 10 recorded categories.
 
 The current page lists groups including Bearings, Brakes, Clutch Parts, Cooling System, Electricals, Engine Components, Fasteners & Hardware, Filters, Rubber Parts and Suspension & Steering.
@@ -199,7 +230,8 @@ Do not generalise “Tata Ace” fitment to all generations, engines or submodel
 
 ## Shared QA before a page change is considered complete
 
-- [ ] Compare page-filtered query exports and device segments for the exact URL.
+- [x] Retrieve and review page-filtered Web-search query exports for all seven exact priority URLs; see `gsc-live-page-query-baseline-2026-12-14.md`.
+- [ ] Break out mobile/desktop query and page metrics for each priority URL on the same dates.
 - [ ] Review the title, H1 and description together, not title in isolation.
 - [ ] Validate the first-screen content and real product/card links in the generated preview.
 - [ ] Confirm active counts match the candidate catalogue.
