@@ -118,6 +118,16 @@ class ProductTitleShorteningTests(unittest.TestCase):
                 self.assertIn(expected, title)
                 self.assertFalse(title.endswith(("(", "+", "&", "and", "with", "of", "for")))
 
+    def test_crown_wheel_title_keeps_the_complete_component_pair(self) -> None:
+        title = build_product_page_title(
+            "Tata Genuine Parts",
+            "886335000005",
+            "ACE Crown Wheel & Pinion Set 39x8",
+        )
+        self.assertLessEqual(len(title), 70)
+        self.assertIn("Crown Wheel & Pinion", title)
+        self.assertFalse(title.endswith("& | Souviks"), title)
+
     def test_diameter_qualifier_survives_parenthetical_component_list_shortening(self) -> None:
         shortened = shorten_product_name_for_title(
             "Set of 3 (CP + PR + CRB) 190 Dia", 24
