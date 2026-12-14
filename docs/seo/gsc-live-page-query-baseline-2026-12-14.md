@@ -1,12 +1,12 @@
 # Live Google Search Console Page-Query Baseline — 14 December 2026
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Source:** Authenticated Google Search Console property through the read-only Supermetrics reporting connector.  
-**Property:** `sc-domain:souviks.co.in`  
-**Search type:** Web  
-**Primary window:** 15 September–13 December 2026 (90 days, inclusive).  
-**Recent window:** 14 November–13 December 2026 (30 days, inclusive).  
-**Scope:** Seven priority URLs from the strategy's landing-page queue.  
+**Programme:** Souviks SEO Growth Programme 2027
+**Source:** Authenticated Google Search Console property through the read-only Supermetrics reporting connector.
+**Property:** `sc-domain:souviks.co.in`
+**Search type:** Web
+**Primary window:** 15 September–13 December 2026 (90 days, inclusive).
+**Recent window:** 14 November–13 December 2026 (30 days, inclusive).
+**Scope:** Seven priority URLs from the strategy's landing-page queue.
 **Status:** Page-filtered page/query reports retrieved after the owner completed GSC authentication on 14 December. This is reporting data, not URL Inspection or Indexing API evidence.
 
 ## 1. Page-level performance
