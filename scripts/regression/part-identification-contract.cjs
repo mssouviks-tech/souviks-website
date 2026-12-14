@@ -38,7 +38,7 @@ assert.ok(
 // The catalogue's empty-result state must offer an identification path,
 // without copying the user's raw search text into a URL.
 const noResultsStart = cataloguePageHtml.indexOf('id="noResults"');
-const noResultsEnd = cataloguePageHtml.indexOf("<!-- CALL TO ACTION -->", noResultsStart);
+const noResultsEnd = cataloguePageHtml.indexOf("CALL TO ACTION", noResultsStart);
 assert.ok(noResultsStart >= 0 && noResultsEnd > noResultsStart,
   "product listing must contain its static no-results recovery panel");
 const noResultsHtml = cataloguePageHtml.slice(noResultsStart, noResultsEnd);
