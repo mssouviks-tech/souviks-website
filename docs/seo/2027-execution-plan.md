@@ -13,8 +13,8 @@ This file converts the strategy into a controlled delivery backlog. It is not a 
 | Workstream | Work now staged in PR #291 | Still open |
 |---|---|---|
 | Measurement | Archived GSC baselines reconciled; authenticated live page-filtered and device-filtered GSC query samples, initial GA4 baseline and 80-resource public crawl recorded on 14 December. | Reconcile full device metrics (most page/device rows unclassified), URL Inspection/index coverage, GA4 lead/order event validation and first-party reconciliation, CrUX/CWV and a complete backlink baseline. |
-| Category landing pages | Five approved English category title overrides, query-informed Filters and Suspension & Steering hero/snippet copy, and a clearer Tata Genuine Parts title are staged through canonical generators. | Generated-output verification, preview/mobile review, fitment/claim review and post-release CTR measurement. |
-| Product snippets | Shared title truncation fix and tests staged for long product names. | Audit price, stock, image, schema, feed eligibility and top product query-to-page mapping. |
+| Category landing pages | Five approved English category title overrides and query-informed Filters/Suspension & Steering hero/snippet copy plus a clearer Tata Genuine Parts title are generated and verified in the branch preview. | Complete fitment/content approval, visual mobile QA and post-release CTR measurement. |
+| Product snippets | Product query mapping for 16 high-impression PDPs added; exact word-boundary title truncation fix and regressions staged; priority PDP generated-output audit extended to Crown Wheel & Pinion and Tata water pump. | Verify the latest generated PDP titles in preview/CI; reconcile duplicate part identities, then audit price, stock, image, schema and feed eligibility. |
 | Part identification | Acceptance specification and exact-reference regression contract added to the draft gate. | Live behaviour/zero-result measurement and decision whether a guided finder is needed. |
 | Knowledge Centre | Four sourced internal draft guides prepared. | Named technical reviewers, permissioned illustrations, editorial approval and publication QA. |
 | Authority | Chamber/industry prospect research and an outreach pack prepared. | Budget, eligibility confirmation and business approval before contact or spend. |
@@ -166,7 +166,9 @@ Evidence and implementation detail: [GA4 live baseline and privacy finding](ga4-
 - [x] Review archived index coverage classifications: 306 discovered-not-indexed URLs and 351 historical Google-selected-canonical-difference rows. Their route/language composition and staleness limitations are recorded in docs/seo/technical-seo-audit-register-2026-12-12.md.
 - [ ] Run fresh URL Inspection on representative product, category, brand and vehicle URLs; compare verdict, fetch state, last crawl, user canonical and Google-selected canonical. Historical coverage CSVs are not a current substitute.
 - [x] Add privacy-minimised `whatsapp_click` event tracking for WhatsApp CTAs; preserve distinction between click and received enquiry.
-- [x] Record a live GA4 organic-session, landing-page and available-event snapshot for 11 September–10 December 2026 on the production hostname; the production Measurement ID is matched to property `556058033` / stream `15850488562`. [ ] Debug `request_part_start`/`request_part_submit` and `purchase`, then reconcile to first-party leads and paid orders. See [GA4 baseline](ga4-live-measurement-baseline-2026-12-14.md).
+- [x] Record a live GA4 organic-session, landing-page and available-event snapshot for 11 September–10 December 2026 on the production hostname; the production Measurement ID is matched to property `556058033` / stream `15850488562`.
+- [x] Capture a fresh seven-day production event pulse for 7–13 December 2026 on the same property and hostname. The observed events and missing enquiry/purchase rows are recorded in the GA4 baseline; missing rows are not interpreted as zero actual business activity.
+- [ ] Debug `request_part_start`/`request_part_submit` and `purchase` in the deployed form/checkout journeys, then reconcile successful form delivery to first-party leads and verified paid orders. See [GA4 baseline](ga4-live-measurement-baseline-2026-12-14.md).
 - [x] Establish a third-party referring-domain baseline and assess detected link quality/relevance. DataForSEO returned one nofollow referring domain; the five listed links and their target/source pages were checked on 13 December and were stale 404s. See docs/seo/technical-seo-audit-register-2026-12-12.md. The archived 16 November GSC Links CSVs contain headers only and remain a separate historical limitation.
 - [x] Capture a synthetic browser LCP baseline for homepage, listing and product templates (12 December 2026); it is recorded separately from field Core Web Vitals.
 - [ ] Complete mobile and desktop CrUX field LCP/INP/CLS data and extend page-template coverage. A phone-only origin dataset is now available for 14 November–11 December: p75 LCP 2.049 s, INP 128 ms and CLS 0; FCP 1.870 s and TTFB 1.185 s need improvement. Desktop has no CrUX data; synthetic Lighthouse/CDP results are not field CWV.
@@ -195,6 +197,12 @@ Evidence and implementation detail: [GA4 live baseline and privacy finding](ga4-
 - [x] Add Request a Part funnel events for first user interaction and successful submission. Events contain form type and standard page metadata only; no customer or part-request field values are sent.
 - [ ] Validate live GA4 receipt and use observed event counts to quantify zero-result searches and Request a Part start-to-success abandonment. The live page-path report also identified a PDP GET-form privacy defect; draft-side remediation is recorded in the analytics privacy section and must pass CI/preview verification before release.
 - [x] Add a blocking draft/release regression contract for exact part number, manufacturer reference, alternate/OEM/cross-reference, punctuation normalisation, strict long identifiers and Indic numerals. The current implementation is retained; CI result is pending.
+- [x] Capture page-level and individually page-filtered GSC query evidence for 16 high-impression product pages for 14 November–13 December 2026. Record anonymised-query limitations, duplicate-reference cases and query/fitment guardrails in `docs/seo/gsc-live-product-query-audit-2026-12-14.md`.
+- [x] Fix exact-word-boundary truncation in the product SEO title generator and add regressions for the 170 mm clutch-cover/disc set and Crown Wheel & Pinion title phrase.
+- [ ] Verify the regenerated product title/metadata outputs for the clutch set, Crown Wheel & Pinion and water pump pages in the latest PR preview and green CI.
+- [ ] Reconcile the two active `29068117` records (same TVS Girling part and manufacturer reference, different recorded applications) against supplier catalogues before merging records or changing public fitment.
+- [ ] Review anomalous page-filtered GSC query associations for references absent from the corresponding product records; verify any possible cross-reference with supplier evidence before adding it.
+- [ ] Run a focused product snippet/CTR review for high-impression, low-CTR pages including 4PK-986SPV, 886399000003, 886720000003 and 29068161 without inventing fitment or part aliases.
 - [ ] Add useful paths from a match to product detail, fitment confirmation and RFQ/Request-a-Part.
 - [ ] Do not expose private or unapproved reference data in public marketing formats.
 
@@ -325,24 +333,19 @@ A fresh fetch of the five PR preview pages showed that the category-title genera
 Full sample scope, evidence boundaries and the SBAM 495 repair are recorded in `docs/seo/technical-seo-audit-register-2026-12-12.md`.
 
 
-## Programme progress estimate — 13 December 2026
+## Programme progress estimate — 14 December 2026
 
-This is a transparent count of the explicit checklist items in the Consolidated backlog above. Each tracked item is counted once; draft preparation is not counted as publication, and technical implementation is not counted as a measured SEO result.
+This estimate counts the explicit checked/unchecked action items in the Consolidated backlog above once each. Draft preparation or code changes are not counted as publication, and a technical implementation is not treated as a measured SEO result.
 
 | Strategy phase | Completed | Total | Progress |
 |---|---:|---:|---:|
-| P0 — Measurement and evidence | 6 | 10 | 60% |
-| P1 — Existing pages, technical SEO and part discovery | 8 | 20 | 40% |
-| P2 — Knowledge/content assets and authority | 4 | 15 | 27% |
+| P0 — Measurement and evidence | 9 | 12 | 75% |
+| P1 — Existing pages, technical SEO and part discovery | 7 | 14 | 50% |
+| P2 — Knowledge/content assets and authority | 0 | 7 | 0% |
 | P3 — Original research and iteration | 0 | 4 | 0% |
-| **Total tracked backlog** | **18** | **49** | **37%** |
+| **Total tracked backlog** | **16** | **37** | **43.2%** |
 
-**Overall checklist completion: 18 / 49 = 36.7%, rounded to 37%.**
-
-The PDF's separate resource allocation table assigns 30% to industry partnerships, 30% to link-worthy content, 25% to digital PR/outreach and 15% to local business authority. Those are effort allocations across workstreams, not completion weights for P0–P3, so they are not used to calculate the overall percentage.
-
-This is not a measure of ranking, traffic, organic leads or order uplift. No SEO outcome improvement is attributed to PR #291. Internal content drafts remain drafts; link-worthy assets and outreach have not been published or initiated. PR #291 remains Draft and unmerged, so its consolidated changes have not been released to production.
-
+This is a transparent checklist count, not a weighted assessment of SEO outcomes. It does not measure rankings, organic traffic, submitted leads or sales uplift. The prior 13 December progress table used an outdated 49-item denominator and has been replaced with a count of the current explicit backlog. PR #291 remains Draft and unmerged; no programme outcome improvement is attributed to these staged changes.
 ## Authenticated live Search Console page-query refresh — 14 December 2026
 
 - [x] Owner completed Google Search Console authentication for `sc-domain:souviks.co.in` through the read-only Supermetrics connector.
@@ -356,3 +359,19 @@ This is not a measure of ranking, traffic, organic leads or order uplift. No SEO
 - [ ] Verify the regenerated hero/meta/Open Graph/Twitter outputs in the latest preview, complete visual mobile QA and obtain fitment/content approval before considering these page changes complete.
 
 The new live GSC baseline is distinct from the historical 13 December workbook. The two reporting sources must retain their own date windows and aggregation scope.
+
+## Product-query audit and title-output follow-up — 14 December 2026
+
+- [x] Captured the 500-row GSC page performance export for 14 November–13 December and individually filtered 16 selected high-impression product PDPs for query evidence.
+- [x] Recorded the product-page mapping, anonymised-query limitations, 29068117 duplicate-identity review and anomalous reference/query cases in `gsc-live-product-query-audit-2026-12-14.md`.
+- [x] Identified and fixed a product-title truncation edge case where a complete final word was dropped if the character limit ended exactly at its boundary. Regression coverage now protects `170 mm Clutch Cover & Disc` and a complete `Crown Wheel & Pinion` phrase.
+- [x] Added Crown Wheel & Pinion 886335000005 and water pump 886720000003 to the SEO draft preview build's generated-output test/staging scope.
+- [ ] Confirm new product HTML, metadata and social title output from the latest generator run; review CI and Cloudflare preview before closing the product-title work.
+- [ ] Supplier-reconcile same-reference TVS Girling 29068117 records; do not merge the distinct vehicle rows without documentary evidence.
+- [ ] Verify suspicious page/query reference mappings with supplier records before updating product data or cross-references.
+
+## GA4 recent event pulse — 14 December 2026
+
+- [x] Captured a second seven-day GA4 event query for 7–13 December 2026 on the production-configured property `556058033` / Measurement ID `G-FDLYP5QB8V` and the exact `www.souviks.co.in` hostname filter.
+- [x] Recorded available events and the continued absence of Request-a-Part start/submit, generate_lead, purchase and key-event rows in the GA4 baseline. Missing analytics rows are not interpreted as zero actual leads/orders.
+- [ ] Debug the deployed form and purchase flows, then reconcile GA4 receipt against first-party enquiries and payment-confirmed orders.
