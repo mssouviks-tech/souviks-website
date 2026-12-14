@@ -103,7 +103,8 @@ The initial audit lacked a connected Search Console reporting permission. The ow
 ### Search Console performance export
 - [x] Reconciled the six-month Search Console workbook (Web; 13 June–10 December 2026), the separate 91-day report (11 September–10 December 2026), and the 13 December 2026 aggregate export. The latest workbook filter is Last 12 months, but its daily Chart contains 182 dates only (13 June–11 December); latest totals are 1,208 clicks / 51,392 impressions / 2.35% CTR / position 8.81. It adds only 11 December (24 clicks / 1,195 impressions) to the earlier six-month series. The 91-day baseline remains 1,050 / 43,322 / 2.42% / 8.34. Updated priority-page, device, country, search-appearance and visible-query evidence is in docs/seo/search-console-priority-page-baseline-2026-12-12.md.
 - [x] Exported Queries with an individual page filter for each of the seven priority URLs (Web search; 14 November–13 December 2026) and page-level metrics for 15 September–13 December plus the same recent 30-day window. Exact query/page relationships and anonymised-query limitations are documented in `docs/seo/gsc-live-page-query-baseline-2026-12-14.md`.
-- [ ] Break out mobile/desktop page-filtered query and page metrics on the same date window; the current page-query baseline is not device-segmented.
+- [x] Retrieve device-filtered query lists (MOBILE and DESKTOP) for all seven priority URLs on 14 November–13 December; device-specific intent examples are added to `gsc-live-page-query-baseline-2026-12-14.md`.
+- [ ] Reconcile full page-level mobile/desktop totals: the connector's `(unknown),(unknown)` row accounts for most page impressions/clicks, so the explicit device rows are only a partial subset. Do not publish a mobile-vs-desktop CTR or share comparison from these incomplete rows.
 - [ ] Run representative URL Inspection checks for product, category, brand and vehicle URLs; page-filtered performance queries do not confirm index verdicts or Google's selected canonical.
 - [x] Record export limitations: the 13 December visible top-1,000 query rows total 74 clicks / 5,862 impressions, substantially below property totals; the visible Pages rows sum to 1,251 clicks / 48,043 impressions and are not additive to Chart totals. Use daily Chart totals for property-level reporting and individual Pages rows for page ranking.
 
@@ -348,7 +349,8 @@ This is not a measure of ranking, traffic, organic leads or order uplift. No SEO
 - [x] Captured page-level performance for all seven strategy priority URLs for 15 September–13 December 2026 and 14 November–13 December 2026.
 - [x] Retrieved individually page-filtered Web search query reports for all seven URLs for 14 November–13 December 2026. This resolves the previous query-to-page evidence gap; anonymised `(unknown)` query rows are not keyword targets.
 - [x] Added the dated report `docs/seo/gsc-live-page-query-baseline-2026-12-14.md`, including query intent, page-level metrics, limitations and priority actions.
-- [ ] Run matched mobile/desktop page-filtered reports and a non-overlapping period comparison before making device-specific or trend claims.
+- [x] Retrieved device-filtered query samples for every priority URL for 14 November–13 December; see the device-filtered section of `gsc-live-page-query-baseline-2026-12-14.md`.
+- [ ] Resolve the unclassified page/device totals before drawing full mobile-versus-desktop performance conclusions; run non-overlapping period comparisons before trend claims.
 - [ ] Complete Google URL Inspection and verify index status, last crawl and Google-selected canonical for representative and priority URLs.
 - [ ] Review generated first-screen copy against the exact-query evidence and product-group inventory; implement in canonical page generators only, with source-backed fitment and claim checks.
 
