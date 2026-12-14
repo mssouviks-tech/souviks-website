@@ -4,7 +4,9 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
+      - ".github/workflows/seo-draft-category-preview.yml"
       - "assets/data/categories.json"
+      - "en/brands/tata-genuine-parts.html"
       - "assets/data/catalogue-index.json"
       - "scripts/catalogue/enrich_entities.py"
       - "scripts/catalogue/product_card.py"
@@ -88,6 +90,7 @@ jobs:
             en/categories/bearings.html \
             en/categories/clutch-parts.html \
             en/categories/suspension-steering.html \
+            en/brands/tata-genuine-parts.html \
             en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
             hi/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
             bn/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
