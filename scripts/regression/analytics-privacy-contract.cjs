@@ -20,6 +20,7 @@ const dispatched = [];
 const documentListeners = {};
 const windowListeners = {};
 const sessionValues = new Map();
+const scheduledTimeouts = [];
 const windowStub = {
   dataLayer: [],
   location: pageUrl,
@@ -28,6 +29,7 @@ const windowStub = {
     getItem(key) { return sessionValues.has(key) ? sessionValues.get(key) : null; },
     removeItem(key) { sessionValues.delete(key); }
   },
+  setTimeout(callback, delay) { scheduledTimeouts.push({ callback, delay }); },
   addEventListener(name, handler) {
     windowListeners[name] = handler;
   },
@@ -125,8 +127,15 @@ assert.equal(handoff.fields.phone, "0000000000");
 assert.equal(handoff.fields.vehicle, "Test Truck");
 assert.equal(handoff.fields.partnumber, "AB-123");
 assert.equal(handoff.fields.requirement, "Test request");
+assert.equal(scheduledTimeouts.length, 1, "PDP handoff must schedule expiry");
+assert.equal(scheduledTimeouts[0].delay, 10 * 60 * 1000);
+scheduledTimeouts[0].callback();
+assert.equal(sessionValues.has("souviks:pdp-inquiry-handoff:v1"), false, "abandoned handoff must expire");
 
 const calls = windowStub.dataLayer.map(args => Array.from(args));
+const pdpStartEvent = calls.find(args => args[0] === "event" && args[1] === "request_part_start");
+assert.ok(pdpStartEvent, "PDP inquiry start must be recorded");
+assert.equal(pdpStartEvent[2].form_type, "product_detail_inquiry");
 const config = calls.find(args => args[0] === "config");
 assert.ok(config, "GA4 config call must remain in place");
 assert.equal(config[2].page_location, "https://www.souviks.co.in/en/products?utm_source=newsletter");
