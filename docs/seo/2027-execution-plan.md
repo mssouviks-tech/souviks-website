@@ -135,7 +135,7 @@ A live GA4 page-path breakdown showed that the product-detail enquiry form was u
 - [x] Implement draft-side PDP form interception; hand off user fields through ten-minute same-tab session storage to the existing Request-a-Part workflow.
 - [x] Restrict GA4 page-location/referrer query parameters to a validated campaign/ad allowlist; strip filter, search, form and unknown parameters.
 - [x] Extend the analytics privacy regression to simulate PDP submission and check that customer fields do not enter the destination URL or GA4 payload.
-- [ ] Confirm the privacy regression and related CI workflows pass on the updated PR head.
+- [x] Confirm the analytics privacy, lead attribution, contact-intent and ecommerce contracts plus whitespace validation pass in PR Preview Performance run `49237877447` on commit `31011e357572923de52d4818cf968c924bd2a4e3` (14 December). The updated URL-scrubbing assertion was also corrected to preserve in-page fragments; rerun on the current head is in progress.
 - [ ] Verify generated PDP markup, the PR preview and one complete Request-a-Part journey before release.
 - [ ] Keep PR #291 Draft. The change is not deployed; historical GA4 collection is not retroactively erased by this code fix.
 
