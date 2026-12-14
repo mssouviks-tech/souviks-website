@@ -78,7 +78,8 @@ document.addEventListener("DOMContentLoaded", () => {
     emailjs.init("HYXrRpK5XSEAGf5s2");
 
     let submitting = false;
-    let requestPartStarted = Boolean(pdpHandoff);
+    let requestPartStarted = false;
+    if (pdpHandoff) requestPartStarted = true;
 
     const trackRequestPartStart = () => {
         if (requestPartStarted) return;
