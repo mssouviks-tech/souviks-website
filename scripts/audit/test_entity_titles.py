@@ -151,7 +151,7 @@ class BrandPageTitleTests(unittest.TestCase):
 
 
 class CategoryPageTitleTests(unittest.TestCase):
-    def test_priority_category_hero_copy_uses_verified_catalogue_groups(self) -> None:
+    def test_priority_category_hero_and_meta_copy_use_verified_catalogue_groups(self) -> None:
         filters = category_hero_description("filters", 113, "fallback")
         suspension = category_hero_description("suspension-steering", 571, "fallback")
         self.assertIn("113 active commercial-vehicle filter parts", filters)
@@ -161,6 +161,20 @@ class CategoryPageTitleTests(unittest.TestCase):
         self.assertIn("cross holders and half-yokes", suspension)
         self.assertNotIn("steering yokes", suspension)
         self.assertEqual(category_hero_description("brakes", 42, "Existing copy"), "Existing copy")
+
+        filters_meta = entity_meta_description(
+            "category", {"id": "filters", "name": "Filters"}, [{}] * 113, "en"
+        )
+        suspension_meta = entity_meta_description(
+            "category", {"id": "suspension-steering", "name": "Suspension & Steering"}, [{}] * 571, "en"
+        )
+        for meta in (filters_meta, suspension_meta):
+            self.assertGreaterEqual(len(meta), 70)
+            self.assertLessEqual(len(meta), 158)
+        self.assertIn("Truck and commercial-vehicle filters", filters_meta)
+        self.assertIn("113 active parts", filters_meta)
+        self.assertIn("drag links", suspension_meta)
+        self.assertIn("571 active items", suspension_meta)
 
     def test_repository_records_include_only_the_five_approved_english_titles(self) -> None:
         categories = json.loads(
