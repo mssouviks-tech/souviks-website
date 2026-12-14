@@ -89,3 +89,19 @@ These are examples from the returned landing-page rows, not a complete landing-p
 4. Do not report contact clicks as leads, form clicks as submissions, or carts as orders.
 5. Reconcile submitted enquiries to first-party lead records and purchases to paid orders/invoices before attributing business outcomes to organic search.
 6. Treat this as a dated 91-day baseline; refresh with the same date logic and filters before period-on-period comparisons.
+
+
+## Critical privacy finding — product-detail enquiry URL exposure
+
+A page-path breakdown of the live `form_submit` event report showed that the product-detail enquiry form was using the browser's default GET submission. The resulting URL query included customer-entered fields for name, telephone, vehicle, part reference and requirement text. This is personal/customer-entered information and must not be transmitted in GA4 page locations or referrers.
+
+The finding is recorded without reproducing any actual customer values. It is a production privacy defect, separate from the absence of the newer Request-a-Part funnel events.
+
+**Draft-branch remediation (14 December):**
+- Replace the PDP form's default GET behaviour with a short-lived same-tab handoff to the existing `/request-part` workflow.
+- Store form fields in `sessionStorage` for no more than ten minutes and remove the handoff immediately when the Request-a-Part page consumes it.
+- Put only public catalogue identifiers (product ID, part reference, product name and brand) in the destination URL; never put customer fields in a URL.
+- Restrict GA4 `page_location` and `page_referrer` query strings to validated campaign/ad identifiers; discard all other parameters and UTM values resembling email/telephone data.
+- Extend the analytics privacy regression to simulate a PDP submission and assert that form values are absent from the redirect URL and GA4 payload.
+
+**Release boundary:** The fix is staged in PR #291 and is not yet deployed. Re-run the privacy regression and inspect the PR preview before release. After an approved release, re-check GA4 Realtime/debug traffic and the production form flow. The historical report proves some earlier URLs were collected; this source change prevents future leakage and does not retroactively erase historical GA4 records.

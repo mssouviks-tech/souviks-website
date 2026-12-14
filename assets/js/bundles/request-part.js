@@ -1,3 +1,28 @@
+const PDP_INQUIRY_HANDOFF_KEY = "souviks:pdp-inquiry-handoff:v1";
+const PDP_INQUIRY_HANDOFF_MAX_AGE_MS = 10 * 60 * 1000;
+
+function consumePdpInquiryHandoff() {
+    try {
+        const raw = window.sessionStorage.getItem(PDP_INQUIRY_HANDOFF_KEY);
+        if (!raw) return null;
+        window.sessionStorage.removeItem(PDP_INQUIRY_HANDOFF_KEY);
+        const handoff = JSON.parse(raw);
+        const age = Date.now() - Number(handoff?.createdAt);
+        if (
+            handoff?.version !== 1 ||
+            !Number.isFinite(age) ||
+            age < 0 ||
+            age > PDP_INQUIRY_HANDOFF_MAX_AGE_MS ||
+            !handoff.fields ||
+            typeof handoff.fields !== "object"
+        ) return null;
+        return handoff.fields;
+    } catch {
+        try { window.sessionStorage.removeItem(PDP_INQUIRY_HANDOFF_KEY); } catch {}
+        return null;
+    }
+}
+
 /* Shared core is loaded by the HTML page before this bundle. */
 
 /* ===== pages/request-part.js ===== */
@@ -5,6 +30,8 @@
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("requestPartForm");
     if (!form) return;
+
+    const pdpHandoff = consumePdpInquiryHandoff();
 
     // Pre-fill the form when an unpriced catalogue item routes here.
     const query = new URLSearchParams(window.location.search);
@@ -30,6 +57,20 @@ document.addEventListener("DOMContentLoaded", () => {
             ".";
     }
 
+    if (pdpHandoff) {
+        const handoffFields = {
+            name: document.getElementById("name"),
+            phone: document.getElementById("phone"),
+            vehicle: document.getElementById("vehicle"),
+            partnumber: document.getElementById("partnumber"),
+            requirement: document.getElementById("requirement")
+        };
+        Object.entries(handoffFields).forEach(([key, element]) => {
+            const nextValue = String(pdpHandoff[key] || "");
+            if (element && nextValue) element.value = nextValue;
+        });
+    }
+
     const submitButton = form.querySelector('button[type="submit"]');
     const honeypot = document.getElementById("website");
     const status = ensureStatus(form, "requestPartFormStatus");
@@ -37,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
     emailjs.init("HYXrRpK5XSEAGf5s2");
 
     let submitting = false;
-    let requestPartStarted = false;
+    let requestPartStarted = Boolean(pdpHandoff);
 
     const trackRequestPartStart = () => {
         if (requestPartStarted) return;

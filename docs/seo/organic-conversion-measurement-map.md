@@ -1,7 +1,7 @@
 # Organic Search and Conversion Measurement Map
 
 **Programme:** Souviks SEO Growth Strategy 2027
-**Status:** Implementation mapping based on repository contracts and a 14 December live GA4 event snapshot. Production-host event receipt is partially confirmed; canonical-property ownership, successful lead/purchase event receipt and sales reconciliation remain open.
+**Status:** Implementation mapping based on repository contracts and a 14 December live GA4 event snapshot. Production-host event receipt is partially confirmed; canonical-property ownership, successful lead/purchase event receipt and sales reconciliation remain open. A live page-path report also identified customer form fields in PDP GET URLs; a draft-side handoff and URL-sanitisation fix is staged in PR #291.
 
 ## 1. Reporting hierarchy
 
@@ -134,3 +134,18 @@ A read-only Supermetrics query confirmed that at least one connected GA4 propert
 - No GST-inclusive amount is sent as the GA4 net item value.
 - No freight revenue is invented from a post-order quote.
 - Production reporting must be verified in the actual GA4 property and reconciled to the sales funnel before the SEO programme claims an improvement in enquiries or orders.
+
+
+## 10. Product-detail enquiry privacy and handoff
+
+The 14 December live GA4 report showed customer-entered PDP enquiry fields appearing in `pagePath` query strings. The PDP form used native GET submission instead of the existing Request-a-Part workflow. This means form values could be transmitted as page-location parameters.
+
+Draft implementation in PR #291:
+- Intercept the `.pdp-inquiry form` submit event and prevent native GET navigation.
+- Store the user-entered name, telephone, vehicle, part reference and requirement in same-tab `sessionStorage` for a maximum of ten minutes.
+- Navigate to the existing locale-specific `/request-part` page with only public catalogue metadata in the URL.
+- Consume and immediately remove the session handoff on Request-a-Part page load, pre-fill the existing form, and continue through the existing EmailJS and first-party lead recording workflow.
+- Emit only the anonymous `request_part_start` event with a fixed form type; never include form values.
+- Restrict GA4 `page_location` and `page_referrer` to validated campaign/ad identifiers; discard unknown query parameters and UTM values resembling email/telephone data.
+
+**Validation and release gates:** The implementation is on the PR draft branch only. Run the analytics privacy regression, inspect the generated candidate and test the complete form journey before considering release. No production change has been made. Historical GA4 rows are not retroactively removed by this code change.

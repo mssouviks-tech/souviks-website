@@ -128,6 +128,19 @@ The connected Search Console reporting permission was not available during the i
 - [ ] Fresh CrUX and mobile/desktop field LCP/INP/CLS remain open; Firecrawl did not measure Core Web Vitals.
 - [x] Full crawl details: [live-site-crawl-audit-2026-12-14.md](live-site-crawl-audit-2026-12-14.md).
 
+## Analytics privacy remediation — 14 December 2026
+
+A live GA4 page-path breakdown showed that the product-detail enquiry form was using native GET submission and placing customer-entered fields in the URL. This is a P0 privacy defect, not a routine analytics-tagging improvement.
+
+- [x] Implement draft-side PDP form interception; hand off user fields through ten-minute same-tab session storage to the existing Request-a-Part workflow.
+- [x] Restrict GA4 page-location/referrer query parameters to a validated campaign/ad allowlist; strip filter, search, form and unknown parameters.
+- [x] Extend the analytics privacy regression to simulate PDP submission and check that customer fields do not enter the destination URL or GA4 payload.
+- [ ] Confirm the privacy regression and related CI workflows pass on the updated PR head.
+- [ ] Verify generated PDP markup, the PR preview and one complete Request-a-Part journey before release.
+- [ ] Keep PR #291 Draft. The change is not deployed; historical GA4 collection is not retroactively erased by this code fix.
+
+Evidence and implementation detail: [GA4 live baseline and privacy finding](ga4-live-measurement-baseline-2026-12-14.md).
+
 ## Existing foundations to preserve and verify
 
 | Area | Existing implementation found | Remaining verification |
@@ -176,7 +189,7 @@ The connected Search Console reporting permission was not available during the i
 - [x] Include `manufacturer_part_numbers` in the product listing's searchable field allowlist, matching the existing browse-index projection and shared search engine.
 - [x] Add privacy-minimised catalogue-search analytics for query-present state, result count (including zero) and source. Search text itself is not sent to GA4.
 - [x] Add Request a Part funnel events for first user interaction and successful submission. Events contain form type and standard page metadata only; no customer or part-request field values are sent.
-- [ ] Validate live GA4 receipt and use observed event counts to quantify zero-result searches and Request a Part start-to-success abandonment. Code-level event instrumentation is not a measured funnel baseline.
+- [ ] Validate live GA4 receipt and use observed event counts to quantify zero-result searches and Request a Part start-to-success abandonment. The live page-path report also identified a PDP GET-form privacy defect; draft-side remediation is recorded in the analytics privacy section and must pass CI/preview verification before release.
 - [x] Add a blocking draft/release regression contract for exact part number, manufacturer reference, alternate/OEM/cross-reference, punctuation normalisation, strict long identifiers and Indic numerals. The current implementation is retained; CI result is pending.
 - [ ] Add useful paths from a match to product detail, fitment confirmation and RFQ/Request-a-Part.
 - [ ] Do not expose private or unapproved reference data in public marketing formats.
