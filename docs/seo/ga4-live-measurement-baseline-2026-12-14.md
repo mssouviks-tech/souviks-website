@@ -1,0 +1,91 @@
+# Live GA4 Measurement Baseline — 14 December 2026
+
+**Programme:** Souviks SEO Growth Programme 2027  
+**Source:** Authenticated Google Analytics 4 connector through Supermetrics (read-only reporting).  
+**Reporting window:** 11 September–10 December 2026, inclusive (91 days).  
+**Scope filter:** `hostName == www.souviks.co.in`.  
+**Status:** Initial live baseline captured; canonical-property ownership, event debugging and sales/order reconciliation remain open.
+
+## 1. Property selection and limitations
+
+The connected account exposes two GA4 properties both named **Souviks**. Both return sessions for the production hostname. One property returns only four generic event names (`page_view`, `session_start`, `first_visit`, `user_engagement`); the other returns a richer 19-event set including catalogue discovery, cart and contact-intent events.
+
+This report uses the richer property provisionally because its event taxonomy matches the website's current measurement contract. This is not proof that it is the sole canonical production property. Its unfiltered host breakdown also contains substantial `127.0.0.1` and Cloudflare Pages preview traffic. All figures below therefore use the exact production hostname filter. Confirm the intended GA4 property and web stream before this becomes the permanent reporting source.
+
+Google Search Console remains a separate data source. The GSC connector was not authenticated in the connected reporting workspace on 14 December; this report does not replace page-filtered GSC queries or URL Inspection.
+
+## 2. Organic acquisition
+
+| Metric | Live GA4 result |
+|---|---:|
+| Organic Search sessions | 1,050 |
+| Engaged sessions | 607 |
+| Engagement rate | 57.81% |
+
+The archived 91-day GSC report for the same dates recorded 1,050 clicks, 43,322 impressions, 2.42% CTR and average position 8.34. The identical count of 1,050 must not be treated as a one-to-one match: Search Console clicks and GA4 sessions are different metrics and have different collection/attribution rules.
+
+The GA4 device query returned 765 mobile, 287 desktop and 1 tablet Organic Search sessions. Those dimensioned rows total 1,053, three above the 1,050 channel-level Organic Search result. Do not derive device shares from this breakdown until the difference is reconciled.
+
+## 3. Observed production-host events
+
+The event-name report returned the following counts:
+
+| Event | Event count | Interpretation |
+|---|---:|---|
+| `page_view` | 10,114 | Page views |
+| `session_start` | 8,731 | Session starts |
+| `first_visit` | 8,535 | First visits |
+| `user_engagement` | 2,128 | Engagement events |
+| `view_item` | 786 | Product-detail views |
+| `scroll` | 491 | Scroll events |
+| `search` | 452 | Internal catalogue searches |
+| `view_item_list` | 141 | Product-list views |
+| `form_start` | 71 | Generic form starts |
+| `select_item` | 69 | Product selections |
+| `view_search_results` | 52 | Search-result views |
+| `add_to_cart` | 38 | Cart additions |
+| `click` | 18 | Generic clicks |
+| `request_part_click` | 16 | Request-a-Part CTA clicks; not submitted enquiries |
+| `whatsapp_click` | 14 | WhatsApp contact-intent clicks; not confirmed conversations |
+| `form_submit` | 13 | Generic form-submit events; form delivery/lead qualification not proven by this event alone |
+| `phone_click` | 3 | Telephone clicks; not connected calls |
+| `rfq_click` | 3 | RFQ CTA clicks; not submitted RFQs |
+| `email_click` | 1 | Email clicks; not sent or received email |
+
+The query did not return `request_part_start`, `request_part_submit`, `generate_lead` or `purchase` in the event-name set.
+
+## 4. Lead and order measurement gap
+
+Separate queries for the configured key-event counts (`qualify_lead`, `purchase`, `close_convert_lead`) and ecommerce purchase/transaction metrics returned no rows. The channel report showed zero values in its conversions field; the event breakdown returned null conversion values. This is **no usable evidence of measured submitted leads or purchases in this query**, not proof that Souviks received zero enquiries or orders.
+
+Actions required before reporting organic conversions:
+
+- Confirm the canonical property, Measurement ID and web stream; keep the production hostname filter and exclude local/preview hosts.
+- Use GA4 DebugView/Realtime on controlled journeys to determine whether `request_part_start` and `request_part_submit` fire once and only after the intended actions.
+- Verify that `request_part_submit` corresponds to successful form delivery, then reconcile it with first-party lead records. A generic `form_submit` event is not enough.
+- Confirm server-verified `purchase` receipt and deduplication, then reconcile against paid orders/invoices. Do not infer purchases from `add_to_cart` or RFQ clicks.
+- Keep `whatsapp_click`, `phone_click` and `email_click` as micro-conversions/contact-intent events, not submitted or qualified leads.
+- Confirm key-event configuration only after the intended event semantics are verified.
+
+## 5. Organic landing-page examples
+
+The top returned Organic Search landing-page rows included:
+
+| Landing page | Sessions | Engaged sessions | Engagement rate |
+|---|---:|---:|---:|
+| `/en/products/885425102829-kit-clpr-plate-tata-ace-wbrg` | 30 | 21 | 70.00% |
+| `/en/products/886409000006-kit-filter-element-15l22l-bs6` | 22 | 10 | 45.45% |
+| `/en/products/885425092829-set-of-3-cp-pr-crb-190-dia` | 20 | 12 | 60.00% |
+| `/` | 15 | 13 | 86.67% |
+| `/en/products/554629100110-clutch-master-cylinder-with-hose-bs6` | 12 | 4 | 33.33% |
+
+These are examples from the returned landing-page rows, not a complete landing-page inventory and not evidence of an enquiry or sale.
+
+## 6. Reporting rules
+
+1. Keep GSC clicks and GA4 sessions in separate columns.
+2. Retain the exact production hostname filter in every GA4 query.
+3. Do not combine the two identically named GA4 properties until the canonical property is confirmed.
+4. Do not report contact clicks as leads, form clicks as submissions, or carts as orders.
+5. Reconcile submitted enquiries to first-party lead records and purchases to paid orders/invoices before attributing business outcomes to organic search.
+6. Treat this as a dated 91-day baseline; refresh with the same date logic and filters before period-on-period comparisons.
