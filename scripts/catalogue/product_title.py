@@ -46,6 +46,14 @@ def _trim_incomplete_product_phrase(fragment: str) -> str:
     return " ".join(words).rstrip(" ,;:-+&/(")
 
 
+def _complete_word_prefix(value: str, limit: int) -> str:
+    """Keep a whole final word when the limit lands exactly on its boundary."""
+    fragment = value[:limit]
+    if len(value) > limit and not value[limit].isspace():
+        fragment = fragment.rsplit(" ", 1)[0]
+    return fragment
+
+
 def shorten_product_name_for_title(name: str, max_length: int) -> str:
     """Shorten a product name at word boundaries, retaining a terminal variant."""
     value = re.sub(r"\s+", " ", str(name or "")).strip()
@@ -62,7 +70,7 @@ def shorten_product_name_for_title(name: str, max_length: int) -> str:
         stem_budget = limit - len(suffix)
         if stem_budget >= 3:
             fragment = _trim_incomplete_product_phrase(
-                stem[:stem_budget].rsplit(" ", 1)[0]
+                _complete_word_prefix(stem, stem_budget)
             )
             if not fragment:
                 fragment = _trim_incomplete_product_phrase(stem[:stem_budget])
@@ -71,7 +79,7 @@ def shorten_product_name_for_title(name: str, max_length: int) -> str:
                 return candidate
 
     fragment = _trim_incomplete_product_phrase(
-        value[:limit].rsplit(" ", 1)[0]
+        _complete_word_prefix(value, limit)
     )
     if not fragment:
         fragment = _trim_incomplete_product_phrase(value[:limit])
