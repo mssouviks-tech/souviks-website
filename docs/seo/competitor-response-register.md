@@ -121,3 +121,21 @@ The backlink spam-score field is a provider signal, not a Google penalty or evid
 - Investigate Trendy's strongest ranking URLs and keyword themes before selecting content gaps; do not copy its product catalogue or assume its backlink count alone causes rankings.
 - Review PartsDeal's category/reference-finder pages against Souviks' own buyer journey, then test only improvements supported by internal-search and GSC data.
 - Recheck the same provider/database after a comparable period and use Search Console for first-party click/impression movement. Do not use ETV as traffic or revenue and do not use the provider spam score as a disavow instruction.
+
+## 3. Ahrefs Domain Rating snapshot — 15 December 2026
+
+A current free Ahrefs Domain Rating lookup was run for Souviks and the three competitors. The values are a third-party backlink-profile comparison on a logarithmic 0–100 scale; they are not Google metrics and do not establish why a competitor ranks above a Souviks page.
+
+| Domain | Ahrefs Domain Rating | Interpretation |
+|---|---:|---|
+| www.souviks.co.in | 0 | Very limited third-party authority signal in this index snapshot. |
+| www.partsdeal.com | 1 | Also very low; only marginally above the Souviks reading. |
+| www.trucksparepart.in | 6 | Highest of this four-domain comparison, but still a low absolute DR value. |
+| cvspares.in | 0 | Same reported DR as Souviks in this snapshot. |
+
+**Limitations and decisions**
+- This is a current vendor metric snapshot, not a time-series trend or a Google ranking factor.
+- The free endpoint does not return referring-domain counts, link status, link attributes, source-page quality, or lost/new link history.
+- The full Ahrefs Site Explorer referring-domain/backlink endpoints returned an insufficient-plan error on the connected account. Do not infer that any domain has zero backlinks from this limitation.
+- The earlier DataForSEO review found one nofollow referring domain and five stale 404 source/target link records. That evidence remains weak and should not be presented as a complete backlink baseline.
+- The PDF's authority baseline requirement remains open until a usable Search Console Links export and a third-party referring-domain dataset can be reconciled. Domain Rating may be tracked separately as a comparative indicator only.
