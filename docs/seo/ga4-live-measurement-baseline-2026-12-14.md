@@ -150,8 +150,8 @@ This seven-day pulse is a separate operational check, not a replacement for the 
 
 ## 14 December 2026 single-day production event pulse — retrieved 15 December
 
-**Source:** Authenticated GA4 reporting connector.  
-**Property:** `556058033`; production hostname filter `www.souviks.co.in`.  
+**Source:** Authenticated GA4 reporting connector.
+**Property:** `556058033`; production hostname filter `www.souviks.co.in`.
 **Date:** 14 December 2026 (Asia/Kolkata).
 
 | Event | Event count |
