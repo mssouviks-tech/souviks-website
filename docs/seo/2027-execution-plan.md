@@ -376,3 +376,16 @@ The new live GSC baseline is distinct from the historical 13 December workbook. 
 - [x] Captured a second seven-day GA4 event query for 7–13 December 2026 on the production-configured property `556058033` / Measurement ID `G-FDLYP5QB8V` and the exact `www.souviks.co.in` hostname filter.
 - [x] Recorded available events and the continued absence of Request-a-Part start/submit, generate_lead, purchase and key-event rows in the GA4 baseline. Missing analytics rows are not interpreted as zero actual leads/orders.
 - [ ] Debug the deployed form and purchase flows, then reconcile GA4 receipt against first-party enquiries and payment-confirmed orders.
+
+## Live production metadata audit — 15 December 2026
+
+- [x] Retrieved current page title, H1, meta description, canonical and robots tag fields for all seven priority landing pages using the authenticated Search Console reporting connector.
+- [x] Retrieved the same production tag fields for seven high-intent PDPs: 885425092829, 885425102829, 554629100109, 278618999994, 886720000004, LF9028 and WABCO 300003086.
+- [x] Confirmed all 14 sampled URLs report self-referencing canonicals and `index,follow,max-image-preview:large` in the page-tag output. This is an HTML-tag observation, not Google URL Inspection or proof of indexation.
+- [x] Confirmed the production category titles for Filters and Suspension & Steering remain generic; the staged PR titles are not yet live.
+- [x] Confirmed the five sampled Tata PDPs still expose clipped production title tags. The 885425102829 meta description also leaves “Bearing and” before the Part No. label.
+- [x] Captured the LF9028 and WABCO production meta-description reference-label mismatch: the current snippets label the separate reference field as “Part No.”. PR #291 changes the SEO/schema helper to prefer the branded `part_number`; the new rendered-output contract also checks that the secondary reference remains visible.
+- [ ] Verify all candidate PDP title/description, Product JSON-LD MPN and separate reference values in the actual latest PR preview HTML. The reporting connector tag fields describe production URLs and cannot validate the Cloudflare preview.
+- [ ] Complete mobile visual QA and the final candidate build/release checks.
+
+Full page-by-page values and evidence boundaries: [production metadata baseline — 15 December 2026](production-metadata-baseline-2026-12-15.md).
