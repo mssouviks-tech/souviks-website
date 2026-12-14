@@ -12,7 +12,7 @@ This file converts the strategy into a controlled delivery backlog. It is not a 
 
 | Workstream | Work now staged in PR #291 | Still open |
 |---|---|---|
-| Measurement | Archived GSC baselines reconciled; live GA4 event/session snapshot and 80-resource public crawl recorded on 14 December. | Live GSC page-filtered queries/URL Inspection, GA4 canonical-property confirmation and lead/order reconciliation, CrUX/CWV and backlink baseline. |
+| Measurement | Archived GSC baselines reconciled; authenticated live page-filtered GSC query snapshot, initial GA4 baseline and 80-resource public crawl recorded on 14 December. | URL Inspection/index coverage, GA4 canonical-property confirmation and lead/order reconciliation, CrUX/CWV and a complete backlink baseline. |
 | Category landing pages | Five approved English title overrides are implemented through the entity generator. | Generated-output preview verification, title CTR test after deployment and broader content/first-screen review. |
 | Product snippets | Shared title truncation fix and tests staged for long product names. | Audit price, stock, image, schema, feed eligibility and top product query-to-page mapping. |
 | Part identification | Acceptance specification and exact-reference regression contract added to the draft gate. | Live behaviour/zero-result measurement and decision whether a guided finder is needed. |
@@ -46,13 +46,13 @@ This file converts the strategy into a controlled delivery backlog. It is not a 
 These are historical baseline values, not live performance. The underlying Queries and Pages exports are capped and incomplete; query totals must not be treated as the complete search-demand inventory, and separate Query/Page tables do not prove exclusive query-to-URL attribution.
 
 ### Baselines still required
-- Fresh page-filtered Search Console query exports and URL Inspection sample for priority URLs, indexation and Google-selected canonicals. The 13 December aggregate export refreshes property/page performance totals but does not provide page-filtered query evidence.
+- Authenticated, page-filtered Search Console query exports and page-level performance for all seven priority URLs are now recorded in `docs/seo/gsc-live-page-query-baseline-2026-12-14.md`. Fresh URL Inspection samples for indexation, fetch state and Google-selected canonicals are still required.
 - Live GA4 organic-session and available event baseline captured on 14 December; submitted-lead/purchase key-event reporting and sales reconciliation remain open.
 - Fresh mobile CrUX and repeatable Lighthouse/Web Vitals baseline by page template.
 - Current referring-domain baseline from Search Console Links and one third-party backlink index.
 - Merchant Center diagnostics and free-listing eligibility for products that satisfy its requirements.
 
-The connected Search Console reporting permission was not available during the initial audit. Do not represent historic exports as a live account connection.
+The initial audit lacked a connected Search Console reporting permission. The owner authenticated the GSC property on 14 December and the page-filtered query snapshot is now recorded; historical workbook exports remain separately dated and are not treated as live account evidence.
 
 ## Performance measurement update — 12 December 2026
 
@@ -102,7 +102,9 @@ The connected Search Console reporting permission was not available during the i
 
 ### Search Console performance export
 - [x] Reconciled the six-month Search Console workbook (Web; 13 June–10 December 2026), the separate 91-day report (11 September–10 December 2026), and the 13 December 2026 aggregate export. The latest workbook filter is Last 12 months, but its daily Chart contains 182 dates only (13 June–11 December); latest totals are 1,208 clicks / 51,392 impressions / 2.35% CTR / position 8.81. It adds only 11 December (24 clicks / 1,195 impressions) to the earlier six-month series. The 91-day baseline remains 1,050 / 43,322 / 2.42% / 8.34. Updated priority-page, device, country, search-appearance and visible-query evidence is in docs/seo/search-console-priority-page-baseline-2026-12-12.md.
-- [ ] Export Queries with an individual page filter for each of the seven priority URLs and compare the same device/date/search-type scope. The archived workbook has separate top-1,000 Queries and Pages sheets; it is not a query-by-page matrix. Do not assign a visible query to a target URL without this evidence.
+- [x] Exported Queries with an individual page filter for each of the seven priority URLs (Web search; 14 November–13 December 2026) and page-level metrics for 15 September–13 December plus the same recent 30-day window. Exact query/page relationships and anonymised-query limitations are documented in `docs/seo/gsc-live-page-query-baseline-2026-12-14.md`.
+- [ ] Break out mobile/desktop page-filtered query and page metrics on the same date window; the current page-query baseline is not device-segmented.
+- [ ] Run representative URL Inspection checks for product, category, brand and vehicle URLs; page-filtered performance queries do not confirm index verdicts or Google's selected canonical.
 - [x] Record export limitations: the 13 December visible top-1,000 query rows total 74 clicks / 5,862 impressions, substantially below property totals; the visible Pages rows sum to 1,251 clicks / 48,043 impressions and are not additive to Chart totals. Use daily Chart totals for property-level reporting and individual Pages rows for page ranking.
 
 ### Historical index coverage / canonical evidence
@@ -124,7 +126,8 @@ The connected Search Console reporting permission was not available during the i
 - [x] Verified all five staged category title outputs in the PR preview: Filters, Brakes, Bearings, Clutch Parts and Suspension & Steering. Production still serves the prior short titles while PR 291 is Draft.
 - [x] Rechecked two high-intent Tata Ace clutch product snippets. The PR preview improves the clipped title for reference 885425102829; its meta description still omits the final “Bush” qualifier. Reference 885425092829 remains in the generated-output verification set.
 - [x] Identified a metadata-label ambiguity for KFL KF3738/KF3748: the product record intentionally distinguishes catalogue and manufacturer references, but the description labels the latter simply “Part No.”. Preserve both source values and resolve the metadata label; do not overwrite product data.
-- [ ] Live GSC URL Inspection, Google-selected canonical, page-filtered query evidence and current index verdicts remain open. The public crawl is not a replacement.
+- [x] Live page-filtered GSC query evidence for all seven priority URLs has been captured; see `gsc-live-page-query-baseline-2026-12-14.md`.
+- [ ] Live GSC URL Inspection, Google-selected canonical and current index verdicts remain open. The public crawl and performance query export are not substitutes.
 - [ ] Fresh CrUX and mobile/desktop field LCP/INP/CLS remain open; Firecrawl did not measure Core Web Vitals.
 - [x] Full crawl details: [live-site-crawl-audit-2026-12-14.md](live-site-crawl-audit-2026-12-14.md).
 
@@ -336,3 +339,15 @@ This is a transparent count of the explicit checklist items in the Consolidated 
 The PDF's separate resource allocation table assigns 30% to industry partnerships, 30% to link-worthy content, 25% to digital PR/outreach and 15% to local business authority. Those are effort allocations across workstreams, not completion weights for P0–P3, so they are not used to calculate the overall percentage.
 
 This is not a measure of ranking, traffic, organic leads or order uplift. No SEO outcome improvement is attributed to PR #291. Internal content drafts remain drafts; link-worthy assets and outreach have not been published or initiated. PR #291 remains Draft and unmerged, so its consolidated changes have not been released to production.
+
+## Authenticated live Search Console page-query refresh — 14 December 2026
+
+- [x] Owner completed Google Search Console authentication for `sc-domain:souviks.co.in` through the read-only Supermetrics connector.
+- [x] Captured page-level performance for all seven strategy priority URLs for 15 September–13 December 2026 and 14 November–13 December 2026.
+- [x] Retrieved individually page-filtered Web search query reports for all seven URLs for 14 November–13 December 2026. This resolves the previous query-to-page evidence gap; anonymised `(unknown)` query rows are not keyword targets.
+- [x] Added the dated report `docs/seo/gsc-live-page-query-baseline-2026-12-14.md`, including query intent, page-level metrics, limitations and priority actions.
+- [ ] Run matched mobile/desktop page-filtered reports and a non-overlapping period comparison before making device-specific or trend claims.
+- [ ] Complete Google URL Inspection and verify index status, last crawl and Google-selected canonical for representative and priority URLs.
+- [ ] Review generated first-screen copy against the exact-query evidence and product-group inventory; implement in canonical page generators only, with source-backed fitment and claim checks.
+
+The new live GSC baseline is distinct from the historical 13 December workbook. The two reporting sources must retain their own date windows and aggregation scope.
