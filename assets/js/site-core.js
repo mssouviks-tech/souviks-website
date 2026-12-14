@@ -22,14 +22,15 @@ function bindPdpInquiryHandoff(){
   let actionParams=new URLSearchParams();
   try{const href=action?.getAttribute("href")||"";if(href)actionParams=new URL(href,window.location.origin).searchParams}catch{}
   const productId=cleanPdpInquiryValue(action?.dataset?.id||actionParams.get("product_id"),80);
-  const partNumber=value(form,"pdpInquiryPartNumber","partNumber",120)||cleanPdpInquiryValue(action?.dataset?.part||actionParams.get("part_number"),120);
+  const productPartNumber=cleanPdpInquiryValue(action?.dataset?.part||actionParams.get("part_number"),120);
+  const handoffPartNumber=value(form,"pdpInquiryPartNumber","partNumber",120)||productPartNumber;
   const productName=cleanPdpInquiryValue(action?.dataset?.name||actionParams.get("product_name")||form.closest(".pdp-hero")?.querySelector(".pdp-title")?.textContent,180);
   const brand=cleanPdpInquiryValue(action?.dataset?.brand||actionParams.get("brand"),100);
   const handoff={version:1,createdAt:Date.now(),fields:{
    name:value(form,"pdpInquiryName","name",120),
    phone:value(form,"pdpInquiryPhone","phone",40),
    vehicle:value(form,"pdpInquiryVehicle","vehicle",120),
-   partnumber:partNumber,
+   partnumber:handoffPartNumber,
    requirement:value(form,"pdpInquiryRequirement","requirement",2000)
   }};
   try{window.sessionStorage.setItem(PDP_INQUIRY_HANDOFF_KEY,JSON.stringify(handoff))}
@@ -42,7 +43,7 @@ function bindPdpInquiryHandoff(){
   }
   const language=(window.location.pathname.match(/^\/(en|bn|hi)(?:\/|$)/)||[])[1]||"en";
   const destination=new URL("/"+language+"/request-part",window.location.origin);
-  [["product_id",productId],["part_number",partNumber],["product_name",productName],["brand",brand]].forEach(([key,item])=>{if(item)destination.searchParams.set(key,item)});
+  [["product_id",productId],["part_number",productPartNumber],["product_name",productName],["brand",brand]].forEach(([key,item])=>{if(item)destination.searchParams.set(key,item)});
   window.location.assign(destination.pathname+destination.search);
  },true);
 }
