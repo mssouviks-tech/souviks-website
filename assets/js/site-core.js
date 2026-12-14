@@ -33,7 +33,7 @@ function bindPdpInquiryHandoff(){
    partnumber:handoffPartNumber,
    requirement:value(form,"pdpInquiryRequirement","requirement",2000)
   }};
-  try{window.sessionStorage.setItem(PDP_INQUIRY_HANDOFF_KEY,JSON.stringify(handoff))}
+  try{window.sessionStorage.setItem(PDP_INQUIRY_HANDOFF_KEY,JSON.stringify(handoff));if(typeof window.setTimeout==="function")window.setTimeout(()=>{try{const pending=JSON.parse(window.sessionStorage.getItem(PDP_INQUIRY_HANDOFF_KEY)||"null");if(pending?.createdAt===handoff.createdAt)window.sessionStorage.removeItem(PDP_INQUIRY_HANDOFF_KEY)}catch{}},10*60*1000)}
   catch(error){
    let status=form.querySelector(".pdp-inquiry-status");
    if(!status){status=document.createElement("p");status.className="form-status pdp-inquiry-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");form.appendChild(status)}
