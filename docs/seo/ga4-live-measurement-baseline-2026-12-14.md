@@ -147,3 +147,27 @@ Separate queries for `request_part_start`, `request_part_submit`, `generate_lead
 **Interpretation:** Discovery and contact-intent events are being received on the configured production property. The expected submitted-enquiry and purchase events remain unverified/unobserved in these reports. A missing event row is not proof of zero enquiries or orders; reconcile the GA4 event stream to the actual first-party lead and paid-order records.
 
 This seven-day pulse is a separate operational check, not a replacement for the 91-day baseline above and not a period-on-period performance claim. It does not prove successful form delivery, lead qualification or payment completion.
+
+## 14 December 2026 single-day production event pulse — retrieved 15 December
+
+**Source:** Authenticated GA4 reporting connector.  
+**Property:** `556058033`; production hostname filter `www.souviks.co.in`.  
+**Date:** 14 December 2026 (Asia/Kolkata).
+
+| Event | Event count |
+|---|---:|
+| `page_view` | 118 |
+| `session_start` | 99 |
+| `first_visit` | 96 |
+| `view_item` | 36 |
+| `user_engagement` | 34 |
+| `search` | 23 |
+| `view_item_list` | 7 |
+| `scroll` | 4 |
+| `view_search_results` | 3 |
+| `click` | 2 |
+| `whatsapp_click` | 2 |
+
+The event-name result contained no rows for `request_part_start`, `request_part_submit`, `generate_lead` or `purchase`. The returned `conversions` column was null for every event row, so this pulse does not establish conversion counts. A missing analytics event is not proof that no enquiry or order occurred; first-party lead and paid-order reconciliation remains required.
+
+This one-day pulse is kept separate from the 91-day GA4 baseline and the 7–13 December pulse. Do not combine their counts or infer a trend from different reporting windows.
