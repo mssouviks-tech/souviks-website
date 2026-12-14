@@ -12,7 +12,7 @@ This file converts the strategy into a controlled delivery backlog. It is not a 
 
 | Workstream | Work now staged in PR #291 | Still open |
 |---|---|---|
-| Measurement | 91-day strategy baseline and six-month workbook priority-page baseline documented separately. | Live GSC/URL Inspection, GA4 conversion reconciliation, current CrUX/CWV and backlink baseline. |
+| Measurement | Archived GSC baselines reconciled; live GA4 event/session snapshot and 80-resource public crawl recorded on 14 December. | Live GSC page-filtered queries/URL Inspection, GA4 canonical-property confirmation and lead/order reconciliation, CrUX/CWV and backlink baseline. |
 | Category landing pages | Five approved English title overrides are implemented through the entity generator. | Generated-output preview verification, title CTR test after deployment and broader content/first-screen review. |
 | Product snippets | Shared title truncation fix and tests staged for long product names. | Audit price, stock, image, schema, feed eligibility and top product query-to-page mapping. |
 | Part identification | Acceptance specification and exact-reference regression contract added to the draft gate. | Live behaviour/zero-result measurement and decision whether a guided finder is needed. |
@@ -47,7 +47,7 @@ These are historical baseline values, not live performance. The underlying Queri
 
 ### Baselines still required
 - Fresh page-filtered Search Console query exports and URL Inspection sample for priority URLs, indexation and Google-selected canonicals. The 13 December aggregate export refreshes property/page performance totals but does not provide page-filtered query evidence.
-- GA4 reporting baseline tied to website enquiries, WhatsApp, phone, RFQ, cart and completed orders.
+- Live GA4 organic-session and available event baseline captured on 14 December; submitted-lead/purchase key-event reporting and sales reconciliation remain open.
 - Fresh mobile CrUX and repeatable Lighthouse/Web Vitals baseline by page template.
 - Current referring-domain baseline from Search Console Links and one third-party backlink index.
 - Merchant Center diagnostics and free-listing eligibility for products that satisfy its requirements.
@@ -110,10 +110,23 @@ The connected Search Console reporting permission was not available during the i
 - [x] Re-read the archived 351 Google-selected-canonical-difference set. It contains 324 product, 16 brand, 8 vehicle, 1 category and 2 other URLs; 268 are `.html` aliases and 83 are clean extensionless URLs. The classification file records 249 existing clean-route redirects, 79 clean URLs requiring Google-selected-canonical comparison, 22 routes that were awaiting PR #268 at export time, and 1 existing Pages redirect. PR #268 merged on 24 November; its middleware normalization and representative production smoke checks passed. Those 22 are code-level remediated, while Google's current canonical selection remains unverified.
 - [ ] Run fresh URL Inspection on representative product, category, brand and vehicle pages. The archived coverage exports are historical and do not provide current indexing verdicts, fetch state, last crawl or Google-selected canonical.
 
-### GA4, backlinks and field performance
-- [ ] GA4: no usable GA4 event/session/lead export was surfaced in the SEO/GSC archive. Verify the linked GA4 property, event receipt, deduplication and lead/order reconciliation in the live property before reporting organic conversions.
+### GA4, backlinks and field performance — updated 14 December 2026
+- [x] Captured an initial live GA4 baseline through the authenticated read-only Supermetrics connector for 11 September–10 December 2026, filtered to `www.souviks.co.in`. The richer of two identically named Souviks properties returned 1,050 Organic Search sessions and 607 engaged sessions (57.81% engagement rate); it also returned product, search, cart and contact-intent event counts. Full evidence: [ga4-live-measurement-baseline-2026-12-14.md](ga4-live-measurement-baseline-2026-12-14.md).
+- [ ] Confirm which of the two identically named Souviks GA4 properties is the canonical production property and verify its Measurement ID/web stream. The richer property contains substantial localhost/Cloudflare preview traffic on other hostnames, so keep the exact production hostname filter.
+- [ ] DebugView/Realtime and first-party lead/order reconciliation remain open. The live event report did not return `request_part_start`, `request_part_submit`, `generate_lead` or `purchase`; configured lead/purchase key-event and ecommerce purchase queries returned no rows. Do not report zero business enquiries or orders from this observation.
 - [ ] Backlinks: the two archived 16 November GSC Links CSVs (`Latest links` and `More sample links`) contain headers only and zero data rows. This is an empty export, not evidence that Souviks has zero backlinks. Obtain a complete Search Console Links export plus one third-party referring-domain index before setting an authority baseline.
 - [ ] Core Web Vitals: the 12 December synthetic CDP LCP baseline is already recorded, but it is not CrUX field data. Fresh mobile and desktop field LCP/INP/CLS remains open.
+
+## Live public crawl and PR preview verification — 14 December 2026
+
+- [x] Completed a focused Firecrawl crawl of 80 resources: 74 HTML pages and the sitemap index plus five sitemap groups; all returned HTTP 200. The 74-page HTML sample had titles, descriptions and H1s, with no duplicate titles/descriptions in that sample.
+- [x] Checked production raw HTML on representative category/product pages: self-referencing canonicals and reciprocal `en`, `bn`, `hi`, `x-default` links are present. PR preview retains production canonical and language-alternate URLs. This does not prove Google's selected canonical or inspect all generated URLs.
+- [x] Verified all five staged category title outputs in the PR preview: Filters, Brakes, Bearings, Clutch Parts and Suspension & Steering. Production still serves the prior short titles while PR 291 is Draft.
+- [x] Rechecked two high-intent Tata Ace clutch product snippets. The PR preview improves the clipped title for reference 885425102829; its meta description still omits the final “Bush” qualifier. Reference 885425092829 remains in the generated-output verification set.
+- [x] Identified a metadata-label ambiguity for KFL KF3738/KF3748: the product record intentionally distinguishes catalogue and manufacturer references, but the description labels the latter simply “Part No.”. Preserve both source values and resolve the metadata label; do not overwrite product data.
+- [ ] Live GSC URL Inspection, Google-selected canonical, page-filtered query evidence and current index verdicts remain open. The public crawl is not a replacement.
+- [ ] Fresh CrUX and mobile/desktop field LCP/INP/CLS remain open; Firecrawl did not measure Core Web Vitals.
+- [x] Full crawl details: [live-site-crawl-audit-2026-12-14.md](live-site-crawl-audit-2026-12-14.md).
 
 ## Existing foundations to preserve and verify
 
@@ -136,7 +149,7 @@ The connected Search Console reporting permission was not available during the i
 - [x] Review archived index coverage classifications: 306 discovered-not-indexed URLs and 351 historical Google-selected-canonical-difference rows. Their route/language composition and staleness limitations are recorded in docs/seo/technical-seo-audit-register-2026-12-12.md.
 - [ ] Run fresh URL Inspection on representative product, category, brand and vehicle URLs; compare verdict, fetch state, last crawl, user canonical and Google-selected canonical. Historical coverage CSVs are not a current substitute.
 - [x] Add privacy-minimised `whatsapp_click` event tracking for WhatsApp CTAs; preserve distinction between click and received enquiry.
-- [ ] Record GA4 organic sessions, landing pages and conversion events in the live property; validate event receipt, deduplication and lead/order reconciliation. No usable GA4 export was found in the SEO/GSC archive.
+- [x] Record a live GA4 organic-session, landing-page and available-event snapshot for 11 September–10 December 2026 on the production hostname. [ ] Confirm the canonical property/web stream, debug `request_part_start`/`request_part_submit` and `purchase`, then reconcile to first-party leads and paid orders. See [GA4 baseline](ga4-live-measurement-baseline-2026-12-14.md).
 - [x] Establish a third-party referring-domain baseline and assess detected link quality/relevance. DataForSEO returned one nofollow referring domain; the five listed links and their target/source pages were checked on 13 December and were stale 404s. See docs/seo/technical-seo-audit-register-2026-12-12.md. The archived 16 November GSC Links CSVs contain headers only and remain a separate historical limitation.
 - [x] Capture a synthetic browser LCP baseline for homepage, listing and product templates (12 December 2026); it is recorded separately from field Core Web Vitals.
 - [ ] Complete mobile and desktop CrUX field LCP/INP/CLS data and extend page-template coverage. A phone-only origin dataset is now available for 14 November–11 December: p75 LCP 2.049 s, INP 128 ms and CLS 0; FCP 1.870 s and TTFB 1.185 s need improvement. Desktop has no CrUX data; synthetic Lighthouse/CDP results are not field CWV.
