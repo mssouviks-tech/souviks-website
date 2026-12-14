@@ -12,7 +12,7 @@ This file converts the strategy into a controlled delivery backlog. It is not a 
 
 | Workstream | Work now staged in PR #291 | Still open |
 |---|---|---|
-| Measurement | Archived GSC baselines reconciled; authenticated live page-filtered GSC query snapshot, initial GA4 baseline and 80-resource public crawl recorded on 14 December. | URL Inspection/index coverage, GA4 canonical-property confirmation and lead/order reconciliation, CrUX/CWV and a complete backlink baseline. |
+| Measurement | Archived GSC baselines reconciled; authenticated live page-filtered and device-filtered GSC query samples, initial GA4 baseline and 80-resource public crawl recorded on 14 December. | Reconcile full device metrics (most page/device rows unclassified), URL Inspection/index coverage, GA4 canonical-property confirmation and lead/order reconciliation, CrUX/CWV and a complete backlink baseline. |
 | Category landing pages | Five approved English category title overrides, query-informed Filters and Suspension & Steering hero/snippet copy, and a clearer Tata Genuine Parts title are staged through canonical generators. | Generated-output verification, preview/mobile review, fitment/claim review and post-release CTR measurement. |
 | Product snippets | Shared title truncation fix and tests staged for long product names. | Audit price, stock, image, schema, feed eligibility and top product query-to-page mapping. |
 | Part identification | Acceptance specification and exact-reference regression contract added to the draft gate. | Live behaviour/zero-result measurement and decision whether a guided finder is needed. |
@@ -299,7 +299,7 @@ The targeted crawl used 80 Firecrawl credits. Full details and limits are in `do
 A fresh fetch of the five PR preview pages showed that the category-title generator and mock-based unit tests passed, but the generated pages still served generic titles. The category records did not contain the five approval flags/titles, so the code path had nothing to apply. Added the approved title values and `apply_title_to_page` flags to the five canonical category records, and added a regression test that reads `assets/data/categories.json` rather than relying only on fixture objects. H1 changes remain disabled (`apply_h1_to_page: false`) pending separate content approval. The draft-safe preview build completed and generated HTML was verified at Cloudflare preview `https://e65b4de2.souviks-website.pages.dev` on 13 December 2026: all five pages return HTTP 200; document, Open Graph and Twitter titles match; canonicals retain their production URLs; robots remain indexable; and the existing H1s are unchanged. Production is not updated because PR #291 remains a draft.
 
 
-## Priority landing-page preview refresh — 13 December 2026
+## Priority landing-page evidence and copy refresh — 14 December 2026
 
 - [x] Updated `docs/seo/priority-landing-page-briefs.md` with the 13 December Search Console export. All seven per-page metrics are refreshed in both the summary and individual briefs; the export's 182-day daily range and capped, unpaired Query/Pages tables are documented.
 - [x] Rechecked the PR branch preview for Filters, Suspension & Steering, TVS Girling, Tata Genuine Parts, Tata Signa, Tata LPT and Tata Ace. All seven returned HTTP 200 and indexable robots metadata. Their candidate title metadata and product-group sections were present; section counts are recorded in the landing-page brief.
@@ -352,6 +352,7 @@ This is not a measure of ranking, traffic, organic leads or order uplift. No SEO
 - [x] Retrieved device-filtered query samples for every priority URL for 14 November–13 December; see the device-filtered section of `gsc-live-page-query-baseline-2026-12-14.md`.
 - [ ] Resolve the unclassified page/device totals before drawing full mobile-versus-desktop performance conclusions; run non-overlapping period comparisons before trend claims.
 - [ ] Complete Google URL Inspection and verify index status, last crawl and Google-selected canonical for representative and priority URLs.
-- [ ] Review generated first-screen copy against the exact-query evidence and product-group inventory; implement in canonical page generators only, with source-backed fitment and claim checks.
+- [x] Implement query-informed first-screen descriptions/snippets for Filters and Suspension & Steering and a non-redundant Tata Genuine Parts title in the canonical generator; retain catalogue-backed group names and leave H1s unchanged.
+- [ ] Verify the regenerated hero/meta/Open Graph/Twitter outputs in the latest preview, complete visual mobile QA and obtain fitment/content approval before considering these page changes complete.
 
 The new live GSC baseline is distinct from the historical 13 December workbook. The two reporting sources must retain their own date windows and aggregation scope.
