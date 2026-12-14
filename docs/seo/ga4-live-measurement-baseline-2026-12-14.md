@@ -104,4 +104,6 @@ The finding is recorded without reproducing any actual customer values. It is a 
 - Restrict GA4 `page_location` and `page_referrer` query strings to validated campaign/ad identifiers; discard all other parameters and UTM values resembling email/telephone data.
 - Extend the analytics privacy regression to simulate a PDP submission and assert that form values are absent from the redirect URL and GA4 payload.
 
+**CI verification (14 December):** The PR-specific `seo-draft-validation` job passed the analytics privacy, lead attribution, contact-intent, ecommerce and whitespace checks on commit `31011e357572923de52d4818cf968c924bd2a4e3`. A subsequent test-only change preserved the URL fragment in the browser-address-bar scrub assertion and updated the explicit handoff-start assertion. Those last two assertion adjustments are awaiting a fresh green run on the current PR head.
+
 **Release boundary:** The fix is staged in PR #291 and is not yet deployed. Re-run the privacy regression and inspect the PR preview before release. After an approved release, re-check GA4 Realtime/debug traffic and the production form flow. The historical report proves some earlier URLs were collected; this source change prevents future leakage and does not retroactively erase historical GA4 records.
