@@ -19,11 +19,19 @@ const referrer = "https://www.souviks.co.in/en/products?q=%2B919876543210&utm_me
 const dispatched = [];
 const documentListeners = {};
 const windowListeners = {};
+const historyCalls = [];
 const sessionValues = new Map();
 const scheduledTimeouts = [];
 const windowStub = {
   dataLayer: [],
   location: pageUrl,
+  history: {
+    state: null,
+    replaceState(state, title, url) {
+      historyCalls.push(url);
+      windowStub.location = new URL(url, pageUrl.origin);
+    }
+  },
   sessionStorage: {
     setItem(key, value) { sessionValues.set(key, String(value)); },
     getItem(key) { return sessionValues.has(key) ? sessionValues.get(key) : null; },
@@ -115,6 +123,8 @@ documentListeners.submit({
   preventDefault() { pdpPrevented = true; }
 });
 assert.equal(pdpPrevented, true, "PDP enquiry must not submit through the browser's GET behaviour");
+assert.ok(historyCalls.length > 0, "legacy sensitive query parameters must be removed from the address bar");
+assert.equal(historyCalls[0], "/en/products?brand_id=bosch&utm_source=newsletter");
 assert.ok(windowStub.redirectedTo, "PDP enquiry must route to the existing Request a Part flow");
 const handoffUrl = new URL(windowStub.redirectedTo, "https://www.souviks.co.in");
 assert.equal(handoffUrl.pathname, "/en/request-part");
