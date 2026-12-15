@@ -445,3 +445,14 @@ The catalogue contains 2,083 records; 141 have both `part_number` and `manufactu
 Source-backed checks on Fleetguard LF9028 and WABCO DDU Repair Kit confirm that the branded product number should populate Schema.org `Product.mpn`, while the OEM/vehicle reference remains an additional identifier and visible reference. PR #291 corrects the helper, generator, SEO-contract checker and structured-data validator to use `part_number` first and retains all reference arrays. Targeted regressions verify the OEM values remain visible.
 
 Do not bulk-relabel the remaining 139 divergent records. Reconcile each brand/supplier family against its official catalogue or invoice source before changing the source field or public label. The full catalogue audit remains open.
+
+
+## 15. Search Console Links export review — 15 December 2026
+
+An owner-uploaded `Latest links` CSV returned four linking-page rows across three distinct hostnames. Two rows are on `fix-price-history-and-monito.souviks-website.pages.dev` (Cloudflare Pages preview naming), crawled 25 November; the other rows are on `sunaam.io` (21 November) and `www.facebook.com` (17 November).
+
+This is a populated first-party Search Console sample, unlike the archived 16 November exports that contained headers only. It is not a complete referring-domain inventory: the CSV contains only linking page and last-crawled date, with no target URL, anchor, link attribute or link count. Do not count the preview hostname as independent editorial authority or infer dofollow/nofollow status.
+
+**Technical follow-up:** verify the preview hostname's ownership, response headers, robots and access controls. If it is a Souviks preview deployment, prevent preview copies from competing with production (for example, access restriction or environment-specific noindex) while preserving production crawlability. The CSV's last-crawled dates prove source-page crawl activity only, not indexation or link equity.
+
+Full row-by-row classification and limitations: [GSC Links review — 15 December 2026](gsc-links-review-2026-12-15.md). Complete backlink baseline remains open.
