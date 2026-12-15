@@ -35,10 +35,52 @@ TARGETS = {
         "required_title_terms": ("Clutch Master Cylinder with Hose BS6",),
         "max_title_length": 80,
     },
+    "272425000235-clutch-set-assy-dia-215-bs6": {
+        "part": "272425000235",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Clutch Set Assy. Dia 215 BS6",),
+        "max_title_length": 80,
+        "emission_variant": True,
+    },
+    "272425400235-clutch-cover-assy-dia-215-bs6": {
+        "part": "272425400235",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Clutch Cover Assy. Dia 215 BS6",),
+        "max_title_length": 80,
+        "emission_variant": True,
+    },
     "278618999994-oil-filter-element-spinon-bs4": {
         "part": "278618999994",
         "brand": "Tata Genuine Parts",
-        "required_title_terms": ("Spinon BS4",),
+        "required_title_terms": ("Oil Filter Element Spinon BS4",),
+        "max_title_length": 80,
+        "emission_variant": True,
+    },
+    "570918130102-oil-filter-element-spinon-bs4": {
+        "part": "570918130102",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Oil Filter Element Spinon BS4",),
+        "max_title_length": 80,
+        "emission_variant": True,
+    },
+    "tata-genuine-208230100108-accelerator-cable-3105-mm-bs3": {
+        "part": "208230100108",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Accelerator Cable 3105 mm BS3",),
+        "max_title_length": 80,
+        "emission_variant": True,
+    },
+    "886409000006-kit-filter-element-15l22l-bs6": {
+        "part": "886409000006",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Fuel Filter Element", "BS6"),
+        "emission_variant": True,
+    },
+    "texspin-tx-6396sc-clutch-release-bearing-for-ashok-leyland-1-75-6s-gb-380-dia-bs6": {
+        "part": "TX 6396SC",
+        "brand": "Texspin",
+        "required_title_terms": ("Clutch Release Bearing", "BS6"),
+        "emission_variant": True,
     },
     "886335000005-ace-crown-wheel-and-pinion-set-39x8": {
         "part": "886335000005",
@@ -241,35 +283,26 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     )
 
 
-    def test_bs6_clutch_hydraulic_titles_and_mpn_are_consistent_across_locales(self) -> None:
-        cases = [
-            (
-                "554629100109-concentric-slave-cylinder-assy-bs6",
-                "554629100109",
-                "Concentric Slave Cylinder Assy. BS6",
-            ),
-            (
-                "554629100110-clutch-master-cylinder-with-hose-bs6",
-                "554629100110",
-                "Clutch Master Cylinder with Hose BS6",
-            ),
-        ]
-        for slug, part, required_phrase in cases:
+    def test_emission_variant_titles_and_mpn_are_consistent_across_locales(self) -> None:
+        for slug, expected in TARGETS.items():
+            if not expected.get("emission_variant"):
+                continue
             for language in ("en", "bn", "hi"):
                 with self.subTest(slug=slug, language=language):
                     source = (ROOT / language / "products" / f"{slug}.html").read_text(encoding="utf-8")
                     parser = ProductMetadataParser()
                     parser.feed(source)
                     title = "".join(parser.title_parts).strip()
-                    self.assertIn(required_phrase.casefold(), title.casefold())
+                    self.assertLessEqual(len(title), expected.get("max_title_length", 70))
+                    for term in expected["required_title_terms"]:
+                        self.assertIn(term.casefold(), title.casefold())
                     self.assertEqual(parser.canonical, f"{BASE}/{language}/products/{slug}")
+                    self.assertIn(expected["part"], title)
+                    self.assertIn(expected["part"], parser.metadata.get("description", ""))
                     product = _structured_product(parser)
-                    self.assertEqual(product.get("mpn"), part)
-                    self.assertIn(part, parser.metadata.get("description", ""))
+                    self.assertEqual(product.get("mpn"), expected["part"])
                     for hreflang in ("en-IN", "bn-IN", "hi-IN", "x-default"):
                         self.assertIn(f'hreflang="{hreflang}"', source)
-
-
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -166,30 +166,37 @@ class ProductTitleShorteningTests(unittest.TestCase):
         for brand, part, name, required_terms in cases:
             with self.subTest(part=part):
                 title = build_product_page_title(brand, part, name)
-                self.assertLessEqual(len(title), 80 if part == "554629100109" else 70)
+                self.assertLessEqual(len(title), 80 if re.search(r"\bBS[0-9]+\s*$", name, flags=re.I) and len(title) <= 80 else 70)
                 for term in required_terms:
                     self.assertIn(term, title)
 
-    def test_complete_bs6_product_names_use_a_controlled_extended_budget(self) -> None:
+    def test_complete_terminal_emission_variant_titles_use_a_controlled_extended_budget(self) -> None:
         cases = [
-            (
-                "Tata Genuine Parts",
-                "554629100109",
-                "Concentric Slave Cylinder Assy. BS6",
-                "Tata Genuine Parts - 554629100109 Concentric Slave Cylinder Assy. BS6 | Souviks",
-            ),
-            (
-                "Tata Genuine Parts",
-                "554629100110",
-                "Clutch Master Cylinder with Hose BS6",
-                "Tata Genuine Parts - 554629100110 Clutch Master Cylinder with Hose BS6 | Souviks",
-            ),
+            ("272425000235", "Clutch Set Assy. Dia 215 BS6", "Tata Genuine Parts - 272425000235 Clutch Set Assy. Dia 215 BS6 | Souviks"),
+            ("272425400235", "Clutch Cover Assy. Dia 215 BS6", "Tata Genuine Parts - 272425400235 Clutch Cover Assy. Dia 215 BS6 | Souviks"),
+            ("554629100109", "Concentric Slave Cylinder Assy. BS6", "Tata Genuine Parts - 554629100109 Concentric Slave Cylinder Assy. BS6 | Souviks"),
+            ("554629100110", "Clutch Master Cylinder with Hose BS6", "Tata Genuine Parts - 554629100110 Clutch Master Cylinder with Hose BS6 | Souviks"),
+            ("278618999994", "Oil Filter Element Spinon BS4", "Tata Genuine Parts - 278618999994 Oil Filter Element Spinon BS4 | Souviks"),
+            ("570918130102", "Oil Filter Element Spinon BS4", "Tata Genuine Parts - 570918130102 Oil Filter Element Spinon BS4 | Souviks"),
+            ("208230100108", "Accelerator Cable 3105 mm BS3", "Tata Genuine Parts - 208230100108 Accelerator Cable 3105 mm BS3 | Souviks"),
         ]
-        for brand, part, name, expected in cases:
+        for part, name, expected in cases:
             with self.subTest(part=part):
-                title = build_product_page_title(brand, part, name)
+                title = build_product_page_title("Tata Genuine Parts", part, name)
                 self.assertEqual(title, expected)
                 self.assertLessEqual(len(title), 80)
+
+    def test_terminal_emission_variant_survives_when_complete_title_exceeds_budget(self) -> None:
+        cases = [
+            ("886409000006", "Fuel Filter Element Kit 1.5L/2.2L BS6"),
+            ("TX 6396SC", "Clutch Release Bearing for Ashok Leyland 1.75\" 6S GB 380 dia BS6"),
+        ]
+        for part, name in cases:
+            with self.subTest(part=part):
+                brand = "Texspin" if part == "TX 6396SC" else "Tata Genuine Parts"
+                title = build_product_page_title(brand, part, name)
+                self.assertLessEqual(len(title), 70)
+                self.assertIn("BS6", title)
 
     def test_shared_part_identity_uses_distinct_recorded_vehicle_qualifiers(self) -> None:
         products = [
