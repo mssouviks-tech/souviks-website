@@ -357,3 +357,35 @@ The trace contains five page groups across the production hostname: `/`, `/en/`,
 - Review the two `begin_checkout` submissions against the operator's actions and confirm consent defaults/updates independently.
 
 **Evidence boundary:** Tag Assistant captures tag/container and data-layer activity. It is not a GA4 DebugView export and does not establish that an event was fully processed in GA4 reporting. The raw file is intentionally not stored in the PR.
+
+
+## 15 December 2026 — same-day GA4 API cross-check against Tag Assistant
+
+**Source:** Authenticated Supermetrics GA4 reporting query, retrieved 15 December; uncached result.  
+**Property:** `556058033` / stream `15850488562` / Measurement ID `G-FDLYP5QB8V`  
+**Filter:** `hostName == www.souviks.co.in`  
+**Date window:** 15 December 2026 (intraday, partial day).
+
+| Event | Event count |
+|---|---:|
+| `page_view` | 76 |
+| `session_start` | 66 |
+| `first_visit` | 63 |
+| `view_item` | 34 |
+| `user_engagement` | 31 |
+| `scroll` | 6 |
+| `view_item_list` | 2 |
+| `click` | 1 |
+| `select_item` | 1 |
+| `whatsapp_click` | 1 |
+
+The same query returned 27 Organic Search sessions / 13 engaged sessions. It returned no rows for `request_part_click`, `view_cart`, `begin_checkout`, `generate_lead` or `purchase`.
+
+**Cross-check against Tag Assistant:** the browser trace captured `request_part_click` once, `view_cart` once and `begin_checkout` twice, all routed to the production measurement destination. The same-day GA4 Data API report had not yet returned those event rows. This is a reporting/ingestion discrepancy that requires DebugView confirmation; because 15 December is an incomplete intraday reporting day and GA4 reporting can be delayed, absence from this query is not conclusive proof of failed dispatch.
+
+The Tag Assistant file also contained no `generate_lead` event after the cancelled Request-a-Part form-submit event. If the site displayed a successful Request-a-Part confirmation, that lead event must be retested in DebugView immediately after an owner-approved successful test submission. Do not count the GTM `gtm.formSubmit` event as a successful lead.
+
+**Next decision rule:**
+- If DebugView receives the events but the Data API report does not, retain the browser dispatch and recheck the processed reporting API after the normal processing window.
+- If DebugView does not receive them, inspect the Google tag destination, consent state and event-dispatch path before changing event definitions.
+- For the lead, only the post-EmailJS-success `generate_lead` event qualifies; for purchase, only the server-confirmed paid flow qualifies.
