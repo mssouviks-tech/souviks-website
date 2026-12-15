@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -42,6 +43,10 @@ class CategoryPageParser(HTMLParser):
         self.h1_parts: list[str] = []
         self.in_title = False
         self.in_h1 = False
+        self.gallery_counts: dict[str, int] = {}
+        self.current_gallery_id = ""
+        self.in_gallery_count = False
+        self.gallery_count_parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = {key.casefold(): value or "" for key, value in attrs}
@@ -55,18 +60,33 @@ class CategoryPageParser(HTMLParser):
             self.in_title = True
         elif tag == "h1" and not self.h1_parts:
             self.in_h1 = True
+        elif tag == "section" and "entity-product-gallery" in attributes.get("class", "").split():
+            self.current_gallery_id = attributes.get("id", "")
+        elif tag == "span" and "entity-product-gallery__count" in attributes.get("class", "").split():
+            self.in_gallery_count = True
+            self.gallery_count_parts = []
 
     def handle_data(self, data: str) -> None:
         if self.in_title:
             self.title_parts.append(data)
         if self.in_h1:
             self.h1_parts.append(data)
+        if self.in_gallery_count:
+            self.gallery_count_parts.append(data)
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self.in_title = False
         elif tag == "h1":
             self.in_h1 = False
+        elif tag == "span" and self.in_gallery_count:
+            count_match = re.search(r"\\d+", "".join(self.gallery_count_parts))
+            if self.current_gallery_id and count_match:
+                self.gallery_counts[self.current_gallery_id] = int(count_match.group(0))
+            self.in_gallery_count = False
+            self.gallery_count_parts = []
+        elif tag == "section" and self.current_gallery_id:
+            self.current_gallery_id = ""
 
     @property
     def title(self) -> str:
@@ -91,6 +111,9 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
             (ROOT / "assets" / "data" / "categories.json").read_text(encoding="utf-8")
         )
         cls.categories = {item.get("id"): item for item in categories}
+        cls.catalogue = json.loads(
+            (ROOT / "assets" / "data" / "catalogue-index.json").read_text(encoding="utf-8")
+        )
 
     def test_approved_titles_reach_generated_document_and_social_metadata(self) -> None:
         for slug, expected in APPROVED.items():
@@ -120,6 +143,30 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                 robots = parser.metadata.get("robots", "").casefold()
                 self.assertIn("index", robots)
                 self.assertNotIn("noindex", robots)
+
+    def test_generated_subcategory_gallery_counts_match_the_active_catalogue(self) -> None:
+        for slug in APPROVED:
+            with self.subTest(category=slug):
+                expected: dict[str, int] = {}
+                for product in self.catalogue:
+                    if product.get("active") is False or product.get("category_id") != slug:
+                        continue
+                    subcategory_id = str(product.get("subcategory_id") or "").strip()
+                    if not subcategory_id:
+                        continue
+                    gallery_id = f"category-{slug}-{subcategory_id}"
+                    expected[gallery_id] = expected.get(gallery_id, 0) + 1
+
+                parser = CategoryPageParser()
+                page_path = ROOT / "en" / "categories" / f"{slug}.html"
+                parser.feed(page_path.read_text(encoding="utf-8"))
+
+                self.assertTrue(expected, f"{slug}: expected at least one active subcategory gallery")
+                self.assertEqual(
+                    parser.gallery_counts,
+                    expected,
+                    f"{slug}: rendered gallery counts must match active products in each subcategory",
+                )
 
 
 if __name__ == "__main__":
