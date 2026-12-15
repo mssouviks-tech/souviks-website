@@ -180,3 +180,34 @@ Two active catalogue records share the same brand, product reference `29068117` 
 - GSC average positions are source-reported averages; they are not exact fixed rank positions.
 - A search query appearing against a page does not establish a technical cross-reference, product equivalence or vehicle fitment.
 - No product record, URL, canonical or product fitment was merged or changed by this query audit.
+
+## 5. Finalised 28-day PDP performance and query refresh — retrieved 15 December 2026
+
+**Source:** Authenticated Google Search Console reporting connector, Web search. Exact dates: **17 November–14 December 2026**, inclusive. The query used `final_data=true`, Asia/Kolkata timezone. The page-performance result was served from the reporting cache at 10:31:53 UTC and the page-query result at 10:32:04 UTC on 15 December; treat this as the connector's cached finalised output, not a new uncached read.
+
+| Product PDP | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| Tata Genuine 885425102829 clutch cover/disc set | 21 | 595 | 3.53% | 12.32 |
+| Tata Genuine 885425092829 clutch set 190 Dia | 17 | 112 | 15.18% | 6.33 |
+| TVS Girling 29068161 clutch master cylinder | 7 | 381 | 1.84% | 13.06 |
+| Tata Genuine 886399000003 DEF 20L bucket | 6 | 335 | 1.79% | 6.48 |
+| Fenner 4PK-986SPV V-belt | 3 | 415 | 0.72% | 9.23 |
+| Tata Genuine 886720000003 water pump assembly | 1 | 361 | 0.28% | 8.21 |
+| Tata Genuine 886335000005 crown wheel & pinion | 0 | 1 | 0% | 16.00 |
+
+### Specific query evidence
+
+- **DEF 20L bucket — 886399000003:** `tata genuine def 20 l (bucket)` returned 1 click / 55 impressions / 1.82% CTR / average position 4.69; exact part reference `886399000003` returned 38 impressions / position 8.76; `tata def bucket` returned 3 impressions / position 10. The title-only projection `DEF 20L Bucket` therefore reflects observed wording. `AdBlue` appears only as a one-impression query and is not added to the title or product name without a source-backed synonym/label approval.
+- **Water pump — 886720000003:** `tata ace water pump` returned 11 impressions / position 9.27; `tata ace water pump price` 7 / 12.43; `water pump tata ace` 9 / 8.89; `tata magic water pump price` 3 / 10.00. The title-only projection `Water Pump ACE/Magic` is restricted to verified catalogue applications; full name and Product JSON-LD remain unchanged.
+- **Fenner 4PK-986SPV:** `4pk 986 belt` returned 17 impressions / position 9.06 and `4pk 986 belt price` 13 / 7.69. Additional searches use 'fan belt' wording, but the source catalogue identifies this as a V-belt. Preserve the product's V-belt terminology; do not rename it to fan belt based on query language alone.
+- **TVS Girling 29068161:** `tvs girling clutch master cylinder` returned 2 clicks / 30 impressions / 6.67% CTR / position 19.13; `tvs girling master cylinder price` returned 15 impressions / position 20.87; `tvs girling master cylinder catalogue pdf free download` returned 4 / 28. Keep the exact product identity; do not create or imply a downloadable catalogue unless an approved file exists.
+
+### Title projection and identity guardrails
+
+Two title-only projections are staged in PR #291 based on this evidence:
+- Catalogue SKU `SVKS000981`, part reference `886399000003`: `DEF 20L Bucket`.
+- Catalogue SKU `SVKS000188`, part reference `886720000003`: `Water Pump ACE/Magic`.
+
+The helper is used only when generating the HTML document title. It does not mutate the catalogue product name, PDP H1, description, fitment, part number, MPN, visible reference or Product JSON-LD `name`. Regression tests assert the compact title terms and the unchanged original Product schema names. The generator and rendered-output checks still need to pass and the generated preview HTML needs a fresh crawl before these staged changes can be called verified.
+
+**Limitations:** Search Console queries are sampled/capped and the cache time is part of this evidence. Query wording does not establish part equivalence, fitment or manufacturer claims. A page-level query result is not Google URL Inspection, index verdict or Google-selected canonical.
