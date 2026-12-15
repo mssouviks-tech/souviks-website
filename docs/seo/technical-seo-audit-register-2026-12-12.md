@@ -484,3 +484,10 @@ Do not treat Delhivery credentials as the proven cause of the two 503s; checkout
 3. Analytics: `generate_lead` is counted only after EmailJS acceptance; `purchase` only after server-confirmed paid status. No form-interaction or checkout-attempt event is reclassified as a completed conversion.
 
 No production deployment, live payment activation or paid transaction was performed in this review.
+
+
+### RFP root-cause refinement — EmailJS v4 initializer
+
+A direct source check confirms `en/request-part.html` loads `https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js`, while the previous Request-a-Part bundle used the obsolete string argument to `emailjs.init()`. EmailJS v4 requires an options object and a `publicKey` property. <https://www.emailjs.com/docs/sdk/init/> <https://github.com/emailjs-com/emailjs-sdk/releases>
+
+The old initializer was executed before listener registration and outside the submit try/catch. A thrown initialization error could therefore leave the form unbound, consistent with the owner's report that clicking submit did nothing. PR #291 now uses the documented v4 signature, initializes only after checking the SDK object inside the submit try/catch, and registers the listener first. The RFP regression contract checks this behavior. Actual production success still requires a deployed test confirming EmailJS acceptance and the post-success lead event.
