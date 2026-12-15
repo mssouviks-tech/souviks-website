@@ -128,3 +128,91 @@ These CI observations are attached to PR revision `8f7a9e6da2a2811ceeba32d6122e5
 - The branch preview is reachable (HTTP 200) but still serves the old homepage hreflang values; corrected generated output is not yet present in the preview.
 - No public Knowledge Centre article, Identification Centre route, Merchant Center feed change, paid link placement or external outreach is being reported as completed.
 - No ranking, organic lead or revenue uplift is attributed to draft-only work.
+
+
+## 8. Afternoon P0 measurement refresh — 15 December 2026
+
+**Source:** Authenticated Google Search Console and Google Analytics 4 reporting connectors, queried on 15 December. GSC latest available date is 14 December. These are reporting API results, not URL Inspection or DebugView evidence.
+
+### Search Console — current and previous non-overlapping 30-day windows
+
+| Metric | Previous: 16 Oct–14 Nov | Current: 15 Nov–14 Dec | Change |
+|---|---:|---:|---:|
+| Clicks | 324 | 708 | +118.5% |
+| Impressions | 12,444 | 34,840 | +180.0% |
+| CTR | 2.60% | 2.03% | -0.57 percentage points |
+| Average position | 11.14 | 10.21 | Improved by 0.93 positions |
+
+**Interpretation:** Search visibility and clicks increased substantially, but CTR fell. Average position improved modestly at site level. This is not evidence that the draft PR caused the change: PR #291 remains unmerged and these are property-level totals. More impressions are not automatically better traffic quality; the priority-page and enquiry funnel work remains necessary.
+
+### Device totals — reconciled at property level
+
+| Device | Previous clicks / impressions | Previous CTR / position | Current clicks / impressions | Current CTR / position |
+|---|---:|---:|---:|---:|
+| Mobile | 272 / 9,284 | 2.93% / 8.01 | 578 / 26,272 | 2.20% / 9.43 |
+| Desktop | 52 / 3,126 | 1.66% / 20.42 | 130 / 8,498 | 1.53% / 12.58 |
+| Tablet | 0 / 34 | 0.00% / 13.56 | 0 / 70 | 0.00% / 15.31 |
+
+The device rows reconcile exactly to property totals in both periods: current 708 clicks / 34,840 impressions and previous 324 / 12,444. This closes the **site-wide** device-total reconciliation for these windows. It does not resolve the separate page-by-device matrix where the reporting connector has returned unclassified rows; do not claim page-specific mobile/desktop CTR from those rows.
+
+### Seven priority landing pages — sequential 30-day comparison
+
+| Page | Previous clicks / impressions | Current clicks / impressions | Current CTR | Current avg. position |
+|---|---:|---:|---:|---:|
+| Filters | 1 / 353 | 4 / 982 | 0.41% | 10.60 |
+| Tata Genuine Parts | 7 / 581 | 6 / 474 | 1.27% | 18.46 |
+| TVS Girling | 3 / 257 | 7 / 664 | 1.05% | 8.30 |
+| Tata Signa | 0 / 79 | 8 / 659 | 1.21% | 11.85 |
+| Tata LPT | 1 / 95 | 4 / 395 | 1.01% | 11.29 |
+| Tata Ace | 0 / 78 | 6 / 490 | 1.22% | 21.57 |
+| Suspension & Steering | 0 / 56 | 1 / 532 | 0.19% | 19.76 |
+
+The strongest click gains in this comparison are Tata Signa, Tata Ace, TVS Girling and Filters. Filters and Suspension & Steering still have very low CTR; Tata Ace and Tata Genuine Parts remain well below page-one average positions. TVS Girling and Tata LPT gained impressions/clicks but their average position moved slightly down. These observations support continued page-specific first-screen and snippet work rather than a generic sitewide rewrite. The windows are 16 October–14 November and 15 November–14 December; do not compare them with the earlier overlapping 14 November–13 December report as though they were sequential.
+
+### GA4 — production event coverage check
+
+The production GA4 property was previously identified as property `556058033`, stream `15850488562`, Measurement ID `G-FDLYP5QB8V`. A second connected property, `545011344`, is also named “Souviks”; do not combine the two properties.
+
+For the latest 30 days, filtered to exact production hostname `www.souviks.co.in`:
+
+| Event | Property 556058033 count |
+|---|---:|
+| page_view | 5,195 |
+| view_item | 947 |
+| search | 350 |
+| view_item_list | 175 |
+| form_start | 34 |
+| add_to_cart | 31 |
+| request_part_click | 12 |
+| whatsapp_click | 10 |
+| form_submit | 8 |
+| phone_click | 2 |
+| email_click | 1 |
+| purchase | No row returned |
+| transactions | 0 |
+
+The second property `545011344` returned only `page_view`, `session_start`, `first_visit` and `user_engagement` for the same hostname in the same reporting window. In the richer production property, the queried `isConversionEvent` field was `(not set)`, the conversion metric was null, and the custom key-event count fields for `qualify_lead`, `purchase` and `close_convert_lead` returned null. This does **not** prove zero real enquiries or orders. The events shown are interaction signals, not confirmed leads; `form_submit` is not evidence of successful server-side delivery. A `purchase` event and transaction ID were not observed.
+
+**Next GA4 action:** run controlled production tests in GA4 DebugView/Realtime for a successfully delivered Request-a-Part form and a payment-confirmed order; verify one event per successful outcome; then reconcile event IDs against first-party enquiry and paid-order records. Do not mark this item complete based on click counts.
+
+### Referring-domain and indexation blockers
+
+- A fresh Ahrefs `site_explorer_backlinks_stats` request on 15 December returned `Insufficient plan`. No new referring-domain or live-backlink count was obtained. The previously recorded one-domain DataForSEO result (nofollow links to stale 404 targets) is not a sufficient current authority baseline. Do not interpret unavailable API data as zero backlinks.
+- The authenticated Search Console reporting connector still does not expose Google's `urlInspection.index.inspect` method. Current index verdict, last crawl and Google-selected canonical remain unverified. The 15-page live HTML crawl is only a public-source check and cannot substitute for URL Inspection.
+- The 15 December PageSpeed run is lab/synthetic evidence. Site-level desktop field CWV remains unavailable; the existing phone-only CrUX sample does not close mobile/desktop field coverage.
+
+### Current PR head and CI gate recheck
+
+At the time of this refresh, PR #291 head was `41965cf0d10930fdb3f3e19729af8b28f305cfe0`, open and Draft. GitHub reported 379 commits, 6,653 changed files, approximately 74,016 additions and 59,357 deletions. The changed-filename listing returned 3,000 paths, so it was not a complete file-by-file review. The breadth of this diff is a release-risk item: inspect the full generated and source diff before any merge; do not assume the entire change set is SEO-only.
+
+The seven workflow runs queried on this head (Secret Scan, Refactor Static JavaScript, A45–A50 Business and Accessibility Contract, Final Regression Matrix, PR Preview Performance, SEO Draft Category Preview Build and Catalogue PR Release Gate) all returned `completed` with conclusion `action_required`; the jobs endpoint returned no job rows and the combined commit status returned no statuses. This is **not** a test pass or test failure. It indicates that the current-head checks have not provided an executed result and require the GitHub approval/action path to be resolved. Older successful workflow results recorded above belong to earlier commit SHAs and must not be reused as current-head validation.
+
+## 9. Updated next-action order
+
+1. **P0 — GA4 outcome validation:** resolve the production event discrepancy with controlled DebugView/Realtime form and payment tests, then reconcile to first-party leads/orders. This is the next testable measurement action; do not change production tracking settings or call click events confirmed leads.
+2. **P0 — URL Inspection:** obtain an authenticated route to Google's URL Inspection API with `webmasters.readonly` scope; inspect representative homepage, category, brand, vehicle and product URLs and record Google verdict/canonical/last crawl.
+3. **P0 — backlinks:** obtain a complete GSC Links export with rows or a referring-domain API/account entitlement that actually returns data; then qualify the domains and links.
+4. **P1 — priority pages:** continue the page-specific review of the five commercial pages and two strategy priority pages. Focus first on Filters and Suspension & Steering CTR, while maintaining TVS Girling and Tata Signa relevance.
+5. **Release integrity:** resolve current-head GitHub `action_required` approvals and review the complete PR diff before treating any staged code as validated.
+
+The programme's previously recorded 24/57 (42.1%) checklist ratio remains a **14 December checklist snapshot**, not a recalculated 15 December completion percentage. This refresh improves the evidence baseline but does not by itself complete a new strategy workstream or demonstrate organic lead/revenue uplift.
