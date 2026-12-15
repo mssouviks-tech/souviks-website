@@ -205,3 +205,41 @@ The connector's page + device reports also returned an unclassified `(unknown),(
 - Bengali and Hindi page rows remain sparse. A missing URL row in this report means no row was returned under this query, not proof of non-indexation.
 
 **Limitations:** last_28_days is the connector's relative date range at retrieval time; preserve the 15 December retrieval timestamp when comparing a later pulse. Do not average the returned average-position values across pages. Do not interpret these page metrics as URL Inspection, index status or Google-selected canonical. This report shows pre-release production performance; PR #291 remains Draft and the regenerated metadata is not in production.
+## 7. Finalised 28-day priority-page performance and query refresh — retrieved 15 December 2026
+
+**Source:** Authenticated Google Search Console reporting connector (`GW`), Web search. Exact dates: **17 November–14 December 2026**, inclusive. The query used `final_data=true`, Asia/Kolkata timezone, and `cache_used=false`. This is Search Console performance data, not URL Inspection.
+
+| English priority URL | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| `/en/vehicles/tata-signa` | 8 | 610 | 1.31% | 11.75 |
+| `/en/brands/tvs-girling` | 7 | 619 | 1.13% | 8.34 |
+| `/en/brands/tata-genuine-parts` | 6 | 444 | 1.35% | 16.72 |
+| `/en/vehicles/tata-ace` | 5 | 462 | 1.08% | 20.31 |
+| `/en/categories/filters` | 4 | 944 | 0.42% | 10.63 |
+| `/en/vehicles/tata-lpt` | 4 | 366 | 1.09% | 11.51 |
+| `/en/categories/suspension-steering` | 1 | 513 | 0.19% | 19.80 |
+
+The seven English URLs together recorded 35 clicks and 3,958 impressions (calculated aggregate CTR 0.88%). This is a sum of these seven distinct URLs only, not a sitewide KPI. The finalised query reproduces the previously retrieved 15 December relative-window values; it now provides a fixed comparison window for future reporting.
+
+### Query evidence worth acting on
+
+| Priority URL | Selected query evidence | Interpretation / guardrail |
+|---|---|---|
+| Filters | “truck filters india aftermarket” — 41 impressions, avg. position 16.54; “filter gasket kit” — 22 impressions, avg. position 36.05. | Existing query-informed title and first-screen filter-range copy are directionally relevant. Keep category breadth tied to actual filter subcategories and brands. |
+| Suspension & Steering | “steering yoke & teeth manufacturer” — 18 impressions, avg. position 41.39; “steering yoke & teeth supplier” — 16, avg. position 32.31; “drag link manufacturer in india” — 11, avg. position 42.82. | Treat these as intent signals, not permission to claim standalone steering-yoke manufacture. The catalogue's yoke items are half-yokes/cross holders within Cross Joint. Keep the existing accurate category copy and improve discoverability to the verified component groups. |
+| TVS Girling | “tvs girling” — 35 impressions, avg. position 7.14; “tvs girling catalogue” — 3, avg. position 16.00; “tvs girling parts catalogue” — 2, avg. position 17.50. | Brand relevance is established. Focus on navigation to verified product groups and exact product pages rather than another broad title rewrite. |
+| Tata Genuine Parts | “tata genuine parts” — 7 impressions, avg. position 45.14; product references include 885425092829 (12 impressions on the brand page) and 554629100109 (7). | Brand page needs useful category/product discovery. Exact reference queries should resolve to PDPs; they do not justify changing product fitment or reference fields. |
+| Tata Signa | “tata signa parts” — 15 impressions, avg. position 12.53; “tata signa spare parts price list” — 12, avg. position 11.50; “tata signa parts catalogue pdf” — 4, avg. position 9.25. | Keep the page model-specific. Make the real product groups and catalogue navigation prominent; do not create a downloadable PDF claim unless an approved PDF actually exists. |
+| Tata Ace | “tata ace accessories online” — 23 impressions, avg. position 43.22; “tata ace spare parts list” — 17, avg. position 43.47; “tata super ace accessories” — 24, avg. position 51.08. | Distinguish Tata Ace from Super Ace and only surface the accessory/product groups supported by each product's fitment records. Do not broaden generic Ace fitment. |
+| Tata LPT | “tata 1512 spare parts price list” — 1 impression; “tata 2518 spare parts list” — 2 impressions. | The available query sample is sparse. Keep the LPT page's series/variant caution and do not create separate LPT submodel claims from these isolated rows. |
+
+The uncached page+query export returned 178 rows across the seven URLs. It contains many one-impression part-reference rows and anonymised/unknown data is not treated as a keyword. Average positions are query/page averages, not fixed ranks.
+
+### Follow-up priority
+
+1. Retain the staged Filters and Suspension & Steering first-screen copy and validate its rendered output; do not add unsupported component/manufacturer claims.
+2. On Tata Signa and Tata Ace, improve direct category and product-group discovery using existing catalogue-backed links. Keep all variant-level fitment constraints.
+3. Preserve TVS Girling's current descriptive title; improve navigation and product-group paths instead of rewriting a page already averaging position 8.34.
+4. Compare the same exact 17 November–14 December window after the consolidated release, allowing time for recrawl. Do not claim a CTR uplift while the changes remain preview-only.
+
+**Limitations:** GSC query tables are capped/filtered reports and do not expose all search terms. A query shown for a page does not establish part equivalence, technical fitment, official PDF availability, manufacturer status or stock. This report contains no index verdict, last-crawl timestamp or Google-selected canonical.
