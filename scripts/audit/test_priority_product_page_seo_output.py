@@ -26,7 +26,14 @@ TARGETS = {
     "554629100109-concentric-slave-cylinder-assy-bs6": {
         "part": "554629100109",
         "brand": "Tata Genuine Parts",
-        "required_title_terms": ("Concentric Slave Cylinder",),
+        "required_title_terms": ("Concentric Slave Cylinder Assy. BS6",),
+        "max_title_length": 80,
+    },
+    "554629100110-clutch-master-cylinder-with-hose-bs6": {
+        "part": "554629100110",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Clutch Master Cylinder with Hose BS6",),
+        "max_title_length": 80,
     },
     "278618999994-oil-filter-element-spinon-bs4": {
         "part": "278618999994",
@@ -177,7 +184,7 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 title = "".join(parser.title_parts).strip()
                 description = parser.metadata.get("description", "").strip()
                 self.assertTrue(title, "Missing document title")
-                self.assertLessEqual(len(title), 70, title)
+                self.assertLessEqual(len(title), expected.get("max_title_length", 70), title)
                 self.assertGreaterEqual(len(description), 70, description)
                 self.assertLessEqual(len(description), 158, description)
                 self.assertIn(expected["part"], description)
@@ -232,6 +239,36 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                         offers,
                         "Do not infer stock availability when the catalogue has no verified stock state.",
                     )
+
+
+    def test_bs6_clutch_hydraulic_titles_and_mpn_are_consistent_across_locales(self) -> None:
+        cases = [
+            (
+                "554629100109-concentric-slave-cylinder-assy-bs6",
+                "554629100109",
+                "Concentric Slave Cylinder Assy. BS6",
+            ),
+            (
+                "554629100110-clutch-master-cylinder-with-hose-bs6",
+                "554629100110",
+                "Clutch Master Cylinder with Hose BS6",
+            ),
+        ]
+        for slug, part, required_phrase in cases:
+            for language in ("en", "bn", "hi"):
+                with self.subTest(slug=slug, language=language):
+                    source = (ROOT / language / "products" / f"{slug}.html").read_text(encoding="utf-8")
+                    parser = ProductMetadataParser()
+                    parser.feed(source)
+                    title = "".join(parser.title_parts).strip()
+                    self.assertIn(required_phrase.casefold(), title.casefold())
+                    self.assertEqual(parser.canonical, f"{BASE}/{language}/products/{slug}")
+                    product = _structured_product(parser)
+                    self.assertEqual(product.get("mpn"), part)
+                    self.assertIn(part, parser.metadata.get("description", ""))
+                    for hreflang in ("en-IN", "bn-IN", "hi-IN", "x-default"):
+                        self.assertIn(f'hreflang="{hreflang}"', source)
+
 
 
 if __name__ == "__main__":

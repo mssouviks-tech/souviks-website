@@ -49,6 +49,10 @@ on:
       - "en/products/885425092829-set-of-3-cp-pr-crb-190-dia.html"
       - "en/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html"
       - "en/products/554629100109-concentric-slave-cylinder-assy-bs6.html"
+      - "en/products/554629100110-clutch-master-cylinder-with-hose-bs6.html"
+      - "bn/products/554629100110-clutch-master-cylinder-with-hose-bs6.html"
+      - "hi/products/554629100110-clutch-master-cylinder-with-hose-bs6.html"
+
       - "en/products/278618999994-oil-filter-element-spinon-bs4.html"
       - "en/products/886335000005-ace-crown-wheel-and-pinion-set-39x8.html"
       - "en/products/886720000003-assy-water-pump-tata-acemagic.html"
@@ -166,6 +170,10 @@ jobs:
             hi/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html \
             en/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html \
             en/products/554629100109-concentric-slave-cylinder-assy-bs6.html \
+            en/products/554629100110-clutch-master-cylinder-with-hose-bs6.html \
+            bn/products/554629100110-clutch-master-cylinder-with-hose-bs6.html \
+            hi/products/554629100110-clutch-master-cylinder-with-hose-bs6.html \
+
             en/products/278618999994-oil-filter-element-spinon-bs4.html \
             en/products/lf0902800-lf9028.html \
             en/products/19606200-filter-assy-kit.html \

@@ -169,6 +169,15 @@ def build_product_page_title(
     lead_parts = [value for value in (brand, part if has_part_identity else "") if value]
     lead = " - ".join(lead_parts)
 
+    # Preserve complete BS6 product identities when the branded title still fits
+    # within 80 characters. Other titles retain the normal 70-character budget.
+    if max_length == 70 and re.search(r"\bBS[0-9]+\s*$", name, flags=re.I):
+        full_joiner = " " if has_part_identity and brand and name else (" - " if name else "")
+        full_vehicle = f" for {vehicle}" if vehicle else ""
+        full_candidate = f"{lead}{full_joiner}{name}{full_vehicle}{suffix}"
+        if len(full_candidate) <= 80:
+            max_length = 80
+
     if vehicle and lead:
         joiner = " " if has_part_identity and brand and name else (" - " if name else "")
         vehicle_suffix = f" for {vehicle}"

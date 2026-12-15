@@ -166,9 +166,30 @@ class ProductTitleShorteningTests(unittest.TestCase):
         for brand, part, name, required_terms in cases:
             with self.subTest(part=part):
                 title = build_product_page_title(brand, part, name)
-                self.assertLessEqual(len(title), 70)
+                self.assertLessEqual(len(title), 80 if part == "554629100109" else 70)
                 for term in required_terms:
                     self.assertIn(term, title)
+
+    def test_complete_bs6_product_names_use_a_controlled_extended_budget(self) -> None:
+        cases = [
+            (
+                "Tata Genuine Parts",
+                "554629100109",
+                "Concentric Slave Cylinder Assy. BS6",
+                "Tata Genuine Parts - 554629100109 Concentric Slave Cylinder Assy. BS6 | Souviks",
+            ),
+            (
+                "Tata Genuine Parts",
+                "554629100110",
+                "Clutch Master Cylinder with Hose BS6",
+                "Tata Genuine Parts - 554629100110 Clutch Master Cylinder with Hose BS6 | Souviks",
+            ),
+        ]
+        for brand, part, name, expected in cases:
+            with self.subTest(part=part):
+                title = build_product_page_title(brand, part, name)
+                self.assertEqual(title, expected)
+                self.assertLessEqual(len(title), 80)
 
     def test_shared_part_identity_uses_distinct_recorded_vehicle_qualifiers(self) -> None:
         products = [
