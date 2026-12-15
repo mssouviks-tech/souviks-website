@@ -13,6 +13,7 @@
 - [Production performance baseline](production-performance-baseline-2026-12-12.md) — current synthetic browser LCP and expanded monitor scope.
 - [Production metadata baseline](production-metadata-baseline-2026-12-15.md) — live production tag audit for seven priority landing pages and seven PDPs; separates production state from PR preview.
 - [Live verification and next step — 15 December](live-verification-and-next-step-2026-12-15.md) — fresh mobile/desktop PageSpeed results, homepage canonical/hreflang checks, PR workflow correction and remaining P0 evidence gaps.
+- [GSC URL Inspection access gap and live technical crawl — 15 December](gsc-url-inspection-access-and-live-crawl-2026-12-15.md) — 15 live page URLs across five templates and three locales, robots/sitemap checks, structured-data presence, and the exact missing authenticated Google URL Inspection API capability.
 - [Merchant Center readiness](merchant-center-readiness.md) — product rich-result and free-listing conditions; live account/feed checks remain open.
 - [Competitor response register](competitor-response-register.md) — PartsDeal, Trendy Automobile Components and CV Spares feature comparison and response actions.
 
