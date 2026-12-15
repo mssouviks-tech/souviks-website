@@ -264,3 +264,39 @@ Two owner-provided exports were reviewed:
 An uncached production-host GA4 API query for 15 December returned 76 `page_view` events, 66 `session_start`, 34 `view_item`, 31 `user_engagement` and one `whatsapp_click`. It did not yet return the three app-level events seen in Tag Assistant (`request_part_click`, `view_cart`, `begin_checkout`), nor `generate_lead` or `purchase`.
 
 Because this is an intraday query, treat it as a processing/ingestion discrepancy, not a final event failure. DebugView is the next decisive test: confirm whether the events appear there at the time they are fired. Full figures and the decision rule are in the GA4 baseline document.
+
+
+## 12. Owner-confirmed conversion test failures and production checkout drift — 15 December 2026
+
+The owner confirmed that neither the Request-a-Part form nor the checkout attempt produced a success confirmation or a usable next step. Treat both conversion journeys as **failed in production**, not as pending successful tests.
+
+### Checkout — observed server response
+
+Supabase production logs show two POST requests to `cashfree-create-order` during the browser test:
+
+| Local time (IST) | Supabase response |
+|---|---:|
+| 15 Dec 2026, 20:15:49 | HTTP 503 |
+| 15 Dec 2026, 20:20:05 | HTTP 503 |
+
+The corresponding CORS preflights returned HTTP 200. Tag Assistant also recorded two `begin_checkout` events, but no `add_shipping_info`, `generate_lead` or `purchase`. The front-end only opens Cashfree after a successful create-order response, so the user did not reach the Cashfree payment hand-off. Do not count either attempt as an order or payment conversion.
+
+The Edge Function request logs do not retain the application error code/body for these responses. The exact immediate 503 trigger is therefore unresolved; do not attribute it conclusively to Cashfree credentials, a checkout flag, Delhivery credentials or a product-weight record.
+
+### Confirmed deployment drift
+
+A direct source comparison found that the active Supabase `cashfree-create-order` deployment is version 29 and still contains the legacy home-delivery path that calculates Delhivery freight during order creation. The current repository version on `main` and this PR instead sets product-only shipping to zero and records that delivery freight is quoted separately after packing. The active Supabase function list also does not contain the repository-documented `freight-quote` function.
+
+This is a confirmed repository-to-production deployment mismatch. The legacy freight path is a plausible cause of a delivery checkout 503, but the missing application error code means it is not proven to be the specific cause of these two requests. Do not enable live checkout or deploy only one half of the revised order/freight workflow. Reconcile and deploy the matching migrations and Edge Functions together, then verify the runtime configuration with a controlled sandbox test.
+
+### Request-a-Part — client-side hardening
+
+The Request-a-Part bundle previously called `emailjs.init()` before registering its submit listener and outside the submit error handler. If the EmailJS CDN global was unavailable, initialization could throw before the page registered a working listener. The PR now resolves and initializes EmailJS inside the submit try/catch, after the listener is registered, so an unavailable client becomes a visible form error rather than a silent page-level failure.
+
+This is a defensive code fix, not proof that EmailJS was the exact production failure: the browser trace does not contain the CDN network result or JavaScript exception. The fix is on the Draft PR branch only and is not yet in production.
+
+### Next release gate
+
+1. Run the RFP regression and current-head CI; after merge/deployment, make one owner-controlled submission and verify an actual EmailJS success response plus the post-success lead event.
+2. Deploy the repository-matching `cashfree-create-order`, `freight-quote` and required migrations/configuration as one release. Keep the live-payment gate closed until production credentials, webhook and tax/freight approvals are verified.
+3. Perform one controlled sandbox checkout and confirm the product payment session, order state and later freight-quote workflow end to end. Do not repeat customer checkout attempts against the current 503 deployment.
