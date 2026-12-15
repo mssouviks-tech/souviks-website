@@ -397,3 +397,17 @@ Full page-by-page values and evidence boundaries: [production metadata baseline 
 - [ ] Debug the live form and checkout journeys and reconcile successful submissions and verified paid orders to first-party records. Keep PR #291 Draft until the privacy fix has passed candidate validation and the final release gates.
 
 Detailed single-day counts: [GA4 live measurement baseline](ga4-live-measurement-baseline-2026-12-14.md).
+
+## Expanded production PDP metadata audit and preview-output fix — 15 December 2026
+
+- [x] Extended the production tag audit beyond the initial seven-PDP sample: 886335000005, 554629100110, 886720000003, SVKS000001 / Fleetguard LF19662, and both separate TVS Girling 29068117 listings.
+- [x] Recorded additional production title truncations and three incorrect secondary-reference labels in meta descriptions. The catalogue master confirms LF19662 and 29068117 as primary branded part numbers; 278609113002 and 278229100111 remain separate manufacturer references.
+- [x] Preserved the two 29068117 catalogue records as separate SKUs/applications. Do not merge or change fitment based on their shared reference number; supplier reconciliation remains open.
+- [x] Traced the missed PDP output to the SEO preview workflow's fixed `git add` allowlist: the generator could update all pages in its temporary runner, but the three pages were not committed to the PR branch.
+- [x] Expanded `.github/workflows/seo-draft-category-preview.yml` staging to include SVKS000001 and both 29068117 PDPs.
+- [x] Added these three PDPs to `test_priority_product_page_seo_output.py` and corrected the double-escaped forbidden-reference regex. The check must reject a secondary manufacturer reference labelled as the primary “Part No.”
+- [ ] Obtain GitHub Actions approval/maintainer action for the current PR head; its runs are presently `action_required` with no jobs executed. This is a workflow gate, not a code-pass or code-failure result.
+- [ ] Re-run the generator/test workflow on the updated head. Confirm the three regenerated HTML pages and their Product JSON-LD MPNs before considering this defect closed.
+- [ ] Inspect the full new candidate diff and run the appropriate release gates. Keep PR #291 Draft; no production release has been made.
+
+Evidence and detailed tag values: [production metadata baseline — 15 December 2026](production-metadata-baseline-2026-12-15.md).
