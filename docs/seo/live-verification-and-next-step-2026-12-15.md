@@ -3,7 +3,8 @@
 **Programme:** Souviks SEO Growth Programme 2027  
 **Working PR:** #291 — Draft; no merge or production release  
 **Branch:** `seo/priority-category-titles-2026-12-12`  
-**Latest inspected commit:** `8d57ad8bef9bb280b041d58c64ed77ce9f840a0e`
+**Hreflang workflow-fix commit:** `8d57ad8bef9bb280b041d58c64ed77ce9f840a0e`  
+**README index commit at last status check:** `28727e5f3d7d50e781bf7c94b43107dffc7f51b0`
 
 ## 1. Current programme completion
 
@@ -89,7 +90,7 @@ The following changes were committed to the existing PR #291 branch:
 - Test coverage: `017615157e680cd2596b3ef52bb32ee28cd914e9`
 - Workflow allowlist: `8d57ad8bef9bb280b041d58c64ed77ce9f840a0e`
 
-**Verification boundary:** GitHub Actions has not yet supplied a fresh executed test result for this head. The new Cloudflare preview returned HTTP 404 at the time it was checked, so the updated homepage output is not yet verified in preview. Do not mark this correction as passed or production-ready.
+**Verification boundary:** GitHub Actions has not supplied a fresh executed test result for the current PR head. A subsequent check of the branch preview alias returned HTTP 200, but its homepage still served the old `en`, `bn`, `hi` hreflang values. The four homepage outputs therefore have not yet been regenerated and committed by the corrected workflow. Do not mark this correction as passed or production-ready.
 
 ## 5. Remaining P0 evidence baseline
 
@@ -111,7 +112,7 @@ The following changes were committed to the existing PR #291 branch:
 ## 6. Release state
 
 - PR #291 remains **Draft** and unmerged by design.
-- The latest homepage hreflang workflow/test correction is committed but not yet executed successfully in CI.
-- No new candidate homepage preview was available at the time of this report.
+- The latest homepage hreflang workflow/test correction is committed but has no fresh executed GitHub Actions result.
+- The branch preview is reachable (HTTP 200) but still serves the old homepage hreflang values; corrected generated output is not yet present in the preview.
 - No public Knowledge Centre article, Identification Centre route, Merchant Center feed change, paid link placement or external outreach is being reported as completed.
 - No ranking, organic lead or revenue uplift is attributed to draft-only work.
