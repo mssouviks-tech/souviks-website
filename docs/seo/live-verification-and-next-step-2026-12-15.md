@@ -1,9 +1,9 @@
 # Live SEO Verification and Next Actions — 15 December 2026
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Working PR:** #291 — Draft; no merge or production release  
-**Branch:** `seo/priority-category-titles-2026-12-12`  
-**Hreflang workflow-fix commit:** `8d57ad8bef9bb280b041d58c64ed77ce9f840a0e`  
+**Programme:** Souviks SEO Growth Programme 2027
+**Working PR:** #291 — Draft; no merge or production release
+**Branch:** `seo/priority-category-titles-2026-12-12`
+**Hreflang workflow-fix commit:** `8d57ad8bef9bb280b041d58c64ed77ce9f840a0e`
 **README index commit at last status check:** `28727e5f3d7d50e781bf7c94b43107dffc7f51b0`
 
 ## 1. Current programme completion
@@ -22,8 +22,8 @@ This is a checklist-completion ratio, not an SEO outcome metric. It does not mea
 
 ## 2. Fresh PageSpeed run — production URLs
 
-**Checked:** 15 December 2026, approximately 06:47 UTC  
-**Source:** PageSpeed Insights via the connected marketing-data utility  
+**Checked:** 15 December 2026, approximately 06:47 UTC
+**Source:** PageSpeed Insights via the connected marketing-data utility
 **Scope:** Eight high-priority English production URLs; mobile and desktop strategies tested separately.
 
 ### Mobile results
