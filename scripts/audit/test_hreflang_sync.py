@@ -197,6 +197,48 @@ class HreflangSynchronizationTests(unittest.TestCase):
             with self.subTest(trigger_pathspec=pathspec):
                 self.assertIn(f'"{pathspec}"', trigger_paths)
 
+
+        localized_globs = [
+            ("en/*.html", "en/**/*.html"),
+            ("bn/*.html", "bn/**/*.html"),
+            ("hi/*.html", "hi/**/*.html"),
+        ]
+        for patterns in localized_globs:
+            for pathspec in patterns:
+                with self.subTest(stage_pathspec=pathspec):
+                    self.assertIn(f"':(glob){pathspec}'", staged_paths)
+                with self.subTest(trigger_glob=pathspec):
+                    self.assertIn(f'"{pathspec}"', trigger_paths)
+
+    def test_sync_covers_contact_about_and_listing_pages_in_all_locales(self) -> None:
+        alternate_markup = (
+            '<link rel="alternate" hreflang="en" href="https://www.souviks.co.in/en/a">'
+            '<link rel="alternate" hreflang="bn" href="https://www.souviks.co.in/bn/a">'
+            '<link rel="alternate" hreflang="hi" href="https://www.souviks.co.in/hi/a">'
+            '<link rel="alternate" hreflang="x-default" href="https://www.souviks.co.in/en/a">'
+        )
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            expected_paths = set()
+            for language in ("en", "bn", "hi"):
+                for page in ("contact.html", "about.html", "products.html"):
+                    path = root / language / page
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(alternate_markup, encoding="utf-8")
+                    expected_paths.add(path)
+
+            discovered = set(iter_localized_html(root))
+            self.assertEqual(discovered, expected_paths)
+            changed_pages, changed_tags = sync_hreflang(root)
+            self.assertEqual(changed_pages, 9)
+            self.assertEqual(changed_tags, 27)
+            for path in expected_paths:
+                updated = path.read_text(encoding="utf-8")
+                self.assertIn('hreflang="en-IN"', updated)
+                self.assertIn('hreflang="bn-IN"', updated)
+                self.assertIn('hreflang="hi-IN"', updated)
+                self.assertIn('hreflang="x-default"', updated)
+
     def test_sync_discovers_nested_localized_pages(self) -> None:
         alternate_markup = (
             '<link rel="alternate" hreflang="en" href="https://www.souviks.co.in/en/a">'
