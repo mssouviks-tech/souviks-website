@@ -90,7 +90,14 @@ TARGETS = {
     "886720000003-assy-water-pump-tata-acemagic": {
         "part": "886720000003",
         "brand": "Tata Genuine Parts",
-        "required_title_terms": ("Water Pump",),
+        "required_title_terms": ("Water Pump ACE/Magic",),
+        "expected_schema_name": "Assy. Water Pump ACE/Magic/Super Ace/Venture",
+    },
+    "tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket": {
+        "part": "886399000003",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("DEF 20L Bucket",),
+        "expected_schema_name": "Tata Genuine DEF 20L bucket",
     },
     "886720000004-water-pump-2518-e3-mod-high-flow": {
         "part": "886720000004",
@@ -264,6 +271,9 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     )
                 product = _structured_product(parser)
                 self.assertTrue(product, "Missing Product JSON-LD")
+                expected_schema_name = expected.get("expected_schema_name")
+                if expected_schema_name:
+                    self.assertEqual(product.get("name"), expected_schema_name)
                 self.assertEqual(product.get("mpn"), expected["part"])
                 self.assertEqual(product.get("brand", {}).get("name"), expected["brand"])
                 self.assertTrue(product.get("sku"), "Missing catalogue SKU")
