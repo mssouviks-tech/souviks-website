@@ -96,5 +96,92 @@ class HreflangSynchronizationTests(unittest.TestCase):
                 self.assertIn('hreflang="x-default" href="https://www.souviks.co.in/"', updated)
 
 
+
+    def test_multiline_alternate_markup_is_rewritten(self) -> None:
+        raw = (
+            '<link\n'
+            '    rel="alternate"\n'
+            '    hreflang="en"\n'
+            '    href="https://www.souviks.co.in/en/a">'
+            '<link\n'
+            '    rel="alternate"\n'
+            '    hreflang="bn"\n'
+            '    href="https://www.souviks.co.in/bn/a">'
+            '<link\n'
+            '    rel="alternate"\n'
+            '    hreflang="hi"\n'
+            '    href="https://www.souviks.co.in/hi/a">'
+            '<link\n'
+            '    rel="alternate"\n'
+            '    hreflang="x-default"\n'
+            '    href="https://www.souviks.co.in/en/a">'
+        )
+        updated, count = update_hreflang_codes(raw)
+        self.assertEqual(count, 3)
+        self.assertIn('hreflang="en-IN"', updated)
+        self.assertIn('hreflang="bn-IN"', updated)
+        self.assertIn('hreflang="hi-IN"', updated)
+        self.assertIn('hreflang="x-default"', updated)
+
+    def test_preview_commit_allowlist_covers_priority_locale_pages(self) -> None:
+        workflow = (
+            ROOT / ".github" / "workflows" / "seo-draft-category-preview.yml"
+        ).read_text(encoding="utf-8")
+        add_start = workflow.index("          git add --")
+        add_end = workflow.index(
+            "\n\n          if git diff --cached --quiet", add_start
+        )
+        staged_paths = workflow[add_start:add_end]
+        required_paths = [
+            "index.html",
+            "en/index.html",
+            "bn/index.html",
+            "hi/index.html",
+            *[
+                f"{language}/categories/{category}.html"
+                for category in ("filters", "suspension-steering")
+                for language in ("en", "bn", "hi")
+            ],
+            *[
+                f"{language}/brands/{brand}.html"
+                for brand in ("tata-genuine-parts", "tvs-girling")
+                for language in ("en", "bn", "hi")
+            ],
+            *[
+                f"{language}/vehicles/{vehicle}.html"
+                for vehicle in ("tata-signa", "tata-lpt", "tata-ace")
+                for language in ("en", "bn", "hi")
+            ],
+            *[
+                f"{language}/products/{product}.html"
+                for product in (
+                    "885425092829-set-of-3-cp-pr-crb-190-dia",
+                    "885425102829-kit-clpr-plate-tata-ace-wbrg",
+                )
+                for language in ("en", "bn", "hi")
+            ],
+        ]
+        for path in required_paths:
+            with self.subTest(path=path):
+                self.assertIn(path, staged_paths)
+
+    def test_sync_discovers_nested_localized_pages(self) -> None:
+        alternate_markup = (
+            '<link rel="alternate" hreflang="en" href="https://www.souviks.co.in/en/a">'
+            '<link rel="alternate" hreflang="bn" href="https://www.souviks.co.in/bn/a">'
+            '<link rel="alternate" hreflang="hi" href="https://www.souviks.co.in/hi/a">'
+            '<link rel="alternate" hreflang="x-default" href="https://www.souviks.co.in/en/a">'
+        )
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            nested_page = root / "en" / "vehicles" / "tata-signa.html"
+            nested_page.parent.mkdir(parents=True, exist_ok=True)
+            nested_page.write_text(alternate_markup, encoding="utf-8")
+            self.assertIn(nested_page, set(iter_localized_html(root)))
+            changed_pages, changed_tags = sync_hreflang(root)
+            self.assertEqual(changed_pages, 1)
+            self.assertEqual(changed_tags, 3)
+            self.assertIn('hreflang="en-IN"', nested_page.read_text(encoding="utf-8"))
+
 if __name__ == "__main__":
     unittest.main()
