@@ -17,8 +17,12 @@ on:
       - "scripts/audit/test_priority_product_page_seo_output.py"
       - "scripts/catalogue/apply_def_product_accuracy_correction.py"
       - "scripts/audit/test_entity_category_rendered_output.py"
+      - "scripts/catalogue/sync_hreflang.py"
+      - "scripts/audit/test_hreflang_sync.py"
       - "scripts/audit/test_def_product_page_output.py"
       - "en/categories/**"
+      - "hi/categories/**"
+      - "bn/categories/**"
       - "en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html"
       - "en/products/885425092829-set-of-3-cp-pr-crb-190-dia.html"
       - "en/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html"
@@ -68,6 +72,12 @@ jobs:
       - name: Refresh entity pages from the final catalogue projection
         run: python3 scripts/catalogue/enrich_entities.py
 
+      - name: Synchronize India-targeted locale alternates
+        run: python3 scripts/catalogue/sync_hreflang.py
+
+      - name: Verify hreflang transformation contract
+        run: python3 scripts/audit/test_hreflang_sync.py
+
       - name: Verify generated category SEO output
         run: python3 scripts/audit/test_entity_category_rendered_output.py
 
@@ -95,6 +105,16 @@ jobs:
             en/categories/bearings.html \
             en/categories/clutch-parts.html \
             en/categories/suspension-steering.html \
+            hi/categories/filters.html \
+            hi/categories/brakes.html \
+            hi/categories/bearings.html \
+            hi/categories/clutch-parts.html \
+            hi/categories/suspension-steering.html \
+            bn/categories/filters.html \
+            bn/categories/brakes.html \
+            bn/categories/bearings.html \
+            bn/categories/clutch-parts.html \
+            bn/categories/suspension-steering.html \
             en/brands/tata-genuine-parts.html \
             en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
             hi/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
