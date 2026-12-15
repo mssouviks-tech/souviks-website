@@ -1,9 +1,9 @@
 # Google Search Console URL Inspection Access Gap and Live Technical Crawl
 
-**Date:** 15 December 2026  
-**Programme:** Souviks SEO Growth Programme 2027  
-**Working PR:** #291 — Draft; consolidated release only  
-**Property:** `sc-domain:souviks.co.in`  
+**Date:** 15 December 2026
+**Programme:** Souviks SEO Growth Programme 2027
+**Working PR:** #291 — Draft; consolidated release only
+**Property:** `sc-domain:souviks.co.in`
 **Production host:** `https://www.souviks.co.in`
 
 ## Executive result
