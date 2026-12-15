@@ -165,6 +165,38 @@ class HreflangSynchronizationTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertIn(path, staged_paths)
 
+        trigger_start = workflow.index("    paths:")
+        trigger_end = workflow.index("\n\npermissions:", trigger_start)
+        trigger_paths = workflow[trigger_start:trigger_end]
+        required_trigger_pathspecs = [
+            "index.html",
+            "en/index.html",
+            "bn/index.html",
+            "hi/index.html",
+            "en/categories/**",
+            "bn/categories/**",
+            "hi/categories/**",
+            "en/brands/tata-genuine-parts.html",
+            "bn/brands/tata-genuine-parts.html",
+            "hi/brands/tata-genuine-parts.html",
+            "en/brands/tvs-girling.html",
+            "bn/brands/tvs-girling.html",
+            "hi/brands/tvs-girling.html",
+            *[
+                f"{language}/vehicles/{vehicle}.html"
+                for vehicle in ("tata-signa", "tata-lpt", "tata-ace")
+                for language in ("en", "bn", "hi")
+            ],
+            "bn/products/885425092829-set-of-3-cp-pr-crb-190-dia.html",
+            "hi/products/885425092829-set-of-3-cp-pr-crb-190-dia.html",
+            "bn/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html",
+            "hi/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html",
+            "scripts/audit/test_hreflang_sync.py",
+        ]
+        for pathspec in required_trigger_pathspecs:
+            with self.subTest(trigger_pathspec=pathspec):
+                self.assertIn(f'"{pathspec}"', trigger_paths)
+
     def test_sync_discovers_nested_localized_pages(self) -> None:
         alternate_markup = (
             '<link rel="alternate" hreflang="en" href="https://www.souviks.co.in/en/a">'
