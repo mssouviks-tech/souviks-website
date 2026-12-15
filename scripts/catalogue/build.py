@@ -35,6 +35,7 @@ from product_seo import (
 )
 from product_title import (
     build_product_page_title,
+    seo_product_name_for_title,
     unique_vehicle_title_variants,
 )
 from price_history_markup import replace_pdp_pricing_block
@@ -2298,7 +2299,10 @@ def reconcile_catalogue_projections():
             seeded["seo"] = dict(template_data.get("seo") or {})
             seeded["seo"]["canonical"] = f"{BASE}/{lang}/products/{slug}"
             seeded["seo"]["title"] = build_product_page_title(
-                brand, part, name, title_vehicle_by_id.get(product_id)
+                brand,
+                part,
+                seo_product_name_for_title(product_id, name),
+                title_vehicle_by_id.get(product_id),
             )
             seeded["seo"]["description"] = build_product_meta_description({**product, "applications": public_applications(product.get("applications"))}, language=lang)
             seeded["seo"]["keywords"] = [value for value in (name, part, "commercial vehicle spare parts", "truck spare parts") if value]
@@ -2531,7 +2535,7 @@ def reconcile_catalogue_projections():
             title = build_product_page_title(
                 brand,
                 part,
-                name,
+                seo_product_name_for_title(text(product.get("id")), name),
                 title_vehicle_by_id.get(text(product.get("id"))),
             )
     
