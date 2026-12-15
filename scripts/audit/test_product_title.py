@@ -166,7 +166,7 @@ class ProductTitleShorteningTests(unittest.TestCase):
         for brand, part, name, required_terms in cases:
             with self.subTest(part=part):
                 title = build_product_page_title(brand, part, name)
-                self.assertLessEqual(len(title), 80 if re.search(r"\bBS[0-9]+\s*$", name, flags=re.I) and len(title) <= 80 else 70)
+                self.assertLessEqual(len(title), 80 if name.upper().endswith((" BS3", " BS4", " BS6")) else 70)
                 for term in required_terms:
                     self.assertIn(term, title)
 

@@ -13,6 +13,7 @@ DISTINGUISHING_SUFFIX_RE = re.compile(
     r"\d+(?:\.\d+)?\s+(?:MM|DIA)|"
     r"\d+(?:st|nd|rd|th)\s+(?:O/S|U/S)|"
     r"STANDARD|STD|"
+    r"BS[0-9]+|"
     r"P\d+\s+(?:LH|RH)|"
     r"HYWA\s+(?:LH|RH)|"
     r"(?:[A-Z][A-Z-]*\s+){1,2}TYPE\s+[A-Z0-9]+|"
