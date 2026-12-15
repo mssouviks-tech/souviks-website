@@ -257,3 +257,10 @@ Two owner-provided exports were reviewed:
 2. Review the `begin_checkout` double attempt and consent-mode defaults/updates; do not infer a duplicate code bug from the trace alone.
 3. Export Search Console Top linking sites/Top linked pages and verify the preview-host crawler controls.
 4. Keep PR #291 Draft pending current-head CI, generated preview verification and remaining P0 evidence.
+
+
+### Same-day GA4 cross-check — 15 December
+
+An uncached production-host GA4 API query for 15 December returned 76 `page_view` events, 66 `session_start`, 34 `view_item`, 31 `user_engagement` and one `whatsapp_click`. It did not yet return the three app-level events seen in Tag Assistant (`request_part_click`, `view_cart`, `begin_checkout`), nor `generate_lead` or `purchase`.
+
+Because this is an intraday query, treat it as a processing/ingestion discrepancy, not a final event failure. DebugView is the next decisive test: confirm whether the events appear there at the time they are fired. Full figures and the decision rule are in the GA4 baseline document.
