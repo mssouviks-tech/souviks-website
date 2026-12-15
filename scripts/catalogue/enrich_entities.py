@@ -374,6 +374,9 @@ def sync_product_compatibility_buttons(catalogue, vehicles):
     print(f"Rendered compatibility buttons in {changed} product pages.")
 
 
+ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT = 8
+
+
 def entity_product_galleries(kind, item, products, lang):
     product_groups = {}
     for product in products:
@@ -409,14 +412,18 @@ def entity_product_galleries(kind, item, products, lang):
         else:
             query = f"vehicles={item_id}&category_id={group_id}"
             prefix = "vehicle"
-        cards = "".join(product_card_html(product, lang) for product in group_products)
+        preview_products = group_products[:ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT]
+        cards = "".join(product_card_html(product, lang) for product in preview_products)
+        viewport_label = (
+            f"{group_name} products, showing {len(preview_products)} of {len(group_products)}"
+        )
         section_id = f"{prefix}-{item_id}-{group_id}"
         sections.append(
             f'<section class="entity-product-gallery" id="{esc(section_id)}" aria-labelledby="{esc(section_id)}-title">'
             f'<div class="entity-product-gallery__header"><div><h2 id="{esc(section_id)}-title">{esc(group_name)}</h2>'
             f'<span class="entity-product-gallery__count">{len(group_products)} Products</span></div>'
             f'<a class="entity-product-gallery__view-all" href="/{lang}/products?{query}">{labels[lang]}<span aria-hidden="true"> →</span></a></div>'
-            f'<div class="entity-product-gallery__viewport" tabindex="0" aria-label="{esc(group_name)} products"><div class="entity-product-gallery__track">{cards}</div></div></section>'
+            f'<div class="entity-product-gallery__viewport" tabindex="0" aria-label="{esc(viewport_label)}"><div class="entity-product-gallery__track">{cards}</div></div></section>'
         )
     return "\n".join(sections)
 

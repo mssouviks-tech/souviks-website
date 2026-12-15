@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
+
+from enrich_entities import ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT  # noqa: E402
 
 APPROVED = {
     "filters": {
@@ -45,6 +49,7 @@ class CategoryPageParser(HTMLParser):
         self.in_title = False
         self.in_h1 = False
         self.gallery_counts: dict[str, int] = {}
+        self.gallery_card_counts: dict[str, int] = {}
         self.current_gallery_id = ""
         self.in_gallery_count = False
         self.gallery_count_parts: list[str] = []
@@ -68,6 +73,10 @@ class CategoryPageParser(HTMLParser):
             self.in_h1 = True
         elif tag == "section" and "entity-product-gallery" in attributes.get("class", "").split():
             self.current_gallery_id = attributes.get("id", "")
+            if self.current_gallery_id:
+                self.gallery_card_counts[self.current_gallery_id] = 0
+        elif tag == "article" and self.current_gallery_id and "product-card" in attributes.get("class", "").split():
+            self.gallery_card_counts[self.current_gallery_id] += 1
         elif tag == "span" and "entity-product-gallery__count" in attributes.get("class", "").split():
             self.in_gallery_count = True
             self.gallery_count_parts = []
@@ -169,29 +178,38 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                         f"https://www.souviks.co.in/{language}/categories/{slug}",
                     )
 
-    def test_generated_subcategory_gallery_counts_match_the_active_catalogue(self) -> None:
+    def test_generated_subcategory_galleries_preserve_totals_and_bound_card_previews(self) -> None:
         for slug in APPROVED:
-            with self.subTest(category=slug):
-                expected: dict[str, int] = {}
-                for product in self.catalogue:
-                    if product.get("active") is False or product.get("category_id") != slug:
-                        continue
-                    subcategory_id = str(product.get("subcategory_id") or "").strip()
-                    if not subcategory_id:
-                        continue
-                    gallery_id = f"category-{slug}-{subcategory_id}"
-                    expected[gallery_id] = expected.get(gallery_id, 0) + 1
+            expected: dict[str, int] = {}
+            for product in self.catalogue:
+                if product.get("active") is False or product.get("category_id") != slug:
+                    continue
+                subcategory_id = str(product.get("subcategory_id") or "").strip()
+                if not subcategory_id:
+                    continue
+                gallery_id = f"category-{slug}-{subcategory_id}"
+                expected[gallery_id] = expected.get(gallery_id, 0) + 1
 
-                parser = CategoryPageParser()
-                page_path = ROOT / "en" / "categories" / f"{slug}.html"
-                parser.feed(page_path.read_text(encoding="utf-8"))
-
-                self.assertTrue(expected, f"{slug}: expected at least one active subcategory gallery")
-                self.assertEqual(
-                    parser.gallery_counts,
-                    expected,
-                    f"{slug}: rendered gallery counts must match active products in each subcategory",
-                )
+            self.assertTrue(expected, f"{slug}: expected at least one active subcategory gallery")
+            for language in ("en", "hi", "bn"):
+                with self.subTest(category=slug, language=language):
+                    parser = CategoryPageParser()
+                    page_path = ROOT / language / "categories" / f"{slug}.html"
+                    parser.feed(page_path.read_text(encoding="utf-8"))
+                    self.assertEqual(
+                        parser.gallery_counts,
+                        expected,
+                        f"{slug}/{language}: rendered gallery totals must match active catalogue products",
+                    )
+                    expected_previews = {
+                        gallery_id: min(total, ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT)
+                        for gallery_id, total in expected.items()
+                    }
+                    self.assertEqual(
+                        parser.gallery_card_counts,
+                        expected_previews,
+                        f"{slug}/{language}: each gallery must render only the bounded card preview",
+                    )
 
 
 if __name__ == "__main__":
