@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
             throw new Error("Email service is unavailable. Please try again later or contact Souviks.");
         }
         if (!emailServiceInitialized) {
-            client.init("HYXrRpK5XSEAGf5s2");
+            client.init({ publicKey: "HYXrRpK5XSEAGf5s2" });
             emailServiceInitialized = true;
         }
         return client;
