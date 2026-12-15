@@ -486,8 +486,8 @@ Do not treat Delhivery credentials as the proven cause of the two 503s; checkout
 No production deployment, live payment activation or paid transaction was performed in this review.
 
 
-### RFP root-cause refinement — EmailJS v4 initializer
+### RFP root-cause refinement — EmailJS initialization ordering
 
-A direct source check confirms `en/request-part.html` loads `https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js`, while the previous Request-a-Part bundle used the obsolete string argument to `emailjs.init()`. EmailJS v4 requires an options object and a `publicKey` property. <https://www.emailjs.com/docs/sdk/init/> <https://github.com/emailjs-com/emailjs-sdk/releases>
+The page loads `@emailjs/browser@4`. Its current documented initializer uses an options object with `publicKey`, while the v4.0.0 release notes explicitly retain compatibility with the previous string argument (though they mark it outdated). The string signature alone is therefore not evidence that the form failed. <https://www.emailjs.com/docs/sdk/init/> <https://github.com/emailjs-com/emailjs-sdk/releases>
 
-The old initializer was executed before listener registration and outside the submit try/catch. A thrown initialization error could therefore leave the form unbound, consistent with the owner's report that clicking submit did nothing. PR #291 now uses the documented v4 signature, initializes only after checking the SDK object inside the submit try/catch, and registers the listener first. The RFP regression contract checks this behavior. Actual production success still requires a deployed test confirming EmailJS acceptance and the post-success lead event.
+The stronger source-level defect is that the old bundle called `emailjs.init(...)` unguarded before registering the submit listener. If the CDN global was unavailable, that call could throw before the form became interactive. No browser exception or network result was captured, so this remains a plausible failure mechanism rather than a proven production exception. PR #291 now registers the listener first, then checks and initializes the SDK using the documented options object inside the submit try/catch. The user will see a visible error if the SDK is unavailable; success still requires a deployed EmailJS acceptance test.
