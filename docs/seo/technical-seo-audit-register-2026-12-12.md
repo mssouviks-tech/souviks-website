@@ -456,3 +456,31 @@ This is a populated first-party Search Console sample, unlike the archived 16 No
 **Technical follow-up:** verify the preview hostname's ownership, response headers, robots and access controls. If it is a Souviks preview deployment, prevent preview copies from competing with production (for example, access restriction or environment-specific noindex) while preserving production crawlability. The CSV's last-crawled dates prove source-page crawl activity only, not indexation or link equity.
 
 Full row-by-row classification and limitations: [GSC Links review — 15 December 2026](gsc-links-review-2026-12-15.md). Complete backlink baseline remains open.
+
+
+## 16. Production lead and checkout completion failures — 15 December 2026
+
+**Status: P0 / BLOCKED.** Owner-confirmed attempts to submit Request-a-Part and place an order did not produce a success confirmation. The measurement layer cannot be accepted as conversion-ready.
+
+### Request-a-Part
+
+The current bundle initialized EmailJS before registering the form submit handler and outside the handler's try/catch. A failed CDN load or initialization could abort bundle setup and prevent the form from binding. PR #291 now initializes EmailJS lazily inside the submit path after the listener is registered and converts an unavailable client into a visible error. The three localized Request-a-Part pages use the refreshed bundle hash. This fix has not been deployed; the exact production JavaScript exception/CDN result remains unobserved.
+
+### Checkout
+
+Two production POSTs to the active Supabase `cashfree-create-order` function returned HTTP 503 during the owner test; their preflights returned HTTP 200. Tag Assistant recorded `begin_checkout` twice, but there was no downstream payment hand-off or paid conversion. The request logs did not retain the application error code/body; the exact immediate 503 cause is unresolved.
+
+A source comparison confirms deployment drift:
+- Repository `main` / PR source uses product-only checkout with `shippingPaise = 0`; delivery freight is to be quoted separately after packing.
+- Active Supabase `cashfree-create-order` v29 still contains the legacy Delhivery freight-calculation path in order creation.
+- The repository-documented `freight-quote` Edge Function is absent from the active Supabase function list.
+
+Do not treat Delhivery credentials as the proven cause of the two 503s; checkout flags and Cashfree/backend configuration are also possible earlier failure points. Do not enable live payments or deploy the create-order function in isolation. First reconcile the migration/function inventory and runtime configuration, then deploy the goods-only create-order and freight-quote workflow together behind the existing live-payment gate.
+
+### Acceptance criteria
+
+1. Request-a-Part: submit listener binds even when the EmailJS CDN is unavailable; the page displays a readable error; a successful EmailJS response produces the lead event once.
+2. Checkout: the deployed Edge Function source matches the repository, the freight-quote function and required migrations are active, and a controlled sandbox delivery/pickup test produces a valid payment session.
+3. Analytics: `generate_lead` is counted only after EmailJS acceptance; `purchase` only after server-confirmed paid status. No form-interaction or checkout-attempt event is reclassified as a completed conversion.
+
+No production deployment, live payment activation or paid transaction was performed in this review.
