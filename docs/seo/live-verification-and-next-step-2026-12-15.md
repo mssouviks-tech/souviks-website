@@ -216,3 +216,31 @@ The seven workflow runs queried on this head (Secret Scan, Refactor Static JavaS
 5. **Release integrity:** resolve current-head GitHub `action_required` approvals and review the complete PR diff before treating any staged code as validated.
 
 The programme's previously recorded 24/57 (42.1%) checklist ratio remains a **14 December checklist snapshot**, not a recalculated 15 December completion percentage. This refresh improves the evidence baseline but does not by itself complete a new strategy workstream or demonstrate organic lead/revenue uplift.
+
+
+## 10. Later P0 evidence refresh and access route — 15 December 2026
+
+### Search Console reconciliation
+
+The later uncached 91-day daily report (11 September–10 December) summed to 1,073 clicks / 48,239 impressions, and the device rows reconciled to the same totals. The current non-overlapping 30-day window (15 November–14 December) returned 683 clicks / 33,525 impressions, compared with 324 / 12,444 in the previous window. CTR moved from 2.60% to 2.04%; average position improved from 11.14 to 10.21. The seven priority pages recorded 34 clicks / 3,871 impressions in the latest 28-day sample. Full figures and page-filtered query signals are appended to the GSC baseline document.
+
+The earlier same-session totals 1,049 / 46,929 and cached 30-day total 708 / 34,840 are marked superseded in the GSC register; do not average them with the reconciled uncached results.
+
+### GA4 cross-check
+
+The production GA4 property is still `556058033` / stream `15850488562` / Measurement ID `G-FDLYP5QB8V`. The 8–14 December production-host query returned 181 Organic Search sessions / 103 engaged sessions, 4 form starts, 3 Request-a-Part CTA clicks and 3 WhatsApp clicks. It returned no form-submit, lead or purchase events. Code review confirms that `generate_lead` and the verified-paid purchase event exist on `main`; the new `request_part_start` and `request_part_submit` events are in PR #291 only. Full counts and code references are appended to the GA4 baseline document.
+
+### Access that remains outstanding
+
+- **GSC reporting:** already connected and returning `sc-domain:souviks.co.in`. No new reporting permission is needed. The blocker is the absence of the URL Inspection method in the reporting connector.
+- **GSC URL Inspection:** use a Google Cloud project with the Search Console API enabled and an OAuth grant for `webmasters.readonly`, authenticated as a Search Console Owner (Verified or Delegated). Google's method inspects the indexed version, not a live fetch. Step-by-step instructions and the sample request body are in `gsc-ga4-access-guide-2026-12-15.md`.
+- **GA4 reporting:** already connected; use property `556058033` only. The connector is read-only and does not expose DebugView.
+- **GA4 DebugView:** owner-side Tag Assistant test is required. Viewer-level access is enough for reporting; use Editor/Administrator only for actual property configuration changes. Do not submit live test orders without explicit approval.
+- **Backlinks:** Ahrefs returns `Insufficient plan`; a Search Console Links export is the practical no-upgrade alternative.
+
+### Revised immediate next actions
+
+1. Obtain URL Inspection responses for the 15 representative URLs listed in the access guide.
+2. Run one controlled Tag Assistant / DebugView Request-a-Part test and report whether `generate_lead` arrives once after EmailJS success.
+3. Export the Search Console Links report to establish a first-party referring-domain sample.
+4. Keep PR #291 Draft until the updated evidence, owner approvals and current-head release checks are complete.
