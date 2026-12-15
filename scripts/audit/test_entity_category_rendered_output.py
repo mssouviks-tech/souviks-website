@@ -80,7 +80,7 @@ class CategoryPageParser(HTMLParser):
         elif tag == "h1":
             self.in_h1 = False
         elif tag == "span" and self.in_gallery_count:
-            count_match = re.search(r"\\d+", "".join(self.gallery_count_parts))
+            count_match = re.search(r"\d+", "".join(self.gallery_count_parts))
             if self.current_gallery_id and count_match:
                 self.gallery_counts[self.current_gallery_id] = int(count_match.group(0))
             self.in_gallery_count = False
