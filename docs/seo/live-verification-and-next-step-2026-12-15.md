@@ -272,17 +272,20 @@ The owner confirmed that neither the Request-a-Part form nor the checkout attemp
 
 ### Checkout — observed server response
 
-Supabase production logs show two POST requests to `cashfree-create-order` during the browser test:
+Supabase production logs show four distinct POST requests to `cashfree-create-order` during the two checkout attempts. Each returned HTTP 503 with `EDGE_FUNCTION_ERROR` and a 135-byte response; the function deployment was version 29.
 
 | Local time (IST) | Supabase response |
 |---|---:|
+| 15 Dec 2026, 20:15:40 | HTTP 503 |
 | 15 Dec 2026, 20:15:49 | HTTP 503 |
+| 15 Dec 2026, 20:19:44 | HTTP 503 |
 | 15 Dec 2026, 20:20:05 | HTTP 503 |
 
-The corresponding CORS preflights returned HTTP 200. Tag Assistant also recorded two `begin_checkout` events, but no `add_shipping_info`, `generate_lead` or `purchase`. The front-end only opens Cashfree after a successful create-order response, so the user did not reach the Cashfree payment hand-off. Do not count either attempt as an order or payment conversion.
+The related CORS preflights returned HTTP 200. Tag Assistant recorded two `begin_checkout` events, not four. The reason for the four-to-two request/event mismatch is not established. The repository's cart source has one `cashfree-create-order` invocation inside the submit handler and an `isPreparing` guard, so this is not enough evidence to declare duplicate event handlers or automatic retries.
 
-The Edge Function request logs do not retain the application error code/body for these responses. The exact immediate 503 trigger is therefore unresolved; do not attribute it conclusively to Cashfree credentials, a checkout flag, Delhivery credentials or a product-weight record.
+A read-only query of `public.orders` for 15 December 2026 14:44–14:52 UTC returned no rows. The failed requests therefore did not create an order record in that interval. There was no successful payment hand-off, no `add_shipping_info`, and no `purchase` conversion.
 
+The logs do not retain request/response bodies. The active function's `errorPayload()` returns known `CheckoutError` codes without logging them, and its fallback logs only generic text. Therefore the exact 503 trigger cannot be recovered from these logs. A 503 with an execution ID and function ID is an application-level failure under Supabase's published diagnostic method, but the precise branch remains unknown. The PR now adds safe logging of 5xx error codes and execution IDs for the next controlled test.
 ### Confirmed deployment drift
 
 A direct source comparison found that the active Supabase `cashfree-create-order` deployment is version 29 and still contains the legacy home-delivery path that calculates Delhivery freight during order creation. The current repository version on `main` and this PR instead sets product-only shipping to zero and records that delivery freight is quoted separately after packing. The active Supabase function list also does not contain the repository-documented `freight-quote` function.
