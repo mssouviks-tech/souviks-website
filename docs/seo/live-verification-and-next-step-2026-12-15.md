@@ -300,3 +300,12 @@ This is a defensive code fix, not proof that EmailJS was the exact production fa
 1. Run the RFP regression and current-head CI; after merge/deployment, make one owner-controlled submission and verify an actual EmailJS success response plus the post-success lead event.
 2. Deploy the repository-matching `cashfree-create-order`, `freight-quote` and required migrations/configuration as one release. Keep the live-payment gate closed until production credentials, webhook and tax/freight approvals are verified.
 3. Perform one controlled sandbox checkout and confirm the product payment session, order state and later freight-quote workflow end to end. Do not repeat customer checkout attempts against the current 503 deployment.
+
+
+### Root-cause refinement — EmailJS Browser SDK v4 API mismatch
+
+Inspection of the actual Request-a-Part page confirms that it loads `@emailjs/browser@4`. The previous bundle called `emailjs.init("HYXrRpK5XSEAGf5s2")` with a bare string. EmailJS documents that v4 changed this interface: `init()` now takes an options object, with the required public key in `publicKey`. <https://www.emailjs.com/docs/sdk/init/> <https://github.com/emailjs-com/emailjs-sdk/releases>
+
+Because the old initializer ran before the form submit listener was registered and outside its try/catch, this API mismatch could throw during page initialization and leave the form without a handler. This is a concrete, source-confirmed defect and a strong explanation for the RFP no-op; the exact browser exception was not captured, so the root cause is high-confidence rather than runtime-proven.
+
+The PR now initializes EmailJS v4 using `client.init({ publicKey: "HYXrRpK5XSEAGf5s2" })` only inside the guarded submit flow, after the listener has been registered. The asset hash is refreshed on English, Hindi and Bengali Request-a-Part pages, and the regression contract now checks the v4 options-object form.
