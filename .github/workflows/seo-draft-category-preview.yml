@@ -11,6 +11,24 @@ on:
       - "bn/index.html"
       - "assets/data/categories.json"
       - "en/brands/tata-genuine-parts.html"
+      - "bn/brands/tata-genuine-parts.html"
+      - "hi/brands/tata-genuine-parts.html"
+      - "en/brands/tvs-girling.html"
+      - "bn/brands/tvs-girling.html"
+      - "hi/brands/tvs-girling.html"
+      - "en/vehicles/tata-signa.html"
+      - "bn/vehicles/tata-signa.html"
+      - "hi/vehicles/tata-signa.html"
+      - "en/vehicles/tata-lpt.html"
+      - "bn/vehicles/tata-lpt.html"
+      - "hi/vehicles/tata-lpt.html"
+      - "en/vehicles/tata-ace.html"
+      - "bn/vehicles/tata-ace.html"
+      - "hi/vehicles/tata-ace.html"
+      - "bn/products/885425092829-set-of-3-cp-pr-crb-190-dia.html"
+      - "hi/products/885425092829-set-of-3-cp-pr-crb-190-dia.html"
+      - "bn/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html"
+      - "hi/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html"
       - "assets/data/catalogue-index.json"
       - "scripts/catalogue/enrich_entities.py"
       - "scripts/catalogue/product_card.py"
@@ -94,7 +112,7 @@ jobs:
       - name: Check generated diff
         run: git diff --check
 
-      - name: Commit generated SEO category and product pages
+      - name: Commit generated SEO priority pages and localized hreflang updates
         shell: bash
         env:
           HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
@@ -124,10 +142,28 @@ jobs:
             bn/categories/clutch-parts.html \
             bn/categories/suspension-steering.html \
             en/brands/tata-genuine-parts.html \
+            bn/brands/tata-genuine-parts.html \
+            hi/brands/tata-genuine-parts.html \
+            en/brands/tvs-girling.html \
+            bn/brands/tvs-girling.html \
+            hi/brands/tvs-girling.html \
+            en/vehicles/tata-signa.html \
+            bn/vehicles/tata-signa.html \
+            hi/vehicles/tata-signa.html \
+            en/vehicles/tata-lpt.html \
+            bn/vehicles/tata-lpt.html \
+            hi/vehicles/tata-lpt.html \
+            en/vehicles/tata-ace.html \
+            bn/vehicles/tata-ace.html \
+            hi/vehicles/tata-ace.html \
             en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
             hi/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
             bn/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
             en/products/885425092829-set-of-3-cp-pr-crb-190-dia.html \
+            bn/products/885425092829-set-of-3-cp-pr-crb-190-dia.html \
+            hi/products/885425092829-set-of-3-cp-pr-crb-190-dia.html \
+            bn/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html \
+            hi/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html \
             en/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html \
             en/products/554629100109-concentric-slave-cylinder-assy-bs6.html \
             en/products/278618999994-oil-filter-element-spinon-bs4.html \
