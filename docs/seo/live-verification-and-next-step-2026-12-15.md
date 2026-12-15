@@ -244,3 +244,16 @@ The production GA4 property is still `556058033` / stream `15850488562` / Measur
 2. Run one controlled Tag Assistant / DebugView Request-a-Part test and report whether `generate_lead` arrives once after EmailJS success.
 3. Export the Search Console Links report to establish a first-party referring-domain sample.
 4. Keep PR #291 Draft until the updated evidence, owner approvals and current-head release checks are complete.
+
+## 11. Owner-uploaded Tag Assistant and GSC Links evidence — 15 December 2026
+
+Two owner-provided exports were reviewed:
+
+- The Tag Assistant trace confirms the production Google tag loads and captures `request_part_click`, `view_cart` and `begin_checkout`. It does not contain `generate_lead` or `purchase`. The Request-a-Part `gtm.formSubmit` is cancelled by the JavaScript handler; successful EmailJS delivery is not proven by the export. Full event-by-event interpretation and the two `begin_checkout` attempts are recorded in the GA4 baseline.
+- The Search Console `Latest links` CSV contains four rows across three hostnames. Two rows are from a Souviks-labelled Cloudflare Pages preview host; the other hosts are Sunaam directory and Facebook. The export has no target URL, anchor text or link attribute, so it is a sample only and does not close the complete backlink baseline.
+
+**New next actions:**
+1. Confirm whether the captured Request-a-Part form showed success or error. If success, repeat with DebugView and verify `generate_lead` after EmailJS accepts the submission.
+2. Review the `begin_checkout` double attempt and consent-mode defaults/updates; do not infer a duplicate code bug from the trace alone.
+3. Export Search Console Top linking sites/Top linked pages and verify the preview-host crawler controls.
+4. Keep PR #291 Draft pending current-head CI, generated preview verification and remaining P0 evidence.
