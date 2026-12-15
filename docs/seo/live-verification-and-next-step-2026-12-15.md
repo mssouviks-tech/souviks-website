@@ -302,10 +302,10 @@ This is a defensive code fix, not proof that EmailJS was the exact production fa
 3. Perform one controlled sandbox checkout and confirm the product payment session, order state and later freight-quote workflow end to end. Do not repeat customer checkout attempts against the current 503 deployment.
 
 
-### Root-cause refinement — EmailJS Browser SDK v4 API mismatch
+### Root-cause refinement — EmailJS initialization ordering
 
-Inspection of the actual Request-a-Part page confirms that it loads `@emailjs/browser@4`. The previous bundle called `emailjs.init("HYXrRpK5XSEAGf5s2")` with a bare string. EmailJS documents that v4 changed this interface: `init()` now takes an options object, with the required public key in `publicKey`. <https://www.emailjs.com/docs/sdk/init/> <https://github.com/emailjs-com/emailjs-sdk/releases>
+The Request-a-Part page loads `@emailjs/browser@4`. EmailJS v4 documents the options-object initializer (`init({ publicKey: ... })`), while its v4.0.0 release notes state that compatibility with the previous bare-public-key string is retained, though outdated. Therefore, the legacy string argument is not by itself proof of the failure. <https://www.emailjs.com/docs/sdk/init/> <https://github.com/emailjs-com/emailjs-sdk/releases>
 
-Because the old initializer ran before the form submit listener was registered and outside its try/catch, this API mismatch could throw during page initialization and leave the form without a handler. This is a concrete, source-confirmed defect and a strong explanation for the RFP no-op; the exact browser exception was not captured, so the root cause is high-confidence rather than runtime-proven.
+The concrete defect is initialization order: the old bundle called `emailjs.init(...)` unconditionally before registering the form submit listener and outside its try/catch. If the CDN global was unavailable, the call could throw and leave the form without a listener. The uploaded trace contains no script-load result or browser exception, so this is a plausible failure mechanism, not a runtime-confirmed root cause.
 
-The PR now initializes EmailJS v4 using `client.init({ publicKey: "HYXrRpK5XSEAGf5s2" })` only inside the guarded submit flow, after the listener has been registered. The asset hash is refreshed on English, Hindi and Bengali Request-a-Part pages, and the regression contract now checks the v4 options-object form.
+The PR now registers the listener first, then resolves `window.emailjs`, checks `init` and `send`, and initializes with `client.init({ publicKey: "HYXrRpK5XSEAGf5s2" })` inside the guarded submit flow. SDK absence/init errors are routed to the existing visible form-error state. The asset hash is refreshed on English, Hindi and Bengali pages, and the regression contract checks both the guarded ordering and v4 options-object form.
