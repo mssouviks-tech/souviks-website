@@ -119,7 +119,7 @@ The following changes were committed to the existing PR #291 branch:
 | SEO Draft Category Preview Build | In progress | The `generate` job had only completed setup and was still checking out the PR head. Hreflang synchronization and generated-output assertions had not run at the last check. |
 | PR Preview Performance, Secret Scan, Refactor Static JavaScript | In progress | No final conclusions available yet. |
 
-The current PR head remains `8f7a9e6da2a2811ceeba32d6122e55508a6d39be`. A running workflow is not a pass. Re-check the completed result and the branch preview before closing the homepage hreflang correction.
+These CI observations are attached to PR revision `8f7a9e6da2a2811ceeba32d6122e55508a6d39be`; the status-document update is a later documentation-only commit. A running workflow is not a pass. Re-check the completed result and the branch preview before closing the homepage hreflang correction.
 
 ## 7. Release state
 
