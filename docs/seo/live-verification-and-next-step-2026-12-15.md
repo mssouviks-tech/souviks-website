@@ -109,7 +109,19 @@ The following changes were committed to the existing PR #291 branch:
 3. Controlled GA4 DebugView/Realtime tests for successful Request-a-Part submission and server-confirmed purchase, reconciled to first-party enquiry and paid-order records.
 4. A reconciled mobile/desktop device report; do not derive device shares from the current unclassified rows.
 
-## 6. Release state
+## 6. Latest CI state — 15 December 2026
+
+| Workflow | Latest observed state | Meaning |
+|---|---|---|
+| Final Regression Matrix | Completed successfully | Workflow-level result is green; this does not replace the still-running SEO preview generation job. |
+| A45–A50 Business and Accessibility Contract | Completed successfully | The business/accessibility contract passed on the current PR head. |
+| Catalogue PR Release Gate | Skipped | Expected while PR #291 remains Draft; it is not a release pass. |
+| SEO Draft Category Preview Build | In progress | The `generate` job had only completed setup and was still checking out the PR head. Hreflang synchronization and generated-output assertions had not run at the last check. |
+| PR Preview Performance, Secret Scan, Refactor Static JavaScript | In progress | No final conclusions available yet. |
+
+The current PR head remains `8f7a9e6da2a2811ceeba32d6122e55508a6d39be`. A running workflow is not a pass. Re-check the completed result and the branch preview before closing the homepage hreflang correction.
+
+## 7. Release state
 
 - PR #291 remains **Draft** and unmerged by design.
 - The latest homepage hreflang workflow/test correction is committed but has no fresh executed GitHub Actions result.
