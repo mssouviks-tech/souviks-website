@@ -423,3 +423,14 @@ The entity gallery generator groups product records by subcategory and calculate
 - [x] Extended the generated-category regression to compare every rendered priority category gallery count against active `catalogue-index.json` records grouped by `subcategory_id`.
 - [x] Kept the title/H1 and canonical/robots assertions in the same generated-output contract.
 - [ ] Current-head GitHub Actions execution and regenerated HTML remain pending; the workflow has not yet been approved/run on the latest PR head. Do not mark the count correction validated until the test passes and the regenerated preview HTML is inspected.
+
+
+### Locale-output correction — 15 December 2026
+
+A fresh source inspection of the five priority category templates found language-only alternates (`en`, `bn`, `hi`) even though the strategy and synchronizer specify India-targeted codes. The synchronizer existed in the full publishing workflow but was absent from the draft SEO preview sequence.
+
+- [x] Added `sync_hreflang.py` after the final entity refresh in the preview workflow.
+- [x] Added the synchronizer contract test to the preview workflow.
+- [x] Extended generated-output tests to require reciprocal `en-IN`, `bn-IN`, `hi-IN` and `x-default` targets on the English, Hindi and Bengali versions of all five priority categories.
+- [x] Included those 15 localized category HTML files in the preview-generated commit scope.
+- [ ] Current-head execution and preview output verification are pending; the codes have not yet been counted as corrected in the deployed preview.
