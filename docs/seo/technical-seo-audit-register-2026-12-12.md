@@ -468,7 +468,7 @@ The current bundle initialized EmailJS before registering the form submit handle
 
 ### Checkout
 
-Two production POSTs to the active Supabase `cashfree-create-order` function returned HTTP 503 during the owner test; their preflights returned HTTP 200. Tag Assistant recorded `begin_checkout` twice, but there was no downstream payment hand-off or paid conversion. The request logs did not retain the application error code/body; the exact immediate 503 cause is unresolved.
+Four distinct production POSTs to the active Supabase `cashfree-create-order` function returned HTTP 503 with `EDGE_FUNCTION_ERROR` in two time clusters during the owner's two checkout attempts; their CORS preflights returned HTTP 200. Tag Assistant recorded `begin_checkout` twice, so the two-to-four request/event mismatch remains unexplained. A read-only query found no `public.orders` rows created in the corresponding time window, and there was no downstream payment hand-off or paid conversion. Supabase invocation logs do not retain bodies. The deployed `errorPayload()` omits known `CheckoutError` codes and logs only generic text for unexpected errors, so the exact 503 branch is unknown. PR #291 adds safe code/status/execution-ID logging for the next controlled test.
 
 A source comparison confirms deployment drift:
 - Repository `main` / PR source uses product-only checkout with `shippingPaise = 0`; delivery freight is to be quoted separately after packing.
