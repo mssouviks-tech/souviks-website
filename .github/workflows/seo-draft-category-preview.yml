@@ -65,6 +65,9 @@ jobs:
       - name: Generate product pages and SEO projections
         run: python3 scripts/catalogue/build.py
 
+      - name: Refresh entity pages from the final catalogue projection
+        run: python3 scripts/catalogue/enrich_entities.py
+
       - name: Verify generated category SEO output
         run: python3 scripts/audit/test_entity_category_rendered_output.py
 
