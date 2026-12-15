@@ -79,6 +79,11 @@ assert.match(fulfillmentMigration, /add column if not exists fulfillment_method 
 assert.match(fulfillmentMigration, /shipping_postal_code drop not null/);
 assert.match(createOrder, /country !== "IN"/);
 assert.ok(createOrder.includes("assertLiveCheckoutApproved(config)"), "Only new order creation must enforce the live-checkout gate.");
+assert.match(createOrder, /Deno\.env\.get\("SB_EXECUTION_ID"\)/, "Checkout failures must be correlated with the Supabase execution ID.");
+assert.match(createOrder, /if \(error\.status >= 500\)/, "Server-side checkout failures must be logged with their safe error code.");
+assert.match(createOrder, /code: error\.code,[\s\S]*status: error\.status/, "Checkout logs must include the stable error code and status without customer payloads.");
+assert.match(createOrder, /errorName: error instanceof Error \? error\.name : typeof error/, "Unexpected checkout errors must log a safe exception type.");
+
 assert.match(createOrder, /const shippingPaise = 0/);
 assert.match(createOrder, /delivery_quote_required: fulfillmentMethod === "delivery"/);
 assert.doesNotMatch(createOrder, /calculateDelhiveryPrepaidCharge|chargesUrl|estimatedWeightGrams|hasCompleteWeights|delhivery_shipping_weight_invalid|delhivery_shipping_weights_missing/,
