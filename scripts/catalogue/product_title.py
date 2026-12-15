@@ -30,6 +30,22 @@ DISTINGUISHING_SUFFIX_RE = re.compile(
 
 INCOMPLETE_TRAILING_WORDS = {"and", "or", "with", "of", "for", "plus"}
 
+# GSC-supported concise product-name projections. These values affect only the
+# document-title string; the catalogue name, H1, description, fitment and schema
+# retain the full verified source identity.
+SEO_PRODUCT_NAME_OVERRIDES: dict[str, str] = {
+    "SVKS000981": "DEF 20L Bucket",
+    "SVKS000188": "Water Pump ACE/Magic",
+}
+
+
+def seo_product_name_for_title(product_id: str, product_name: str) -> str:
+    """Return an evidence-backed compact name for the HTML title only."""
+    key = re.sub(r"\s+", " ", str(product_id or "")).strip()
+    return SEO_PRODUCT_NAME_OVERRIDES.get(key, str(product_name or "").strip())
+
+
+
 def _trim_incomplete_product_phrase(fragment: str) -> str:
     """Avoid SEO titles ending with a dangling operator or an open qualifier."""
     value = str(fragment or "").rstrip(" ,;:-+&/(")
