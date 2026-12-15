@@ -39,6 +39,7 @@ class CategoryPageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.metadata: dict[str, str] = {}
         self.links: list[tuple[str, str]] = []
+        self.alternate_hrefs: dict[str, str] = {}
         self.title_parts: list[str] = []
         self.h1_parts: list[str] = []
         self.in_title = False
@@ -55,7 +56,12 @@ class CategoryPageParser(HTMLParser):
             if key:
                 self.metadata[key.casefold()] = attributes.get("content", "")
         elif tag == "link":
-            self.links.append((attributes.get("rel", "").casefold(), attributes.get("href", "")))
+            rel = attributes.get("rel", "").casefold()
+            href = attributes.get("href", "")
+            self.links.append((rel, href))
+            hreflang = attributes.get("hreflang", "").casefold()
+            if "alternate" in rel.split() and hreflang:
+                self.alternate_hrefs[hreflang] = href
         elif tag == "title":
             self.in_title = True
         elif tag == "h1" and not self.h1_parts:
@@ -143,6 +149,25 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                 robots = parser.metadata.get("robots", "").casefold()
                 self.assertIn("index", robots)
                 self.assertNotIn("noindex", robots)
+
+    def test_priority_category_hreflang_is_region_targeted_and_reciprocal(self) -> None:
+        for slug in APPROVED:
+            expected = {
+                "en-in": f"https://www.souviks.co.in/en/categories/{slug}",
+                "bn-in": f"https://www.souviks.co.in/bn/categories/{slug}",
+                "hi-in": f"https://www.souviks.co.in/hi/categories/{slug}",
+                "x-default": f"https://www.souviks.co.in/en/categories/{slug}",
+            }
+            for language in ("en", "hi", "bn"):
+                with self.subTest(category=slug, language=language):
+                    parser = CategoryPageParser()
+                    page_path = ROOT / language / "categories" / f"{slug}.html"
+                    parser.feed(page_path.read_text(encoding="utf-8"))
+                    self.assertEqual(parser.alternate_hrefs, expected)
+                    self.assertEqual(
+                        parser.canonical,
+                        f"https://www.souviks.co.in/{language}/categories/{slug}",
+                    )
 
     def test_generated_subcategory_gallery_counts_match_the_active_catalogue(self) -> None:
         for slug in APPROVED:
