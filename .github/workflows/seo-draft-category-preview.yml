@@ -9,6 +9,12 @@ on:
       - "en/index.html"
       - "hi/index.html"
       - "bn/index.html"
+      - "en/*.html"
+      - "en/**/*.html"
+      - "bn/*.html"
+      - "bn/**/*.html"
+      - "hi/*.html"
+      - "hi/**/*.html"
       - "assets/data/categories.json"
       - "en/brands/tata-genuine-parts.html"
       - "bn/brands/tata-genuine-parts.html"
@@ -232,7 +238,13 @@ jobs:
             en/products/886720000003-assy-water-pump-tata-acemagic.html \
             bn/products/886720000003-assy-water-pump-tata-acemagic.html \
             hi/products/886720000003-assy-water-pump-tata-acemagic.html \
-            en/products/886720000004-water-pump-2518-e3-mod-high-flow.html
+            en/products/886720000004-water-pump-2518-e3-mod-high-flow.html \
+            ':(glob)en/*.html' \
+            ':(glob)en/**/*.html' \
+            ':(glob)bn/*.html' \
+            ':(glob)bn/**/*.html' \
+            ':(glob)hi/*.html' \
+            ':(glob)hi/**/*.html'
 
           if git diff --cached --quiet; then
             echo "Generated category/product HTML and catalogue projections already match the approved source data."
