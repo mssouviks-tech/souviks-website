@@ -12,8 +12,9 @@
 - [Technical SEO audit register](technical-seo-audit-register-2026-12-12.md) — robots, sitemap, hreflang, canonical, schema and live-verification evidence.
 - [Production performance baseline](production-performance-baseline-2026-12-12.md) — current synthetic browser LCP and expanded monitor scope.
 - [Production metadata baseline](production-metadata-baseline-2026-12-15.md) — live production tag audit for seven priority landing pages and seven PDPs; separates production state from PR preview.
-- [Live verification and next step — 15 December](live-verification-and-next-step-2026-12-15.md)
-- [GSC and GA4 access guide — 15 December](gsc-ga4-access-guide-2026-12-15.md) — exact owner/API setup for URL Inspection, Tag Assistant/DebugView event testing, and the Search Console Links export. — fresh mobile/desktop PageSpeed results, homepage canonical/hreflang checks, PR workflow correction and remaining P0 evidence gaps.
+- [Live verification and next step — 15 December](live-verification-and-next-step-2026-12-15.md) — fresh mobile/desktop PageSpeed results, homepage canonical/hreflang checks, PR workflow correction and remaining P0 evidence gaps.
+- [GSC and GA4 access guide — 15 December](gsc-ga4-access-guide-2026-12-15.md) — exact owner/API setup for URL Inspection, Tag Assistant/DebugView event testing, and the Search Console Links export.
+- [GSC Links review — 15 December 2026](gsc-links-review-2026-12-15.md) — four-row latest-links export, initial referring-host classifications, Cloudflare Pages preview signal and evidence limitations.
 - [GSC URL Inspection access gap and live technical crawl — 15 December](gsc-url-inspection-access-and-live-crawl-2026-12-15.md) — 15 live page URLs across five templates and three locales, robots/sitemap checks, structured-data presence, and the exact missing authenticated Google URL Inspection API capability.
 - [Merchant Center readiness](merchant-center-readiness.md) — product rich-result and free-listing conditions; live account/feed checks remain open.
 - [Competitor response register](competitor-response-register.md) — PartsDeal, Trendy Automobile Components and CV Spares feature comparison and response actions.
