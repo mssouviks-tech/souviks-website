@@ -389,3 +389,14 @@ The Tag Assistant file also contained no `generate_lead` event after the cancell
 - If DebugView receives the events but the Data API report does not, retain the browser dispatch and recheck the processed reporting API after the normal processing window.
 - If DebugView does not receive them, inspect the Google tag destination, consent state and event-dispatch path before changing event definitions.
 - For the lead, only the post-EmailJS-success `generate_lead` event qualifies; for purchase, only the server-confirmed paid flow qualifies.
+
+
+## 15 December 2026 — owner-confirmed failed form and checkout attempts
+
+The owner confirmed that neither the Request-a-Part submission nor either checkout attempt produced a success confirmation. This supersedes the earlier conditional assumption that the Request-a-Part form may have succeeded during the Tag Assistant trace.
+
+- **Request-a-Part:** Tag Assistant's cancelled `gtm.formSubmit` is not a lead. No `generate_lead` was present, and the owner confirms there was no success confirmation. Do not count a lead. The PR now guards EmailJS initialization inside the form submit error path; this is not yet deployed.
+- **Checkout:** Tag Assistant captured two `begin_checkout` events, but no `add_shipping_info`, `purchase` or successful payment hand-off. Supabase recorded two `cashfree-create-order` POST responses as HTTP 503 (15 Dec, 20:15:49 and 20:20:05 IST). No purchase event should be emitted or inferred.
+- **Deployment:** the active Supabase create-order function is v29 and does not match the current repository's goods-only checkout code; the active function list does not include the documented `freight-quote` function. The exact 503 code is unavailable in the request logs, so the immediate runtime trigger remains unresolved.
+
+**Measurement decision:** conversion instrumentation is not validated. Resume testing only after the client fix is deployed and the order/freight Edge Functions plus migrations are synchronized. A successful lead requires confirmed EmailJS acceptance; a purchase requires server-confirmed paid status. Do not use `gtm.formSubmit`, `begin_checkout` or a 503 response as a conversion.
