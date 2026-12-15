@@ -171,3 +171,65 @@ This seven-day pulse is a separate operational check, not a replacement for the 
 The event-name result contained no rows for `request_part_start`, `request_part_submit`, `generate_lead` or `purchase`. The returned `conversions` column was null for every event row, so this pulse does not establish conversion counts. A missing analytics event is not proof that no enquiry or order occurred; first-party lead and paid-order reconciliation remains required.
 
 This one-day pulse is kept separate from the 91-day GA4 baseline and the 7–13 December pulse. Do not combine their counts or infer a trend from different reporting windows.
+
+
+## 15 December 2026 rolling seven-day production pulse — retrieved 15 December
+
+**Source:** Authenticated Supermetrics GA4 reporting connector; live query (\`cache_used=false\`).
+**Property:** \`556058033\` / stream \`15850488562\` / Measurement ID \`G-FDLYP5QB8V\`.
+**Filter:** \`hostName == www.souviks.co.in\`.
+**Date window:** 8 December–14 December 2026, inclusive (Asia/Kolkata). The current day was not included in this rolling seven-day result.
+
+### Acquisition
+
+| Channel | Sessions | Engaged sessions | Conversions reported |
+|---|---:|---:|---:|
+| Organic Search | 181 | 103 | 0 |
+| Direct | 906 | 8 | 0 |
+| AI Assistant | 22 | 17 | 0 |
+| Unassigned | 19 | 4 | 0 |
+| Referral | 1 | 1 | 0 |
+
+Organic Search engagement rate from this result is 56.91% (103 / 181). Keep the channel scope separate from the overall event counts below.
+
+### Production-host event counts
+
+| Event | Event count |
+|---|---:|
+| \`page_view\` | 1,385 |
+| \`session_start\` | 1,130 |
+| \`first_visit\` | 1,103 |
+| \`user_engagement\` | 417 |
+| \`view_item\` | 329 |
+| \`search\` | 88 |
+| \`scroll\` | 58 |
+| \`view_item_list\` | 47 |
+| \`select_item\` | 40 |
+| \`view_search_results\` | 11 |
+| \`add_to_cart\` | 4 |
+| \`form_start\` | 4 |
+| \`click\` | 3 |
+| \`request_part_click\` | 3 |
+| \`whatsapp_click\` | 3 |
+
+A second query by date/event/page path returned the three \`request_part_click\` events on:
+- 8 December: \`/en/brands/alok\` (1)
+- 9 December: \`/en/products\` (1)
+- 14 December: \`/en/products?sort=price-desc&vehicles=Eicher+1110\` (1)
+
+No rows were returned in the 8–14 December window for \`form_submit\`, \`request_part_start\`, \`request_part_submit\`, \`generate_lead\`, \`purchase\`, \`email_click\`, \`phone_click\` or \`rfq_click\`.
+
+### Conversion and purchase validation
+
+| Metric | Reported total |
+|---|---:|
+| Conversions | 0 |
+| Transactions | 0 |
+| Ecommerce purchases | 0 |
+| Key events — \`qualify_lead\` | 0 |
+| Key events — \`purchase\` | 0 |
+| Key events — \`close_convert_lead\` | 0 |
+
+**Interpretation:** this is another live reporting snapshot with no measured submitted-enquiry or purchase events. It is not proof that Souviks received no enquiries or orders. Validate the live form journey in DebugView/Realtime and reconcile with first-party lead records, orders and invoices before using these metrics for SEO conversion claims.
+
+This 8–14 December window overlaps the earlier 7–13 December pulse by six days. Treat it as a refreshed rolling snapshot, not an independent period-on-period comparison. The query was live and uncached; the absence of expected events is still subject to GA4 event collection, processing and connector/reporting semantics.
