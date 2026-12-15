@@ -46,6 +46,28 @@ The production H1s are unchanged across the seven sample pages. The staged PR in
 
 All seven product pages also returned a self-canonical and `index,follow,max-image-preview:large`. The two identifier-semantic cases are important: the existing catalogue has a branded product number and a separate manufacturer/OE reference. The staged PR changes the product SEO/schema helper to prefer `part_number` / `partNumber` for Product MPN and retains separate OEM/manufacturer reference data. The rendered-output contract now asserts the correct MPN and that the secondary reference remains visible.
 
+## 2A. Expanded PDP spot-checks — production state
+
+Additional production title/H1/meta observations retrieved on 15 December extend the initial seven-PDP sample. These are targeted spot-checks, not an exhaustive catalogue crawl.
+
+| Product / SKU context | Production title tag | H1 | Production issue |
+|---|---|---|---|
+| Tata Genuine Parts 886335000005 | `Tata Genuine Parts - 886335000005 - ACE Crown Wheel & | Souviks` | ACE Crown Wheel & Pinion Set 39x8 | The title cuts off the component phrase before “Pinion”. |
+| Tata Genuine Parts 554629100110 | `Tata Genuine Parts - 554629100110 - Clutch Master Cylinder | Souviks` | Clutch Master Cylinder with Hose BS6 | The title drops the “with Hose BS6” qualifier. |
+| TVS Girling / SVKS000119 — CMC Assy 29066705, Tata 2515/3515 application | `TVS Girling - 29068117 - CMC Assy 29066705 - TML 2515/3515 | Souviks` | CMC Assy 29066705 - TML 2515/3515 | The meta description incorrectly labels secondary reference `278229100111` as “Part No.” despite the catalogue primary part number being `29068117`. |
+| TVS Girling / SVKS000482 — Clutch Master Cylinder, Tata LPT application | `TVS Girling - 29068117 - Clutch Master Cylinder | Souviks` | Clutch Master Cylinder | The meta description has the same secondary-reference/primary-part label mismatch. This is a separate active product record from SVKS000119; do not merge the two on shared reference alone. |
+| Fleetguard / SVKS000001 — Filter Assy. Kit | `Fleetguard - LF19662 - Filter Assy. Kit | Souviks` | Filter Assy. Kit | The meta description labels `278609113002` as “Part No.” while the catalogue primary Fleetguard part number is `LF19662`. The product description still correctly avoids asserting fuel/oil circuit or FS19662 interchangeability. |
+| Tata Genuine Parts 886720000003 | `Tata Genuine Parts - 886720000003 - Assy. Water Pump | Souviks` | Assy. Water Pump ACE/Magic/Super Ace/Venture | Title omits the vehicle-variant set that remains in the H1. |
+
+The canonical catalogue records confirm the primary values `LF19662` for SVKS000001 and `29068117` for both TVS Girling records. Their secondary `manufacturer_part_number` values are `278609113002` and `278229100111`, respectively. The helper code already prefers `part_number` / `partNumber`; the defect investigation found that the draft-preview workflow’s explicit `git add` list omitted these three product pages, so any generated changes to them were not committed to the PR branch. The workflow staging list and regression targets have now been expanded to include them. Their corrected generated HTML is **not yet verified** on the current HEAD.
+
+## 2B. Preview workflow and verification status — 15 December
+
+- The generator job completed on parent commit `1e2b76f` and pushed `c2bd02f`. It ran the priority SEO tests, but the fixed staging list did not include SVKS000001 or either 29068117 page. The branch therefore retained their old HTML and could not demonstrate corrected snippets for those records.
+- PR #291 now adds the three pages to the generator commit list and to the rendered-output test targets. The assertion that rejects a secondary reference labelled as “Part No.” was also corrected; its prior double-escaped regular expression did not reliably match the label.
+- The current PR head’s workflow runs are marked `action_required` and have no executed jobs. The new changes are therefore pending GitHub Actions approval/maintainer action, not failed code checks.
+- The previous Lighthouse step was skipped because its change classifier did not detect browser-visible performance changes. This does not count as mobile visual QA or a Lighthouse pass for this new head.
+
 ## 3. Required verification against PR #291
 
 - [x] Capture production title, H1, meta description, canonical and robots values for all seven strategy landing pages.
