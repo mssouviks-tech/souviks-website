@@ -411,3 +411,15 @@ Detailed single-day counts: [GA4 live measurement baseline](ga4-live-measurement
 - [ ] Inspect the full new candidate diff and run the appropriate release gates. Keep PR #291 Draft; no production release has been made.
 
 Evidence and detailed tag values: [production metadata baseline — 15 December 2026](production-metadata-baseline-2026-12-15.md).
+
+
+## SEO preview generation correction — 15 December 2026
+
+A generated-output inspection found that the five English priority category pages could show correct "Browse by" subcategory counts while the corresponding product-gallery headings retained the full category total. For example, Filters had 31 Air Filter products in the catalogue but the rendered gallery label showed 113.
+
+The entity gallery generator groups product records by subcategory and calculates each gallery count from that subgroup. The draft preview workflow was missing the final entity-page refresh used by the full catalogue publishing sequence: it ran entity enrichment before the product projection build, but did not refresh the entity pages after that build.
+
+- [x] Added a final `enrich_entities.py` pass after the product projection build in the SEO preview workflow.
+- [x] Extended the generated-category regression to compare every rendered priority category gallery count against active `catalogue-index.json` records grouped by `subcategory_id`.
+- [x] Kept the title/H1 and canonical/robots assertions in the same generated-output contract.
+- [ ] Current-head GitHub Actions execution and regenerated HTML remain pending; the workflow has not yet been approved/run on the latest PR head. Do not mark the count correction validated until the test passes and the regenerated preview HTML is inspected.
