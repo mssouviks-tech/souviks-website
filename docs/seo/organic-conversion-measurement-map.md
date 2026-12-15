@@ -1,7 +1,7 @@
 # Organic Search and Conversion Measurement Map
 
 **Programme:** Souviks SEO Growth Strategy 2027
-**Status:** Implementation mapping based on repository contracts and a 14 December live GA4 event snapshot. The production Measurement ID has been matched to property `556058033`; successful lead/purchase event receipt and first-party sales reconciliation remain open. A live page-path report also identified customer form fields in PDP GET URLs; a draft-side handoff and URL-sanitisation fix is staged in PR #291.
+**Status:** Implementation mapping based on repository contracts and live GA4 event snapshots through 15 December 2026. The production Measurement ID has been matched to property `556058033`; successful lead/purchase event receipt and first-party sales reconciliation remain open. A live page-path report also identified customer form fields in PDP GET URLs; a draft-side handoff and URL-sanitisation fix is staged in PR #291.
 
 ## 1. Reporting hierarchy
 
@@ -116,6 +116,9 @@ The GA4 purchase event represents the verified goods/payment event, not a later 
 A read-only Supermetrics query confirmed that the production-configured property `556058033` / Measurement ID `G-FDLYP5QB8V` returns production-host events. It returned 1,050 Organic Search sessions and 607 engaged sessions for 11 September–10 December 2026. It returned `view_item`, `search`, `add_to_cart`, `request_part_click`, `whatsapp_click`, `phone_click`, `email_click`, `rfq_click` and generic `form_submit` events. The event report did not return `request_part_start`, `request_part_submit`, `generate_lead` or `purchase`; configured key-event and ecommerce-purchase queries returned no rows. Full counts and limitations are recorded in [the live GA4 baseline](ga4-live-measurement-baseline-2026-12-14.md).
 
 A second production-host pulse for 7–13 December 2026 on the same property returned 1,427 page views, 333 product views, 87 searches, 6 cart additions, 5 generic form starts, 2 Request-a-Part CTA clicks and 1 WhatsApp click. It again returned no rows for `request_part_start`, `request_part_submit`, `generate_lead` or `purchase`, and no conversion/key-event rows. This reinforces the need to debug the current form/payment journey; it is not evidence that actual enquiries/orders were zero. The event counts are recorded in the seven-day pulse section of the live GA4 baseline.
+
+A refreshed read-only GA4 query retrieved on 15 December for 8–14 December 2026 returned 181 Organic Search sessions and 103 engaged sessions on the production hostname. The same window returned 1,385 page views, 329 product-detail views, 4 generic form starts, 3 Request-a-Part CTA clicks and 3 WhatsApp clicks. A path-filtered event query returned no rows for `form_submit`, `request_part_start`, `request_part_submit`, `generate_lead`, `purchase`, `email_click`, `phone_click` or `rfq_click`; conversions, transactions, ecommerce purchases and the configured lead/purchase key-event metrics were all zero in the reporting result. The three Request-a-Part clicks were on `/en/brands/alok`, `/en/products` and a filtered `/en/products` listing. These are telemetry gaps, not evidence of zero actual enquiries or orders. See the 15 December rolling pulse in `ga4-live-measurement-baseline-2026-12-14.md`.
+
 
 - [x] Confirm that the authenticated GA4 connector can query events on `www.souviks.co.in`; every report must retain this production-host filter.
 - [x] Match the current production code's Measurement ID to the connected GA4 web stream and select the corresponding property for reporting; see the stream identity table in the GA4 baseline.
