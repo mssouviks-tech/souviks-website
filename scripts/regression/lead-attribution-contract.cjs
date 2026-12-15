@@ -9,6 +9,7 @@ const attribution = read("assets/js/attribution.js");
 const refactor = read("scripts/js/refactor.py");
 const contact = read("assets/js/bundles/contact.js");
 const requestPart = read("assets/js/bundles/request-part.js");
+const requestPartPage = read("en/request-part.html");
 const accountSubmit = read("assets/js/account/rfq-submit.js");
 const standaloneSubmit = read("assets/js/request-quote/standalone-rfq-submission.js");
 
@@ -57,6 +58,8 @@ for (const [label, source, leadType] of [
 }
 
 assert.ok(requestPart.includes("const getEmailClient = () => {"), "Request-a-Part must resolve EmailJS lazily inside the submit flow");
+assert.ok(requestPartPage.includes("@emailjs/browser@4/dist/email.min.js"), "Request-a-Part must use the documented EmailJS Browser SDK v4 API contract");
+assert.ok(requestPart.includes('client.init({ publicKey: "HYXrRpK5XSEAGf5s2" })'), "Request-a-Part must provide the required EmailJS v4 publicKey options object");
 assert.ok(requestPart.includes('client.init({ publicKey: "HYXrRpK5XSEAGf5s2" })'), "Request-a-Part must initialize EmailJS v4 with its required options object");
 assert.ok(requestPart.includes("const emailClient = getEmailClient();"), "Request-a-Part submit must surface EmailJS load/init failures through its error handler");
 assert.ok(
