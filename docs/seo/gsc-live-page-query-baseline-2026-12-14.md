@@ -175,3 +175,33 @@ The connector's page + device reports also returned an unclassified `(unknown),(
 **Interpretation:** Identifiable mobile query demand is clearest for Filters, Tata Signa, Tata Ace and TVS Girling. Tata Genuine Parts has a mobile exact-reference click and one mobile branded query, while broader Tata-branded queries are more visible on desktop. The identifiable Suspension & Steering yoke/teeth and drag-link manufacturer/supplier terms are desktop-only in this recent sample; the mobile query sample is sparse.
 
 **Limitation:** The unknown page/device row accounts for a large share of impressions and all or most clicks for several URLs. Do not calculate full mobile-versus-desktop CTR, share-of-impressions, or ranking gaps from the explicit rows above. The device-filtered query examples are useful for page-intent diagnosis, not a substitute for reconciled device totals. Keep any mobile prioritisation grounded in the known query sample and independent GA4/CrUX evidence.
+
+## 6. Refreshed priority-page performance pulse — retrieved 15 December 2026
+
+**Source:** Authenticated Google Search Console reporting connector; live, uncached query for `last_28_days`, Web search, filtered to the seven strategy priority URLs and their localized counterparts. This is a Search Console performance report, not URL Inspection.
+
+| Page URL | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| `/en/vehicles/tata-signa` | 8 | 610 | 1.31% | 11.75 |
+| `/en/brands/tvs-girling` | 7 | 619 | 1.13% | 8.34 |
+| `/en/brands/tata-genuine-parts` | 6 | 444 | 1.35% | 16.72 |
+| `/en/vehicles/tata-ace` | 5 | 462 | 1.08% | 20.31 |
+| `/en/categories/filters` | 4 | 944 | 0.42% | 10.63 |
+| `/en/vehicles/tata-lpt` | 4 | 366 | 1.09% | 11.51 |
+| `/bn/brands/tata-genuine-parts` | 2 | 11 | 18.18% | 14.64 |
+| `/en/categories/suspension-steering` | 1 | 513 | 0.19% | 19.80 |
+| `/bn/categories/filters` | 0 | 1 | 0% | 6.00 |
+| `/bn/vehicles/tata-ace` | 0 | 1 | 0% | 10.00 |
+| `/bn/vehicles/tata-signa` | 0 | 2 | 0% | 10.00 |
+| `/hi/categories/filters` | 0 | 2 | 0% | 5.00 |
+| `/hi/categories/suspension-steering` | 0 | 3 | 0% | 9.33 |
+
+### Reading the pulse
+
+- The seven English strategy URLs together recorded 35 clicks from 3,958 impressions (calculated aggregate CTR 0.88%). This sum covers only these seven URL rows; it is not a sitewide metric.
+- Filters has the largest English impression volume (944) but the lowest click-through rate (0.42%) among the seven English targets. The production title remains generic in the recorded 15 December metadata baseline; the improved title is still preview-only.
+- TVS Girling has the highest English average position of the seven targets (8.34) and a 1.13% CTR. Tata Signa is the highest-click English target (8 clicks).
+- Suspension & Steering has 513 English impressions and 1 click (0.19%) with average position 19.80. Its mobile lab performance was also the weakest priority-page sample in the 15 December PSI snapshot recorded separately; do not confuse lab performance with field CWV.
+- Bengali and Hindi page rows remain sparse. A missing URL row in this report means no row was returned under this query, not proof of non-indexation.
+
+**Limitations:** last_28_days is the connector's relative date range at retrieval time; preserve the 15 December retrieval timestamp when comparing a later pulse. Do not average the returned average-position values across pages. Do not interpret these page metrics as URL Inspection, index status or Google-selected canonical. This report shows pre-release production performance; PR #291 remains Draft and the regenerated metadata is not in production.
