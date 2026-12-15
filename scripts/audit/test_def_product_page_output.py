@@ -152,7 +152,7 @@ class DefProductPageTests(unittest.TestCase):
         parser = ProductPageParser()
         parser.feed(page_path.read_text(encoding="utf-8"))
 
-        self.assertIn("Tata Genuine DEF", parser.title)
+        self.assertIn("DEF 20L Bucket", parser.title)
         self.assertIn(PART_NUMBER, parser.title)
         self.assertEqual(parser.h1, "Tata Genuine DEF 20L bucket")
 
@@ -181,6 +181,7 @@ class DefProductPageTests(unittest.TestCase):
         self.assertIsNotNone(product)
         self.assertEqual(product.get("sku"), PRODUCT_ID)
         self.assertEqual(product.get("mpn"), PART_NUMBER)
+        self.assertEqual(product.get("name"), "Tata Genuine DEF 20L bucket")
         schema_description = product.get("description", "")
         self.assertIn("Diesel Exhaust Fluid (DEF)", schema_description)
         self.assertIn("Selective Catalytic Reduction (SCR)", schema_description)
