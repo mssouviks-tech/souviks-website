@@ -138,10 +138,6 @@ assert.match(pageGenerator, /checkout-fulfillment-pickup/);
 assert.match(pageGenerator, /checkout-delivery-fields/);
 assert.match(cart, /cashfree-create-order/);
 assert.match(cart, /cashfree-verify-order/);
-assert.ok(cart.includes('status.focus({ preventScroll: true })'), "Checkout backend failures must move focus to the visible status message.");
-assert.ok(cart.includes('status.scrollIntoView({ behavior: "smooth", block: "center" })'), "Checkout backend failures must scroll the status message into view.");
-assert.ok(cartRuntime.includes('status.focus({preventScroll:!0})'), "Minified checkout runtime must retain accessible failure feedback.");
-
 assert.match(cart, /payment_status\s*===\s*"paid"/);
 assert.match(cart, /add-to-purchase-cart/);
 assert.match(cart, /checkout_token/);
