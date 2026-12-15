@@ -5,6 +5,10 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - ".github/workflows/seo-draft-category-preview.yml"
+      - "index.html"
+      - "en/index.html"
+      - "hi/index.html"
+      - "bn/index.html"
       - "assets/data/categories.json"
       - "en/brands/tata-genuine-parts.html"
       - "assets/data/catalogue-index.json"
@@ -97,6 +101,10 @@ jobs:
         run: |
           set -euo pipefail
           git add -- \
+            index.html \
+            en/index.html \
+            hi/index.html \
+            bn/index.html \
             assets/data/catalogue-index.json \
             assets/data/products.json \
             assets/data/search.json \
