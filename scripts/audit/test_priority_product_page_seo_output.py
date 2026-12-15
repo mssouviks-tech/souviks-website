@@ -139,6 +139,15 @@ TARGETS = {
 }
 
 
+
+# This priced PDP follows the purchase-cart path and correctly has no
+# product-detail enquiry form. Keep it explicit so the enquiry-panel test
+# doesn't turn every SEO target into a forced RFQ page.
+PURCHASE_ONLY_TARGETS = {
+    "tata-genuine-208230100108-accelerator-cable-3105-mm-bs3",
+}
+
+
 class ProductMetadataParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -210,6 +219,16 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     source,
                     flags=re.I | re.S,
                 )
+                if slug in PURCHASE_ONLY_TARGETS:
+                    self.assertIsNone(aside, "A priced purchase-cart PDP must not render the quote-only enquiry panel")
+                    self.assertRegex(source, r"\badd-to-purchase-cart\b", "Expected the priced PDP purchase action")
+                    self.assertNotRegex(
+                        source,
+                        r'id=["\']pdpInquiry(?:Name|Phone|Vehicle|PartNumber|Requirement)["\']',
+                        "A purchase-only PDP must not include stale enquiry fields",
+                    )
+                    continue
+
                 self.assertIsNotNone(aside, "Missing PDP enquiry panel")
                 controls = re.findall(
                     r'<(?:input|textarea|select)\b[^>]*>',
