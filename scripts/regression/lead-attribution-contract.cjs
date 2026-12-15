@@ -56,6 +56,15 @@ for (const [label, source, leadType] of [
   );
 }
 
+assert.ok(requestPart.includes("const getEmailClient = () => {"), "Request-a-Part must resolve EmailJS lazily inside the submit flow");
+assert.ok(requestPart.includes('client.init("HYXrRpK5XSEAGf5s2")'), "Request-a-Part must initialize EmailJS only after verifying its client exists");
+assert.ok(requestPart.includes("const emailClient = getEmailClient();"), "Request-a-Part submit must surface EmailJS load/init failures through its error handler");
+assert.ok(
+  requestPart.indexOf('form.addEventListener("submit"') < requestPart.indexOf("const emailClient = getEmailClient();"),
+  "Request-a-Part must register its submit handler before attempting EmailJS initialization"
+);
+assert.doesNotMatch(requestPart, /^\s*emailjs\.init\(/m, "EmailJS must not be initialized unguarded before the submit handler");
+
 for (const [label, source] of [
   ["account RFQ", accountSubmit],
   ["standalone authenticated RFQ", standaloneSubmit],
