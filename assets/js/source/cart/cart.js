@@ -674,11 +674,6 @@
                 review?.scrollIntoView({ behavior: "smooth", block: "nearest" });
             } catch (error) {
                 setStatus(status, String(error?.message || T.reviewFailed), "error");
-                if (status) {
-                    status.setAttribute("tabindex", "-1");
-                    status.focus({ preventScroll: true });
-                    status.scrollIntoView({ behavior: "smooth", block: "center" });
-                }
             } finally {
                 isPreparing = false;
                 if (reviewButton) {
