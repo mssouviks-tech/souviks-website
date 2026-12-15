@@ -48,6 +48,24 @@ TARGETS = {
         "brand": "Tata Genuine Parts",
         "required_title_terms": ("High Flow",),
     },
+    "19606200-filter-assy-kit": {
+        "part": "LF19662",
+        "brand": "Fleetguard",
+        "required_title_terms": ("LF19662",),
+        "forbidden_meta_part_number": "278609113002",
+    },
+    "29068117-clutch-master-cylinder": {
+        "part": "29068117",
+        "brand": "TVS Girling",
+        "required_title_terms": ("Clutch Master Cylinder",),
+        "forbidden_meta_part_number": "278229100111",
+    },
+    "29068117-cmc-assy-29066705-tml-25153515": {
+        "part": "29068117",
+        "brand": "TVS Girling",
+        "required_title_terms": ("CMC Assy 29066705",),
+        "forbidden_meta_part_number": "278229100111",
+    },
     "lf0902800-lf9028": {
         "part": "LF9028",
         "brand": "Fleetguard",
@@ -187,7 +205,7 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 forbidden_meta_part_number = expected.get("forbidden_meta_part_number")
                 if forbidden_meta_part_number:
                     mislabelled_reference = re.search(
-                        rf"\\bPart No\\.\\s*{re.escape(forbidden_meta_part_number)}\\b",
+                        rf"\bPart No\.\s*{re.escape(forbidden_meta_part_number)}\b",
                         description,
                         flags=re.IGNORECASE,
                     )
