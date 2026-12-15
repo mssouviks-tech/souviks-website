@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from product_title import (  # noqa: E402
     build_product_page_title,
+    seo_product_name_for_title,
     shorten_product_name_for_title,
     unique_vehicle_title_variants,
 )
@@ -292,6 +293,41 @@ class ProductTitleShorteningTests(unittest.TestCase):
         ]
         self.assertEqual(unique_vehicle_title_variants(products), {})
 
+
+
+    def test_gsc_supported_product_name_overrides_only_affect_title_projection(self) -> None:
+        cases = [
+            (
+                "SVKS000981",
+                "Tata Genuine DEF 20L bucket",
+                "DEF 20L Bucket",
+                "886399000003",
+            ),
+            (
+                "SVKS000188",
+                "Assy. Water Pump ACE/Magic/Super Ace/Venture",
+                "Water Pump ACE/Magic",
+                "886720000003",
+            ),
+        ]
+        for product_id, original_name, compact_name, part in cases:
+            with self.subTest(product_id=product_id):
+                title_name = seo_product_name_for_title(product_id, original_name)
+                self.assertEqual(title_name, compact_name)
+                title = build_product_page_title(
+                    "Tata Genuine Parts", part, title_name
+                )
+                self.assertLessEqual(len(title), 70)
+                self.assertIn(compact_name, title)
+                self.assertIn(part, title)
+        self.assertEqual(
+            seo_product_name_for_title("SVKS000981X", "A different product"),
+            "A different product",
+        )
+        self.assertEqual(
+            seo_product_name_for_title("SVKS000188X", "A different product"),
+            "A different product",
+        )
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
