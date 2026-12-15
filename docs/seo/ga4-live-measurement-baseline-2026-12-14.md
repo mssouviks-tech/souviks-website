@@ -317,3 +317,43 @@ This check explains which missing event rows should be expected on current produ
 5. Validate `purchase` only after a server-confirmed paid sandbox or owner-approved test order. Reconcile its transaction ID to the order record.
 
 The current reporting connector cannot expose DebugView or prove that a browser action was received in real time. Use the access instructions in `gsc-ga4-access-guide-2026-12-15.md` for the exact Tag Assistant and permission steps.
+
+## Tag Assistant export review — 15 December 2026
+
+**Source:** Owner-uploaded Tag Assistant export, captured 15 December 2026 at 20:23:20 IST.  
+**Origin:** `https://www.souviks.co.in`  
+**Google tag destination:** `G-FDLYP5QB8V`  
+**Privacy handling:** the raw export contains form field identifiers and interaction detail. It is not committed to the repository; this document records only event and execution summaries.
+
+### Capture summary
+
+The trace contains five page groups across the production hostname: `/`, `/en/`, `/en/request-part` and `/en/cart` (the homepage was revisited). The base Google tag/configuration loaded on the captured pages. The container's initialization/All Pages rule and the listed Enhanced Measurement tags show successful execution in the captured trace.
+
+| Page / flow | Trace observation |
+|---|---|
+| Homepage | One `request_part_click` event recorded on `/en/`. |
+| Request-a-Part | Seven form-interaction events and one internal GTM `gtm.formSubmit` event. That form event has `gtm.formCanceled=true`. |
+| Cart | One `view_cart`, two `begin_checkout` events and two internal GTM `gtm.formSubmit` events; both form submits are cancelled by client-side handling. |
+| Purchase | No `purchase` event in the capture. |
+| Lead | No `generate_lead` event in the capture. |
+| Funnel start/submit | No `request_part_start` or `request_part_submit` event in the capture. |
+
+### Interpretation
+
+1. The base Google tag is present and the trace records app-level `request_part_click`, `view_cart` and `begin_checkout` events. This means analytics is not globally absent from the browser session.
+2. The Request-a-Part form uses JavaScript submission handling. Its cancelled `gtm.formSubmit` is an internal GTM auto-event, not proof of successful EmailJS delivery and not a GA4 `form_submit` success event.
+3. Current production `main` contains the `generate_lead` call only after EmailJS accepts a Request-a-Part submission. Because no `generate_lead` appears in this capture, the trace does not demonstrate a successful form-delivery event. Possible explanations include an unsuccessful/unfinished send or an event-dispatch issue; the export does not contain the EmailJS response needed to distinguish them.
+4. `request_part_start` and `request_part_submit` are implemented in PR #291 only, not current production `main`. Their absence in this production capture is expected until the PR is deployed.
+5. Current `main` emits `purchase` only after the server confirms `payment_status === "paid"`. No paid order is evidenced in this capture, so the missing purchase event is expected.
+6. Two `begin_checkout` events were recorded with the same one-item INR payload. The `main` cart source has one `begin_checkout` call inside the checkout-form submit handler and guards concurrent submissions with `isPreparing`. The trace therefore indicates two submit attempts; it does not, by itself, prove duplicate instrumentation. Confirm whether the checkout form was submitted twice.
+7. The trace marks consent storage states as granted through implicit entries, with no explicit Consent Mode default/update transition recorded in the captured messages. Validate the deployed consent implementation and actual banner/choice behaviour before treating this export as proof of explicit user consent.
+
+### Required follow-up
+
+- Ask the operator whether the Request-a-Part form displayed its success confirmation or an error after the captured submit.
+- If it displayed success, repeat one controlled test with Tag Assistant and GA4 DebugView open and check that `generate_lead` appears once after the EmailJS success response.
+- After PR #291 is released, verify `request_part_start` on the first field interaction and `request_part_submit` only after successful delivery.
+- Validate purchase tracking only through a server-confirmed paid sandbox order or an owner-approved real order; reconcile the transaction ID with the order record.
+- Review the two `begin_checkout` submissions against the operator's actions and confirm consent defaults/updates independently.
+
+**Evidence boundary:** Tag Assistant captures tag/container and data-layer activity. It is not a GA4 DebugView export and does not establish that an event was fully processed in GA4 reporting. The raw file is intentionally not stored in the PR.
