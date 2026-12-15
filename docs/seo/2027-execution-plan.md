@@ -434,3 +434,13 @@ A fresh source inspection of the five priority category templates found language
 - [x] Extended generated-output tests to require reciprocal `en-IN`, `bn-IN`, `hi-IN` and `x-default` targets on the English, Hindi and Bengali versions of all five priority categories.
 - [x] Included those 15 localized category HTML files in the preview-generated commit scope.
 - [ ] Current-head execution and preview output verification are pending; the codes have not yet been counted as corrected in the deployed preview.
+
+
+## Supplementary P0 evidence — owner uploads reviewed 15 December 2026
+
+- [x] Reviewed the production Tag Assistant export for tag initialization and event sequence. The capture records `request_part_click`, `view_cart` and two `begin_checkout` submit attempts. It contains no `generate_lead` or `purchase`; a successful Request-a-Part EmailJS response is not proven. See `ga4-live-measurement-baseline-2026-12-14.md`.
+- [x] Reviewed the populated four-row Search Console `Latest links` export and classified the three linking hostnames. See `gsc-links-review-2026-12-15.md`.
+- [ ] Confirm a successful Request-a-Part test in GA4 DebugView, then reconcile it to the first-party lead record. Do not count the cancelled GTM form-submit event as a delivered enquiry.
+- [ ] Obtain the Search Console Top linking sites/Top linked pages exports and verify Cloudflare Pages preview-host crawl controls. The four-row sample does not close the complete backlink baseline.
+
+These are supplementary evidence checks; they do not change the dated 14 December phase checklist ratio (24/57) or close the outstanding P0 blockers.
