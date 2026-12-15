@@ -400,3 +400,10 @@ The owner confirmed that neither the Request-a-Part submission nor either checko
 - **Deployment:** the active Supabase create-order function is v29 and does not match the current repository's goods-only checkout code; the active function list does not include the documented `freight-quote` function. The exact 503 code is unavailable in the request logs, so the immediate runtime trigger remains unresolved.
 
 **Measurement decision:** conversion instrumentation is not validated. Resume testing only after the client fix is deployed and the order/freight Edge Functions plus migrations are synchronized. A successful lead requires confirmed EmailJS acceptance; a purchase requires server-confirmed paid status. Do not use `gtm.formSubmit`, `begin_checkout` or a 503 response as a conversion.
+
+
+### RFP source-level diagnosis — EmailJS SDK v4
+
+The production Request-a-Part page loads `@emailjs/browser@4`, while its previous bundle used the older `emailjs.init(publicKeyString)` signature. EmailJS v4 changed `init()` to accept an options object containing the required `publicKey`. <https://www.emailjs.com/docs/sdk/init/> <https://github.com/emailjs-com/emailjs-sdk/releases>
+
+The old call was outside the submit try/catch and ran before the submit listener was attached. This combination could abort initialization before the form became interactive. PR #291 now uses the v4 options-object initializer inside the guarded submit path after listener registration. Treat this as the likely direct source cause, but retain the production runtime confirmation as an acceptance test because no browser exception/network trace was captured. The fix is not yet deployed.
