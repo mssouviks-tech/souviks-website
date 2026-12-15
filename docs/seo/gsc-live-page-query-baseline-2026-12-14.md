@@ -243,3 +243,82 @@ The uncached page+query export returned 178 rows across the seven URLs. It conta
 4. Compare the same exact 17 November–14 December window after the consolidated release, allowing time for recrawl. Do not claim a CTR uplift while the changes remain preview-only.
 
 **Limitations:** GSC query tables are capped/filtered reports and do not expose all search terms. A query shown for a page does not establish part equivalence, technical fitment, official PDF availability, manufacturer status or stock. This report contains no index verdict, last-crawl timestamp or Google-selected canonical.
+
+## Second live reporting refresh — 15 December 2026 (uncached reconciliation)
+
+**Source:** Authenticated Supermetrics Google Search Console reporting connector.  
+**Property:** `sc-domain:souviks.co.in`  
+**Search type:** Web / `STANDARD` report.  
+**Date windows:** 11 September–10 December 2026 (91 days); 16 October–14 November 2026 (previous 30 days); 15 November–14 December 2026 (current 30 days).  
+**Settings for the reconciliation queries:** `final_data=true`, `data_precision=1_NORMAL`, discrepancy correction disabled. Daily and device queries were uncached at retrieval.
+
+### Reconciled 91-day property total
+
+| Metric | Refreshed result |
+|---|---:|
+| Clicks | 1,073 |
+| Impressions | 48,239 |
+| Weighted CTR | 2.22% |
+| Impression-weighted average position | 10.05 |
+
+The uncached daily query returned 91 dated rows; summing those rows gives exactly **1,073 clicks and 48,239 impressions**. The separately queried device rows also reconcile exactly:
+
+| Device | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| Mobile | 877 | 36,589 | 2.40% | 8.74 |
+| Desktop | 196 | 11,546 | 1.70% | 14.16 |
+| Tablet | 0 | 104 | 0.00% | 13.97 |
+| **Total** | **1,073** | **48,239** | **2.22%** | **10.05** |
+
+An earlier query in the same review returned 1,049 clicks / 46,929 impressions. That alternate result is **superseded for this refresh**: it is not the figure adopted here because the later uncached daily series and device breakdown agree at 1,073 / 48,239. The 12 December archive's 1,050 / 43,322 remains a historical workbook snapshot, not the current live connector baseline. Do not average these totals.
+
+### Non-overlapping 30-day comparison
+
+| Metric | Previous: 16 Oct–14 Nov | Current: 15 Nov–14 Dec | Change |
+|---|---:|---:|---:|
+| Clicks | 324 | 683 | +110.8% |
+| Impressions | 12,444 | 33,525 | +169.4% |
+| CTR | 2.60% | 2.04% | -0.56 percentage points |
+| Average position | 11.14 | 10.21 | Improved by 0.93 positions |
+
+The earlier 15 December cached summary of 708 clicks / 34,840 impressions for the current 30-day window is superseded by the uncached 683 / 33,525 report and its matching device rows. The current 30-day device breakdown reconciles exactly:
+
+| Device | Previous clicks / impressions | Previous CTR / position | Current clicks / impressions | Current CTR / position |
+|---|---:|---:|---:|---:|
+| Mobile | 272 / 9,284 | 2.93% / 8.01 | 556 / 25,316 | 2.20% / 9.45 |
+| Desktop | 52 / 3,126 | 1.66% / 20.42 | 127 / 8,140 | 1.56% / 12.55 |
+| Tablet | 0 / 34 | 0.00% / 13.56 | 0 / 69 | 0.00% / 15.42 |
+| **Total** | **324 / 12,444** | **2.60% / 11.14** | **683 / 33,525** | **2.04% / 10.21** |
+
+**Interpretation:** impressions and clicks grew materially in the current comparison window, average position improved modestly, but CTR fell by 0.56 percentage points. This is a property-level change only; it cannot be attributed to PR #291 because the PR remains unmerged.
+
+### Seven strategy landing pages — latest 28 days (17 Nov–14 Dec)
+
+Page metrics were retrieved through exact URL filters. The page rows are a subset of site totals and must not be added to the property total.
+
+| Priority URL | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| Filters | 4 | 912 | 0.44% | 10.73 |
+| Suspension & Steering | 1 | 509 | 0.20% | 19.42 |
+| TVS Girling | 7 | 601 | 1.16% | 8.37 |
+| Tata Genuine Parts | 6 | 441 | 1.36% | 16.68 |
+| Tata Signa | 7 | 599 | 1.17% | 11.83 |
+| Tata LPT | 4 | 351 | 1.14% | 11.49 |
+| Tata Ace | 5 | 458 | 1.09% | 20.24 |
+| **Seven-page subtotal** | **34** | **3,871** | **0.88%** | — |
+
+### Updated page-filtered query signals (17 Nov–14 Dec)
+
+- **Filters:** `truck filters india aftermarket` — 41 impressions, average position 16.54; `filter gasket kit` — 22 impressions, position 36.05.
+- **Suspension & Steering:** `steering yoke & teeth manufacturer` — 16 impressions, position 34.94; `steering yoke & teeth supplier` — 16, position 32.31; `drag link manufacturer in india` — 11, position 42.82. These are query-intent signals only; do not claim Souviks manufactures these parts. The product catalogue's yokes remain classified under Cross Joint as half-yokes/cross holders, not as a separately verified steering-yoke line.
+- **Tata Genuine Parts:** `tata genuine parts` — 7 impressions, position 45.14; reference `885425092829` — 11 impressions / 1 click, position 7.09; reference `554629100109` — 7 impressions, position 6.86.
+- **Tata Signa:** `tata signa parts` — 15 impressions, position 12.53; `tata signa spare parts price list` — 12, position 11.50; `tata signa parts catalogue` — 8, position 22.13.
+- **Tata Ace:** `tata ace spare parts list` — 17 impressions, position 43.47; `tata super ace accessories` — 23, position 51.09; `tata ace accessories online` — 22, position 43.50. Keep Ace, Ace HT and Super Ace variant claims tied to catalogue fitment evidence.
+- **TVS Girling:** the visible sample is dominated by part-reference searches and an anonymised `(unknown)` query row; do not infer that visible query rows represent the complete brand query set.
+- **Tata LPT:** identifiable queries are sparse (typically one or two impressions each); retain existing series/variant caution and do not rewrite the page on this sample alone.
+
+The page-filtered query reports include anonymised `(unknown)` rows and many one-impression identifiers. Query tables are not complete demand inventories, and the visible terms must not be interpreted as a full query-by-page dataset.
+
+### Reconciliation and reporting rule
+
+For the 91-day property baseline, use the uncached daily sum and reconciled device rows above. For the current non-overlapping 30-day comparison, use the uncached aggregate and device rows above. Keep earlier cached totals and the archived 12 December workbook in the historical trail, clearly marked as superseded/different snapshots. Recheck the totals in the Search Console UI for the same Web search type and exact date ranges before publishing an executive KPI; do not merge mismatched snapshots.
