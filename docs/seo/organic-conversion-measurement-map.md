@@ -155,3 +155,12 @@ Draft implementation in PR #291:
 - Restrict GA4 `page_location` and `page_referrer` to validated campaign/ad identifiers; discard unknown query parameters and UTM values resembling email/telephone data.
 
 **Validation and release gates:** The implementation is on the PR draft branch only. Run the analytics privacy regression, inspect the generated candidate and test the complete form journey before considering release. No production change has been made. Historical GA4 rows are not retroactively removed by this code change.
+
+### 16 December 2026 — refreshed event and first-party reconciliation
+
+An uncached GA4 query on property `556058033` / stream `15850488562` / Measurement ID `G-FDLYP5QB8V`, filtered to `www.souviks.co.in`, returned 9–15 December events: 3 `request_part_click`, 7 generic `form_start`, 7 `whatsapp_click`, 5 `add_to_cart`, 2 `begin_checkout` and 1 `view_cart`. It returned no `request_part_start`, `request_part_submit`, `generate_lead` or `purchase` rows. The first three request/lead events remain unverified in production because the PDP handoff and Request-a-Part start instrumentation are still staged in PR #291.
+
+A read-only Supabase aggregate found 2 `sales_leads` rows all time (both `rfq` / `received`, source channel `unknown`; latest 5 October 2026 IST) and 8 `orders` rows all time (3 marked paid; latest order 22 October 2026 IST). There were no new lead or order rows from 9–16 December 2026 IST. This supports interpreting the absence of a 9–15 December `purchase` event as consistent with no order rows in that period; it does not establish whether older paid orders emitted their original purchase events. The full dated counts, limitations and next validation step are in [the 16 December live measurement pulse](live-measurement-pulse-2026-12-16.md).
+
+The merged Request-a-Part delivery fallback is now included in PR #291’s branch copy alongside the PDP handoff; the separate merged fix must not be overwritten at the consolidated SEO release.
+
