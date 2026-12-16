@@ -126,7 +126,27 @@ This is a **source-level comparison, not a preview deployment or PSI comparison*
 
 The vehicle-page regression now checks every generated vehicle route in English, Hindi and Bengali for catalogue-derived group totals, the eight-card preview bound, and the corresponding `vehicles={id}` plus `category_id={id}` View All destination. All product IDs in vehicle records were checked against active `products.json` entries; the joins reconcile. The new test has not yet been executed by GitHub Actions.
 
-## 4. Work queued from this refresh
+## 5. Latest PR preview validation — 16 December 2026
+
+**Candidate commit:** `c5a50562ce998ea69353bd5c595f05c21b3fa647`  
+**Preview:** `https://186dc437.souviks-website.pages.dev`  
+**Cloudflare deployment:** successful. This is a non-production preview.
+
+| Page | Cards rendered | Thumbnail paths | Original fallbacks | Mobile PSI | Mobile lab LCP / CLS / TBT | Desktop PSI | Desktop lab LCP / CLS / TBT |
+|---|---:|---:|---:|---:|---|---:|---|
+| Tata LPT | 70 | 53 | 17 | 90 | 1.2 s / 0.009 / 420 ms | 96 | 0.4 s / 0.006 / 170 ms |
+| Tata Signa | 46 | 29 | 17 | 97 | 1.2 s / 0.004 / 200 ms | 99 | 0.3 s / 0.005 / 100 ms |
+| TVS Girling | 40 | 25 | 15 | 100 | 1.1 s / 0.011 / 20 ms | 89 | 0.4 s / 0.006 / 280 ms |
+
+The latest preview page responses return HTTP 200. The current cache-busted `vehicle.js`, `brand.js` and `category.js` assets also return HTTP 200 and contain the validated `card_image_url` preference, thumbnail path guard and original-image fallback; the prior unconditional `image_url` assignment is absent. Three representative `product-thumbnails/*.webp` assets return HTTP 200 with `image/webp`. The page HTML itself renders the expected candidate card mix shown above, with all product group totals and View All routes retained.
+
+This validates the deployed code and asset availability, but PageSpeed still reports image-delivery opportunities (mobile estimated savings: 288 KiB LPT, 231 KiB Signa, 128 KiB TVS Girling; desktop: 614 KiB, 379 KiB, 319 KiB). Therefore the actual bytes transferred and user-visible savings are not yet proven. Mobile and desktop lab scores are mixed; do not claim a consistent performance gain from this run. Field data remains unavailable.
+
+All three preview URLs score 69 for SEO and are flagged `is-crawlable` because the preview is deliberately blocked from indexing. This is expected for a deployment preview and must not be reported as the production site's SEO score.
+
+**Cache-version blocker:** the latest preview still references the pre-change query tokens in its page HTML. The versioned asset fetches on the unique deployment return the updated bundle bytes, but the one-year immutable cache contract requires those HTML tokens to be refreshed. The updated Draft preview workflow now runs `scripts/js/refresh_versions.py` and checks SHA-256 tokens before committing generated HTML. GitHub Actions has not started for the current Draft head, so this hash refresh and regression have not yet executed.
+
+## 6. Work queued from this refresh
 
 1. Validate the staged Tata Signa query-informed hero/meta copy in the latest Cloudflare preview and mobile first-screen QA; generator, generated English page and regression assertions are now staged.
 2. Prioritise image-payload review on Tata LPT first, then Tata Signa and TVS Girling; inspect image dimensions, responsive sources and lazy-loading before altering shared delivery rules.
