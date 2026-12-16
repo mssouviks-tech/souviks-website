@@ -512,6 +512,22 @@ def main() -> None:
                     fail("English Tata Signa hero copy is missing its query-informed catalogue and fitment guidance")
                 if "Tata Signa spare parts catalogue at Souviks" not in page:
                     fail("Tata Signa metadata must target catalogue intent and the quotation route")
+            if path.stem in {"tata-signa", "tata-lpt", "tata-ace"}:
+                hero_image = re.search(
+                    r'<div class=["\\']vehicle-image["\\']>\\s*(<img\\b[^>]*>)',
+                    page,
+                    flags=re.I,
+                )
+                hero_tag = hero_image.group(1) if hero_image else ""
+                if not (
+                    re.search(r'\\bloading=["\\']eager["\\']', hero_tag, flags=re.I)
+                    and re.search(r'\\bfetchpriority=["\\']high["\\']', hero_tag, flags=re.I)
+                    and re.search(r'\\bwidth=["\\']400["\\']', hero_tag, flags=re.I)
+                    and re.search(r'\\bheight=["\\']300["\\']', hero_tag, flags=re.I)
+                ):
+                    fail(
+                        f"{path.relative_to(ROOT)} must eager-load its above-the-fold 400x300 vehicle hero image"
+                    )
             marker = "<!-- ENTITY_CONTEXT_VEHICLE -->"
             if page.count(marker) != 1:
                 fail(f"{path.relative_to(ROOT)} must contain exactly one vehicle context marker")
