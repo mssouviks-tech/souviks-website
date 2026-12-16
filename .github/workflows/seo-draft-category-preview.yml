@@ -46,6 +46,7 @@ on:
       - "scripts/catalogue/apply_def_product_accuracy_correction.py"
       - "scripts/audit/test_entity_category_rendered_output.py"
       - "scripts/catalogue/sync_hreflang.py"
+      - "scripts/js/refresh_versions.py"
       - "scripts/audit/test_hreflang_sync.py"
       - "scripts/audit/test_def_product_page_output.py"
       - "en/categories/**"
@@ -132,6 +133,9 @@ jobs:
 
       - name: Synchronize India-targeted locale alternates
         run: python3 scripts/catalogue/sync_hreflang.py
+
+      - name: Refresh immutable asset cache versions
+        run: python3 scripts/js/refresh_versions.py
 
       - name: Verify hreflang transformation contract
         run: python3 scripts/audit/test_hreflang_sync.py
