@@ -407,3 +407,16 @@ The owner confirmed that neither the Request-a-Part submission nor either checko
 The production Request-a-Part page loads `@emailjs/browser@4`. EmailJS v4 documents an options-object initializer, but the v4 release notes say the old bare-public-key string remains supported for compatibility, although outdated. The legacy argument alone therefore does not establish the cause. <https://www.emailjs.com/docs/sdk/init/> <https://github.com/emailjs-com/emailjs-sdk/releases>
 
 The old bundle invoked `emailjs.init(...)` before registering the submit listener and outside the submit try/catch. If the CDN failed to expose `window.emailjs`, this unguarded call could abort the bundle before the listener was attached. The browser trace does not include a script-load result or exception, so the exact production runtime cause remains unconfirmed. PR #291 now registers the listener first and initializes the client inside the guarded submit path; missing SDK/init errors are displayed rather than silently preventing handler registration. The change is not yet deployed.
+
+
+## 16 December 2026 — production payment backend deployment check
+
+The two-stage delivery schema and Edge Functions have been reconciled in production. The create-order preflight reached the expected `live_checkout_not_approved` guard after configuration checks passed. It used an intentionally empty cart; no order, payment session or purchase event resulted. Do not count this request as a checkout conversion.
+
+The deployed create-order endpoint now follows the repository's goods-only payment model. Delivery freight is handled after packing through the deployed `freight-quote` function. The full five-function source/version and migration record is in `live-verification-and-next-step-2026-12-15.md`.
+
+Measurement remains unvalidated until:
+- PR #292's Request-a-Part client hotfix is deployed and a successful EmailJS delivery is observed;
+- a sandbox order reaches a Cashfree payment session and server-confirmed paid state;
+- the separate freight payment and final invoice are tested;
+- DebugView confirms the expected lead and purchase events at the correct completion points.
