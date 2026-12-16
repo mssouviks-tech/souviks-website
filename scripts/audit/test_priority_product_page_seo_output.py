@@ -127,6 +127,7 @@ TARGETS = {
         "brand": "Fleetguard",
         "required_title_terms": ("LF9028",),
         "oem_reference": "252718130145",
+        "oem_reference_label": "OEM / Manufacturer Reference",
         "forbidden_meta_part_number": "252718130145",
     },
     "wabco-300003086-ddu-repair-kit": {
@@ -302,6 +303,12 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                         expected["oem_reference"],
                         visible_text,
                         "OEM reference must remain visible separately from Product.mpn.",
+                    )
+                if expected.get("oem_reference_label"):
+                    self.assertIn(
+                        expected["oem_reference_label"],
+                        visible_text,
+                        "OEM/reference values must retain a separate, accurate field label.",
                     )
                 offers = product.get("offers")
                 if isinstance(offers, dict):
