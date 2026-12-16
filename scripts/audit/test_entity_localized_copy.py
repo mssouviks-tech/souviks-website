@@ -10,7 +10,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
-from enrich_entities import context_section, localized_entity_description  # noqa: E402
+from enrich_entities import (  # noqa: E402
+    context_section,
+    entity_meta_description,
+    localized_entity_description,
+    vehicle_hero_description,
+)
 
 
 class LocalizedEntityDescriptionTests(unittest.TestCase):
@@ -67,6 +72,30 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         self.assertIn("कैटलॉग में", section_hi)
         self.assertIn("ক্যাটালগে", section_bn)
         self.assertNotIn("The current Filters catalogue includes", section_bn)
+
+    def test_tata_signa_search_copy_is_specific_and_does_not_promise_a_price_list(self) -> None:
+        hero = vehicle_hero_description("tata-signa", 96, 10, "Generic fallback.")
+        self.assertIn("96 active Tata Signa spare parts", hero)
+        self.assertIn("10 catalogue categories", hero)
+        self.assertIn("recorded application", hero)
+        self.assertIn("exact Signa variant, model year, engine and axle", hero)
+        self.assertNotIn("price list", hero.casefold())
+
+        item = {
+            "id": "tata-signa",
+            "model": "Tata Signa",
+            "categories": [{"id": f"category-{index}"} for index in range(10)],
+        }
+        meta = entity_meta_description("vehicle", item, self.products, "en")
+        self.assertIn("Tata Signa spare parts catalogue", meta)
+        self.assertIn("requesting a quote", meta)
+        self.assertLessEqual(len(meta), 158)
+        self.assertNotIn("price list", meta.casefold())
+
+        self.assertEqual(
+            vehicle_hero_description("tata-lpt", 2, 1, "Existing LPT description."),
+            "Existing LPT description.",
+        )
 
     def test_english_copy_remains_unchanged(self) -> None:
         item = {"id": "filters", "name": "Filters", "description": "Approved English copy."}
