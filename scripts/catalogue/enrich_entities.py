@@ -943,6 +943,22 @@ def entity_meta_description(kind, item, products, language):
     categories = top(arr_products(products, "category_name"), 3)
     subcategories = top(arr_products(products, "subcategory_name"), 3)
 
+    if kind == "vehicle" and clean(item.get("id")) == "tata-ace":
+        if lang == "en":
+            return (
+                f"Tata Ace spare parts at Souviks: {count} active listings. "
+                "Check exact variant, year, engine and each product's recorded application."
+            )
+        if lang == "hi":
+            return (
+                f"Souviks पर Tata Ace के {count} सक्रिय स्पेयर पार्ट्स देखें। "
+                "ऑर्डर से पहले HT, Mega या Super Ace की सही एप्लिकेशन और वेरिएंट की पुष्टि करें।"
+            )
+        return (
+            f"Souviks-এ Tata Ace-এর {count}টি সক্রিয় স্পেয়ার পার্ট দেখুন। "
+            "অর্ডারের আগে HT, Mega বা Super Ace-এর সঠিক প্রয়োগ ও ভ্যারিয়েন্ট যাচাই করুন।"
+        )
+
     if lang == "en" and kind == "vehicle" and clean(item.get("id")) == "tata-signa":
         return (
             f"Tata Signa spare parts catalogue at Souviks: {count} active listings. "
