@@ -65,7 +65,8 @@ The initial audit lacked a connected Search Console reporting permission. The ow
 
 - [x] Checked mapped PDP identity/MPN against generated Product JSON-LD and visible title/description for FF5551, WABCO DDU, Tata DEF, Tata 2518 water pump, Fenner 4PK-986SPV, LF9028 and Tata 278618999994.
 - [x] Narrowed the Fenner 4PK-986SPV fitment wording to the recorded Bolero PIK UP and Bolero Maxx PIK UP applications.
-- [ ] Reconcile LF0902800/LF9028 versus Tata reference 252718130145 against the source catalogue before presenting 252718130145 as either the primary manufacturer part number or a cross-reference.
+- [x] Resolved the LF0902800/LF9028 field semantics on 16 December: Fleetguard LF9028 remains the branded Part Number and Product.mpn; Tata/Tata Hispano 252718130145 remains a separate OEM / Manufacturer Reference. The public PDP already renders both correctly. Bosch's 2023 filter chart and a procurement specification corroborate this relationship. A regression now protects the distinct visible label.
+- [ ] Reconcile Texspin TXL 3 grease records SVKS000556, SVKS000769 and SVKS000770 against a current supplier sheet, invoice and pack-label photos. The Aug-25 catalogue shows TXL3-5SG+/TXL3-10SG+ as Superior Grease and TXL1-5IP+/TXL1-10IP+ as Premium Grease, while current Souviks records pair TXL3 references with conflicting Premium Grease names. No name, reference, fitment or price has been changed pending supplier confirmation.
 
 ## Competitor and landing-page response registers
 
