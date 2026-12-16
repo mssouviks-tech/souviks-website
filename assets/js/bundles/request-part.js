@@ -75,9 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             let leadRecorded = false;
             try {
-                const recordResult = await window.SouviksAttribution?.recordLead?.(
-                    payload.lead_id, "request_part", payload
-                );
+                const recordResult = await window.SouviksAttribution?.recordLead?.(payload.lead_id, "request_part", payload);
                 leadRecorded = recordResult?.recorded === true;
                 if (!leadRecorded) {
                     logRequestPartIssue("[Souviks Request Part] Lead record was not confirmed.",
