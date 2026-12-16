@@ -385,7 +385,7 @@ def main() -> None:
     # Vehicle and brand bundles may refresh stale static images from the
     # catalogue, but must never overwrite a validated card thumbnail with the
     # full-resolution product-detail image.
-    for bundle_name in ("vehicle.js", "brand.js"):
+    for bundle_name in ("vehicle.js", "brand.js", "category.js"):
         bundle_path = ROOT / "assets/js/bundles" / bundle_name
         bundle = bundle_path.read_text(encoding="utf-8")
         if "product?.card_image_url" not in bundle:
