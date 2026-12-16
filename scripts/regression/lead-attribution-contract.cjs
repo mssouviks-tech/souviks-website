@@ -9,6 +9,7 @@ const attribution = read("assets/js/attribution.js");
 const refactor = read("scripts/js/refactor.py");
 const contact = read("assets/js/bundles/contact.js");
 const requestPart = read("assets/js/bundles/request-part.js");
+const requestPartPage = read("en/request-part.html");
 const accountSubmit = read("assets/js/account/rfq-submit.js");
 const standaloneSubmit = read("assets/js/request-quote/standalone-rfq-submission.js");
 
@@ -70,4 +71,13 @@ assert.ok(read("index.html").includes("/assets/js/attribution.js?v="), "root hom
 assert.ok(read("en/index.html").includes("/assets/js/attribution.js?v="), "localized homepage must persist acquisition attribution");
 assert.ok(read("en/admin/channel-attribution.html").includes('name="robots" content="noindex,nofollow,noarchive"'), "staff dashboard must be noindex");
 assert.ok(read("en/admin/channel-attribution.html").includes("/assets/js/account/analytics-lead-dashboard.js?v="), "staff dashboard JS must be cache-versioned");
+
+assert.ok(requestPart.includes("const getEmailClient = () => {"), "Request-a-Part must resolve EmailJS only when the user submits.");
+assert.ok(requestPart.includes('client.init({ publicKey: "HYXrRpK5XSEAGf5s2" })'), "Request-a-Part must use the documented EmailJS v4 publicKey initializer.");
+assert.ok(
+  requestPart.indexOf('form.addEventListener("submit"') < requestPart.indexOf("const emailClient = getEmailClient();"),
+  "Request-a-Part must attach the submit listener before initializing EmailJS."
+);
+assert.doesNotMatch(requestPart, /^\s*emailjs\.init\(/m, "Request-a-Part must not run an unguarded EmailJS initializer during page setup.");
+assert.ok(requestPartPage.includes("@emailjs/browser@4/dist/email.min.js"), "The Request-a-Part regression must validate against the loaded EmailJS Browser SDK major version.");
 console.log("[Lead attribution contract] PASS — persistent UTM/click/referrer capture, safe attribution RPC recording, and authenticated RFQ attribution.");
