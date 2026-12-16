@@ -88,12 +88,12 @@ assert.match(createOrder, /errorName: error instanceof Error \? error\.name : ty
 
 assert.match(createOrder, /const shippingPaise = 0/);
 assert.match(createOrder, /delivery_quote_required: fulfillmentMethod === "delivery"/);
-assert.match(freightMigration, /add column if not exists product_paid_at/);
-assert.match(freightMigration, /add column if not exists product_paid_amount/);
-assert.match(freightMigration, /add column if not exists freight_paid_at/);
-assert.match(freightMigration, /create table if not exists public\.freight_quotes/);
-assert.match(freightMigration, /alter table public\.freight_quotes enable row level security/);
-assert.match(freightMigration, /revoke all on table public\.freight_quotes from public, anon, authenticated/);
+assert.match(freightMigration, /add column if not exists product_paid_at/i);
+assert.match(freightMigration, /add column if not exists product_paid_amount/i);
+assert.match(freightMigration, /add column if not exists freight_paid_at/i);
+assert.match(freightMigration, /create table if not exists public\.freight_quotes/i);
+assert.match(freightMigration, /alter table public\.freight_quotes enable row level security/i);
+assert.match(freightMigration, /revoke all on table public\.freight_quotes from public, anon, authenticated/i);
 assert.match(freightQuote, /export async function|async function handle/);
 assert.match(freightQuote, /reconcileCashfreeFreightOrder/);
 assert.match(webhook, /reconcileCashfreeFreightOrder/);
