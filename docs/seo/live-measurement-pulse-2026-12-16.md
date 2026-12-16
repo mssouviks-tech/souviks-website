@@ -1,0 +1,115 @@
+# Live SEO Measurement Pulse — 16 December 2026
+
+**Programme:** Souviks SEO Growth Programme 2027  
+**Working PR:** #291 — Draft; this report does not authorise a production SEO release  
+**GSC property:** `sc-domain:souviks.co.in`  
+**GA4 production property:** `556058033` / stream `15850488562` / Measurement ID `G-FDLYP5QB8V`  
+**GA4 scope filter:** `hostName == www.souviks.co.in`
+
+## 1. Google Search Console — priority landing pages
+
+**Search type:** Web  
+**Date range:** 17 November–14 December 2026, inclusive (28 days)  
+**Retrieved:** 16 December 2026; connector responses were uncached; page-level discrepancy correction was applied.
+
+| Priority URL | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| Filters | 4 | 935 | 0.43% | 11.05 |
+| Tata Genuine Parts | 6 | 452 | 1.33% | 16.57 |
+| TVS Girling | 7 | 645 | 1.09% | 8.27 |
+| Tata Signa | 7 | 638 | 1.10% | 11.88 |
+| Tata LPT | 4 | 360 | 1.11% | 11.53 |
+| Tata Ace | 6 | 473 | 1.27% | 20.34 |
+| Suspension & Steering | 1 | 526 | 0.19% | 19.82 |
+
+These are individually filtered page-level aggregates. Keep the 28-day window distinct from the previous 14 November–13 December report and the older 90/91-day baselines. The date windows overlap; do not describe the difference as sequential growth or decline.
+
+### Identifiable query signals
+
+The connector returns anonymised `(unknown)` rows for many impressions. Those rows are not keyword phrases and are excluded below.
+
+| Page | Returned query evidence | Interpretation / action |
+|---|---|---|
+| Filters | `truck filters india aftermarket`: 41 impressions, position 16.54; `filter gasket kit`: 22 impressions, position 36.05 | Keep the verified filter-family introduction. The catalogue does not currently evidence a filter-gasket line; do not add that claim. |
+| Tata Genuine Parts | `885425092829`: 1 click / 11 impressions, position 7.09; `tata genuine parts`: 7 impressions, position 45.14; `tata motors genuine parts`: 7 impressions, position 59.14 | Exact-reference intent is stronger than broad brand phrases in this sample. Preserve the supported catalogue identity; do not add authorisation claims. |
+| TVS Girling | `29933457`: 1 click / 9 impressions, position 4.00; further `29933...` references each received impressions | Preserve exact product identity and card routing; no broad title rewrite is justified by this small sample. |
+| Tata Signa | `tata signa parts`: 15 impressions, position 12.53; `tata signa parts catalogue`: 8, position 22.13; `tata signa parts catalogue pdf`: 4, position 9.25; `tata signa spare parts price list`: 12, position 11.50 | Strengthen the browsable catalogue and quotation path. Do not promise a downloadable PDF or a complete static price list. |
+| Tata LPT | Sparse named terms, including `tata 1512 spare parts price list` (1 impression) and `tata 2518 spare parts list` (1 impression) | Hold broad copy changes until stronger page-specific evidence exists. |
+| Tata Ace | `tata ace accessories online`: 23 impressions, position 43.52; `tata super ace accessories`: 24, position 51.42; `tata ace spare parts list`: 17, position 43.47; `kf5110`: 31, position 6.19 | Make verified product groups easier to reach; retain exact-reference mappings and model-variant qualifications. |
+| Suspension & Steering | `steering yoke & teeth manufacturer`: 16 impressions, position 34.94; `steering yoke & teeth supplier`: 16, position 32.31; `drag link manufacturer in india`: 11, position 42.82 | The catalogue's yoke records are half-yokes/cross holders under Cross Joint. Do not claim a separate steering-yoke line or that Souviks manufactures parts. |
+
+Query results were capped at 40 rows on pages where the connector reported additional rows may exist. This is a page-specific sample, not a complete keyword inventory.
+
+### Device breakdown limitation
+
+The same date range was queried by device for each exact page URL. The connector returned these rows:
+
+| Page | Mobile clicks / impressions | Desktop clicks / impressions | Tablet clicks / impressions |
+|---|---:|---:|---:|
+| Filters | 0 / 53 | 0 / 42 | — |
+| Tata Genuine Parts | 1 / 37 | 0 / 60 | 0 / 1 |
+| TVS Girling | 1 / 96 | 0 / 47 | — |
+| Tata Signa | 0 / 46 | 0 / 3 | — |
+| Tata LPT | 0 / 2 | 0 / 4 | — |
+| Tata Ace | 3 / 99 | 0 / 43 | 0 / 11 |
+| Suspension & Steering | 0 / 11 | 0 / 52 | — |
+
+The returned device-grouped impressions do not reconcile with the matching page-level aggregates (for example, Tata Signa returns 49 device-grouped impressions versus 638 page-level impressions). Do not calculate device CTR/share or use this output to rank mobile against desktop. The unclassified/device discrepancy remains open.
+
+## 2. Google Analytics 4 — production event pulse
+
+**Date range:** 9–15 December 2026, inclusive  
+**Retrieved:** 16 December 2026; uncached query; blanks in conversion/key-event metrics normalised to zero  
+**Scope:** property `556058033`; exact production hostname filter above.
+
+| Event | Event count |
+|---|---:|
+| `page_view` | 1,161 |
+| `session_start` | 939 |
+| `first_visit` | 910 |
+| `user_engagement` | 366 |
+| `view_item` | 306 |
+| `search` | 82 |
+| `scroll` | 56 |
+| `view_item_list` | 44 |
+| `select_item` | 30 |
+| `click` | 7 |
+| `form_start` | 7 |
+| `whatsapp_click` | 7 |
+| `add_to_cart` | 5 |
+| `view_search_results` | 4 |
+| `request_part_click` | 3 |
+| `begin_checkout` | 2 |
+| `view_cart` | 1 |
+
+No event rows were returned for `form_submit`, `request_part_start`, `request_part_submit`, `generate_lead`, `purchase`, `phone_click`, `rfq_click` or `email_click`. The query returned zero for conversions, transactions, ecommerce purchases, purchase revenue and the configured `qualify_lead`, `purchase` and `close_convert_lead` key-event metrics.
+
+**Interpretation:** this is no usable measured lead or purchase event evidence for the selected period, not proof that the business received zero enquiries or orders. `request_part_start` and `request_part_submit` are draft-branch additions and are not expected on production before PR #291 is released. `generate_lead` exists in current `main` source but was not observed in this report; a successful EmailJS test and GA4 DebugView are still required. Purchase must be reconciled to server-confirmed paid orders and invoices.
+
+## 3. PageSpeed and Core Web Vitals
+
+**Retrieved:** 16 December 2026; fresh PageSpeed Insights checks for all seven English priority URLs on MOBILE and DESKTOP.
+
+| Page | Mobile score | Mobile lab LCP | Mobile lab CLS | Mobile lab TBT | Desktop score | Desktop lab LCP | Desktop lab CLS | Desktop lab TBT |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Filters | 99 | 1.2 s | 0.013 | 130 ms | 90 | 0.3 s | 0.080 | 240 ms |
+| Tata Genuine Parts | 100 | 1.1 s | 0.007 | 70 ms | 92 | 0.3 s | 0.004 | 230 ms |
+| TVS Girling | 93 | 1.1 s | 0.009 | 330 ms | 90 | 0.3 s | 0.021 | 270 ms |
+| Tata Signa | 100 | 1.2 s | 0.013 | 90 ms | 95 | 0.3 s | 0.003 | 180 ms |
+| Tata LPT | 94 | 1.4 s | 0.001 | 300 ms | 95 | 0.4 s | 0.002 | 180 ms |
+| Tata Ace | 100 | 1.2 s | 0.013 | 30 ms | 98 | 0.3 s | 0.003 | 140 ms |
+| Suspension & Steering | 93 | 1.5 s | 0.041 | 290 ms | 91 | 0.4 s | 0.058 | 240 ms |
+
+All seven checks returned warnings, including varying combinations of long main-thread tasks, JavaScript execution/unused JavaScript, image delivery, cache lifetime, render-blocking resources, console errors and accessibility findings. The lab payload was largest on Tata LPT (about 3.4 MB mobile / 5.3 MB desktop); the tool estimated up to 1.9 MB mobile / 3.8 MB desktop image-delivery savings on that page. Tata Signa was about 2.8 MB mobile / 3.4 MB desktop, with estimated image-delivery savings of about 1.4 MB / 2.0 MB.
+
+PageSpeed's mobile output contained only coarse field labels (overall AVERAGE; LCP, CLS and INP FAST; FCP AVERAGE), without numeric percentile values. Desktop field data was not returned. The separate six-month mobile p75 real-user Web Vitals trend call returned `no_data: not enough Chrome traffic for real-user data` for all seven URLs. This is a lab/synthetic baseline only; field LCP/INP/CLS remains unverified.
+
+## 4. Work queued from this refresh
+
+1. Use Tata Signa query evidence to improve its first-screen catalogue description and meta description in the canonical generator, while preserving exact-fitment caution and avoiding unsupported PDF/static-price-list promises.
+2. Prioritise image-payload review on Tata LPT first, then Tata Signa and TVS Girling; inspect image dimensions, responsive sources and lazy-loading before altering shared delivery rules.
+3. Resolve GSC page/device reconciliation and obtain authenticated URL Inspection responses for verdict, last crawl and Google-selected canonical.
+4. Run a controlled Tag Assistant → GA4 DebugView Request-a-Part journey after the production EmailJS fix is merged, then reconcile the delivered lead to a first-party record.
+5. Obtain Search Console Top linking sites and Top linked pages exports. The earlier four-row Latest links CSV is only a sample; Ahrefs backlink statistics remain unavailable on the connected plan.
+
+**Release boundary:** PR #291 remains Draft. No canonical, robots, routing, product fitment or price changes are approved by this measurement report.
