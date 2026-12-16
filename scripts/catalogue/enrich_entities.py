@@ -837,6 +837,71 @@ def update_page_title(page, title):
     return page
 
 
+def update_collection_page_name_from_title(page):
+    """Synchronize CollectionPage.name with the final rendered document title.
+
+    Brand, category and vehicle templates retain their specific about/ItemList
+    identities; only the CollectionPage's own name is updated.
+    """
+    title_match = re.search(
+        r"<title\\b[^>]*>([\\s\\S]*?)</title\\s*>",
+        page,
+        flags=re.I,
+    )
+    if not title_match:
+        raise ValueError("Expected a document title before updating CollectionPage JSON-LD.")
+
+    page_title = clean(html.unescape(re.sub(r"<[^>]+>", " ", title_match.group(1))))
+    if not page_title:
+        raise ValueError("Refusing to set an empty CollectionPage.name.")
+
+    pattern = re.compile(
+        r'(<script\\b[^>]*\\btype=["\\']application/ld\\+json["\\'][^>]*>)'
+        r'([\\s\\S]*?)'
+        r'(</script\\s*>)',
+        flags=re.I,
+    )
+    updated_pages = 0
+
+    def sync_node(value):
+        nonlocal updated_pages
+        if isinstance(value, list):
+            for child in value:
+                sync_node(child)
+            return
+        if not isinstance(value, dict):
+            return
+
+        schema_type = value.get("@type")
+        types = schema_type if isinstance(schema_type, list) else [schema_type]
+        if "CollectionPage" in types:
+            value["name"] = page_title
+            updated_pages += 1
+
+        for child in value.values():
+            if isinstance(child, (dict, list)):
+                sync_node(child)
+
+    def replace_jsonld(match):
+        try:
+            data = json.loads(match.group(2))
+        except json.JSONDecodeError:
+            return match.group(0)
+        sync_node(data)
+        return (
+            match.group(1)
+            + "\\n"
+            + json.dumps(data, ensure_ascii=False, indent=2)
+            + "\\n"
+            + match.group(3)
+        )
+
+    updated = pattern.sub(replace_jsonld, page)
+    if updated_pages == 0:
+        raise ValueError("Expected at least one CollectionPage JSON-LD node on entity page.")
+    return updated
+
+
 def _bounded_meta_description(description, limit=158):
     """Keep metadata within the search-snippet contract without inventing punctuation."""
     raw = clean(description)
@@ -1264,6 +1329,7 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                 approved_category_h1 = category_page_h1(item, lang)
                 if approved_category_h1:
                     page = update_category_h1(page, approved_category_h1)
+            page = update_collection_page_name_from_title(page)
             page = update_meta(page, entity_meta_description(kind, item, products, lang))
             gallery_html = entity_product_galleries(kind, item, products, lang)
             page = replace_static_product_grid(page, gallery_html)
