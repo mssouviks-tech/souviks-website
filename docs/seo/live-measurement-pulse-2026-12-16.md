@@ -102,7 +102,19 @@ No event rows were returned for `form_submit`, `request_part_start`, `request_pa
 
 All seven checks returned warnings, including varying combinations of long main-thread tasks, JavaScript execution/unused JavaScript, image delivery, cache lifetime, render-blocking resources, console errors and accessibility findings. The lab payload was largest on Tata LPT (about 3.4 MB mobile / 5.3 MB desktop); the tool estimated up to 1.9 MB mobile / 3.8 MB desktop image-delivery savings on that page. Tata Signa was about 2.8 MB mobile / 3.4 MB desktop, with estimated image-delivery savings of about 1.4 MB / 2.0 MB.
 
-PageSpeed's mobile output contained only coarse field labels (overall AVERAGE; LCP, CLS and INP FAST; FCP AVERAGE), without numeric percentile values. Desktop field data was not returned. The separate six-month mobile p75 real-user Web Vitals trend call returned `no_data: not enough Chrome traffic for real-user data` for all seven URLs. This is a lab/synthetic baseline only; field LCP/INP/CLS remains unverified.
+PageSpeed's mobile output contained only coarse field labels (overall AVERAGE; LCP, CLS and INP FAST; FCP AVERAGE), without numeric percentile values. Desktop field data was not returned. The separate six-month mobile p75 real-user Web Vitals call returned `no_data: not enough Chrome traffic for real-user data` for each of the seven priority URLs, so per-URL/template field segmentation is unavailable.
+
+A separate bare-domain query for `www.souviks.co.in` did return a site-level mobile p75 baseline for **27 June–12 December 2026**:
+
+| Field metric | Current p75 | Rating | Six-month trend |
+|---|---:|---|---|
+| LCP | 2.1 s | Good | Stable at 2.1 s |
+| INP | 129 ms | Good | Increased from 116 ms; still Good |
+| CLS | 0.00 | Good | Stable |
+| FCP | 1.9 s | Needs improvement | Stable |
+| TTFB | 1.2 s | Needs improvement | Increased from 1.1 s |
+
+This closes the **domain-level mobile field CWV baseline**. It does not establish a field metric for any one template or URL, and it contains no desktop field segmentation. FCP and TTFB remain the site-level field priorities; the TTFB movement is adverse and should be investigated separately from lab image-delivery savings.
 
 ## 4. Source-level product-gallery payload audit — priority pages
 
