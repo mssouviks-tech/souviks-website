@@ -1,7 +1,9 @@
 # Google Search Console and GA4 Access Guide — 15 December 2026
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Working PR:** #291 — Draft; do not merge for this access work alone  
+**Programme:** Souviks SEO Growth Programme 2027
+
+**Working PR:** #291 — Draft; do not merge for this access work alone
+
 **Production host:** `https://www.souviks.co.in`
 
 ## Executive status
