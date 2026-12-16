@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -24,6 +25,47 @@ PRODUCT_LABELS = {"en": "Products", "hi": "उत्पाद", "bn": "পণ্
 
 def fail(message: str) -> None:
     raise SystemExit(f"VEHICLE PAGE LAYOUT ERROR: {message}")
+
+
+def validate_entity_bundle_assets() -> None:
+    """Verify thumbnails are preserved and entity pages use current immutable bundle hashes."""
+    bundle_routes = {
+        "vehicle.js": "vehicles",
+        "brand.js": "brands",
+        "category.js": "categories",
+    }
+
+    for bundle_name, route in bundle_routes.items():
+        bundle_path = ROOT / "assets" / "js" / "bundles" / bundle_name
+        bundle = bundle_path.read_text(encoding="utf-8")
+        for required in (
+            "product?.card_image_url",
+            "assets/images/product-thumbnails/",
+            "product?.image_url",
+        ):
+            if required not in bundle:
+                fail(f"{bundle_path.relative_to(ROOT)} is missing thumbnail preference/fallback {required!r}")
+
+        expected_version = hashlib.sha256(bundle_path.read_bytes()).hexdigest()[:12]
+        asset_reference = f"/assets/js/bundles/{bundle_name}"
+
+        for language in LANGUAGES:
+            directory = ROOT / language / route
+            for page_path in sorted(directory.glob("*.html")):
+                page = page_path.read_text(encoding="utf-8")
+                if asset_reference not in page:
+                    continue
+                version_match = re.search(
+                    re.escape(asset_reference) + r"\\?v=([a-f0-9]{12})",
+                    page,
+                    flags=re.I,
+                )
+                if not version_match or version_match.group(1) != expected_version:
+                    actual = version_match.group(1) if version_match else "missing"
+                    fail(
+                        f"{page_path.relative_to(ROOT)} references {bundle_name} version "
+                        f"{actual}; expected current immutable hash {expected_version}"
+                    )
 
 
 def validate_cross_entity_link_helpers() -> None:
@@ -378,6 +420,7 @@ def validate_generated_vehicle_entity_links() -> None:
 def main() -> None:
     validate_cross_entity_link_helpers()
     validate_generated_vehicle_entity_links()
+    validate_entity_bundle_assets()
     vehicles_path = ROOT / "assets/data/vehicles.json"
     vehicles = json.loads(vehicles_path.read_text(encoding="utf-8"))
     by_slug = {str(item.get("slug") or "").strip(): item for item in vehicles}
