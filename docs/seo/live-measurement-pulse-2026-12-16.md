@@ -239,3 +239,53 @@ Cloudflare deployment succeeded and the deployed outputs were inspected. GitHub 
 5. Obtain Search Console Top linking sites and Top linked pages exports. The earlier four-row Latest links CSV is only a sample; Ahrefs backlink statistics remain unavailable on the connected plan.
 
 **Release boundary:** PR #291 remains Draft. No canonical, robots, routing, product fitment or price changes are approved by this measurement report.
+
+## 9. GA4 and first-party enquiry/order reconciliation — 16 December 2026
+
+**GA4 source:** authenticated Supermetrics GA4 property `556058033`, stream `15850488562`, Measurement ID `G-FDLYP5QB8V`. Query was uncached and retained the exact production host filter `hostName == www.souviks.co.in`.  
+**GA4 reporting window:** 9–15 December 2026, inclusive (Asia/Kolkata).  
+**First-party reporting window:** 9–16 December 2026, inclusive (Asia/Kolkata), using `public.sales_leads` and `public.orders`.
+
+### GA4 event result
+
+| Event | Events in 9–15 Dec | Interpretation |
+|---|---:|---|
+| `request_part_click` | 3 | Request-a-Part journey opened; not a submitted enquiry |
+| `request_part_start` | 0 returned | The new start event is staged in PR #291 and not yet production-verified |
+| `request_part_submit` | 0 returned | No confirmed submission event in this window |
+| `generate_lead` | 0 returned | No GA4 lead event in this window |
+| `whatsapp_click` | 7 | Contact-intent clicks only; not evidence of a sent message |
+| `form_start` | 7 | Generic GA4 form starts; not specific to a confirmed Request-a-Part submission |
+| `add_to_cart` | 5 | Cart interaction |
+| `begin_checkout` | 2 | Checkout initiation; not an order |
+| `view_cart` | 1 | Cart view |
+| `purchase` | 0 returned | No purchase event in this reporting window |
+
+The report also returned product views, searches, selections, page views and engagement events on the production hostname. The event-name report did not contain `request_part_start`, `request_part_submit`, `generate_lead` or `purchase`.
+
+### First-party Supabase reconciliation
+
+| Measure | Result |
+|---|---:|
+| All-time `sales_leads` rows | 2 |
+| Lead types/statuses | 2 RFQ / received |
+| Latest recorded lead | 5 Oct 2026 (23:34 IST) |
+| All-time `orders` rows | 8 |
+| Orders marked paid | 3 |
+| Latest recorded order | 22 Oct 2026 (04:52 IST) |
+| New leads, 9–16 Dec | 0 |
+| New orders, 9–16 Dec | 0 |
+
+The two lead rows have `source_channel=unknown`. The first-party tables contain no lead or order rows in the current reporting window. These aggregate queries did not retrieve customer names, telephone numbers, email addresses, addresses or order-level identifiers.
+
+### Interpretation and next action
+
+- The absence of `request_part_start` in production is expected while the PR #291 instrumentation remains staged and undeployed.
+- The absence of submitted-lead events must not be interpreted as proof that no offline contact occurred. The first-party system has no newly recorded enquiries in this window, which is a separate and important operational data gap.
+- The absence of `purchase` during 9–15 December is consistent with the order table containing no new orders in 9–16 December. The three paid orders in Supabase are historical; this query does not establish whether their original payment returns emitted GA4 events at the time.
+- Do not mark `whatsapp_click`, `request_part_click`, `form_start`, `begin_checkout` or `add_to_cart` as submitted leads or sales.
+- The Request-a-Part reliability fix has been merged to `main` in PRs #294 and #295. PR #291 now carries the same CRM-first/email-fallback behaviour alongside the PDP privacy handoff and anonymous start event so a future consolidated SEO merge will not roll the fix back.
+- Still required: after the current production deployment is confirmed, perform an owner-approved controlled Request-a-Part test and confirm the Supabase row, EmailJS notification, `request_part_start` / `request_part_submit` / `generate_lead` in GA4 DebugView, and then reconcile them to the same lead reference. A paid sandbox purchase test must separately verify the server-confirmed `purchase` event; no payment test was run for this report.
+
+**Evidence limitation:** GA4 reporting queries are not DebugView. Zero rows in the selected report do not prove that the browser never dispatched an event; confirm the actual event stream in DebugView/Realtime before changing event definitions. The first-party aggregate counts are database evidence, but do not include offline leads recorded outside this database.
+
