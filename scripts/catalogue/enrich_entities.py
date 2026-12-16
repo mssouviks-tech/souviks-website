@@ -844,7 +844,7 @@ def update_collection_page_name_from_title(page):
     identities; only the CollectionPage's own name is updated.
     """
     title_match = re.search(
-        r"<title\\b[^>]*>([\\s\\S]*?)</title\\s*>",
+        r"<title\b[^>]*>([\s\S]*?)</title\s*>",
         page,
         flags=re.I,
     )
@@ -856,9 +856,9 @@ def update_collection_page_name_from_title(page):
         raise ValueError("Refusing to set an empty CollectionPage.name.")
 
     pattern = re.compile(
-        r'(<script\\b[^>]*\\btype=["\\']application/ld\\+json["\\'][^>]*>)'
-        r'([\\s\\S]*?)'
-        r'(</script\\s*>)',
+        r'(<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>)'
+        r'([\s\S]*?)'
+        r'(</script\s*>)',
         flags=re.I,
     )
     updated_pages = 0
@@ -890,9 +890,9 @@ def update_collection_page_name_from_title(page):
         sync_node(data)
         return (
             match.group(1)
-            + "\\n"
+            + "\n"
             + json.dumps(data, ensure_ascii=False, indent=2)
-            + "\\n"
+            + "\n"
             + match.group(3)
         )
 
