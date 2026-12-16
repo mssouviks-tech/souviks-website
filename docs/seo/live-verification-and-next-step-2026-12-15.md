@@ -316,7 +316,7 @@ The PR now registers the listener first, then resolves `window.emailjs`, checks 
 
 ## 13. Production checkout deployment reconciliation — 16 December 2026
 
-**Database migration applied:** `20261216053438_two_stage_delivery_freight` (repository source: `20261111190000_two_stage_delivery_freight.sql`). It added `product_paid_at`, `product_paid_amount` and `freight_paid_at` to `public.orders`, expanded the order-status constraint for the two-stage delivery workflow, and created `public.freight_quotes`.
+**Database migration applied:** `20261216053438_two_stage_delivery_freight` (repository source: `20261216053438_two_stage_delivery_freight.sql`). It added `product_paid_at`, `product_paid_amount` and `freight_paid_at` to `public.orders`, expanded the order-status constraint for the two-stage delivery workflow, and created `public.freight_quotes`.
 
 Post-migration verification confirms:
 - `public.freight_quotes` exists, has RLS enabled, and has no SELECT grants for `anon` or `authenticated`; `service_role` can access it.
