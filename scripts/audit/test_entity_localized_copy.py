@@ -116,6 +116,21 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         )
         self.assertNotIn("Tata Super Ace", other)
 
+    def test_tata_ace_meta_description_is_localized_and_bounded(self) -> None:
+        vehicle = {
+            "id": "tata-ace",
+            "model": "Tata Ace",
+            "categories": [{"id": "brakes"}],
+        }
+        for language, expected in (
+            ("en", "exact variant, year, engine"),
+            ("hi", "HT, Mega या Super Ace"),
+            ("bn", "HT, Mega বা Super Ace"),
+        ):
+            meta = entity_meta_description("vehicle", vehicle, self.products, language)
+            self.assertIn(expected, meta)
+            self.assertLessEqual(len(meta), 158)
+
     def test_english_copy_remains_unchanged(self) -> None:
         item = {"id": "filters", "name": "Filters", "description": "Approved English copy."}
         self.assertEqual(
