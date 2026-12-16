@@ -28,7 +28,33 @@ def fail(message: str) -> None:
 
 
 def validate_entity_bundle_assets() -> None:
-    """Verify thumbnails are preserved and entity pages use current immutable bundle hashes."""
+    """Verify indexed thumbnails, bundle behavior and immutable entity-page asset hashes."""
+    products_path = ROOT / "assets" / "data" / "products.json"
+    index_path = ROOT / "assets" / "data" / "catalogue-index.json"
+    products = json.loads(products_path.read_text(encoding="utf-8"))
+    catalogue_index = json.loads(index_path.read_text(encoding="utf-8"))
+    index_by_id = {
+        str(item.get("id") or "").strip(): item
+        for item in catalogue_index
+        if isinstance(item, dict) and item.get("id")
+    }
+
+    thumbnail_pattern = re.compile(
+        r"^/assets/images/product-thumbnails/[^/?#]+/[^/?#]+\\.webp$",
+        flags=re.I,
+    )
+    for product in products:
+        product_id = str(product.get("id") or "").strip()
+        indexed = index_by_id.get(product_id)
+        if indexed is None:
+            fail(f"catalogue-index.json is missing product {product_id}")
+        source_thumbnail = str(product.get("card_image_url") or "").strip()
+        indexed_thumbnail = str(indexed.get("card_image_url") or "").strip()
+        if indexed_thumbnail != source_thumbnail:
+            fail(f"catalogue-index.json card_image_url differs from products.json for {product_id}")
+        if indexed_thumbnail and not thumbnail_pattern.fullmatch(indexed_thumbnail):
+            fail(f"catalogue-index.json contains an unsafe card thumbnail path for {product_id}")
+
     bundle_routes = {
         "vehicle.js": "vehicles",
         "brand.js": "brands",
