@@ -1580,7 +1580,7 @@ async function main() {
         await page.unroute("**/api.emailjs.com/**");
       });
 
-      await check(\`\${view}/\${lang}/Request a Part saves when EmailJS is unavailable\`, async () => {
+      await check(`${view}/${lang}/Request a Part saves when EmailJS is unavailable`, async () => {
         await goto(page, BASE + langPath(lang, "request-part"));
         let recordCalled = false;
 
