@@ -382,6 +382,19 @@ def main() -> None:
     vehicles = json.loads(vehicles_path.read_text(encoding="utf-8"))
     by_slug = {str(item.get("slug") or "").strip(): item for item in vehicles}
 
+    # Vehicle and brand bundles may refresh stale static images from the
+    # catalogue, but must never overwrite a validated card thumbnail with the
+    # full-resolution product-detail image.
+    for bundle_name in ("vehicle.js", "brand.js"):
+        bundle_path = ROOT / "assets/js/bundles" / bundle_name
+        bundle = bundle_path.read_text(encoding="utf-8")
+        if "product?.card_image_url" not in bundle:
+            fail(f"{bundle_path.relative_to(ROOT)} must prefer card_image_url")
+        if "assets/images/product-thumbnails/" not in bundle:
+            fail(f"{bundle_path.relative_to(ROOT)} must validate thumbnail paths")
+        if "product?.image_url" not in bundle:
+            fail(f"{bundle_path.relative_to(ROOT)} must retain the original-image fallback")
+
     css = (ROOT / "assets/css/bundles/vehicle.css").read_text(encoding="utf-8")
     gallery_rule = re.search(
         r"body\.page-vehicle\s+#product-grid\.products-grid\s*\{([^}]*)\}",
