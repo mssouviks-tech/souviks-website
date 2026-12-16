@@ -646,6 +646,19 @@ def context_section(kind, item, products, lang, entity_indexes):
 </section>
 '''
 
+def vehicle_hero_description(vehicle_id, product_count, category_count, fallback):
+    """Apply evidence-backed first-screen copy to selected vehicle landing pages."""
+    if clean(vehicle_id) != "tata-signa":
+        return clean(fallback)
+    return (
+        f"Souviks lists {int(product_count)} active Tata Signa spare parts across "
+        f"{int(category_count)} catalogue categories. Browse products by component system "
+        "and check each listing's reference and recorded application. For fitment and a "
+        "current quotation, share the exact Signa variant, model year, engine and axle "
+        "or mounting position."
+    )
+
+
 CATEGORY_HERO_COPY = {
     "filters": {
         "description": (
@@ -856,6 +869,12 @@ def entity_meta_description(kind, item, products, language):
     count = len(products)
     categories = top(arr_products(products, "category_name"), 3)
     subcategories = top(arr_products(products, "subcategory_name"), 3)
+
+    if lang == "en" and kind == "vehicle" and clean(item.get("id")) == "tata-signa":
+        return (
+            f"Tata Signa spare parts catalogue at Souviks: {count} active listings. "
+            "Check exact variant, year and engine before requesting a quote."
+        )
 
     if lang == "en" and kind == "category":
         if clean(item.get("id")) == "filters":
@@ -1188,7 +1207,16 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
             subs = top(arr_products(products, "subcategory_name"), 8)
             cats = top(arr_products(products, "category_name"), 8)
             item.setdefault("seo", {})
-            item["description"] = f'Souviks lists {len(products)} active spare parts for {name}, a {manufacturer_map.get(prefix, prefix) or "commercial-vehicle"} application. Current catalogue coverage includes {list_text(cats, 5)} and common replacement areas such as {list_text(subs, 5)}; listed brands include {list_text(top(arr_products(products, "brand_name"), 5), 5)}.'
+            generated_description = (
+                f'Souviks lists {len(products)} active spare parts for {name}, a '
+                f'{manufacturer_map.get(prefix, prefix) or "commercial-vehicle"} application. '
+                f'Current catalogue coverage includes {list_text(cats, 5)} and common replacement areas '
+                f'such as {list_text(subs, 5)}; listed brands include '
+                f'{list_text(top(arr_products(products, "brand_name"), 5), 5)}.'
+            )
+            item["description"] = vehicle_hero_description(
+                item_id, len(products), len(cat_pairs), generated_description
+            )
             item["short_description"] = f'{name}: {len(products)} active parts mapped across {list_text(cats, 4) or "commercial-vehicle systems"}.'
             item["seo"]["description"] = item["description"]
         else:
