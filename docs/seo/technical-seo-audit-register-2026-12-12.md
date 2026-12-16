@@ -491,3 +491,14 @@ No production deployment, live payment activation or paid transaction was perfor
 The page loads `@emailjs/browser@4`. Its current documented initializer uses an options object with `publicKey`, while the v4.0.0 release notes explicitly retain compatibility with the previous string argument (though they mark it outdated). The string signature alone is therefore not evidence that the form failed. <https://www.emailjs.com/docs/sdk/init/> <https://github.com/emailjs-com/emailjs-sdk/releases>
 
 The stronger source-level defect is that the old bundle called `emailjs.init(...)` unguarded before registering the submit listener. If the CDN global was unavailable, that call could throw before the form became interactive. No browser exception or network result was captured, so this remains a plausible failure mechanism rather than a proven production exception. PR #291 now registers the listener first, then checks and initializes the SDK using the documented options object inside the submit try/catch. The user will see a visible error if the SDK is unavailable; success still requires a deployed EmailJS acceptance test.
+
+
+## 17. Checkout backend reconciliation and payment guard — 16 December 2026
+
+The previously missing two-stage delivery migration has now been applied to production as migration version `20261216053438`, name `two_stage_delivery_freight`. The migration created the private `freight_quotes` table, added goods/freight payment timestamps and amount fields to orders, and expanded allowed order states. Post-deployment schema inspection confirms RLS is enabled and neither anon nor authenticated roles can directly select freight quotes.
+
+The following Edge Functions are now deployed and their source snapshots match the PR repository byte-for-byte: `cashfree-create-order` v30, `freight-quote` v1, `cashfree-verify-order` v25, `cashfree-webhook` v25 and `gst-invoice` v2. The updated webhook supports freight reconciliation; the create-order function no longer calls Delhivery to price freight during the goods payment stage.
+
+A no-order preflight against production returned `live_checkout_not_approved` after configuration and checkout-policy checks passed. This confirms the production mode/credentials and checkout policy are readable, while the live-payment approval flag remains closed. The preflight intentionally used an empty cart and created no order. It is not a sandbox transaction; no live payment was activated or attempted.
+
+**Remaining:** a sandbox-configured end-to-end order/payment test, staff-authenticated freight quote creation, freight payment reconciliation, and final GST invoice issuance. Do not enable production payments until the required operational, webhook and tax approvals are complete.
