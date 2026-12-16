@@ -246,10 +246,14 @@ The uncached page+query export returned 178 rows across the seven URLs. It conta
 
 ## Second live reporting refresh — 15 December 2026 (uncached reconciliation)
 
-**Source:** Authenticated Supermetrics Google Search Console reporting connector.  
-**Property:** `sc-domain:souviks.co.in`  
-**Search type:** Web / `STANDARD` report.  
-**Date windows:** 11 September–10 December 2026 (91 days); 16 October–14 November 2026 (previous 30 days); 15 November–14 December 2026 (current 30 days).  
+**Source:** Authenticated Supermetrics Google Search Console reporting connector.
+
+**Property:** `sc-domain:souviks.co.in`
+
+**Search type:** Web / `STANDARD` report.
+
+**Date windows:** 11 September–10 December 2026 (91 days); 16 October–14 November 2026 (previous 30 days); 15 November–14 December 2026 (current 30 days).
+
 **Settings for the reconciliation queries:** `final_data=true`, `data_precision=1_NORMAL`, discrepancy correction disabled. Daily and device queries were uncached at retrieval.
 
 ### Reconciled 91-day property total
