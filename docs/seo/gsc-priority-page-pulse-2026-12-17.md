@@ -79,3 +79,16 @@ The exact-page `page,device` reports used `PAGE_LEVEL` discrepancy correction. E
 5. Obtain a paid/entitled third-party backlink index or a sufficiently complete Search Console Links export before setting the first referring-domain baseline or a link-growth target.
 
 **Release boundary:** This report is evidence for PR #291 only. It does not approve production deployment, new URLs, fitment claims, external outreach or link placements.
+
+
+## 6. Tata Ace variant qualification implemented in PR #291 — 17 December 2026
+
+The latest query sample contained `tata ace ht spare parts price list` and `tata super ace accessories`. Catalogue evidence was checked before editing:
+
+- Separate vehicle records exist for Tata Ace, Tata Ace HT, Tata Ace Mega and Tata Super Ace.
+- The 74-SKU Tata Ace page selection contains products with individually recorded applications such as Tata Ace, Tata Ace HT / HT Diesel, Tata Ace Mega and Tata Super Ace; several SKUs explicitly list multiple vehicle applications.
+- Updated the canonical `tata-ace` record in `assets/data/vehicles.json` to say that these are separately recorded applications and ask buyers to check exact variant/year/engine and the product-level application.
+- Updated the short description and bounded SEO description accordingly.
+- Added matching Hindi and Bengali qualification in `scripts/catalogue/enrich_entities.py`, a regression test in `scripts/audit/test_entity_localized_copy.py`, and synchronized the three English/Hindi/Bengali generated vehicle pages in the PR branch.
+
+The text does not claim fitment or interchangeability across Ace-family variants. The new Python regression and full branch build are still waiting for GitHub Actions on the latest PR head; no green CI result is claimed.
