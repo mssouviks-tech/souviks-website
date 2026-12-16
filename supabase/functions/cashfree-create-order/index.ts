@@ -27,8 +27,21 @@ function randomToken(): string {
 }
 
 function errorPayload(error: unknown): { code: string; status: number } {
-  if (error instanceof CheckoutError) return { code: error.code, status: error.status };
-  console.error("[Cashfree create-order] Unexpected checkout error");
+  const executionId = Deno.env.get("SB_EXECUTION_ID") || undefined;
+  if (error instanceof CheckoutError) {
+    if (error.status >= 500) {
+      console.error("[Cashfree create-order] Checkout error", {
+        code: error.code,
+        status: error.status,
+        executionId,
+      });
+    }
+    return { code: error.code, status: error.status };
+  }
+  console.error("[Cashfree create-order] Unexpected checkout error", {
+    errorName: error instanceof Error ? error.name : typeof error,
+    executionId,
+  });
   return { code: "checkout_temporarily_unavailable", status: 503 };
 }
 

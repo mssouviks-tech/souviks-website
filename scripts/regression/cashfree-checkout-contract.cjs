@@ -18,6 +18,8 @@ const failureMigration = read("supabase/migrations/20261022100000_cashfree_payme
 const invoiceMigration = read("supabase/migrations/20261111100000_gst_invoice_generation.sql");
 const invoiceFunction = read("supabase/functions/gst-invoice/index.ts");
 const fulfillmentMigration = read("supabase/migrations/20261023130000_checkout_fulfillment_method.sql");
+const freightMigration = read("supabase/migrations/20261216053438_two_stage_delivery_freight.sql");
+const freightQuote = read("supabase/functions/freight-quote/index.ts");
 const cart = read("assets/js/source/cart/cart.js");
 const cartRuntime = read("assets/js/cart/cart.js");
 assert.ok(cart.length > cartRuntime.length * 1.2, "Cart runtime must be minified from its readable source.");
@@ -79,8 +81,23 @@ assert.match(fulfillmentMigration, /add column if not exists fulfillment_method 
 assert.match(fulfillmentMigration, /shipping_postal_code drop not null/);
 assert.match(createOrder, /country !== "IN"/);
 assert.ok(createOrder.includes("assertLiveCheckoutApproved(config)"), "Only new order creation must enforce the live-checkout gate.");
+assert.match(createOrder, /Deno\.env\.get\("SB_EXECUTION_ID"\)/, "Checkout failures must be correlated with the Supabase execution ID.");
+assert.match(createOrder, /if \(error\.status >= 500\)/, "Server-side checkout failures must be logged with their safe error code.");
+assert.match(createOrder, /code: error\.code,[\s\S]*status: error\.status/, "Checkout logs must include the stable error code and status without customer payloads.");
+assert.match(createOrder, /errorName: error instanceof Error \? error\.name : typeof error/, "Unexpected checkout errors must log a safe exception type.");
+
 assert.match(createOrder, /const shippingPaise = 0/);
 assert.match(createOrder, /delivery_quote_required: fulfillmentMethod === "delivery"/);
+assert.match(freightMigration, /add column if not exists product_paid_at/i);
+assert.match(freightMigration, /add column if not exists product_paid_amount/i);
+assert.match(freightMigration, /add column if not exists freight_paid_at/i);
+assert.match(freightMigration, /create table if not exists public\.freight_quotes/i);
+assert.match(freightMigration, /alter table public\.freight_quotes enable row level security/i);
+assert.match(freightMigration, /revoke all on table public\.freight_quotes from public, anon, authenticated/i);
+assert.match(freightQuote, /export async function|async function handle/);
+assert.match(freightQuote, /reconcileCashfreeFreightOrder/);
+assert.match(webhook, /reconcileCashfreeFreightOrder/);
+
 assert.doesNotMatch(createOrder, /calculateDelhiveryPrepaidCharge|chargesUrl|estimatedWeightGrams|hasCompleteWeights|delhivery_shipping_weight_invalid|delhivery_shipping_weights_missing/,
   "Goods-only checkout must not retain legacy Delhivery prepaid-weight code or error identifiers.");
 assert.doesNotMatch(createOrder, /delhivery_shipping_weights_missing/,
