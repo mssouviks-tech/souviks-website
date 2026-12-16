@@ -237,10 +237,14 @@ This 8–14 December window overlaps the earlier 7–13 December pulse by six da
 
 ## 15 December 2026 — refreshed production measurement and source-code cross-check
 
-**Production property:** `556058033`  
-**Web stream:** `15850488562`  
-**Measurement ID:** `G-FDLYP5QB8V`  
-**GA4 filter:** `hostName == www.souviks.co.in`  
+**Production property:** `556058033`
+
+**Web stream:** `15850488562`
+
+**Measurement ID:** `G-FDLYP5QB8V`
+
+**GA4 filter:** `hostName == www.souviks.co.in`
+
 **Reporting connector:** authenticated, read-only Supermetrics GA4 API.
 
 ### Refreshed 91-day production-host baseline — 11 Sep–10 Dec 2026
