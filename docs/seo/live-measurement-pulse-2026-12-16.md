@@ -104,9 +104,27 @@ All seven checks returned warnings, including varying combinations of long main-
 
 PageSpeed's mobile output contained only coarse field labels (overall AVERAGE; LCP, CLS and INP FAST; FCP AVERAGE), without numeric percentile values. Desktop field data was not returned. The separate six-month mobile p75 real-user Web Vitals trend call returned `no_data: not enough Chrome traffic for real-user data` for all seven URLs. This is a lab/synthetic baseline only; field LCP/INP/CLS remains unverified.
 
+## 4. Source-level product-gallery payload audit — Tata LPT
+
+A fresh production HTML scrape and a read of the generated Tata LPT page on the PR #291 branch were compared on 16 December 2026.
+
+| Measurement | Production HTML | PR #291 generated HTML |
+|---|---:|---:|
+| Product-card images | 262 | 70 |
+| Gallery groups | 11 | 11 |
+| Image URL types | 262 original product-image URLs | 53 generated product-thumbnail URLs; 17 original-image fallbacks |
+| Full category/product counts | 262 product cards | Full per-group counts retained in all 11 groups |
+| Filtered View All routes | Gallery routes exist | 11 category-specific vehicle-filtered routes |
+
+The live page has 11 product groups; Suspension & Steering accounts for 156 of the 262 listed items. The PR page limits each group to at most eight preview cards and retains the full group counts and View All link. This leaves the full catalogue discoverable while rendering 192 fewer product-card images in the HTML, a 73.3% reduction versus production. The preview output uses the product-thumbnail derivatives where they exist; the thumbnail generator deliberately discards derivatives that do not reduce the source file size by at least 2%.
+
+This is **not** a preview deployment or PSI comparison. The production page is confirmed by a live HTML scrape; the candidate is the generated HTML stored on the PR branch. Production images already use lazy loading and explicit width/height, but they load from the full `/assets/images/products/` paths. Candidate performance, actual bytes transferred and any LCP improvement remain unverified until Cloudflare deploys the current head and PSI is re-run.
+
+The vehicle-page regression now checks every generated vehicle route in English, Hindi and Bengali for: catalogue-derived group totals, the eight-card preview bound, and the corresponding `vehicles={id}` + `category_id={id}` View All destination. All IDs in the current vehicle records were checked against active `products.json` entries; the joins reconcile. The new test has not yet been executed by GitHub Actions.
+
 ## 4. Work queued from this refresh
 
-1. Use Tata Signa query evidence to improve its first-screen catalogue description and meta description in the canonical generator, while preserving exact-fitment caution and avoiding unsupported PDF/static-price-list promises.
+1. Validate the staged Tata Signa query-informed hero/meta copy in the latest Cloudflare preview and mobile first-screen QA; generator, generated English page and regression assertions are now staged.
 2. Prioritise image-payload review on Tata LPT first, then Tata Signa and TVS Girling; inspect image dimensions, responsive sources and lazy-loading before altering shared delivery rules.
 3. Resolve GSC page/device reconciliation and obtain authenticated URL Inspection responses for verdict, last crawl and Google-selected canonical.
 4. Run a controlled Tag Assistant → GA4 DebugView Request-a-Part journey after the production EmailJS fix is merged, then reconcile the delivered lead to a first-party record.
