@@ -2,6 +2,7 @@
 """Regression tests for localized brand-page title generation."""
 from __future__ import annotations
 
+import html
 import json
 import sys
 import unittest
@@ -19,8 +20,102 @@ from enrich_entities import (  # noqa: E402
     entity_meta_description,
     update_meta,
     update_page_title,
+    update_collection_page_name_from_title,
     vehicle_page_title,
 )
+
+
+class CollectionPageStructuredTitleTests(unittest.TestCase):
+    @staticmethod
+    def _collection_page_nodes(value):
+        found = []
+        if isinstance(value, list):
+            for child in value:
+                found.extend(CollectionPageStructuredTitleTests._collection_page_nodes(child))
+        elif isinstance(value, dict):
+            schema_type = value.get("@type")
+            types = schema_type if isinstance(schema_type, list) else [schema_type]
+            if "CollectionPage" in types:
+                found.append(value)
+            for child in value.values():
+                if isinstance(child, (dict, list)):
+                    found.extend(CollectionPageStructuredTitleTests._collection_page_nodes(child))
+        return found
+
+    def test_collection_page_name_tracks_decoded_document_title_only(self) -> None:
+        page = """<title>Truck &amp; Bus Brake Components | Souviks</title>
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "name": "Brakes Parts | Souviks",
+          "about": {"@type": "Thing", "name": "Brakes"},
+          "mainEntity": {"@type": "ItemList", "numberOfItems": 42}
+        }
+        </script>
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"BreadcrumbList",
+         "itemListElement":[{"@type":"ListItem","name":"Brakes"}]}
+        </script>"""
+        updated = update_collection_page_name_from_title(page)
+        scripts = re.findall(
+            r'<script\\b[^>]*\\btype=["\\']application/ld\\+json["\\'][^>]*>([\\s\\S]*?)</script>',
+            updated,
+            flags=re.I,
+        )
+        self.assertEqual(len(scripts), 2)
+        payloads = [json.loads(raw) for raw in scripts]
+        collection = self._collection_page_nodes(payloads)
+        self.assertEqual(len(collection), 1)
+        self.assertEqual(collection[0]["name"], "Truck & Bus Brake Components | Souviks")
+        self.assertEqual(collection[0]["about"]["name"], "Brakes")
+        self.assertEqual(collection[0]["mainEntity"]["numberOfItems"], 42)
+        self.assertEqual(payloads[1]["name"] if "name" in payloads[1] else "", "")
+        self.assertEqual(update_collection_page_name_from_title(updated), updated)
+
+    def test_all_priority_entity_html_has_matching_collection_page_name(self) -> None:
+        routes = (
+            ("categories", "filters"),
+            ("categories", "suspension-steering"),
+            ("brands", "tata-genuine-parts"),
+            ("brands", "tvs-girling"),
+            ("vehicles", "tata-signa"),
+            ("vehicles", "tata-lpt"),
+            ("vehicles", "tata-ace"),
+        )
+        for language in ("en", "hi", "bn"):
+            for directory, slug in routes:
+                path = ROOT / language / directory / f"{slug}.html"
+                source = path.read_text(encoding="utf-8")
+                title_match = re.search(
+                    r"<title\\b[^>]*>([\\s\\S]*?)</title\\s*>",
+                    source,
+                    flags=re.I,
+                )
+                self.assertIsNotNone(title_match, f"{path.relative_to(ROOT)} has no document title")
+                expected_title = html.unescape(
+                    re.sub(r"<[^>]+>", " ", title_match.group(1))
+                ).strip()
+                scripts = re.findall(
+                    r'<script\\b[^>]*\\btype=["\\']application/ld\\+json["\\'][^>]*>([\\s\\S]*?)</script>',
+                    source,
+                    flags=re.I,
+                )
+                payloads = []
+                for raw in scripts:
+                    try:
+                        payloads.append(json.loads(raw))
+                    except json.JSONDecodeError:
+                        continue
+                collection = self._collection_page_nodes(payloads)
+                self.assertEqual(
+                    len(collection), 1,
+                    f"{path.relative_to(ROOT)} must have exactly one CollectionPage node",
+                )
+                self.assertEqual(
+                    collection[0].get("name"), expected_title,
+                    f"{path.relative_to(ROOT)} CollectionPage.name must match its document title",
+                )
 
 
 class BrandPageTitleTests(unittest.TestCase):
