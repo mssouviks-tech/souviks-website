@@ -386,7 +386,7 @@ The new live GSC baseline is distinct from the historical 13 December workbook. 
 - [x] Confirmed the production category titles for Filters and Suspension & Steering remain generic; the staged PR titles are not yet live.
 - [x] Confirmed the five sampled Tata PDPs still expose clipped production title tags. The 885425102829 meta description also leaves “Bearing and” before the Part No. label.
 - [x] Captured the LF9028 and WABCO production meta-description reference-label mismatch: the current snippets label the separate reference field as “Part No.”. PR #291 changes the SEO/schema helper to prefer the branded `part_number`; the new rendered-output contract also checks that the secondary reference remains visible.
-- [ ] Verify all candidate PDP title/description, Product JSON-LD MPN and separate reference values in the actual latest PR preview HTML. The reporting connector tag fields describe production URLs and cannot validate the Cloudflare preview.
+- [x] Manually verified all 20 exact target PDP routes in `scripts/audit/test_priority_product_page_seo_output.py` against the deployed PR preview raw HTML: title, meta description, H1, production canonical, Product JSON-LD brand/SKU/MPN and visible primary part number. LF9028, WABCO, LF19662 and TVS reference fields remain separate; the two 29068117 entries remain distinct SKUs/routes. The regression still requires an actual GitHub Actions run.
 - [ ] Complete mobile visual QA and the final candidate build/release checks.
 
 Full page-by-page values and evidence boundaries: [production metadata baseline — 15 December 2026](production-metadata-baseline-2026-12-15.md).
