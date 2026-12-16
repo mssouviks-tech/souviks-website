@@ -307,13 +307,13 @@ def validate_generated_vehicle_entity_links() -> None:
                     )
 
             gallery_pattern = re.compile(
-                r'<section\\b(?=[^>]*\\bclass=["\\'][^"\\']*\\bentity-product-gallery\\b[^"\\']*["\\'])[^>]*>[\\s\\S]*?</section>',
+                r"""<section\b(?=[^>]*\bclass=["'][^"']*\bentity-product-gallery\b[^"']*["'])[^>]*>[\s\S]*?</section>""",
                 flags=re.I,
             )
             rendered_gallery_counts: dict[str, int] = {}
             for gallery_match in gallery_pattern.finditer(page):
                 gallery = gallery_match.group(0)
-                id_match = re.search(r'\\bid=["\\']([^"\\']+)', gallery, flags=re.I)
+                id_match = re.search(r"""\bid=["']([^"']+)""", gallery, flags=re.I)
                 if not id_match:
                     fail(f"{path.relative_to(ROOT)} has a product gallery without an ID")
                 gallery_id = id_match.group(1)
@@ -326,7 +326,7 @@ def validate_generated_vehicle_entity_links() -> None:
                     fail(f"{path.relative_to(ROOT)} renders an unverified gallery {gallery_id}")
 
                 count_match = re.search(
-                    r'<span\\b(?=[^>]*\\bclass=["\\'][^"\\']*entity-product-gallery__count[^"\\']*["\\'])[^>]*>\\s*(\\d+)',
+                    r"""<span\b(?=[^>]*\bclass=["'][^"']*entity-product-gallery__count[^"']*["'])[^>]*>\s*(\d+)""",
                     gallery,
                     flags=re.I,
                 )
@@ -337,7 +337,7 @@ def validate_generated_vehicle_entity_links() -> None:
                     )
 
                 card_count = len(re.findall(
-                    r'<article\\b(?=[^>]*\\bclass=["\\'][^"\\']*\\bproduct-card\\b[^"\\']*["\\'])[^>]*>',
+                    r"""<article\b(?=[^>]*\bclass=["'][^"']*\bproduct-card\b[^"']*["'])[^>]*>""",
                     gallery,
                     flags=re.I,
                 ))
@@ -349,7 +349,7 @@ def validate_generated_vehicle_entity_links() -> None:
                     )
 
                 view_all = re.search(
-                    r'<a\\b(?=[^>]*\\bclass=["\\'][^"\\']*entity-product-gallery__view-all[^"\\']*["\\'])[^>]*\\bhref=["\\']([^"\\']+)',
+                    r"""<a\b(?=[^>]*\bclass=["'][^"']*entity-product-gallery__view-all[^"']*["'])[^>]*\bhref=["']([^"']+)""",
                     gallery,
                     flags=re.I,
                 )
