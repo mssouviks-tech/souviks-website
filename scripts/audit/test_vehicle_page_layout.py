@@ -40,7 +40,7 @@ def validate_entity_bundle_assets() -> None:
     }
 
     thumbnail_pattern = re.compile(
-        r"^/assets/images/product-thumbnails/[^/?#]+/[^/?#]+\\.webp$",
+        r"^/assets/images/product-thumbnails/[^/?#]+/[^/?#]+\.webp$",
         flags=re.I,
     )
     for product in products:
