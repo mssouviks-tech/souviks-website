@@ -215,12 +215,11 @@ The 20 exact route slugs in `scripts/audit/test_priority_product_page_seo_output
 
 | Verified target group | Count | Result |
 |---|---:|---|
-| Tata Genuine Parts PDPs (including clutch, filters, accelerator cable, water pumps, DEF) | 12 | Title/H1/meta and Product.mpn aligned to the listed Tata reference |
+| Tata Genuine Parts PDPs (including clutch, filters, accelerator cable, water pumps, DEF) | 14 | Title/H1/meta and Product.mpn aligned to the listed Tata reference |
 | Fleetguard PDPs (LF19662 and LF9028) | 2 | Product.mpn remains the Fleetguard part number; separate Tata/OE references remain identifiers and are visibly labelled |
 | WABCO DDU repair kit | 1 | Product.mpn remains 300003086; OEM reference 885444202516 remains separate |
 | TVS Girling 29068117 PDPs | 2 | Both Product.mpn values are 29068117, but SKUs remain distinct (SVKS000482 and SVKS000119), with separate H1s/canonicals/applications; no merge or fitment change |
 | Texspin TX 6396SC clutch release bearing | 1 | Product.mpn remains the branded reference `TX 6396SC`; title/description retain component and BS6 context |
-| Remaining priority target(s) | 2 | Product identity and canonical verified against the source target fixture |
 | **Total** | **20** | **All 20 checked in raw preview HTML** |
 
 This is manual rendered-output verification for the test fixture's current target set. It is not a substitute for the Python regression being run in GitHub Actions: no PR Actions workflow run exists for the current Draft head. No product, price, fitment or identifier source records were changed by this check.
