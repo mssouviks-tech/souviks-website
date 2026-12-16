@@ -312,3 +312,33 @@ The Request-a-Part page loads `@emailjs/browser@4`. EmailJS v4 documents the opt
 The concrete defect is initialization order: the old bundle called `emailjs.init(...)` unconditionally before registering the form submit listener and outside its try/catch. If the CDN global was unavailable, the call could throw and leave the form without a listener. The uploaded trace contains no script-load result or browser exception, so this is a plausible failure mechanism, not a runtime-confirmed root cause.
 
 The PR now registers the listener first, then resolves `window.emailjs`, checks `init` and `send`, and initializes with `client.init({ publicKey: "HYXrRpK5XSEAGf5s2" })` inside the guarded submit flow. SDK absence/init errors are routed to the existing visible form-error state. The asset hash is refreshed on English, Hindi and Bengali pages, and the regression contract checks both the guarded ordering and v4 options-object form.
+
+
+## 13. Production checkout deployment reconciliation — 16 December 2026
+
+**Database migration applied:** `20261216053438_two_stage_delivery_freight` (repository source: `20261111190000_two_stage_delivery_freight.sql`). It added `product_paid_at`, `product_paid_amount` and `freight_paid_at` to `public.orders`, expanded the order-status constraint for the two-stage delivery workflow, and created `public.freight_quotes`.
+
+Post-migration verification confirms:
+- `public.freight_quotes` exists, has RLS enabled, and has no SELECT grants for `anon` or `authenticated`; `service_role` can access it.
+- Existing orders remain compatible with the expanded order-status constraint.
+- No production orders or quote rows were created by this migration or the deployment preflight.
+
+**Production Edge Function deployments completed and source-verified against this branch:**
+
+| Function | Active version |
+|---|---:|
+| `cashfree-create-order` | 30 |
+| `freight-quote` | 1 |
+| `cashfree-verify-order` | 25 |
+| `cashfree-webhook` | 25 |
+| `gst-invoice` | 2 |
+
+All five deployed entrypoints and their bundled `_shared/cashfree.ts` helper match the repository files byte-for-byte. The new `cashfree-create-order` code charges only the goods subtotal and defers delivery freight to the separate post-packing quotation workflow. The webhook can now reconcile both goods and freight payments.
+
+**No-order production preflight:** GitHub's PR #292 preflight sent an intentionally invalid empty-cart request to the deployed create-order function. It returned the expected `live_checkout_not_approved` response. The function passed its mode/credential and checkout-policy checks before reaching this guard. The current mode is therefore production and `CASHFREE_ENABLE_LIVE_CHECKOUT` is not true; checkout-enabled and GST-inclusive-price policy checks are passing. No order, payment session or charge was created.
+
+This is a successful guard/preflight check, **not a sandbox payment test**. Live payments remain disabled. A genuine sandbox end-to-end checkout still requires a sandbox-mode deployment/configuration with sandbox credentials, then a controlled test order and payment verification. No production payment was attempted.
+
+**RFP hotfix:** the focused client-side fix is isolated in PR #292 (five files, based on `main`). It moves EmailJS resolution/initialization inside the guarded submit path, after listener registration; it uses the documented v4 options-object call and refreshes the three localized asset hashes. The full SEO PR #291 remains Draft and is not required for this RFP hotfix to ship.
+
+**Remaining production acceptance tests:** merge/deploy PR #292 after all its checks pass; submit one owner-controlled Request-a-Part enquiry and verify EmailJS acceptance plus `generate_lead`; then run a sandbox checkout and confirm order creation, payment reconciliation, freight quote creation/payment and final invoice issuance. Do not enable live checkout until separate business/tax/payment approvals are complete.
