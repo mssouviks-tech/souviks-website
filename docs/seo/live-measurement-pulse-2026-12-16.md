@@ -158,7 +158,62 @@ All three preview URLs score 69 for SEO and are flagged `is-crawlable` because t
 
 **Cache-version blocker:** the latest preview still references the pre-change query tokens in its page HTML. The versioned asset fetches on the unique deployment return the updated bundle bytes, but the one-year immutable cache contract requires those HTML tokens to be refreshed. The updated Draft preview workflow now runs `scripts/js/refresh_versions.py` and checks SHA-256 tokens before committing generated HTML. GitHub Actions has not started for the current Draft head, so this hash refresh and regression have not yet executed.
 
-## 6. Work queued from this refresh
+
+## 7. Latest deployment-specific preview verification — 16 December 2026
+
+**Candidate:** PR #291 head `74654d2a9d52d22ff35b61cd54f0b61b58b8b96f`  
+**Preview deployment:** [e8e3c1e8.souviks-website.pages.dev](https://e8e3c1e8.souviks-website.pages.dev)  
+**Cloudflare Pages check:** successful for this exact commit. This is a non-production preview.
+
+### Raw HTML and metadata verification
+
+Fresh raw-HTML fetches of the deployed preview verified:
+- **Tata Signa:** title `Tata Signa Spare Parts | Souviks`; meta, Open Graph and Twitter descriptions match the new catalogue/quotation copy; the hero text states 96 active listings across 10 catalogue categories and asks for exact variant, year, engine and axle/mounting position.
+- **Tata Genuine Parts:** title `Tata Genuine Parts for Commercial Vehicles | Souviks`; matching description fields; current generated catalogue count 101.
+- **Filters:** title `Commercial Vehicle Filters in India | Souviks`; matching meta/social descriptions; current generated count 113.
+- **Tata Signa, Tata Genuine Parts, Filters and LF9028:** production self-canonical targets, `index,follow,max-image-preview:large` HTML robots directive and reciprocal `en-IN`, `bn-IN`, `hi-IN`, `x-default` alternates were present in the preview HTML.
+- **LF9028 PDP:** title and metadata identify Fleetguard LF0902800 (LF9028); Product JSON-LD `mpn=LF9028`; identifier array contains LF9028 and separate reference 252718130145. Visible rows retain `Part Number: LF9028` and `OEM / Manufacturer Reference: 252718130145`.
+
+### Deployed entity bundle verification
+
+The latest deployed HTML uses the following deployment-specific bundle URLs:
+
+| Bundle | Preview URL cache token | Verified deployed logic |
+|---|---|---|
+| vehicle.js | `274b4bed43f3` | Validated `card_image_url`, safe product-thumbnail path guard and original-image fallback |
+| brand.js | `9c9f992c7cb9` | Same |
+| category.js | `16708db1b584` | Same |
+
+All three served bundle responses contained the `card_image_url` preference and safe `/assets/images/product-thumbnails/` path check. Each retained `image_url` as fallback. None contained the previous unconditional `img.src = product.image_url` overwrite. This confirms that the old runtime replacement defect is absent from the latest deployed preview. It does not by itself prove byte savings or better user experience.
+
+The Tata Signa, LPT and Ace hero images in English, Hindi and Bengali are served with `loading="eager"`, `fetchpriority="high"`, and explicit 400×300 dimensions. Product gallery images remain lazy-loaded.
+
+### Latest preview PageSpeed checks
+
+Fresh mobile and desktop PageSpeed runs were taken against the deployment-specific preview on 16 December 2026. Values below are lab results, not field CWV.
+
+| Page | Mobile score | Mobile LCP | Mobile CLS | Mobile TBT | Desktop score | Desktop LCP | Desktop CLS | Desktop TBT |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Tata Signa | 98 | 1.2 s | 0.003 | 140 ms | 96 | 0.3 s | 0.005 | 160 ms |
+| Tata LPT | 91 | 1.2 s | 0.000 | 390 ms | 90 | 0.3 s | 0.006 | 270 ms |
+| Tata Ace | 99 | 1.2 s | 0.013 | 120 ms | 96 | 0.3 s | 0.005 | 170 ms |
+| Filters | 100 | 1.2 s | 0.006 | 20 ms | 98 | 0.3 s | 0.004 | 130 ms |
+| Suspension & Steering | 97 | 1.2 s | 0.042 | 200 ms | 93 | 0.4 s | 0.007 | 220 ms |
+| Tata Genuine Parts | 95 | 1.1 s | 0.142 | 40 ms | 96 | 0.3 s | 0.007 | 160 ms |
+| TVS Girling | 96 | 1.1 s | 0.011 | 240 ms | 94 | 0.3 s | 0.006 | 200 ms |
+| LF9028 product detail | 93 | 1.5 s | 0.001 | 320 ms | No score | — | 0.003 | — |
+
+**Tata Genuine Parts CLS follow-up:** a second fresh mobile PSI check reproduced CLS 0.142 and reported one layout shift. The hero brand logo and sampled product-card images have explicit 400×400 dimensions in the HTML. The current tool response does not identify a definitive source element, so the issue remains open for browser-level layout-shift attribution and visual review; no speculative CSS change has been made.
+
+All eight page types were scored SEO 69 and flagged `is-crawlable` on the preview host. This is the known preview crawl-protection signal, not the production SEO score. The HTML checks above show production canonicals and intended indexable robots metadata; no production robots or canonical change is proposed.
+
+### Validation boundary
+
+Cloudflare deployment succeeded and the deployed outputs were inspected. GitHub Actions still has no PR workflow run records for this Draft head. The localized-copy, vehicle-layout, thumbnail-parity/cache-token and priority-PDP reference-label test steps are therefore **not yet CI-verified**. The full Catalogue PR Release Gate is intentionally skipped while the PR remains Draft. Manual visual mobile QA is also not complete.
+
+**Next preview work:** attribute and resolve the repeat Tata Genuine Parts mobile CLS 0.142; then run the draft-specific regression workflow and verify its generated output. Do not merge or publish on the basis of a successful Cloudflare deployment alone.
+
+## 8. Work queued from this refresh
 
 1. Validate the staged Tata Signa query-informed hero/meta copy in the latest Cloudflare preview and mobile first-screen QA; generator, generated English page and regression assertions are now staged.
 2. Prioritise image-payload review on Tata LPT first, then Tata Signa and TVS Girling; inspect image dimensions, responsive sources and lazy-loading before altering shared delivery rules.
