@@ -47,6 +47,10 @@ on:
       - "scripts/audit/test_entity_category_rendered_output.py"
       - "scripts/catalogue/sync_hreflang.py"
       - "scripts/js/refresh_versions.py"
+      - "assets/js/bundles/vehicle.js"
+      - "assets/js/bundles/brand.js"
+      - "assets/js/bundles/category.js"
+      - "scripts/audit/test_vehicle_page_layout.py"
       - "scripts/audit/test_hreflang_sync.py"
       - "scripts/audit/test_def_product_page_output.py"
       - "en/categories/**"
@@ -136,6 +140,9 @@ jobs:
 
       - name: Refresh immutable asset cache versions
         run: python3 scripts/js/refresh_versions.py
+
+      - name: Verify entity gallery, thumbnail and immutable bundle contracts
+        run: python3 scripts/audit/test_vehicle_page_layout.py
 
       - name: Verify hreflang transformation contract
         run: python3 scripts/audit/test_hreflang_sync.py
