@@ -125,11 +125,21 @@ jobs:
               for v in active_vehicles
               if v.get("id")
           }
-          vehicle_names = {
-              str(v.get("name") or v.get("model") or "").strip().casefold()
-              for v in active_vehicles
-              if v.get("name") or v.get("model")
-          }
+          # Accept the canonical model name and the aliases recorded on the
+          # authoritative vehicle master. Product fitment strings often retain
+          # a model-specific name (for example, Tata Intra V10) while the public
+          # vehicle page is grouped under its canonical family (Tata Intra).
+          vehicle_names = set()
+          for vehicle_record in active_vehicles:
+              candidates = [
+                  vehicle_record.get("name"),
+                  vehicle_record.get("model"),
+                  *(vehicle_record.get("aliases") or []),
+              ]
+              for candidate in candidates:
+                  normalized = str(candidate or "").strip().casefold()
+                  if normalized:
+                      vehicle_names.add(normalized)
 
           def number(value):
               try:
@@ -322,20 +332,40 @@ jobs:
               "vehicles": len(active_vehicles),
           }
 
-          # Every public language must carry the same catalogue counters.
+          # The homepage trust row exposes product and brand totals only.
+          # Category totals are checked against categories.html by the critical
+          # build audit, while all active vehicle pages are checked in the
+          # generated-page parity step below. Do not search for category or
+          # vehicle totals as arbitrary substrings in homepage copy.
+          homepage_counters = {
+              "products": ("products.svg", expected["products"]),
+              "brands": ("brands.svg", expected["brands"]),
+          }
           for lang in ("en", "hi", "bn"):
               page = root / lang / "index.html"
-              text = page.read_text(encoding="utf-8")
-              for key, value in expected.items():
-                  if str(value) not in text:
-                      errors.append(f"{lang}/index.html does not contain current {key} count {value}")
+              page_html = page.read_text(encoding="utf-8")
+              for key, (icon_name, value) in homepage_counters.items():
+                  pattern = re.compile(
+                      r'<div\b[^>]*class=["\'][^"\']*\bhome-trust-item\b[^"\']*["\'][^>]*>'
+                      r'(?:(?!</div>).)*?<img\b(?=[^>]*\bsrc=["\'][^"\']*/assets/icons/'
+                      + re.escape(icon_name)
+                      + r'(?:[?#][^"\']*)?["\'])[^>]*>'
+                      r'(?:(?!</div>).)*?<strong>\s*'
+                      + re.escape(str(value) + "+")
+                      + r"\s*</strong>",
+                      flags=re.I | re.S,
+                  )
+                  if not pattern.search(page_html):
+                      errors.append(
+                          f"{lang}/index.html does not show current {key} count {value} in its trust counter"
+                      )
 
           # About pages must not drift from the catalogue.
           for lang in ("en", "hi", "bn"):
               page = root / lang / "about.html"
               if page.exists():
-                  text = page.read_text(encoding="utf-8")
-                  if str(expected["products"]) not in text or str(expected["brands"]) not in text:
+                  page_html = page.read_text(encoding="utf-8")
+                  if str(expected["products"]) not in page_html or str(expected["brands"]) not in page_html:
                       errors.append(f"{lang}/about.html has stale catalogue counters")
 
           # No temporary build artefacts are allowed in production assets.
