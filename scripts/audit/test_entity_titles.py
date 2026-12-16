@@ -59,7 +59,7 @@ class CollectionPageStructuredTitleTests(unittest.TestCase):
         </script>"""
         updated = update_collection_page_name_from_title(page)
         scripts = re.findall(
-            r'<script\\b[^>]*\\btype=["\\']application/ld\\+json["\\'][^>]*>([\\s\\S]*?)</script>',
+            r'<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>([\s\S]*?)</script>',
             updated,
             flags=re.I,
         )
@@ -88,7 +88,7 @@ class CollectionPageStructuredTitleTests(unittest.TestCase):
                 path = ROOT / language / directory / f"{slug}.html"
                 source = path.read_text(encoding="utf-8")
                 title_match = re.search(
-                    r"<title\\b[^>]*>([\\s\\S]*?)</title\\s*>",
+                    r"<title\b[^>]*>([\s\S]*?)</title\s*>",
                     source,
                     flags=re.I,
                 )
@@ -97,7 +97,7 @@ class CollectionPageStructuredTitleTests(unittest.TestCase):
                     re.sub(r"<[^>]+>", " ", title_match.group(1))
                 ).strip()
                 scripts = re.findall(
-                    r'<script\\b[^>]*\\btype=["\\']application/ld\\+json["\\'][^>]*>([\\s\\S]*?)</script>',
+                    r'<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>([\s\S]*?)</script>',
                     source,
                     flags=re.I,
                 )
