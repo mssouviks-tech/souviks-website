@@ -24,6 +24,7 @@ from enrich_entities import (  # noqa: E402
     replace_static_product_grid,
     update_meta,
     update_page_title,
+    update_collection_page_name_from_title,
 )
 
 LANGUAGES = ("en", "hi", "bn")
@@ -302,6 +303,7 @@ def create_missing_brand_pages() -> int:
             page = update_page_title(page, brand_page_title(brand.get("name"), language))
             page = update_meta(page, entity_meta_description("brand", brand, products, language))
             page = update_brand_identity(page, brand, products, language)
+            page = update_collection_page_name_from_title(page)
             page = replace_static_product_grid(
                 page,
                 entity_product_galleries("brand", brand, products, language),
