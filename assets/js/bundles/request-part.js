@@ -124,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (honeypot?.value.trim()) return;
 
         const payload = {
-            lead_id: \`ENQ-\${Date.now()}\`,
+            lead_id: `ENQ-${Date.now()}`,
             name: document.getElementById("name")?.value.trim() || "",
             company: document.getElementById("company")?.value.trim() || "",
             phone: document.getElementById("phone")?.value.trim() || "",
@@ -212,8 +212,8 @@ document.addEventListener("DOMContentLoaded", () => {
             setStatus(
                 status,
                 emailSent
-                    ? getMessage("success", \`Request submitted successfully. Reference: \${payload.lead_id}\`)
-                    : getMessage("saved", \`Request received and saved. Email notification could not be confirmed. Reference: \${payload.lead_id}\`),
+                    ? getMessage("success", `Request submitted successfully. Reference: ${payload.lead_id}`)
+                    : getMessage("saved", `Request received and saved. Email notification could not be confirmed. Reference: ${payload.lead_id}`),
                 "success"
             );
 
