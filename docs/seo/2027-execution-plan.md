@@ -459,4 +459,7 @@ These are supplementary evidence checks; they do not change the dated 14 Decembe
 - [ ] Run a controlled GA4 DebugView test after the production Request-a-Part repair is merged and reconcile delivered enquiries/paid orders to first-party records.
 - [ ] Obtain Search Console Top linking sites and Top linked pages exports; the connected Ahrefs backlink-statistics endpoint remains plan-restricted.
 
+- [x] Staged a query-informed English Tata Signa first-screen description and meta description in the canonical vehicle generator; updated the generated English route and added helper/output regression assertions. The current Cloudflare build and GitHub Actions validation have not yet completed, so visual/CI validation remains open.
+- [ ] Inspect the current deployment-specific preview and mobile first screen after the Cloudflare build completes; confirm the final generated title, meta/OG/Twitter fields, product count and fitment caution before approval.
+
 Full results and source limitations are recorded in [Live SEO Measurement Pulse — 16 December 2026](live-measurement-pulse-2026-12-16.md). These refreshes do not change the earlier programme percentage baseline or close the P0 access/attribution gaps.
