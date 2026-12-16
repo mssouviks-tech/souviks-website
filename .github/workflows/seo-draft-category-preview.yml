@@ -16,6 +16,7 @@ on:
       - "hi/*.html"
       - "hi/**/*.html"
       - "assets/data/categories.json"
+      - "assets/data/vehicles.json"
       - "en/brands/tata-genuine-parts.html"
       - "bn/brands/tata-genuine-parts.html"
       - "hi/brands/tata-genuine-parts.html"
@@ -51,6 +52,7 @@ on:
       - "assets/js/bundles/brand.js"
       - "assets/js/bundles/category.js"
       - "scripts/audit/test_vehicle_page_layout.py"
+      - "scripts/audit/test_entity_localized_copy.py"
       - "scripts/audit/test_hreflang_sync.py"
       - "scripts/audit/test_def_product_page_output.py"
       - "en/categories/**"
@@ -144,6 +146,9 @@ jobs:
       - name: Verify entity gallery, thumbnail and immutable bundle contracts
         run: python3 scripts/audit/test_vehicle_page_layout.py
 
+      - name: Verify localized entity copy and vehicle SEO descriptions
+        run: python3 scripts/audit/test_entity_localized_copy.py
+
       - name: Verify hreflang transformation contract
         run: python3 scripts/audit/test_hreflang_sync.py
 
@@ -172,6 +177,7 @@ jobs:
             bn/index.html \
             assets/data/catalogue-index.json \
             assets/data/products.json \
+            assets/data/vehicles.json \
             assets/data/search.json \
             en/categories/filters.html \
             en/categories/brakes.html \
