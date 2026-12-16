@@ -56,7 +56,7 @@ def validate_entity_bundle_assets() -> None:
                 if asset_reference not in page:
                     continue
                 version_match = re.search(
-                    re.escape(asset_reference) + r"\\?v=([a-f0-9]{12})",
+                    re.escape(asset_reference) + r"\?v=([a-f0-9]{12})",
                     page,
                     flags=re.I,
                 )
