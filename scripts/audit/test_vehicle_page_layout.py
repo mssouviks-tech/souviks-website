@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from enrich_entities import (  # noqa: E402
+    ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT,
     build_entity_link_indexes,
     linked_entity_card,
     render_vehicle_compatibility_buttons,
@@ -283,6 +284,91 @@ def validate_generated_vehicle_entity_links() -> None:
                         fail(
                             f"{path.relative_to(ROOT)} is missing cross-entity link {route}/{slug}"
                         )
+
+            # Every vehicle gallery keeps its full catalogue count but renders
+            # only a bounded card preview; the View All link preserves discovery.
+            vehicle_id = str(vehicle.get("id") or "").strip()
+            vehicle_product_ids = {
+                str(value).strip()
+                for value in (vehicle.get("products") or [])
+                if str(value).strip()
+            }
+            expected_gallery_counts: dict[str, int] = {}
+            for product in products:
+                product_id = str(product.get("id") or "").strip()
+                category_id = str(product.get("category_id") or "").strip()
+                if (
+                    product_id in vehicle_product_ids
+                    and product.get("active") is not False
+                    and category_id
+                ):
+                    expected_gallery_counts[category_id] = (
+                        expected_gallery_counts.get(category_id, 0) + 1
+                    )
+
+            gallery_pattern = re.compile(
+                r'<section\\b(?=[^>]*\\bclass=["\\'][^"\\']*\\bentity-product-gallery\\b[^"\\']*["\\'])[^>]*>[\\s\\S]*?</section>',
+                flags=re.I,
+            )
+            rendered_gallery_counts: dict[str, int] = {}
+            for gallery_match in gallery_pattern.finditer(page):
+                gallery = gallery_match.group(0)
+                id_match = re.search(r'\\bid=["\\']([^"\\']+)', gallery, flags=re.I)
+                if not id_match:
+                    fail(f"{path.relative_to(ROOT)} has a product gallery without an ID")
+                gallery_id = id_match.group(1)
+                prefix = f"vehicle-{vehicle_id}-"
+                if not gallery_id.startswith(prefix):
+                    continue
+                category_id = gallery_id[len(prefix):]
+                expected_total = expected_gallery_counts.get(category_id)
+                if expected_total is None:
+                    fail(f"{path.relative_to(ROOT)} renders an unverified gallery {gallery_id}")
+
+                count_match = re.search(
+                    r'<span\\b(?=[^>]*\\bclass=["\\'][^"\\']*entity-product-gallery__count[^"\\']*["\\'])[^>]*>\\s*(\\d+)',
+                    gallery,
+                    flags=re.I,
+                )
+                if not count_match or int(count_match.group(1)) != expected_total:
+                    fail(
+                        f"{path.relative_to(ROOT)} gallery {gallery_id} must retain the full "
+                        f"catalogue total {expected_total}"
+                    )
+
+                card_count = len(re.findall(
+                    r'<article\\b(?=[^>]*\\bclass=["\\'][^"\\']*\\bproduct-card\\b[^"\\']*["\\'])[^>]*>',
+                    gallery,
+                    flags=re.I,
+                ))
+                expected_preview = min(expected_total, ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT)
+                if card_count != expected_preview:
+                    fail(
+                        f"{path.relative_to(ROOT)} gallery {gallery_id} renders {card_count} "
+                        f"cards; expected bounded preview of {expected_preview}"
+                    )
+
+                view_all = re.search(
+                    r'<a\\b(?=[^>]*\\bclass=["\\'][^"\\']*entity-product-gallery__view-all[^"\\']*["\\'])[^>]*\\bhref=["\\']([^"\\']+)',
+                    gallery,
+                    flags=re.I,
+                )
+                href = view_all.group(1) if view_all else ""
+                if (
+                    f"vehicles={vehicle_id}" not in href
+                    or f"category_id={category_id}" not in href
+                ):
+                    fail(
+                        f"{path.relative_to(ROOT)} gallery {gallery_id} is missing its "
+                        "vehicle/category-filtered View All destination"
+                    )
+                rendered_gallery_counts[category_id] = expected_total
+
+            if rendered_gallery_counts != expected_gallery_counts:
+                fail(
+                    f"{path.relative_to(ROOT)} gallery groups do not match the vehicle's "
+                    "active catalogue product categories"
+                )
         checked += 1
 
     if checked != len(LANGUAGES):
