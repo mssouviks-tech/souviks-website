@@ -241,3 +241,13 @@ Do not generalise “Tata Ace” fitment to all generations, engines or submodel
 - [ ] Record the post-release Search Console baseline and compare an equivalent window after deployment.
 
 The category and brand/vehicle pages are already generator-driven. Any copy or page-layout work must be made in the canonical generator/data source and tested against the generated page, never by hand-editing generated HTML.
+
+
+## 17 December 2026 — refreshed priority-page evidence and Tata Ace copy
+
+- The latest exact-page GSC pull (requested last 28 days; finalized daily rows returned through 14 December) puts Filters at 0.45% CTR, Suspension & Steering at 0.20%, Tata LPT at 0.87%, TVS Girling at 0.96%, Tata Signa at 1.12%, Tata Ace at 1.30% and Tata Genuine Parts at 1.38%. See `gsc-priority-page-pulse-2026-12-17.md` for exact page totals and query examples.
+- Tata Ace query rows include exact/reference intent plus `tata ace ht spare parts price list` and `tata super ace accessories`. The catalogue has separate records for Tata Ace HT, Tata Ace Mega and Tata Super Ace; within the 74-product Tata Ace page selection, some SKUs carry more than one vehicle application.
+- Updated the canonical Tata Ace vehicle record's description, short description and SEO description to distinguish separately recorded applications and tell buyers to check the exact variant and each product's recorded application.
+- Added the same warning to the Hindi and Bengali vehicle-summary generator paths and regression coverage for both languages. Synchronized the generated English, Hindi and Bengali static pages in this branch.
+- This is a qualification notice, not a new fitment assertion. It does not state that all related variants fit the same products or that every part is interchangeable.
+- GitHub Actions has not reported a run for the latest PR head. Generated HTML/source agreement is checked by fetch; automated Python, preview and final release tests remain unverified.
