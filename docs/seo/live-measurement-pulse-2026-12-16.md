@@ -40,21 +40,23 @@ The connector returns anonymised `(unknown)` rows for many impressions. Those ro
 
 Query results were capped at 40 rows on pages where the connector reported additional rows may exist. This is a page-specific sample, not a complete keyword inventory.
 
-### Device breakdown limitation
+### Combined page/device reconciliation
 
-The same date range was queried by device for each exact page URL. The connector returned these rows:
+A combined `page,device` Web report was run separately for each exact priority URL over the same 17 November–14 December window, with `PAGE_LEVEL` discrepancy correction. Each result returned a page/device `(unknown),(unknown)` row plus the identifiable device rows. The unknown row accounts for the residual against the individually filtered page-level total.
 
-| Page | Mobile clicks / impressions | Desktop clicks / impressions | Tablet clicks / impressions |
-|---|---:|---:|---:|
-| Filters | 0 / 53 | 0 / 42 | — |
-| Tata Genuine Parts | 1 / 37 | 0 / 60 | 0 / 1 |
-| TVS Girling | 1 / 96 | 0 / 47 | — |
-| Tata Signa | 0 / 46 | 0 / 3 | — |
-| Tata LPT | 0 / 2 | 0 / 4 | — |
-| Tata Ace | 3 / 99 | 0 / 43 | 0 / 11 |
-| Suspension & Steering | 0 / 11 | 0 / 52 | — |
+| Page | Unknown clicks / impressions | Known-device clicks / impressions | Page total clicks / impressions | Unknown share of impressions |
+|---|---:|---:|---:|---:|
+| Filters | 4 / 840 | 0 / 95 | 4 / 935 | 89.8% |
+| Tata Genuine Parts | 5 / 354 | 1 / 98 | 6 / 452 | 78.3% |
+| TVS Girling | 6 / 502 | 1 / 143 | 7 / 645 | 77.8% |
+| Tata Signa | 7 / 589 | 0 / 49 | 7 / 638 | 92.3% |
+| Tata LPT | 4 / 354 | 0 / 6 | 4 / 360 | 98.3% |
+| Tata Ace | 3 / 320 | 3 / 153 | 6 / 473 | 67.7% |
+| Suspension & Steering | 1 / 463 | 0 / 63 | 1 / 526 | 88.0% |
 
-The returned device-grouped impressions do not reconcile with the matching page-level aggregates (for example, Tata Signa returns 49 device-grouped impressions versus 638 page-level impressions). Do not calculate device CTR/share or use this output to rank mobile against desktop. The unclassified/device discrepancy remains open.
+Known-device rows are split as follows: Filters 42 desktop / 53 mobile impressions; Tata Genuine Parts 60 desktop / 37 mobile / 1 tablet; TVS Girling 47 desktop / 96 mobile; Tata Signa 3 desktop / 46 mobile; Tata LPT 4 desktop / 2 mobile; Tata Ace 43 desktop / 99 mobile / 11 tablet; Suspension & Steering 52 desktop / 11 mobile.
+
+**Interpretation:** the earlier apparent mismatch is now reconciled at the aggregate level: the classified device rows plus the unknown row equal each page’s page-level clicks and impressions. However, 67.7%–98.3% of impressions remain in the unknown row. Since both the page and device dimensions are unknown for that residual, it cannot be allocated to a URL/device combination. Do not calculate complete mobile/desktop CTR, device share or device ranking from the classified subset alone. The page/device aggregate reconciliation is complete; device attribution is still incomplete.
 
 ## 2. Google Analytics 4 — production event pulse
 
