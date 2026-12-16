@@ -346,13 +346,13 @@ jobs:
               page_html = page.read_text(encoding="utf-8")
               for key, (icon_name, value) in homepage_counters.items():
                   pattern = re.compile(
-                      r'<div\\b[^>]*class=["\\'][^"\\']*\\bhome-trust-item\\b[^"\\']*["\\'][^>]*>'
-                      r'(?:(?!</div>).)*?<img\\b(?=[^>]*\\bsrc=["\\'][^"\\']*/assets/icons/'
+                      r'<div\b[^>]*class=["\'][^"\']*\bhome-trust-item\b[^"\']*["\'][^>]*>'
+                      r'(?:(?!</div>).)*?<img\b(?=[^>]*\bsrc=["\'][^"\']*/assets/icons/'
                       + re.escape(icon_name)
-                      + r'(?:[?#][^"\\']*)?["\\'])[^>]*>'
-                      r'(?:(?!</div>).)*?<strong>\\s*'
+                      + r'(?:[?#][^"\']*)?["\'])[^>]*>'
+                      r'(?:(?!</div>).)*?<strong>\s*'
                       + re.escape(str(value) + "+")
-                      + r"\\s*</strong>",
+                      + r"\s*</strong>",
                       flags=re.I | re.S,
                   )
                   if not pattern.search(page_html):
