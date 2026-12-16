@@ -25,8 +25,6 @@ function consumePdpInquiryHandoff() {
     }
 }
 
-/* Shared core is loaded by the HTML page before this bundle. */
-
 /* ===== pages/request-part.js ===== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -97,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const trackRequestPartStart = () => {
         if (requestPartStarted) return;
         requestPartStarted = true;
-        // Do not send any field values, part references or customer data.
+        // Do not send field values, part references or customer data.
         window.souviksAnalytics?.trackEvent?.("request_part_start", {
             form_type: "request_part"
         });
@@ -116,9 +114,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isRequestPartUserField(event.target)) trackRequestPartStart();
     }, true);
 
+
     form.addEventListener("submit", async event => {
         event.preventDefault();
-
         if (submitting) return;
         if (!form.reportValidity()) return;
         if (honeypot?.value.trim()) return;
@@ -134,7 +132,6 @@ document.addEventListener("DOMContentLoaded", () => {
             partnumber: document.getElementById("partnumber")?.value.trim() || "",
             requirement: document.getElementById("requirement")?.value.trim() || ""
         };
-
         if (!payload.name || !payload.phone || !payload.requirement) return;
 
         submitting = true;
@@ -142,32 +139,60 @@ document.addEventListener("DOMContentLoaded", () => {
         setStatus(status, "Sending your request…");
 
         try {
-            const emailClient = getEmailClient();
-            await emailClient.send(
-                "service_trsy6ll",
-                "template_gpvlrc8",
-                payload
-            );
+            let leadRecorded = false;
+            try {
+                const recordResult = await window.SouviksAttribution?.recordLead?.(payload.lead_id, "request_part", payload);
+                leadRecorded = recordResult?.recorded === true;
+                if (!leadRecorded) {
+                    logRequestPartIssue("[Souviks Request Part] Lead record was not confirmed.",
+                        recordResult?.reason || "no_record_confirmation", "warn");
+                }
+            } catch (recordError) {
+                logRequestPartIssue("[Souviks Request Part] First-party lead recording failed.",
+                    recordError, "warn");
+            }
 
-            // Count a successful service submission separately from form start.
-            // The event intentionally contains no submitted field values.
-            window.souviksAnalytics?.trackEvent?.("request_part_submit", {
-                form_type: "request_part"
-            });
-            await window.SouviksAttribution?.recordLead?.(payload.lead_id, "request_part", payload);
-            window.souviksAnalytics?.trackLead("request_part");
+            let emailSent = false;
+            let emailError = null;
+            try {
+                const emailClient = getEmailClient();
+                await emailClient.send("service_trsy6ll", "template_gpvlrc8", payload);
+                emailSent = true;
+            } catch (notificationError) {
+                emailError = notificationError;
+                logRequestPartIssue("[Souviks Request Part] Email notification failed.",
+                    notificationError, "error");
+            }
+
+            if (!leadRecorded && !emailSent) {
+                throw emailError || new Error("The request could not be stored or sent.");
+            }
+
+            try {
+                window.souviksAnalytics?.trackEvent?.("request_part_submit", { form_type: "request_part" });
+                window.souviksAnalytics?.trackLead?.("request_part");
+            } catch (analyticsError) {
+                logRequestPartIssue("[Souviks Request Part] Submission analytics failed.",
+                    analyticsError, "warn");
+            }
+
             form.reset();
             requestPartStarted = false;
-            setStatus(
-                status,
-                getMessage("success", `Request submitted successfully. Reference: ${payload.lead_id}`),
+            setStatus(status,
+                emailSent
+                    ? getMessage("success", `Request submitted successfully. Reference: ${payload.lead_id}`)
+                    : getMessage("saved", `Request received and saved. Email notification could not be confirmed. Reference: ${payload.lead_id}`),
                 "success"
             );
-            showLeadSuccess(payload.lead_id, payload);
+            try {
+                showLeadSuccess(payload.lead_id, payload, { emailSent });
+            } catch (successUiError) {
+                logRequestPartIssue("[Souviks Request Part] Confirmation UI failed after acceptance.",
+                    successUiError, "warn");
+            }
         } catch (error) {
-            SouviksErrors?.log("[Souviks Request Part] Submission failed:", error, "error");
-            setStatus(
-                status,
+            logRequestPartIssue("[Souviks Request Part] Submission failed:", error, "error");
+            setStatus(status,
                 getMessage("error", "Unable to submit your request. Please try again."),
                 "error"
             );
@@ -177,6 +202,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+function logRequestPartIssue(message, error, level = "error") {
+    try {
+        window.SouviksErrors?.log?.(message, error, level);
+    } catch {
+        // Diagnostic logging must never block customer feedback.
+    }
+}
 
 function ensureStatus(form, id) {
     let status = document.getElementById(id);
@@ -220,10 +253,12 @@ function getMessage(key, fallback) {
     const messages = {
         bn: {
             success: "আপনার অনুরোধ সফলভাবে পাঠানো হয়েছে।",
+            saved: "আপনার অনুরোধ সংরক্ষিত হয়েছে। ইমেল বিজ্ঞপ্তি পাঠানো নিশ্চিত করা যায়নি।",
             error: "আপনার অনুরোধ পাঠানো যায়নি। আবার চেষ্টা করুন।"
         },
         hi: {
             success: "आपका अनुरोध सफलतापूर्वक भेज दिया गया है।",
+            saved: "आपका अनुरोध सुरक्षित कर लिया गया है। ईमेल सूचना भेजे जाने की पुष्टि नहीं हो सकी।",
             error: "आपका अनुरोध भेजा नहीं जा सका। कृपया फिर प्रयास करें।"
         }
     };
@@ -231,7 +266,7 @@ function getMessage(key, fallback) {
     return messages[lang]?.[key] || fallback;
 }
 
-function showLeadSuccess(leadId, payload) {
+function showLeadSuccess(leadId, payload, options = {}) {
     document.querySelectorAll(".lead-success-modal").forEach(modal => modal.remove());
 
     const closeReturnTarget = document.activeElement;
@@ -257,7 +292,9 @@ function showLeadSuccess(leadId, payload) {
     reference.textContent = leadId;
 
     const note = document.createElement("p");
-    note.textContent = "We have received your request. For a faster response, you can also share it with Souviks on WhatsApp.";
+    note.textContent = options.emailSent === false
+        ? "Your request is saved with Souviks. The email notification could not be confirmed. For a faster response, share the reference below with Souviks on WhatsApp."
+        : "We have received your request. For a faster response, you can also share it with Souviks on WhatsApp.";
 
     const actions = document.createElement("div");
     actions.style.display = "flex";
