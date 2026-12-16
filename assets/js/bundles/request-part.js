@@ -34,7 +34,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const honeypot = document.getElementById("website");
     const status = ensureStatus(form, "requestPartFormStatus");
 
-    emailjs.init("HYXrRpK5XSEAGf5s2");
+    let emailServiceInitialized = false;
+    const getEmailClient = () => {
+        const client = window.emailjs;
+        if (!client || typeof client.init !== "function" || typeof client.send !== "function") {
+            throw new Error("Email service is unavailable. Please try again later or contact Souviks.");
+        }
+        if (!emailServiceInitialized) {
+            client.init({ publicKey: "HYXrRpK5XSEAGf5s2" });
+            emailServiceInitialized = true;
+        }
+        return client;
+    };
 
     let submitting = false;
 
@@ -64,11 +75,8 @@ document.addEventListener("DOMContentLoaded", () => {
         setStatus(status, "Sending your request…");
 
         try {
-            if (typeof emailjs === "undefined") {
-                throw new Error("Email service unavailable.");
-            }
-
-            await emailjs.send(
+            const emailClient = getEmailClient();
+            await emailClient.send(
                 "service_trsy6ll",
                 "template_gpvlrc8",
                 payload
@@ -84,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
             showLeadSuccess(payload.lead_id, payload);
         } catch (error) {
-            SouviksErrors?.log("[Souviks Request Part] Submission failed:", error, "error");
+            window.SouviksErrors?.log("[Souviks Request Part] Submission failed:", error, "error");
             setStatus(
                 status,
                 getMessage("error", "Unable to submit your request. Please try again."),
