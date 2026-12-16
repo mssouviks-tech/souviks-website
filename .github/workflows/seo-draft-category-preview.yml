@@ -38,6 +38,8 @@ on:
       - "hi/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html"
       - "assets/data/catalogue-index.json"
       - "scripts/catalogue/enrich_entities.py"
+      - "scripts/catalogue/generate_missing_brand_pages.py"
+      - "scripts/audit/test_entity_titles.py"
       - "scripts/catalogue/product_card.py"
       - "scripts/catalogue/application_display.py"
       - "scripts/catalogue/build.py"
@@ -148,6 +150,9 @@ jobs:
 
       - name: Verify localized entity copy and vehicle SEO descriptions
         run: python3 scripts/audit/test_entity_localized_copy.py
+
+      - name: Verify document and CollectionPage structured-data titles
+        run: python3 scripts/audit/test_entity_titles.py
 
       - name: Verify hreflang transformation contract
         run: python3 scripts/audit/test_hreflang_sync.py
