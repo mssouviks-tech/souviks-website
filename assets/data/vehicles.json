@@ -1844,8 +1844,8 @@
     "cutout": "/assets/images/vehicles/TATA_ACE/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_ACE/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 74 active spare parts for Tata Ace, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Engine Components, Filters, Brakes, Electricals and more and common replacement areas such as Leaf Spring, Filter Element, Accelerator Cable, Brake Pad, Gasket and more; listed brands include Tata Genuine Parts, JAI, Spicer, KFL, Anupam.",
-    "short_description": "Tata Ace: 74 active parts mapped across Suspension & Steering, Engine Components, Filters, Brakes and more.",
+    "description": "Souviks lists 74 active spare parts for Tata Ace, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Engine Components, Filters, Brakes, Electricals and more and common replacement areas such as Leaf Spring, Filter Element, Accelerator Cable, Brake Pad and Gasket; listed brands include Tata Genuine Parts, JAI, Spicer, KFL and Anupam. Tata Ace, Tata Ace HT / HT Diesel, Tata Ace Mega and Tata Super Ace are separately recorded catalogue applications; some products list more than one application. Confirm the exact variant, year, engine and each product's recorded application before ordering.",
+    "short_description": "Tata Ace: 74 active parts. Verify the exact variant and each product's recorded application before ordering.",
     "categories": [
       {
         "id": "bearings",
@@ -2003,7 +2003,7 @@
     "active": true,
     "seo": {
       "title": "Tata Ace Parts | Souviks",
-      "description": "Souviks lists 74 active spare parts for Tata Ace, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Engine Components, Filters, Brakes, Electricals and more and common replacement areas such as Leaf Spring, Filter Element, Accelerator Cable, Brake Pad, Gasket and more; listed brands include Tata Genuine Parts, JAI, Spicer, KFL, Anupam.",
+      "description": "Browse 74 Tata Ace spare parts. Check each listing's recorded application and confirm the exact variant, year and engine before ordering.",
       "keywords": [
         "Tata Ace",
         "commercial vehicle spare parts",
