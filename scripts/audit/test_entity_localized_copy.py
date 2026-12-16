@@ -97,6 +97,25 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
             "Existing LPT description.",
         )
 
+    def test_tata_ace_copy_distinguishes_related_recorded_applications(self) -> None:
+        vehicle = {"id": "tata-ace", "model": "Tata Ace"}
+        hindi = localized_entity_description("vehicle", vehicle, self.products, "hi")
+        bengali = localized_entity_description("vehicle", vehicle, self.products, "bn")
+        self.assertIn("Tata Ace HT / HT Diesel", hindi)
+        self.assertIn("Tata Ace Mega", hindi)
+        self.assertIn("Tata Super Ace", hindi)
+        self.assertIn("कुछ पार्ट्स एक से अधिक अनुप्रयोगों", hindi)
+        self.assertIn("Tata Ace HT / HT Diesel", bengali)
+        self.assertIn("Tata Ace Mega", bengali)
+        self.assertIn("Tata Super Ace", bengali)
+        self.assertIn("কিছু পার্ট একাধিক প্রয়োগের", bengali)
+
+        # Other vehicle pages keep the existing generic model/variant reminder.
+        other = localized_entity_description(
+            "vehicle", {"id": "tata-lpt", "model": "Tata LPT"}, self.products, "bn"
+        )
+        self.assertNotIn("Tata Super Ace", other)
+
     def test_english_copy_remains_unchanged(self) -> None:
         item = {"id": "filters", "name": "Filters", "description": "Approved English copy."}
         self.assertEqual(
