@@ -127,3 +127,61 @@ A schema/snippet audit found that the product SEO helper and JSON-LD generator p
 **Data-quality scope:** 141 of 2,083 catalogue records (across 18 brands) have a non-empty `manufacturer_part_number` that differs from `part_number`. This is a review queue, not proof that all 141 records have the same field semantics. Do not bulk-convert them. Each supplier/brand family must be reconciled against its own source catalogue before changing source fields or field labels.
 
 **Release gate:** generated LF9028 and WABCO pages are included in the PR preview's rendered SEO test and generated-file staging list. The full Catalogue PR Release Gate remains required before the consolidated release.
+
+
+## 8. Evidence review — LF9028 and Texspin TXL 3 grease — 16 December 2026
+
+### LF0902800 / LF9028 — cross-reference classification resolved
+
+**Catalogue record:** SVKS000347 — Fleetguard `LF0902800 (LF9028)`.
+
+The source review supports the field meanings already rendered by the PDP:
+
+- `part_number=LF9028` is the Fleetguard branded part number.
+- `252718130145` is a Tata/Tata Hispano OE reference associated with Fleetguard LF9028, not the Fleetguard branded MPN.
+- The English PDP visibly renders the separate rows **Part Number: LF9028** and **OEM / Manufacturer Reference: 252718130145**. Product JSON-LD has `mpn=LF9028` and includes the reference separately as an identifier.
+- The production page already uses this separation; no product value or generated HTML correction is required.
+
+**External corroboration:**
+
+1. Fleetguard's official product page identifies LF9028 as a lube filter: [Fleetguard LF9028](https://www.fleetguard.com/product/LF9028).
+2. Bosch's 2023 Commercial Vehicle Filters catalogue lists Tata filter OE candidates including `252718130145` and the corresponding competitive reference `FLG-LF9028` in its Tata application chart: [Bosch Commercial Vehicle Filters 2023 PDF](https://www.boschaftermarket.com/xrm/media/images/country_specific/in/services_and_support_1/downloads_10/pdf_5/cv_filter_catalogue.pdf#page=61).
+3. A public procurement technical specification lists `TATA HISPANO 252718130145` and `FLEETGUARD LF9028` as alternative/equivalent oil-filter references in the same lot. This is evidence of a procurement equivalence pair, not a universal fitment statement: [EMT oil-filter procurement specification](https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=ede18ac5-e747-4805-9bc9-b42959161379&cmpntname=GetDocumentsById&source=library&srv=cmpnt).
+
+**Action:** retain the current product field values. Do not move `252718130145` into the branded `part_number` or Product.mpn. The reference already appears under the separate OEM / Manufacturer Reference label.
+
+**Regression added:** the priority PDP rendered-output contract now checks both the visible reference value and its exact separate label for LF9028, in addition to ensuring Product.mpn and metadata continue to use LF9028.
+
+### Texspin TXL 3 grease — pack/name/reference conflicts remain open
+
+The August 2025 Texspin/Narayan Motors catalogue separates two product families:
+
+| Family in source catalogue | Part reference | Source description |
+|---|---|---|
+| Premium Grease 100000 Kms | TXL1-10IP+ | Premium Grease 10 kg |
+| Premium Grease 100000 Kms | TXL1-5IP+ | Premium Grease 5 kg |
+| Superior Grease 75000 Kms | TXL3-10SG+ | Superior Grease 10 kg |
+| Superior Grease 75000 Kms | TXL3-5SG+ | Superior Grease 5 kg |
+| Superior Grease 75000 Kms | TXL3-1SG+ | Superior Grease 1 kg |
+
+Source: [Texspin/Narayan Motors catalogue, Aug-25 PDF](https://img1.wsimg.com/blobby/go/d9b2b195-f65e-4aae-848f-9899d2a5231e/Texspin.pdf#page=2), sections "Premium Grease 100000 Kms" and "Superior Grease - 75000 Kms". The document is dated Aug-25 and is historical; its MRP values must not replace current Souviks prices.
+
+Current Souviks records expose a clear identity conflict:
+
+| SKU | Current Souviks part reference | Current product name | Supplier invoice source name | Conflict requiring review |
+|---|---|---|---|---|
+| SVKS000556 | TXL 3 - 5SG + 5KG | Superior Grease | Texspin - TXL 3 - 5SG + 5 KG Superior Grease | Aligns with the TXL3 Superior entry in the Aug-25 catalogue. |
+| SVKS000770 | TXL 3 - 5SG + 5KG | Premium Grease 5KG Texspin | Premium Grease 5KG Texspin | Same part reference as SVKS000556 but a different product name/description, HSN source name and commercial record. The Aug-25 catalogue associates TXL3-5SG+ with Superior Grease, not Premium Grease. |
+| SVKS000769 | TXL 3 - 10SG + 10KG | Premium Grease 10KG TXL1-10LP | Premium Grease 10KG TXL1-10LP | The Souviks part reference points to TXL3 Superior 10 kg, while the name points to TXL1 Premium; the Aug-25 sheet lists TXL1-10IP+ for Premium, not TXL1-10LP. |
+
+The supplier invoice match/source-name metadata for SVKS000769 and SVKS000770 supports the stored **names**, while the part-reference values point to TXL3. The dated manufacturer/distributor sheet supports the TXL3 family naming but may not reflect a newer pack/reference revision. These sources therefore disagree; neither should be silently preferred for a destructive product correction.
+
+**No product fields were changed.** Do not merge SVKS000556 and SVKS000770, change the 10 kg/5 kg names or part numbers, rewrite vehicle applications, or copy historical PDF prices into the catalogue until the supplier confirms the exact physical pack labels and current part references.
+
+**Required evidence to close:**
+- A current Texspin product/price sheet or written confirmation for TXL1-10LP versus TXL1-10IP+ and the TXL3 5 kg/10 kg codes.
+- Supplier invoice and clear photos of the actual 5 kg and 10 kg pack labels mapped to SVKS000556, SVKS000770 and SVKS000769.
+- Confirmation whether SVKS000556 and SVKS000770 are duplicate stock lines, distinct product variants with a different code missing from the catalogue, or an ERP import mapping error.
+- Confirmation of the Ashok Leyland 2516 application for the named SKU records. The Aug-25 family table does not itself establish that fitment.
+
+Until those records are reconciled, retain separate SKUs and current prices; mark the family/name/reference relationship for owner/supplier review rather than publishing a guessed correction.
