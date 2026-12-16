@@ -444,3 +444,19 @@ A fresh source inspection of the five priority category templates found language
 - [ ] Obtain the Search Console Top linking sites/Top linked pages exports and verify Cloudflare Pages preview-host crawl controls. The four-row sample does not close the complete backlink baseline.
 
 These are supplementary evidence checks; they do not change the dated 14 December phase checklist ratio (24/57) or close the outstanding P0 blockers.
+
+
+## Live measurement refresh — 16 December 2026
+
+- [x] Refreshed page-level GSC performance for all seven priority landing pages for 17 November–14 December 2026 (uncached Web-search queries); kept page totals distinct from earlier date windows.
+- [x] Retrieved individually page-filtered query examples for all seven URLs. Tata Signa intent includes "tata signa parts", "tata signa parts catalogue" and "tata signa spare parts price list"; this supports a browsable catalogue and quotation journey, not a downloadable PDF or complete static price list.
+- [x] Re-ran page/device-filtered GSC metrics. Returned device rows remain far below matching page-level totals; mobile/desktop share and comparisons are not reportable until reconciliation.
+- [x] Captured an uncached 9–15 December production GA4 event pulse from property `556058033` with `hostName == www.souviks.co.in`. No `generate_lead`, `purchase`, submitted Request-a-Part event or configured key-event row was returned. This is missing analytics evidence, not proof of zero actual enquiries/orders.
+- [x] Re-ran mobile and desktop PageSpeed checks for all seven priority URLs. Mobile scores were 93–100 with lab LCP 1.1–1.5 s; desktop scores were 90–98 with lab LCP 0.3–0.4 s.
+- [x] Queried the six-month mobile p75 real-user Web Vitals trend for all seven URLs. All seven returned `no_data` because Chrome traffic was insufficient; field CWV remains open.
+- [ ] Optimise and regression-test large page image payloads, prioritising Tata LPT, then Tata Signa and TVS Girling. Inspect responsive image selection, dimensions and lazy-loading before altering shared delivery rules.
+- [ ] Obtain authenticated Google URL Inspection responses for index verdict, last crawl and Google-selected canonical.
+- [ ] Run a controlled GA4 DebugView test after the production Request-a-Part repair is merged and reconcile delivered enquiries/paid orders to first-party records.
+- [ ] Obtain Search Console Top linking sites and Top linked pages exports; the connected Ahrefs backlink-statistics endpoint remains plan-restricted.
+
+Full results and source limitations are recorded in [Live SEO Measurement Pulse — 16 December 2026](live-measurement-pulse-2026-12-16.md). These refreshes do not change the earlier programme percentage baseline or close the P0 access/attribution gaps.
