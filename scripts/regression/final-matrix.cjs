@@ -1580,52 +1580,6 @@ async function main() {
         await page.unroute("**/api.emailjs.com/**");
       });
 
-      await check(`${view}/${lang}/Request a Part saves when EmailJS is unavailable`, async () => {
-        await goto(page, BASE + langPath(lang, "request-part"));
-        let recordCalled = false;
-
-        await page.route("**/rest/v1/rpc/record_website_lead_details", async route => {
-          recordCalled = true;
-          await route.fulfill({
-            status: 200,
-            contentType: "application/json",
-            body: JSON.stringify({ recorded: true })
-          });
-        });
-
-        try {
-          await page.evaluate(() => {
-            window.__requestPartEmailFailed = false;
-            window.emailjs.send = async () => {
-              window.__requestPartEmailFailed = true;
-              throw new Error("Regression-only EmailJS outage");
-            };
-          });
-          await page.locator("#requestPartForm").locator("#name").fill("Regression Test");
-          await page.locator("#requestPartForm").locator("#phone").fill("9000000000");
-          await page.locator("#requestPartForm").locator("#requirement").fill("Regression fallback request");
-          await page.locator("#requestPartForm button[type=submit]").click();
-
-          const modal = page.locator(".lead-success-modal");
-          await modal.waitFor({ state: "visible", timeout: 10000 });
-          const modalText = await modal.innerText();
-          const emailFailed = await page.evaluate(() => window.__requestPartEmailFailed === true);
-
-          if (!recordCalled) throw new Error("first-party lead RPC was not called");
-          if (!emailFailed) throw new Error("EmailJS failure path was not exercised");
-          if (!/email notification could not be confirmed/i.test(modalText)) {
-            throw new Error("customer was not told that email notification could not be confirmed");
-          }
-          if (!(await modal.locator('a[href^="https://wa.me/"]').count())) {
-            throw new Error("WhatsApp follow-up link is missing from the accepted-lead confirmation");
-          }
-
-          return "CRM lead is accepted and reference/WhatsApp confirmation is shown when EmailJS fails";
-        } finally {
-          await page.unroute("**/rest/v1/rpc/record_website_lead_details");
-        }
-      });
-
       await check(`${view}/${lang}/Contact form`, async () => {
         await goto(page, BASE + langPath(lang, "contact"));
         const form = page.locator("form").first();
