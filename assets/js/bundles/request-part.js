@@ -30,6 +30,68 @@ document.addEventListener("DOMContentLoaded", () => {
             ".";
     }
 
+    // Consume the short-lived PDP inquiry payload on this same-tab handoff.
+    // Customer details stay out of the URL and are removed from session storage
+    // as soon as the Request-a-Part form has received them.
+    const PDP_INQUIRY_HANDOFF_KEY = "souviks:pdp-inquiry-handoff:v1";
+    let pdpHandoff = null;
+    try {
+        const storedHandoff = window.sessionStorage.getItem(PDP_INQUIRY_HANDOFF_KEY);
+        window.sessionStorage.removeItem(PDP_INQUIRY_HANDOFF_KEY);
+        if (storedHandoff) {
+            const candidate = JSON.parse(storedHandoff);
+            const createdAt = Number(candidate?.createdAt);
+            const age = Date.now() - createdAt;
+            if (
+                candidate?.version === 1 &&
+                candidate.fields &&
+                Number.isFinite(createdAt) &&
+                age >= 0 &&
+                age <= 10 * 60 * 1000
+            ) {
+                pdpHandoff = candidate.fields;
+            }
+        }
+    } catch {
+        try {
+            window.sessionStorage.removeItem(PDP_INQUIRY_HANDOFF_KEY);
+        } catch {
+            // Storage may be unavailable; the form remains usable manually.
+        }
+    }
+
+    let requestPartStarted = false;
+    if (pdpHandoff) requestPartStarted = true;
+
+    const applyHandoffField = (id, key, maxLength) => {
+        const field = document.getElementById(id);
+        const rawValue = pdpHandoff?.[key];
+        if (!field || typeof rawValue !== "string") return;
+        const value = rawValue
+            .replace(/[\u0000-\u001f\u007f]/g, " ")
+            .trim()
+            .slice(0, maxLength);
+        if (value) field.value = value;
+    };
+
+    if (pdpHandoff) {
+        applyHandoffField("name", "name", 120);
+        applyHandoffField("phone", "phone", 40);
+        applyHandoffField("vehicle", "vehicle", 120);
+        applyHandoffField("partnumber", "partnumber", 120);
+        applyHandoffField("requirement", "requirement", 2000);
+    }
+
+    const markRequestPartStarted = () => {
+        if (requestPartStarted) return;
+        requestPartStarted = true;
+        window.souviksAnalytics?.trackEvent?.("request_part_start", {
+            form_type: "request_part"
+        });
+    };
+    form.addEventListener("input", markRequestPartStarted, true);
+    form.addEventListener("change", markRequestPartStarted, true);
+
     const submitButton = form.querySelector('button[type="submit"]');
     const honeypot = document.getElementById("website");
     const status = ensureStatus(form, "requestPartFormStatus");
