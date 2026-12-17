@@ -1,8 +1,8 @@
 # Google Search Console Links Export Review — 15 December 2026
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Property:** `sc-domain:souviks.co.in`  
-**Source:** Owner-uploaded Google Search Console `Latest links` CSV, exported 15 December 2026.  
+**Programme:** Souviks SEO Growth Programme 2027\
+**Property:** `sc-domain:souviks.co.in`\
+**Source:** Owner-uploaded Google Search Console `Latest links` CSV, exported 15 December 2026.\
 **Status:** Initial populated sample; not a complete referring-domain or backlink inventory.
 
 ## 1. Export contents

@@ -1,15 +1,15 @@
 # Live SEO Measurement Pulse — 16 December 2026
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Working PR:** #291 — Draft; this report does not authorise a production SEO release  
-**GSC property:** `sc-domain:souviks.co.in`  
-**GA4 production property:** `556058033` / stream `15850488562` / Measurement ID `G-FDLYP5QB8V`  
+**Programme:** Souviks SEO Growth Programme 2027\
+**Working PR:** #291 — Draft; this report does not authorise a production SEO release\
+**GSC property:** `sc-domain:souviks.co.in`\
+**GA4 production property:** `556058033` / stream `15850488562` / Measurement ID `G-FDLYP5QB8V`\
 **GA4 scope filter:** `hostName == www.souviks.co.in`
 
 ## 1. Google Search Console — priority landing pages
 
-**Search type:** Web  
-**Date range:** 17 November–14 December 2026, inclusive (28 days)  
+**Search type:** Web\
+**Date range:** 17 November–14 December 2026, inclusive (28 days)\
 **Retrieved:** 16 December 2026; connector responses were uncached; page-level discrepancy correction was applied.
 
 | Priority URL | Clicks | Impressions | CTR | Average position |
@@ -60,8 +60,8 @@ Known-device rows are split as follows: Filters 42 desktop / 53 mobile impressio
 
 ## 2. Google Analytics 4 — production event pulse
 
-**Date range:** 9–15 December 2026, inclusive  
-**Retrieved:** 16 December 2026; uncached query; blanks in conversion/key-event metrics normalised to zero  
+**Date range:** 9–15 December 2026, inclusive\
+**Retrieved:** 16 December 2026; uncached query; blanks in conversion/key-event metrics normalised to zero\
 **Scope:** property `556058033`; exact production hostname filter above.
 
 | Event | Event count |
@@ -142,8 +142,8 @@ The vehicle-page regression now checks every generated vehicle route in English,
 
 ## 5. Latest PR preview validation — 16 December 2026
 
-**Candidate commit:** `c5a50562ce998ea69353bd5c595f05c21b3fa647`  
-**Preview:** `https://186dc437.souviks-website.pages.dev`  
+**Candidate commit:** `c5a50562ce998ea69353bd5c595f05c21b3fa647`\
+**Preview:** `https://186dc437.souviks-website.pages.dev`\
 **Cloudflare deployment:** successful. This is a non-production preview.
 
 | Page | Cards rendered | Thumbnail paths | Original fallbacks | Mobile PSI | Mobile lab LCP / CLS / TBT | Desktop PSI | Desktop lab LCP / CLS / TBT |
@@ -163,8 +163,8 @@ All three preview URLs score 69 for SEO and are flagged `is-crawlable` because t
 
 ## 7. Latest deployment-specific preview verification — 16 December 2026
 
-**Candidate:** PR #291 head `74654d2a9d52d22ff35b61cd54f0b61b58b8b96f`  
-**Preview deployment:** [e8e3c1e8.souviks-website.pages.dev](https://e8e3c1e8.souviks-website.pages.dev)  
+**Candidate:** PR #291 head `74654d2a9d52d22ff35b61cd54f0b61b58b8b96f`\
+**Preview deployment:** [e8e3c1e8.souviks-website.pages.dev](https://e8e3c1e8.souviks-website.pages.dev)\
 **Cloudflare Pages check:** successful for this exact commit. This is a non-production preview.
 
 ### Raw HTML and metadata verification
@@ -242,8 +242,8 @@ Cloudflare deployment succeeded and the deployed outputs were inspected. GitHub 
 
 ## 9. GA4 and first-party enquiry/order reconciliation — 16 December 2026
 
-**GA4 source:** authenticated Supermetrics GA4 property `556058033`, stream `15850488562`, Measurement ID `G-FDLYP5QB8V`. Query was uncached and retained the exact production host filter `hostName == www.souviks.co.in`.  
-**GA4 reporting window:** 9–15 December 2026, inclusive (Asia/Kolkata).  
+**GA4 source:** authenticated Supermetrics GA4 property `556058033`, stream `15850488562`, Measurement ID `G-FDLYP5QB8V`. Query was uncached and retained the exact production host filter `hostName == www.souviks.co.in`.\
+**GA4 reporting window:** 9–15 December 2026, inclusive (Asia/Kolkata).\
 **First-party reporting window:** 9–16 December 2026, inclusive (Asia/Kolkata), using `public.sales_leads` and `public.orders`.
 
 ### GA4 event result
@@ -288,4 +288,3 @@ The two lead rows have `source_channel=unknown`. The first-party tables contain 
 - Still required: after the current production deployment is confirmed, perform an owner-approved controlled Request-a-Part test and confirm the Supabase row, EmailJS notification, `request_part_start` / `request_part_submit` / `generate_lead` in GA4 DebugView, and then reconcile them to the same lead reference. A paid sandbox purchase test must separately verify the server-confirmed `purchase` event; no payment test was run for this report.
 
 **Evidence limitation:** GA4 reporting queries are not DebugView. Zero rows in the selected report do not prove that the browser never dispatched an event; confirm the actual event stream in DebugView/Realtime before changing event definitions. The first-party aggregate counts are database evidence, but do not include offline leads recorded outside this database.
-

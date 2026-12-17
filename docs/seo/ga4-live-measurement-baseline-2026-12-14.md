@@ -324,9 +324,9 @@ The current reporting connector cannot expose DebugView or prove that a browser 
 
 ## Tag Assistant export review — 15 December 2026
 
-**Source:** Owner-uploaded Tag Assistant export, captured 15 December 2026 at 20:23:20 IST.  
-**Origin:** `https://www.souviks.co.in`  
-**Google tag destination:** `G-FDLYP5QB8V`  
+**Source:** Owner-uploaded Tag Assistant export, captured 15 December 2026 at 20:23:20 IST.\
+**Origin:** `https://www.souviks.co.in`\
+**Google tag destination:** `G-FDLYP5QB8V`\
 **Privacy handling:** the raw export contains form field identifiers and interaction detail. It is not committed to the repository; this document records only event and execution summaries.
 
 ### Capture summary
@@ -365,9 +365,9 @@ The trace contains five page groups across the production hostname: `/`, `/en/`,
 
 ## 15 December 2026 — same-day GA4 API cross-check against Tag Assistant
 
-**Source:** Authenticated Supermetrics GA4 reporting query, retrieved 15 December; uncached result.  
-**Property:** `556058033` / stream `15850488562` / Measurement ID `G-FDLYP5QB8V`  
-**Filter:** `hostName == www.souviks.co.in`  
+**Source:** Authenticated Supermetrics GA4 reporting query, retrieved 15 December; uncached result.\
+**Property:** `556058033` / stream `15850488562` / Measurement ID `G-FDLYP5QB8V`\
+**Filter:** `hostName == www.souviks.co.in`\
 **Date window:** 15 December 2026 (intraday, partial day).
 
 | Event | Event count |

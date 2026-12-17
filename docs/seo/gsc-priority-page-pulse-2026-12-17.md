@@ -1,10 +1,10 @@
 # Google Search Console Priority-Page Pulse — 17 December 2026
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Source:** Authenticated Google Search Console reporting connector (read-only), property `sc-domain:souviks.co.in`.  
-**Retrieved:** 17 December 2026 (Asia/Kolkata).  
-**Search type:** Web.  
-**Requested window:** `last_28_days`.  
+**Programme:** Souviks SEO Growth Programme 2027\
+**Source:** Authenticated Google Search Console reporting connector (read-only), property `sc-domain:souviks.co.in`.\
+**Retrieved:** 17 December 2026 (Asia/Kolkata).\
+**Search type:** Web.\
+**Requested window:** `last_28_days`.\
 **Observed daily coverage:** 18 November–15 December 2026 (28 daily rows returned). Google had not yet returned 16–17 December in the finalized daily report at retrieval time; this is the complete set of daily rows available for the requested 28-day window.
 
 ## 1. Page-level results
