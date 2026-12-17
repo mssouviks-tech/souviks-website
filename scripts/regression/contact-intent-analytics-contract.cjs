@@ -82,12 +82,13 @@ assert.ok(
   requestPartBundle.includes('target.matches("input:not(#website), textarea, select")'),
   "Request a Part start must follow a real user-field interaction and exclude the honeypot"
 );
-const requestEmailSend = requestPartBundle.indexOf("await emailjs.send(");
+const requestEmailSend = requestPartBundle.indexOf("await emailClient.send(");
 const requestSubmitEvent = requestPartBundle.indexOf('trackEvent?.("request_part_submit"');
 const requestLeadRecord = requestPartBundle.indexOf('recordLead?.(payload.lead_id, "request_part", payload)');
 assert.ok(
-  requestEmailSend >= 0 && requestSubmitEvent > requestEmailSend && requestLeadRecord > requestSubmitEvent,
-  "Request a Part submit analytics must fire only after successful enquiry delivery"
+  requestLeadRecord >= 0 && requestEmailSend > 0 &&
+  requestSubmitEvent > requestLeadRecord && requestSubmitEvent > requestEmailSend,
+  "Request a Part submit analytics must fire only after both lead recording and email delivery have been attempted"
 );
 const requestFormReset = requestPartBundle.indexOf("form.reset();");
 const nextRequestStartReset = requestPartBundle.indexOf("requestPartStarted = false;", requestFormReset);

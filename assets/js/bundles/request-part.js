@@ -82,15 +82,17 @@ document.addEventListener("DOMContentLoaded", () => {
         applyHandoffField("requirement", "requirement", 2000);
     }
 
-    const markRequestPartStarted = () => {
+    const markRequestPartStarted = event => {
+        const target = event.target;
+        if (!target?.matches?.("input:not(#website), textarea, select")) return;
         if (requestPartStarted) return;
         requestPartStarted = true;
         window.souviksAnalytics?.trackEvent?.("request_part_start", {
             form_type: "request_part"
         });
     };
-    form.addEventListener("input", markRequestPartStarted, true);
-    form.addEventListener("change", markRequestPartStarted, true);
+    form.addEventListener("input", event => markRequestPartStarted(event));
+    form.addEventListener("change", event => markRequestPartStarted(event));
 
     const submitButton = form.querySelector('button[type="submit"]');
     const honeypot = document.getElementById("website");
@@ -165,7 +167,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             try {
-                window.souviksAnalytics?.trackEvent?.("request_part_submit", { form_type: "request_part" });
+                window.souviksAnalytics?.trackEvent?.("request_part_submit", {
+                    form_type: "request_part"
+                });
                 window.souviksAnalytics?.trackLead?.("request_part");
             } catch (analyticsError) {
                 logRequestPartIssue("[Souviks Request Part] Submission analytics failed.",
@@ -173,6 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             form.reset();
+            requestPartStarted = false;
             setStatus(status,
                 emailSent
                     ? getMessage("success", `Request submitted successfully. Reference: ${payload.lead_id}`)
