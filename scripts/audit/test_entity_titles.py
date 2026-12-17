@@ -270,7 +270,9 @@ class CategoryPageTitleTests(unittest.TestCase):
         self.assertIn("Truck and commercial-vehicle filters", filters_meta)
         self.assertIn("113 active parts", filters_meta)
         self.assertIn("drag links", suspension_meta)
-        self.assertIn("571 active items", suspension_meta)
+        self.assertIn("571 truck suspension and steering parts", suspension_meta)
+        self.assertIn("Souviks supplies", suspension_meta)
+        self.assertNotIn("manufacturer", suspension_meta.casefold())
 
     def test_repository_records_include_only_the_five_approved_english_titles(self) -> None:
         categories = json.loads(
@@ -282,7 +284,7 @@ class CategoryPageTitleTests(unittest.TestCase):
             "brakes": "Truck & Bus Brake Components | Souviks",
             "bearings": "Commercial Vehicle Bearings | Souviks",
             "clutch-parts": "Truck Clutch Parts & Components | Souviks",
-            "suspension-steering": "Truck Suspension & Steering Parts | Souviks",
+            "suspension-steering": "Truck Suspension & Steering Parts Supplier in India | Souviks",
         }
         self.assertEqual(set(approved), {key for key in by_id if key in approved})
         for category_id, title in approved.items():
@@ -300,7 +302,7 @@ class CategoryPageTitleTests(unittest.TestCase):
             "brakes": "Truck & Bus Brake Components | Souviks",
             "bearings": "Commercial Vehicle Bearings | Souviks",
             "clutch-parts": "Truck Clutch Parts & Components | Souviks",
-            "suspension-steering": "Truck Suspension & Steering Parts | Souviks",
+            "suspension-steering": "Truck Suspension & Steering Parts Supplier in India | Souviks",
         }
         for category_id, title in approved.items():
             with self.subTest(category=category_id):

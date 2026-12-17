@@ -1,7 +1,7 @@
 # Organic Search and Conversion Measurement Map
 
 **Programme:** Souviks SEO Growth Strategy 2027
-**Status:** Implementation mapping based on repository contracts and live GA4 event snapshots through 15 December 2026. The production Measurement ID has been matched to property `556058033`; successful lead/purchase event receipt and first-party sales reconciliation remain open. A live page-path report also identified customer form fields in PDP GET URLs; a draft-side handoff and URL-sanitisation fix is staged in PR #291.
+**Status:** Implementation mapping based on repository contracts and live GA4 event snapshots through 17 December 2026 (latest reporting window 17 November–16 December). The production Measurement ID has been matched to property `556058033`; successful lead/purchase event receipt and first-party sales reconciliation remain open. A live page-path report also identified customer form fields in PDP GET URLs; a draft-side handoff and URL-sanitisation fix is staged in PR #291.
 
 ## 1. Reporting hierarchy
 
@@ -164,3 +164,28 @@ A read-only Supabase aggregate found 2 `sales_leads` rows all time (both `rfq` /
 
 The merged Request-a-Part delivery fallback is now included in PR #291’s branch copy alongside the PDP handoff; the separate merged fix must not be overwritten at the consolidated SEO release.
 
+
+
+### 17 December 2026 — production-host 30-day measurement pulse
+
+A fresh read-only query was run against GA4 property `556058033`, stream `15850488562`, Measurement ID `G-FDLYP5QB8V`, with the required hostname filter `www.souviks.co.in`. The returned daily records cover **17 November–16 December 2026**.
+
+**Acquisition:**
+
+| Session source / medium | Sessions | Engaged sessions | GA4 conversions |
+|---|---:|---:|---:|
+| `google / organic` | 697 | 410 | 0 |
+| `bing / organic` | 64 | 35 | 0 |
+| `duckduckgo / organic` | 4 | 3 | 0 |
+| `yahoo / organic` | 2 | 2 | 0 |
+| `chatgpt.com / ai-assistant` | 115 | 86 | 0 |
+
+The ChatGPT referral row is reported separately; it is not included in search-engine organic sessions. Google remains the dominant measurable organic source in this window.
+
+**Production-host event counts:** 42 `form_start`, 8 generic `form_submit`, 11 `request_part_click`, 13 `whatsapp_click`, 1 `email_click`, 2 `phone_click`, 33 `add_to_cart`, 17 `begin_checkout`, 4 `view_cart`, 1 `remove_from_cart`, 1,036 `view_item`, 193 `view_item_list`, 82 `select_item`, and 339 `search`. The production-host event result contained no `generate_lead`, `request_part_start`, `request_part_submit`, or `purchase` rows. The returned conversions metric was zero across source rows, and the aggregate key-event/ecommerce-purchase query returned no rows.
+
+Within `google / organic`, the same window included 20 `form_start`, 8 generic `form_submit`, 3 `request_part_click`, 2 `whatsapp_click`, and 5 `add_to_cart` events. These generic/CTA events must not be promoted to verified lead submissions. A `form_submit` event alone does not establish which form was submitted or whether a first-party lead record was successfully created.
+
+**Interpretation and limits:** this is a telemetry gap, not proof that there were no real-world enquiries or orders. The absence of `generate_lead` and Request-a-Part-specific events means the production reporting stream cannot currently measure lead completion or start-to-submit rate reliably. The absence of `purchase` and zero GA4 conversions means organic revenue/order impact is not yet measurable in GA4; it does not prove that no offline or untracked sale occurred. Reconcile against first-party lead and order records, then run controlled DebugView journeys after the staged implementation is released. Do not designate CTA clicks or generic form events as conversions.
+
+The PDP handoff and Request-a-Part start/submit telemetry remain staged in PR #291. Their absence in this production-host report is expected until the relevant branch changes are deployed and the journey is tested. No production code change is implied by this report.
