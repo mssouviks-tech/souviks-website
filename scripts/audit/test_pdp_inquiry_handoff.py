@@ -43,15 +43,8 @@ def main() -> int:
     )
 
     require(
-        "const productParams = new URLSearchParams();" in product_page
+        "product: productContext" in product_page
         and all(
-            f'"{key}"' in product_page
-            for key in ("product_id", "part_number", "product_name", "brand")
-        ),
-        "the handoff must preserve public product identity in URL parameters",
-    )
-    require(
-        all(
             field in product_page
             for field in (
                 "productAction?.dataset?.id",
@@ -60,7 +53,18 @@ def main() -> int:
                 "productAction?.dataset?.brand",
             )
         ),
-        "product identity must be sourced from the current PDP action",
+        "public product identity must travel in the short-lived session handoff",
+    )
+    require(
+        "URLSearchParams" not in product_page
+        and 'window.location.assign(`/${language}/request-part`)' in product_page,
+        "PDP handoff must keep the Request-a-Part URL clean",
+    )
+    require(
+        "pdpProduct = candidate.product" in request_part
+        and "cleanProductContext(pdpProduct.partNumber, 120)" in request_part
+        and "cleanProductContext(pdpProduct.name, 180)" in request_part,
+        "Request a Part must consume the product context from the same-tab handoff",
     )
 
     require(

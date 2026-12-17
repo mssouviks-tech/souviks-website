@@ -95,7 +95,8 @@ function bindProductDetailInquiryForm() {
             window.sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({
                 version: 1,
                 createdAt,
-                fields
+                fields,
+                product: productContext
             }));
             window.setTimeout(() => {
                 try {
@@ -120,49 +121,42 @@ function bindProductDetailInquiryForm() {
             return;
         }
 
-        // Product context is public catalogue data; customer-entered details stay in sessionStorage.
+        // Product identity travels in the short-lived session handoff; the URL stays clean.
         const productHero = form.closest(".pdp-hero");
         const productAction = productHero?.querySelector(
             ".pdp-actions [data-id], .pdp-actions a[href*='/request-part']"
         );
-        let actionParams = new URLSearchParams();
+        let actionUrl = null;
         try {
             const href = productAction?.getAttribute("href") || "";
-            if (href) {
-                actionParams = new URL(href, window.location.origin).searchParams;
-            }
+            if (href) actionUrl = new URL(href, window.location.origin);
         } catch {
             // A malformed optional CTA URL must not block the enquiry handoff.
         }
 
         const cleanContextValue = (value, maxLength) =>
             String(value ?? "")
-                .replace(/[\u0000-\u001f\u007f]/g, " ")
+                .replace(/[\\u0000-\\u001f\\u007f]/g, " ")
                 .trim()
                 .slice(0, maxLength);
-        const productParams = new URLSearchParams();
-        [
-            ["product_id", cleanContextValue(
-                productAction?.dataset?.id || actionParams.get("product_id"), 80
-            )],
-            ["part_number", cleanContextValue(
-                productAction?.dataset?.part || actionParams.get("part_number"), 120
-            )],
-            ["product_name", cleanContextValue(
+        const productContext = {
+            id: cleanContextValue(
+                productAction?.dataset?.id || actionUrl?.searchParams.get("product_id"), 80
+            ),
+            partNumber: cleanContextValue(
+                productAction?.dataset?.part || actionUrl?.searchParams.get("part_number"), 120
+            ),
+            name: cleanContextValue(
                 productAction?.dataset?.name ||
-                actionParams.get("product_name") ||
+                actionUrl?.searchParams.get("product_name") ||
                 productHero?.querySelector(".pdp-title")?.textContent, 180
-            )],
-            ["brand", cleanContextValue(
-                productAction?.dataset?.brand || actionParams.get("brand"), 100
-            )]
-        ].forEach(([key, value]) => {
-            if (value) productParams.set(key, value);
-        });
+            ),
+            brand: cleanContextValue(
+                productAction?.dataset?.brand || actionUrl?.searchParams.get("brand"), 100
+            )
+        };
 
-        const query = productParams.toString();
-        const destination = `/${language}/request-part${query ? `?${query}` : ""}`;
         status.textContent = "";
-        window.location.assign(destination);
+        window.location.assign(`/${language}/request-part`);
     });
 }

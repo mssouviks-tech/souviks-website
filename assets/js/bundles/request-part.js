@@ -8,33 +8,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Pre-fill the form when an unpriced catalogue item routes here.
     const query = new URLSearchParams(window.location.search);
-    const productId = (query.get("product_id") || "").trim();
-    const productName = (query.get("product_name") || "").trim();
-    const productBrand = (query.get("brand") || "").trim();
-    const partNumber = (query.get("part_number") || "").trim();
+    let productId = (query.get("product_id") || "").trim();
+    let productName = (query.get("product_name") || "").trim();
+    let productBrand = (query.get("brand") || "").trim();
+    let partNumber = (query.get("part_number") || "").trim();
     const partNumberField = document.getElementById("partnumber");
     const requirementField = document.getElementById("requirement");
-    if (partNumber && partNumberField && !partNumberField.value.trim()) {
-        partNumberField.value = partNumber;
-    }
-    if ((productId || productName || partNumber) && requirementField && !requirementField.value.trim()) {
-        const productLabel = [productBrand, productName].filter(Boolean).join(" ") || "this part";
-        const identity = [
-            partNumber ? "Part No. " + partNumber : "",
-            productId ? "Product ID " + productId : ""
-        ].filter(Boolean).join("; ");
-        requirementField.value =
-            "Please confirm the current selling price and availability for " +
-            productLabel +
-            (identity ? " (" + identity + ")" : "") +
-            ".";
-    }
 
     // Consume the short-lived PDP inquiry payload on this same-tab handoff.
     // Customer details stay out of the URL and are removed from session storage
     // as soon as the Request-a-Part form has received them.
     const PDP_INQUIRY_HANDOFF_KEY = "souviks:pdp-inquiry-handoff:v1";
     let pdpHandoff = null;
+    let pdpProduct = null;
     try {
         const storedHandoff = window.sessionStorage.getItem(PDP_INQUIRY_HANDOFF_KEY);
         window.sessionStorage.removeItem(PDP_INQUIRY_HANDOFF_KEY);
@@ -50,6 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 age <= 10 * 60 * 1000
             ) {
                 pdpHandoff = candidate.fields;
+                pdpProduct = candidate.product && typeof candidate.product === "object"
+                    ? candidate.product
+                    : null;
             }
         }
     } catch {
@@ -58,6 +47,35 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch {
             // Storage may be unavailable; the form remains usable manually.
         }
+    }
+
+    const cleanProductContext = (value, maxLength) =>
+        String(value ?? "")
+            .replace(/[\\u0000-\\u001f\\u007f]/g, " ")
+            .trim()
+            .slice(0, maxLength);
+    if (pdpProduct) {
+        productId = cleanProductContext(pdpProduct.id, 80) || productId;
+        productName = cleanProductContext(pdpProduct.name, 180) || productName;
+        productBrand = cleanProductContext(pdpProduct.brand, 100) || productBrand;
+        partNumber = cleanProductContext(pdpProduct.partNumber, 120) || partNumber;
+    }
+
+    // Preserve direct product-query links while keeping PDP customer data out of the URL.
+    if (partNumber && partNumberField && !partNumberField.value.trim()) {
+        partNumberField.value = partNumber;
+    }
+    if ((productId || productName || partNumber) && requirementField && !requirementField.value.trim()) {
+        const productLabel = [productBrand, productName].filter(Boolean).join(" ") || "this part";
+        const identity = [
+            partNumber ? "Part No. " + partNumber : "",
+            productId ? "Product ID " + productId : ""
+        ].filter(Boolean).join("; ");
+        requirementField.value =
+            "Please confirm the current selling price and availability for " +
+            productLabel +
+            (identity ? " (" + identity + ")" : "") +
+            ".";
     }
 
     let requestPartStarted = false;
