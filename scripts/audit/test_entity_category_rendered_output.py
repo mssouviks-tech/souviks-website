@@ -32,7 +32,7 @@ APPROVED = {
         "h1": "Clutch Parts",
     },
     "suspension-steering": {
-        "title": "Truck Suspension & Steering Parts Supplier in India | Souviks",
+        "title": "Truck Suspension & Steering Parts | Souviks",
         "h1": "Suspension & Steering",
     },
 }
