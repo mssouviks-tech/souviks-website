@@ -84,7 +84,7 @@ assert.ok(
 assert.ok(
   requestPartBundle.includes('form.addEventListener("input", event =>') &&
   requestPartBundle.includes('form.addEventListener("change", event =>') &&
-  requestPartBundle.includes('target.matches("input:not(#website), textarea, select")'),
+  requestPartBundle.includes('target?.matches?.("input:not(#website), textarea, select")'),
   "Request a Part start must follow a real user-field interaction and exclude the honeypot"
 );
 const requestEmailSend = requestPartBundle.indexOf("await emailClient.send(");
