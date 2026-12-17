@@ -83,7 +83,7 @@ assert.ok(requestPartPage.includes("@emailjs/browser@4/dist/email.min.js"), "The
 // A GA4 lead is counted only when the first-party lead RPC confirms storage.
 assert.match(
   contact,
-  /const leadResult = await window\.SouviksAttribution\?\.recordLead\?\.\(payload\.lead_id, "contact", payload\);/
+  /const leadResult = await window\.SouviksAttribution\?\.recordLead\?\.\(\s*payload\.lead_id,\s*"contact",\s*payload\s*\);/s
 );
 assert.match(
   contact,
