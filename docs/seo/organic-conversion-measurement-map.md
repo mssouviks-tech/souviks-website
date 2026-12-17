@@ -39,7 +39,7 @@ The account/standalone authenticated RFQ paths use an attribution-aware atomic R
 | `search` | Internal catalogue search occurred. | Send result count, search source and a boolean for query presence; never send raw search term. |
 | `catalogue_interaction` | A catalogue interaction such as filter use. | Interaction category only; avoid user-entered values or personal data. |
 
-The shared GA4 runtime sanitises page location and referrer query strings and strips the internal `q` parameter. The browser-side search event retains only result count, source and `search_query_present`; the raw search text is not sent.
+The shared GA4 tracking wrapper sanitises `page_location` and `page_referrer` to approved campaign/ad identifiers; it does not send raw catalogue search text. PR #291 additionally removes sensitive or user-entered query parameters from the browser address bar with `history.replaceState` before GA initialisation, including `q`, `name`, `phone`, `vehicle`, `partnumber` and `requirement`. This browser-URL cleanup is staged in the draft and is not yet on production `main`. The browser-side search event retains only result count, source and `search_query_present`; the raw search text is not sent.
 
 ## 4. Contact clicks and actual contact-intent records
 
@@ -69,6 +69,17 @@ A real WhatsApp enquiry should be recorded in the sales funnel by staff after th
 - Use the `request_part_start` → `request_part_submit` relationship to calculate a start-to-submit rate and an abandonment estimate. Define the observation window (for example, within the same session or within 24 hours) before comparing periods. Do not treat a start with no same-session submit as proof that the visitor never contacted Souviks elsewhere.
 - Staff may record phone, WhatsApp, email, walk-in or other offline enquiries. These manual records represent an actual received enquiry only when staff has confirmed it.
 - First/last-touch attribution is stored with the lead when supported. Do not infer a successful conversation from a click event.
+
+### Production versus PR #291 event status — checked 17 December 2026
+
+A direct source comparison between `main` and the PR branch is important when interpreting the missing GA4 events:
+
+- **`request_part_submit` already exists on production `main`.** The production Request-a-Part handler emits it after EmailJS accepts a submission. PR #291 retains this delivery event; it does not introduce it for the first time.
+- **`request_part_start` is draft-only.** PR #291 adds first-interaction tracking on the Request-a-Part form and secure PDP inquiry handoff. Its absence from production reporting is expected until the PR is deployed.
+- **`generate_lead` changes its qualification rule.** Production `main` calls the shared GA4 lead tracker after EmailJS accepts the Request-a-Part submission. PR #291 additionally requires the first-party lead RPC to confirm `recorded: true` before emitting `generate_lead`. EmailJS delivery and persisted lead creation must be treated as separate outcomes.
+- The 17 November–16 December report returned no rows for `request_part_submit` or `generate_lead`. This is a telemetry gap to test using an owner-approved successful submission, not proof that no enquiries were received. The owner-confirmed failed submission on 15 December did not reach a success confirmation and is not a successful-path test.
+
+Do not describe the generic GA4 `form_submit` event as proof that a Request-a-Part email was accepted or that a first-party lead was stored.
 
 ## 6. Ecommerce funnel
 
