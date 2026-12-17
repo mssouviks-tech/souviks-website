@@ -460,6 +460,7 @@ jobs:
 
   seo-draft-validation:
     # Lightweight generator/search contracts run during draft development.
+    # Rendered CollectionPage checks run in SEO Draft Category Preview after page regeneration.
     # Full catalogue, browser and Lighthouse gates remain deferred until the
     # owner marks this consolidated PR ready for final review.
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
@@ -498,9 +499,6 @@ jobs:
             scripts/audit/test_product_seo.py \
             scripts/audit/test_product_title.py \
             scripts/audit/test_seo_product_slug_overrides.py
-
-      - name: Validate approved category title generation
-        run: python scripts/audit/test_entity_titles.py
 
       - name: Validate entity product-group navigation
         run: python scripts/audit/test_entity_group_navigation.py

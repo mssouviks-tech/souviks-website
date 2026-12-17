@@ -845,6 +845,65 @@ def update_page_title(page, title):
     return page
 
 
+def update_priority_vehicle_hero_image(page, item):
+    """Use the canonical 400x300 source image as an eager LCP candidate on priority vehicle pages."""
+    item_id = clean(item.get("id"))
+    if item_id not in {"tata-signa", "tata-lpt", "tata-ace"}:
+        return page
+
+    image = clean(item.get("image"))
+    dimensions = item.get("image_dimensions")
+    if not image or not isinstance(dimensions, (list, tuple)) or len(dimensions) != 2:
+        raise ValueError(f"Priority vehicle {item_id} is missing its canonical hero image dimensions.")
+
+    try:
+        width, height = (int(dimensions[0]), int(dimensions[1]))
+    except (TypeError, ValueError) as error:
+        raise ValueError(f"Priority vehicle {item_id} has invalid hero image dimensions.") from error
+
+    if (width, height) != (400, 300):
+        raise ValueError(
+            f"Priority vehicle {item_id} hero image dimensions are {width}x{height}; "
+            "the approved hero derivative is 400x300."
+        )
+
+    alt = html.escape(clean(item.get("model") or item.get("name")) or "Commercial vehicle", quote=True)
+    src = html.escape(image, quote=True)
+    pattern = re.compile(
+        r"""(<div\s+class=["']vehicle-image["']\s*>\s*<img\b)([^>]*)(>)""",
+        flags=re.I,
+    )
+    matches = list(pattern.finditer(page))
+    if len(matches) != 1:
+        raise ValueError(
+            f"Priority vehicle {item_id} must have exactly one vehicle-image hero element."
+        )
+
+    def set_attribute(attributes, name, value):
+        attribute = re.compile(
+            rf"""(?P<prefix>\s+{re.escape(name)}\s*=\s*)(?P<quote>["'])(?P<value>.*?)(?P=quote)""",
+            flags=re.I,
+        )
+        replacement = lambda match: match.group("prefix") + '"' + value + '"'
+        updated, count = attribute.subn(replacement, attributes, count=1)
+        return updated if count else updated + f' {name}="{value}"'
+
+    attributes = matches[0].group(2)
+    for name, value in (
+        ("src", src),
+        ("alt", alt),
+        ("loading", "eager"),
+        ("fetchpriority", "high"),
+        ("decoding", "async"),
+        ("width", str(width)),
+        ("height", str(height)),
+    ):
+        attributes = set_attribute(attributes, name, value)
+
+    match = matches[0]
+    return page[:match.start()] + match.group(1) + attributes + match.group(3) + page[match.end():]
+
+
 def update_collection_page_name_from_title(page):
     """Synchronize CollectionPage.name with the final rendered document title.
 
@@ -1346,6 +1405,7 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                     page,
                     vehicle_page_title(item.get("model") or item.get("name"), lang),
                 )
+                page = update_priority_vehicle_hero_image(page, item)
             elif kind == "category":
                 approved_category_title = category_page_title(item, lang)
                 if approved_category_title:
