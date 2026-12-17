@@ -73,7 +73,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (value) field.value = value;
     };
 
-    let requestPartStarted = false;
     if (pdpHandoff) requestPartStarted = true;
 
     if (pdpHandoff) {
