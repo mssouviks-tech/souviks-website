@@ -23,7 +23,7 @@
     "hero": "/assets/images/vehicles/TATA_SIGNA/hero-1920x1080.webp",
     "banner": "",
     "description": "Souviks lists 96 active Tata Signa spare parts across 10 catalogue categories. Browse products by component system and check each listing's reference and recorded application. For fitment and a current quotation, share the exact Signa variant, model year, engine and axle or mounting position.",
-    "short_description": "Tata Signa spare parts catalogue at Souviks: 96 active listings across 10 component categories.",
+    "short_description": "Tata Signa: 96 active parts mapped across Suspension & Steering, Bearings, Electricals, Filters and more.",
     "categories": [
       {
         "id": "air-system",
@@ -252,7 +252,7 @@
     "active": true,
     "seo": {
       "title": "Tata Signa Parts | Souviks",
-      "description": "Souviks lists 96 active spare parts for Tata Signa, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Bearings, Electricals, Filters, Clutch Parts and more and common replacement areas such as U Bolt, Shackle Plate, Clutch Release Bearing, Center Bearing, Leaf Spring and more; listed brands include JMP, Nirmal, Texspin, JAI, KFL.",
+      "description": "Souviks lists 96 active Tata Signa spare parts across 10 catalogue categories. Browse products by component system and check each listing's reference and recorded application. For fitment and a current quotation, share the exact Signa variant, model year, engine and axle or mounting position.",
       "keywords": [
         "Tata Signa",
         "commercial vehicle spare parts",
@@ -1475,8 +1475,8 @@
     "cutout": "/assets/images/vehicles/UNIVERSAL/transparent-cutout.png",
     "hero": "/assets/images/vehicles/UNIVERSAL/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 126 active spare parts for Universal, a Multi-brand / Universal application. Current catalogue coverage includes Electricals, Lubricants, Fasteners & Hardware, Bearings, Suspension & Steering and more and common replacement areas such as Bulb, Horn, Engine Oil, Gear Oil, Ball Bearings and more; listed brands include UnoMinda, Texspin, Tata Genuine Parts, Bosch, Harish.",
-    "short_description": "Universal: 126 active parts mapped across Electricals, Lubricants, Fasteners & Hardware, Bearings and more.",
+    "description": "Souviks lists 125 active spare parts for Universal, a Multi-brand / Universal application. Current catalogue coverage includes Electricals, Lubricants, Fasteners & Hardware, Bearings, Suspension & Steering and more and common replacement areas such as Bulb, Horn, Engine Oil, Gear Oil, Ball Bearings and more; listed brands include UnoMinda, Texspin, Bosch, Tata Genuine Parts, Harish.",
+    "short_description": "Universal: 125 active parts mapped across Electricals, Lubricants, Fasteners & Hardware, Bearings and more.",
     "categories": [
       {
         "id": "air-system",
@@ -1777,7 +1777,6 @@
       "SVKS000974",
       "SVKS000978",
       "SVKS000979",
-      "SVKS000981",
       "SVKS000982",
       "SVKS000983",
       "SVKS000984",
@@ -1802,12 +1801,12 @@
       "SVKS001149",
       "SVKS001150"
     ],
-    "product_count": 126,
+    "product_count": 125,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Universal Parts | Souviks",
-      "description": "Souviks lists 126 active spare parts for Universal, a Multi-brand / Universal application. Current catalogue coverage includes Electricals, Lubricants, Fasteners & Hardware, Bearings, Suspension & Steering and more and common replacement areas such as Bulb, Horn, Engine Oil, Gear Oil, Ball Bearings and more; listed brands include UnoMinda, Texspin, Tata Genuine Parts, Bosch, Harish.",
+      "description": "Souviks lists 125 active spare parts for Universal, a Multi-brand / Universal application. Current catalogue coverage includes Electricals, Lubricants, Fasteners & Hardware, Bearings, Suspension & Steering and more and common replacement areas such as Bulb, Horn, Engine Oil, Gear Oil, Ball Bearings and more; listed brands include UnoMinda, Texspin, Bosch, Tata Genuine Parts, Harish.",
       "keywords": [
         "Universal",
         "commercial vehicle spare parts",
@@ -1844,8 +1843,8 @@
     "cutout": "/assets/images/vehicles/TATA_ACE/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_ACE/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 74 active spare parts for Tata Ace, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Engine Components, Filters, Brakes, Electricals and more and common replacement areas such as Leaf Spring, Filter Element, Accelerator Cable, Brake Pad and Gasket; listed brands include Tata Genuine Parts, JAI, Spicer, KFL and Anupam. Tata Ace, Tata Ace HT / HT Diesel, Tata Ace Mega and Tata Super Ace are separately recorded catalogue applications; some products list more than one application. Confirm the exact variant, year, engine and each product's recorded application before ordering.",
-    "short_description": "Tata Ace: 74 active parts. Verify the exact variant and each product's recorded application before ordering.",
+    "description": "Souviks lists 74 active spare parts for Tata Ace, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Engine Components, Filters, Brakes, Electricals and more and common replacement areas such as Leaf Spring, Filter Element, Accelerator Cable, Brake Pad, Gasket and more; listed brands include Tata Genuine Parts, JAI, Spicer, KFL, Anupam.",
+    "short_description": "Tata Ace: 74 active parts mapped across Suspension & Steering, Engine Components, Filters, Brakes and more.",
     "categories": [
       {
         "id": "bearings",
@@ -2003,7 +2002,7 @@
     "active": true,
     "seo": {
       "title": "Tata Ace Parts | Souviks",
-      "description": "Browse 74 Tata Ace spare parts. Check each listing's recorded application and confirm the exact variant, year and engine before ordering.",
+      "description": "Souviks lists 74 active spare parts for Tata Ace, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Engine Components, Filters, Brakes, Electricals and more and common replacement areas such as Leaf Spring, Filter Element, Accelerator Cable, Brake Pad, Gasket and more; listed brands include Tata Genuine Parts, JAI, Spicer, KFL, Anupam.",
       "keywords": [
         "Tata Ace",
         "commercial vehicle spare parts",
