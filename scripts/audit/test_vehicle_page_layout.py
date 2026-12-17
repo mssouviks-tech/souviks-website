@@ -63,7 +63,7 @@ def validate_entity_bundle_assets() -> None:
 
     for bundle_name, route in bundle_routes.items():
         bundle_path = ROOT / "assets" / "js" / "bundles" / bundle_name
-        bundle = bundle_path.read_text(encoding="utf-8")
+        bundle = bundle_path.read_text(encoding="utf-8").replace(r"\/", "/")
         for required in (
             "product?.card_image_url",
             "assets/images/product-thumbnails/",
@@ -456,7 +456,7 @@ def main() -> None:
     # full-resolution product-detail image.
     for bundle_name in ("vehicle.js", "brand.js", "category.js"):
         bundle_path = ROOT / "assets/js/bundles" / bundle_name
-        bundle = bundle_path.read_text(encoding="utf-8")
+        bundle = bundle_path.read_text(encoding="utf-8").replace(r"\/", "/")
         if "product?.card_image_url" not in bundle:
             fail(f"{bundle_path.relative_to(ROOT)} must prefer card_image_url")
         if "assets/images/product-thumbnails/" not in bundle:
