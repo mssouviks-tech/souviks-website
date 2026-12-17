@@ -498,7 +498,7 @@ jobs:
             scripts/audit/test_production_browser_lcp_gate.py \
             scripts/audit/test_product_seo.py \
             scripts/audit/test_product_title.py \
-            scripts/audit/test_seo_product_slug_overrides.py \\
+            scripts/audit/test_seo_product_slug_overrides.py \
             scripts/audit/test_pdp_inquiry_handoff.py
 
       - name: Validate single PDP inquiry handoff
