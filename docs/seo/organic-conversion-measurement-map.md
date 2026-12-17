@@ -189,3 +189,24 @@ Within `google / organic`, the same window included 20 `form_start`, 8 generic `
 **Interpretation and limits:** this is a telemetry gap, not proof that there were no real-world enquiries or orders. The absence of `generate_lead` and Request-a-Part-specific events means the production reporting stream cannot currently measure lead completion or start-to-submit rate reliably. The absence of `purchase` and zero GA4 conversions means organic revenue/order impact is not yet measurable in GA4; it does not prove that no offline or untracked sale occurred. Reconcile against first-party lead and order records, then run controlled DebugView journeys after the staged implementation is released. Do not designate CTA clicks or generic form events as conversions.
 
 The PDP handoff and Request-a-Part start/submit telemetry remain staged in PR #291. Their absence in this production-host report is expected until the relevant branch changes are deployed and the journey is tested. No production code change is implied by this report.
+
+
+### 17 December 2026 — first-party lead, contact-intent and order reconciliation
+
+A read-only aggregate was run against the production Supabase database. The query returned counts and timestamps only; customer names, phone numbers, email addresses, addresses and message content were not selected.
+
+| First-party record | Total stored | Created in the latest 30 days | Latest record (UTC) |
+|---|---:|---:|---|
+| `public.sales_leads` | 2 | 0 | 5 October 2026, 18:04 |
+| `public.orders` | 8 | 0 | 21 October 2026, 23:22 |
+| `internal_analytics.contact_intent_events` | 4 | 3 | 20 November 2026, 09:26 |
+
+**Lead records:** both stored sales leads are `rfq` / `received` with `source_channel = unknown`. There are no `request_part` rows in `sales_leads`. No lead row was created in the latest 30-day window.
+
+**Order records:** three orders are `paid` and `processing`; five are `failed` and `cancelled`. No order was created in the latest 30-day window. This does not establish whether any of the earlier paid orders emitted a GA4 purchase event at the time.
+
+**Contact-intent records:** four first-party email/phone click events exist. Three fall in the latest 30-day window: one email event and two phone events, all classified as `other`. None of the four events is linked to a `sales_leads` row. The fourth event is an older direct phone click. These are contact-click records, not verified enquiries or qualified leads.
+
+**Cross-system conclusion:** GA4 reports 697 Google-organic sessions and 410 engaged sessions in its 30-day window, but zero conversions and no `generate_lead`, `request_part_start`, `request_part_submit` or `purchase` events. Supabase independently has no new sales-lead or order records in its corresponding recent window. The two systems therefore agree that the website currently provides no verifiable recent online lead-to-order conversions in the recorded data. This is not proof that Souviks received no calls, WhatsApp enquiries, email enquiries outside the website, or manually managed orders.
+
+**Implementation implication:** do not treat `form_submit`, `request_part_click`, `whatsapp_click`, phone/email click events, or GA4 sessions as leads. The Request-a-Part RPC recording and event handoff are in the PR branch, but production telemetry and the first-party record path must be verified through a controlled submission after release. Reconcile that submission against the generated `ENQ-` reference in `sales_leads`, then check GA4 DebugView and event counts. A real order test must be reconciled to `orders` and `purchase`; do not create a live test order solely for analytics validation.

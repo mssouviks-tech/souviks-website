@@ -18,7 +18,7 @@
 - [GSC URL Inspection access gap and live technical crawl — 15 December](gsc-url-inspection-access-and-live-crawl-2026-12-15.md) — 15 live page URLs across five templates and three locales, robots/sitemap checks, structured-data presence, and the exact missing authenticated Google URL Inspection API capability.
 - [Live SEO measurement pulse — 16 December 2026](live-measurement-pulse-2026-12-16.md) — fresh seven-page GSC query/page sample, GA4 production event pulse, mobile/desktop PageSpeed and field-data limitations.
 - [GSC priority-page pulse — 17 December 2026](gsc-priority-page-pulse-2026-12-17.md) — refreshed 28-day request for seven priority URLs, updated query samples, device unknown residuals and the Suspension & Steering supplier-intent title change.
-- [Organic search and conversion measurement map](organic-conversion-measurement-map.md) — production-host GA4 source, event semantics, funnel validation and 17 December live 30-day pulse.
+- [Organic search and conversion measurement map](organic-conversion-measurement-map.md) — production-host GA4 baseline plus 17 December Supabase lead, contact-intent and order reconciliation.
 - [Merchant Center readiness](merchant-center-readiness.md) — product rich-result and free-listing conditions; live account/feed checks remain open.
 - [Competitor response register](competitor-response-register.md) — PartsDeal, Trendy Automobile Components and CV Spares feature comparison and response actions.
 
