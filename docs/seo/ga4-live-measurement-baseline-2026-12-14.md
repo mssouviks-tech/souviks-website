@@ -305,19 +305,19 @@ This check explains which missing event rows should be expected on current produ
 
 | Event | Current `main` source | PR #291 draft source | Meaning |
 |---|---|---|---|
-| `generate_lead` | Present: shared `trackLead` maps to GA4 `generate_lead`; Request-a-Part calls it after EmailJS accepts the submission. | Present. | This should be verified in DebugView on a successful test send; it was not observed in either reporting window. |
-| `request_part_start` | Absent. | Present on first Request-a-Part/PDP inquiry interaction. | Its absence in production is expected until PR #291 is deployed. |
-| `request_part_submit` | Absent. | Present only after EmailJS accepts the Request-a-Part submission. | Its absence in production is expected until PR #291 is deployed. |
+| `generate_lead` | Present: shared `trackLead` maps to GA4 `generate_lead`; the production Request-a-Part handler calls it after EmailJS accepts the submission. | Present, but emitted only when the first-party lead RPC confirms `recorded: true`. | Not observed in the 30-day production report. A failed test submission on 15 December did not reach success confirmation; it does not validate the successful path. Test EmailJS delivery and first-party persistence separately. |
+| `request_part_start` | Absent. | Present on the first Request-a-Part/PDP inquiry interaction. | Its absence in production is expected until PR #291 is deployed. |
+| `request_part_submit` | **Present:** emitted after EmailJS accepts the Request-a-Part submission. | Present after EmailJS acceptance; the PR separates this delivery event from the persistence-gated `generate_lead`. | Not observed in the 30-day production report, but this is **not a PR-only event**. Verify a successful EmailJS submission in DebugView; do not infer success from generic `form_submit`. |
 | `purchase` | Present in the cart client; gated on server-confirmed `payment_status === "paid"` and protected against duplicate emission. | Present. | No event was observed in reporting. Verify only using a sandbox-paid test order or an actual owner-approved paid test; do not fake the event. |
 
-**Relevant main-branch files:** `assets/js/site-core.js` (shared `generate_lead` mapping), `assets/js/bundles/request-part.js` (EmailJS success path), and `assets/js/source/cart/cart.js` (verified purchase gate). PR #291 adds the two missing Request-a-Part funnel events and the PDP-to-Request-a-Part handoff.
+**Relevant main-branch files:** `assets/js/site-core.js` (shared `generate_lead` mapping), `assets/js/bundles/request-part.js` (both `request_part_submit` and `generate_lead` after EmailJS success), and `assets/js/source/cart/cart.js` (verified purchase gate). PR #291 adds `request_part_start`, a secure PDP-to-Request-a-Part session handoff and URL query sanitisation; it also changes `generate_lead` to require a confirmed first-party lead record. It does **not** introduce `request_part_submit` for the first time.
 
 ### Next test — DebugView, not another aggregate query
 
 1. Start a personal-device debug session through Google Tag Assistant.
 2. Open GA4 property `556058033` → **Admin → Data display → DebugView** and select that device.
-3. Run one owner-approved Request-a-Part test using explicitly disposable test details. After EmailJS succeeds, confirm that `generate_lead` appears once and carries no customer field values.
-4. After PR #291 is eventually released, confirm `request_part_start` on the first field interaction and `request_part_submit` only after successful EmailJS delivery.
+3. Run one owner-approved Request-a-Part test using explicitly disposable test details. After EmailJS succeeds, confirm that `request_part_submit` appears once. Separately confirm whether the first-party lead RPC returns `recorded: true`; only then should the PR's `generate_lead` appear.
+4. After PR #291 is released, confirm `request_part_start` on the first field interaction and confirm that the PDP handoff keeps customer details out of the URL.
 5. Validate `purchase` only after a server-confirmed paid sandbox or owner-approved test order. Reconcile its transaction ID to the order record.
 
 The current reporting connector cannot expose DebugView or prove that a browser action was received in real time. Use the access instructions in `gsc-ga4-access-guide-2026-12-15.md` for the exact Tag Assistant and permission steps.
