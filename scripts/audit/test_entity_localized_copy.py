@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Ensure localized entity-page body copy uses the chosen language and factual catalogue data."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
+
+from enrich_entities import (  # noqa: E402
+    context_section,
+    entity_meta_description,
+    localized_entity_description,
+    vehicle_hero_description,
+)
+
+
+class LocalizedEntityDescriptionTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.products = [
+            {
+                "category_name": "Filters",
+                "subcategory_name": "Fuel Filter",
+                "brand_name": "Fleetguard",
+                "vehicles": ["Tata LPT"],
+            },
+            {
+                "category_name": "Filters",
+                "subcategory_name": "Fuel Water Separator",
+                "brand_name": "Fleetguard",
+                "vehicles": ["Tata LPT"],
+            },
+        ]
+
+    def test_category_intro_is_localized_with_actual_count_and_terms(self) -> None:
+        item = {"id": "filters", "name": "Filters", "description": "English fallback"}
+        hindi = localized_entity_description("category", item, self.products, "hi")
+        bengali = localized_entity_description("category", item, self.products, "bn")
+        self.assertIn("2 सक्रिय", hindi)
+        self.assertIn("Fuel Filter", hindi)
+        self.assertNotEqual(hindi, "English fallback")
+        self.assertIn("2টি সক্রিয়", bengali)
+        self.assertIn("Fuel Water Separator", bengali)
+        self.assertNotEqual(bengali, "English fallback")
+
+    def test_vehicle_and_brand_intros_localize_factual_application_data(self) -> None:
+        vehicle = {"id": "tata-lpt", "model": "Tata LPT"}
+        brand = {"id": "fleetguard", "name": "Fleetguard"}
+        vehicle_bn = localized_entity_description("vehicle", vehicle, self.products, "bn")
+        brand_hi = localized_entity_description("brand", brand, self.products, "hi")
+        self.assertIn("Tata LPT", vehicle_bn)
+        self.assertIn("2টি সক্রিয়", vehicle_bn)
+        self.assertIn("Fleetguard", brand_hi)
+        self.assertIn("2 सक्रिय", brand_hi)
+        self.assertIn("Filters", brand_hi)
+
+    def test_context_faq_answers_and_heading_are_localized(self) -> None:
+        item = {"id": "filters", "name": "Filters"}
+        section_hi = context_section(
+            "category", item, self.products, "hi",
+            {"brand": {}, "vehicle": {}, "category": {}},
+        )
+        section_bn = context_section(
+            "category", item, self.products, "bn",
+            {"brand": {}, "vehicle": {}, "category": {}},
+        )
+        self.assertIn("Filters कैटलॉग जानकारी", section_hi)
+        self.assertIn("Filters ক্যাটালগ তথ্য", section_bn)
+        self.assertIn("कैटलॉग में", section_hi)
+        self.assertIn("ক্যাটালগে", section_bn)
+        self.assertNotIn("The current Filters catalogue includes", section_bn)
+
+    def test_tata_signa_search_copy_is_specific_and_does_not_promise_a_price_list(self) -> None:
+        hero = vehicle_hero_description("tata-signa", 96, 10, "Generic fallback.")
+        self.assertIn("96 active Tata Signa spare parts", hero)
+        self.assertIn("10 catalogue categories", hero)
+        self.assertIn("recorded application", hero)
+        self.assertIn("exact Signa variant, model year, engine and axle", hero)
+        self.assertNotIn("price list", hero.casefold())
+
+        item = {
+            "id": "tata-signa",
+            "model": "Tata Signa",
+            "categories": [{"id": f"category-{index}"} for index in range(10)],
+        }
+        meta = entity_meta_description("vehicle", item, self.products, "en")
+        self.assertIn("Tata Signa spare parts catalogue", meta)
+        self.assertIn("requesting a quote", meta)
+        self.assertLessEqual(len(meta), 158)
+        self.assertNotIn("price list", meta.casefold())
+
+        self.assertEqual(
+            vehicle_hero_description("tata-lpt", 2, 1, "Existing LPT description."),
+            "Existing LPT description.",
+        )
+
+    def test_tata_ace_copy_distinguishes_related_recorded_applications(self) -> None:
+        vehicle = {"id": "tata-ace", "model": "Tata Ace"}
+        hindi = localized_entity_description("vehicle", vehicle, self.products, "hi")
+        bengali = localized_entity_description("vehicle", vehicle, self.products, "bn")
+        self.assertIn("Tata Ace HT / HT Diesel", hindi)
+        self.assertIn("Tata Ace Mega", hindi)
+        self.assertIn("Tata Super Ace", hindi)
+        self.assertIn("कुछ पार्ट्स एक से अधिक अनुप्रयोगों", hindi)
+        self.assertIn("Tata Ace HT / HT Diesel", bengali)
+        self.assertIn("Tata Ace Mega", bengali)
+        self.assertIn("Tata Super Ace", bengali)
+        self.assertIn("কিছু পার্ট একাধিক প্রয়োগের", bengali)
+
+        # Other vehicle pages keep the existing generic model/variant reminder.
+        other = localized_entity_description(
+            "vehicle", {"id": "tata-lpt", "model": "Tata LPT"}, self.products, "bn"
+        )
+        self.assertNotIn("Tata Super Ace", other)
+
+    def test_tata_ace_meta_description_is_localized_and_bounded(self) -> None:
+        vehicle = {
+            "id": "tata-ace",
+            "model": "Tata Ace",
+            "categories": [{"id": "brakes"}],
+        }
+        for language, expected in (
+            ("en", "exact variant, year, engine"),
+            ("hi", "HT, Mega या Super Ace"),
+            ("bn", "HT, Mega বা Super Ace"),
+        ):
+            meta = entity_meta_description("vehicle", vehicle, self.products, language)
+            self.assertIn(expected, meta)
+            self.assertLessEqual(len(meta), 158)
+
+    def test_english_copy_remains_unchanged(self) -> None:
+        item = {"id": "filters", "name": "Filters", "description": "Approved English copy."}
+        self.assertEqual(
+            localized_entity_description("category", item, self.products, "en"),
+            "Approved English copy.",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -72,6 +72,16 @@ jobs:
           "production=https://souviks-website.pages.dev/"
           "production=https://souviks-website.pages.dev/en/products"
           "production=https://souviks-website.pages.dev/en/products/10-x-15-nut"
+          "production=https://souviks-website.pages.dev/en/categories/filters"
+          "production=https://souviks-website.pages.dev/en/categories/suspension-steering"
+          "production=https://souviks-website.pages.dev/en/brands/tvs-girling"
+          "production=https://souviks-website.pages.dev/en/brands/tata-genuine-parts"
+          "production=https://souviks-website.pages.dev/en/vehicles/tata-signa"
+          "production=https://souviks-website.pages.dev/en/vehicles/tata-lpt"
+          "production=https://souviks-website.pages.dev/en/vehicles/tata-ace"
+
+      - name: Validate production LCP route coverage
+        run: python3 scripts/audit/test_production_browser_lcp_gate.py
 
       - name: Enforce the production browser-observed LCP budget
         run: python3 scripts/regression/production-browser-lcp-gate.py

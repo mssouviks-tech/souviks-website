@@ -14,7 +14,10 @@ from product_seo import (  # noqa: E402
     build_product_meta_description,
     build_product_schema_description,
     is_weak_product_description,
+    product_part_number,
     schema_availability_url,
+    sync_product_page_identity_markup,
+    sync_product_page_vehicle_summary_markup,
 )
 
 
@@ -49,6 +52,77 @@ class ProductSeoTests(unittest.TestCase):
         self.assertIn("Clutch Accessories", improved)
         self.assertIn("Tata Prima 430", improved)
         self.assertNotIn("before ordering", improved.lower())
+
+    def test_brand_part_number_precedes_oem_cross_reference_in_snippet(self) -> None:
+        product = {
+            "id": "SVKS000347",
+            "brand_name": "Fleetguard",
+            "product_name": "LF0902800 (LF9028)",
+            "name": "LF0902800 (LF9028)",
+            "part_number": "LF9028",
+            "partNumber": "LF9028",
+            "manufacturer_part_number": "252718130145",
+            "manufacturer_part_numbers": ["252718130145"],
+            "description": (
+                "Genuine Fleetguard lube oil filter cross-referenced to Tata Genuine "
+                "Parts 252718130145. Designed for heavy-duty diesel engine lubrication "
+                "systems; confirm the filter housing and engine variant before ordering."
+            ),
+            "vehicles": ["Tata LPT"],
+        }
+        self.assertEqual(product_part_number(product), "LF9028")
+        snippet = build_product_meta_description(product, language="en")
+        self.assertIn("LF9028", snippet)
+        self.assertNotIn("Part No. 252718130145", snippet)
+        self.assertNotIn("(Part No. 252718130145)", snippet)
+
+    def test_oem_reference_remains_separate_from_brand_part_number(self) -> None:
+        product = {
+            "brand_name": "WABCO",
+            "product_name": "DDU Repair Kit",
+            "part_number": "300003086",
+            "manufacturer_part_number": "885444202516",
+            "manufacturer_part_numbers": ["885444202516"],
+            "description": (
+                "WABCO DDU Repair Kit is catalogued under WABCO product reference "
+                "300003086 and carries the vehicle/OE reference 885444202516."
+            ),
+        }
+        self.assertEqual(product_part_number(product), "300003086")
+        snippet = build_product_meta_description(product, language="en")
+        self.assertIn("300003086", snippet)
+        self.assertNotIn("Part No. 885444202516", snippet)
+
+    def test_clutch_set_meta_description_does_not_end_in_a_partial_component_list(self) -> None:
+        product = {
+            "id": "SVKS000181",
+            "brand_name": "Tata Genuine Parts",
+            "product_name": "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic",
+            "name": "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic",
+            "part_number": "885425102829",
+            "category_name": "Clutch Parts",
+            "subcategory_name": "Clutch Kit",
+            "description": (
+                "The Tata Genuine Parts 170 mm clutch cover and disc kit with release "
+                "bearing and bush combines the main friction and release components used "
+                "to engage and disengage engine power at the gearbox. The clutch disc "
+                "transfers torque when engaged, while the pressure plate and release "
+                "bearing support smooth clutch operation. Confirm the engine, gearbox, "
+                "spline and supplied bearing/bush configuration before ordering."
+            ),
+            "vehicles": ["Tata Ace", "Tata Magic"],
+            "applications": ["Clutch Transmission System"],
+        }
+        snippet = build_product_meta_description(product, language="en")
+        self.assertGreaterEqual(len(snippet), 70)
+        self.assertLessEqual(len(snippet), 158)
+        self.assertIn("885425102829", snippet)
+        self.assertNotIn("bearing and (part no.", snippet.casefold())
+        self.assertNotRegex(
+            snippet.casefold(),
+            r"\b(?:and|or|with|of|for|plus|[&+])\s+\(part no\.",
+        )
+        self.assertFalse(snippet.casefold().endswith((" and", " with", " of", " for")))
 
     def test_existing_specific_description_is_preserved_for_product_content(self) -> None:
         product = dict(self.product)
@@ -253,6 +327,61 @@ class ProductSeoTests(unittest.TestCase):
         )
         self.assertIsNone(schema_availability_url({"availability": "available on request"}))
         self.assertIsNone(schema_availability_url({"selling_price": 95}))
+
+
+    def test_stale_static_h1_and_primary_image_alt_are_synced_even_when_embedded_name_is_current(self) -> None:
+        source = (
+            '<div class="pdp-main-image" role="button" '
+            'aria-label="Enlarge 14&quot; Center Bolt 5/8 image">'
+            '<img id="pdpMainImage" src="/image.webp" alt="14&quot; Center Bolt 5/8">'
+            '</div>'
+            '<h1 class="pdp-title">14&quot; Center Bolt 5/8</h1>'
+        )
+        product = {"product_name": '10" Center Bolt 5/8', "name": '10" Center Bolt 5/8'}
+
+        updated = sync_product_page_identity_markup(source, product)
+
+        self.assertIn('<h1 class="pdp-title">10" Center Bolt 5/8</h1>', updated)
+        self.assertIn('alt="10&quot; Center Bolt 5/8"', updated)
+        self.assertIn('aria-label="Enlarge 10&quot; Center Bolt 5/8 image"', updated)
+        self.assertNotIn("14&quot;", updated)
+
+    def test_visible_compatible_vehicle_row_uses_canonical_catalogue_fitment(self) -> None:
+        source = (
+            '<div class="pdp-row"><strong>Compatible Vehicles</strong>'
+            '<span>Tata LPT</span></div>'
+        )
+
+        updated = sync_product_page_vehicle_summary_markup(
+            source, ["Ashok Leyland U-Truck"], language="en"
+        )
+
+        self.assertIn("<span>Ashok Leyland U-Truck</span>", updated)
+        self.assertNotIn("Tata LPT", updated)
+
+    def test_bengali_compatible_vehicle_label_is_updated_from_catalogue_fitment(self) -> None:
+        source = (
+            '<div class="pdp-row"><strong>সামঞ্জস্যপূর্ণ যানবাহন</strong>'
+            '<span>Tata LPT</span></div>'
+        )
+
+        updated = sync_product_page_vehicle_summary_markup(
+            source, ["Ashok Leyland U-Truck"], language="bn"
+        )
+
+        self.assertIn("<span>Ashok Leyland U-Truck</span>", updated)
+        self.assertNotIn("Tata LPT", updated)
+
+    def test_missing_vehicle_list_uses_confirmation_not_an_inferred_fitment(self) -> None:
+        source = (
+            '<div class="pdp-row"><strong>Compatible Vehicles</strong>'
+            '<span>Tata LPT</span></div>'
+        )
+
+        updated = sync_product_page_vehicle_summary_markup(source, [], language="en")
+
+        self.assertIn("<span>Confirm vehicle application</span>", updated)
+        self.assertNotIn("Tata LPT", updated)
 
 
 if __name__ == "__main__":

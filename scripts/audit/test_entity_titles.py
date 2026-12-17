@@ -2,6 +2,8 @@
 """Regression tests for localized brand-page title generation."""
 from __future__ import annotations
 
+import html
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -11,11 +13,109 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from enrich_entities import (  # noqa: E402
     brand_page_title,
+    category_hero_description,
+    category_page_title,
+    category_page_h1,
+    update_category_h1,
     entity_meta_description,
     update_meta,
     update_page_title,
+    update_collection_page_name_from_title,
     vehicle_page_title,
 )
+
+
+class CollectionPageStructuredTitleTests(unittest.TestCase):
+    @staticmethod
+    def _collection_page_nodes(value):
+        found = []
+        if isinstance(value, list):
+            for child in value:
+                found.extend(CollectionPageStructuredTitleTests._collection_page_nodes(child))
+        elif isinstance(value, dict):
+            schema_type = value.get("@type")
+            types = schema_type if isinstance(schema_type, list) else [schema_type]
+            if "CollectionPage" in types:
+                found.append(value)
+            for child in value.values():
+                if isinstance(child, (dict, list)):
+                    found.extend(CollectionPageStructuredTitleTests._collection_page_nodes(child))
+        return found
+
+    def test_collection_page_name_tracks_decoded_document_title_only(self) -> None:
+        page = """<title>Truck &amp; Bus Brake Components | Souviks</title>
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "name": "Brakes Parts | Souviks",
+          "about": {"@type": "Thing", "name": "Brakes"},
+          "mainEntity": {"@type": "ItemList", "numberOfItems": 42}
+        }
+        </script>
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"BreadcrumbList",
+         "itemListElement":[{"@type":"ListItem","name":"Brakes"}]}
+        </script>"""
+        updated = update_collection_page_name_from_title(page)
+        scripts = re.findall(
+            r'<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>([\s\S]*?)</script>',
+            updated,
+            flags=re.I,
+        )
+        self.assertEqual(len(scripts), 2)
+        payloads = [json.loads(raw) for raw in scripts]
+        collection = self._collection_page_nodes(payloads)
+        self.assertEqual(len(collection), 1)
+        self.assertEqual(collection[0]["name"], "Truck & Bus Brake Components | Souviks")
+        self.assertEqual(collection[0]["about"]["name"], "Brakes")
+        self.assertEqual(collection[0]["mainEntity"]["numberOfItems"], 42)
+        self.assertEqual(payloads[1]["name"] if "name" in payloads[1] else "", "")
+        self.assertEqual(update_collection_page_name_from_title(updated), updated)
+
+    def test_all_priority_entity_html_has_matching_collection_page_name(self) -> None:
+        routes = (
+            ("categories", "filters"),
+            ("categories", "suspension-steering"),
+            ("brands", "tata-genuine-parts"),
+            ("brands", "tvs-girling"),
+            ("vehicles", "tata-signa"),
+            ("vehicles", "tata-lpt"),
+            ("vehicles", "tata-ace"),
+        )
+        for language in ("en", "hi", "bn"):
+            for directory, slug in routes:
+                path = ROOT / language / directory / f"{slug}.html"
+                source = path.read_text(encoding="utf-8")
+                title_match = re.search(
+                    r"<title\b[^>]*>([\s\S]*?)</title\s*>",
+                    source,
+                    flags=re.I,
+                )
+                self.assertIsNotNone(title_match, f"{path.relative_to(ROOT)} has no document title")
+                expected_title = html.unescape(
+                    re.sub(r"<[^>]+>", " ", title_match.group(1))
+                ).strip()
+                scripts = re.findall(
+                    r'<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>([\s\S]*?)</script>',
+                    source,
+                    flags=re.I,
+                )
+                payloads = []
+                for raw in scripts:
+                    try:
+                        payloads.append(json.loads(raw))
+                    except json.JSONDecodeError:
+                        continue
+                collection = self._collection_page_nodes(payloads)
+                self.assertEqual(
+                    len(collection), 1,
+                    f"{path.relative_to(ROOT)} must have exactly one CollectionPage node",
+                )
+                self.assertEqual(
+                    collection[0].get("name"), expected_title,
+                    f"{path.relative_to(ROOT)} CollectionPage.name must match its document title",
+                )
 
 
 class BrandPageTitleTests(unittest.TestCase):
@@ -33,6 +133,13 @@ class BrandPageTitleTests(unittest.TestCase):
                 self.assertIn("JAI", title)
                 self.assertIn("Souviks", title)
                 self.assertIn(term, title)
+
+    def test_tata_genuine_parts_title_avoids_redundant_parts_wording(self) -> None:
+        title = brand_page_title("Tata Genuine Parts", "en")
+        self.assertEqual(title, "Tata Genuine Parts for Commercial Vehicles | Souviks")
+        self.assertLessEqual(len(title), 70)
+        self.assertEqual(brand_page_title("Tata Genuine Parts", "hi"), "Tata Genuine Parts ट्रक स्पेयर पार्ट्स | Souviks")
+        self.assertEqual(brand_page_title("Tata Genuine Parts", "bn"), "Tata Genuine Parts ট্রাক স্পেয়ার পার্টস | Souviks")
 
     def test_long_brand_name_stays_within_title_contract(self) -> None:
         for language in ("en", "hi", "bn"):
@@ -137,6 +244,119 @@ class BrandPageTitleTests(unittest.TestCase):
         self.assertEqual(updated.count(title), 3)
         self.assertNotIn('content="JAI | Souviks"', updated)
 
+
+class CategoryPageTitleTests(unittest.TestCase):
+    def test_priority_category_hero_and_meta_copy_use_verified_catalogue_groups(self) -> None:
+        filters = category_hero_description("filters", 113, "fallback")
+        suspension = category_hero_description("suspension-steering", 571, "fallback")
+        self.assertIn("113 active commercial-vehicle filter parts", filters)
+        self.assertIn("fuel-water separators", filters)
+        self.assertIn("571 active truck suspension and steering parts", suspension)
+        self.assertIn("tie-rod ends, drag links", suspension)
+        self.assertIn("cross holders and half-yokes", suspension)
+        self.assertNotIn("steering yokes", suspension)
+        self.assertEqual(category_hero_description("brakes", 42, "Existing copy"), "Existing copy")
+
+        filters_meta = entity_meta_description(
+            "category", {"id": "filters", "name": "Filters"}, [{}] * 113, "en"
+        )
+        suspension_meta = entity_meta_description(
+            "category", {"id": "suspension-steering", "name": "Suspension & Steering"}, [{}] * 571, "en"
+        )
+        for meta in (filters_meta, suspension_meta):
+            self.assertGreaterEqual(len(meta), 70)
+            self.assertLessEqual(len(meta), 158)
+        self.assertIn("Truck and commercial-vehicle filters", filters_meta)
+        self.assertIn("113 active parts", filters_meta)
+        self.assertIn("drag links", suspension_meta)
+        self.assertIn("571 active items", suspension_meta)
+
+    def test_repository_records_include_only_the_five_approved_english_titles(self) -> None:
+        categories = json.loads(
+            (ROOT / "assets" / "data" / "categories.json").read_text(encoding="utf-8")
+        )
+        by_id = {item.get("id"): item for item in categories}
+        approved = {
+            "filters": "Commercial Vehicle Filters in India | Souviks",
+            "brakes": "Truck & Bus Brake Components | Souviks",
+            "bearings": "Commercial Vehicle Bearings | Souviks",
+            "clutch-parts": "Truck Clutch Parts & Components | Souviks",
+            "suspension-steering": "Truck Suspension & Steering Parts | Souviks",
+        }
+        self.assertEqual(set(approved), {key for key in by_id if key in approved})
+        for category_id, title in approved.items():
+            with self.subTest(category=category_id):
+                item = by_id[category_id]
+                self.assertEqual(category_page_title(item, "en"), title)
+                self.assertEqual(category_page_title(item, "hi"), "")
+                self.assertEqual(category_page_title(item, "bn"), "")
+                self.assertEqual(category_page_h1(item, "en"), "")
+                self.assertFalse(item.get("seo", {}).get("apply_h1_to_page", False))
+
+    def test_uses_only_explicitly_approved_english_category_titles(self) -> None:
+        approved = {
+            "filters": "Commercial Vehicle Filters in India | Souviks",
+            "brakes": "Truck & Bus Brake Components | Souviks",
+            "bearings": "Commercial Vehicle Bearings | Souviks",
+            "clutch-parts": "Truck Clutch Parts & Components | Souviks",
+            "suspension-steering": "Truck Suspension & Steering Parts | Souviks",
+        }
+        for category_id, title in approved.items():
+            with self.subTest(category=category_id):
+                item = {
+                    "id": category_id,
+                    "seo": {"title": title, "apply_title_to_page": True},
+                }
+                self.assertEqual(category_page_title(item, "en"), title)
+                self.assertEqual(category_page_title(item, "hi"), "")
+                self.assertEqual(category_page_title(item, "bn"), "")
+                self.assertLessEqual(len(title), 70)
+
+    def test_ignores_unapproved_legacy_category_titles(self) -> None:
+        item = {
+            "id": "rubber-parts",
+            "name": "Rubber Parts",
+            "seo": {"title": "Rubber Parts Parts | Souviks"},
+        }
+        self.assertEqual(category_page_title(item, "en"), "")
+
+    def test_applies_only_explicitly_approved_english_category_h1(self) -> None:
+        headings = {
+            "filters": "Commercial Vehicle Filters",
+            "brakes": "Truck & Bus Brake Components",
+            "bearings": "Commercial Vehicle Bearings",
+            "clutch-parts": "Truck Clutch Parts & Components",
+            "suspension-steering": "Truck Suspension & Steering Parts",
+        }
+        for category_id, heading in headings.items():
+            with self.subTest(category=category_id):
+                item = {
+                    "id": category_id,
+                    "seo": {"h1": heading, "apply_h1_to_page": True},
+                }
+                self.assertEqual(category_page_h1(item, "en"), heading)
+                self.assertEqual(category_page_h1(item, "hi"), "")
+                self.assertEqual(category_page_h1(item, "bn"), "")
+
+    def test_updates_only_the_category_info_h1(self) -> None:
+        page = (
+            '<div class="category-info"><h1>Filters</h1>'
+            '<p>Existing catalogue introduction.</p></div>'
+        )
+        updated = update_category_h1(page, "Commercial Vehicle Filters")
+        self.assertIn("<h1>Commercial Vehicle Filters</h1>", updated)
+        self.assertIn("<p>Existing catalogue introduction.</p>", updated)
+
+    def test_rejects_category_titles_over_the_70_character_limit(self) -> None:
+        item = {
+            "id": "filters",
+            "seo": {
+                "title": "A" * 71,
+                "apply_title_to_page": True,
+            },
+        }
+        with self.assertRaises(ValueError):
+            category_page_title(item, "en")
 
 class VehiclePageTitleTests(unittest.TestCase):
     def test_titles_are_localized_descriptive_and_bounded(self) -> None:

@@ -1550,29 +1550,38 @@ ${galleryHtml}
 
             <h3>Request This Part</h3>
 
-            <form>
+            <form id="pdpInquiryForm" novalidate>
 
                 <input
+                    id="pdpInquiryName"
                     type="text"
+                    autocomplete="name"
                     placeholder="Name">
 
                 <input
-                    type="text"
+                    id="pdpInquiryPhone"
+                    type="tel"
+                    autocomplete="tel"
                     placeholder="Phone">
 
                 <input
+                    id="pdpInquiryVehicle"
                     type="text"
+                    autocomplete="off"
                     placeholder="Vehicle">
 
                 <input
+                    id="pdpInquiryPartNumber"
                     type="text"
                     value="${product.part_number || ""}"
                     placeholder="Part Number">
 
                 <textarea
+                    id="pdpInquiryRequirement"
                     placeholder="Requirement"></textarea>
 
                 <button
+                    type="submit"
                     class="btn btn-primary">
 
                     Request Quote

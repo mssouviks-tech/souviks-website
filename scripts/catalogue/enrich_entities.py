@@ -374,6 +374,9 @@ def sync_product_compatibility_buttons(catalogue, vehicles):
     print(f"Rendered compatibility buttons in {changed} product pages.")
 
 
+ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT = 8
+
+
 def entity_product_galleries(kind, item, products, lang):
     product_groups = {}
     for product in products:
@@ -409,16 +412,142 @@ def entity_product_galleries(kind, item, products, lang):
         else:
             query = f"vehicles={item_id}&category_id={group_id}"
             prefix = "vehicle"
-        cards = "".join(product_card_html(product, lang) for product in group_products)
+        preview_products = group_products[:ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT]
+        cards = "".join(product_card_html(product, lang) for product in preview_products)
+        viewport_label = (
+            f"{group_name} products, showing {len(preview_products)} of {len(group_products)}"
+        )
         section_id = f"{prefix}-{item_id}-{group_id}"
         sections.append(
             f'<section class="entity-product-gallery" id="{esc(section_id)}" aria-labelledby="{esc(section_id)}-title">'
             f'<div class="entity-product-gallery__header"><div><h2 id="{esc(section_id)}-title">{esc(group_name)}</h2>'
             f'<span class="entity-product-gallery__count">{len(group_products)} Products</span></div>'
             f'<a class="entity-product-gallery__view-all" href="/{lang}/products?{query}">{labels[lang]}<span aria-hidden="true"> →</span></a></div>'
-            f'<div class="entity-product-gallery__viewport" tabindex="0" aria-label="{esc(group_name)} products"><div class="entity-product-gallery__track">{cards}</div></div></section>'
+            f'<div class="entity-product-gallery__viewport" tabindex="0" aria-label="{esc(viewport_label)}"><div class="entity-product-gallery__track">{cards}</div></div></section>'
         )
     return "\n".join(sections)
+
+ENTITY_GROUP_NAV_LABELS = {
+    "en": "Browse by",
+    "hi": "इनके अनुसार देखें",
+    "bn": "অনুযায়ী দেখুন",
+}
+ENTITY_GROUP_NAV_LIMIT = 8
+
+
+def entity_group_navigation(kind, item, products, language):
+    """Link to the strongest real product groups rendered on this entity page."""
+    if kind not in {"category", "brand", "vehicle"}:
+        return ""
+
+    item_id = clean(item.get("id"))
+    if not item_id:
+        return ""
+
+    prefix = {"category": "category", "brand": "brand", "vehicle": "vehicle"}[kind]
+    groups = {}
+    for product in products:
+        if kind == "category":
+            group_id = clean(product.get("subcategory_id"))
+            group_name = clean(product.get("subcategory_name") or product.get("subcategory"))
+        else:
+            group_id = clean(product.get("category_id"))
+            group_name = clean(product.get("category_name") or product.get("category"))
+
+        # The corresponding gallery is keyed by the source group ID. Do not
+        # create a quick link if the generated gallery cannot expose a target.
+        if not group_id or not group_name:
+            continue
+        entry = groups.setdefault(group_id, {"name": group_name, "count": 0})
+        if not entry["name"] and group_name:
+            entry["name"] = group_name
+        entry["count"] += 1
+
+    ranked = sorted(
+        groups.items(),
+        key=lambda pair: (-pair[1]["count"], pair[1]["name"].casefold(), pair[0]),
+    )[:ENTITY_GROUP_NAV_LIMIT]
+    if not ranked:
+        return ""
+
+    links = []
+    for group_id, details in ranked:
+        target_id = f"{prefix}-{item_id}-{group_id}"
+        links.append(
+            f'<a class="entity-quick-nav__link" href="#{esc(target_id)}">'
+            f'{esc(details["name"])}'
+            f'<span class="entity-quick-nav__count">{details["count"]}</span></a>'
+        )
+
+    lang = language if language in ENTITY_GROUP_NAV_LABELS else "en"
+    label = ENTITY_GROUP_NAV_LABELS[lang]
+    return (
+        f'<nav class="entity-quick-nav" aria-label="{esc(label)}">'
+        f'<span class="entity-quick-nav__label">{esc(label)}</span>'
+        f'{"".join(links)}</nav>'
+    )
+
+
+def localized_entity_description(kind, item, products, language):
+    """Return factual page-summary copy for the selected language and actual records."""
+    lang = str(language or "en").strip().lower()
+    if lang not in {"en", "hi", "bn"}:
+        lang = "en"
+    if lang == "en":
+        return clean(item.get("description"))
+
+    name = clean(item.get("name") or item.get("model"))
+    count = len(products)
+    categories = list_text(top(arr_products(products, "category_name"), 5), 5)
+    subcategories = list_text(top(arr_products(products, "subcategory_name"), 5), 5)
+    vehicles = list_text(top(arr_products(products, "vehicles"), 5), 5)
+
+    if kind == "category":
+        if lang == "hi":
+            return (
+                f"Souviks की {name} श्रेणी में {count} सक्रिय वाणिज्यिक-वाहन स्पेयर पार्ट्स सूचीबद्ध हैं। "
+                f"उपश्रेणियों में {subcategories or 'संबंधित रिप्लेसमेंट पार्ट्स'} शामिल हैं। "
+                "सही पार्ट पहचानने के लिए पार्ट नंबर, वाहन मॉडल और उपयोग की जानकारी मिलाएँ।"
+            )
+        return (
+            f"Souviks-এর {name} বিভাগে {count}টি সক্রিয় বাণিজ্যিক-যানবাহনের স্পেয়ার পার্ট তালিকাভুক্ত রয়েছে। "
+            f"উপ-বিভাগগুলির মধ্যে {subcategories or 'সংশ্লিষ্ট রিপ্লেসমেন্ট পার্ট'} রয়েছে। "
+            "সঠিক পার্ট শনাক্ত করতে পার্ট নম্বর, গাড়ির মডেল এবং ব্যবহারের তথ্য মিলিয়ে নিন।"
+        )
+
+    if kind == "brand":
+        if lang == "hi":
+            return (
+                f"Souviks के कैटलॉग में {name} के {count} सक्रिय वाणिज्यिक-वाहन पार्ट्स सूचीबद्ध हैं। "
+                f"ये {categories or 'विभिन्न पार्ट श्रेणियों'} और {vehicles or 'वाणिज्यिक-वाहन अनुप्रयोगों'} से जुड़े हैं। "
+                "ऑर्डर से पहले पार्ट नंबर और वाहन/इंजन का विवरण मिलाएँ।"
+            )
+        return (
+            f"Souviks-এর ক্যাটালগে {name}-এর {count}টি সক্রিয় বাণিজ্যিক-যানবাহনের পার্ট তালিকাভুক্ত রয়েছে। "
+            f"এগুলি {categories or 'বিভিন্ন পার্ট বিভাগ'} এবং {vehicles or 'বাণিজ্যিক-যানবাহনের প্রয়োগের'} সঙ্গে যুক্ত। "
+            "অর্ডারের আগে পার্ট নম্বর ও গাড়ি/ইঞ্জিনের বিবরণ মিলিয়ে নিন।"
+        )
+
+    if lang == "hi":
+        return (
+            f"Souviks के कैटलॉग में {name} के लिए {count} सक्रिय स्पेयर पार्ट्स सूचीबद्ध हैं। "
+            f"इनमें {categories or 'विभिन्न पार्ट श्रेणियों'} के पार्ट शामिल हैं। "
+            "ऑर्डर से पहले सही मॉडल/वेरिएंट, वर्ष, इंजन और जहाँ लागू हो एक्सल/पोज़िशन की पुष्टि करें।"
+            + (
+                " Tata Ace, Tata Ace HT / HT Diesel, Tata Ace Mega और Tata Super Ace कैटलॉग में अलग-अलग अनुप्रयोगों के रूप में दर्ज हैं; कुछ पार्ट्स एक से अधिक अनुप्रयोगों के लिए सूचीबद्ध हैं। ऑर्डर से पहले सूचीबद्ध अनुप्रयोग की पुष्टि करें।"
+                if clean(item.get("id")) == "tata-ace" else ""
+            )
+        )
+    return (
+        f"Souviks-এর ক্যাটালগে {name}-এর জন্য {count}টি সক্রিয় স্পেয়ার পার্ট তালিকাভুক্ত রয়েছে। "
+        f"এর মধ্যে {categories or 'বিভিন্ন পার্ট বিভাগের'} পণ্য রয়েছে। "
+        "অর্ডারের আগে সঠিক মডেল/ভ্যারিয়েন্ট, বছর, ইঞ্জিন এবং প্রযোজ্য হলে অ্যাক্সেল/অবস্থান নিশ্চিত করুন।"
+        + (
+            " ক্যাটালগে Tata Ace, Tata Ace HT / HT Diesel, Tata Ace Mega এবং Tata Super Ace আলাদা গাড়ির প্রয়োগ হিসেবে নথিভুক্ত; কিছু পার্ট একাধিক প্রয়োগের জন্য তালিকাভুক্ত। অর্ডারের আগে তালিকাভুক্ত প্রয়োগ নিশ্চিত করুন।"
+            if clean(item.get("id")) == "tata-ace" else ""
+        )
+    )
+
 
 def context_section(kind, item, products, lang, entity_indexes):
     L = LABELS[lang]
@@ -447,8 +576,19 @@ def context_section(kind, item, products, lang, entity_indexes):
             rows.append(f'<div class="entity-context-card"><span>{esc(L["website"])}</span><strong><a href="{esc(item["website"])}" target="_blank" rel="noopener noreferrer">{esc(item["website"])}</a></strong></div>')
         if clean(item.get("country")):
             rows.append(card(L["country"], item["country"]))
-        faq = [(L["faq_brand_1"].format(name=name), f"{name} currently has {len(products)} active products in the Souviks catalogue, grouped by the categories shown on this page."),
-               (L["faq_brand_2"].format(name=name), f"The current catalogue maps {name} products to {list_text(vehicles, 8)}.")]
+        if lang == "hi":
+            faq = [
+                (L["faq_brand_1"].format(name=name), f"Souviks के कैटलॉग में {name} के {len(products)} सक्रिय उत्पाद हैं। इन्हें इस पृष्ठ पर दिखाई गई श्रेणियों में व्यवस्थित किया गया है।"),
+                (L["faq_brand_2"].format(name=name), f"कैटलॉग में {name} के उत्पाद {list_text(top(arr_products(products, 'category_name'), 8), 8)} श्रेणियों और {list_text(vehicles, 8)} वाहन अनुप्रयोगों से जुड़े हैं।"),
+            ]
+        elif lang == "bn":
+            faq = [
+                (L["faq_brand_1"].format(name=name), f"Souviks-এর ক্যাটালগে {name}-এর {len(products)}টি সক্রিয় পণ্য রয়েছে। এই পৃষ্ঠায় দেখানো বিভাগ অনুযায়ী পণ্যগুলি সাজানো হয়েছে।"),
+                (L["faq_brand_2"].format(name=name), f"ক্যাটালগে {name}-এর পণ্য {list_text(top(arr_products(products, 'category_name'), 8), 8)} বিভাগ এবং {list_text(vehicles, 8)} গাড়ির প্রয়োগের সঙ্গে যুক্ত।"),
+            ]
+        else:
+            faq = [(L["faq_brand_1"].format(name=name), f"{name} currently has {len(products)} active products in the Souviks catalogue, grouped by the categories shown on this page."),
+                   (L["faq_brand_2"].format(name=name), f"The current catalogue maps {name} products to {list_text(vehicles, 8)}.")]
     elif kind == "vehicle":
         intro = L["intro_vehicle"].format(name=name, count=len(products))
         manufacturer = clean((item.get("manufacturer") or {}).get("name")) or clean(name.split()[0])
@@ -459,8 +599,19 @@ def context_section(kind, item, products, lang, entity_indexes):
             linked_entity_card(L["brands"], item.get("brands") or [], "brand", lang, entity_indexes),
             card(L["common"], list_text(subs, 5)),
         ]
-        faq = [(L["faq_vehicle_1"].format(name=name), f"Common catalogue areas for {name} include {list_text(subs, 8)}."),
-               (L["faq_vehicle_2"].format(name=name), f"The current catalogue lists {list_text(brands, 8)} for this vehicle application.")]
+        if lang == "hi":
+            faq = [
+                (L["faq_vehicle_1"].format(name=name), f"{name} के लिए कैटलॉग में {list_text(subs, 8)} जैसे पार्ट समूह सूचीबद्ध हैं।"),
+                (L["faq_vehicle_2"].format(name=name), f"इस वाहन अनुप्रयोग के लिए कैटलॉग में {list_text(brands, 8)} ब्रांड सूचीबद्ध हैं।"),
+            ]
+        elif lang == "bn":
+            faq = [
+                (L["faq_vehicle_1"].format(name=name), f"{name}-এর জন্য ক্যাটালগে {list_text(subs, 8)}-এর মতো পার্টের বিভাগ তালিকাভুক্ত রয়েছে।"),
+                (L["faq_vehicle_2"].format(name=name), f"এই গাড়ির প্রয়োগের জন্য ক্যাটালগে {list_text(brands, 8)} ব্র্যান্ড তালিকাভুক্ত রয়েছে।"),
+            ]
+        else:
+            faq = [(L["faq_vehicle_1"].format(name=name), f"Common catalogue areas for {name} include {list_text(subs, 8)}."),
+                   (L["faq_vehicle_2"].format(name=name), f"The current catalogue lists {list_text(brands, 8)} for this vehicle application.")]
     else:
         intro = L["intro_category"].format(name=name, count=len(products))
         brand_values = [
@@ -474,15 +625,26 @@ def context_section(kind, item, products, lang, entity_indexes):
             linked_entity_card(L["vehicles"], arr_products(products, "vehicles"), "vehicle", lang, entity_indexes),
             card(L["common"], list_text(subs, 6)),
         ]
-        faq = [(L["faq_category_1"].format(name=name), f"The current {name} catalogue includes {list_text(subs, 8)}."),
-               (L["faq_category_2"].format(name=name), f"Current catalogue coverage includes {list_text(vehicles, 8)} and brands such as {list_text(brands, 8)}.")]
+        if lang == "hi":
+            faq = [
+                (L["faq_category_1"].format(name=name), f"{name} कैटलॉग में {list_text(subs, 8)} जैसी उपश्रेणियाँ शामिल हैं।"),
+                (L["faq_category_2"].format(name=name), f"कैटलॉग में {list_text(vehicles, 8)} वाहन अनुप्रयोग और {list_text(brands, 8)} जैसे ब्रांड दर्ज हैं।"),
+            ]
+        elif lang == "bn":
+            faq = [
+                (L["faq_category_1"].format(name=name), f"{name} ক্যাটালগে {list_text(subs, 8)}-এর মতো উপ-বিভাগ রয়েছে।"),
+                (L["faq_category_2"].format(name=name), f"ক্যাটালগে {list_text(vehicles, 8)} গাড়ির প্রয়োগ এবং {list_text(brands, 8)}-এর মতো ব্র্যান্ড তালিকাভুক্ত রয়েছে।"),
+            ]
+        else:
+            faq = [(L["faq_category_1"].format(name=name), f"The current {name} catalogue includes {list_text(subs, 8)}."),
+                   (L["faq_category_2"].format(name=name), f"Current catalogue coverage includes {list_text(vehicles, 8)} and brands such as {list_text(brands, 8)}.")]
     faq_html = "".join(f'<details class="entity-faq-item"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)
     return f'''
 <section class="entity-context section-spacing">
   <div class="container">
     <div class="section-heading">
       <span class="section-tag">{esc(L["categories"] if kind == "brand" else L["common"])}</span>
-      <h2>{esc(name)} catalogue context</h2>
+      <h2>{esc(name + (" कैटलॉग जानकारी" if lang == "hi" else " ক্যাটালগ তথ্য" if lang == "bn" else " catalogue context"))}</h2>
       <p>{esc(intro)}</p>
     </div>
     <div class="entity-context-grid">{"".join(rows)}</div>
@@ -492,9 +654,68 @@ def context_section(kind, item, products, lang, entity_indexes):
 </section>
 '''
 
+def vehicle_hero_description(vehicle_id, product_count, category_count, fallback):
+    """Apply evidence-backed first-screen copy to selected vehicle landing pages."""
+    if clean(vehicle_id) != "tata-signa":
+        return clean(fallback)
+    return (
+        f"Souviks lists {int(product_count)} active Tata Signa spare parts across "
+        f"{int(category_count)} catalogue categories. Browse products by component system "
+        "and check each listing's reference and recorded application. For fitment and a "
+        "current quotation, share the exact Signa variant, model year, engine and axle "
+        "or mounting position."
+    )
+
+
+CATEGORY_HERO_COPY = {
+    "filters": {
+        "description": (
+            "Souviks lists {count} active commercial-vehicle filter parts. Browse air, coolant, "
+            "fuel, hydraulic and oil filters, filter elements, heads, housings and fuel-water "
+            "separators. Confirm the reference, engine and exact vehicle application before ordering."
+        ),
+        "short_description": (
+            "Commercial-vehicle filters: {count} active parts across air, fuel, oil, coolant "
+            "and hydraulic filter groups."
+        ),
+    },
+    "suspension-steering": {
+        "description": (
+            "Souviks lists {count} active truck suspension and steering parts, including leaf "
+            "springs, spring pins, tie-rod ends, drag links, king-pin kits, U-bolts and cross-joint "
+            "components such as cross holders and half-yokes. Confirm the exact vehicle, axle "
+            "position, dimensions and part reference before ordering."
+        ),
+        "short_description": (
+            "Truck suspension and steering: {count} active parts across leaf springs, spring pins, "
+            "tie-rod ends, drag links and cross-joint components."
+        ),
+    },
+}
+
+
+def category_hero_description(category_id, product_count, fallback):
+    """Use query-informed English landing-page copy only where catalogue coverage is verified."""
+    copy = CATEGORY_HERO_COPY.get(clean(category_id))
+    if not copy:
+        return clean(fallback)
+    return copy["description"].format(count=int(product_count))
+
+
+def category_short_description(category_id, product_count, fallback):
+    """Return a concise summary for the two evidence-prioritised category pages."""
+    copy = CATEGORY_HERO_COPY.get(clean(category_id))
+    if not copy:
+        return clean(fallback)
+    return copy["short_description"].format(count=int(product_count))
+
+
 def brand_page_title(name, language):
     """Return a localized, descriptive brand-page title under the 70-character review cap."""
     brand = clean(name)
+    lang = str(language or "en").strip().lower()
+    if brand.casefold() == "tata genuine parts" and lang == "en":
+        return "Tata Genuine Parts for Commercial Vehicles | Souviks"
     descriptors = {
         "en": "Commercial Vehicle Parts",
         "hi": "ट्रक स्पेयर पार्ट्स",
@@ -544,6 +765,58 @@ def vehicle_page_title(name, language):
     return f"{vehicle[:vehicle_budget].rstrip()}{suffix}"
 
 
+def category_page_title(item, language):
+    """Return an explicitly approved English category title, never an unreviewed default."""
+    lang = str(language or "").strip().lower()
+    if lang != "en":
+        return ""
+
+    seo = item.get("seo") if isinstance(item.get("seo"), dict) else {}
+    if seo.get("apply_title_to_page") is not True:
+        return ""
+
+    title = clean(seo.get("title"))
+    if not title:
+        return ""
+    if len(title) > 70:
+        raise ValueError(
+            f"Category SEO title for {clean(item.get('id'))!r} exceeds 70 characters."
+        )
+    return title
+
+
+def category_page_h1(item, language):
+    """Return an explicitly approved English category H1."""
+    if str(language or "").strip().lower() != "en":
+        return ""
+    seo = item.get("seo") if isinstance(item.get("seo"), dict) else {}
+    if seo.get("apply_h1_to_page") is not True:
+        return ""
+    heading = clean(seo.get("h1"))
+    if not heading:
+        return ""
+    if len(heading) > 80:
+        raise ValueError(
+            f"Category H1 for {clean(item.get('id'))!r} exceeds 80 characters."
+        )
+    return heading
+
+
+def update_category_h1(page, heading):
+    """Update exactly one category H1 without changing generated content around it."""
+    escaped = html.escape(clean(heading), quote=False)
+    page, replacements = re.subn(
+        r'(<div class="category-info">\s*<h1>).*?(</h1>)',
+        lambda match: match.group(1) + escaped + match.group(2),
+        page,
+        count=1,
+        flags=re.I | re.S,
+    )
+    if replacements != 1:
+        raise ValueError("Expected exactly one category-info H1.")
+    return page
+
+
 def update_page_title(page, title):
     """Keep the document title and social preview titles in sync."""
     escaped = html.escape(clean(title), quote=False)
@@ -570,6 +843,71 @@ def update_page_title(page, title):
         if count != 1:
             raise ValueError("Expected exactly one matching social title metadata tag.")
     return page
+
+
+def update_collection_page_name_from_title(page):
+    """Synchronize CollectionPage.name with the final rendered document title.
+
+    Brand, category and vehicle templates retain their specific about/ItemList
+    identities; only the CollectionPage's own name is updated.
+    """
+    title_match = re.search(
+        r"<title\b[^>]*>([\s\S]*?)</title\s*>",
+        page,
+        flags=re.I,
+    )
+    if not title_match:
+        raise ValueError("Expected a document title before updating CollectionPage JSON-LD.")
+
+    page_title = clean(html.unescape(re.sub(r"<[^>]+>", " ", title_match.group(1))))
+    if not page_title:
+        raise ValueError("Refusing to set an empty CollectionPage.name.")
+
+    pattern = re.compile(
+        r'(<script\b[^>]*\btype=["\']application/ld\+json["\'][^>]*>)'
+        r'([\s\S]*?)'
+        r'(</script\s*>)',
+        flags=re.I,
+    )
+    updated_pages = 0
+
+    def sync_node(value):
+        nonlocal updated_pages
+        if isinstance(value, list):
+            for child in value:
+                sync_node(child)
+            return
+        if not isinstance(value, dict):
+            return
+
+        schema_type = value.get("@type")
+        types = schema_type if isinstance(schema_type, list) else [schema_type]
+        if "CollectionPage" in types:
+            value["name"] = page_title
+            updated_pages += 1
+
+        for child in value.values():
+            if isinstance(child, (dict, list)):
+                sync_node(child)
+
+    def replace_jsonld(match):
+        try:
+            data = json.loads(match.group(2))
+        except json.JSONDecodeError:
+            return match.group(0)
+        sync_node(data)
+        return (
+            match.group(1)
+            + "\n"
+            + json.dumps(data, ensure_ascii=False, indent=2)
+            + "\n"
+            + match.group(3)
+        )
+
+    updated = pattern.sub(replace_jsonld, page)
+    if updated_pages == 0:
+        raise ValueError("Expected at least one CollectionPage JSON-LD node on entity page.")
+    return updated
 
 
 def _bounded_meta_description(description, limit=158):
@@ -604,6 +942,40 @@ def entity_meta_description(kind, item, products, language):
     count = len(products)
     categories = top(arr_products(products, "category_name"), 3)
     subcategories = top(arr_products(products, "subcategory_name"), 3)
+
+    if kind == "vehicle" and clean(item.get("id")) == "tata-ace":
+        if lang == "en":
+            return (
+                f"Tata Ace spare parts at Souviks: {count} active listings. "
+                "Check exact variant, year, engine and each product's recorded application."
+            )
+        if lang == "hi":
+            return (
+                f"Souviks पर Tata Ace के {count} सक्रिय स्पेयर पार्ट्स देखें। "
+                "ऑर्डर से पहले HT, Mega या Super Ace की सही एप्लिकेशन और वेरिएंट की पुष्टि करें।"
+            )
+        return (
+            f"Souviks-এ Tata Ace-এর {count}টি সক্রিয় স্পেয়ার পার্ট দেখুন। "
+            "অর্ডারের আগে HT, Mega বা Super Ace-এর সঠিক প্রয়োগ ও ভ্যারিয়েন্ট যাচাই করুন।"
+        )
+
+    if lang == "en" and kind == "vehicle" and clean(item.get("id")) == "tata-signa":
+        return (
+            f"Tata Signa spare parts catalogue at Souviks: {count} active listings. "
+            "Check exact variant, year and engine before requesting a quote."
+        )
+
+    if lang == "en" and kind == "category":
+        if clean(item.get("id")) == "filters":
+            return (
+                f"Truck and commercial-vehicle filters at Souviks: {count} active parts for "
+                "air, fuel, oil, coolant and hydraulic filtration. Check the part reference and fitment."
+            )
+        if clean(item.get("id")) == "suspension-steering":
+            return (
+                f"Truck suspension and steering parts at Souviks: {count} active items, including "
+                "leaf springs, spring pins, tie-rod ends and drag links. Confirm vehicle fitment."
+            )
 
     if lang == "en":
         if kind == "brand":
@@ -776,6 +1148,64 @@ def replace_static_product_grid(page: str, gallery_html: str) -> str:
     raise ValueError("Entity page has an unclosed #product-grid container.")
 
 
+def insert_entity_page_content(page, kind, item, products, language, entity_indexes):
+    """Place verified product-group navigation before galleries and context after them."""
+    marker = f'<!-- ENTITY_CONTEXT_{kind.upper()} -->'
+    context_pattern = re.compile(
+        r'<section class=["\']entity-context section-spacing["\'][^>]*>[\s\S]*?</section>',
+        flags=re.I,
+    )
+    page = context_pattern.sub("", page)
+    page = re.sub(re.escape(marker), "", page, flags=re.I)
+    page = re.sub(
+        r'<div class=["\']container entity-quick-nav-wrap["\'][^>]*>[\s\S]*?</div>',
+        "",
+        page,
+        flags=re.I,
+    )
+    page = ensure_main_landmark(page)
+
+    quick_nav = entity_group_navigation(kind, item, products, language)
+    if quick_nav:
+        nav_block = f'<div class="container entity-quick-nav-wrap">{quick_nav}</div>\n'
+        product_anchor_labels = {
+            "category": "CATEGORY PRODUCTS",
+            "brand": "BRAND PRODUCTS",
+            "vehicle": "COMPATIBLE PRODUCTS",
+        }
+        label = product_anchor_labels[kind]
+        anchor_match = re.search(
+            rf'<!--\s*=+\s*{re.escape(label)}\s*=+\s*-->',
+            page,
+            flags=re.I,
+        )
+        if anchor_match:
+            insert_at = anchor_match.end()
+        else:
+            products_section = re.search(
+                r'<section\b(?=[^>]*\bclass=["\'][^"\']*\bcatalogue-products\b)',
+                page,
+                flags=re.I,
+            )
+            insert_at = products_section.start() if products_section else -1
+
+        if insert_at >= 0:
+            page = page[:insert_at] + "\n" + nav_block + page[insert_at:]
+
+    section = context_section(kind, item, products, language, entity_indexes)
+    context_block = f"{marker}\n{section}\n"
+    main_end = re.search(r"</main\s*>", page, flags=re.I)
+    if main_end:
+        page = page[:main_end.start()] + "\n" + context_block + "\n" + page[main_end.start():]
+    else:
+        footer_match = re.search(r"<footer\b", page, flags=re.I)
+        if footer_match:
+            page = page[:footer_match.start()] + context_block + "\n" + page[footer_match.start():]
+        else:
+            page = page.replace("</body>", context_block + "</body>", 1)
+    return page
+
+
 def enrich_entity_pages(kind, data, catalogue, entity_indexes):
     for item in data:
         if item.get("active") is False:
@@ -866,7 +1296,16 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
             subs = top(arr_products(products, "subcategory_name"), 8)
             cats = top(arr_products(products, "category_name"), 8)
             item.setdefault("seo", {})
-            item["description"] = f'Souviks lists {len(products)} active spare parts for {name}, a {manufacturer_map.get(prefix, prefix) or "commercial-vehicle"} application. Current catalogue coverage includes {list_text(cats, 5)} and common replacement areas such as {list_text(subs, 5)}; listed brands include {list_text(top(arr_products(products, "brand_name"), 5), 5)}.'
+            generated_description = (
+                f'Souviks lists {len(products)} active spare parts for {name}, a '
+                f'{manufacturer_map.get(prefix, prefix) or "commercial-vehicle"} application. '
+                f'Current catalogue coverage includes {list_text(cats, 5)} and common replacement areas '
+                f'such as {list_text(subs, 5)}; listed brands include '
+                f'{list_text(top(arr_products(products, "brand_name"), 5), 5)}.'
+            )
+            item["description"] = vehicle_hero_description(
+                item_id, len(products), len(cat_pairs), generated_description
+            )
             item["short_description"] = f'{name}: {len(products)} active parts mapped across {list_text(cats, 4) or "commercial-vehicle systems"}.'
             item["seo"]["description"] = item["description"]
         else:
@@ -888,6 +1327,8 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
             item.setdefault("seo", {})
             item["description"] = f'{clean(item.get("name"))} covers {len(products)} active commercial-vehicle spare parts used across {list_text(sorted(vehicle_names), 5) or "truck, bus and commercial-vehicle applications"}. The category includes subcategories such as {list_text(sorted(set(sub_pairs.values())), 5) or "related replacement parts"} and brands including {list_text(sorted(set(brands)), 5) or "multiple suppliers"}.'
             item["short_description"] = f'{clean(item.get("name"))}: {len(products)} active parts across {list_text(sorted(set(sub_pairs.values())), 4) or "related replacement parts"}.'
+            item["description"] = category_hero_description(item_id, len(products), item["description"])
+            item["short_description"] = category_short_description(item_id, len(products), item["short_description"])
             item["seo"]["description"] = item["description"]
 
         for lang in LANGUAGES:
@@ -905,6 +1346,14 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                     page,
                     vehicle_page_title(item.get("model") or item.get("name"), lang),
                 )
+            elif kind == "category":
+                approved_category_title = category_page_title(item, lang)
+                if approved_category_title:
+                    page = update_page_title(page, approved_category_title)
+                approved_category_h1 = category_page_h1(item, lang)
+                if approved_category_h1:
+                    page = update_category_h1(page, approved_category_h1)
+            page = update_collection_page_name_from_title(page)
             page = update_meta(page, entity_meta_description(kind, item, products, lang))
             gallery_html = entity_product_galleries(kind, item, products, lang)
             page = replace_static_product_grid(page, gallery_html)
@@ -945,7 +1394,8 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                 selector = r'(<div class="vehicle-info">\s*<h1>.*?</h1>\s*<p>)[\s\S]*?(</p>)'
             else:
                 selector = r'(<div class="category-info">\s*<h1>.*?</h1>\s*<p>)[\s\S]*?(</p>)'
-            page = re.sub(selector, lambda m: m.group(1) + esc(item.get("description")) + m.group(2), page, count=1, flags=re.I)
+            localized_description = localized_entity_description(kind, item, products, lang)
+            page = re.sub(selector, lambda m: m.group(1) + esc(localized_description) + m.group(2), page, count=1, flags=re.I)
             if kind == "category":
                 page = re.sub(
                     r'(<div>\s*Products:\s*)\d+(\s*</div>)',
@@ -954,35 +1404,9 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                     count=1,
                     flags=re.I,
                 )
-            marker = f'<!-- ENTITY_CONTEXT_{kind.upper()} -->'
+            page = insert_entity_page_content(page, kind, item, products, lang, entity_indexes)
             if kind == "vehicle":
-                section = context_section(kind, item, products, lang, entity_indexes)
-                # Vehicle context belongs after compatible products and before
-                # </main>. Older generated pages may already have the marker
-                # after the footer, so always remove and rebuild this section.
-                context_pattern = re.compile(
-                    r'<section class=["\']entity-context section-spacing["\'][^>]*>[\s\S]*?</section>',
-                    flags=re.I,
-                )
-                page = context_pattern.sub("", page)
-                page = re.sub(re.escape(marker), "", page, flags=re.I)
-
-                # Establish the main landmark before choosing the insertion point.
-                page = ensure_main_landmark(page)
-                context_block = f"{marker}\n{section}\n"
-                main_end = re.search(r"</main\s*>", page, flags=re.I)
-                if main_end:
-                    page = page[:main_end.start()] + "\n" + context_block + "\n" + page[main_end.start():]
-                else:
-                    # Defensive fallback for unusual legacy templates.
-                    footer_match = re.search(r"<footer\b", page, flags=re.I)
-                    if footer_match:
-                        page = page[:footer_match.start()] + context_block + "\n" + page[footer_match.start():]
-                    else:
-                        page = page.replace("</body>", context_block + "</body>", 1)
-
-                # The vehicle summary and context section must use the same
-                # active-product set; do not leave a stale count in the hero card.
+                # Keep the visible summary synchronized with the generated gallery set.
                 page, summary_replacements = re.subn(
                     r'(<div class=["\']vehicle-info["\'][\s\S]*?<div>\s*Products:\s*)\d+(\s*</div>)',
                     lambda m: m.group(1) + str(len(products)) + m.group(2),
@@ -992,24 +1416,7 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                 )
                 if summary_replacements != 1:
                     raise ValueError(f"{path}: vehicle product count could not be synchronized.")
-            else:
-                # Rebuild existing brand/category context as well as new pages;
-                # otherwise previously published plain-text cards would remain stale.
-                context_pattern = re.compile(
-                    r'<section class=["\']entity-context section-spacing["\'][^>]*>[\s\S]*?</section>',
-                    flags=re.I,
-                )
-                page = context_pattern.sub("", page)
-                page = re.sub(re.escape(marker), "", page, flags=re.I)
-                section = context_section(kind, item, products, lang, entity_indexes)
-                anchor_pattern = rf'<!--\s*=+\s*{kind.upper()} PRODUCTS\s*=+\s*-->'
-                anchor_match = re.search(anchor_pattern, page, flags=re.I)
-                if anchor_match:
-                    page = page[:anchor_match.start()] + marker + "\n" + section + "\n" + page[anchor_match.start():]
-                else:
-                    page = page.replace("</body>", marker + "\n" + section + "\n</body>", 1)
             page = deduplicate_entity_product_galleries(page)
-            page = ensure_main_landmark(page)
             path.write_text(page, encoding="utf-8")
 
 def replace_static_grid(page: str, element_id: str, inner_html: str) -> str:

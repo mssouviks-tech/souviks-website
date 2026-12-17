@@ -30,15 +30,60 @@ from product_seo import (
     build_product_schema_description,
     is_weak_product_description,
     schema_availability_url,
+    sync_product_page_identity_markup,
+    sync_product_page_vehicle_summary_markup,
 )
 from product_title import (
     build_product_page_title,
+    seo_product_name_for_title,
     unique_vehicle_title_variants,
 )
 from price_history_markup import replace_pdp_pricing_block
 from internal_redirects import compile_exact_redirect_rewriter
 
 BASE = "https://www.souviks.co.in"
+
+
+def strip_pdp_inquiry_field_names(source: str) -> str:
+    """Prevent PDP enquiry fields from being serialized into native GET URLs.
+
+    The enquiry handler reads these controls by their stable IDs. Removing
+    their HTML name attributes makes a fallback browser form submission unable
+    to put customer-entered values into the address bar or GA4 page location.
+    """
+    import re
+
+    aside_pattern = re.compile(
+        r'(<aside\b[^>]*>)([\s\S]*?)(</aside\s*>)',
+        flags=re.I,
+    )
+
+    def clean_aside(match: re.Match[str]) -> str:
+        opening, body, closing = match.groups()
+        if not re.search(
+            r'\bclass\s*=\s*(?:"[^"]*\bpdp-inquiry\b[^"]*"|\'[^\']*\bpdp-inquiry\b[^\']*\')',
+            opening,
+            flags=re.I,
+        ):
+            return match.group(0)
+
+        def clean_control(control_match: re.Match[str]) -> str:
+            return re.sub(
+                r'\s+name\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)',
+                "",
+                control_match.group(0),
+                flags=re.I,
+            )
+
+        body = re.sub(
+            r'<(?:input|textarea|select)\b[^>]*>',
+            clean_control,
+            body,
+            flags=re.I,
+        )
+        return opening + body + closing
+
+    return aside_pattern.sub(clean_aside, source)
 
 
 def valid_product_image(path: pathlib.Path) -> bool:
@@ -864,6 +909,7 @@ def reconcile_catalogue_projections():
         "SVKS000947": "texspin-tx-6638sc-clutch-release-bearing-ashok-leyland-31ton",
         "SVKS000998": "texspin-tx-6647sc-clutch-release-bearing-ashok-leyland-1616",
         "SVKS000047": "sbam495-10-inch-center-bolt-5-8-leyland-u-truck",
+        "SVKS000142": "50-mm-bell-crank-washer-6mm-thickness",
     }
 
     slug_seen = set()
@@ -2253,7 +2299,10 @@ def reconcile_catalogue_projections():
             seeded["seo"] = dict(template_data.get("seo") or {})
             seeded["seo"]["canonical"] = f"{BASE}/{lang}/products/{slug}"
             seeded["seo"]["title"] = build_product_page_title(
-                brand, part, name, title_vehicle_by_id.get(product_id)
+                brand,
+                part,
+                seo_product_name_for_title(product_id, name),
+                title_vehicle_by_id.get(product_id),
             )
             seeded["seo"]["description"] = build_product_meta_description({**product, "applications": public_applications(product.get("applications"))}, language=lang)
             seeded["seo"]["keywords"] = [value for value in (name, part, "commercial vehicle spare parts", "truck spare parts") if value]
@@ -2486,7 +2535,7 @@ def reconcile_catalogue_projections():
             title = build_product_page_title(
                 brand,
                 part,
-                name,
+                seo_product_name_for_title(text(product.get("id")), name),
                 title_vehicle_by_id.get(text(product.get("id"))),
             )
     
@@ -2508,6 +2557,7 @@ def reconcile_catalogue_projections():
             data["product_name"] = name
             data["name"] = name
             data["applications"] = public_applications(product.get("applications"))
+            data["vehicles"] = arr(product.get("vehicles"))
     
             data["subcategory_id"] = text(product.get("subcategory_id"))
             data["subcategory_name"] = text(product.get("subcategory_name") or product.get("subcategory"))
@@ -2589,10 +2639,28 @@ def reconcile_catalogue_projections():
             data["description"] = content_description
             data["seo"]["description"] = description
             data["seo"]["canonical"] = canonical
+            data["seo"]["keywords"] = [
+                value
+                for value in (
+                    name,
+                    part,
+                    "commercial vehicle spare parts",
+                    "truck spare parts",
+                )
+                if value
+            ]
     
             html = replace_product_page_data(html, data)
             if old_name and old_name != name:
                 html = replace_product_name_markup(html, old_name, name)
+
+            # The embedded record may already contain the corrected name while
+            # the old static shell still has a stale H1/image alt. Always sync
+            # visible identity and fitment from the canonical catalogue record.
+            html = sync_product_page_identity_markup(html, product)
+            html = sync_product_page_vehicle_summary_markup(
+                html, product.get("vehicles"), language=lang
+            )
 
             # Keep server-rendered product prices in sync with the canonical
             # catalogue. The client hydrates these fields later, but prices
@@ -3040,6 +3108,7 @@ def reconcile_catalogue_projections():
                     html, count=1, flags=re.I
                 )
     
+            html = strip_pdp_inquiry_field_names(html)
             if html != original:
                 path.write_text(html, encoding="utf-8")
                 changed.add(str(path))
@@ -4008,9 +4077,12 @@ def sync_product_seo_and_schema():
                         existing_properties = []
                     product_schema["additionalProperty"] = existing_properties + partial_dimension_properties
 
-                mpn = str(product.get("manufacturer_part_number") or "").strip()
+                # Product.mpn identifies the branded part. OEM /
+                # vehicle references stay in identifier and catalogue reference
+                # fields; they must not replace the component manufacturer's code.
+                mpn = str(product.get("part_number") or product.get("partNumber") or "").strip()
                 if not mpn:
-                    mpn = str(product.get("part_number") or "").strip()
+                    mpn = str(product.get("manufacturer_part_number") or "").strip()
                 if mpn:
                     product_schema["mpn"] = mpn
                 if identifiers:
@@ -4179,9 +4251,9 @@ def sync_product_seo_and_schema():
                     # repair path updated other schema fields but left stale or
                     # blank MPNs untouched.
                     mpn = str(
-                        product.get("manufacturer_part_number")
-                        or product.get("part_number")
+                        product.get("part_number")
                         or product.get("partNumber")
+                        or product.get("manufacturer_part_number")
                         or ""
                     ).strip()
                     if mpn:
