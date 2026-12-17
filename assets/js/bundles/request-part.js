@@ -61,7 +61,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let requestPartStarted = false;
-    if (pdpHandoff) requestPartStarted = true;
 
     const applyHandoffField = (id, key, maxLength) => {
         const field = document.getElementById(id);
@@ -82,17 +81,20 @@ document.addEventListener("DOMContentLoaded", () => {
         applyHandoffField("requirement", "requirement", 2000);
     }
 
-    const markRequestPartStarted = event => {
-        const target = event.target;
-        if (!target?.matches?.("input:not(#website), textarea, select")) return;
+    const markRequestPartStarted = () => {
         if (requestPartStarted) return;
         requestPartStarted = true;
         window.souviksAnalytics?.trackEvent?.("request_part_start", {
             form_type: "request_part"
         });
     };
-    form.addEventListener("input", event => markRequestPartStarted(event));
-    form.addEventListener("change", event => markRequestPartStarted(event));
+    const markRequestPartStartedFromField = event => {
+        const target = event.target;
+        if (!target?.matches?.("input:not(#website), textarea, select")) return;
+        markRequestPartStarted();
+    };
+    form.addEventListener("input", markRequestPartStartedFromField);
+    form.addEventListener("change", markRequestPartStartedFromField);
 
     const submitButton = form.querySelector('button[type="submit"]');
     const honeypot = document.getElementById("website");
@@ -131,6 +133,10 @@ document.addEventListener("DOMContentLoaded", () => {
             requirement: document.getElementById("requirement")?.value.trim() || ""
         };
         if (!payload.name || !payload.phone || !payload.requirement) return;
+
+        // A prefilled PDP handoff may be submitted without editing a field.
+        // Count that first valid submit as the start of the form journey.
+        markRequestPartStarted();
 
         submitting = true;
         setSubmitting(submitButton, true);
