@@ -280,7 +280,7 @@ class CategoryPageTitleTests(unittest.TestCase):
         )
         by_id = {item.get("id"): item for item in categories}
         approved = {
-            "filters": "Commercial Vehicle Filters in India | Souviks",
+            "filters": "Truck Filters for Commercial Vehicles in India | Souviks",
             "brakes": "Truck & Bus Brake Components | Souviks",
             "bearings": "Commercial Vehicle Bearings | Souviks",
             "clutch-parts": "Truck Clutch Parts & Components | Souviks",
@@ -295,6 +295,17 @@ class CategoryPageTitleTests(unittest.TestCase):
                 self.assertEqual(category_page_title(item, "bn"), "")
                 self.assertEqual(category_page_h1(item, "en"), "")
                 self.assertFalse(item.get("seo", {}).get("apply_h1_to_page", False))
+
+    def test_filters_title_matches_truck_filter_search_intent(self) -> None:
+        categories = json.loads(
+            (ROOT / "assets" / "data" / "categories.json").read_text(encoding="utf-8")
+        )
+        filters = next(item for item in categories if item.get("id") == "filters")
+        title = category_page_title(filters, "en")
+
+        self.assertTrue(title.startswith("Truck Filters"))
+        self.assertIn("Commercial Vehicles in India", title)
+        self.assertLessEqual(len(title), 70)
 
     def test_uses_only_explicitly_approved_english_category_titles(self) -> None:
         approved = {
