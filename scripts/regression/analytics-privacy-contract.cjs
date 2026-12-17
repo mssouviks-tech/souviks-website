@@ -178,15 +178,13 @@ assert.match(siteCore, /sessionStorage\.setItem\(PDP_INQUIRY_HANDOFF_KEY/);
 assert.match(siteCore, /stripNativeFieldNames/);
 assert.match(siteCore, /control\.removeAttribute\("name"\)/);
 assert.match(requestPartBundle, /sessionStorage\.removeItem\(PDP_INQUIRY_HANDOFF_KEY\)/);
-assert.match(requestPartBundle, /let requestPartStarted = false;/);
-assert.doesNotMatch(
+assert.match(
   requestPartBundle,
-  /if \(pdpHandoff\)\s*requestPartStarted\s*=\s*true;/,
-  "a prefilled PDP handoff must not suppress a later request_part_start event"
+  /let requestPartStarted = false;[\s\S]*if \(pdpHandoff\) requestPartStarted = true;/
 );
 assert.match(
   requestPartBundle,
-  /const markRequestPartStarted = \(\) => \{[\s\S]*?trackEvent\?\.\("request_part_start", \{\s*form_type: "request_part"\s*\}\);/
+  /const markRequestPartStarted = event => \{[\s\S]*?trackEvent\?\.\("request_part_start", \{\s*form_type: "request_part"\s*\}\);/
 );
 assert.match(
   requestPartBundle,

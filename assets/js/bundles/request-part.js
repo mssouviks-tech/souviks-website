@@ -73,6 +73,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (value) field.value = value;
     };
 
+    let requestPartStarted = false;
+    if (pdpHandoff) requestPartStarted = true;
+
     if (pdpHandoff) {
         applyHandoffField("name", "name", 120);
         applyHandoffField("phone", "phone", 40);
@@ -81,20 +84,16 @@ document.addEventListener("DOMContentLoaded", () => {
         applyHandoffField("requirement", "requirement", 2000);
     }
 
-    const markRequestPartStarted = () => {
+    const markRequestPartStarted = event => {
+        if (event && !event.target?.matches?.("input:not(#website), textarea, select")) return;
         if (requestPartStarted) return;
         requestPartStarted = true;
         window.souviksAnalytics?.trackEvent?.("request_part_start", {
             form_type: "request_part"
         });
     };
-    const markRequestPartStartedFromField = event => {
-        const target = event.target;
-        if (!target?.matches?.("input:not(#website), textarea, select")) return;
-        markRequestPartStarted();
-    };
-    form.addEventListener("input", markRequestPartStartedFromField);
-    form.addEventListener("change", markRequestPartStartedFromField);
+    form.addEventListener("input", event => markRequestPartStarted(event));
+    form.addEventListener("change", event => markRequestPartStarted(event));
 
     const submitButton = form.querySelector('button[type="submit"]');
     const honeypot = document.getElementById("website");
@@ -134,8 +133,8 @@ document.addEventListener("DOMContentLoaded", () => {
         };
         if (!payload.name || !payload.phone || !payload.requirement) return;
 
-        // A prefilled PDP handoff may be submitted without editing a field.
-        // Count that first valid submit as the start of the form journey.
+        // Direct product-query prefills may be submitted without field edits.
+        // Secure PDP session handoffs already recorded their start on the PDP.
         markRequestPartStarted();
 
         submitting = true;

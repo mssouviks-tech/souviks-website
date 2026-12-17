@@ -95,18 +95,19 @@ assert.match(
   /if \(leadResult\?\.recorded === true\) \{[\s\S]*?trackLead\("contact"\);/
 );
 
-// Prefilled PDP handoffs must not suppress Request-a-Part start measurement.
-assert.doesNotMatch(
+// Secure PDP handoffs already count a start on the PDP; do not double-count on arrival.
+assert.match(
   requestPart,
-  /if \(pdpHandoff\)\s*requestPartStarted\s*=\s*true/
+  /let requestPartStarted = false;[\s\S]*?if \(pdpHandoff\) requestPartStarted = true;/
 );
 assert.match(
   requestPart,
-  /const markRequestPartStarted = \(\) => \{[\s\S]*?trackEvent\?\.\("request_part_start"/
+  /const markRequestPartStarted = event => \{[\s\S]*?target\?\.matches\?\.\("input:not\(#website\), textarea, select"\)[\s\S]*?trackEvent\?\.\("request_part_start"/
 );
+// Direct query-prefilled Request-a-Part submissions still get a start if no field was edited.
 assert.match(
   requestPart,
-  /if \(!payload\.name \|\| !payload\.phone \|\| !payload\.requirement\) return;\s*\/\/[\s\S]*?markRequestPartStarted\(\);/
+  /if \(!payload\.name \|\| !payload\.phone \|\| !payload\.requirement\) return;[\s\S]*?markRequestPartStarted\(\);/
 );
 
 // Request-a-Part keeps EmailJS delivery confirmation separate from persisted leads.
