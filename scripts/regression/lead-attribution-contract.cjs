@@ -105,4 +105,25 @@ assert.match(
   /if \(leadRecorded\) \{\s*window\.souviksAnalytics\?\.trackLead\?\.\("request_part"\)/s
 );
 
+// Authenticated RFQs are counted only after the atomic RPC has returned a valid RFQ.
+const atomicRfqIndex = standaloneSubmit.indexOf('const { data: rfq, error: rfqError } = await supabaseClient.rpc(');
+const authenticatedRfqLeadIndex = standaloneSubmit.indexOf('window.souviksAnalytics?.trackLead("rfq");');
+const authenticatedRfqEmailIndex = standaloneSubmit.indexOf('await emailjs.send(', atomicRfqIndex);
+assert.ok(
+  atomicRfqIndex >= 0 &&
+  authenticatedRfqLeadIndex > atomicRfqIndex &&
+  authenticatedRfqEmailIndex > authenticatedRfqLeadIndex,
+  "authenticated RFQ lead event must follow the persisted RFQ and precede EmailJS notification"
+);
+
+// Guest RFQs emit a lead event only when first-party storage confirms it.
+assert.match(
+  standaloneSubmit,
+  /const guestLeadResult = await window\.SouviksAttribution\?\.recordLead\?\.\(\s*reference,\s*"rfq_guest",\s*payload\s*\);/s
+);
+assert.match(
+  standaloneSubmit,
+  /if \(guestLeadResult\?\.recorded === true\) \{[\s\S]*?trackLead\("rfq_guest"\);/
+);
+
 console.log("[Lead attribution contract] PASS — persistent UTM/click/referrer capture, safe attribution RPC recording, and authenticated RFQ attribution.");
