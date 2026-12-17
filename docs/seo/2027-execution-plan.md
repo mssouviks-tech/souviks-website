@@ -472,3 +472,14 @@ These are supplementary evidence checks; they do not change the dated 14 Decembe
 - [ ] Complete a browser visual QA of the mobile first screen and investigate Tata Genuine Parts CLS 0.142. GitHub Actions tests remain unexecuted.
 
 Full results and source limitations are recorded in [Live SEO Measurement Pulse — 16 December 2026](live-measurement-pulse-2026-12-16.md). These refreshes do not change the earlier programme percentage baseline or close the P0 access/attribution gaps.
+
+
+## Live GA4 measurement refresh — 17 December 2026
+
+- [x] Re-ran the production GA4 event report using property `556058033` / stream `15850488562` / Measurement ID `G-FDLYP5QB8V`, exact hostname `www.souviks.co.in`, and a fixed 17 November–16 December 2026 window. The uncached event query is recorded in `docs/seo/ga4-live-measurement-baseline-2026-12-14.md`.
+- [x] Recorded 5,277 page views, 4,356 sessions, 1,036 product views, 339 internal searches, 33 cart additions, 17 checkout starts, 13 WhatsApp clicks, 11 Request-a-Part CTA clicks and 8 generic form-submit events.
+- [x] Ran separate uncached checks for `request_part_start`, `request_part_submit`, `generate_lead` and `purchase`; no event rows were returned. The ecommerce query also returned no transaction/purchase/revenue rows.
+- [ ] Keep DebugView/Realtime, EmailJS-success validation and first-party lead/order reconciliation open. Generic `form_submit`, `request_part_click`, `whatsapp_click`, `add_to_cart` and `begin_checkout` are not submitted leads or paid orders.
+- [ ] The request-start/submit instrumentation is staged in PR #291, not live production code. Validate it after a controlled, approved deployment; do not count its absence from production as a failed live test before release.
+
+This is a measurement refresh, not a conversion result or a programme-completion claim. Use the exact property and hostname filter and keep this 30-day window separate from earlier dated baselines.
