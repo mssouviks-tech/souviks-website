@@ -7,6 +7,8 @@ const ROOT = path.resolve(__dirname, "../..");
 const read = relative => fs.readFileSync(path.join(ROOT, relative), "utf8");
 const attribution = read("assets/js/attribution.js");
 const requestPartBundle = read("assets/js/bundles/request-part.js");
+const pdpInquiryHandler = read("assets/js/product/product-page.js");
+const catalogueBuild = read("scripts/catalogue/build.py");
 const dashboard = read("assets/js/account/analytics-lead-dashboard.js");
 const page = read("en/admin/channel-attribution.html");
 const migration = read("supabase/migrations/20261020170000_contact_intent_touchpoints.sql");
@@ -118,5 +120,41 @@ assert.match(hindiPrivacy, /Request a Part फ़ॉर्म/);
 assert.match(hindiPrivacy, /खोज के शब्द स्वयं.*नहीं भेजे जाते/);
 assert.match(bengaliPrivacy, /Request a Part ফর্ম/);
 assert.match(bengaliPrivacy, /অনুসন্ধানের শব্দগুলি.*পাঠানো হয় না/);
+assert.ok(
+  pdpInquiryHandler.includes('document.querySelector(".pdp-inquiry form")') &&
+  pdpInquiryHandler.includes('form.addEventListener("submit", event =>') &&
+  pdpInquiryHandler.includes("event.preventDefault()"),
+  "PDP enquiry must intercept native submission before browser navigation"
+);
+assert.ok(
+  pdpInquiryHandler.includes('window.sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({') &&
+  pdpInquiryHandler.includes('window.location.assign(`/${language}/request-part`)'),
+  "PDP enquiry must use a same-tab session handoff and a clean Request-a-Part URL"
+);
+assert.ok(
+  pdpInquiryHandler.includes('trackEvent?.("request_part_start", {\n            form_type: "request_part"\n        })'),
+  "PDP enquiry start analytics must carry only the fixed form type"
+);
+assert.doesNotMatch(
+  pdpInquiryHandler,
+  /URLSearchParams|location\\.search|[?&](?:name|phone|vehicle|partnumber|requirement)=/i,
+  "PDP enquiry handoff must not place customer fields in the URL"
+);
+for (const field of ["name", "phone", "vehicle", "partnumber", "requirement"]) {
+  assert.ok(pdpInquiryHandler.includes(field + ":"), "PDP handoff is missing " + field);
+}
+assert.ok(
+  catalogueBuild.includes('method="post"') &&
+  catalogueBuild.includes("strip_pdp_inquiry_field_names"),
+  "Generated PDP enquiry forms must fail closed with POST and omit field names"
+);
+assert.ok(
+  requestPartBundle.includes('applyHandoffField("name", "name", 120)') &&
+  requestPartBundle.includes('applyHandoffField("phone", "phone", 40)') &&
+  requestPartBundle.includes('applyHandoffField("vehicle", "vehicle", 120)') &&
+  requestPartBundle.includes('applyHandoffField("partnumber", "partnumber", 120)') &&
+  requestPartBundle.includes('applyHandoffField("requirement", "requirement", 2000)'),
+  "Request-a-Part must consume all five PDP handoff fields"
+);
 
 console.log("[Contact intent analytics contract] PASS — anonymous visitor ID, email/phone click capture, staff-only reporting, lead linkage, and privacy disclosure.");

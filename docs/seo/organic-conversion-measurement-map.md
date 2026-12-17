@@ -144,15 +144,16 @@ A refreshed read-only GA4 query retrieved on 15 December for 8–14 December 202
 
 ## 10. Product-detail enquiry privacy and handoff
 
-The 14 December live GA4 report showed customer-entered PDP enquiry fields appearing in `pagePath` query strings. The PDP form used native GET submission instead of the existing Request-a-Part workflow. This means form values could be transmitted as page-location parameters.
+The 17 December live GA4 report showed generic `form_submit` events on product-detail URLs, including query keys named `name`, `phone`, `vehicle`, `partNumber` and `requirement`. The values returned in the sampled GA4 rows were blank, so this does not establish that customer values were captured. The PDP form had no explicit method/action and no working submission handler; older generated versions also had named controls. The catalogue builder already strips `name` attributes from the PDP enquiry controls, but the form still needed a fail-closed submission path and a functional handoff.
 
-Draft implementation in PR #291:
-- Intercept the `.pdp-inquiry form` submit event and prevent native GET navigation.
-- Store the user-entered name, telephone, vehicle, part reference and requirement in same-tab `sessionStorage` for a maximum of ten minutes.
-- Navigate to the existing locale-specific `/request-part` page with only public catalogue metadata in the URL.
-- Consume and immediately remove the session handoff on Request-a-Part page load, pre-fill the existing form, and continue through the existing EmailJS and first-party lead recording workflow.
+Implementation now staged in PR #291 (not production-verified):
+- Intercept the `.pdp-inquiry form` submit event after product-page hydration and prevent native GET navigation.
+- Store the user-entered name, telephone, vehicle, part reference and requirement in same-tab `sessionStorage` for a maximum of ten minutes; apply bounded lengths and strip control characters.
+- Navigate to the existing locale-specific `/request-part` page using a clean path with no customer fields in the URL.
+- Consume and immediately remove the session handoff on Request-a-Part page load, pre-fill all five fields, and continue through the existing EmailJS and first-party lead recording workflow.
+- Make the generated PDP enquiry form use POST as a fail-closed fallback and strip input `name` attributes so native submission cannot serialize customer fields into the address bar.
 - Emit only the anonymous `request_part_start` event with a fixed form type; never include form values.
-- Restrict GA4 `page_location` and `page_referrer` to validated campaign/ad identifiers; discard unknown query parameters and UTM values resembling email/telephone data.
+- Retain GA4 `page_location` and `page_referrer` sanitization; discard unknown query parameters and UTM values resembling email/telephone data.
 
 **Validation and release gates:** The implementation is on the PR draft branch only. Run the analytics privacy regression, inspect the generated candidate and test the complete form journey before considering release. No production change has been made. Historical GA4 rows are not retroactively removed by this code change.
 

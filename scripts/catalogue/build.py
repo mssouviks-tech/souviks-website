@@ -75,6 +75,22 @@ def strip_pdp_inquiry_field_names(source: str) -> str:
                 flags=re.I,
             )
 
+        def force_post(form_match: re.Match[str]) -> str:
+            form_opening = form_match.group(0)
+            method_pattern = r"""\bmethod\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)"""
+            if re.search(method_pattern, form_opening, flags=re.I):
+                return re.sub(method_pattern, 'method="post"', form_opening, count=1, flags=re.I)
+            return re.sub(
+                r"\s*/?>$",
+                lambda match: ' method="post"' + match.group(0),
+                form_opening,
+                count=1,
+            )
+
+        # Fail closed if the JavaScript handoff is unavailable: the PDP form
+        # must never serialize customer-entered fields into a native GET URL.
+        body = re.sub(r"<form\b[^>]*>", force_post, body, count=1, flags=re.I)
+
         body = re.sub(
             r'<(?:input|textarea|select)\b[^>]*>',
             clean_control,
