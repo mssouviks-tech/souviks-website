@@ -682,13 +682,13 @@ CATEGORY_HERO_COPY = {
     "suspension-steering": {
         "description": (
             "Souviks lists {count} active truck suspension and steering parts, including leaf "
-            "springs, spring pins, tie-rod ends, drag links, king-pin kits, U-bolts and cross-joint "
-            "components such as cross holders and half-yokes. Confirm the exact vehicle, axle "
+            "springs, spring pins, tie-rod ends, drag links, king-pin kits, U-bolts, cross-joint "
+            "components, slip yokes and drive-flange teeth. Confirm the exact vehicle, axle "
             "position, dimensions and part reference before ordering."
         ),
         "short_description": (
             "Truck suspension and steering: {count} active parts across leaf springs, spring pins, "
-            "tie-rod ends, drag links and cross-joint components."
+            "tie-rod ends, drag links, slip yokes and drive-flange teeth."
         ),
     },
 }
@@ -1033,7 +1033,7 @@ def entity_meta_description(kind, item, products, language):
         if clean(item.get("id")) == "suspension-steering":
             return (
                 f"Souviks supplies {count} truck suspension and steering parts, including "
-                "leaf springs, spring pins, tie-rod ends and drag links. Confirm fitment."
+                "drag links, tie-rod ends, slip yokes and drive-flange teeth. Check fitment."
             )
 
     if lang == "en":

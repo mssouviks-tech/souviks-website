@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from enrich_entities import (  # noqa: E402
+    category_hero_description,
+    category_short_description,
     context_section,
     entity_meta_description,
     localized_entity_description,
@@ -130,6 +132,25 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
             meta = entity_meta_description("vehicle", vehicle, self.products, language)
             self.assertIn(expected, meta)
             self.assertLessEqual(len(meta), 158)
+
+    def test_suspension_steering_copy_covers_catalogued_yoke_and_teeth_parts(self) -> None:
+        item = {"id": "suspension-steering", "name": "Suspension & Steering"}
+        products = [
+            {"id": "SVKS001101", "name": "Yoke & Teeth", "subcategory_name": "Slip Yoke"},
+            {"id": "SVKS000772", "name": "Rear Teeth", "subcategory_name": "Drive Flange"},
+        ]
+
+        meta = entity_meta_description("category", item, products, "en")
+        hero = category_hero_description("suspension-steering", 571, "")
+        short = category_short_description("suspension-steering", 571, "")
+
+        self.assertIn("slip yokes", meta.casefold())
+        self.assertIn("drive-flange teeth", meta.casefold())
+        self.assertLessEqual(len(meta), 158)
+        self.assertIn("slip yokes", hero.casefold())
+        self.assertIn("drive-flange teeth", hero.casefold())
+        self.assertIn("slip yokes", short.casefold())
+        self.assertIn("drive-flange teeth", short.casefold())
 
     def test_english_copy_remains_unchanged(self) -> None:
         item = {"id": "filters", "name": "Filters", "description": "Approved English copy."}
