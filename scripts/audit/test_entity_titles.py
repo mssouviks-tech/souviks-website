@@ -284,7 +284,7 @@ class CategoryPageTitleTests(unittest.TestCase):
             "brakes": "Truck & Bus Brake Components | Souviks",
             "bearings": "Commercial Vehicle Bearings | Souviks",
             "clutch-parts": "Truck Clutch Parts & Components | Souviks",
-            "suspension-steering": "Truck Suspension & Steering Parts Supplier in India | Souviks",
+            "suspension-steering": "Truck Suspension & Steering Parts | Souviks",
         }
         self.assertEqual(set(approved), {key for key in by_id if key in approved})
         for category_id, title in approved.items():
@@ -302,7 +302,7 @@ class CategoryPageTitleTests(unittest.TestCase):
             "brakes": "Truck & Bus Brake Components | Souviks",
             "bearings": "Commercial Vehicle Bearings | Souviks",
             "clutch-parts": "Truck Clutch Parts & Components | Souviks",
-            "suspension-steering": "Truck Suspension & Steering Parts Supplier in India | Souviks",
+            "suspension-steering": "Truck Suspension & Steering Parts | Souviks",
         }
         for category_id, title in approved.items():
             with self.subTest(category=category_id):
