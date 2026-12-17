@@ -35,7 +35,8 @@ concurrency:
 
 jobs:
   regression:
-    if: ${{ github.event_name != 'pull_request' }}
+    # Run the static regression matrix on draft PRs as well; the separate
+    # catalogue release gate remains responsible for merge/deployment readiness.
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
