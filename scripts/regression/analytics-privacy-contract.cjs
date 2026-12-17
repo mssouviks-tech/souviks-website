@@ -178,7 +178,20 @@ assert.match(siteCore, /sessionStorage\.setItem\(PDP_INQUIRY_HANDOFF_KEY/);
 assert.match(siteCore, /stripNativeFieldNames/);
 assert.match(siteCore, /control\.removeAttribute\("name"\)/);
 assert.match(requestPartBundle, /sessionStorage\.removeItem\(PDP_INQUIRY_HANDOFF_KEY\)/);
-assert.match(requestPartBundle, /let requestPartStarted = false;[\s\S]*if \(pdpHandoff\) requestPartStarted = true;/);
+assert.match(requestPartBundle, /let requestPartStarted = false;/);
+assert.doesNotMatch(
+  requestPartBundle,
+  /if \(pdpHandoff\)\s*requestPartStarted\s*=\s*true;/,
+  "a prefilled PDP handoff must not suppress a later request_part_start event"
+);
+assert.match(
+  requestPartBundle,
+  /const markRequestPartStarted = \(\) => \{[\s\S]*?trackEvent\?\.\("request_part_start", \{\s*form_type: "request_part"\s*\}\);/
+);
+assert.match(
+  requestPartBundle,
+  /if \(!payload\.name \|\| !payload\.phone \|\| !payload\.requirement\) return;[\s\S]*?markRequestPartStarted\(\);/
+);
 const pdpFormStart = pdpModule.indexOf('<form id="pdpInquiryForm"');
 const pdpFormEnd = pdpModule.indexOf("</form>", pdpFormStart);
 assert.ok(pdpFormStart >= 0 && pdpFormEnd > pdpFormStart, "dynamic PDP form must exist");
@@ -191,4 +204,4 @@ const transmitted = JSON.stringify({ calls, events: dispatched.map(event => ({ t
 assert.doesNotMatch(transmitted, /customer@example\.com|0000000000|Test Customer|Test Truck|Test request|%40|\?q=|brand_id=/i,
   "customer search text must not appear in any GA4 payload or analytics event detail");
 
-console.log("[Analytics privacy contract] PASS — GA4 URLs use a safe campaign allowlist and PDP enquiries hand off without exposing form fields.");
+console.log("[Analytics privacy contract] PASS — GA4 URLs use a safe campaign allowlist and PDP enquiries hand off without exposing form fields; prefilled Request-a-Part starts remain measurable.");
