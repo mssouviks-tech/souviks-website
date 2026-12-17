@@ -36,10 +36,14 @@ def main() -> int:
         "if (!fields.name || !fields.phone || !fields.requirement)"
     )
     storage = product_page.find("window.sessionStorage.setItem(HANDOFF_KEY")
-    redirect = product_page.find("window.location.assign(destination)")
+    redirect = product_page.find('window.location.assign(`/${language}/request-part`)')
+    product_context = product_page.find("const productContext = {")
     require(
-        validation >= 0 and storage > validation and redirect > storage,
-        "required-field validation must precede storage and navigation",
+        validation >= 0
+        and product_context > validation
+        and storage > product_context
+        and redirect > storage,
+        "required-field validation and product-context capture must precede the session write and navigation",
     )
 
     require(

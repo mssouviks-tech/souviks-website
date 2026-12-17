@@ -89,6 +89,41 @@ function bindProductDetailInquiryForm() {
             return;
         }
 
+        // Product identity travels in the short-lived session handoff; the URL stays clean.
+        const productHero = form.closest(".pdp-hero");
+        const productAction = productHero?.querySelector(
+            ".pdp-actions [data-id], .pdp-actions a[href*='/request-part']"
+        );
+        let actionUrl = null;
+        try {
+            const href = productAction?.getAttribute("href") || "";
+            if (href) actionUrl = new URL(href, window.location.origin);
+        } catch {
+            // A malformed optional CTA URL must not block the enquiry handoff.
+        }
+
+        const cleanContextValue = (value, maxLength) =>
+            String(value ?? "")
+                .replace(/[\u0000-\u001f\u007f]/g, " ")
+                .trim()
+                .slice(0, maxLength);
+        const productContext = {
+            id: cleanContextValue(
+                productAction?.dataset?.id || actionUrl?.searchParams.get("product_id"), 80
+            ),
+            partNumber: cleanContextValue(
+                productAction?.dataset?.part || actionUrl?.searchParams.get("part_number"), 120
+            ),
+            name: cleanContextValue(
+                productAction?.dataset?.name ||
+                actionUrl?.searchParams.get("product_name") ||
+                productHero?.querySelector(".pdp-title")?.textContent, 180
+            ),
+            brand: cleanContextValue(
+                productAction?.dataset?.brand || actionUrl?.searchParams.get("brand"), 100
+            )
+        };
+
         markStarted();
         try {
             const createdAt = Date.now();
@@ -120,41 +155,6 @@ function bindProductDetailInquiryForm() {
             status.className = "form-status error";
             return;
         }
-
-        // Product identity travels in the short-lived session handoff; the URL stays clean.
-        const productHero = form.closest(".pdp-hero");
-        const productAction = productHero?.querySelector(
-            ".pdp-actions [data-id], .pdp-actions a[href*='/request-part']"
-        );
-        let actionUrl = null;
-        try {
-            const href = productAction?.getAttribute("href") || "";
-            if (href) actionUrl = new URL(href, window.location.origin);
-        } catch {
-            // A malformed optional CTA URL must not block the enquiry handoff.
-        }
-
-        const cleanContextValue = (value, maxLength) =>
-            String(value ?? "")
-                .replace(/[\\u0000-\\u001f\\u007f]/g, " ")
-                .trim()
-                .slice(0, maxLength);
-        const productContext = {
-            id: cleanContextValue(
-                productAction?.dataset?.id || actionUrl?.searchParams.get("product_id"), 80
-            ),
-            partNumber: cleanContextValue(
-                productAction?.dataset?.part || actionUrl?.searchParams.get("part_number"), 120
-            ),
-            name: cleanContextValue(
-                productAction?.dataset?.name ||
-                actionUrl?.searchParams.get("product_name") ||
-                productHero?.querySelector(".pdp-title")?.textContent, 180
-            ),
-            brand: cleanContextValue(
-                productAction?.dataset?.brand || actionUrl?.searchParams.get("brand"), 100
-            )
-        };
 
         status.textContent = "";
         window.location.assign(`/${language}/request-part`);
