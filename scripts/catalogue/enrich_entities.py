@@ -748,6 +748,8 @@ def vehicle_page_title(name, language):
     lang = str(language or "en").strip().lower()
     if lang not in {"en", "hi", "bn"}:
         lang = "en"
+    if vehicle.casefold() == "tata signa" and lang == "en":
+        return "Tata Signa Spare Parts Catalogue | Souviks"
 
     descriptors = {
         "en": ("Spare Parts", "Parts"),

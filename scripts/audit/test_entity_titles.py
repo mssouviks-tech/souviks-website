@@ -393,6 +393,11 @@ class VehiclePageTitleTests(unittest.TestCase):
                 self.assertIn("Souviks", title)
                 self.assertLessEqual(len(title), 70)
 
+    def test_tata_signa_title_matches_catalogue_search_intent(self) -> None:
+        title = vehicle_page_title("Tata Signa", "en")
+        self.assertEqual(title, "Tata Signa Spare Parts Catalogue | Souviks")
+        self.assertLessEqual(len(title), 70)
+
     def test_long_model_name_uses_compact_descriptor_without_exceeding_limit(self) -> None:
         model = "Extraordinarily Long Commercial Vehicle Model With Multiple Qualifiers"
         for language in ("en", "hi", "bn"):
