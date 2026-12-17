@@ -424,3 +424,59 @@ Measurement remains unvalidated until:
 - a sandbox order reaches a Cashfree payment session and server-confirmed paid state;
 - the separate freight payment and final invoice are tested;
 - DebugView confirms the expected lead and purchase events at the correct completion points.
+
+
+## 17 December 2026 — fresh 30-day production event pulse
+
+**Source:** Authenticated Google Analytics 4 connector through Supermetrics; read-only queries, retrieved 17 December 2026.
+**Property:** `556058033` / stream `15850488562` / Measurement ID `G-FDLYP5QB8V`.
+**Hostname filter:** `hostName == www.souviks.co.in`.
+**Reporting window:** 17 November–16 December 2026 inclusive (30 days; Asia/Kolkata).
+**Query status:** The event-name query and the four explicit lead/purchase event checks were uncached at retrieval.
+
+### Production-host events
+
+| Event | Event count |
+|---|---:|
+| `page_view` | 5,277 |
+| `session_start` | 4,356 |
+| `first_visit` | 4,222 |
+| `user_engagement` | 1,448 |
+| `view_item` | 1,036 |
+| `search` | 339 |
+| `scroll` | 248 |
+| `view_item_list` | 193 |
+| `select_item` | 82 |
+| `form_start` | 42 |
+| `add_to_cart` | 33 |
+| `view_search_results` | 31 |
+| `begin_checkout` | 17 |
+| `click` | 14 |
+| `whatsapp_click` | 13 |
+| `request_part_click` | 11 |
+| `form_submit` | 8 |
+| `view_cart` | 4 |
+| `phone_click` | 2 |
+| `email_click` | 1 |
+| `remove_from_cart` | 1 |
+
+### Lead and purchase event checks
+
+Separate uncached queries filtered to the production hostname returned no rows for:
+
+- `request_part_start`
+- `request_part_submit`
+- `generate_lead`
+- `purchase`
+
+A separate ecommerce-metric query returned no rows for `transactions`, `ecommercePurchases` or `totalRevenue`. Treat these as **no observed analytics records in this reporting query**, not proof that the business had no enquiries or orders.
+
+### Interpretation and next validation
+
+1. `form_start` and `form_submit` are generic/enhanced-measurement events; they do not prove that EmailJS accepted a Request-a-Part submission or that a first-party lead record was created.
+2. `request_part_click` and `whatsapp_click` are contact-intent signals only. They are not submitted or qualified leads.
+3. `add_to_cart` and `begin_checkout` show funnel progress, not payment. A purchase remains valid only after the server confirms paid status and emits the deduplicated `purchase` event.
+4. The newer `request_part_start` and post-delivery `request_part_submit` instrumentation is staged in PR #291; it is not part of the current production release. Its absence in production is therefore expected until the approved SEO release is deployed.
+5. Keep DebugView/Realtime validation and reconciliation against first-party leads, paid orders and invoices open. Do not mark the lead/purchase measurement workstream complete from this pulse.
+
+The query excludes local and Cloudflare preview hosts and does not combine the second identically named GA4 property. This 30-day pulse is not directly comparable with the dated 91-day baseline or earlier seven-day snapshots.
