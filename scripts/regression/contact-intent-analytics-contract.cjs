@@ -66,8 +66,13 @@ assert.ok(
   requestPartBundle.includes('window.souviksAnalytics?.trackEvent?.("request_part_start", {\n            form_type: "request_part"\n        })'),
   "Request a Part start must carry only its form type"
 );
-assert.ok(
-  requestPartBundle.includes('window.souviksAnalytics?.trackEvent?.("request_part_submit", {\n                form_type: "request_part"\n            })'),
+const requestPartSubmitEvent = requestPartBundle.match(
+  /trackEvent\?\.\("request_part_submit",\s*\{([\s\S]*?)\}\s*\)/
+);
+assert.ok(requestPartSubmitEvent, "Request a Part success event must exist");
+assert.match(
+  requestPartSubmitEvent[1],
+  /^\s*form_type:\s*"request_part"\s*$/,
   "Request a Part success must carry only its form type"
 );
 assert.ok(
