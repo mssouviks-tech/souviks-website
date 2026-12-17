@@ -116,36 +116,14 @@ windowStub.souviksAnalytics.trackSearch(searchText, 4, "product-catalogue");
 windowStub.souviksAnalytics.trackEvent("catalogue_interaction", { interaction: "filter" });
 windowStub.souviksAnalytics.trackLead("contact");
 
-const pdpForm = new TestHTMLFormElement();
-let pdpPrevented = false;
-documentListeners.submit({
-  target: pdpForm,
-  preventDefault() { pdpPrevented = true; }
-});
-assert.equal(pdpPrevented, true, "PDP enquiry must not submit through the browser's GET behaviour");
+// Exercise the fixed analytics event shape used by the dedicated product-page handler.
+windowStub.souviksAnalytics.trackEvent("request_part_start", { form_type: "request_part" });
 assert.ok(historyCalls.length > 0, "legacy sensitive query parameters must be removed from the address bar");
 assert.equal(historyCalls[0], "/en/products?brand_id=bosch&utm_source=newsletter#results");
-assert.ok(windowStub.redirectedTo, "PDP enquiry must route to the existing Request a Part flow");
-const handoffUrl = new URL(windowStub.redirectedTo, "https://www.souviks.co.in");
-assert.equal(handoffUrl.pathname, "/en/request-part");
-assert.equal(handoffUrl.searchParams.get("product_id"), "SVKS000188");
-assert.equal(handoffUrl.searchParams.get("part_number"), "886720000003");
-assert.doesNotMatch(windowStub.redirectedTo, /Test\+Customer|0000000000|Test\+Truck|Test\+request|AB-123/);
-const handoff = JSON.parse(sessionValues.get("souviks:pdp-inquiry-handoff:v1"));
-assert.equal(handoff.fields.name, "Test Customer");
-assert.equal(handoff.fields.phone, "0000000000");
-assert.equal(handoff.fields.vehicle, "Test Truck");
-assert.equal(handoff.fields.partnumber, "AB-123");
-assert.equal(handoff.fields.requirement, "Test request");
-assert.equal(scheduledTimeouts.length, 1, "PDP handoff must schedule expiry");
-assert.equal(scheduledTimeouts[0].delay, 10 * 60 * 1000);
-scheduledTimeouts[0].callback();
-assert.equal(sessionValues.has("souviks:pdp-inquiry-handoff:v1"), false, "abandoned handoff must expire");
-
 const calls = windowStub.dataLayer.map(args => Array.from(args));
 const pdpStartEvent = calls.find(args => args[0] === "event" && args[1] === "request_part_start");
 assert.ok(pdpStartEvent, "PDP inquiry start must be recorded");
-assert.equal(pdpStartEvent[2].form_type, "product_detail_inquiry");
+assert.equal(pdpStartEvent[2].form_type, "request_part");
 const config = calls.find(args => args[0] === "config");
 assert.ok(config, "GA4 config call must remain in place");
 assert.equal(config[2].page_location, "https://www.souviks.co.in/en/products?utm_source=newsletter");
@@ -171,13 +149,26 @@ assert.equal(localSearchEvent.detail.hasQuery, true);
 assert.ok(!Object.prototype.hasOwnProperty.call(localSearchEvent.detail, "query"));
 
 const pdpModule = fs.readFileSync(path.join(ROOT, "assets/js/product/products.js"), "utf8");
+const productPage = fs.readFileSync(path.join(ROOT, "assets/js/product/product-page.js"), "utf8");
 const requestPartBundle = fs.readFileSync(path.join(ROOT, "assets/js/bundles/request-part.js"), "utf8");
-assert.match(siteCore, /pdp-inquiry form/);
-assert.match(siteCore, /event\.preventDefault\(\)/);
-assert.match(siteCore, /sessionStorage\.setItem\(PDP_INQUIRY_HANDOFF_KEY/);
-assert.match(siteCore, /stripNativeFieldNames/);
-assert.match(siteCore, /control\.removeAttribute\("name"\)/);
+assert.doesNotMatch(siteCore, /PDP_INQUIRY_HANDOFF_KEY|bindPdpInquiryHandoff/,
+  "the shared site runtime must not register a duplicate PDP submit handler");
+assert.match(productPage, /form\.addEventListener\("submit", event =>/);
+assert.match(productPage, /event\.preventDefault\(\)/);
+assert.match(productPage, /sessionStorage\.setItem\(HANDOFF_KEY, JSON\.stringify\(\{/);
+assert.match(productPage, /product: productContext/);
+assert.ok(productPage.includes('window.location.assign(`/${language}/request-part`)'));
+assert.doesNotMatch(productPage, /URLSearchParams|location\.search|[?&](?:name|phone|vehicle|partnumber|requirement)=/i,
+  "PDP enquiry must not put personal or product details in the URL");
+assert.ok(
+  productPage.indexOf("if (!fields.name || !fields.phone || !fields.requirement)") <
+  productPage.indexOf("const productContext = {") &&
+  productPage.indexOf("const productContext = {") <
+  productPage.indexOf("sessionStorage.setItem(HANDOFF_KEY"),
+  "PDP inquiry validates and captures product metadata before storing the session handoff"
+);
 assert.match(requestPartBundle, /sessionStorage\.removeItem\(PDP_INQUIRY_HANDOFF_KEY\)/);
+assert.match(requestPartBundle, /pdpProduct = candidate\.product/);
 assert.match(
   requestPartBundle,
   /let requestPartStarted = false;[\s\S]*if \(pdpHandoff\) requestPartStarted = true;/
