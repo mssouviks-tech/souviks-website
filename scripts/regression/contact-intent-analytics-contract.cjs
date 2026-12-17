@@ -112,6 +112,7 @@ for (const marker of ["payload.name", "payload.phone", "payload.email", "payload
   assert.ok(eventBlocks.every(block => !block.includes(marker)), "analytics event must not include " + marker);
 }
 assert.match(englishPrivacy, /request a part form.*first interact.*successfully submitted/is);
+assert.match(englishPrivacy, /do not include your name, phone, email address, vehicle details, part number or requirement text/i);
 assert.match(englishPrivacy, /search terms themselves are not sent/i);
 assert.match(hindiPrivacy, /Request a Part फ़ॉर्म/);
 assert.match(hindiPrivacy, /Search terms स्वयं.*नहीं भेजे जाते/);
