@@ -142,6 +142,11 @@ class BrandPageTitleTests(unittest.TestCase):
         self.assertEqual(brand_page_title("Tata Genuine Parts", "hi"), "Tata Genuine Parts ट्रक स्पेयर पार्ट्स | Souviks")
         self.assertEqual(brand_page_title("Tata Genuine Parts", "bn"), "Tata Genuine Parts ট্রাক স্পেয়ার পার্টস | Souviks")
 
+    def test_tvs_girling_title_matches_catalogue_search_intent(self) -> None:
+        title = brand_page_title("TVS Girling", "en")
+        self.assertEqual(title, "TVS Girling Parts Catalogue | Souviks")
+        self.assertLessEqual(len(title), 70)
+
     def test_long_brand_name_stays_within_title_contract(self) -> None:
         for language in ("en", "hi", "bn"):
             with self.subTest(language=language):
@@ -174,16 +179,15 @@ class BrandPageTitleTests(unittest.TestCase):
         self.assertIn("सक्रिय", descriptions["hi"])
         self.assertIn("সক্রিয়", descriptions["bn"])
 
-    def test_brand_meta_description_drops_one_category_to_fit_limit(self) -> None:
+    def test_tvs_girling_meta_description_matches_catalogue_queries_and_range(self) -> None:
         category_counts = {
             "Fasteners & Hardware": 69,
             "Air System": 23,
             "Clutch Parts": 19,
-            "Brakes": 9,
+            "Brakes": 10,
             "Lubricants": 4,
             "Suspension & Steering": 2,
             "Cooling System": 2,
-            "Electricals": 1,
         }
         products = [
             {"category_name": category, "subcategory_name": "Replacement Part"}
@@ -196,13 +200,15 @@ class BrandPageTitleTests(unittest.TestCase):
             products,
             "en",
         )
+
         self.assertEqual(len(products), 129)
+        self.assertEqual(
+            snippet,
+            "TVS Girling parts catalogue at Souviks: 129 active products across "
+            "fasteners, air, clutch and brake categories. Check part numbers and fitment.",
+        )
         self.assertGreaterEqual(len(snippet), 70)
         self.assertLessEqual(len(snippet), 158)
-        self.assertIn("129 active products", snippet)
-        self.assertIn("across Fasteners & Hardware, Air System", snippet)
-        self.assertNotIn("Clutch Parts", snippet)
-        self.assertTrue(snippet.endswith("Check part numbers and vehicle fitment."))
 
     def test_meta_update_preserves_apostrophes_and_updates_all_previews(self) -> None:
         page = '''

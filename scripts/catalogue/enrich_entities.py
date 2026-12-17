@@ -717,6 +717,8 @@ def brand_page_title(name, language):
     lang = str(language or "en").strip().lower()
     if brand.casefold() == "tata genuine parts" and lang == "en":
         return "Tata Genuine Parts for Commercial Vehicles | Souviks"
+    if brand.casefold() == "tvs girling" and lang == "en":
+        return "TVS Girling Parts Catalogue | Souviks"
     descriptors = {
         "en": "Commercial Vehicle Parts",
         "hi": "ट्रक स्पेयर पार्ट्स",
@@ -1023,6 +1025,12 @@ def entity_meta_description(kind, item, products, language):
         return (
             f"Tata Signa spare parts catalogue at Souviks: {count} active listings. "
             "Check exact variant, year and engine before requesting a quote."
+        )
+
+    if lang == "en" and kind == "brand" and clean(item.get("id")) == "tvs-girling":
+        return (
+            f"TVS Girling parts catalogue at Souviks: {count} active products across "
+            "fasteners, air, clutch and brake categories. Check part numbers and fitment."
         )
 
     if lang == "en" and kind == "category":
