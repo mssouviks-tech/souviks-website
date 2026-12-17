@@ -50,9 +50,14 @@ for (const [label, source, leadType] of [
   ["request part", requestPart, "request_part"],
   ["guest RFQ", standaloneSubmit, "rfq_guest"],
 ]) {
-  assert.ok(
-    source.includes('recordLead?.(payload.lead_id, "' + leadType + '", payload)') ||
-    source.includes('recordLead?.(reference, "' + leadType + '", payload)'),
+  const leadRecordPatterns = {
+    contact: /recordLead\?\.\(\s*(?:payload\.lead_id|reference)\s*,\s*["']contact["']\s*,\s*payload\s*\)/s,
+    request_part: /recordLead\?\.\(\s*(?:payload\.lead_id|reference)\s*,\s*["']request_part["']\s*,\s*payload\s*\)/s,
+    rfq_guest: /recordLead\?\.\(\s*(?:payload\.lead_id|reference)\s*,\s*["']rfq_guest["']\s*,\s*payload\s*\)/s,
+  };
+  assert.match(
+    source,
+    leadRecordPatterns[leadType],
     label + " must persist a sales lead using its correct type"
   );
 }
