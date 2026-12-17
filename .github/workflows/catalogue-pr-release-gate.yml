@@ -91,6 +91,7 @@ jobs:
               "scripts/audit/test_entity_category_rendered_output.py",
               "scripts/audit/test_entity_group_navigation.py",
               "scripts/audit/test_entity_localized_copy.py",
+              "scripts/audit/test_pdp_inquiry_handoff.py",
               "scripts/audit/test_hreflang_sync.py",
               "scripts/audit/test_local_business_schema.py",
               "scripts/audit/test_priority_product_page_seo_output.py",
@@ -217,6 +218,7 @@ jobs:
           python3 scripts/audit/test_entity_category_rendered_output.py
           python3 scripts/audit/test_entity_group_navigation.py
           python3 scripts/audit/test_entity_localized_copy.py
+          python3 scripts/audit/test_pdp_inquiry_handoff.py
           python3 scripts/audit/test_hreflang_sync.py
           python3 scripts/audit/test_local_business_schema.py
           python3 scripts/audit/test_priority_product_page_seo_output.py
