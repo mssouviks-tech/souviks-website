@@ -682,13 +682,14 @@ CATEGORY_HERO_COPY = {
     "suspension-steering": {
         "description": (
             "Souviks lists {count} active truck suspension and steering parts, including leaf "
-            "springs, spring pins, tie-rod ends, drag links, king-pin kits, U-bolts, cross holders, "
-            "half-yokes, slip yokes and drive-flange teeth. Confirm the exact vehicle, axle "
-            "position, dimensions and part reference before ordering."
+            "springs, spring pins, tie-rod ends, drag links, king-pin kits, U-bolts, cross-joint "
+            "components such as cross holders and half-yokes, slip yokes and drive-flange teeth. "
+            "Confirm the exact vehicle, axle position, dimensions and part reference before ordering."
         ),
         "short_description": (
             "Truck suspension and steering: {count} active parts across leaf springs, spring pins, "
-            "tie-rod ends, drag links, cross holders, half-yokes, slip yokes and drive-flange teeth."
+            "tie-rod ends, drag links, cross-joint components such as cross holders and half-yokes, "
+            "slip yokes and drive-flange teeth."
         ),
     },
 }
