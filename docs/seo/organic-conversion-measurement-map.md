@@ -64,6 +64,7 @@ A real WhatsApp enquiry should be recorded in the sales funnel by staff after th
 - `request_part_click` is a CTA-click signal that a visitor opened the Request a Part journey; it is not a form start or submitted lead.
 - `request_part_start` fires once on the first user interaction with a Request a Part field. After a successful send and form reset, a new request journey can record a new start.
 - `request_part_submit` fires only after EmailJS accepts the Request a Part submission. It is a form-delivery signal, not proof that staff has reviewed or qualified the enquiry.
+- Emit `generate_lead` only when the first-party `record_website_lead_details` RPC returns `recorded: true`; an EmailJS notification by itself is not a persisted first-party lead.
 - `request_part_start` and `request_part_submit` carry `form_type=request_part` plus the standard GA4 page metadata; they do not include names, phones, email addresses, vehicle details, part numbers or requirement text.
 - Use the `request_part_start` → `request_part_submit` relationship to calculate a start-to-submit rate and an abandonment estimate. Define the observation window (for example, within the same session or within 24 hours) before comparing periods. Do not treat a start with no same-session submit as proof that the visitor never contacted Souviks elsewhere.
 - Staff may record phone, WhatsApp, email, walk-in or other offline enquiries. These manual records represent an actual received enquiry only when staff has confirmed it.

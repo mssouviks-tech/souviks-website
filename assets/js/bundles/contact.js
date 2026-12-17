@@ -47,8 +47,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 payload
             );
 
-            await window.SouviksAttribution?.recordLead?.(payload.lead_id, "contact", payload);
-            window.souviksAnalytics?.trackLead("contact");
+            const leadResult = await window.SouviksAttribution?.recordLead?.(
+                payload.lead_id,
+                "contact",
+                payload
+            );
+            if (leadResult?.recorded === true) {
+                window.souviksAnalytics?.trackLead("contact");
+            } else {
+                window.SouviksErrors?.log(
+                    "[Souviks Contact] Email notification succeeded but first-party lead recording was not confirmed.",
+                    leadResult?.reason || "no_record_confirmation",
+                    "warn"
+                );
+            }
             form.reset();
             setStatus(
                 status,

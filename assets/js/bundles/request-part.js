@@ -167,10 +167,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             try {
-                window.souviksAnalytics?.trackEvent?.("request_part_submit", {
-                    form_type: "request_part"
-                });
-                window.souviksAnalytics?.trackLead?.("request_part");
+                // Delivery confirmation and first-party lead storage are separate outcomes.
+                if (emailSent) {
+                    window.souviksAnalytics?.trackEvent?.("request_part_submit", {
+                        form_type: "request_part"
+                    });
+                }
+                if (leadRecorded) {
+                    window.souviksAnalytics?.trackLead?.("request_part");
+                }
             } catch (analyticsError) {
                 logRequestPartIssue("[Souviks Request Part] Submission analytics failed.",
                     analyticsError, "warn");

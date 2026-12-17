@@ -80,4 +80,24 @@ assert.ok(
 );
 assert.doesNotMatch(requestPart, /^\s*emailjs\.init\(/m, "Request-a-Part must not run an unguarded EmailJS initializer during page setup.");
 assert.ok(requestPartPage.includes("@emailjs/browser@4/dist/email.min.js"), "The Request-a-Part regression must validate against the loaded EmailJS Browser SDK major version.");
+// A GA4 lead is counted only when the first-party lead RPC confirms storage.
+assert.match(
+  contact,
+  /const leadResult = await window\.SouviksAttribution\?\.recordLead\?\.\(payload\.lead_id, "contact", payload\);/
+);
+assert.match(
+  contact,
+  /if \(leadResult\?\.recorded === true\) \{[\s\S]*?trackLead\("contact"\);/
+);
+
+// Request-a-Part keeps EmailJS delivery confirmation separate from persisted leads.
+assert.match(
+  requestPart,
+  /if \(emailSent\) \{\s*window\.souviksAnalytics\?\.trackEvent\?\.\("request_part_submit"/s
+);
+assert.match(
+  requestPart,
+  /if \(leadRecorded\) \{\s*window\.souviksAnalytics\?\.trackLead\?\.\("request_part"\)/s
+);
+
 console.log("[Lead attribution contract] PASS — persistent UTM/click/referrer capture, safe attribution RPC recording, and authenticated RFQ attribution.");
