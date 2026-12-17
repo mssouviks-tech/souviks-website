@@ -16,7 +16,7 @@ from enrich_entities import ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT  # noqa: E402
 
 APPROVED = {
     "filters": {
-        "title": "Commercial Vehicle Filters in India | Souviks",
+        "title": "Truck Filters for Commercial Vehicles in India | Souviks",
         "h1": "Filters",
     },
     "brakes": {
