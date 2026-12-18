@@ -143,3 +143,30 @@ The earlier first-screen introduction led with washer/bolt examples, despite the
 `TVS Girling at Souviks: 129 active parts, including 16 clutch master cylinders, 3 brake-pad kits and 14 air repair kits. Check reference and fitment.`
 
 The title `TVS Girling Parts Catalogue | Souviks`, H1, URL, canonical, hreflang and Hindi/Bengali copy remain unchanged. The generated-page regression protects the hero, meta description and the three prioritized navigation targets. This is a draft snippet/discovery improvement, not evidence of CTR lift; compare an equivalent post-release Search Console window after approved deployment.
+
+## 9. Tata Signa vehicle-page pricing and fitment refinement — 18 December 2026
+
+### Fresh finalized Search Console snapshot
+
+- Exact page: `https://www.souviks.co.in/en/vehicles/tata-signa`.
+- Requested window: `last_28_days`; finalized daily data returned for 19 November–16 December 2026.
+- Page-level result: **10 clicks / 678 impressions / 1.47% CTR / average position 12.11**.
+- Identifiable query examples: `tata signa parts` — 14 impressions (position 13.14); `tata signa spare parts price list` — 11 (11.45); `tata signa parts catalogue` — 9 (20.78); `tata signa parts catalogue pdf` — 4 (9.25); `tata signa body parts` — 3 (11.00).
+- The `(unknown)` row accounts for 630 impressions and all 10 clicks (92.9% of impressions). The identifiable query sample is incomplete; keep page-level totals as the performance baseline.
+
+### Active catalogue and visible-pricing audit
+
+The active vehicle mapping contains **96 products across 10 categories**: Suspension & Steering 55, Bearings 11, Electricals 7, Filters 6, Clutch Parts 6, Brakes 4, Engine Components 3, Air System 2, Cooling System 1 and Fasteners & Hardware 1. Current product records have a positive selling price on **94 of 96 listings**; two records have no selling price and need a quote/price confirmation. No ₹1 placeholders were found in this subset.
+
+The vehicle master does not define a single variant, generation, year or fuel type. Therefore the copy continues to ask buyers to confirm exact Signa variant, model year, engine and axle/mounting position. Product-level fitment remains limited to each record's documented application.
+
+### On-page refinement
+
+The title remains `Tata Signa Spare Parts Catalogue | Souviks` and H1 remains `Tata Signa`. The current query evidence does not justify changing the title, adding a body-parts claim, or promising a downloadable PDF or a complete fixed price list.
+
+PR #291 now stages an English first-screen introduction that states the real pricing coverage (94 listings display prices; 2 require a quotation), names the largest catalogue groups, and preserves the exact vehicle-variant/engine/axle fitment reminder. The meta description is:
+
+`Tata Signa parts catalogue at Souviks: 96 active listings across 10 categories; 94 show prices. Confirm variant, model year, engine and axle before ordering.`
+
+A new generated-page contract will verify the description, metadata, H1, canonical, and priority navigation against the active catalogue after the generator runs. Hindi/Bengali copy, URL, canonical and hreflang are not intentionally changed. This is a draft SEO refinement; compare CTR only after approved production release over an equivalent reporting window.
+

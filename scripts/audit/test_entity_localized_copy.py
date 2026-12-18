@@ -76,27 +76,63 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         self.assertIn("ক্যাটালগে", section_bn)
         self.assertNotIn("The current Filters catalogue includes", section_bn)
 
-    def test_tata_signa_search_copy_is_specific_and_does_not_promise_a_price_list(self) -> None:
-        hero = vehicle_hero_description("tata-signa", 96, 10, "Generic fallback.")
+    def test_tata_signa_search_copy_reflects_pricing_coverage_and_component_groups(self) -> None:
+        category_counts = (
+            ("suspension-steering", "Suspension & Steering", 55),
+            ("bearings", "Bearings", 11),
+            ("electricals", "Electricals", 7),
+            ("filters", "Filters", 6),
+            ("clutch-parts", "Clutch Parts", 6),
+            ("brakes", "Brakes", 4),
+            ("engine-components", "Engine Components", 3),
+            ("air-system", "Air System", 2),
+            ("cooling-system", "Cooling System", 1),
+            ("fasteners-hardware", "Fasteners & Hardware", 1),
+        )
+        products = []
+        for category_id, category_name, total in category_counts:
+            for _ in range(total):
+                products.append(
+                    {
+                        "category_id": category_id,
+                        "category_name": category_name,
+                        "selling_price": 1250 if len(products) < 94 else None,
+                    }
+                )
+
+        self.assertEqual(len(products), 96)
+        hero = vehicle_hero_description("tata-signa", 96, 10, "Generic fallback.", products)
         self.assertIn("96 active Tata Signa spare parts", hero)
         self.assertIn("10 catalogue categories", hero)
+        self.assertIn("Prices are displayed on 94 listings; 2 currently require a quotation.", hero)
+        self.assertIn(
+            "Suspension & Steering (55), Bearings (11), Electricals (7) and Filters (6)",
+            hero,
+        )
         self.assertIn("recorded application", hero)
         self.assertIn("exact Signa variant, model year, engine and axle", hero)
-        self.assertNotIn("price list", hero.casefold())
+        self.assertNotIn("fixed price list", hero.casefold())
+        self.assertNotIn("downloadable pdf", hero.casefold())
 
         item = {
             "id": "tata-signa",
             "model": "Tata Signa",
-            "categories": [{"id": f"category-{index}"} for index in range(10)],
+            "categories": [
+                {"id": category_id, "name": category_name}
+                for category_id, category_name, _ in category_counts
+            ],
         }
-        meta = entity_meta_description("vehicle", item, self.products, "en")
-        self.assertIn("Tata Signa spare parts catalogue", meta)
-        self.assertIn("requesting a quote", meta)
+        meta = entity_meta_description("vehicle", item, products, "en")
+        self.assertEqual(
+            meta,
+            "Tata Signa parts catalogue at Souviks: 96 active listings across 10 categories; "
+            "94 show prices. Confirm variant, model year, engine and axle before ordering.",
+        )
         self.assertLessEqual(len(meta), 158)
         self.assertNotIn("price list", meta.casefold())
 
         self.assertEqual(
-            vehicle_hero_description("tata-lpt", 2, 1, "Existing LPT description."),
+            vehicle_hero_description("tata-lpt", 2, 1, "Existing LPT description.", products),
             "Existing LPT description.",
         )
 

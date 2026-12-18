@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import html
+import math
 import json
 import re
 from collections import Counter
@@ -740,16 +741,56 @@ def context_section(kind, item, products, lang, entity_indexes):
 </section>
 '''
 
-def vehicle_hero_description(vehicle_id, product_count, category_count, fallback):
+def count_priced_catalogue_products(products):
+    """Count active catalogue records with a positive displayed selling price."""
+    count = 0
+    for product in products or []:
+        raw_price = product.get("selling_price") if isinstance(product, dict) else None
+        try:
+            price = float(raw_price)
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(price) and price > 0:
+            count += 1
+    return count
+
+
+def vehicle_category_group_summary(products, limit=4):
+    """Return the largest named vehicle product groups with their real SKU counts."""
+    counts = Counter(
+        clean(product.get("category_name") or product.get("category"))
+        for product in products or []
+        if isinstance(product, dict)
+        and clean(product.get("category_name") or product.get("category"))
+    )
+    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0].casefold()))
+    return ", ".join(f"{name} ({count})" for name, count in ranked[:limit])
+
+
+def vehicle_hero_description(vehicle_id, product_count, category_count, fallback, products=None):
     """Apply evidence-backed first-screen copy to selected vehicle landing pages."""
     if clean(vehicle_id) != "tata-signa":
         return clean(fallback)
+    rows = [product for product in (products or []) if isinstance(product, dict)]
+    priced_count = count_priced_catalogue_products(rows)
+    quote_count = max(0, int(product_count) - priced_count)
+    category_summary = vehicle_category_group_summary(rows)
+    if not category_summary:
+        category_summary = "the recorded vehicle-component groups"
+    if not rows:
+        return (
+            f"Souviks lists {int(product_count)} active Tata Signa spare parts across "
+            f"{int(category_count)} catalogue categories. Browse products by component system "
+            "and check each listing's reference and recorded application. For fitment, share "
+            "the exact Signa variant, model year, engine and axle or mounting position."
+        )
     return (
         f"Souviks lists {int(product_count)} active Tata Signa spare parts across "
-        f"{int(category_count)} catalogue categories. Browse products by component system "
-        "and check each listing's reference and recorded application. For fitment and a "
-        "current quotation, share the exact Signa variant, model year, engine and axle "
-        "or mounting position."
+        f"{int(category_count)} catalogue categories. Prices are displayed on {priced_count} "
+        f"listings; {quote_count} currently require a quotation. The largest groups are "
+        f"{category_summary}. Check each listing's part reference and recorded application. "
+        "Before ordering, share the exact Signa variant, model year, engine and axle or "
+        "mounting position so fitment can be confirmed."
     )
 
 
@@ -1110,9 +1151,27 @@ def entity_meta_description(kind, item, products, language):
         )
 
     if lang == "en" and kind == "vehicle" and clean(item.get("id")) == "tata-signa":
+        priced_count = count_priced_catalogue_products(products)
+        category_records = item.get("categories") if isinstance(item.get("categories"), list) else []
+        category_ids = set()
+        for value in category_records:
+            if isinstance(value, dict):
+                identity = clean(value.get("id") or value.get("name"))
+            else:
+                identity = clean(value)
+            if identity:
+                category_ids.add(identity)
+        if not category_ids:
+            category_ids = {
+                clean(product.get("category_id") or product.get("category_name"))
+                for product in products
+                if clean(product.get("category_id") or product.get("category_name"))
+            }
+        category_count = len(category_ids)
         return (
-            f"Tata Signa spare parts catalogue at Souviks: {count} active listings. "
-            "Check exact variant, year and engine before requesting a quote."
+            f"Tata Signa parts catalogue at Souviks: {count} active listings across "
+            f"{category_count} categories; {priced_count} show prices. "
+            "Confirm variant, model year, engine and axle before ordering."
         )
 
     if lang == "en" and kind == "brand" and clean(item.get("id")) == "tvs-girling":
@@ -1511,7 +1570,7 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                 f'{list_text(top(arr_products(products, "brand_name"), 5), 5)}.'
             )
             item["description"] = vehicle_hero_description(
-                item_id, len(products), len(cat_pairs), generated_description
+                item_id, len(products), len(cat_pairs), generated_description, products
             )
             item["short_description"] = f'{name}: {len(products)} active parts mapped across {list_text(cats, 4) or "commercial-vehicle systems"}.'
             item["seo"]["description"] = item["description"]

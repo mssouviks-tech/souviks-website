@@ -308,3 +308,14 @@ The active catalogue contains 129 TVS Girling products, including 16 Clutch Mast
 The existing TVS Girling quick navigation was verified in generated English, Hindi and Bengali HTML. It links to the real gallery anchors, prioritising Brakes (10), Air System (23) and Clutch Parts (19), followed by other current categories. No navigation rebuild or new route is required.
 
 PR #291 now stages a more useful English first-screen introduction and meta description, built from the live catalogue subcategory counts. It replaces the generic washer/bolt examples without changing the title `TVS Girling Parts Catalogue | Souviks`, H1, URL, canonical, hreflang or localized page copy. A generated-output regression protects the hero copy, exact meta description and priority navigation links. No production deployment or CTR improvement is claimed.
+
+## 18 December 2026 — Tata Signa vehicle-page pricing and fitment refinement
+
+A fresh exact-page Search Console report for `/en/vehicles/tata-signa` returned **10 clicks / 678 impressions (1.47% CTR; average position 12.11)** for finalized daily data from 19 November–16 December 2026. Identifiable queries included `tata signa parts` (14 impressions), `tata signa spare parts price list` (11), `tata signa parts catalogue` (9), `tata signa parts catalogue pdf` (4) and `tata signa body parts` (3). The `(unknown)` query row contains 630 impressions (92.9%), so the visible query sample is not exhaustive.
+
+The catalogue currently maps 96 active products to Tata Signa across ten categories. The category counts are Suspension & Steering 55, Bearings 11, Electricals 7, Filters 6, Clutch Parts 6, Brakes 4, Engine Components 3, Air System 2, Cooling System 1 and Fasteners & Hardware 1. Ninety-four records have positive selling prices; two have no selling price and require a quote/confirmation. No ₹1 placeholder records were found in this subset.
+
+The current page title `Tata Signa Spare Parts Catalogue | Souviks` and H1 `Tata Signa` are retained. The English first-screen copy now communicates the actual price visibility and major categories, then asks buyers to confirm exact variant, model year, engine and axle/mounting position. The master record has no single Signa variant, generation, year or fuel type; fitment must remain product-record-specific. Do not claim a full downloadable PDF, fixed price list or body-parts range from these query examples alone.
+
+PR #291 stages the meta description `Tata Signa parts catalogue at Souviks: 96 active listings across 10 categories; 94 show prices. Confirm variant, model year, engine and axle before ordering.` and adds a post-generation test for the rendered vehicle page, SEO metadata, canonical and catalogue-backed navigation. The page remains a Draft change pending CI and deployment approval; no CTR lift is claimed.
+

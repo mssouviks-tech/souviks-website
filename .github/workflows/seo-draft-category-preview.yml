@@ -50,6 +50,7 @@ on:
       - "scripts/catalogue/apply_def_product_accuracy_correction.py"
       - "scripts/catalogue/apply_seo_catalogue_slug_corrections.py"
       - "scripts/audit/test_entity_category_rendered_output.py"
+      - "scripts/audit/test_tata_signa_page_output.py"
       - "scripts/catalogue/sync_hreflang.py"
       - "scripts/js/refresh_versions.py"
       - "assets/js/bundles/vehicle.js"
@@ -168,6 +169,9 @@ jobs:
 
       - name: Verify generated category SEO output
         run: python3 scripts/audit/test_entity_category_rendered_output.py
+
+      - name: Verify generated Tata Signa vehicle SEO output
+        run: python3 scripts/audit/test_tata_signa_page_output.py
 
       - name: Verify generated Tata Genuine DEF product page
         run: python3 scripts/audit/test_def_product_page_output.py
