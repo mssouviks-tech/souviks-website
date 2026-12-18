@@ -559,3 +559,88 @@ jobs:
 
       - name: Check whitespace errors
         run: git diff --check "${{ github.event.pull_request.base.sha }}" HEAD
+
+
+  # Draft-safe diagnostic-only browser run. This does not publish or release the PR.
+  # It exists so layout-shift sources can be collected while the consolidated PR
+  # remains Draft and the full catalogue/Lighthouse release gate is intentionally deferred.
+  draft-layout-shift-diagnostic:
+    if: ${{ github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out PR candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install image build dependencies
+        run: python3 -m pip install --user --break-system-packages Pillow pillow-avif-plugin
+
+      - name: Generate the exact PR catalogue and SEO candidate
+        run: |
+          set -euo pipefail
+          python3 scripts/catalogue/apply_seo_catalogue_slug_corrections.py
+          python3 scripts/catalogue/apply_def_product_accuracy_correction.py
+          python3 scripts/catalogue/enrich_entities.py
+          python3 scripts/catalogue/build.py
+          python3 scripts/catalogue/enrich_entities.py
+          python3 scripts/catalogue/sync_hreflang.py
+          python3 scripts/js/refresh_versions.py
+          python3 scripts/audit/test_entity_category_rendered_output.py
+          python3 scripts/audit/test_tata_genuine_parts_page_output.py
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@latest
+          npx playwright install --with-deps chromium
+
+      - name: Start main and generated PR static servers
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main --depth=1
+          git worktree add --detach /tmp/souviks-main FETCH_HEAD
+          python3 -m http.server 4173 --directory /tmp/souviks-main >/tmp/souviks-main-http.log 2>&1 &
+          echo $! >/tmp/souviks-main-http.pid
+          python3 -m http.server 4174 --directory "$GITHUB_WORKSPACE" >/tmp/souviks-pr-http.log 2>&1 &
+          echo $! >/tmp/souviks-pr-http.pid
+
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/en/brands/tata-genuine-parts.html >/dev/null \
+              && curl -fsS http://127.0.0.1:4174/en/brands/tata-genuine-parts.html >/dev/null; then
+              echo "Main and generated PR brand pages are ready."
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "Static diagnostic servers did not become ready."
+          cat /tmp/souviks-main-http.log /tmp/souviks-pr-http.log
+          exit 1
+
+      - name: Capture Tata Genuine Parts mobile layout-shift sources
+        run: |
+          node scripts/regression/lcp-diagnostic.mjs \
+            "main=http://127.0.0.1:4173/en/brands/tata-genuine-parts.html" \
+            "PR=http://127.0.0.1:4174/en/brands/tata-genuine-parts.html"
+
+      - name: Upload Tata Genuine Parts layout-shift evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tata-genuine-parts-layout-shift-${{ github.run_id }}
+          path: lcp-diagnostic/
+          if-no-files-found: warn
+          retention-days: 14
