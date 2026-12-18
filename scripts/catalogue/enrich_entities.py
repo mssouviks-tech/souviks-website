@@ -434,6 +434,12 @@ ENTITY_GROUP_NAV_LABELS = {
 }
 ENTITY_GROUP_NAV_LIMIT = 8
 
+# Search Console query evidence justifies surfacing these TVS Girling product
+# systems first; other entities retain their catalogue-count ordering.
+ENTITY_GROUP_NAV_PRIORITIES = {
+    ("brand", "tvs-girling"): ("brakes", "air-system", "clutch-parts"),
+}
+
 
 def entity_group_navigation(kind, item, products, language):
     """Link to the strongest real product groups rendered on this entity page."""
@@ -463,9 +469,19 @@ def entity_group_navigation(kind, item, products, language):
             entry["name"] = group_name
         entry["count"] += 1
 
+    priority_order = {
+        group_id: index
+        for index, group_id in enumerate(ENTITY_GROUP_NAV_PRIORITIES.get((kind, item_id), ()))
+    }
     ranked = sorted(
         groups.items(),
-        key=lambda pair: (-pair[1]["count"], pair[1]["name"].casefold(), pair[0]),
+        key=lambda pair: (
+            0 if pair[0] in priority_order else 1,
+            priority_order.get(pair[0], 0),
+            -pair[1]["count"],
+            pair[1]["name"].casefold(),
+            pair[0],
+        ),
     )[:ENTITY_GROUP_NAV_LIMIT]
     if not ranked:
         return ""

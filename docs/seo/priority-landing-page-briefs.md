@@ -251,3 +251,22 @@ The category and brand/vehicle pages are already generator-driven. Any copy or p
 - Added the same warning to the Hindi and Bengali vehicle-summary generator paths and regression coverage for both languages. Synchronized the generated English, Hindi and Bengali static pages in this branch.
 - This is a qualification notice, not a new fitment assertion. It does not state that all related variants fit the same products or that every part is interchangeable.
 - GitHub Actions has not reported a run for the latest PR head. Generated HTML/source agreement is checked by fetch; automated Python, preview and final release tests remain unverified.
+
+## 18 December 2026 — TVS Girling query-led navigation and Kit Pad Assy. review
+
+The 17 December page-filtered query sample included an 84-impression opportunity around “kit pad assy TVS”. The generated TVS Girling page contains three distinct Kit Pad Assy. product records, not one interchangeable listing:
+
+- 29932512 — Mahindra Maxximo Pickup.
+- 29932629 — Tata Ace and Tata Magic.
+- 29933025 — Mahindra Bolero, Tata Sumo, Tata 207 DI and Tata Intra V30.
+
+The three PDPs were checked individually. Their title, description and Product JSON-LD preserve separate manufacturer part references, SKU identities and vehicle applications. No product fitment or part-reference data was changed.
+
+Implemented in the canonical brand record and entity-page generator on the PR branch:
+
+- The TVS Girling first-screen description and meta description now mention the separate Kit Pad Assy. listings and instruct buyers to verify the specific application, caliper and pad profile.
+- The TVS Girling quick navigation now leads with **Brakes, Air System and Clutch Parts**, in that order, followed by remaining groups ranked by catalogue count. Existing group sections and their anchor IDs are unchanged.
+- Other brands, categories and vehicle pages retain the existing count-based navigation order.
+- Added a regression test for TVS Girling’s query-informed order and the unchanged default order for other brands; wired it into the Draft SEO preview workflow.
+
+This is an on-page discovery improvement based on observed query evidence, not proof of CTR lift. The page remains a draft change pending generated-preview and automated validation; review Search Console over an equivalent post-release window before judging impact.

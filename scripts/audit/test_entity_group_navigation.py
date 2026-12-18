@@ -71,6 +71,55 @@ class EntityGroupNavigationTests(unittest.TestCase):
         self.assertIn('href="#vehicle-tata-signa-air-system"', vehicle)
         self.assertIn('href="#vehicle-tata-signa-brakes"', vehicle)
 
+    def test_tvs_girling_navigation_promotes_gsc_supported_groups(self) -> None:
+        products = []
+        for group_id, group_name, count in (
+            ("fasteners-hardware", "Fasteners & Hardware", 7),
+            ("air-system", "Air System", 5),
+            ("clutch-parts", "Clutch Parts", 4),
+            ("brakes", "Brakes", 3),
+            ("cooling-system", "Cooling System", 2),
+            ("lubricants", "Lubricants", 1),
+        ):
+            products.extend(
+                {"category_id": group_id, "category_name": group_name}
+                for _ in range(count)
+            )
+
+        tvs_navigation = entity_group_navigation(
+            "brand", {"id": "tvs-girling"}, products, "en"
+        )
+        tvs_targets = re.findall(r'href="#([^"]+)"', tvs_navigation)
+        self.assertEqual(
+            tvs_targets,
+            [
+                "brand-tvs-girling-brakes",
+                "brand-tvs-girling-air-system",
+                "brand-tvs-girling-clutch-parts",
+                "brand-tvs-girling-fasteners-hardware",
+                "brand-tvs-girling-cooling-system",
+                "brand-tvs-girling-lubricants",
+            ],
+        )
+
+        # The query-informed override is intentionally restricted to TVS
+        # Girling; unrelated brands continue to rank groups by catalogue count.
+        other_brand = entity_group_navigation(
+            "brand", {"id": "wabco"}, products, "en"
+        )
+        other_targets = re.findall(r'href="#([^"]+)"', other_brand)
+        self.assertEqual(
+            other_targets,
+            [
+                "brand-wabco-fasteners-hardware",
+                "brand-wabco-air-system",
+                "brand-wabco-clutch-parts",
+                "brand-wabco-brakes",
+                "brand-wabco-cooling-system",
+                "brand-wabco-lubricants",
+            ],
+        )
+
     def test_quick_navigation_targets_match_actual_generated_gallery_ids(self) -> None:
         product = {
             "id": "SVKS-TEST-001",
