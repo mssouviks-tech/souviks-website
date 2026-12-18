@@ -17,8 +17,8 @@ export function classifyLcpRoute(pathname) {
     return "Homepage";
   }
 
-  if (/\/products\/[^/]+$/i.test(normalized)) return "Product detail";
-  if (/\/products$/i.test(normalized)) return "Product listing";
+  if (/^\/(?:en|bn|hi)\/products\/[^/]+$/i.test(normalized)) return "Product detail";
+  if (/^\/(?:en|bn|hi)\/products$/i.test(normalized)) return "Product listing";
 
   const entityMatch = normalized.match(
     /^\/(?:en|bn|hi)\/(categories|brands|vehicles)\/[^/]+$/i,
