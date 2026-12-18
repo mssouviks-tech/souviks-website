@@ -173,6 +173,9 @@ jobs:
       - name: Verify hreflang transformation contract
         run: python3 scripts/audit/test_hreflang_sync.py
 
+      - name: Verify browser LCP diagnostic route classification
+        run: node scripts/audit/test_lcp_diagnostic_routes.mjs
+
       - name: Verify generated category SEO output
         run: python3 scripts/audit/test_entity_category_rendered_output.py
 
