@@ -143,4 +143,3 @@ The earlier first-screen introduction led with washer/bolt examples, despite the
 `TVS Girling at Souviks: 129 active parts, including 16 clutch master cylinders, 3 brake-pad kits and 14 air repair kits. Check reference and fitment.`
 
 The title `TVS Girling Parts Catalogue | Souviks`, H1, URL, canonical, hreflang and Hindi/Bengali copy remain unchanged. The generated-page regression protects the hero, meta description and the three prioritized navigation targets. This is a draft snippet/discovery improvement, not evidence of CTR lift; compare an equivalent post-release Search Console window after approved deployment.
-

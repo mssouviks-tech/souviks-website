@@ -308,4 +308,3 @@ The active catalogue contains 129 TVS Girling products, including 16 Clutch Mast
 The existing TVS Girling quick navigation was verified in generated English, Hindi and Bengali HTML. It links to the real gallery anchors, prioritising Brakes (10), Air System (23) and Clutch Parts (19), followed by other current categories. No navigation rebuild or new route is required.
 
 PR #291 now stages a more useful English first-screen introduction and meta description, built from the live catalogue subcategory counts. It replaces the generic washer/bolt examples without changing the title `TVS Girling Parts Catalogue | Souviks`, H1, URL, canonical, hreflang or localized page copy. A generated-output regression protects the hero copy, exact meta description and priority navigation links. No production deployment or CTR improvement is claimed.
-
