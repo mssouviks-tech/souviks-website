@@ -133,20 +133,23 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
             self.assertIn(expected, meta)
             self.assertLessEqual(len(meta), 158)
 
-    def test_suspension_steering_copy_covers_catalogued_yoke_and_teeth_parts(self) -> None:
+    def test_suspension_steering_meta_prioritizes_verified_category_groups(self) -> None:
         item = {"id": "suspension-steering", "name": "Suspension & Steering"}
-        products = [
-            {"id": "SVKS001101", "name": "Yoke & Teeth", "subcategory_name": "Slip Yoke"},
-            {"id": "SVKS000772", "name": "Rear Teeth", "subcategory_name": "Drive Flange"},
-        ]
+        category_products = [{}] * 571
 
-        meta = entity_meta_description("category", item, products, "en")
+        meta = entity_meta_description("category", item, category_products, "en")
         hero = category_hero_description("suspension-steering", 571, "")
         short = category_short_description("suspension-steering", 571, "")
 
-        self.assertIn("slip yokes", meta.casefold())
-        self.assertIn("drive-flange teeth", meta.casefold())
+        self.assertEqual(
+            meta,
+            "Souviks supplies 571 truck suspension and steering parts, including "
+            "leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment.",
+        )
         self.assertLessEqual(len(meta), 158)
+        self.assertNotIn("steering yoke", meta.casefold())
+        self.assertNotIn("manufacturer", meta.casefold())
+        # The broader category intro still names the verified lower-volume yoke/teeth groups.
         self.assertIn("slip yokes", hero.casefold())
         self.assertIn("drive-flange teeth", hero.casefold())
         self.assertIn("slip yokes", short.casefold())
