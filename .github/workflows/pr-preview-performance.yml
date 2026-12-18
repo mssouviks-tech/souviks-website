@@ -520,6 +520,11 @@ jobs:
       - name: Validate production LCP route coverage
         run: python scripts/audit/test_production_browser_lcp_gate.py
 
+      - name: Validate browser LCP diagnostic route classification and syntax
+        run: |
+          node --check scripts/regression/lcp-diagnostic.mjs
+          node scripts/audit/test_lcp_diagnostic_routes.mjs
+
       - name: Validate product snippet generation
         run: python scripts/audit/test_product_seo.py
 
