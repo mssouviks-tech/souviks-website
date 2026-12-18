@@ -16,6 +16,7 @@ const cases = {
   "/en/categories/filters": "Category page",
   "/bn/categories/suspension-steering.html": "Category page",
   "/en/brands/tvs-girling": "Brand page",
+  "/en/brands/tata-genuine-parts.html": "Brand page",
   "/hi/brands/tata-genuine-parts.html": "Brand page",
   "/en/vehicles/tata-signa": "Vehicle page",
   "/bn/vehicles/tata-lpt.html": "Vehicle page",
