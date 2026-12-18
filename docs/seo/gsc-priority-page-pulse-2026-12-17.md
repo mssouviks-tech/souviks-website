@@ -193,3 +193,38 @@ The product list includes exact labels such as Tata 2515 LPT, while the vehicle 
 - Do not claim universal LPT-series compatibility, a downloadable PDF or a fixed complete price list. Do not create a new product from the unmatched query reference.
 
 A generated-page regression now checks the rendered Tata LPT hero, SEO metadata, canonical and catalogue-derived quick-navigation targets against the active data. The work remains in Draft PR #291; no production deployment or CTR improvement is claimed.
+
+## 18 December 2026 — Tata LPT output-test selector correction
+
+The first generated-output run failed because the Tata LPT test had been cloned from the Signa test and retained a lower-case `tata signa` application selector. That test selected 96 Signa products while expecting 262 LPT products. It did not indicate a catalogue-fitment mismatch. The test now selects the Tata LPT vehicle master's explicit product-ID set and checks that every ID exists in the active catalogue projection before comparing rendered metadata, hero copy and gallery anchors. No product fitment or vehicle master record was changed to force the test result.
+
+## 18 December 2026 — Tata Ace exact-reference and application refinement
+
+### Fresh Search Console snapshot
+
+- Exact page: `https://www.souviks.co.in/en/vehicles/tata-ace`.
+- Requested window: `last_28_days`; retrieved uncached on 18 December 2026.
+- Page-level result: **6 clicks / 500 impressions / 1.20% CTR / average position 20.30**.
+- Visible query rows include `kf5110` (34 impressions, position 6.12), `tata super ace accessories` (24, position 51.88), `tata ace accessories online` (23, position 43.22), `tata ace spare parts list` (19, position 42.05), `885425092829` (1 click / 9 impressions, position 9.44), `tata ace ht spare parts price list` (1 click / 4 impressions, position 11.25) and `tata ace body parts price list` (1 click / 6 impressions, position 26.50). The `(unknown)` row accounts for 335 impressions (67.0%) and 3 clicks; visible queries are not a complete inventory.
+
+### Reference-to-catalogue reconciliation
+
+- `KF5110` maps to active SKU `SVKS000749`, KFL I.J. Cross Tata Ace Mint, with the recorded application Tata Ace.
+- `885425092829` maps to active SKU `SVKS000180`, Tata Genuine Parts Set of 3 (CP + PR + CRB) 190 Dia, with recorded applications Tata Ace and Tata Magic.
+- `571005116302` maps to SKU `SVKS000147`, a Tata Genuine Parts timing belt recorded for Tata Magic Mantra, not Tata Ace; it is not promoted as an Ace fitment.
+- `278609999828` did not match a current part/reference field. No product is created or relabelled for that search row.
+
+### Active catalogue and applications
+
+The Tata Ace vehicle master maps **74 active listings across 10 categories**: Suspension & Steering 21, Engine Components 15, Filters 12, Brakes 9, Electricals 6, Clutch Parts 3, Rubber Parts 3, Bearings 2, Cooling System 2 and Fasteners & Hardware 1. **All 74 have a positive selling price** in the current catalogue projection; no ₹1 placeholders were found.
+
+The page selection includes recorded applications for Tata Ace and variants/models such as Ace Gold, Ace HT / HT Diesel, Ace XL, Ace Zip, Ace Mega and Super Ace. These application counts overlap because some individual product records name more than one application. Product-level application remains authoritative; the page does not imply universal interchangeability. The small body-parts query sample does not justify a broad body-parts claim: the verified Ace subset has one door-latch listing and two window-regulator listings, not a complete body-parts range.
+
+### On-page refinement
+
+- Retain title `Tata Ace Spare Parts | Souviks`, H1 `Tata Ace`, URL, canonical and hreflang.
+- Update the English first-screen copy to expose the five largest verified product groups, current price visibility, the two reference-backed examples above, and a clear reminder that Ace-family variants are separate recorded applications.
+- Update only the English meta description to state the real listing/price coverage and request the exact variant, year, engine and product application.
+- Do not advertise a complete downloadable price list, all-variant fitment or comprehensive body-parts/accessories range.
+
+A generated-page regression now checks the 74-SKU vehicle-ID selection, the two query-relevant reference records and applications, rendered title/meta/H1/canonical, hero text and catalogue-derived navigation anchors. No production deployment or CTR improvement is claimed.

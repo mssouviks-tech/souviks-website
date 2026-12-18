@@ -784,6 +784,54 @@ def vehicle_hero_description(vehicle_id, product_count, category_count, fallback
             "Before ordering, share the exact LPT series or model, vehicle year, engine and axle "
             "or mounting position so fitment can be confirmed."
         )
+    if vehicle_key == "tata-ace":
+        if not rows:
+            return clean(fallback)
+        priced_count = count_priced_catalogue_products(rows)
+        category_summary = vehicle_category_group_summary(rows, limit=5)
+        if not category_summary:
+            category_summary = "the recorded vehicle-component groups"
+
+        references = {}
+        for product in rows:
+            values = [
+                product.get("part_number"),
+                product.get("manufacturer_part_number"),
+                *(product.get("manufacturer_part_numbers") or []),
+                *(product.get("alternate_part_numbers") or []),
+                *(product.get("oem_numbers") or []),
+                *(product.get("cross_references") or []),
+            ]
+            for value in values:
+                normalized = re.sub(r"[^a-z0-9]", "", clean(value).casefold())
+                if normalized:
+                    references[normalized] = product
+
+        reference_notes = []
+        cross = references.get("kf5110")
+        cross_apps = {clean(value).casefold() for value in (cross.get("vehicles") or [])} if cross else set()
+        if cross and "tata ace" in cross_apps:
+            reference_notes.append("KFL I.J. Cross (KF5110) is recorded for Tata Ace.")
+
+        clutch = references.get("885425092829")
+        clutch_apps = {clean(value).casefold() for value in (clutch.get("vehicles") or [])} if clutch else set()
+        if clutch and {"tata ace", "tata magic"}.issubset(clutch_apps):
+            reference_notes.append(
+                "Tata Genuine Parts clutch set (885425092829) is recorded for Tata Ace and Tata Magic."
+            )
+
+        reference_summary = " ".join(reference_notes)
+        if reference_summary:
+            reference_summary = f" {reference_summary}"
+        return (
+            f"Souviks lists {int(product_count)} active Tata Ace spare parts across "
+            f"{int(category_count)} catalogue categories. Prices are displayed on "
+            f"{priced_count} listings. The largest groups are {category_summary}."
+            f"{reference_summary} The catalogue records Ace-family applications separately, "
+            "including Ace Gold, Ace HT / HT Diesel, Ace XL, Ace Zip, Ace Mega and Super Ace. "
+            "Before ordering, confirm the exact variant, model year and engine, and check each "
+            "product's recorded application rather than assuming interchangeability."
+        )
     if vehicle_key != "tata-signa":
         return clean(fallback)
     priced_count = count_priced_catalogue_products(rows)
@@ -1150,8 +1198,10 @@ def entity_meta_description(kind, item, products, language):
 
     if kind == "vehicle" and clean(item.get("id")) == "tata-ace":
         if lang == "en":
+            priced_count = count_priced_catalogue_products(products)
             return (
-                f"Tata Ace spare parts at Souviks: {count} active listings. "
+                f"Tata Ace spare parts at Souviks: {count} active listings; "
+                f"prices shown on {priced_count}. "
                 "Check exact variant, year, engine and each product's recorded application."
             )
         if lang == "hi":

@@ -52,6 +52,7 @@ on:
       - "scripts/audit/test_entity_category_rendered_output.py"
       - "scripts/audit/test_tata_signa_page_output.py"
       - "scripts/audit/test_tata_lpt_page_output.py"
+      - "scripts/audit/test_tata_ace_page_output.py"
       - "scripts/catalogue/sync_hreflang.py"
       - "scripts/js/refresh_versions.py"
       - "assets/js/bundles/vehicle.js"
@@ -176,6 +177,9 @@ jobs:
 
       - name: Verify generated Tata LPT vehicle SEO output
         run: python3 scripts/audit/test_tata_lpt_page_output.py
+
+      - name: Verify generated Tata Ace vehicle SEO output
+        run: python3 scripts/audit/test_tata_ace_page_output.py
 
       - name: Verify generated Tata Genuine DEF product page
         run: python3 scripts/audit/test_def_product_page_output.py

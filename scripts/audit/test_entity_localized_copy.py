@@ -163,6 +163,60 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         self.assertIn("recorded application", hero)
         self.assertIn("exact LPT series or model, vehicle year, engine and axle", hero)
 
+    def test_tata_ace_hero_uses_verified_references_prices_and_variant_guardrails(self) -> None:
+        category_counts = (
+            ("Suspension & Steering", 21),
+            ("Engine Components", 15),
+            ("Filters", 12),
+            ("Brakes", 9),
+            ("Electricals", 6),
+            ("Clutch Parts", 3),
+            ("Rubber Parts", 3),
+            ("Bearings", 2),
+            ("Cooling System", 2),
+            ("Fasteners & Hardware", 1),
+        )
+        products = []
+        for category_name, total in category_counts:
+            for index in range(total):
+                product = {"category_name": category_name, "selling_price": 1250, "vehicles": ["Tata Ace"]}
+                if category_name == "Suspension & Steering" and index == 0:
+                    product.update({"brand": "KFL", "name": "I.J. Cross Tata Ace Mint", "part_number": "KF5110"})
+                if category_name == "Clutch Parts" and index == 0:
+                    product.update({
+                        "brand": "Tata Genuine Parts",
+                        "name": "Set of 3 (CP + PR + CRB) 190 Dia",
+                        "part_number": "885425092829",
+                        "vehicles": ["Tata Ace", "Tata Magic"],
+                    })
+                products.append(product)
+
+        self.assertEqual(len(products), 74)
+        hero = vehicle_hero_description("tata-ace", 74, 10, "Generic fallback.", products)
+        self.assertIn("74 active Tata Ace spare parts", hero)
+        self.assertIn("Prices are displayed on 74 listings.", hero)
+        self.assertIn(
+            "Suspension & Steering (21), Engine Components (15), Filters (12), "
+            "Brakes (9), Electricals (6)",
+            hero,
+        )
+        self.assertIn("KFL I.J. Cross (KF5110) is recorded for Tata Ace.", hero)
+        self.assertIn(
+            "Tata Genuine Parts clutch set (885425092829) is recorded for Tata Ace and Tata Magic.",
+            hero,
+        )
+        self.assertIn("Ace Gold, Ace HT / HT Diesel, Ace XL, Ace Zip, Ace Mega and Super Ace", hero)
+        self.assertIn("rather than assuming interchangeability", hero)
+
+        item = {"id": "tata-ace", "model": "Tata Ace"}
+        meta = entity_meta_description("vehicle", item, products, "en")
+        self.assertEqual(
+            meta,
+            "Tata Ace spare parts at Souviks: 74 active listings; prices shown on 74. "
+            "Check exact variant, year, engine and each product's recorded application.",
+        )
+        self.assertLessEqual(len(meta), 158)
+
     def test_tata_ace_copy_distinguishes_related_recorded_applications(self) -> None:
         vehicle = {"id": "tata-ace", "model": "Tata Ace"}
         hindi = localized_entity_description("vehicle", vehicle, self.products, "hi")

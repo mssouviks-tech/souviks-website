@@ -81,11 +81,25 @@ def main() -> None:
     if vehicle is None:
         raise SystemExit("Tata LPT record is missing from vehicles.json")
 
-    products = [
-        product
+    vehicle_product_ids = {
+        str(value).strip()
+        for value in (vehicle.get("products") or [])
+        if str(value).strip()
+    }
+    product_by_id = {
+        str(product.get("id") or "").strip(): product
         for product in catalogue
-        if product.get("active") is not False
-        and any(str(value).strip().casefold() == "tata signa" for value in (product.get("vehicles") or []))
+        if str(product.get("id") or "").strip()
+    }
+    missing_ids = vehicle_product_ids - set(product_by_id)
+    if missing_ids:
+        raise SystemExit(
+            f"Vehicle master references missing catalogue IDs: {sorted(missing_ids)[:10]}"
+        )
+    products = [
+        product_by_id[product_id]
+        for product_id in sorted(vehicle_product_ids)
+        if product_by_id[product_id].get("active") is not False
     ]
     if len(products) != 262:
         raise SystemExit(f"Expected 262 active Tata LPT products; found {len(products)}")
