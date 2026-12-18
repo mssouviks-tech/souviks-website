@@ -518,3 +518,14 @@ Candidate before this documentation update: `06b9e89a8e14f49d8b3e199266a1cdfe805
 5. Run the full catalogue release gate, final regression, preview deployment and performance checks on the final candidate only after the remaining review and visual QA work is complete.
 
 The prior **24/57 (42.1%)** phase checklist figure is the dated 14 December baseline. It is not recalculated here because the newer page-specific tasks and their approval/measurement gates have not yet been reconciled into a revised denominator. Do not present that historical ratio as a current weighted measure of programme completion.
+
+## 19 December 2026 — Tata Genuine Parts layout-shift diagnostic coverage
+
+The 16 December mobile preview report recorded a repeat Tata Genuine Parts CLS of 0.142 but did not identify the shifting element. The existing browser diagnostic already captures buffered `layout-shift` entries, source selectors, previous/current rectangles and timed screenshots; its route set had omitted this exact brand page.
+
+- [x] Added the exact English Tata Genuine Parts brand URL to the LCP route-classification regression.
+- [x] Added the Tata Genuine Parts brand page to the main, PR-candidate and deployed-preview browser diagnostic targets in `.github/workflows/pr-preview-performance.yml`. This ensures the next eligible browser diagnostic run can capture the page's layout-shift sources and screenshot checkpoints alongside the existing core routes.
+- [ ] No diagnostic result is available for the new target yet. The workflow run query returned no run for commit `d852e523e2f317f658dac615ccff5209e7999fa0`; do not treat the instrumentation change as a measured fix.
+- [ ] Keep the Tata Genuine Parts mobile CLS issue open until the source element is identified and the correction passes repeat mobile runs.
+
+No production CSS, page layout, logo, product image or catalogue data was changed for this diagnostic-only work.
