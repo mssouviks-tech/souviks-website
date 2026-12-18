@@ -180,20 +180,12 @@ class BrandPageTitleTests(unittest.TestCase):
         self.assertIn("সক্রিয়", descriptions["bn"])
 
     def test_tvs_girling_meta_description_matches_catalogue_queries_and_range(self) -> None:
-        category_counts = {
-            "Fasteners & Hardware": 69,
-            "Air System": 23,
-            "Clutch Parts": 19,
-            "Brakes": 10,
-            "Lubricants": 4,
-            "Suspension & Steering": 2,
-            "Cooling System": 2,
-        }
-        products = [
-            {"category_name": category, "subcategory_name": "Replacement Part"}
-            for category, count in category_counts.items()
-            for _ in range(count)
-        ]
+        products = (
+            [{"subcategory_name": "Clutch Master Cylinder"}] * 16
+            + [{"subcategory_name": "Brake Pad"}] * 3
+            + [{"subcategory_name": "Air Repair Kit"}] * 14
+            + [{}] * 96
+        )
         snippet = entity_meta_description(
             "brand",
             {"id": "tvs-girling", "name": "TVS Girling"},
@@ -204,11 +196,31 @@ class BrandPageTitleTests(unittest.TestCase):
         self.assertEqual(len(products), 129)
         self.assertEqual(
             snippet,
-            "TVS Girling parts catalogue at Souviks: 129 active products across "
-            "fasteners, air, clutch and brake categories. Check part numbers and fitment.",
+            "TVS Girling at Souviks: 129 active parts, including 16 clutch master cylinders, "
+            "3 brake-pad kits and 14 air repair kits. Check reference and fitment.",
         )
         self.assertGreaterEqual(len(snippet), 70)
         self.assertLessEqual(len(snippet), 158)
+
+    def test_tvs_girling_generated_page_uses_the_verified_hero_and_meta_copy(self) -> None:
+        page = (ROOT / "en" / "brands" / "tvs-girling.html").read_text(encoding="utf-8")
+        hero = (
+            "Souviks lists 129 active TVS Girling products, including 16 Clutch Master Cylinder "
+            "listings, 3 Brake Pad kit listings and 14 Air Repair Kit listings."
+        )
+        meta = (
+            "TVS Girling at Souviks: 129 active parts, including 16 clutch master cylinders, "
+            "3 brake-pad kits and 14 air repair kits. Check reference and fitment."
+        )
+        self.assertIn(hero, page)
+        self.assertGreaterEqual(page.count(meta), 3)
+        for target in (
+            "#brand-tvs-girling-brakes",
+            "#brand-tvs-girling-air-system",
+            "#brand-tvs-girling-clutch-parts",
+        ):
+            self.assertIn(f'href="{target}"', page)
+            self.assertIn(f'id="{target[1:]}"', page)
 
     def test_meta_update_preserves_apostrophes_and_updates_all_previews(self) -> None:
         page = '''

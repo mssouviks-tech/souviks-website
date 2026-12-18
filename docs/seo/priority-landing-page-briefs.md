@@ -298,3 +298,14 @@ The catalogue contains 571 active products in this category. Current subcategory
 PR #291 now stages this English meta description through the canonical generator: `Souviks supplies 571 truck suspension and steering parts, including leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment.` A generated-page regression protects the exact snippet. The title, H1, URL, canonical, hreflang and Hindi/Bengali page titles remain unchanged.
 
 The catalogue does not contain a distinct “steering yoke” product line; related records are half-yokes/cross holders under Cross Joint. The query's use of “manufacturer” is not a factual business claim. Do not describe Souviks as a component manufacturer or create unsupported yoke/teeth stock claims.
+
+## 18 December 2026 — TVS Girling first-screen and part-reference refinement
+
+A fresh exact-page Search Console report for `/en/brands/tvs-girling` returned 7 clicks / 705 impressions (0.99% CTR; average position 7.71) for finalized daily data from 19 November–16 December. Identifiable demand included `tvs girling` (33 impressions, position 6.45), `29067792` (10 impressions, position 4.90), and `29933457` (1 click / 10 impressions, position 4.00). The unclassified row held 548 impressions (77.7%).
+
+The active catalogue contains 129 TVS Girling products, including 16 Clutch Master Cylinder listings, 3 Brake Pad listings and 14 Air Repair Kit listings. Reference `29067792` maps to active SKU `SVKS000479`, a TVS Girling Clutch Master Cylinder with catalogue applications Tata 1109, Tata 1210 and Tata 1312. Reference `29933457` is not present in any active catalogue reference field. A third-party retailer lists it as a TVS Girling brake pad ([retailer record](https://mark1india.com/products/29932220-tvsbrakepad)); that is not sufficient evidence of Souviks stock, supplier authorisation or fitment, so no product record is created.
+
+The existing TVS Girling quick navigation was verified in generated English, Hindi and Bengali HTML. It links to the real gallery anchors, prioritising Brakes (10), Air System (23) and Clutch Parts (19), followed by other current categories. No navigation rebuild or new route is required.
+
+PR #291 now stages a more useful English first-screen introduction and meta description, built from the live catalogue subcategory counts. It replaces the generic washer/bolt examples without changing the title `TVS Girling Parts Catalogue | Souviks`, H1, URL, canonical, hreflang or localized page copy. A generated-output regression protects the hero copy, exact meta description and priority navigation links. No production deployment or CTR improvement is claimed.
+

@@ -17,6 +17,7 @@ from enrich_entities import (  # noqa: E402
     entity_meta_description,
     localized_entity_description,
     vehicle_hero_description,
+    tvs_girling_brand_hero_description,
 )
 
 
@@ -132,6 +133,25 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
             meta = entity_meta_description("vehicle", vehicle, self.products, language)
             self.assertIn(expected, meta)
             self.assertLessEqual(len(meta), 158)
+
+    def test_tvs_girling_hero_promotes_verified_high_intent_product_families(self) -> None:
+        products = (
+            [{"subcategory_name": "Clutch Master Cylinder"}] * 16
+            + [{"subcategory_name": "Brake Pad"}] * 3
+            + [{"subcategory_name": "Air Repair Kit"}] * 14
+            + [{}] * 96
+        )
+        hero = tvs_girling_brand_hero_description(products)
+
+        self.assertIn("129 active TVS Girling products", hero)
+        self.assertIn("16 Clutch Master Cylinder listings", hero)
+        self.assertIn("3 Brake Pad kit listings", hero)
+        self.assertIn("14 Air Repair Kit listings", hero)
+        self.assertIn("Brakes, Air System and Clutch Parts", hero)
+        self.assertIn("exact part reference", hero)
+        self.assertIn("caliper and pad profile", hero)
+        self.assertNotIn("10 mm Benjo Washer", hero)
+
 
     def test_suspension_steering_meta_prioritizes_verified_category_groups(self) -> None:
         item = {"id": "suspension-steering", "name": "Suspension & Steering"}

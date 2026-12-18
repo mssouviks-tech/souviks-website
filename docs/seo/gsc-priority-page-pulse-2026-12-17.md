@@ -116,3 +116,31 @@ The current catalogue contains 571 active Suspension & Steering products. The la
 - **Fitment and terminology guardrails:** the catalogue has no separate “steering yoke” product line; related yoke records are half-yokes/cross holders under Cross Joint. Do not create a new category or claim that Souviks manufactures components. No URLs, canonicals, hreflang values or localized titles are changed.
 
 The snippet change and its rendered-output regression are staged in PR #291. It remains a Draft and is not a production deployment.
+
+## 8. TVS Girling brand-page recheck and first-screen refinement — 18 December 2026
+
+### Fresh finalized Search Console snapshot
+
+- Exact page: `https://www.souviks.co.in/en/brands/tvs-girling`.
+- Requested window: `last_28_days`; finalized daily data returned for 19 November–16 December 2026.
+- Page-level result: **7 clicks / 705 impressions / 0.99% CTR / average position 7.71**.
+- Identifiable query examples: `tvs girling` — 33 impressions, position 6.45; `29933457` — 1 click / 10 impressions, position 4.00; `29067792` — 10 impressions, position 4.90; `tvs girling part number search` — 2 impressions, position 13.50; `tvs girling parts catalogue` — 2 impressions, position 17.50.
+- The `(unknown)` query row accounts for 548 impressions (77.7%) and 6 clicks. Visible query samples are incomplete; keep the exact-page totals for performance measurement.
+
+### Active catalogue coverage and reference reconciliation
+
+The current catalogue has 129 active TVS Girling products across Fasteners & Hardware (69), Air System (23), Clutch Parts (19), Brakes (10), Lubricants (4), Suspension & Steering (2) and Cooling System (2). More specific families include 16 Clutch Master Cylinder listings, 3 Brake Pad listings and 14 Air Repair Kit listings.
+
+- Query reference `29067792` maps to active SKU `SVKS000479`, TVS Girling Clutch Master Cylinder, with catalogue applications Tata 1109, Tata 1210 and Tata 1312.
+- Query reference `29933457` earned a click but is **not present in any current catalogue reference field**. A third-party retailer currently lists it as a TVS Girling brake pad; this is a discovery signal only, not evidence of Souviks stock, supplier approval or vehicle fitment. Keep it out of the catalogue until stock/label and application evidence are reconciled. Source: [third-party retail listing](https://mark1india.com/products/29932220-tvsbrakepad).
+
+### Existing navigation QA and copy refinement
+
+The existing English, Hindi and Bengali brand pages already render valid “Browse by” links to actual product-gallery anchors. English priority order remains **Brakes (10), Air System (23), Clutch Parts (19)**, followed by the remaining live categories. Their gallery counts and filter URLs match the generated product groups; no second navigation system or new route is needed.
+
+The earlier first-screen introduction led with washer/bolt examples, despite the current GSC query pattern and larger clutch/air product families. PR #291 now stages a catalogue-derived English first-screen description naming the 16 Clutch Master Cylinder, 3 Brake Pad and 14 Air Repair Kit listings, with an explicit part-reference and application check. The meta description is now:
+
+`TVS Girling at Souviks: 129 active parts, including 16 clutch master cylinders, 3 brake-pad kits and 14 air repair kits. Check reference and fitment.`
+
+The title `TVS Girling Parts Catalogue | Souviks`, H1, URL, canonical, hreflang and Hindi/Bengali copy remain unchanged. The generated-page regression protects the hero, meta description and the three prioritized navigation targets. This is a draft snippet/discovery improvement, not evidence of CTR lift; compare an equivalent post-release Search Console window after approved deployment.
+

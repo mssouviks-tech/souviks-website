@@ -1116,9 +1116,13 @@ def entity_meta_description(kind, item, products, language):
         )
 
     if lang == "en" and kind == "brand" and clean(item.get("id")) == "tvs-girling":
+        subcategory_counts = tvs_girling_subcategory_counts(products)
         return (
-            f"TVS Girling parts catalogue at Souviks: {count} active products across "
-            "fasteners, air, clutch and brake categories. Check part numbers and fitment."
+            f"TVS Girling at Souviks: {count} active parts, including "
+            f"{subcategory_counts.get('clutch master cylinder', 0)} clutch master cylinders, "
+            f"{subcategory_counts.get('brake pad', 0)} brake-pad kits and "
+            f"{subcategory_counts.get('air repair kit', 0)} air repair kits. "
+            "Check reference and fitment."
         )
 
     if lang == "en" and kind == "category":
@@ -1367,6 +1371,41 @@ def insert_entity_page_content(page, kind, item, products, language, entity_inde
     return page
 
 
+def tvs_girling_subcategory_counts(products):
+    """Count the verified TVS Girling product families used in first-screen copy."""
+    return Counter(
+        clean(product.get("subcategory_name") or product.get("subcategory")).casefold()
+        for product in products
+        if clean(product.get("subcategory_name") or product.get("subcategory"))
+    )
+
+
+def tvs_girling_brand_hero_description(products):
+    """Describe TVS Girling's query-relevant product groups using active catalogue counts."""
+    counts = tvs_girling_subcategory_counts(products)
+    families = [
+        (counts.get("clutch master cylinder", 0), "Clutch Master Cylinder listings"),
+        (counts.get("brake pad", 0), "Brake Pad kit listings"),
+        (counts.get("air repair kit", 0), "Air Repair Kit listings"),
+    ]
+    family_text = [
+        f"{count} {label}"
+        for count, label in families
+        if count
+    ]
+    if len(family_text) > 1:
+        family_summary = ", ".join(family_text[:-1]) + " and " + family_text[-1]
+    elif family_text:
+        family_summary = family_text[0]
+    else:
+        family_summary = "the recorded replacement-part groups"
+    return (
+        f"Souviks lists {len(products)} active TVS Girling products, including {family_summary}. "
+        "Browse the Brakes, Air System and Clutch Parts groups. Check the exact part reference "
+        "and recorded vehicle application; for pad kits, verify the caliper and pad profile before ordering."
+    )
+
+
 def enrich_entity_pages(kind, data, catalogue, entity_indexes):
     for item in data:
         if item.get("active") is False:
@@ -1406,21 +1445,28 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                 if len(example_products) >= 3:
                     break
 
-            item["description"] = (
-                f'Souviks currently lists {len(products)} active {clean(item.get("name"))} products across '
-                f'{list_text(cats, 5) or "the commercial-vehicle parts catalogue"}. '
-                f'The listed range is mapped to applications such as '
-                f'{list_text(vehicles, 5) or "commercial vehicle applications"} and common replacement areas including '
-                f'{list_text(subs, 5) or "related commercial-vehicle parts"}. '
-                f'{manufacturer_note} Current catalogue examples include '
-                f'{list_text(example_products, 3) or "multiple commercial-vehicle replacement parts"}. '
-                f'Use the part number, application and vehicle details when checking fitment.'
-            )
-            item["short_description"] = (
-                f'{clean(item.get("name"))} products at Souviks cover '
-                f'{list_text(cats, 4) or "commercial-vehicle parts"} and applications across '
-                f'{list_text(vehicles, 3) or "commercial vehicles"}.'
-            )
+            if item_id == "tvs-girling":
+                item["description"] = tvs_girling_brand_hero_description(products)
+                item["short_description"] = (
+                    "TVS Girling at Souviks includes clutch master cylinders, brake-pad kits "
+                    "and air repair kits. Check each product's recorded vehicle application."
+                )
+            else:
+                item["description"] = (
+                    f'Souviks currently lists {len(products)} active {clean(item.get("name"))} products across '
+                    f'{list_text(cats, 5) or "the commercial-vehicle parts catalogue"}. '
+                    f'The listed range is mapped to applications such as '
+                    f'{list_text(vehicles, 5) or "commercial vehicle applications"} and common replacement areas including '
+                    f'{list_text(subs, 5) or "related commercial-vehicle parts"}. '
+                    f'{manufacturer_note} Current catalogue examples include '
+                    f'{list_text(example_products, 3) or "multiple commercial-vehicle replacement parts"}. '
+                    f'Use the part number, application and vehicle details when checking fitment.'
+                )
+                item["short_description"] = (
+                    f'{clean(item.get("name"))} products at Souviks cover '
+                    f'{list_text(cats, 4) or "commercial-vehicle parts"} and applications across '
+                    f'{list_text(vehicles, 3) or "commercial vehicles"}.'
+                )
             item["seo"]["description"] = item["description"]
         elif kind == "vehicle":
             name = clean(item.get("model") or item.get("name"))
