@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 from enrich_entities import (  # noqa: E402
     ENTITY_GROUP_NAV_LIMIT,
     entity_group_navigation,
+    entity_brand_navigation,
     entity_product_galleries,
     insert_entity_page_content,
 )
@@ -119,6 +120,133 @@ class EntityGroupNavigationTests(unittest.TestCase):
                 "brand-wabco-lubricants",
             ],
         )
+
+    def test_filters_brand_navigation_uses_active_catalogue_brands_and_search_priority(self) -> None:
+        brands = {
+            "fleetguard": {"slug": "fleetguard", "name": "Fleetguard", "active": True},
+            "leyparts": {"slug": "leyparts", "name": "Leyparts", "active": True},
+            "tata-genuine-parts": {
+                "slug": "tata-genuine-parts",
+                "name": "Tata Genuine Parts",
+                "active": True,
+            },
+            "bosch": {"slug": "bosch", "name": "Bosch", "active": True},
+            "mahle": {"slug": "mahle", "name": "Mahle", "active": True},
+            "valueparts": {"slug": "valueparts", "name": "Valueparts", "active": True},
+            "inactive": {"slug": "inactive", "name": "Inactive Brand", "active": False},
+        }
+        products = []
+        for brand_id, brand_name, count in (
+            ("fleetguard", "Fleetguard", 28),
+            ("leyparts", "Leyparts", 39),
+            ("tata-genuine-parts", "Tata Genuine Parts", 19),
+            ("bosch", "Bosch", 12),
+            ("mahle", "Mahle", 8),
+            ("valueparts", "Valueparts", 4),
+            ("inactive", "Inactive Brand", 3),
+            ("unknown", "Unknown Brand", 2),
+        ):
+            products.extend(
+                {"brand_id": brand_id, "brand_name": brand_name}
+                for _ in range(count)
+            )
+
+        indexes = {"brand": {"by_id": brands}}
+        markup = entity_brand_navigation(
+            "category", {"id": "filters"}, products, "en", indexes
+        )
+        targets = re.findall(r'href="([^"]+)"', markup)
+        self.assertEqual(
+            targets,
+            [
+                "/en/brands/fleetguard",
+                "/en/brands/leyparts",
+                "/en/brands/tata-genuine-parts",
+                "/en/brands/bosch",
+                "/en/brands/mahle",
+            ],
+        )
+        self.assertIn('>Fleetguard<span class="entity-quick-nav__count">28</span>', markup)
+        self.assertIn('>Leyparts<span class="entity-quick-nav__count">39</span>', markup)
+        self.assertNotIn("Inactive Brand", markup)
+        self.assertNotIn("Unknown Brand", markup)
+
+        hindi = entity_brand_navigation(
+            "category", {"id": "filters"}, products, "hi", indexes
+        )
+        self.assertIn('aria-label="ब्रांड"', hindi)
+        self.assertIn('href="/hi/brands/fleetguard"', hindi)
+
+        bengali = entity_brand_navigation(
+            "category", {"id": "filters"}, products, "bn", indexes
+        )
+        self.assertIn('aria-label="ব্র্যান্ড"', bengali)
+        self.assertIn('href="/bn/brands/fleetguard"', bengali)
+
+        self.assertEqual(
+            entity_brand_navigation(
+                "category", {"id": "brakes"}, products, "en", indexes
+            ),
+            "",
+        )
+        self.assertEqual(
+            entity_brand_navigation(
+                "brand", {"id": "filters"}, products, "en", indexes
+            ),
+            "",
+        )
+
+    def test_filters_brand_navigation_is_inserted_before_product_galleries(self) -> None:
+        products = [
+            {
+                "id": "SVKS-TEST-001",
+                "slug": "test-filter-product",
+                "product_name": "Test Fuel Filter",
+                "name": "Test Fuel Filter",
+                "brand_id": "fleetguard",
+                "brand_name": "Fleetguard",
+                "category_id": "filters",
+                "category_name": "Filters",
+                "subcategory_id": "fuel-filter",
+                "subcategory_name": "Fuel Filter",
+                "selling_price": None,
+            }
+        ]
+        indexes = {
+            "brand": {
+                "by_id": {"fleetguard": {"slug": "fleetguard", "name": "Fleetguard", "active": True}},
+                "by_label": {},
+            },
+            "vehicle": {"by_id": {}, "by_label": {}},
+            "category": {"by_id": {}, "by_label": {}},
+        }
+        page = """<main id="main-content">
+<div class="category-info"><h1>Filters</h1><p>Intro</p></div>
+<!-- ==========================================================
+CATEGORY PRODUCTS
+========================================================== -->
+<section class="catalogue-products">
+  <div class="container"><div id="product-grid" data-static-rendered="true">
+    <section class="entity-product-gallery" id="category-filters-fuel-filter"><h2>Fuel Filter</h2></section>
+  </div></div>
+</section>
+</main>"""
+        result = insert_entity_page_content(
+            page,
+            "category",
+            {"id": "filters", "name": "Filters"},
+            products,
+            "en",
+            indexes,
+        )
+        brand_nav_at = result.index('aria-label="Brands"')
+        gallery_at = result.index('id="category-filters-fuel-filter"')
+        context_at = result.index('class="entity-context section-spacing"')
+        self.assertLess(brand_nav_at, gallery_at)
+        self.assertLess(gallery_at, context_at)
+        self.assertIn('href="/en/brands/fleetguard"', result)
+        self.assertIn('href="#category-filters-fuel-filter"', result)
+        self.assertEqual(result.count('class="container entity-quick-nav-wrap"'), 1)
 
     def test_quick_navigation_targets_match_actual_generated_gallery_ids(self) -> None:
         product = {

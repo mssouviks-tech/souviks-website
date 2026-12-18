@@ -270,3 +270,21 @@ Implemented in the canonical brand record and entity-page generator on the PR br
 - Added a regression test for TVS Girling’s query-informed order and the unchanged default order for other brands; wired it into the Draft SEO preview workflow.
 
 This is an on-page discovery improvement based on observed query evidence, not proof of CTR lift. The page remains a draft change pending generated-preview and automated validation; review Search Console over an equivalent post-release window before judging impact.
+
+## 18 December 2026 — Filters brand discovery improvement
+
+The latest page-filtered GSC pulse (daily rows 18 November–15 December 2026) records **4 clicks from 921 impressions (0.43% CTR; average position 11.35)** for the Filters category. The identifiable query sample includes `truck filters india aftermarket` (41 impressions). The separate `filter gasket kit` query has impressions but no matching filter-gasket product line in the active catalogue; no such product claim or navigation target is added.
+
+A fresh count from the active catalogue confirms 113 Filters products across eight active brands:
+- Leyparts 39; Fleetguard 28; Tata Genuine Parts 19; Bosch 12; Mahle 8; Valueparts 4; Tata AutoComp 2; Delphi-TVS 1.
+
+Implemented in the canonical entity-page generator and covered by a regression test:
+
+- Added a compact **Brands** quick-navigation row to the Filters page, linking only to active brand records with generated brand routes and product counts.
+- Fleetguard is deliberately first because it maps to the existing high-intent Fleetguard filter targets; the remaining displayed brands follow catalogue coverage (Leyparts, Tata Genuine Parts, Bosch, Mahle).
+- The new links reuse the existing responsive entity-navigation styles. No new route or product data is created.
+- The generated meta description now uses the available snippet space to surface the actual Fleetguard, Leyparts, Tata Genuine Parts, Bosch and Mahle range while preserving the part-reference and engine-fitment prompt.
+- The title, URL, H1 and hreflang are unchanged. The H1 remains approval-gated.
+- No filter-gasket, micron-rating, efficiency, universal-fitment or replacement-interval claims are introduced.
+
+The change is staged pending the generated SEO preview and regression checks. Measure CTR against an equivalent post-release Search Console window; do not treat the draft change itself as a ranking or traffic gain.

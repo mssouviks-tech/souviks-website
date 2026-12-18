@@ -504,6 +504,76 @@ def entity_group_navigation(kind, item, products, language):
     )
 
 
+FILTERS_BRAND_NAV_LIMIT = 5
+FILTERS_BRAND_NAV_PRIORITY = (
+    "fleetguard",
+    "leyparts",
+    "tata-genuine-parts",
+    "bosch",
+    "mahle",
+)
+ENTITY_BRAND_NAV_LABELS = {
+    "en": "Brands",
+    "hi": "ब्रांड",
+    "bn": "ব্র্যান্ড",
+}
+
+
+def entity_brand_navigation(kind, item, products, language, entity_indexes):
+    """Link a priority filter category to active brands actually represented in its catalogue."""
+    if kind != "category" or clean(item.get("id")) != "filters":
+        return ""
+
+    brand_records = entity_indexes.get("brand", {}).get("by_id", {})
+    groups = {}
+    for product in products:
+        brand_id = clean(product.get("brand_id"))
+        brand = brand_records.get(brand_id)
+        if not brand_id or not isinstance(brand, dict) or brand.get("active") is False:
+            continue
+        slug = clean(brand.get("slug"))
+        name = clean(brand.get("name") or product.get("brand_name") or product.get("brand"))
+        if not slug or not name:
+            continue
+        entry = groups.setdefault(
+            brand_id,
+            {"slug": slug, "name": name, "count": 0},
+        )
+        entry["count"] += 1
+
+    priority_order = {
+        brand_id: index
+        for index, brand_id in enumerate(FILTERS_BRAND_NAV_PRIORITY)
+    }
+    ranked = sorted(
+        groups.items(),
+        key=lambda pair: (
+            0 if pair[0] in priority_order else 1,
+            priority_order.get(pair[0], 0),
+            -pair[1]["count"],
+            pair[1]["name"].casefold(),
+            pair[0],
+        ),
+    )[:FILTERS_BRAND_NAV_LIMIT]
+    if not ranked:
+        return ""
+
+    links = []
+    lang = language if language in ENTITY_BRAND_NAV_LABELS else "en"
+    for _, details in ranked:
+        links.append(
+            f'<a class="entity-quick-nav__link" href="/{lang}/brands/{esc(details["slug"])}">'
+            f'{esc(details["name"])}'
+            f'<span class="entity-quick-nav__count">{details["count"]}</span></a>'
+        )
+    label = ENTITY_BRAND_NAV_LABELS[lang]
+    return (
+        f'<nav class="entity-quick-nav entity-quick-nav--brands" aria-label="{esc(label)}">'
+        f'<span class="entity-quick-nav__label">{esc(label)}</span>'
+        f'{"".join(links)}</nav>'
+    )
+
+
 def localized_entity_description(kind, item, products, language):
     """Return factual page-summary copy for the selected language and actual records."""
     lang = str(language or "en").strip().lower()
@@ -1054,8 +1124,8 @@ def entity_meta_description(kind, item, products, language):
     if lang == "en" and kind == "category":
         if clean(item.get("id")) == "filters":
             return (
-                f"Truck and commercial-vehicle filters at Souviks: {count} active parts for "
-                "air, fuel, oil, coolant and hydraulic filtration. Check the part reference and fitment."
+                f"Browse {count} truck filter parts at Souviks, including Fleetguard, Leyparts, "
+                "Tata Genuine Parts, Bosch and Mahle. Check the part reference and engine fitment."
             )
         if clean(item.get("id")) == "suspension-steering":
             return (
@@ -1251,9 +1321,14 @@ def insert_entity_page_content(page, kind, item, products, language, entity_inde
     )
     page = ensure_main_landmark(page)
 
-    quick_nav = entity_group_navigation(kind, item, products, language)
-    if quick_nav:
-        nav_block = f'<div class="container entity-quick-nav-wrap">{quick_nav}</div>\n'
+    quick_navs = [
+        entity_group_navigation(kind, item, products, language),
+        entity_brand_navigation(kind, item, products, language, entity_indexes),
+    ]
+    quick_navs = [markup for markup in quick_navs if markup]
+    if quick_navs:
+        nav_markup = "\n".join(quick_navs)
+        nav_block = f'<div class="container entity-quick-nav-wrap">{nav_markup}</div>\n'
         product_anchor_labels = {
             "category": "CATEGORY PRODUCTS",
             "brand": "BRAND PRODUCTS",
