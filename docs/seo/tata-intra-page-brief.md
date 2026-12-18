@@ -1,8 +1,8 @@
 # Tata Intra Vehicle Page — Evidence Brief
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Working PR:** #291 (Draft; consolidated merge only)  
-**Evidence snapshot:** 18 December 2026  
+**Programme:** Souviks SEO Growth Programme 2027
+**Working PR:** #291 (Draft; consolidated merge only)
+**Evidence snapshot:** 18 December 2026
 **URL:** https://www.souviks.co.in/en/vehicles/tata-intra
 
 ## Search Console evidence
