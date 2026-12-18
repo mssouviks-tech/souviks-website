@@ -10,6 +10,7 @@
 - [Search Console baseline](search-console-priority-page-baseline-2026-12-12.md) — six-month workbook metrics and seven priority landing pages.
 - [Priority landing-page briefs](priority-landing-page-briefs.md) — page-specific work for categories, brand and vehicle targets.
 - [Ashok Leyland 2516 page brief](ashok-leyland-2516-page-brief.md) — 18 December GSC snapshot, catalogue coverage, qualified first-screen copy and fitment guardrails.
+- [Tata Intra page brief](tata-intra-page-brief.md) — 18 December GSC pulse, 14-product catalogue audit, V10/V20/V30 application caveats and supplier-confirmation limits.
 - [Technical SEO audit register](technical-seo-audit-register-2026-12-12.md) — robots, sitemap, hreflang, canonical, schema and live-verification evidence.
 - [Production performance baseline](production-performance-baseline-2026-12-12.md) — current synthetic browser LCP and expanded monitor scope.
 - [Production metadata baseline](production-metadata-baseline-2026-12-15.md) — live production tag audit for seven priority landing pages and seven PDPs; separates production state from PR preview.

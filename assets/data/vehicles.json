@@ -3276,8 +3276,8 @@
     "cutout": "/assets/images/vehicles/TATA_INTRA/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_INTRA/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 14 active spare parts for Tata Intra, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Brakes, Filters and common replacement areas such as Leaf Spring, Clutch Assembly, Clutch Disc, Clutch Cover, Brake Disc and more; listed brands include Tata Genuine Parts, JAI, TVS Girling, KFL.",
-    "short_description": "Tata Intra: 14 active parts mapped across Suspension & Steering, Clutch Parts, Brakes, Filters.",
+    "description": "Souviks lists 14 active Tata Intra spare-parts listings across 4 categories: Suspension & Steering (7), Clutch Parts (4), Brakes (2), Filters (1). Prices are displayed on all 14 listings. Specific product records identify Tata Intra V10, Tata Intra V20, Tata Intra V30 applications; other listings retain a broader Intra mapping. One spring-pin listing still requires supplier/OE fitment confirmation. Check each product's recorded application, engine, emission version and component dimensions before ordering.",
+    "short_description": "Tata Intra: 14 active listings across Suspension & Steering, Clutch Parts, Brakes and Filters; check the exact V10, V20 or V30 application.",
     "categories": [
       {
         "id": "brakes",
@@ -3341,7 +3341,7 @@
     "active": true,
     "seo": {
       "title": "Tata Intra Parts | Souviks",
-      "description": "Souviks lists 14 active spare parts for Tata Intra, a Tata Motors application. Current catalogue coverage includes Suspension & Steering, Clutch Parts, Brakes, Filters and common replacement areas such as Leaf Spring, Clutch Assembly, Clutch Disc, Clutch Cover, Brake Disc and more; listed brands include Tata Genuine Parts, JAI, TVS Girling, KFL.",
+      "description": "Souviks lists 14 active Tata Intra spare-parts listings across 4 categories: Suspension & Steering (7), Clutch Parts (4), Brakes (2), Filters (1). Prices are displayed on all 14 listings. Specific product records identify Tata Intra V10, Tata Intra V20, Tata Intra V30 applications; other listings retain a broader Intra mapping. One spring-pin listing still requires supplier/OE fitment confirmation. Check each product's recorded application, engine, emission version and component dimensions before ordering.",
       "keywords": [
         "Tata Intra",
         "commercial vehicle spare parts",

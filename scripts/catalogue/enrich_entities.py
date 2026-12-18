@@ -575,6 +575,41 @@ def entity_brand_navigation(kind, item, products, language, entity_indexes):
     )
 
 
+def tata_intra_variant_labels(products):
+    """Return only Intra variants explicitly named in product-level vehicle mappings."""
+    found = set()
+    for product in products or []:
+        if not isinstance(product, dict):
+            continue
+        vehicle_values = product.get("vehicles") or []
+        if isinstance(vehicle_values, str):
+            vehicle_values = [vehicle_values]
+        for value in vehicle_values:
+            normalized = clean(value).casefold()
+            for label in ("V10", "V20", "V30"):
+                if normalized in {f"tata intra {label.casefold()}", f"tata intra {label.casefold()} bs6"}:
+                    found.add(label)
+    return [value for value in ("V10", "V20", "V30") if value in found]
+
+
+def tata_intra_pending_spring_pin_count(products):
+    """Count spring-pin records whose own application notes still require confirmation."""
+    pending = 0
+    for product in products or []:
+        if not isinstance(product, dict):
+            continue
+        subcategory = clean(product.get("subcategory_name") or product.get("subcategory"))
+        if subcategory.casefold() != "spring pin":
+            continue
+        applications = product.get("applications") or []
+        if isinstance(applications, str):
+            applications = [applications]
+        notes = " ".join(clean(value) for value in applications).casefold()
+        if "confirmation pending" in notes or "confirmation is pending" in notes:
+            pending += 1
+    return pending
+
+
 def localized_entity_description(kind, item, products, language):
     """Return factual page-summary copy for the selected language and actual records."""
     lang = str(language or "en").strip().lower()
@@ -588,6 +623,39 @@ def localized_entity_description(kind, item, products, language):
     categories = list_text(top(arr_products(products, "category_name"), 5), 5)
     subcategories = list_text(top(arr_products(products, "subcategory_name"), 5), 5)
     vehicles = list_text(top(arr_products(products, "vehicles"), 5), 5)
+
+    if kind == "vehicle" and clean(item.get("id")) == "tata-intra":
+        priced_count = count_priced_catalogue_products(products)
+        category_summary = vehicle_category_group_summary(products, limit=4)
+        variant_labels = tata_intra_variant_labels(products)
+        variant_text = ", ".join(variant_labels) or "the exact Intra variant"
+        pending_spring_pins = tata_intra_pending_spring_pin_count(products)
+        category_count = len({
+            clean(product.get("category_id") or product.get("category_name"))
+            for product in products
+            if clean(product.get("category_id") or product.get("category_name"))
+        })
+        pending_hi = (
+            f"{pending_spring_pins} spring pin listing की supplier/OE फिटमेंट पुष्टि बाकी है।"
+            if pending_spring_pins else ""
+        )
+        pending_bn = (
+            f"{pending_spring_pins}টি spring pin-এর supplier/OE fitment নিশ্চিতকরণ বাকি।"
+            if pending_spring_pins else ""
+        )
+        if lang == "hi":
+            return (
+                f"Souviks के कैटलॉग में {name} के {count} सक्रिय पार्ट्स {category_count} श्रेणियों में सूचीबद्ध हैं: "
+                f"{category_summary}। {priced_count} की कीमत दिखाई गई है। "
+                f"कुछ रिकॉर्ड Intra {variant_text} के विशिष्ट अनुप्रयोग बताते हैं; अन्य में व्यापक Intra मैपिंग है। "
+                f"{pending_hi} ऑर्डर से पहले हर उत्पाद का दर्ज अनुप्रयोग, इंजन, उत्सर्जन संस्करण और आयाम जाँचें।"
+            )
+        return (
+            f"Souviks-এর ক্যাটালগে {name}-এর {count}টি সক্রিয় পার্ট {category_count}টি বিভাগে তালিকাভুক্ত: "
+            f"{category_summary}। {priced_count}টির দাম দেখানো আছে। "
+            f"কিছু রেকর্ড Intra {variant_text}-এর নির্দিষ্ট প্রয়োগ দেখায়; অন্যগুলিতে বিস্তৃত Intra ম্যাপিং রয়েছে। "
+            f"{pending_bn} অর্ডারের আগে প্রতিটি পণ্যের নথিভুক্ত প্রয়োগ, ইঞ্জিন, নির্গমন সংস্করণ ও মাপ যাচাই করুন।"
+        )
 
     if kind == "vehicle" and clean(item.get("id")) == "ashok-leyland-2516":
         priced_count = count_priced_catalogue_products(products)
@@ -801,6 +869,32 @@ def vehicle_hero_description(vehicle_id, product_count, category_count, fallback
             f"listings. The largest groups are {category_summary}. Check each listing's part "
             "reference and recorded application; confirm the exact 2516 variant, model year, "
             "engine and axle or mounting position before ordering."
+        )
+    if vehicle_key == "tata-intra":
+        if not rows:
+            return clean(fallback)
+        priced_count = count_priced_catalogue_products(rows)
+        category_summary = vehicle_category_group_summary(rows, limit=4)
+        variant_names = [
+            f"Tata Intra {label}" for label in tata_intra_variant_labels(rows)
+        ]
+        variant_summary = ", ".join(variant_names) or "the exact Intra variant"
+        pending_spring_pins = tata_intra_pending_spring_pin_count(rows)
+        pending_note = (
+            " One spring-pin listing still requires supplier/OE fitment confirmation."
+            if pending_spring_pins == 1
+            else (
+                f" {pending_spring_pins} spring-pin listings still require supplier/OE fitment confirmation."
+                if pending_spring_pins > 1 else ""
+            )
+        )
+        return (
+            f"Souviks lists {int(product_count)} active Tata Intra spare-parts listings across "
+            f"{int(category_count)} categories: {category_summary}. Prices are displayed on "
+            f"{priced_count} listings. Specific product records identify {variant_summary} "
+            "applications; other listings retain a broader Intra mapping."
+            f"{pending_note} Check each product's recorded application, engine, emission version "
+            "and component dimensions before ordering."
         )
     if vehicle_key == "tata-lpt":
         if not rows:
@@ -1244,6 +1338,56 @@ def entity_meta_description(kind, item, products, language):
             "দেখানো আছে। অর্ডারের আগে পার্ট নম্বর, ভ্যারিয়েন্ট, ইঞ্জিন ও অ্যাক্সেল মিলিয়ে নিন।"
         )
 
+    if kind == "vehicle" and clean(item.get("id")) == "tata-intra":
+        priced_count = count_priced_catalogue_products(products)
+        category_records = item.get("categories") if isinstance(item.get("categories"), list) else []
+        category_ids = {
+            clean(value.get("id") or value.get("name")) if isinstance(value, dict) else clean(value)
+            for value in category_records
+        }
+        category_count = len({value for value in category_ids if value})
+        variants = tata_intra_variant_labels(products)
+        variant_phrase = " / ".join(variants) or "exact variant"
+        pending_spring_pins = tata_intra_pending_spring_pin_count(products)
+        if lang == "en":
+            pending_phrase = (
+                "one spring pin needs confirmation."
+                if pending_spring_pins == 1
+                else (
+                    f"{pending_spring_pins} spring pins need confirmation."
+                    if pending_spring_pins > 1 else "confirm component fitment."
+                )
+            )
+            return _bounded_meta_description(
+                f"{name} spare parts at Souviks: {priced_count} priced listings across "
+                f"{category_count} categories. Check {variant_phrase} application; {pending_phrase}"
+            )
+        if lang == "hi":
+            pending_phrase = (
+                "एक spring pin की पुष्टि बाकी है।"
+                if pending_spring_pins == 1
+                else (
+                    f"{pending_spring_pins} spring pin की पुष्टि बाकी है।"
+                    if pending_spring_pins > 1 else "सही पार्ट फिटमेंट जाँचें।"
+                )
+            )
+            return _bounded_meta_description(
+                f"Souviks पर {name} के {count} सक्रिय पार्ट्स हैं; {priced_count} की कीमत दिखाई गई है। "
+                f"V10, V20 या V30 जाँचें; {pending_phrase}"
+            )
+        pending_phrase = (
+            "একটি spring pin-এর নিশ্চিতকরণ বাকি।"
+            if pending_spring_pins == 1
+            else (
+                f"{pending_spring_pins}টি spring pin-এর নিশ্চিতকরণ বাকি।"
+                if pending_spring_pins > 1 else "সঠিক পার্টের প্রয়োগ যাচাই করুন।"
+            )
+        )
+        return _bounded_meta_description(
+            f"Souviks-এ {name}-এর {count}টি সক্রিয় পার্ট রয়েছে; {priced_count}টির দাম দেখানো আছে। "
+            f"V10, V20 বা V30 যাচাই করুন; {pending_phrase}"
+        )
+
     if kind == "vehicle" and clean(item.get("id")) == "tata-ace":
         if lang == "en":
             priced_count = count_priced_catalogue_products(products)
@@ -1684,7 +1828,15 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
             item["description"] = vehicle_hero_description(
                 item_id, len(products), len(cat_pairs), generated_description, products
             )
-            item["short_description"] = f'{name}: {len(products)} active parts mapped across {list_text(cats, 4) or "commercial-vehicle systems"}.'
+            if item_id == "tata-intra":
+                variant_summary = ", ".join(tata_intra_variant_labels(products))
+                item["short_description"] = (
+                    f'{name}: {len(products)} active listings across '
+                    f'{list_text(cats, 4) or "recorded component groups"}; '
+                    f'check the exact {variant_summary or "vehicle"} application.'
+                )
+            else:
+                item["short_description"] = f'{name}: {len(products)} active parts mapped across {list_text(cats, 4) or "commercial-vehicle systems"}.'
             item["seo"]["description"] = item["description"]
         else:
             products = [p for p in catalogue if p.get("active") is not False and clean(p.get("category_id")) == item_id]
