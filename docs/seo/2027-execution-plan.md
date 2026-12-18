@@ -483,3 +483,38 @@ Full results and source limitations are recorded in [Live SEO Measurement Pulse 
 - [ ] The request-start/submit instrumentation is staged in PR #291, not live production code. Validate it after a controlled, approved deployment; do not count its absence from production as a failed live test before release.
 
 This is a measurement refresh, not a conversion result or a programme-completion claim. Use the exact property and hostname filter and keep this 30-day window separate from earlier dated baselines.
+
+## 19 December 2026 — current PR branch and validation refresh
+
+This entry supersedes older statements in this working plan that say GitHub Actions has not executed on the current SEO branch. It records the exact branch/check state observed before this documentation commit.
+
+### Branch integrity
+
+- Active working branch: `seo/priority-category-titles-2026-12-12`.
+- Compared with `main` at `33f116c48c504d3a3245782a890cc0da920fcdea`, the active branch was **90 commits ahead and 0 behind**. Continue work on this branch.
+- The backup `seo/priority-category-titles-2026-12-12-pre-refresh-2026-12-17` was **567 commits ahead and 30 behind** and remains divergent. Do not use it for new work or overwrite the refreshed branch from it.
+- PR #291 remains open and Draft. This status is intentional; do not mark ready or merge as part of this update.
+
+### Latest candidate validation
+
+Candidate before this documentation update: `06b9e89a8e14f49d8b3e199266a1cdfe80531774`.
+
+- [x] **SEO Draft Category Preview Build** — run `50381779253` completed successfully. The workflow regenerated the canonical entity/product projections, refreshed EN/HI/BN entity outputs, synchronized India-targeted hreflang, refreshed immutable asset versions and passed its generated-output checks. It specifically passed the five priority category output checks, Tata Signa, Tata LPT, Tata Ace, Ashok Leyland 2516 and Tata Intra vehicle output checks, Tata Genuine DEF and priority PDP output checks, slug/redirect/sitemap checks, and generated-diff validation.
+- [x] **Final Regression Matrix** — successful on the candidate.
+- [x] **Secret Scan** — successful on the candidate.
+- [x] **Business and Accessibility Contract (A45–A50)** — successful on the candidate.
+- [x] **Refactor Static JavaScript** — successful on the candidate.
+- [x] **PR Preview Performance draft validation** — run `50381779116` completed successfully. Its SEO/privacy/attribution/contact/ecommerce contracts, whitespace check and LCP diagnostic route/syntax checks passed.
+- [ ] **Fresh Lighthouse / browser performance measurement** — not produced by run `50381779116`: the workflow's change classifier marked the revision as not containing browser-visible runtime changes, so its Lighthouse and browser diagnostic job was skipped. A successful workflow conclusion is not a fresh LCP/CLS measurement.
+- [ ] **Full Catalogue PR Release Gate** — skipped because PR #291 remains Draft. This is not a pass.
+- [ ] **Final mobile visual QA** — still outstanding. In particular, Tata Genuine Parts previously reproduced mobile lab CLS 0.142 on the 16 December preview. The saved PageSpeed report did not identify a definitive shifting source element; do not apply speculative shared CSS changes. Capture a browser layout-shift source trace and verify the correction with repeat runs.
+
+### Remaining programme work not closed by this run
+
+1. Complete visual mobile QA and resolve any identified layout shift with repeatable browser evidence.
+2. Obtain named technical/content review and fitment approval for public-facing vehicle and technical-resource claims. Passing generated-page tests does not constitute subject-matter approval.
+3. Complete Merchant Center account/feed diagnostics and reconcile shipping, price, availability and returns data before activating any feed or free-listing configuration.
+4. Keep Google URL Inspection, full device attribution and GA4/first-party lead and order reconciliation as separate evidence tasks; no new Google account inspection or GA4 conversion validation is claimed in this refresh.
+5. Run the full catalogue release gate, final regression, preview deployment and performance checks on the final candidate only after the remaining review and visual QA work is complete.
+
+The prior **24/57 (42.1%)** phase checklist figure is the dated 14 December baseline. It is not recalculated here because the newer page-specific tasks and their approval/measurement gates have not yet been reconciled into a revised denominator. Do not present that historical ratio as a current weighted measure of programme completion.
