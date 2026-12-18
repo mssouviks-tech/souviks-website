@@ -43,6 +43,9 @@ try {
         hasTouch: true,
       });
       const page = await context.newPage();
+      if (target.label.toLowerCase().includes("no-font-files")) {
+        await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
+      }
       const runtimeRequests = [];
       const trackedRequests = new Map();
       const classifyRuntimeRequest = (request) => {
@@ -141,11 +144,39 @@ try {
           entries: [],
           longTasks: [],
           layoutShifts: [],
+          fontEvents: [],
           startupAuthState: {
             supabaseSessionStoragePresent,
             authCallbackInUrl,
           },
         };
+
+        try {
+          document.fonts.addEventListener("loadingdone", (event) => {
+            window.__souviksLcpDiagnostics.fontEvents.push({
+              type: "loadingdone",
+              at: round(performance.now()),
+              faces: Array.from(event.fontfaces || []).map((face) => ({
+                family: face.family,
+                weight: face.weight,
+                status: face.status,
+              })),
+            });
+          });
+          document.fonts.addEventListener("loadingerror", (event) => {
+            window.__souviksLcpDiagnostics.fontEvents.push({
+              type: "loadingerror",
+              at: round(performance.now()),
+              faces: Array.from(event.fontfaces || []).map((face) => ({
+                family: face.family,
+                weight: face.weight,
+                status: face.status,
+              })),
+            });
+          });
+        } catch {
+          // Font loading events are supplemental diagnostics.
+        }
 
         try {
           new PerformanceObserver((list) => {
@@ -308,6 +339,17 @@ try {
                   }
                 : null,
               heroResources: resources,
+              fonts: {
+                status: document.fonts.status,
+                interLoaded: document.fonts.check('16px "Inter"'),
+                poppinsLoaded: document.fonts.check('700 48px "Poppins"'),
+                faces: Array.from(document.fonts).map((face) => ({
+                  family: face.family,
+                  weight: face.weight,
+                  status: face.status,
+                })),
+                events: window.__souviksLcpDiagnostics?.fontEvents || [],
+              },
             };
           }, { route: routeType, primarySelector });
 
@@ -427,6 +469,17 @@ try {
                 requests,
               },
               heroResources: resources,
+              fonts: {
+                status: document.fonts.status,
+                interLoaded: document.fonts.check('16px "Inter"'),
+                poppinsLoaded: document.fonts.check('700 48px "Poppins"'),
+                faces: Array.from(document.fonts).map((face) => ({
+                  family: face.family,
+                  weight: face.weight,
+                  status: face.status,
+                })),
+                events: window.__souviksLcpDiagnostics?.fontEvents || [],
+              },
             };
           }, { requests: runtimeRequests, route: routeType, primarySelector });
 
