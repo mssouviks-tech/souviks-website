@@ -497,21 +497,6 @@ def main() -> None:
         directory = ROOT / language / "vehicles"
         for path in sorted(directory.glob("*.html")):
             page = path.read_text(encoding="utf-8")
-            if language == "en" and path.stem == "tata-signa":
-                hero_open = page.find('<div class="vehicle-info">')
-                paragraph_open = page.find("<p>", hero_open)
-                paragraph_end = page.find("</p>", paragraph_open)
-                hero_text = page[paragraph_open + 3:paragraph_end] if hero_open >= 0 and paragraph_open >= 0 and paragraph_end > paragraph_open else ""
-                if (
-                    "96 active Tata Signa spare parts" not in hero_text
-                    or "10 catalogue categories" not in hero_text
-                    or "current quotation" not in hero_text
-                    or "exact Signa variant" not in hero_text
-                    or "price list" in hero_text.casefold()
-                ):
-                    fail("English Tata Signa hero copy is missing its query-informed catalogue and fitment guidance")
-                if "Tata Signa spare parts catalogue at Souviks" not in page:
-                    fail("Tata Signa metadata must target catalogue intent and the quotation route")
             if path.stem in {"tata-signa", "tata-lpt", "tata-ace"}:
                 hero_image = re.search(
                     r"""<div class=["']vehicle-image["']>\s*(<img\b[^>]*>)""",

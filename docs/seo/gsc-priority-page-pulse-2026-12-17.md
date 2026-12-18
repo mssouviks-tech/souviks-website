@@ -169,3 +169,27 @@ PR #291 now stages an English first-screen introduction that states the real pri
 `Tata Signa parts catalogue at Souviks: 96 active listings across 10 categories; 94 show prices. Confirm variant, model year, engine and axle before ordering.`
 
 A new generated-page contract will verify the description, metadata, H1, canonical, and priority navigation against the active catalogue after the generator runs. Hindi/Bengali copy, URL, canonical and hreflang are not intentionally changed. This is a draft SEO refinement; compare CTR only after approved production release over an equivalent reporting window.
+
+## 18 December 2026 — Tata LPT page recheck and fitment qualification
+
+### Fresh finalized Search Console snapshot
+
+- Exact page: `https://www.souviks.co.in/en/vehicles/tata-lpt`.
+- Requested window: `last_28_days`; finalized daily data returned for 19 November–16 December 2026.
+- Page-level result: **3 clicks / 368 impressions / 0.82% CTR / average position 12.33**.
+- Visible query rows are sparse: `544597504003c7` (2 impressions, position 4.50), `6 hole` (1, position 3.00), `tata 1512 spare parts price list` (1, position 12.00), `tata 2518 spare parts list` (1, position 31.00), and `tata prima 2825.k` (1, position 87.00). The `(unknown)` row contains all 3 clicks and 362 impressions (98.4% of impressions). These rows are not a complete query inventory.
+- The reference-like query `544597504003c7` does not match a current product reference field in the catalogue; it remains an unverified search term, not a reason to create or relabel a SKU. `6 hole` is too ambiguous to infer a product or fitment.
+
+### Active catalogue and pricing coverage
+
+The vehicle master maps **262 active products across 11 categories**. The current exact category counts are Suspension & Steering 156, Bearings 19, Filters 19, Clutch Parts 16, Electricals 15, Engine Components 15, Air System 7, Brakes 6, Rubber Parts 5, Fasteners & Hardware 3 and Lubricants 1. **255 listings have a positive selling price; 7 have no selling price and require a quotation/price confirmation.** No ₹1 placeholder prices were found in this set.
+
+The product list includes exact labels such as Tata 2515 LPT, while the vehicle master does not define a single LPT variant, generation, year, fuel type or vehicle type. Product application records must remain authoritative; do not infer that every Tata LPT-series product fits every LPT model.
+
+### On-page decision
+
+- Keep the current title `Tata LPT Spare Parts | Souviks`, H1 `Tata LPT`, URL, canonical, hreflang and meta description unchanged. The visible query sample is too sparse to support a broad keyword/title rewrite or a claimed price-list resource.
+- Refine only the English first-screen summary to expose the five largest verified catalogue groups and ask buyers for the exact LPT series/model, vehicle year, engine and axle or mounting position before fitment is confirmed.
+- Do not claim universal LPT-series compatibility, a downloadable PDF or a fixed complete price list. Do not create a new product from the unmatched query reference.
+
+A generated-page regression now checks the rendered Tata LPT hero, SEO metadata, canonical and catalogue-derived quick-navigation targets against the active data. The work remains in Draft PR #291; no production deployment or CTR improvement is claimed.

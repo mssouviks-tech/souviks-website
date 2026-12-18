@@ -769,9 +769,23 @@ def vehicle_category_group_summary(products, limit=4):
 
 def vehicle_hero_description(vehicle_id, product_count, category_count, fallback, products=None):
     """Apply evidence-backed first-screen copy to selected vehicle landing pages."""
-    if clean(vehicle_id) != "tata-signa":
-        return clean(fallback)
+    vehicle_key = clean(vehicle_id)
     rows = [product for product in (products or []) if isinstance(product, dict)]
+    if vehicle_key == "tata-lpt":
+        if not rows:
+            return clean(fallback)
+        category_summary = vehicle_category_group_summary(rows, limit=5)
+        if not category_summary:
+            category_summary = "the recorded vehicle-component groups"
+        return (
+            f"Souviks lists {int(product_count)} active spare parts mapped to Tata LPT across "
+            f"{int(category_count)} catalogue categories. The largest groups are "
+            f"{category_summary}. Check each listing's part reference and recorded application. "
+            "Before ordering, share the exact LPT series or model, vehicle year, engine and axle "
+            "or mounting position so fitment can be confirmed."
+        )
+    if vehicle_key != "tata-signa":
+        return clean(fallback)
     priced_count = count_priced_catalogue_products(rows)
     quote_count = max(0, int(product_count) - priced_count)
     category_summary = vehicle_category_group_summary(rows)

@@ -131,10 +131,37 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         self.assertLessEqual(len(meta), 158)
         self.assertNotIn("price list", meta.casefold())
 
-        self.assertEqual(
-            vehicle_hero_description("tata-lpt", 2, 1, "Existing LPT description.", products),
-            "Existing LPT description.",
+
+
+    def test_tata_lpt_hero_qualifies_series_level_fitment_and_verified_groups(self) -> None:
+        category_counts = (
+            ("Suspension & Steering", 156),
+            ("Bearings", 19),
+            ("Filters", 19),
+            ("Clutch Parts", 16),
+            ("Electricals", 15),
+            ("Engine Components", 15),
+            ("Air System", 7),
+            ("Brakes", 6),
+            ("Rubber Parts", 5),
+            ("Fasteners & Hardware", 3),
+            ("Lubricants", 1),
         )
+        products = []
+        for category_name, total in category_counts:
+            products.extend({"category_name": category_name} for _ in range(total))
+
+        self.assertEqual(len(products), 262)
+        hero = vehicle_hero_description("tata-lpt", 262, 11, "Generic fallback.", products)
+        self.assertIn("262 active spare parts mapped to Tata LPT", hero)
+        self.assertIn("11 catalogue categories", hero)
+        self.assertIn(
+            "Suspension & Steering (156), Bearings (19), Filters (19), "
+            "Clutch Parts (16), Electricals (15)",
+            hero,
+        )
+        self.assertIn("recorded application", hero)
+        self.assertIn("exact LPT series or model, vehicle year, engine and axle", hero)
 
     def test_tata_ace_copy_distinguishes_related_recorded_applications(self) -> None:
         vehicle = {"id": "tata-ace", "model": "Tata Ace"}
