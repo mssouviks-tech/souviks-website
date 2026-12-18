@@ -5,6 +5,7 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - ".github/workflows/seo-draft-category-preview.yml"
+      - "docs/seo/ashok-leyland-2516-page-brief.md"
       - "index.html"
       - "en/index.html"
       - "hi/index.html"

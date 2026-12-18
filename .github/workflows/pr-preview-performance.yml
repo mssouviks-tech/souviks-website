@@ -8,6 +8,7 @@ on:
       - "assets/css/**"
       - "**/*.html"
       - ".github/workflows/pr-preview-performance.yml"
+      - "docs/seo/ashok-leyland-2516-page-brief.md"
       - ".github/workflows/performance-monitor.yml"
       - ".lighthouserc.json"
       - "assets/images/hero/**"
