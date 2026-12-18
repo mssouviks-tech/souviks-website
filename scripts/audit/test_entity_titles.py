@@ -275,7 +275,7 @@ class CategoryPageTitleTests(unittest.TestCase):
             self.assertLessEqual(len(meta), 158)
         self.assertIn("Browse 113 truck filter parts at Souviks", filters_meta)
         self.assertIn("Fleetguard, Leyparts", filters_meta)
-        self.assertIn("113 active parts", filters_meta)
+        self.assertIn("113 truck filter parts", filters_meta)
         self.assertIn("571 truck suspension and steering parts", suspension_meta)
         self.assertIn("leaf springs, spring pins, tie-rod ends and drag links", suspension_meta)
         self.assertIn("Souviks supplies", suspension_meta)
