@@ -300,5 +300,68 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         )
 
 
+    def test_ashok_leyland_2516_hero_and_snippets_use_catalogue_evidence(self) -> None:
+        category_counts = (
+            ("Suspension & Steering", 82),
+            ("Filters", 22),
+            ("Brakes", 18),
+            ("Electricals", 17),
+            ("Engine Components", 17),
+            ("Clutch Parts", 13),
+            ("Bearings", 11),
+            ("Air System", 7),
+            ("Rubber Parts", 3),
+            ("Lubricants", 3),
+        )
+        products = []
+        for category_name, total in category_counts:
+            for _ in range(total):
+                products.append({
+                    "category_name": category_name,
+                    "selling_price": None if len(products) >= 191 else 1250,
+                    "vehicles": ["Ashok Leyland 2516"],
+                })
+
+        self.assertEqual(len(products), 193)
+        self.assertEqual(sum(1 for product in products if product.get("selling_price")), 191)
+        vehicle = {
+            "id": "ashok-leyland-2516",
+            "model": "Ashok Leyland 2516",
+            "categories": [{"name": name} for name, _ in category_counts],
+        }
+        hero = vehicle_hero_description(
+            "ashok-leyland-2516", len(products), len(category_counts), "Generic fallback.", products
+        )
+        self.assertIn("Souviks maps 193 active catalogue listings", hero)
+        self.assertIn("across 10 categories", hero)
+        self.assertIn("Prices are displayed on 191 listings.", hero)
+        self.assertIn(
+            "Suspension & Steering (82), Filters (22), Brakes (18), Electricals (17), Engine Components (17)",
+            hero,
+        )
+        self.assertIn("part reference and recorded application", hero)
+        self.assertIn("exact 2516 variant, model year, engine and axle", hero)
+        self.assertNotIn("2516 XL", hero)
+        self.assertNotIn("tipper", hero.casefold())
+        self.assertNotIn("all variants", hero.casefold())
+
+        for language in ("en", "hi", "bn"):
+            meta = entity_meta_description("vehicle", vehicle, products, language)
+            self.assertLessEqual(len(meta), 158)
+            self.assertIn("191", meta)
+            localized = localized_entity_description(
+                "vehicle", {**vehicle, "description": hero}, products, language
+            )
+            self.assertIn("193", localized)
+            self.assertIn("191", localized)
+            if language == "en":
+                self.assertIn("recorded application", localized.casefold())
+
+        self.assertIn("spare parts", entity_meta_description("vehicle", vehicle, products, "en"))
+        self.assertIn("part reference", entity_meta_description("vehicle", vehicle, products, "en"))
+        self.assertIn("वेरिएंट", entity_meta_description("vehicle", vehicle, products, "hi"))
+        self.assertIn("ভ্যারিয়েন্ট", entity_meta_description("vehicle", vehicle, products, "bn"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -589,6 +589,23 @@ def localized_entity_description(kind, item, products, language):
     subcategories = list_text(top(arr_products(products, "subcategory_name"), 5), 5)
     vehicles = list_text(top(arr_products(products, "vehicles"), 5), 5)
 
+    if kind == "vehicle" and clean(item.get("id")) == "ashok-leyland-2516":
+        priced_count = count_priced_catalogue_products(products)
+        category_summary = vehicle_category_group_summary(products, limit=5)
+        if lang == "hi":
+            return (
+                f"Souviks के कैटलॉग में {name} के लिए {count} सक्रिय पार्ट्स सूचीबद्ध हैं; "
+                f"{priced_count} पर कीमत दिखाई गई है। प्रमुख समूह: {category_summary}। "
+                "हर पार्ट का रेफरेंस और दर्ज एप्लिकेशन जाँचें; ऑर्डर से पहले सही वेरिएंट, "
+                "मॉडल वर्ष, इंजन और एक्सल/माउंटिंग स्थिति की पुष्टि करें।"
+            )
+        return (
+            f"Souviks-এর ক্যাটালগে {name}-এর জন্য {count}টি সক্রিয় পার্ট তালিকাভুক্ত রয়েছে; "
+            f"{priced_count}টির দাম দেখানো আছে। বড় বিভাগ: {category_summary}। "
+            "প্রতিটি পার্টের রেফারেন্স ও নথিভুক্ত প্রয়োগ মিলিয়ে নিন; অর্ডারের আগে সঠিক "
+            "ভ্যারিয়েন্ট, মডেল বছর, ইঞ্জিন ও অ্যাক্সেল/মাউন্টিং অবস্থান নিশ্চিত করুন।"
+        )
+
     if kind == "category":
         if lang == "hi":
             return (
@@ -771,6 +788,20 @@ def vehicle_hero_description(vehicle_id, product_count, category_count, fallback
     """Apply evidence-backed first-screen copy to selected vehicle landing pages."""
     vehicle_key = clean(vehicle_id)
     rows = [product for product in (products or []) if isinstance(product, dict)]
+    if vehicle_key == "ashok-leyland-2516":
+        if not rows:
+            return clean(fallback)
+        priced_count = count_priced_catalogue_products(rows)
+        category_summary = vehicle_category_group_summary(rows, limit=5)
+        if not category_summary:
+            category_summary = "the recorded vehicle-component groups"
+        return (
+            f"Souviks maps {int(product_count)} active catalogue listings to Ashok Leyland 2516 "
+            f"across {int(category_count)} categories. Prices are displayed on {priced_count} "
+            f"listings. The largest groups are {category_summary}. Check each listing's part "
+            "reference and recorded application; confirm the exact 2516 variant, model year, "
+            "engine and axle or mounting position before ordering."
+        )
     if vehicle_key == "tata-lpt":
         if not rows:
             return clean(fallback)
@@ -1195,6 +1226,23 @@ def entity_meta_description(kind, item, products, language):
     count = len(products)
     categories = top(arr_products(products, "category_name"), 3)
     subcategories = top(arr_products(products, "subcategory_name"), 3)
+
+    if kind == "vehicle" and clean(item.get("id")) == "ashok-leyland-2516":
+        priced_count = count_priced_catalogue_products(products)
+        if lang == "en":
+            return (
+                f"{name} spare parts at Souviks: {count} mapped listings; {priced_count} show prices. "
+                "Verify the part reference, variant, engine and axle before ordering."
+            )
+        if lang == "hi":
+            return (
+                f"Souviks पर {name} के {count} सूचीबद्ध पार्ट्स देखें; {priced_count} की कीमतें "
+                "दिखाई गई हैं। ऑर्डर से पहले पार्ट नंबर, वेरिएंट, इंजन और एक्सल मिलाएँ।"
+            )
+        return (
+            f"Souviks-এ {name}-এর {count}টি তালিকাভুক্ত পার্ট দেখুন; {priced_count}টির দাম "
+            "দেখানো আছে। অর্ডারের আগে পার্ট নম্বর, ভ্যারিয়েন্ট, ইঞ্জিন ও অ্যাক্সেল মিলিয়ে নিন।"
+        )
 
     if kind == "vehicle" and clean(item.get("id")) == "tata-ace":
         if lang == "en":

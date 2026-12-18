@@ -9,6 +9,7 @@
 - [Keyword-to-URL map](2027-keyword-to-url-map.md) — all 60 strategic targets with candidate destinations and approval states.
 - [Search Console baseline](search-console-priority-page-baseline-2026-12-12.md) — six-month workbook metrics and seven priority landing pages.
 - [Priority landing-page briefs](priority-landing-page-briefs.md) — page-specific work for categories, brand and vehicle targets.
+- [Ashok Leyland 2516 page brief](ashok-leyland-2516-page-brief.md) — 18 December GSC snapshot, catalogue coverage, qualified first-screen copy and fitment guardrails.
 - [Technical SEO audit register](technical-seo-audit-register-2026-12-12.md) — robots, sitemap, hreflang, canonical, schema and live-verification evidence.
 - [Production performance baseline](production-performance-baseline-2026-12-12.md) — current synthetic browser LCP and expanded monitor scope.
 - [Production metadata baseline](production-metadata-baseline-2026-12-15.md) — live production tag audit for seven priority landing pages and seven PDPs; separates production state from PR preview.
