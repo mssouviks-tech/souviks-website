@@ -150,6 +150,16 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                 self.assertGreaterEqual(len(description), 70)
                 self.assertLessEqual(len(description), 158)
                 self.assertNotIn("The listed range.", description)
+                if slug == "filters":
+                    self.assertEqual(
+                        description,
+                        "Browse 113 truck filter parts at Souviks, including Fleetguard, Leyparts, Tata Genuine Parts, Bosch and Mahle. Check the part reference and engine fitment.",
+                    )
+                elif slug == "suspension-steering":
+                    self.assertEqual(
+                        description,
+                        "Souviks supplies 571 truck suspension and steering parts, including leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment.",
+                    )
                 self.assertEqual(parser.h1, expected["h1"])
                 self.assertEqual(
                     parser.canonical,

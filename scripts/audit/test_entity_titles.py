@@ -273,12 +273,14 @@ class CategoryPageTitleTests(unittest.TestCase):
         for meta in (filters_meta, suspension_meta):
             self.assertGreaterEqual(len(meta), 70)
             self.assertLessEqual(len(meta), 158)
-        self.assertIn("Truck and commercial-vehicle filters", filters_meta)
+        self.assertIn("Browse 113 truck filter parts at Souviks", filters_meta)
+        self.assertIn("Fleetguard, Leyparts", filters_meta)
         self.assertIn("113 active parts", filters_meta)
-        self.assertIn("drag links", suspension_meta)
         self.assertIn("571 truck suspension and steering parts", suspension_meta)
+        self.assertIn("leaf springs, spring pins, tie-rod ends and drag links", suspension_meta)
         self.assertIn("Souviks supplies", suspension_meta)
         self.assertNotIn("manufacturer", suspension_meta.casefold())
+        self.assertNotIn("steering yoke", suspension_meta.casefold())
 
     def test_repository_records_include_only_the_five_approved_english_titles(self) -> None:
         categories = json.loads(

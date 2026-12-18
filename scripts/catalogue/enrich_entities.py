@@ -1130,7 +1130,7 @@ def entity_meta_description(kind, item, products, language):
         if clean(item.get("id")) == "suspension-steering":
             return (
                 f"Souviks supplies {count} truck suspension and steering parts, including "
-                "drag links, tie-rod ends, slip yokes and drive-flange teeth. Check fitment."
+                "leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment."
             )
 
     if lang == "en":

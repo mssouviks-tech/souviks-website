@@ -288,3 +288,13 @@ Implemented in the canonical entity-page generator and covered by a regression t
 - No filter-gasket, micron-rating, efficiency, universal-fitment or replacement-interval claims are introduced.
 
 The change is staged pending the generated SEO preview and regression checks. Measure CTR against an equivalent post-release Search Console window; do not treat the draft change itself as a ranking or traffic gain.
+
+## 18 December 2026 — Suspension & Steering snippet refinement
+
+A fresh, finalized, exact-page Search Console query was run for the English Suspension & Steering URL. The requested `last_28_days` window returned daily data for 19 November–16 December 2026: **1 click, 532 impressions, 0.19% CTR and average position 19.63**. Identifiable examples include `steering yoke & teeth supplier` (17 impressions, position 32.24), `steering yoke & teeth manufacturer` (16, position 34.94) and `drag link manufacturer in india` (11, position 42.82). The `(unknown)` query row accounts for 467 impressions (87.8%), so query examples are incomplete.
+
+The catalogue contains 571 active products in this category. Current subcategory counts are Leaf Spring 181, Spring Pin 64, Suspension Bush 48, Cross Joint 36, U Bolt 29, Tie Rod End 28 and Drag Link 12. The English title remains the strategy-approved `Truck Suspension & Steering Parts | Souviks`; H1 remains `Suspension & Steering`. An earlier progress note incorrectly described a “Supplier in India” title as staged; no such title is present or being applied.
+
+PR #291 now stages this English meta description through the canonical generator: `Souviks supplies 571 truck suspension and steering parts, including leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment.` A generated-page regression protects the exact snippet. The title, H1, URL, canonical, hreflang and Hindi/Bengali page titles remain unchanged.
+
+The catalogue does not contain a distinct “steering yoke” product line; related records are half-yokes/cross holders under Cross Joint. The query's use of “manufacturer” is not a factual business claim. Do not describe Souviks as a component manufacturer or create unsupported yoke/teeth stock claims.

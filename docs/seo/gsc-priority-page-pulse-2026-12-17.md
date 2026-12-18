@@ -94,13 +94,25 @@ The latest query sample contained `tata ace ht spare parts price list` and `tata
 The text does not claim fitment or interchangeability across Ace-family variants. The new Python regression and full branch build are still waiting for GitHub Actions on the latest PR head; no green CI result is claimed.
 
 
-## 7. Suspension & Steering supplier-intent title update — 17 December 2026
+## 7. Suspension & Steering page recheck and snippet refinement — 18 December 2026
 
-The refreshed page-filtered report shows 17 impressions for `steering yoke & teeth supplier` (average position 32.24), 16 for `steering yoke & teeth manufacturer` (34.94), and 11 for `drag link manufacturer in india` (42.82). The catalogue does not contain a distinct steering-yoke product line; yoke-related catalogue records are classified as half-yokes/cross holders under Cross Joint. The title change therefore addresses the supplier intent without claiming Souviks manufactures components.
+The earlier wording in this section incorrectly stated that a “Supplier in India” title had been staged. It had not. The consolidated SEO strategy (page 7) recommends `Truck Suspension & Steering Parts | Souviks`, which is already the approved English category title in the repository. Keep that title and the existing H1 unchanged; do not add an unapproved supplier suffix.
 
-- **English title:** `Truck Suspension & Steering Parts Supplier in India | Souviks` (61 characters; within the 70-character contract).
-- **Meta description:** `Souviks supplies 571 truck suspension and steering parts, including leaf springs, spring pins, tie-rod ends and drag links. Confirm fitment.` (140 characters; within the 158-character contract).
-- **H1:** unchanged — `Suspension & Steering`.
-- **Scope:** category master, generator, rendered English page, CollectionPage JSON-LD and regression expectations updated together in this PR branch. Hindi/Bengali titles are unchanged.
+### Fresh finalized Search Console snapshot
 
-The change is staged only. It has not been deployed or validated by a successful GitHub Actions run.
+- Exact page: `https://www.souviks.co.in/en/categories/suspension-steering`.
+- Requested window: `last_28_days`; finalized daily data returned for 19 November–16 December 2026.
+- Page-level result: **1 click / 532 impressions / 0.19% CTR / average position 19.63**.
+- Identifiable query examples: `steering yoke & teeth supplier` — 17 impressions, position 32.24; `steering yoke & teeth manufacturer` — 16, position 34.94; `drag link manufacturer in india` — 11, position 42.82; `suspension yoke` — 4, position 39.00.
+- The `(unknown),(unknown)` query row accounts for 467 impressions (87.8%) and the one recorded click. The visible query sample is therefore incomplete; do not treat it as the full search-term inventory.
+
+### Catalogue-backed snippet update
+
+The current catalogue contains 571 active Suspension & Steering products. The largest verified subcategory groups are Leaf Spring (181), Spring Pin (64), Suspension Bush (48), Cross Joint (36), U Bolt (29) and Tie Rod End (28). Drag Link has 12 active products.
+
+- **English title retained:** `Truck Suspension & Steering Parts | Souviks` (strategy-approved; 43 characters).
+- **English meta description staged in the canonical generator:** `Souviks supplies 571 truck suspension and steering parts, including leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment.`
+- **H1 retained:** `Suspension & Steering`.
+- **Fitment and terminology guardrails:** the catalogue has no separate “steering yoke” product line; related yoke records are half-yokes/cross holders under Cross Joint. Do not create a new category or claim that Souviks manufactures components. No URLs, canonicals, hreflang values or localized titles are changed.
+
+The snippet change and its rendered-output regression are staged in PR #291. It remains a Draft and is not a production deployment.
