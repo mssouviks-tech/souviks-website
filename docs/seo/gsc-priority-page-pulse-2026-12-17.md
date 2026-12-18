@@ -156,7 +156,7 @@ The title `TVS Girling Parts Catalogue | Souviks`, H1, URL, canonical, hreflang 
 
 ### Active catalogue and visible-pricing audit
 
-The active vehicle mapping contains **96 products across 10 categories**: Suspension & Steering 55, Bearings 11, Electricals 7, Filters 6, Clutch Parts 6, Brakes 4, Engine Components 3, Air System 2, Cooling System 1 and Fasteners & Hardware 1. Current product records have a positive selling price on **94 of 96 listings**; two records have no selling price and need a quote/price confirmation. No ₹1 placeholders were found in this subset.
+The active vehicle mapping contains **96 products across 10 categories**: Suspension & Steering 55, Bearings 11, Electricals 7, Clutch Parts 6, Filters 6, Brakes 4, Engine Components 3, Air System 2, Cooling System 1 and Fasteners & Hardware 1. Current product records have a positive selling price on **94 of 96 listings**; two records have no selling price and need a quote/price confirmation. No ₹1 placeholders were found in this subset.
 
 The vehicle master does not define a single variant, generation, year or fuel type. Therefore the copy continues to ask buyers to confirm exact Signa variant, model year, engine and axle/mounting position. Product-level fitment remains limited to each record's documented application.
 
@@ -169,4 +169,3 @@ PR #291 now stages an English first-screen introduction that states the real pri
 `Tata Signa parts catalogue at Souviks: 96 active listings across 10 categories; 94 show prices. Confirm variant, model year, engine and axle before ordering.`
 
 A new generated-page contract will verify the description, metadata, H1, canonical, and priority navigation against the active catalogue after the generator runs. Hindi/Bengali copy, URL, canonical and hreflang are not intentionally changed. This is a draft SEO refinement; compare CTR only after approved production release over an equivalent reporting window.
-

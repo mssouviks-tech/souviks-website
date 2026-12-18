@@ -106,7 +106,7 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         self.assertIn("10 catalogue categories", hero)
         self.assertIn("Prices are displayed on 94 listings; 2 currently require a quotation.", hero)
         self.assertIn(
-            "Suspension & Steering (55), Bearings (11), Electricals (7) and Filters (6)",
+            "Suspension & Steering (55), Bearings (11), Electricals (7), Clutch Parts (6)",
             hero,
         )
         self.assertIn("recorded application", hero)
