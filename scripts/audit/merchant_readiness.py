@@ -298,6 +298,22 @@ def inspect_organization_policy() -> dict[str, bool]:
     }
 
 
+def unique_product_rows(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Select one canonical report row per SKU, preferring its English PDP."""
+    selected: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        product_id = str(row.get("product_id") or "").strip()
+        if not product_id:
+            continue
+        previous = selected.get(product_id)
+        if previous is None or (
+            str(row.get("path") or "").startswith("en/")
+            and not str(previous.get("path") or "").startswith("en/")
+        ):
+            selected[product_id] = row
+    return selected
+
+
 def build_report() -> dict[str, Any]:
     by_id, by_slug = load_catalogue()
     rows: list[dict[str, Any]] = []
@@ -334,9 +350,7 @@ def build_report() -> dict[str, Any]:
         "hard_error_count": sum(len(row["errors"]) for row in indexable),
     }
     policy = inspect_organization_policy()
-    unique_rows = {
-        row["product_id"]: row for row in indexable if row["product_id"]
-    }
+    unique_rows = unique_product_rows(indexable)
     unique_summary = {
         "unique_indexable_catalogue_products": len(unique_rows),
         "unique_products_with_positive_price": sum(row["catalogue_has_positive_price"] for row in unique_rows.values()),
@@ -345,6 +359,8 @@ def build_report() -> dict[str, Any]:
         "unique_products_with_item_condition": sum(row["item_condition_present"] for row in unique_rows.values()),
         "unique_products_with_gtin": sum(row["gtin_present"] for row in unique_rows.values()),
         "unique_products_with_mpn": sum(row["mpn_present"] for row in unique_rows.values()),
+        "unique_products_with_shipping_details": sum(row["shipping_details_present"] for row in unique_rows.values()),
+        "unique_products_with_return_policy": sum(row["merchant_return_policy_present"] for row in unique_rows.values()),
     }
     unpriced_products = [
         {"product_id": product_id, "english_page": row["path"]}
@@ -363,12 +379,17 @@ def build_report() -> dict[str, Any]:
         "unpriced_products": unpriced_products,
         "organization_policy": policy,
         "coverage_gaps": {
-            "pages_without_explicit_availability": counts["indexable_matched_product_pages"] - counts["explicit_availability_pages"],
-            "pages_without_item_condition": counts["indexable_matched_product_pages"] - counts["item_condition_pages"],
-            "pages_without_gtin": counts["indexable_matched_product_pages"] - counts["gtin_pages"],
-            "pages_without_mpn": counts["indexable_matched_product_pages"] - counts["mpn_pages"],
-            "pages_without_offer_shipping_details": counts["indexable_matched_product_pages"] - counts["offer_shipping_details_pages"],
-            "pages_without_offer_return_policy": counts["indexable_matched_product_pages"] - counts["offer_return_policy_pages"],
+            "offer_pages_without_explicit_availability": counts["single_offer_pages"] - counts["explicit_availability_pages"],
+            "offer_pages_without_item_condition": counts["single_offer_pages"] - counts["item_condition_pages"],
+            "product_pages_without_gtin": counts["indexable_matched_product_pages"] - counts["gtin_pages"],
+            "product_pages_without_mpn": counts["indexable_matched_product_pages"] - counts["mpn_pages"],
+            "offer_pages_without_shipping_details": counts["single_offer_pages"] - counts["offer_shipping_details_pages"],
+            "offer_pages_without_return_policy": counts["single_offer_pages"] - counts["offer_return_policy_pages"],
+            "unique_products_without_positive_price": unique_summary["unique_products_without_positive_price"],
+            "unique_products_without_explicit_availability": unique_summary["unique_indexable_catalogue_products"] - unique_summary["unique_products_with_explicit_availability"],
+            "unique_products_without_item_condition": unique_summary["unique_indexable_catalogue_products"] - unique_summary["unique_products_with_item_condition"],
+            "unique_products_without_gtin": unique_summary["unique_indexable_catalogue_products"] - unique_summary["unique_products_with_gtin"],
+            "unique_products_without_mpn": unique_summary["unique_indexable_catalogue_products"] - unique_summary["unique_products_with_mpn"],
             "organization_return_policy_missing": not policy["organization_merchant_return_policy_present"],
             "organization_shipping_policy_missing": not policy["organization_shipping_policy_present"],
         },
