@@ -22,24 +22,62 @@ ROOT = Path(__file__).resolve().parents[2]
 LANGUAGES = ("en", "hi", "bn")
 
 
-def stabilize_entity_font_display(page: str) -> str:
-    """Prevent a late Google Fonts swap from shifting rendered entity-page text.
+def stabilize_entity_font_display(page: str, language: str) -> str:
+    """Load critical English text fonts early; prevent late swaps on other locales.
 
-    The optional display policy still downloads Inter/Poppins, and uses them when
-    they are ready in the initial font-display window. On slower connections the
-    page keeps its fallback metrics for that navigation instead of swapping late.
-    Only Google Fonts stylesheet links are changed.
+    English entity pages use Inter for body copy and Poppins 700 for headings.
+    Preloading those exact Google Fonts WOFF2 resources lets the intended faces
+    arrive before first contentful paint under the mobile throttle, so the normal
+    swap policy does not replace fallback metrics after the page is visible.
+
+    Hindi and Bengali pages keep font-display: optional because the same Latin
+    font files do not provide their primary scripts and must not create a late
+    mixed-script layout shift.
     """
+    is_english = language == "en"
+    display_policy = "swap" if is_english else "optional"
+
     def update_google_fonts_link(match: re.Match[str]) -> str:
         tag = match.group(0)
         if "https://fonts.googleapis.com/css2?" not in tag:
             return tag
-        return (
-            tag.replace("&amp;display=swap", "&amp;display=optional")
-            .replace("&display=swap", "&display=optional")
+        return re.sub(
+            r"([?&]display=)(?:swap|optional)\b",
+            lambda found: found.group(1) + display_policy,
+            tag,
+            flags=re.I,
         )
 
-    return re.sub(r"<link[^>]*>", update_google_fonts_link, page, flags=re.I | re.S)
+    page = re.sub(r"<link\b[^>]*>", update_google_fonts_link, page, flags=re.I | re.S)
+    if not is_english:
+        return page
+
+    critical_preloads = (
+        (
+            "https://fonts.gstatic.com/s/inter/v21/"
+            "UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
+        ),
+        (
+            "https://fonts.gstatic.com/s/poppins/v24/"
+            "pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2"
+        ),
+    )
+    preload_markup = "".join(
+        f'<link rel="preload" href="{url}" as="font" type="font/woff2" crossorigin>\n'
+        for url in critical_preloads
+        if f'href="{url}"' not in page
+    )
+    if not preload_markup:
+        return page
+
+    stylesheet = re.search(
+        r'<link\b(?=[^>]*href=["\']https://fonts\.googleapis\.com/css2\?)[^>]*>',
+        page,
+        flags=re.I | re.S,
+    )
+    if stylesheet:
+        page = page[:stylesheet.start()] + preload_markup + page[stylesheet.start():]
+    return page
 
 OFFICIAL_BRANDS = {
     "bosch": {"website": "https://www.bosch.in/", "country": "Germany"},
@@ -1889,7 +1927,7 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
             if not path.exists():
                 continue
             page = path.read_text(encoding="utf-8")
-            page = stabilize_entity_font_display(page)
+            page = stabilize_entity_font_display(page, lang)
             if kind == "brand":
                 page = update_page_title(page, brand_page_title(item.get("name"), lang))
             elif kind == "vehicle":
