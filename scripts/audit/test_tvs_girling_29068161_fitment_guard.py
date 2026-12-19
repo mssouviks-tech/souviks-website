@@ -43,6 +43,17 @@ def compatible_vehicle_value(page: str, label: str, language: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", " ", row.group(1))).strip()
 
 
+def vehicle_section(page: str, language: str) -> str:
+    match = re.search(
+        r"<section\b[^>]*id=[\"']vehicles-section[\"'][^>]*>(.*?)</section>",
+        page,
+        flags=re.I | re.S,
+    )
+    if not match:
+        fail(f"{language} PDP is missing the full compatible-vehicles section.")
+    return html.unescape(match.group(1))
+
+
 def main() -> None:
     compatibility = load("vehicle-compatibility-overrides-2026-12-05.json")
     overrides = compatibility.get("product_vehicle_overrides", {})
@@ -130,6 +141,9 @@ def main() -> None:
             fail(f"{language} 29068161 PDP still exposes Tata LPT as a confirmed compatible vehicle.")
         if "Vehicle applications include Tata LPT" in html.unescape(lpt_pdp):
             fail(f"{language} 29068161 PDP still contains the superseded Tata LPT description.")
+        lpt_section = vehicle_section(lpt_pdp, language)
+        if re.search(r"data-vehicle-name=[\"']Tata LPT[\"']", lpt_section, flags=re.I):
+            fail(f"{language} 29068161 full vehicle section still shows Tata LPT.")
         if "Vehicle-system qualification" in html.unescape(lpt_pdp):
             fail(f"{language} 29068161 PDP still exposes an internal fitment-qualification note.")
         if language == "en" and expected_description not in html.unescape(lpt_pdp):
@@ -140,6 +154,10 @@ def main() -> None:
             fail(f"{language} 29068117 PDP must show Tata 2515 and Tata 3515.")
         if "tata lpt" in value_29068117.casefold() or "Vehicle applications include Tata LPT" in html.unescape(related_pdp):
             fail(f"{language} 29068117 PDP still shows the broad Tata LPT fitment claim.")
+        related_section = vehicle_section(related_pdp, language)
+        section_names = set(re.findall(r"data-vehicle-name=[\"']([^\"']+)[\"']", related_section, flags=re.I))
+        if section_names != {"Tata 2515", "Tata 3515"}:
+            fail(f"{language} 29068117 full vehicle section must show only Tata 2515 and Tata 3515.")
         if "Vehicle fitment evidence" in html.unescape(related_pdp):
             fail(f"{language} 29068117 PDP still exposes an internal fitment-evidence note.")
         if language == "en" and expected_related_description not in html.unescape(related_pdp):
