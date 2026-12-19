@@ -286,6 +286,33 @@ class MerchantReadinessTests(unittest.TestCase):
         self.assertEqual(item["review_status"], "awaiting_manufacturer_or_supplier_evidence")
         self.assertEqual(len(report["items"]), 2)
 
+    def test_held_candidate_products_remain_without_guessed_mpn(self) -> None:
+        products = json.loads(
+            (ROOT / "assets" / "data" / "catalogue-index.json").read_text(encoding="utf-8")
+        )
+        held_ids = {
+            "SVKS000329",  # Harish bell crank set
+            "SVKS000330",  # Harish Prima front spring bush
+            "SVKS000429",  # BGL pressure plate: 8-hole vs 12-hole unresolved
+            "SVKS000566",  # JMP trailer double-pin hanger: supplier has no code
+            "SVKS000567",  # Everest UJ cross: 48 x 135 supplier match is ambiguous
+            "SVKS000672",  # Bapi side indicator
+            "SVKS000673",  # Bapi side indicator
+            "SVKS000674",  # Bapi side indicator glass
+            "SVKS000675",  # Bapi universal side indicator
+        }
+        by_id = {row.get("id"): row for row in products}
+        self.assertTrue(held_ids.issubset(by_id))
+        for product_id in held_ids:
+            self.assertEqual(catalogue_mpn_value(by_id[product_id]), "", product_id)
+
+        report = build_mpn_review_queue(products)
+        queued = {row["product_id"]: row for row in report["items"]}
+        self.assertEqual(report["summary"]["active_products_missing_mpn"], 167)
+        for product_id in held_ids:
+            self.assertIn(product_id, queued)
+            self.assertIsNone(queued[product_id]["mpn_candidate"], product_id)
+
     def test_mpn_whitespace_is_normalized_like_the_structured_data_validator(self) -> None:
         self.product["part_number"] = "MP  58"
         result = self.inspect(self.page({

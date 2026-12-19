@@ -99,3 +99,53 @@ Sources reviewed:
 - Souviks SKU and image gallery: https://www.souviks.co.in/en/products/pressure-plate-330-dia-sonalika-4-lever
 
 This is a documented unresolved candidate, not a recovered MPN.
+
+
+## Second evidence sweep — additional unresolved candidates (19 December 2026)
+
+No second-pass candidate met the exact-identity and manufacturer-assignment threshold. The following checks narrowed the next source requests and prevent cross-brand or size-only matches from being promoted.
+
+### Everest UJ cross 48 × 135 — held because supplier mapping is ambiguous
+
+SKU **SVKS000567 — Everest UJ Cross 48 × 135** remains without an MPN. The 11 November product-import source has both `part_number` and `manufacturer_part_number` empty; its description mentions a Spicer 0490-series cross-reference, which is not an Everest manufacturer number.
+
+The HSN/stock reconciliation contains a supplier item named **KFL - KF5122 - UJ Cross 48 x 135**, but its candidate mapping is explicitly ambiguous across four website products: SVKS000345 (KFL KF5122), SVKS000841 (KFL KF5122), SVKS000437 (Sargun 4054CP) and SVKS000567 (Everest, blank). The stock row therefore does not uniquely identify the Everest SKU and does not support transferring KF5122 or 4054CP to it.
+
+An external manufacturer catalogue from MMW lists its own **WC 10310 / WC 10310GL** as a 48 × 135 mm UJ cross and shows RSB 490 as a cross-reference. This is evidence that several manufacturer-specific codes exist for the same nominal size; it is not evidence that WC 10310, WC 10310GL or RSB 490 belongs to the Everest-branded item. No code has been assigned. Obtain the Everest box/part label or an Everest supplier product master that explicitly links the brand, item and number.
+
+Sources:
+- Souviks product-import record: `product_import_source-2026-11-11.jsonl`, SKU SVKS000567.
+- Souviks supplier stock reconciliation: `Souviks_HSN_GST_Reconciliation_2026-11-10.xlsx`, ambiguous UJ Cross 48 × 135 mappings (including candidate SKUs SVKS000345, SVKS000841, SVKS000437 and SVKS000567).
+- MMW manufacturer page: https://mmwshaft.in/parts/wc-10310-10310gl.html
+- MMW UJ-cross manufacturer overview: https://mmwshaft.in/manufacturer/uj-cross-manufacturer-in-india.html
+
+### JMP Trailer Double Pin Hanger — unique Odoo product, no manufacturer code
+
+SKU **SVKS000566** maps uniquely to Odoo product template `__export__.product_template_5599_dccb1c3c`, but the source record has no default code/manufacturer reference. The stock reconciliation carries the product title and HSN only; neither is an MPN. The current Souviks PDP says **Part Number Available on request**.
+
+The JMP brand page lists a **J952** code for the separately named **Trailer Hanger 952 (GS Auto Mach)**, plus other JMP hanger codes for specific sizes/models. That is not the same product title or proven variant as Trailer Double Pin Hanger, so J952 is not copied across. Obtain the exact JMP label or a supplier invoice line that explicitly assigns a code to SVKS000566.
+
+Sources:
+- Souviks PDP: https://www.souviks.co.in/en/products/trailer-double-pin-hanger
+- Souviks JMP range: https://www.souviks.co.in/en/brands/jmp
+- Internal HSN reconciliation: Odoo template `__export__.product_template_5599_dccb1c3c`, source row for JMP - Trailer Double Pin Hanger.
+
+### Bapi lighting range — supplier codes absent
+
+The four Bapi products still in the gap queue are SVKS000672 (Side Indicator 2214), SVKS000673 (Side Indicator 407/709/2416), SVKS000674 (Side Indicator Glass 2214) and SVKS000675 (Side Indicator Universal). The stock reconciliation rows for the Bapi indicator assemblies carry product names and brand but blank manufacturer/default-code fields. The public Bapi range page also displays **Part No. on request** for these products; the model/application text (2214, 407, 709, 2416 or Universal) is not an assigned manufacturer number.
+
+No identifier has been added. Obtain Bapi carton labels or a Bapi supplier catalogue/product master with the exact lens/assembly variant.
+
+Source: https://www.souviks.co.in/en/brands/bapi
+
+### Harish suspension parts — fitment text is not a reference
+
+Two identifiable Harish candidates were checked: **SVKS000329 — Bell Crank Set 50 mm** and **SVKS000330 — Spring Bush Front Prima N/M**. Their Souviks PDPs show Part Number Available on request. The listed diameter/application and vehicle labels do not identify a manufacturer-assigned number or the exact physical variant. For the Prima bush, the existing product record also requires supplier/OE confirmation of the dimensions and fitment.
+
+No code has been added. Obtain the Harish label or supplier product master; for the spring bush, include inner/outer diameter, overall length, flange and sleeve dimensions.
+
+Sources:
+- https://www.souviks.co.in/en/products/bell-crank-set-50-mm
+- https://www.souviks.co.in/en/products/spring-bush-front-prima-nm
+
+These checks do not reduce the count: **167 products remain without an explicit catalogue part identifier**. HSN, internal SKU, dimensions, vehicle names, cross-references and a similar product from another brand remain excluded from MPN assignment.
