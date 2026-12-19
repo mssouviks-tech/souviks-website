@@ -219,8 +219,13 @@ def inspect_product_page(path: Path, product: dict[str, Any]) -> dict[str, Any]:
     actual_availability = str(schema_offer.get("availability") or "").strip() if schema_offer else ""
     if actual_availability and not expected_availability:
         errors.append("Offer declares availability without an explicit recognized catalogue stock state")
+    elif expected_availability and not actual_availability:
+        errors.append("explicit catalogue availability is missing from the Offer")
     elif actual_availability and actual_availability != expected_availability:
         errors.append("Offer availability does not match the explicit catalogue stock state")
+
+    if not positive_catalogue_price and shown_price is not None and not noindex:
+        errors.append(f"catalogue has no positive selling_price but the PDP visibly shows {shown_price}")
 
     image = product_node.get("image")
     image_values = [image] if isinstance(image, str) else [str(item) for item in image if item] if isinstance(image, list) else []
@@ -238,8 +243,15 @@ def inspect_product_page(path: Path, product: dict[str, Any]) -> dict[str, Any]:
     if not noindex and expected_sku and schema_sku != expected_sku:
         errors.append(f"Product.sku {schema_sku!r} does not match catalogue ID {expected_sku!r}")
 
-    expected_mpn = str(product.get("part_number") or product.get("partNumber") or "").strip()
+    expected_mpn = str(
+        product.get("part_number")
+        or product.get("partNumber")
+        or product.get("manufacturer_part_number")
+        or ""
+    ).strip()
     schema_mpn = str(product_node.get("mpn") or "").strip()
+    if not noindex and expected_mpn and schema_mpn != expected_mpn:
+        errors.append(f"Product.mpn {schema_mpn!r} does not match catalogue part number {expected_mpn!r}")
     gtin_present = has_explicit_gtin(product, product_node)
     condition_present = has_explicit_condition(product, product_node, offers)
     explicit_availability = bool(expected_availability and actual_availability == expected_availability)
