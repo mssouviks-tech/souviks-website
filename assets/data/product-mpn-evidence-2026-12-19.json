@@ -2,7 +2,7 @@
   "schema_version": 1,
   "reviewed_on": "2026-12-19",
   "scope": "explicit_manufacturer_part_number_evidence",
-  "record_count": 1,
+  "record_count": 3,
   "policy": "Only exact, manufacturer-assigned identifiers with verified product and variant evidence may populate Product.mpn. Keep the identifier out of the visible part-number row, title and meta description when public disclosure is not approved.",
   "records": [
     {
@@ -32,6 +32,48 @@
         "reason_not_selected": "The manufacturer rear-view image marks TL-67028AML as LH 24V; the Souviks gallery matches the mirrored RH TL-67027AML layout."
       },
       "verification_method": "Compared the Souviks four-view product gallery with the Uno Minda manufacturer gallery. The Souviks front lens layout matches TL-67027AML; the reverse-side manufacturer image labels TL-67027AML RH - 24VOLT and the counterpart TL-67028AML LH - 24VOLT.",
+      "date_checked": "2026-12-19"
+    },
+    {
+      "product_id": "SVKS000067",
+      "brand_id": "tvs-girling",
+      "brand_name": "TVS Girling",
+      "product_name": "16 x 1.5 x 143 bolt",
+      "part_number": "M19560-0200",
+      "source_type": "uploaded_tvs_catalogue_exact_dimension_match",
+      "confidence": "high",
+      "field_to_update": "manufacturer_part_number",
+      "public_part_number_disclosure": "suppress_visible_and_meta",
+      "source_file": "SFL.pdf",
+      "source_file_sha256": "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d",
+      "source_pages": [
+        15
+      ],
+      "catalogue_product_name": "Third Arm Bolt (Small) (1312 ONLY)",
+      "catalogue_dimensions": "M16X1.5X143",
+      "vehicle_application": "Tata 1312 only",
+      "verification_method": "Matched the Souviks record's M16 nominal thread diameter, 1.5 mm pitch and 143 mm length to the explicit M16X1.5X143 Third Arm Bolt (Small) entry on printed page 15 of the TVS-logo SFL catalogue. The catalogue prints M19560-0200 beside that exact item. Compared the Souviks product gallery with the page illustration. The catalogue's 1312-only application is retained as source context; no broader vehicle fitment is inferred.",
+      "date_checked": "2026-12-19"
+    },
+    {
+      "product_id": "SVKS000069",
+      "brand_id": "tvs-girling",
+      "brand_name": "TVS Girling",
+      "product_name": "16 x 1.5 x 174 bolt",
+      "part_number": "M19570-0200",
+      "source_type": "uploaded_tvs_catalogue_exact_dimension_match",
+      "confidence": "high",
+      "field_to_update": "manufacturer_part_number",
+      "public_part_number_disclosure": "suppress_visible_and_meta",
+      "source_file": "SFL.pdf",
+      "source_file_sha256": "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d",
+      "source_pages": [
+        15
+      ],
+      "catalogue_product_name": "Third Arm Bolt (Big) (1312 ONLY)",
+      "catalogue_dimensions": "M16X1.5X174",
+      "vehicle_application": "Tata 1312 only",
+      "verification_method": "Matched the Souviks record's M16 nominal thread diameter, 1.5 mm pitch and 174 mm length to the explicit M16X1.5X174 Third Arm Bolt (Big) entry on printed page 15 of the TVS-logo SFL catalogue. The catalogue prints M19570-0200 beside that exact item. Compared the Souviks product gallery with the page illustration. The catalogue's 1312-only application is retained as source context; no broader vehicle fitment is inferred.",
       "date_checked": "2026-12-19"
     }
   ]

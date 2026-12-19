@@ -336,9 +336,9 @@ def reconcile_catalogue_projections():
     def text(v):
         return str(v or "").strip()
 
-    # Apply manufacturer-backed MPN evidence through a dated, idempotent overlay.
-    # The branded number is retained in structured data, while this record's
-    # disclosure policy keeps it out of the visible part-number row and snippets.
+    # Apply source-backed MPN evidence through a dated, idempotent overlay.
+    # Codes remain available to Product.mpn while the visible part-number row,
+    # title and meta description remain suppressed when disclosure is not approved.
     mpn_evidence_path = ROOT / "assets/data/product-mpn-evidence-2026-12-19.json"
     try:
         mpn_evidence = json.loads(mpn_evidence_path.read_text(encoding="utf-8"))
@@ -360,6 +360,30 @@ def reconcile_catalogue_projections():
         for product in catalogue
         if isinstance(product, dict) and text(product.get("id"))
     }
+    tvs_sfl_approvals = {
+        "SVKS000067": {
+            "part_number": "M19560-0200",
+            "product_name": "16 x 1.5 x 143 bolt",
+            "catalogue_product_name": "Third Arm Bolt (Small) (1312 ONLY)",
+            "catalogue_dimensions": "M16X1.5X143",
+            "dimensions": {
+                "Nominal thread diameter": 16,
+                "Thread pitch": 1.5,
+                "Nominal bolt length": 143,
+            },
+        },
+        "SVKS000069": {
+            "part_number": "M19570-0200",
+            "product_name": "16 x 1.5 x 174 bolt",
+            "catalogue_product_name": "Third Arm Bolt (Big) (1312 ONLY)",
+            "catalogue_dimensions": "M16X1.5X174",
+            "dimensions": {
+                "Nominal thread diameter": 16,
+                "Thread pitch": 1.5,
+                "Nominal bolt length": 174,
+            },
+        },
+    }
     seen_mpn_ids = set()
     applied_mpn_count = 0
     for approval in mpn_records:
@@ -367,40 +391,80 @@ def reconcile_catalogue_projections():
             raise SystemExit("Every product MPN evidence record must be an object")
         product_id = text(approval.get("product_id"))
         part_number = text(approval.get("part_number"))
-        source_urls = approval.get("source_urls")
+        source_type = text(approval.get("source_type"))
         if (
             not product_id
             or product_id in seen_mpn_ids
             or not part_number
-            or text(approval.get("source_type")) != "manufacturer_catalogue_visual_match"
+            or source_type not in {
+                "manufacturer_catalogue_visual_match",
+                "uploaded_tvs_catalogue_exact_dimension_match",
+            }
             or text(approval.get("confidence")) != "high"
             or text(approval.get("field_to_update")) != "manufacturer_part_number"
             or text(approval.get("public_part_number_disclosure")) != "suppress_visible_and_meta"
-            or not isinstance(source_urls, list)
-            or not source_urls
-            or text(approval.get("brand_id")) != "unominda"
-            or text(approval.get("product_name")) != "Tail Lamp Signa 24V"
-            or text(approval.get("matched_side")) != "RH"
-            or text(approval.get("rated_voltage")) != "24V"
         ):
             raise SystemExit(f"Invalid or duplicate manufacturer MPN evidence for {product_id!r}")
         seen_mpn_ids.add(product_id)
 
-        for source_url in source_urls:
-            parsed_source = urlparse(text(source_url))
-            if parsed_source.scheme != "https" or parsed_source.hostname != "unomindakart.com":
-                raise SystemExit(f"MPN source URL is not on the approved Uno Minda domain: {source_url!r}")
-
         product = mpn_catalogue_by_id.get(product_id)
         if product is None:
             raise SystemExit(f"MPN evidence references unknown catalogue SKU: {product_id}")
-        if (
-            product.get("active") is False
-            or text(product.get("brand_id")).casefold() != "unominda"
-            or text(product.get("product_name") or product.get("name")) != "Tail Lamp Signa 24V"
-            or text(product.get("vehicles") and ", ".join(product.get("vehicles") or [])) != "Tata Signa"
-        ):
-            raise SystemExit(f"MPN evidence identity does not match catalogue SKU: {product_id}")
+
+        if source_type == "manufacturer_catalogue_visual_match":
+            source_urls = approval.get("source_urls")
+            if (
+                not isinstance(source_urls, list)
+                or not source_urls
+                or text(approval.get("brand_id")) != "unominda"
+                or text(approval.get("product_name")) != "Tail Lamp Signa 24V"
+                or text(approval.get("matched_side")) != "RH"
+                or text(approval.get("rated_voltage")) != "24V"
+            ):
+                raise SystemExit(f"Invalid Uno Minda MPN evidence for {product_id!r}")
+            for source_url in source_urls:
+                parsed_source = urlparse(text(source_url))
+                if parsed_source.scheme != "https" or parsed_source.hostname != "unomindakart.com":
+                    raise SystemExit(f"MPN source URL is not on the approved Uno Minda domain: {source_url!r}")
+            if (
+                product.get("active") is False
+                or text(product.get("brand_id")).casefold() != "unominda"
+                or text(product.get("product_name") or product.get("name")) != "Tail Lamp Signa 24V"
+                or text(product.get("vehicles") and ", ".join(product.get("vehicles") or [])) != "Tata Signa"
+            ):
+                raise SystemExit(f"MPN evidence identity does not match catalogue SKU: {product_id}")
+        else:
+            expected = tvs_sfl_approvals.get(product_id)
+            source_pages = approval.get("source_pages")
+            if (
+                expected is None
+                or text(approval.get("brand_id")) != "tvs-girling"
+                or text(approval.get("product_name")) != expected["product_name"]
+                or part_number != expected["part_number"]
+                or text(approval.get("source_file")) != "SFL.pdf"
+                or text(approval.get("source_file_sha256")) != "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d"
+                or source_pages != [15]
+                or text(approval.get("catalogue_product_name")) != expected["catalogue_product_name"]
+                or text(approval.get("catalogue_dimensions")) != expected["catalogue_dimensions"]
+                or text(approval.get("vehicle_application")) != "Tata 1312 only"
+            ):
+                raise SystemExit(f"Invalid TVS SFL catalogue evidence for {product_id!r}")
+            actual_dimensions = {}
+            for dimension in product.get("dimension_specs_mm") or []:
+                if not isinstance(dimension, dict):
+                    continue
+                try:
+                    actual_dimensions[text(dimension.get("name"))] = float(dimension.get("value_mm"))
+                except (TypeError, ValueError):
+                    continue
+            if any(actual_dimensions.get(name) != value for name, value in expected["dimensions"].items()):
+                raise SystemExit(f"TVS SFL dimensional evidence does not match catalogue SKU: {product_id}")
+            if (
+                product.get("active") is False
+                or text(product.get("brand_id")).casefold() != "tvs-girling"
+                or text(product.get("product_name") or product.get("name")) != expected["product_name"]
+            ):
+                raise SystemExit(f"TVS SFL evidence identity does not match catalogue SKU: {product_id}")
 
         existing_mpn = text(product.get("manufacturer_part_number"))
         if existing_mpn and existing_mpn != part_number:
@@ -413,7 +477,7 @@ def reconcile_catalogue_projections():
         applied_mpn_count += 1
 
     if applied_mpn_count:
-        print(f"Applied {applied_mpn_count} manufacturer-backed MPN evidence record(s).")
+        print(f"Applied {applied_mpn_count} source-backed manufacturer MPN evidence record(s).")
 
     # Apply Souviks' dated verification of the 90 ASK brake-lining SKUs.
     # The image reconciliation below still validates the actual binary assets.

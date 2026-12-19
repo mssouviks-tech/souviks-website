@@ -2,7 +2,7 @@
 
 ## Current result
 
-The baseline contained 2,068 active products: 1,900 with an explicit part identifier and 168 without one. One exact, manufacturer-backed recovery has now been applied. The current catalogue build is expected to report **1,901 products with an MPN and 167 remaining without an MPN**.
+The baseline contained 2,068 active products: 1,900 with an explicit part identifier and 168 without one. Three source-backed recoveries have now been applied (UnoMinda Tail Lamp Signa, plus two TVS third-arm bolts from the uploaded SFL catalogue). The current catalogue build is expected to report **1,903 products with an MPN and 165 remaining without an MPN**.
 
 ## First verified recovery
 
@@ -28,7 +28,7 @@ The recovery is stored in `assets/data/product-mpn-evidence-2026-12-19.json`. Th
 
 | Brand | Products missing MPN |
 |---|---:|
-| TVS Girling | 83 |
+| TVS Girling | 81 |
 | Harish | 30 |
 | Rider | 29 |
 | HP | 7 |
@@ -43,13 +43,13 @@ The recovery is stored in `assets/data/product-mpn-evidence-2026-12-19.json`. Th
 | Everest | 1 |
 | AutoPly | 1 |
 | Gulf | 1 |
-| **Total** | **167** |
+| **Total** | **165** |
 
 ### By category
 
 | Category | Products missing MPN |
 |---|---:|
-| Fasteners & Hardware | 84 |
+| Fasteners & Hardware | 82 |
 | Air System | 49 |
 | Suspension & Steering | 11 |
 | Electricals | 8 |
@@ -70,13 +70,13 @@ The recovery is stored in `assets/data/product-mpn-evidence-2026-12-19.json`. Th
 | not recorded | not_in_source | 28 |
 | **Total** | | **167** |
 
-These are provenance indicators, not manufacturer part numbers. The original 168-item cohort had 136 supplier-invoice matched records and 139 unique-consistent HSN stock references. The recovered UnoMinda item belonged to the matched/unique-consistent intersection; the remaining figures above are reduced by one. Invoice product descriptions did not carry a manufacturer-assigned number.
+These are provenance indicators, not manufacturer part numbers. The original 168-item cohort had 136 supplier-invoice matched records and 139 unique-consistent HSN stock references. The UnoMinda recovery and TVS SKU SVKS000069 were in the matched/unique-consistent intersection. TVS SKU SVKS000067 had no supplier-invoice match and was not present in the HSN stock-reference source. The figures above reflect all three recoveries. Invoice product descriptions remain provenance only, not manufacturer-number evidence.
 
 ## Remaining resolution method
 
 For each remaining SKU, require a manufacturer catalogue/product master, a supplier document that explicitly names the manufacturer-assigned number, or a legible product/carton label. Record the evidence URL/document, date, exact variant and reviewer before changing catalogue data. Keep internal SKUs, HSNs, GTINs, OEM references and cross-references separate. Generic nuts, bolts, washers and fittings without an assigned code remain blank.
 
-The generated Merchant-readiness report carries the SKU-level queue. The 167 remaining records are data-quality follow-ups, not price/schema parity errors. PR #291 remains Draft; no production release or Merchant Center feed activation is included.
+The generated Merchant-readiness report carries the SKU-level queue. The 165 remaining records are data-quality follow-ups, not price/schema parity errors. PR #291 remains Draft; no production release or Merchant Center feed activation is included.
 
 
 ## Additional candidate review — BGL Sonalika pressure plate (held, not populated)
@@ -149,3 +149,33 @@ Sources:
 - https://www.souviks.co.in/en/products/spring-bush-front-prima-nm
 
 These checks do not reduce the count: **167 products remain without an explicit catalogue part identifier**. HSN, internal SKU, dimensions, vehicle names, cross-references and a similar product from another brand remain excluded from MPN assignment.
+
+
+## SFL catalogue fastener reconciliation — two additional verified MPNs (19 December 2026)
+
+The user-provided **SFL.pdf** carries the TVS logo and explicit `PART No` labels. Its printed page 15 lists two Tata third-arm bolt variants with thread size, pitch, length and part number. The corresponding Souviks TVS Girling records match the exact numeric dimensions in their product specifications and the illustrated bolt form.
+
+| Souviks SKU | Souviks listing | SFL catalogue entry | Manufacturer part number |
+|---|---|---|---|
+| SVKS000067 | 16 × 1.5 × 143 bolt | Third Arm Bolt (Small), 1312 only; M16×1.5×143 | **M19560-0200** |
+| SVKS000069 | 16 × 1.5 × 174 bolt | Third Arm Bolt (Big), 1312 only; M16×1.5×174 | **M19570-0200** |
+
+The same page prints the codes beside the exact dimensions and bolt illustrations. Page 20 separately lists the Tata third-arm castle nut, M16×1.5, Grade 10, as **M91710-0200**; this corroborates the existing Souviks SKU SVKS001009, which already carries that code. Source: SFL.pdf, printed pages 15 and 20.
+
+Source file checksum (SHA-256): `f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d`.
+
+Both recovered numbers are stored only in `manufacturer_part_number`; `part_number` and `partNumber` remain blank, and `suppress_public_part_number` keeps them out of the visible PDP Part Number row, title and meta description. Product JSON-LD receives the MPN for matching. The SFL listing's 1312-only note is preserved as catalogue context; this update does not add Tata 1312 fitment to the Souviks records.
+
+### SFL matches held pending variant/application confirmation
+
+The PDF contains more same-size fastener entries, but the following are not unique enough to assign to generic Souviks products:
+
+- `SVKS000007` (M10×1.5×30) and `SVKS000008` (M10×1.5×35): SFL pages 19–20 show joint-bolt assemblies with standard or Sunloc nuts and new/old A/F variants. The generic Souviks records do not identify the A/F or nut variant.
+- `SVKS000044`, `SVKS000045` and `SVKS000046` (M14×1.5×50/60/75): SFL page 7 lists these as hanger bolts with two part-number series. The Souviks records do not identify the hanger application or the Tata/Ashok Leyland variant.
+- `SVKS000059` (M16×1.5×100): SFL page 43 lists a 100 mm Eicher rim bolt (M44520-0400), but the Souviks item is a generic bolt without rim/vehicle identification.
+- `SVKS000070` (M16×1.5×50): SFL page 6 lists a Spicer crown bolt (M42680-5964); the Souviks record does not identify the crown-head/Spicer variant.
+- `SVKS000043` (M14×1.5 nut): SFL page 10 distinguishes standard and Sunloc hanger nuts. The Souviks record does not specify either locking type.
+- `SVKS000058` (M16×1.5 nut): SFL page 20 lists a castle nut and separate Grade 8/Grade 10 part numbers. The Souviks SKU does not specify the castle profile or grade.
+- The SFL sections reviewed do not provide manufacturer part numbers for the generic benjo, flat, mounting or spring-washer listings.
+
+These candidates remain in the review queue rather than receiving guessed codes. The updated remaining gap is **165 products**: TVS Girling 81, Harish 30, Rider 29, HP 7, Bapi 4, Nirmal 3, Phoenix 2, CI 2, and one each for Comet, GS, BGL, JMP, Everest, AutoPly and Gulf. By category, Fasteners & Hardware is now 82; the other category counts are unchanged.

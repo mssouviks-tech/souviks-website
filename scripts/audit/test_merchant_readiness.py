@@ -172,7 +172,7 @@ class MerchantReadinessTests(unittest.TestCase):
             if not str(row.get("part_number") or row.get("partNumber") or row.get("manufacturer_part_number") or "").strip()
         ]
         self.assertEqual(len(active_products), 2068)
-        self.assertEqual(len(products_missing_mpn), 167)
+        self.assertEqual(len(products_missing_mpn), 165)
         evidence = json.loads(
             (ROOT / "assets" / "data" / "product-mpn-evidence-2026-12-19.json").read_text(encoding="utf-8")
         )
@@ -208,6 +208,64 @@ class MerchantReadinessTests(unittest.TestCase):
         self.assertIsNotNone(description)
         self.assertNotIn("TL-67027AML", description.group(1))
         self.assertIn("Available on request", page)
+
+    def test_tvs_sfl_third_arm_bolt_mpns_are_source_backed_and_hidden_from_visible_copy(self) -> None:
+        products = json.loads(
+            (ROOT / "assets" / "data" / "catalogue-index.json").read_text(encoding="utf-8")
+        )
+        evidence = json.loads(
+            (ROOT / "assets" / "data" / "product-mpn-evidence-2026-12-19.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(evidence["record_count"], 3)
+        approvals = {row["product_id"]: row for row in evidence["records"]}
+        expected = {
+            "SVKS000067": ("M19560-0200", "M16X1.5X143", "Third Arm Bolt (Small) (1312 ONLY)"),
+            "SVKS000069": ("M19570-0200", "M16X1.5X174", "Third Arm Bolt (Big) (1312 ONLY)"),
+        }
+        active_products = [row for row in products if row.get("active") is not False]
+        missing_mpn = [
+            row for row in active_products
+            if not str(row.get("part_number") or row.get("partNumber") or row.get("manufacturer_part_number") or "").strip()
+        ]
+        self.assertEqual(len(active_products), 2068)
+        self.assertEqual(len(missing_mpn), 165)
+
+        for product_id, (mpn, spec, catalogue_name) in expected.items():
+            product = next(row for row in products if row.get("id") == product_id)
+            approval = approvals[product_id]
+            self.assertEqual(product.get("brand_id"), "tvs-girling")
+            self.assertEqual(product.get("manufacturer_part_number"), mpn)
+            self.assertEqual(product.get("part_number"), "")
+            self.assertEqual(product.get("partNumber"), "")
+            self.assertTrue(product.get("suppress_public_part_number"))
+            self.assertEqual(approval["part_number"], mpn)
+            self.assertEqual(approval["source_type"], "uploaded_tvs_catalogue_exact_dimension_match")
+            self.assertEqual(approval["source_file"], "SFL.pdf")
+            self.assertEqual(approval["source_file_sha256"], "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d")
+            self.assertEqual(approval["source_pages"], [15])
+            self.assertEqual(approval["catalogue_dimensions"], spec)
+            self.assertEqual(approval["catalogue_product_name"], catalogue_name)
+
+            page_path = ROOT / "en" / "products" / f"{product['slug']}.html"
+            page = page_path.read_text(encoding="utf-8")
+            nodes, errors = jsonld_nodes(page)
+            self.assertEqual(errors, [])
+            product_nodes = [node for node in nodes if "Product" in types(node)]
+            self.assertEqual(len(product_nodes), 1)
+            self.assertEqual(product_nodes[0].get("sku"), product_id)
+            self.assertEqual(product_nodes[0].get("mpn"), mpn)
+
+            title = re.search(r"<title[^>]*>(.*?)</title>", page, flags=re.I | re.S)
+            self.assertIsNotNone(title)
+            self.assertNotIn(mpn, title.group(1))
+            description = re.search(
+                r'<meta[^>]+name=["\\']description["\\'][^>]+content=["\\']([^"\\']*)["\\']',
+                page,
+                flags=re.I | re.S,
+            )
+            self.assertIsNotNone(description)
+            self.assertNotIn(mpn, description.group(1))
+            self.assertIn("Available on request", page)
 
     def test_catalogue_mpn_value_does_not_promote_internal_or_cross_reference_values(self) -> None:
         product = {
@@ -308,7 +366,7 @@ class MerchantReadinessTests(unittest.TestCase):
 
         report = build_mpn_review_queue(products)
         queued = {row["product_id"]: row for row in report["items"]}
-        self.assertEqual(report["summary"]["active_products_missing_mpn"], 167)
+        self.assertEqual(report["summary"]["active_products_missing_mpn"], 165)
         for product_id in held_ids:
             self.assertIn(product_id, queued)
             self.assertIsNone(queued[product_id]["mpn_candidate"], product_id)

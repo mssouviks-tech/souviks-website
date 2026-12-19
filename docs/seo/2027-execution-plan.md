@@ -616,3 +616,19 @@ No title, H1, URL, canonical, hreflang, product identifier, price, fitment, stoc
 - [ ] Obtain source evidence for the remaining 167. Generic fasteners and fittings remain blank if no manufacturer-assigned number exists.
 
 The 167 remaining gaps consist of TVS Girling (83), Harish (30), Rider (29), HP (7), Bapi (4), Nirmal (3), Phoenix (2), CI (2), and one each for Comet, GS, BGL, JMP, Everest, AutoPly and Gulf. Source-invoice and HSN counts below reflect the original 168-item audit minus the recovered UnoMinda SKU. No guessed identifiers were added.
+
+
+## 19 December 2026 — SFL catalogue MPN recovery for TVS Girling fasteners
+
+- [x] Reviewed the user-provided SFL.pdf fastener catalogue pages for commercial vehicles, passenger vehicles and tractors.
+- [x] Matched two TVS Girling SKUs to exact M16 thread diameter, 1.5 mm pitch and bolt length entries on SFL printed page 15:
+  - SVKS000067 — M16×1.5×143 — Third Arm Bolt (Small), Tata 1312 only — **M19560-0200**.
+  - SVKS000069 — M16×1.5×174 — Third Arm Bolt (Big), Tata 1312 only — **M19570-0200**.
+- [x] Verified the matching Grade 10 M16×1.5 Tata third-arm castle nut entry on printed page 20 (M91710-0200), already recorded on SVKS001009.
+- [x] Added the two MPNs through the dated source-evidence manifest. Both remain suppressed from the visible PDP part-number row, title and meta description; Product JSON-LD carries the manufacturer identifiers.
+- [x] Extended build validation and regression coverage to verify source-file checksum, catalogue page reference, exact SKU identity and dimension equality before applying either MPN.
+- [x] Updated measured MPN coverage to **1,903 / 2,068 products (92.0%)**, with **165 remaining gaps**.
+- [ ] Continue the remaining 165 only from exact manufacturer/supplier evidence. SFL size-only overlaps are not automatically assigned where the catalogue distinguishes A/F, locking, head-profile, grade or vehicle-specific variants.
+- [ ] Keep PR #291 Draft. The catalogue release gate remains separate from draft preview, regression and performance checks.
+
+Source provenance: uploaded `SFL.pdf`, SHA-256 `f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d`, printed pages 15 and 20.
