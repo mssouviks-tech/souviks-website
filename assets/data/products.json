@@ -80113,13 +80113,14 @@
       "4.webp"
     ],
     "gallery_dimensions": {},
-    "description": "The TVS Girling 29068117 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. Vehicle applications include Tata LPT.",
+    "description": "The TVS Girling 29068117 Clutch Master Cylinder is listed for Tata 2515 and Tata 3515 applications. Confirm the cylinder bore, port configuration and clutch actuation arrangement against the vehicle chassis before ordering.",
     "image_folder": "SVKS000482",
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000482/1.webp",
     "vehicles": [
-      "Tata LPT"
+      "Tata 2515",
+      "Tata 3515"
     ],
     "applications": [
       "Clutch Hydraulic System"
@@ -80459,18 +80460,15 @@
       "4.webp"
     ],
     "gallery_dimensions": {},
-    "description": "The TVS Girling 29068161 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. Vehicle applications include Tata LPT.",
+    "description": "The TVS Girling 29068161 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. The supplier reference identifies a Tata TML LPO-series assembly but does not specify the exact chassis/model or clutch actuation configuration. Confirm the existing master-cylinder reference and the vehicle's LPO variant with the supplier before ordering.",
     "image_folder": "SVKS000484",
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000484/1.webp",
-    "vehicles": [
-      "Tata LPT"
-    ],
+    "vehicles": [],
     "applications": [
       "Brake Hydraulic System",
-      "Clutch Hydraulic System",
-      "Vehicle-system qualification (TVS Girling part-number index, exact code 29068161): identified as a TML LPO-series clutch master-cylinder assembly. The supplier list does not identify the specific LPO chassis/model variant; the existing Souviks Tata LPT label is too broad to treat as exact fitment without checking the LPO clutch actuation configuration."
+      "Clutch Hydraulic System"
     ],
     "featured": false,
     "active": true,

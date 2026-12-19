@@ -287,8 +287,8 @@
     "cutout": "/assets/images/vehicles/TATA_LPT/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_LPT/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 262 active spare parts mapped to Tata LPT across 11 catalogue categories. The largest groups are Suspension & Steering (156), Bearings (19), Filters (19), Clutch Parts (16), Electricals (15). Check each listing's part reference and recorded application. Before ordering, share the exact LPT series or model, vehicle year, engine and axle or mounting position so fitment can be confirmed.",
-    "short_description": "Tata LPT: 262 active parts mapped across Suspension & Steering, Filters, Bearings, Clutch Parts and more.",
+    "description": "Souviks lists 260 active spare parts mapped to Tata LPT across 11 catalogue categories. The largest groups are Suspension & Steering (156), Bearings (19), Filters (19), Electricals (15), Engine Components (15). Check each listing's part reference and recorded application. Before ordering, share the exact LPT series or model, vehicle year, engine and axle or mounting position so fitment can be confirmed.",
+    "short_description": "Tata LPT: 260 active parts mapped across Suspension & Steering, Filters, Bearings, Electricals and more.",
     "categories": [
       {
         "id": "air-system",
@@ -552,8 +552,6 @@
       "SVKS000470",
       "SVKS000472",
       "SVKS000474",
-      "SVKS000482",
-      "SVKS000484",
       "SVKS000485",
       "SVKS000490",
       "SVKS000493",
@@ -746,12 +744,12 @@
       "SVKS001164",
       "SVKS001165"
     ],
-    "product_count": 262,
+    "product_count": 260,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Tata LPT Parts | Souviks",
-      "description": "Souviks lists 262 active spare parts mapped to Tata LPT across 11 catalogue categories. The largest groups are Suspension & Steering (156), Bearings (19), Filters (19), Clutch Parts (16), Electricals (15). Check each listing's part reference and recorded application. Before ordering, share the exact LPT series or model, vehicle year, engine and axle or mounting position so fitment can be confirmed.",
+      "description": "Souviks lists 260 active spare parts mapped to Tata LPT across 11 catalogue categories. The largest groups are Suspension & Steering (156), Bearings (19), Filters (19), Electricals (15), Engine Components (15). Check each listing's part reference and recorded application. Before ordering, share the exact LPT series or model, vehicle year, engine and axle or mounting position so fitment can be confirmed.",
       "keywords": [
         "Tata LPT",
         "commercial vehicle spare parts",
@@ -5961,8 +5959,8 @@
     "cutout": "",
     "hero": "",
     "banner": "",
-    "description": "Souviks lists 6 active spare parts for Tata 2515, a Tata Motors application. Current catalogue coverage includes Brakes, Suspension & Steering, Clutch Parts and common replacement areas such as Brake Lining, Clutch Master Cylinder, Brake Switch, Cross Joint, Shackle Plate; listed brands include ASK, TVS Girling, UnoMinda, Sargun, JMP.",
-    "short_description": "Tata 2515: 6 active parts mapped across Brakes, Suspension & Steering, Clutch Parts.",
+    "description": "Souviks lists 7 active spare parts for Tata 2515, a Tata Motors application. Current catalogue coverage includes Brakes, Clutch Parts, Suspension & Steering and common replacement areas such as Clutch Master Cylinder, Brake Lining, Brake Switch, Cross Joint, Shackle Plate; listed brands include TVS Girling, ASK, UnoMinda, Sargun, JMP.",
+    "short_description": "Tata 2515: 7 active parts mapped across Brakes, Clutch Parts, Suspension & Steering.",
     "categories": [
       {
         "id": "brakes",
@@ -6004,15 +6002,16 @@
       "SVKS000119",
       "SVKS000433",
       "SVKS000436",
+      "SVKS000482",
       "SVKS000795",
       "SVKS002711",
       "SVKS002758"
     ],
-    "product_count": 6,
+    "product_count": 7,
     "featured": false,
     "active": true,
     "seo": {
-      "description": "Souviks lists 6 active spare parts for Tata 2515, a Tata Motors application. Current catalogue coverage includes Brakes, Suspension & Steering, Clutch Parts and common replacement areas such as Brake Lining, Clutch Master Cylinder, Brake Switch, Cross Joint, Shackle Plate; listed brands include ASK, TVS Girling, UnoMinda, Sargun, JMP."
+      "description": "Souviks lists 7 active spare parts for Tata 2515, a Tata Motors application. Current catalogue coverage includes Brakes, Clutch Parts, Suspension & Steering and common replacement areas such as Clutch Master Cylinder, Brake Lining, Brake Switch, Cross Joint, Shackle Plate; listed brands include TVS Girling, ASK, UnoMinda, Sargun, JMP."
     },
     "schema": {},
     "created_at": "2026-12-05",
@@ -7735,8 +7734,8 @@
     "cutout": "",
     "hero": "",
     "banner": "",
-    "description": "Souviks lists 1 active spare parts for Tata 3515, a Tata Motors application. Current catalogue coverage includes Clutch Parts and common replacement areas such as Clutch Master Cylinder; listed brands include TVS Girling.",
-    "short_description": "Tata 3515: 1 active parts mapped across Clutch Parts.",
+    "description": "Souviks lists 2 active spare parts for Tata 3515, a Tata Motors application. Current catalogue coverage includes Clutch Parts and common replacement areas such as Clutch Master Cylinder; listed brands include TVS Girling.",
+    "short_description": "Tata 3515: 2 active parts mapped across Clutch Parts.",
     "categories": [
       {
         "id": "clutch-parts",
@@ -7751,13 +7750,14 @@
     ],
     "featured_products": [],
     "products": [
-      "SVKS000119"
+      "SVKS000119",
+      "SVKS000482"
     ],
-    "product_count": 1,
+    "product_count": 2,
     "featured": false,
     "active": true,
     "seo": {
-      "description": "Souviks lists 1 active spare parts for Tata 3515, a Tata Motors application. Current catalogue coverage includes Clutch Parts and common replacement areas such as Clutch Master Cylinder; listed brands include TVS Girling."
+      "description": "Souviks lists 2 active spare parts for Tata 3515, a Tata Motors application. Current catalogue coverage includes Clutch Parts and common replacement areas such as Clutch Master Cylinder; listed brands include TVS Girling."
     },
     "schema": {},
     "created_at": "2026-12-06",
