@@ -646,3 +646,10 @@ Source provenance: uploaded `SFL.pdf`, SHA-256 `f6af4ba895402db31f748770b9a83f40
 - [x] Add manifest, dimension, component-pair, locale and structured-data regression coverage.
 - [ ] Keep SVKS000814 and SVKS000815 as assembly-only references until separate component MPNs are explicitly documented.
 - [ ] Continue to keep PR #291 Draft and do not release while the GitHub approval gate remains active.
+
+
+## Product-fitment accuracy correction — 19 December 2026
+
+- [x] Reconcile the TVS Girling 29068161 part-number evidence against the existing Tata LPT mapping. Supplier/invoice evidence identifies a Tata TML / LPO-series assembly, not a specific LPT chassis/model.
+- [x] Stage a persistent vehicle-mapping removal and a bounded product description. Keep the product URL, exact reference, price and system-level applications intact.
+- [ ] Verify the regenerated English, Hindi and Bengali PDPs and confirm the SKU is absent from the Tata LPT entity page. The Draft preview workflow must execute before this can be marked verified.
