@@ -311,11 +311,19 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                         "OEM/reference values must retain a separate, accurate field label.",
                     )
                 offers = product.get("offers")
+                self.assertIn("In Stock", visible_text, "The confirmed stock state must be visible on the PDP.")
+                self.assertIn("Condition", visible_text, "The product condition must be visible on the PDP.")
+                self.assertIn("New", visible_text, "The confirmed new condition must be visible on the PDP.")
                 if isinstance(offers, dict):
-                    self.assertNotIn(
-                        "availability",
-                        offers,
-                        "Do not infer stock availability when the catalogue has no verified stock state.",
+                    self.assertEqual(
+                        offers.get("availability"),
+                        "https://schema.org/InStock",
+                        "Offer availability must match the confirmed catalogue stock state.",
+                    )
+                    self.assertEqual(
+                        offers.get("itemCondition"),
+                        "https://schema.org/NewCondition",
+                        "Offer itemCondition must match the confirmed catalogue condition.",
                     )
 
 
@@ -337,6 +345,18 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     self.assertIn(expected["part"], parser.metadata.get("description", ""))
                     product = _structured_product(parser)
                     self.assertEqual(product.get("mpn"), expected["part"])
+                    localized_visible = " ".join(parser.visible_text_parts)
+                    self.assertIn(
+                        {"en": "In Stock", "bn": "স্টকে উপলব্ধ", "hi": "स्टॉक में उपलब्ध"}[language],
+                        localized_visible,
+                    )
+                    self.assertIn(
+                        {"en": "New", "bn": "নতুন", "hi": "नया"}[language],
+                        localized_visible,
+                    )
+                    if isinstance(product.get("offers"), dict):
+                        self.assertEqual(product["offers"].get("availability"), "https://schema.org/InStock")
+                        self.assertEqual(product["offers"].get("itemCondition"), "https://schema.org/NewCondition")
                     for hreflang in ("en-IN", "bn-IN", "hi-IN", "x-default"):
                         self.assertIn(f'hreflang="{hreflang}"', source)
 
