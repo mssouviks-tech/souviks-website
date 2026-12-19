@@ -3597,8 +3597,8 @@ def sync_static_product_images():
                 }.get(lang, "Confirm vehicle application")
                 vehicle_label_pattern = "|".join(re.escape(label) for label in vehicle_row_labels)
                 vehicle_row_pattern = (
-                    r'(<div\\b[^>]*class=["\\'][^"\\']*\\bpdp-row\\b[^"\\']*["\\'][^>]*>\\s*'
-                    r'<strong>\\s*(?:' + vehicle_label_pattern + r')\\s*</strong>\\s*<span>)(.*?)(</span>\\s*</div>)'
+                    r'(<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>\s*'
+                    r'<strong>\s*(?:' + vehicle_label_pattern + r')\s*</strong>\s*<span>)(.*?)(</span>\s*</div>)'
                 )
                 text = re.sub(
                     vehicle_row_pattern,
