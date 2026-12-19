@@ -12,7 +12,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "audit"))
 
-from merchant_readiness import inspect_product_page, money, unique_product_rows  # noqa: E402
+from merchant_readiness import (
+    build_mpn_review_queue,
+    catalogue_mpn_value,
+    inspect_product_page,
+    money,
+    unique_product_rows,
+)  # noqa: E402
 
 
 class MerchantReadinessTests(unittest.TestCase):
@@ -153,6 +159,83 @@ class MerchantReadinessTests(unittest.TestCase):
         selected = unique_product_rows(rows)
         self.assertEqual(selected["SVKS000001"]["path"], "en/products/example.html")
         self.assertEqual(selected["SVKS000002"]["path"], "bn/products/second.html")
+
+    def test_catalogue_mpn_value_does_not_promote_internal_or_cross_reference_values(self) -> None:
+        product = {
+            "id": "SVKS000999",
+            "part_number": "",
+            "manufacturer_part_number": "",
+            "oem_numbers": ["OEM-123"],
+            "alternate_part_numbers": ["ALT-456"],
+            "cross_references": ["CROSS-789"],
+            "gtin13": "8901234567890",
+        }
+        self.assertEqual(catalogue_mpn_value(product), "")
+        self.assertEqual(catalogue_mpn_value({"part_number": "MP  58"}), "MP 58")
+
+    def test_mpn_review_queue_records_evidence_without_inventing_candidates(self) -> None:
+        products = [
+            {
+                "id": "SVKS000999",
+                "slug": "washer-example",
+                "brand_name": "TVS Girling",
+                "product_name": "10 mm Benjo Washer",
+                "category_name": "Fasteners & Hardware",
+                "subcategory_name": "Washer",
+                "part_number": "",
+                "manufacturer_part_number": "",
+                "hsn_supplier_invoice_match_status": "matched",
+                "hsn_supplier_invoice_source_names": ["TVS Girling - 10 mm Benjo Washer"],
+                "hsn_supplier_invoice_source_file": "hsn.xlsx",
+                "hsn_stock_reference_status": "unique_consistent",
+                "hsn_stock_reference_record_count": 1,
+                "hsn_stock_reference_source_files": ["hsn-reference-part-1.csv"],
+            },
+            {
+                "id": "SVKS000998",
+                "brand_name": "Fleetguard",
+                "product_name": "Priced Filter",
+                "part_number": "LF99999",
+                "selling_price": 100,
+            },
+            {
+                "id": "SVKS000997",
+                "brand_name": "Rider",
+                "product_name": "Unknown PU Connector",
+                "part_number": "",
+                "manufacturer_part_number": "",
+                "hsn_stock_reference_status": "not_in_source",
+            },
+        ]
+
+        report = build_mpn_review_queue(products)
+
+        self.assertEqual(report["summary"]["active_products_missing_mpn"], 2)
+        self.assertEqual(report["summary"]["with_supplier_invoice_match"], 1)
+        self.assertEqual(report["summary"]["with_unique_consistent_hsn_stock_reference"], 1)
+        self.assertEqual(report["summary"]["not_in_hsn_stock_reference_source"], 1)
+        self.assertEqual(report["summary"]["with_no_mpn_candidate"], 2)
+        self.assertEqual(
+            report["evidence_intersections"],
+            [
+                {
+                    "supplier_invoice_match_status": "matched",
+                    "hsn_stock_reference_status": "unique_consistent",
+                    "count": 1,
+                },
+                {
+                    "supplier_invoice_match_status": "not_recorded",
+                    "hsn_stock_reference_status": "not_in_source",
+                    "count": 1,
+                },
+            ],
+        )
+        item = next(row for row in report["items"] if row["product_id"] == "SVKS000999")
+        self.assertIsNone(item["mpn_candidate"])
+        self.assertEqual(item["supplier_invoice_source_descriptions"], ["TVS Girling - 10 mm Benjo Washer"])
+        self.assertEqual(item["supplier_invoice_source_file"], "hsn.xlsx")
+        self.assertEqual(item["review_status"], "awaiting_manufacturer_or_supplier_evidence")
+        self.assertEqual(len(report["items"]), 2)
 
     def test_mpn_whitespace_is_normalized_like_the_structured_data_validator(self) -> None:
         self.product["part_number"] = "MP  58"

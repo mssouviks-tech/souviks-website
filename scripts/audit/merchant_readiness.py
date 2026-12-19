@@ -12,6 +12,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
@@ -91,6 +92,118 @@ def types(node: dict[str, Any]) -> set[str]:
 
 def catalogue_price(product: dict[str, Any]) -> Decimal | None:
     return money(product.get("selling_price"))
+
+
+def catalogue_mpn_value(product: dict[str, Any]) -> str:
+    """Return only an explicit catalogue identifier used by the current MPN check.
+
+    Never derive MPN from the Souviks internal SKU, HSN, GTIN, OEM lists,
+    alternate references or cross-reference arrays.
+    """
+    raw = (
+        product.get("part_number")
+        or product.get("partNumber")
+        or product.get("manufacturer_part_number")
+    )
+    return SPACE_RE.sub(" ", str(raw or "").strip())
+
+
+def _text_values(value: Any) -> list[str]:
+    values = value if isinstance(value, list) else [value]
+    return [clean_text(item) for item in values if clean_text(item)]
+
+
+def build_mpn_review_queue(products: Any) -> dict[str, Any]:
+    """Build an audit-only SKU queue for active products without an explicit MPN."""
+    rows = []
+    for product in products or []:
+        if not isinstance(product, dict) or product.get("active") is False:
+            continue
+        product_id = clean_text(product.get("id"))
+        if not product_id or catalogue_mpn_value(product):
+            continue
+
+        invoice_status = clean_text(product.get("hsn_supplier_invoice_match_status")).casefold()
+        stock_status = clean_text(product.get("hsn_stock_reference_status")).casefold()
+        invoice_names = _text_values(product.get("hsn_supplier_invoice_source_names"))
+        invoice_files = _text_values(product.get("hsn_supplier_invoice_source_file"))
+        stock_files = _text_values(product.get("hsn_stock_reference_source_files"))
+        try:
+            stock_record_count = max(0, int(product.get("hsn_stock_reference_record_count") or 0))
+        except (TypeError, ValueError):
+            stock_record_count = 0
+
+        rows.append({
+            "product_id": product_id,
+            "slug": clean_text(product.get("slug")),
+            "brand": clean_text(product.get("brand_name") or product.get("brand")),
+            "product_name": clean_text(product.get("product_name") or product.get("name")),
+            "category": clean_text(product.get("category_name") or product.get("category")),
+            "subcategory": clean_text(product.get("subcategory_name") or product.get("subcategory")),
+            "supplier_invoice_match_status": invoice_status or "not_recorded",
+            "supplier_invoice_source_file": invoice_files[0] if invoice_files else None,
+            "supplier_invoice_source_descriptions": invoice_names,
+            "hsn_stock_reference_status": stock_status or "not_recorded",
+            "hsn_stock_reference_record_count": stock_record_count,
+            "hsn_stock_reference_source_files": stock_files,
+            "mpn_candidate": None,
+            "review_status": "awaiting_manufacturer_or_supplier_evidence",
+            "review_note": (
+                "Product-name reconciliation and HSN stock-reference status do not establish "
+                "a manufacturer part number. Obtain a manufacturer catalogue, supplier product "
+                "master, or readable product/pack label before updating the catalogue."
+            ),
+        })
+
+    rows.sort(key=lambda row: (
+        row["brand"].casefold(),
+        row["product_name"].casefold(),
+        row["product_id"],
+    ))
+    brand_counts = Counter(row["brand"] or "Unspecified" for row in rows)
+    category_counts = Counter(row["category"] or "Unspecified" for row in rows)
+    evidence_counts = Counter((
+        row["supplier_invoice_match_status"],
+        row["hsn_stock_reference_status"],
+    ) for row in rows)
+
+    return {
+        "summary": {
+            "active_products_missing_mpn": len(rows),
+            "with_supplier_invoice_match": sum(
+                row["supplier_invoice_match_status"] == "matched" for row in rows
+            ),
+            "with_unique_consistent_hsn_stock_reference": sum(
+                row["hsn_stock_reference_status"] == "unique_consistent" for row in rows
+            ),
+            "not_in_hsn_stock_reference_source": sum(
+                row["hsn_stock_reference_status"] == "not_in_source" for row in rows
+            ),
+            "with_no_mpn_candidate": sum(row["mpn_candidate"] is None for row in rows),
+        },
+        "evidence_intersections": [
+            {
+                "supplier_invoice_match_status": invoice_status,
+                "hsn_stock_reference_status": stock_status,
+                "count": count,
+            }
+            for (invoice_status, stock_status), count in sorted(evidence_counts.items())
+        ],
+        "by_brand": [
+            {"brand": label, "count": count}
+            for label, count in sorted(brand_counts.items(), key=lambda item: (-item[1], item[0].casefold()))
+        ],
+        "by_category": [
+            {"category": label, "count": count}
+            for label, count in sorted(category_counts.items(), key=lambda item: (-item[1], item[0].casefold()))
+        ],
+        "items": rows,
+        "scope_note": (
+            "Internal audit queue only. It does not alter catalogue values or emit MPN markup. "
+            "HSN invoice and stock-reference fields are provenance indicators, not manufacturer "
+            "part-number evidence."
+        ),
+    }
 
 
 def visible_price(page: str) -> Decimal | None:
@@ -250,15 +363,7 @@ def inspect_product_page(path: Path, product: dict[str, Any]) -> dict[str, Any]:
     if not noindex and expected_sku and schema_sku != expected_sku:
         errors.append(f"Product.sku {schema_sku!r} does not match catalogue ID {expected_sku!r}")
 
-    expected_mpn = SPACE_RE.sub(
-        " ",
-        str(
-            product.get("part_number")
-            or product.get("partNumber")
-            or product.get("manufacturer_part_number")
-            or ""
-        ).strip(),
-    )
+    expected_mpn = catalogue_mpn_value(product)
     schema_mpn = SPACE_RE.sub(" ", str(product_node.get("mpn") or "").strip())
     if not noindex and expected_mpn and schema_mpn != expected_mpn:
         errors.append(f"Product.mpn {schema_mpn!r} does not match catalogue part number {expected_mpn!r}")
@@ -360,6 +465,7 @@ def build_report() -> dict[str, Any]:
     }
     policy = inspect_organization_policy()
     unique_rows = unique_product_rows(indexable)
+    mpn_review_queue = build_mpn_review_queue(by_id.values())
     unique_summary = {
         "unique_indexable_catalogue_products": len(unique_rows),
         "unique_products_with_positive_price": sum(row["catalogue_has_positive_price"] for row in unique_rows.values()),
@@ -385,6 +491,7 @@ def build_report() -> dict[str, Any]:
         "assessment": "diagnostic_only_not_a_Merchant_Center_approval",
         "summary": counts,
         "unique_product_summary": unique_summary,
+        "mpn_review_queue": mpn_review_queue,
         "unpriced_products": unpriced_products,
         "organization_policy": policy,
         "coverage_gaps": {
@@ -410,6 +517,7 @@ def build_report() -> dict[str, Any]:
             "Condition and GTIN are counted only when explicitly supplied in catalogue data or Product/Offer JSON-LD; no defaults are inferred.",
             "Shipping and returns markup are reported as coverage gaps. Their values require approved, machine-readable commercial policy data.",
             "This report does not inspect Merchant Center diagnostics, account disapprovals, feed matching or Google URL Inspection.",
+            "MPN review queue entries are audit-only; internal SKUs, HSN values, invoice descriptions, OEM lists and cross-references are not promoted to Product.mpn.",
         ],
     }
 
