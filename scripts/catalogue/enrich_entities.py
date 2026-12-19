@@ -32,16 +32,14 @@ def stabilize_entity_font_display(page: str) -> str:
     """
     def update_google_fonts_link(match: re.Match[str]) -> str:
         tag = match.group(0)
-        if not re.search(r"https://fonts\\.googleapis\\.com/css2\\?", tag, flags=re.I):
+        if "https://fonts.googleapis.com/css2?" not in tag:
             return tag
-        return re.sub(
-            r"([?&])display=swap\\b",
-            r"\\1display=optional",
-            tag,
-            flags=re.I,
+        return (
+            tag.replace("&amp;display=swap", "&amp;display=optional")
+            .replace("&display=swap", "&display=optional")
         )
 
-    return re.sub(r"<link\\b[^>]*>", update_google_fonts_link, page, flags=re.I | re.S)
+    return re.sub(r"<link[^>]*>", update_google_fonts_link, page, flags=re.I | re.S)
 
 OFFICIAL_BRANDS = {
     "bosch": {"website": "https://www.bosch.in/", "country": "Germany"},
