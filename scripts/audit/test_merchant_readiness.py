@@ -163,6 +163,7 @@ class MerchantReadinessTests(unittest.TestCase):
                 "priceCurrency": "INR",
                 "price": 1250.50,
                 "availability": "https://schema.org/InStock",
+                "itemCondition": "https://schema.org/NewCondition",
             },
         }))
         self.assertEqual(result["errors"], [])
