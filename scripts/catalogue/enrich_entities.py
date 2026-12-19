@@ -699,7 +699,7 @@ def entity_application_navigation(kind, item, products, language, entity_indexes
     links = [
         f'<a class="entity-quick-nav__link" href="/{lang}/vehicles/{esc(details["slug"])}">'
         f'{esc(details["name"])}'
-        f'<span class="entity-quick-nav__count" title="Tata Genuine Parts products mapped to this application">{details["count"]}</span></a>'
+        f'<span class="entity-quick-nav__count" title="Tata Genuine Parts records linked through recorded applications and indexed vehicle aliases">{details["count"]}</span></a>'
         for _, details in ranked
     ]
     return (
