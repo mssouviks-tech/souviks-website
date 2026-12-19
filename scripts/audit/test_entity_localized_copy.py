@@ -293,7 +293,7 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         self.assertIn("Filters (19)", hero)
         self.assertIn("Clutch Parts (11)", hero)
         self.assertIn("Brakes (9)", hero)
-        self.assertIn("Tata Ace, Tata Magic and Tata LPT", hero)
+        self.assertIn("Tata Ace, Tata Magic, Tata LPT", hero)
         self.assertIn("product's application and exact fitment", hero)
         self.assertNotIn("authorised", hero.casefold())
         self.assertNotIn("official stockist", hero.casefold())
