@@ -150,7 +150,7 @@ class EntityGroupNavigationTests(unittest.TestCase):
                 "/en/vehicles/tata-lpt",
             ],
         )
-        self.assertIn('>Tata Ace<span class="entity-quick-nav__count" title="Tata Genuine Parts products mapped to this application">2</span>', markup)
+        self.assertIn('>Tata Ace<span class="entity-quick-nav__count" title="Tata Genuine Parts records linked through recorded applications and indexed vehicle aliases">2</span>', markup)
         self.assertNotIn("Tata Super Ace", markup)
         self.assertNotIn("Universal", markup)
 
