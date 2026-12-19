@@ -21,6 +21,28 @@ from product_card import product_card_html
 ROOT = Path(__file__).resolve().parents[2]
 LANGUAGES = ("en", "hi", "bn")
 
+
+def stabilize_entity_font_display(page: str) -> str:
+    """Prevent a late Google Fonts swap from shifting rendered entity-page text.
+
+    The optional display policy still downloads Inter/Poppins, and uses them when
+    they are ready in the initial font-display window. On slower connections the
+    page keeps its fallback metrics for that navigation instead of swapping late.
+    Only Google Fonts stylesheet links are changed.
+    """
+    def update_google_fonts_link(match: re.Match[str]) -> str:
+        tag = match.group(0)
+        if not re.search(r"https://fonts\\.googleapis\\.com/css2\\?", tag, flags=re.I):
+            return tag
+        return re.sub(
+            r"([?&])display=swap\\b",
+            r"\\1display=optional",
+            tag,
+            flags=re.I,
+        )
+
+    return re.sub(r"<link\\b[^>]*>", update_google_fonts_link, page, flags=re.I | re.S)
+
 OFFICIAL_BRANDS = {
     "bosch": {"website": "https://www.bosch.in/", "country": "Germany"},
     "skf": {"website": "https://www.skf.com/", "country": "Sweden"},
@@ -1869,6 +1891,7 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
             if not path.exists():
                 continue
             page = path.read_text(encoding="utf-8")
+            page = stabilize_entity_font_display(page)
             if kind == "brand":
                 page = update_page_title(page, brand_page_title(item.get("name"), lang))
             elif kind == "vehicle":
