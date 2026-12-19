@@ -259,7 +259,7 @@ class MerchantReadinessTests(unittest.TestCase):
             self.assertIsNotNone(title)
             self.assertNotIn(mpn, title.group(1))
             description = re.search(
-                r'<meta[^>]+name=["\\']description["\\'][^>]+content=["\\']([^"\\']*)["\\']',
+                r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)["\']',
                 page,
                 flags=re.I | re.S,
             )
