@@ -544,3 +544,48 @@ The 16 December PageSpeed report recorded a Tata Genuine Parts mobile CLS of **0
 - [ ] **Full Catalogue PR Release Gate / Lighthouse release validation** — skipped because PR #291 remains Draft. Do not mark the PR ready, merge it or deploy it as part of this update.
 
 The code-level layout-shift correction is verified by the final three-run mobile comparison and the full regression matrix. The older PSI 0.142 result remains an unverified historical value pending a separately accessible preview deployment; production was not changed.
+
+
+## 19 December 2026 — Product structured-data and Merchant listing readiness audit
+
+The next P1 technical task is now implemented as a repeatable, generated-output audit. This is a **readiness and data-parity diagnostic**, not a Merchant Center account approval, feed activation or Google indexing verdict.
+
+### Audit implementation and validation
+
+- [x] Added `scripts/audit/merchant_readiness.py` to compare the canonical active catalogue, generated EN/HI/BN product pages, visible PDP prices and Product/Offer JSON-LD.
+- [x] Added `scripts/audit/test_merchant_readiness.py` for price parity, INR handling, explicit availability, quote-only products, single-Offer enforcement, MPN whitespace normalization and per-product locale deduplication.
+- [x] Wired the generated-output audit into `.github/workflows/seo-draft-category-preview.yml` after catalogue generation and the existing Product/BreadcrumbList structured-data validator. The JSON report is uploaded as a workflow artifact.
+- [x] **SEO Draft Category Preview Build** — run `50477570385` completed successfully (**34/34 steps**). The new unit test, full Product/BreadcrumbList structured-data audit and Merchant readiness audit all passed.
+- [x] **Merchant readiness report** — artifact `merchant-readiness-report-pr-291-50477570385` produced from the generated catalogue. It reports **0 hard price/schema parity errors**.
+
+### Measured generated-catalogue coverage
+
+The active catalogue has **2,068 unique products** and the generated EN/HI/BN output has **6,204 indexable PDPs**.
+
+| Check | Result | Interpretation |
+|---|---:|---|
+| Product JSON-LD | 6,204 / 6,204 pages | Product schema present on every audited PDP |
+| Product image and primary-image parity | 6,204 / 6,204 pages | Schema image present and first image agrees with catalogue primary image |
+| Positive catalogue selling price | 2,028 / 2,068 unique products | 40 active products have no positive selling price and must remain quote-only until priced |
+| Offer coverage | 6,084 / 6,204 pages | One Offer on every priced PDP; no Offer is invented for unpriced catalogue items |
+| Offer price vs catalogue and visible PDP | 6,084 / 6,084 priced pages | All audited prices agree and use INR |
+| Manufacturer part number | 1,900 / 2,068 unique products | 168 products have no explicit MPN in the catalogue |
+| Explicit GTIN | 0 / 2,068 unique products | No GTIN was supplied to the schema audit |
+| Explicit stock availability | 0 / 6,084 Offer pages | No recognized stock-state value is recorded; price, active status and Add to Cart UI are not stock evidence |
+| Item condition | 0 / 6,084 Offer pages | No condition field is sourced |
+| Offer shipping details | 0 / 6,084 Offer pages | No product-level structured shipping details are emitted |
+| Offer MerchantReturnPolicy | 0 / 6,084 Offer pages | No product-level return policy is emitted |
+| Organization shipping / return policy | Missing / missing | Organization JSON-LD does not yet publish these Merchant policy nodes |
+
+### Decisions and remaining dependencies
+
+- [x] Keep the 40 unpriced products without fabricated Offer prices. They require commercial price confirmation before they can be included as priced listings.
+- [x] Keep stock availability, condition and GTIN absent where source data is absent. Do not map “active”, catalogue presence, price or an Add to Cart button to `InStock`.
+- [x] Keep Offer price, visible price, catalogue price and primary-image parity as blocking generated-output checks.
+- [ ] Reconcile the 168 MPN gaps against supplier/manufacturer references; do not auto-fill OEM, alternate or cross-reference values into the branded Product.mpn field.
+- [ ] Obtain supplier-backed GTINs where available. Do not derive GTIN from Souviks internal IDs or other part references.
+- [ ] Establish a reliable stock-status source and its update process before adding `Offer.availability`.
+- [ ] Obtain approved structured shipping and return-policy data before adding Offer or Organization policy markup. The current shipping price varies with destination, packed/chargeable weight, dimensions, serviceability and carrier tariff; the refund policy is case-specific and subject to statutory rights. Do not encode a blanket return window or shipping promise.
+- [ ] Inspect Merchant Center account diagnostics, feed matching, free-listing status and item disapprovals after the account/feed data source is available. The repository audit does not inspect those account-level results or Google URL Inspection.
+
+The audit does not change catalogue prices, product status, stock, identifiers, shipping charges, legal terms, feed settings or production output. PR #291 remains Draft; no production deployment or Merchant Center feed activation was made. The full regression matrix and the separate mobile browser diagnostic remain distinct CI checks and are not represented by the 34/34 generated SEO build result.
