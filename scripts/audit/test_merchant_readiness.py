@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -163,8 +164,15 @@ class MerchantReadinessTests(unittest.TestCase):
         self.assertEqual(selected["SVKS000002"]["path"], "bn/products/second.html")
 
     def test_unominda_tail_lamp_mpn_is_source_backed_and_emitted_without_visible_disclosure(self) -> None:
-        products = json.loads((ROOT / "assets" / "data" / "products.json").read_text(encoding="utf-8"))
+        products = json.loads((ROOT / "assets" / "data" / "catalogue-index.json").read_text(encoding="utf-8"))
         product = next(row for row in products if row.get("id") == "SVKS000558")
+        active_products = [row for row in products if row.get("active") is not False]
+        products_missing_mpn = [
+            row for row in active_products
+            if not str(row.get("part_number") or row.get("partNumber") or row.get("manufacturer_part_number") or "").strip()
+        ]
+        self.assertEqual(len(active_products), 2068)
+        self.assertEqual(len(products_missing_mpn), 167)
         evidence = json.loads(
             (ROOT / "assets" / "data" / "product-mpn-evidence-2026-12-19.json").read_text(encoding="utf-8")
         )

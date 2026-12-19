@@ -77,3 +77,25 @@ These are provenance indicators, not manufacturer part numbers. The original 168
 For each remaining SKU, require a manufacturer catalogue/product master, a supplier document that explicitly names the manufacturer-assigned number, or a legible product/carton label. Record the evidence URL/document, date, exact variant and reviewer before changing catalogue data. Keep internal SKUs, HSNs, GTINs, OEM references and cross-references separate. Generic nuts, bolts, washers and fittings without an assigned code remain blank.
 
 The generated Merchant-readiness report carries the SKU-level queue. The 167 remaining records are data-quality follow-ups, not price/schema parity errors. PR #291 remains Draft; no production release or Merchant Center feed activation is included.
+
+
+## Additional candidate review — BGL Sonalika pressure plate (held, not populated)
+
+SKU **SVKS000429 — BGL Pressure Plate 330 Dia Sonalika 4 Lever** is a plausible source-recovery target, but it is not yet safe to assign an MPN.
+
+The Souviks product page records 330 mm, Sonalika, four lever and tractor application, and its gallery shows the corresponding physical cover assembly. However, reference lists distinguish two variants:
+
+- **330CS4S** — 330 dia cover assembly for Sonalika, four lever, 8 holes.
+- **330CS4S12** — 330 dia cover assembly for Sonalika, four lever, 12 holes.
+
+The 2025 market list published under a Bharat Gears Limited heading includes the 12-hole code; a September 2025 clutch price-list result and an earlier trade listing distinguish the 8-hole and 12-hole variants. These are secondary trade/price-list references, not a current BGL technical approval document. BGL's public component catalogue does not expose a matching clutch-cover part-number record.
+
+The current Souviks product record and text description do not specify the number of mounting holes or the bolt-circle measurement. The available product images are not sufficiently unambiguous to certify the 8-hole vs 12-hole variant. Therefore **neither 330CS4S nor 330CS4S12 has been added**. Obtain a supplier invoice, BGL product label, measured mounting-hole count and bolt-circle confirmation first.
+
+Sources reviewed:
+- BGL public component catalogue: https://www.bharatgears.com/component-catalog.php
+- 2025 trade-market listing for BGL clutch parts: https://cdnc.heyzine.com/files/uploaded/v3/53020f8fe494ebf19e81c193d3a984fdc8d88319.pdf#page=56
+- September 2025 clutch price-list result distinguishing the variants: https://www.scribd.com/document/968088171/03-Xdil-Revised-Mrp-List-w-e-f-22-09-2025
+- Souviks SKU and image gallery: https://www.souviks.co.in/en/products/pressure-plate-330-dia-sonalika-4-lever
+
+This is a documented unresolved candidate, not a recovered MPN.
