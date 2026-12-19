@@ -243,13 +243,16 @@ def inspect_product_page(path: Path, product: dict[str, Any]) -> dict[str, Any]:
     if not noindex and expected_sku and schema_sku != expected_sku:
         errors.append(f"Product.sku {schema_sku!r} does not match catalogue ID {expected_sku!r}")
 
-    expected_mpn = str(
-        product.get("part_number")
-        or product.get("partNumber")
-        or product.get("manufacturer_part_number")
-        or ""
-    ).strip()
-    schema_mpn = str(product_node.get("mpn") or "").strip()
+    expected_mpn = SPACE_RE.sub(
+        " ",
+        str(
+            product.get("part_number")
+            or product.get("partNumber")
+            or product.get("manufacturer_part_number")
+            or ""
+        ).strip(),
+    )
+    schema_mpn = SPACE_RE.sub(" ", str(product_node.get("mpn") or "").strip())
     if not noindex and expected_mpn and schema_mpn != expected_mpn:
         errors.append(f"Product.mpn {schema_mpn!r} does not match catalogue part number {expected_mpn!r}")
     gtin_present = has_explicit_gtin(product, product_node)
@@ -333,6 +336,23 @@ def build_report() -> dict[str, Any]:
         "hard_error_count": sum(len(row["errors"]) for row in indexable),
     }
     policy = inspect_organization_policy()
+    unique_rows = {
+        row["product_id"]: row for row in indexable if row["product_id"]
+    }
+    unique_summary = {
+        "unique_indexable_catalogue_products": len(unique_rows),
+        "unique_products_with_positive_price": sum(row["catalogue_has_positive_price"] for row in unique_rows.values()),
+        "unique_products_without_positive_price": sum(not row["catalogue_has_positive_price"] for row in unique_rows.values()),
+        "unique_products_with_explicit_availability": sum(row["explicit_availability_present"] for row in unique_rows.values()),
+        "unique_products_with_item_condition": sum(row["item_condition_present"] for row in unique_rows.values()),
+        "unique_products_with_gtin": sum(row["gtin_present"] for row in unique_rows.values()),
+        "unique_products_with_mpn": sum(row["mpn_present"] for row in unique_rows.values()),
+    }
+    unpriced_products = [
+        {"product_id": product_id, "english_page": row["path"]}
+        for product_id, row in sorted(unique_rows.items())
+        if not row["catalogue_has_positive_price"] and row["path"].startswith("en/")
+    ]
     all_errors = [
         {"path": row["path"], "product_id": row["product_id"], "messages": row["errors"]}
         for row in indexable if row["errors"]
@@ -341,6 +361,8 @@ def build_report() -> dict[str, Any]:
         "schema_version": 1,
         "assessment": "diagnostic_only_not_a_Merchant_Center_approval",
         "summary": counts,
+        "unique_product_summary": unique_summary,
+        "unpriced_products": unpriced_products,
         "organization_policy": policy,
         "coverage_gaps": {
             "pages_without_explicit_availability": counts["indexable_matched_product_pages"] - counts["explicit_availability_pages"],
