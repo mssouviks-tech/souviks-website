@@ -47,7 +47,7 @@ class EntityFontDisplayPolicyTests(unittest.TestCase):
 
         font_links = [
             match.group(0)
-            for match in re.finditer(r"<link\\b[^>]*>", updated, flags=re.I | re.S)
+            for match in re.finditer(r"<link\b[^>]*>", updated, flags=re.I | re.S)
             if "fonts.googleapis.com/css2?" in match.group(0)
         ]
         self.assertEqual(len(font_links), 2)
@@ -70,7 +70,7 @@ class EntityFontDisplayPolicyTests(unittest.TestCase):
                 updated = stabilize_entity_font_display(sample_page(), language)
                 font_links = [
                     match.group(0)
-                    for match in re.finditer(r"<link\\b[^>]*>", updated, flags=re.I | re.S)
+                    for match in re.finditer(r"<link\b[^>]*>", updated, flags=re.I | re.S)
                     if "fonts.googleapis.com/css2?" in match.group(0)
                 ]
                 self.assertEqual(len(font_links), 2)
