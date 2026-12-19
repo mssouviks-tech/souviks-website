@@ -49,6 +49,7 @@ on:
       - "scripts/catalogue/build.py"
       - "scripts/catalogue/product_seo.py"
       - "scripts/catalogue/product_title.py"
+      - "scripts/audit/test_product_seo.py"
       - "scripts/audit/test_priority_product_page_seo_output.py"
       - "scripts/audit/merchant_readiness.py"
       - "scripts/audit/test_merchant_readiness.py"
@@ -203,6 +204,9 @@ jobs:
 
       - name: Verify generated priority product SEO output
         run: python3 scripts/audit/test_priority_product_page_seo_output.py
+
+      - name: Test product SEO helper contracts
+        run: python3 scripts/audit/test_product_seo.py
 
       - name: Test Merchant Center readiness audit
         run: python3 scripts/audit/test_merchant_readiness.py
