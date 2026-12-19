@@ -213,7 +213,7 @@ jobs:
       - name: Verify generated priority product SEO output
         run: python3 scripts/audit/test_priority_product_page_seo_output.py
 
-      - name: Verify TVS Girling 29068161 fitment guard
+      - name: Verify TVS Girling 29068161 and 29068117 fitment guards
         run: python3 scripts/audit/test_tvs_girling_29068161_fitment_guard.py
 
       - name: Test product SEO helper contracts
