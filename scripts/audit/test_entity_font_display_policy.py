@@ -34,7 +34,7 @@ def sample_page() -> str:
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
         'family=Inter:wght@400;700&amp;family=Poppins:wght@600;700&amp;display=swap" '
-        'media="print" onload="this.media=\\'all\\'">'
+        "media=\"print\" onload=\"this.media='all'\">"
         '<link rel="stylesheet" href="/assets/css/site-base.css?v=1&amp;display=swap">'
         '<noscript><link href="https://fonts.googleapis.com/css2?family=Inter&amp;display=swap" '
         'rel="stylesheet"></noscript>'
@@ -43,8 +43,7 @@ def sample_page() -> str:
 
 class EntityFontDisplayPolicyTests(unittest.TestCase):
     def test_english_pages_preload_critical_faces_and_keep_swap(self) -> None:
-        source = sample_page()
-        updated = stabilize_entity_font_display(source, "en")
+        updated = stabilize_entity_font_display(sample_page(), "en")
 
         self.assertEqual(updated.count("display=swap"), 2)
         self.assertNotIn("display=optional", updated)
@@ -89,7 +88,7 @@ class EntityFontDisplayPolicyTests(unittest.TestCase):
                     page = path.read_text(encoding="utf-8")
                     font_tags = [
                         match.group(0)
-                        for match in re.finditer(r"<link\\b[^>]*>", page, flags=re.I | re.S)
+                        for match in re.finditer(r"<link\b[^>]*>", page, flags=re.I | re.S)
                         if "fonts.googleapis.com/css2?" in match.group(0)
                     ]
                     if not font_tags:
@@ -97,7 +96,7 @@ class EntityFontDisplayPolicyTests(unittest.TestCase):
                     checked[language] += 1
                     preloads = [
                         match.group(0)
-                        for match in re.finditer(r"<link\\b[^>]*>", page, flags=re.I | re.S)
+                        for match in re.finditer(r"<link\b[^>]*>", page, flags=re.I | re.S)
                         if 'rel="preload"' in match.group(0)
                         and 'as="font"' in match.group(0)
                     ]
@@ -115,7 +114,7 @@ class EntityFontDisplayPolicyTests(unittest.TestCase):
                             violations.append(f"{relative}: unexpected Latin font preload on {language} page.")
 
         self.assertTrue(all(count > 0 for count in checked.values()), f"Missing generated entity pages: {checked}")
-        self.assertEqual(violations, [], "\\n".join(violations))
+        self.assertEqual(violations, [], "\n".join(violations))
 
 
 if __name__ == "__main__":
