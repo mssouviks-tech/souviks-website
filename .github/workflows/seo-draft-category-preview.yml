@@ -41,6 +41,10 @@ on:
       - "assets/data/catalogue-index.json"
       - "assets/data/product-offer-facts-approval-*.json"
       - "assets/data/product-mpn-evidence-*.json"
+      - "assets/data/vehicle-compatibility-overrides-2026-12-05.json"
+      - "assets/data/product-description-overrides-2026-12-19.json"
+      - "scripts/catalogue/apply_product_description_overrides.py"
+      - "scripts/audit/test_tvs_girling_29068161_fitment_guard.py"
       - "scripts/catalogue/enrich_entities.py"
       - "scripts/catalogue/generate_missing_brand_pages.py"
       - "scripts/audit/test_entity_titles.py"
@@ -149,6 +153,9 @@ jobs:
       - name: Correct the Tata Genuine DEF source record
         run: python3 scripts/catalogue/apply_def_product_accuracy_correction.py
 
+      - name: Apply reviewed product description accuracy overrides
+        run: python3 scripts/catalogue/apply_product_description_overrides.py
+
       - name: Generate entity pages from canonical catalogue data
         run: python3 scripts/catalogue/enrich_entities.py
 
@@ -205,6 +212,9 @@ jobs:
 
       - name: Verify generated priority product SEO output
         run: python3 scripts/audit/test_priority_product_page_seo_output.py
+
+      - name: Verify TVS Girling 29068161 fitment guard
+        run: python3 scripts/audit/test_tvs_girling_29068161_fitment_guard.py
 
       - name: Test product SEO helper contracts
         run: python3 scripts/audit/test_product_seo.py
