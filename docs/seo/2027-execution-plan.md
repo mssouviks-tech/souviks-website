@@ -201,7 +201,7 @@ Evidence and implementation detail: [GA4 live baseline and privacy finding](ga4-
 - [x] Capture page-level and individually page-filtered GSC query evidence for 16 high-impression product pages for 14 November–13 December 2026. Record anonymised-query limitations, duplicate-reference cases and query/fitment guardrails in `docs/seo/gsc-live-product-query-audit-2026-12-14.md`.
 - [x] Fix exact-word-boundary truncation in the product SEO title generator and add regressions for the 170 mm clutch-cover/disc set and Crown Wheel & Pinion title phrase.
 - [ ] Verify the regenerated product title/metadata outputs for the clutch set, Crown Wheel & Pinion and water pump pages in the latest PR preview and green CI.
-- [ ] Reconcile the two active `29068117` records (same TVS Girling part and manufacturer reference, different recorded applications) against supplier catalogues before merging records or changing public fitment.
+- [x] Reconcile the two active `29068117` records against the supplier part-number listing: the exact code is listed for Tata 2515/3515, so the broad Tata LPT tag on SVKS000482 has been corrected. The records remain separate because their active selling prices differ and inventory identity must be reconciled before merging or URL consolidation.
 - [ ] Review anomalous page-filtered GSC query associations for references absent from the corresponding product records; verify any possible cross-reference with supplier evidence before adding it.
 - [ ] Run a focused product snippet/CTR review for high-impression, low-CTR pages including 4PK-986SPV, 886399000003, 886720000003 and 29068161 without inventing fitment or part aliases.
 - [x] Verify and protect the path from homepage search matches to typed product/brand/category/vehicle routes, catalogue no-result Request-a-Part recovery, PDP compatible-vehicle evidence and Request Quote/Request a Part actions. The extended `scripts/regression/part-identification-contract.cjs` blocks regressions.
@@ -653,3 +653,10 @@ Source provenance: uploaded `SFL.pdf`, SHA-256 `f6af4ba895402db31f748770b9a83f40
 - [x] Reconcile the TVS Girling 29068161 part-number evidence against the existing Tata LPT mapping. Supplier/invoice evidence identifies a Tata TML / LPO-series assembly, not a specific LPT chassis/model.
 - [x] Stage a persistent vehicle-mapping removal and a bounded product description. Keep the product URL, exact reference, price and system-level applications intact.
 - [ ] Verify the regenerated English, Hindi and Bengali PDPs and confirm the SKU is absent from the Tata LPT entity page. The Draft preview workflow must execute before this can be marked verified.
+
+
+## TVS Girling 29068117 fitment reconciliation — 19 December 2026
+
+- [x] Reconcile the two active records against the exact part-number listing: TVS Girling 29068117 is listed as a CMC assembly for Tata 2515 / Tata 3515. Corrected SVKS000482 from generic Tata LPT to those exact models.
+- [x] Add a source-backed description and localized regression coverage for the Tata 2515/3515 PDP fitment; keep both stock SKUs and their existing part references intact.
+- [ ] Do not merge or canonicalize the two product URLs until the separate internal inventory records and different selling prices (₹1,249.00 and ₹1,334.75) are reconciled.
