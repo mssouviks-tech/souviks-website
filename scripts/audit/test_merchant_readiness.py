@@ -346,14 +346,14 @@ class MerchantReadinessTests(unittest.TestCase):
 
             english_page = (ROOT / "en" / "products" / f"{product['slug']}.html").read_text(encoding="utf-8")
             visible_part_row = re.search(
-                r'<strong>\\s*Part Number\\s*</strong>\\s*<span>(.*?)</span>',
+                r'<strong>\s*Part Number\s*</strong>\s*<span>(.*?)</span>',
                 english_page,
                 flags=re.I | re.S,
             )
             self.assertIsNotNone(visible_part_row)
             self.assertEqual(visible_part_row.group(1).strip(), values["assembly"])
             description = re.search(
-                r'<meta[^>]+name=["\\']description["\\'][^>]+content=["\\']([^"\\']*)["\\']',
+                r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)["\']',
                 english_page,
                 flags=re.I | re.S,
             )
