@@ -1,12 +1,28 @@
 # Manufacturer part-number gap review — 19 December 2026
 
-## Result
+## Current result
 
-The active catalogue contains **2,068 unique products**. The current structured-data audit can emit an explicit catalogue MPN for **1,900** of them. **168 active products (8.1%)** have no value in any of the current MPN source fields: part_number, partNumber or manufacturer_part_number.
+The baseline contained 2,068 active products: 1,900 with an explicit part identifier and 168 without one. One exact, manufacturer-backed recovery has now been applied. The current catalogue build is expected to report **1,901 products with an MPN and 167 remaining without an MPN**.
 
-These 168 are not being assigned placeholder values. Their Product JSON-LD continues to omit mpn until a manufacturer-assigned part number is evidenced.
+## First verified recovery
 
-## Gap distribution
+| SKU | Product | Manufacturer part number | Variant confirmation |
+|---|---|---|---|
+| SVKS000558 | UnoMinda Tail Lamp Signa 24V | TL-67027AML | RH, 24V |
+
+Uno Minda's catalogue page and brochure identify TL-67027AML as a Tail Light for Tata Signa. The manufacturer image marks the rear housing **RH - 24VOLT**. The counterpart TL-67028AML is separately listed for Tata Signa, but the manufacturer image marks it **LH - 24VOLT**. The Souviks four-view gallery matches the TL-67027AML lens layout, not the mirrored counterpart.
+
+Manufacturer sources:
+- https://unomindakart.com/product/uno-minda-tl-67027aml-tail-light-for-tata-signa
+- https://unomindakart.com//brochure/uno-minda-tl-67027aml-tail-light-for-tata-signa#page=1
+- https://unomindakart.com/product/uno-minda-tl-67028aml-tail-light-for-tata-signa
+- https://unomindakart.com//brochure/uno-minda-tl-67028aml-tail-light-for-tata-signa#page=1
+
+Only the separate `manufacturer_part_number` field is populated. The brand part-number fields `part_number` and `partNumber` remain blank, and `suppress_public_part_number` keeps the code out of the visible Part Number row, title and meta description. Product JSON-LD may carry the manufacturer-assigned code in `Product.mpn` for matching; this is not a general approval to reveal part numbers in marketing flyers or public catalogue copy.
+
+The recovery is stored in `assets/data/product-mpn-evidence-2026-12-19.json`. The catalogue build validates the source host, brand, SKU, product identity, RH/24V variant and no-conflict rule before applying it.
+
+## Remaining gap distribution
 
 ### By brand
 
@@ -23,12 +39,11 @@ These 168 are not being assigned placeholder values. Their Product JSON-LD conti
 | Comet | 1 |
 | GS | 1 |
 | BGL | 1 |
-| UnoMinda | 1 |
 | JMP | 1 |
 | Everest | 1 |
 | AutoPly | 1 |
 | Gulf | 1 |
-| **Total** | **168** |
+| **Total** | **167** |
 
 ### By category
 
@@ -37,47 +52,28 @@ These 168 are not being assigned placeholder values. Their Product JSON-LD conti
 | Fasteners & Hardware | 84 |
 | Air System | 49 |
 | Suspension & Steering | 11 |
-| Electricals | 9 |
+| Electricals | 8 |
 | Lubricants | 8 |
 | Clutch Parts | 3 |
 | Rubber Parts | 2 |
 | Cooling System | 1 |
 | Brakes | 1 |
-| **Total** | **168** |
+| **Total** | **167** |
 
-## Source evidence checked
+## Supplier-invoice and HSN provenance
 
-The current data has supplier-invoice and HSN stock-reference reconciliation indicators for some of the same products. They identify records to inspect, but they do not supply an MPN:
-
-| Supplier-invoice match status | HSN stock-reference status | Products |
+| Supplier-invoice match status | HSN stock-reference status | Products remaining |
 |---|---|---:|
-| matched | unique_consistent | 135 |
+| matched | unique_consistent | 134 |
 | not recorded | unique_consistent | 4 |
 | matched | not_in_source | 1 |
 | not recorded | not_in_source | 28 |
-| **Total** | | **168** |
+| **Total** | | **167** |
 
-- **136** records have a matched supplier-invoice reconciliation status. The stored source descriptions identify the product by brand and product name; they do not contain a manufacturer part number.
-- **139** records have a unique_consistent HSN stock-reference status. This status comes from HSN/source reconciliation and is not an MPN value.
-- **29** records are marked not_in_source in that HSN stock-reference dataset.
-- The 168 unresolved products have no populated oem_numbers, alternate_part_numbers or cross_references values that would provide a valid substitute identifier.
+These are provenance indicators, not manufacturer part numbers. The original 168-item cohort had 136 supplier-invoice matched records and 139 unique-consistent HSN stock references. The recovered UnoMinda item belonged to the matched/unique-consistent intersection; the remaining figures above are reduced by one. Invoice product descriptions did not carry a manufacturer-assigned number.
 
-The supplier-invoice and HSN counts overlap; they must not be added together.
+## Remaining resolution method
 
-## Required resolution method
+For each remaining SKU, require a manufacturer catalogue/product master, a supplier document that explicitly names the manufacturer-assigned number, or a legible product/carton label. Record the evidence URL/document, date, exact variant and reviewer before changing catalogue data. Keep internal SKUs, HSNs, GTINs, OEM references and cross-references separate. Generic nuts, bolts, washers and fittings without an assigned code remain blank.
 
-For each SKU, request and retain one of the following:
-
-1. Manufacturer catalogue or official product master that shows the brand's assigned part number.
-2. Supplier product master or invoice line that explicitly identifies the manufacturer-assigned part number, not just the product description or Souviks SKU.
-3. Legible product, carton or label photograph showing the manufacturer's code.
-
-Record the evidence source, document/page or image location, evidence date and reviewer with the SKU-level reconciliation. Enter only the confirmed manufacturer-assigned identifier in the appropriate catalogue field. Keep OEM vehicle references, HSN codes, GTINs, Souviks internal SKUs and unrelated cross-references separate.
-
-For generic products with no manufacturer-assigned number (for example, dimension-described nuts, bolts, washers or fittings), retain a blank MPN. A missing optional identifier is preferable to a fabricated or mislabelled value.
-
-## Implementation boundary
-
-The Merchant-readiness workflow now produces an internal mpn_review_queue in its JSON report artifact. It lists the affected SKUs, product identity, existing supplier-invoice/HSN status indicators, brand/category counts and mpn_candidate: null. Regression tests protect against using internal IDs, GTIN, HSN data, invoice descriptions, OEM lists, alternate numbers or cross-references as MPN.
-
-**No catalogue records were changed to fill these 168 gaps.** Prices, availability, condition, brand, fitment, URLs and public product presentation are unchanged by this audit-only task.
+The generated Merchant-readiness report carries the SKU-level queue. The 167 remaining records are data-quality follow-ups, not price/schema parity errors. PR #291 remains Draft; no production release or Merchant Center feed activation is included.

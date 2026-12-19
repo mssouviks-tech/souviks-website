@@ -582,8 +582,9 @@ The active catalogue has **2,068 unique products** and the generated EN/HI/BN ou
 - [x] Keep the 40 unpriced products without fabricated Offer prices. They require commercial price confirmation before they can be included as priced listings.
 - [x] Keep stock availability, condition and GTIN absent where source data is absent. Do not map “active”, catalogue presence, price or an Add to Cart button to `InStock`.
 - [x] Keep Offer price, visible price, catalogue price and primary-image parity as blocking generated-output checks.
-- [x] Build a SKU-level, audit-only queue for all 168 active products missing an MPN; group by brand/category and record existing supplier-invoice/HSN-source indicators without treating them as MPN evidence.
-- [ ] Reconcile the 168 MPN gaps against manufacturer catalogues, supplier product masters or readable product/pack labels. Populate the branded Product.mpn only from a manufacturer-assigned part number; do not substitute internal SKUs, HSN codes, OEM aliases or cross-references.
+- [x] Build a SKU-level, audit-only queue for the 168-product baseline; group by brand/category and record existing supplier-invoice/HSN-source indicators without treating them as MPN evidence.
+- [x] Recover and approve one manufacturer part number for UnoMinda Tail Lamp Signa 24V (SVKS000558): TL-67027AML. Exact-side matching is supported by the manufacturer catalogue and visual comparison with the opposite-hand TL-67028AML.
+- [ ] Reconcile the remaining 167 MPN gaps against manufacturer catalogues, supplier product masters or readable product/pack labels. Populate Product.mpn only from an exact manufacturer-assigned code; do not substitute internal SKUs, HSN codes, OEM aliases or cross-references.
 - [ ] Obtain supplier-backed GTINs where available. Do not derive GTIN from Souviks internal IDs or other part references.
 - [ ] Establish a reliable stock-status source and its update process before adding `Offer.availability`.
 - [ ] Obtain approved structured shipping and return-policy data before adding Offer or Organization policy markup. The current shipping price varies with destination, packed/chargeable weight, dimensions, serviceability and carrier tariff; the refund policy is case-specific and subject to statutory rights. Do not encode a blanket return window or shipping promise.
@@ -604,14 +605,14 @@ The audit does not change catalogue prices, product status, stock, identifiers, 
 No title, H1, URL, canonical, hreflang, product identifier, price, fitment, stock status or brand-authorisation claim is changed by this landing-page task.
 
 
-## 19 December 2026 — Manufacturer part-number gap triage
+## 19 December 2026 — Manufacturer part-number gap triage and first verified recovery
 
-- [x] Reconciled the current active catalogue (2,068 products) against the same explicit identifier fields used by the structured-data audit. **1,900 products have a catalogue part identifier; 168 have no part_number, partNumber or manufacturer_part_number value.**
-- [x] Classified the 168 unresolved products by brand and category. The largest brand groups are TVS Girling (83), Harish (30) and Rider (29); the largest categories are Fasteners & Hardware (84) and Air System (49).
-- [x] Checked available supplier/HSN reconciliation indicators. 136 records have a matched supplier-invoice reconciliation status; 139 have unique_consistent HSN stock-reference status and 29 are marked not_in_source. These sets overlap: 135 are invoice-matched and HSN-reference-consistent, 4 are HSN-reference-consistent without an invoice match, 1 is invoice-matched but absent from the HSN stock-reference source, and 28 have neither indicator.
-- [x] Confirmed that the invoice source descriptions are product names/descriptions, not manufacturer part-number values. HSN crosswalk status is HSN provenance only. The missing records contain no populated OEM-number, alternate-number or cross-reference arrays that could safely supply an MPN.
-- [x] Added mpn_review_queue to the generated Merchant-readiness JSON report. It lists each affected SKU, product identity, source-status indicators, grouped counts and an explicit mpn_candidate: null; it does not mutate catalogue records or emit MPN markup.
-- [x] Added regression tests to prevent the queue from promoting internal SKUs, GTIN, OEM arrays, alternates, cross-references, invoice descriptions or HSN metadata into an MPN.
-- [ ] Obtain manufacturer- or supplier-issued part-number evidence for each applicable product. Keep the MPN blank when no manufacturer-assigned code exists; do not invent one for generic fasteners or fittings.
+- [x] Baseline audit: 2,068 active products; 1,900 had an explicit product part identifier and 168 did not.
+- [x] Added an audit-only queue grouped by brand/category, with supplier-invoice and HSN-reference provenance indicators.
+- [x] Reconciled one missing UnoMinda identifier against the manufacturer catalogue and exact visual variant: SVKS000558 — Tail Lamp Signa 24V — manufacturer part number TL-67027AML (RH, 24V). The opposite-hand counterpart TL-67028AML is explicitly excluded.
+- [x] Applied the source-backed MPN using a dated manifest during catalogue build. It is retained for Product.mpn structured data; the visible Part Number row, title and meta description remain suppressed for this SKU.
+- [x] Added tests for manifest validation, source domain/brand identity, no-conflict handling, generated Product JSON-LD and non-disclosure in public copy.
+- [x] Current build baseline after this one recovery: **1,901 products with an MPN and 167 remaining without one**.
+- [ ] Obtain source evidence for the remaining 167. Generic fasteners and fittings remain blank if no manufacturer-assigned number exists.
 
-The audit evidence and SKU queue are in the Merchant-readiness workflow artifact. The 168 entries are data-quality follow-ups, not 168 price/schema mismatches. Current Product JSON-LD continues to omit MPN where the source value is missing. No catalogue SKU, brand, price, stock, fitment, URLs or public product presentation has been changed.
+The 167 remaining gaps consist of TVS Girling (83), Harish (30), Rider (29), HP (7), Bapi (4), Nirmal (3), Phoenix (2), CI (2), and one each for Comet, GS, BGL, JMP, Everest, AutoPly and Gulf. Source-invoice and HSN counts below reflect the original 168-item audit minus the recovered UnoMinda SKU. No guessed identifiers were added.

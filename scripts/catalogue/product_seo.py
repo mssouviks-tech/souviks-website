@@ -86,6 +86,10 @@ def product_identity(product: dict[str, Any]) -> str:
 
 
 def product_part_number(product: dict[str, Any]) -> str:
+    # Some manufacturer-backed MPNs are allowed in Product structured data
+    # while public part-number disclosure remains suppressed for the PDP.
+    if product.get("suppress_public_part_number") is True:
+        return ""
     # The catalogue's part_number is the branded product number. The
     # manufacturer_part_number field is often an OEM/vehicle cross-reference.
     return clean_text(

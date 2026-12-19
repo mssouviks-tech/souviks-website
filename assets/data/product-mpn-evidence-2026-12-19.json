@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-19",
+  "scope": "explicit_manufacturer_part_number_evidence",
+  "record_count": 1,
+  "policy": "Only exact, manufacturer-assigned identifiers with verified product and variant evidence may populate Product.mpn. Keep the identifier out of the visible part-number row, title and meta description when public disclosure is not approved.",
+  "records": [
+    {
+      "product_id": "SVKS000558",
+      "brand_id": "unominda",
+      "brand_name": "UnoMinda",
+      "product_name": "Tail Lamp Signa 24V",
+      "part_number": "TL-67027AML",
+      "source_type": "manufacturer_catalogue_visual_match",
+      "confidence": "high",
+      "field_to_update": "manufacturer_part_number",
+      "public_part_number_disclosure": "suppress_visible_and_meta",
+      "source_urls": [
+        "https://unomindakart.com/product/uno-minda-tl-67027aml-tail-light-for-tata-signa",
+        "https://unomindakart.com//brochure/uno-minda-tl-67027aml-tail-light-for-tata-signa#page=1"
+      ],
+      "matched_side": "RH",
+      "rated_voltage": "24V",
+      "vehicle_application": "Tata Signa",
+      "counterpart_comparison": {
+        "manufacturer_part_number": "TL-67028AML",
+        "source_urls": [
+          "https://unomindakart.com/product/uno-minda-tl-67028aml-tail-light-for-tata-signa",
+          "https://unomindakart.com//brochure/uno-minda-tl-67028aml-tail-light-for-tata-signa#page=1"
+        ],
+        "matched_side": "LH",
+        "reason_not_selected": "The manufacturer rear-view image marks TL-67028AML as LH 24V; the Souviks gallery matches the mirrored RH TL-67027AML layout."
+      },
+      "verification_method": "Compared the Souviks four-view product gallery with the Uno Minda manufacturer gallery. The Souviks front lens layout matches TL-67027AML; the reverse-side manufacturer image labels TL-67027AML RH - 24VOLT and the counterpart TL-67028AML LH - 24VOLT.",
+      "date_checked": "2026-12-19"
+    }
+  ]
+}

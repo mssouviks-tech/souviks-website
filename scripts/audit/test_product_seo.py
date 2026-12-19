@@ -331,6 +331,24 @@ class ProductSeoTests(unittest.TestCase):
         self.assertIsNone(schema_availability_url({"selling_price": 95}))
 
 
+    def test_suppressed_public_part_number_stays_out_of_copy_but_can_be_structured(self) -> None:
+        product = {
+            "brand_name": "UnoMinda",
+            "product_name": "Tail Lamp Signa 24V",
+            "name": "Tail Lamp Signa 24V",
+            "part_number": "",
+            "partNumber": "",
+            "manufacturer_part_number": "TL-67027AML",
+            "suppress_public_part_number": True,
+            "description": "UnoMinda Tail Lamp Signa 24V for the recorded Tata Signa application.",
+            "vehicles": ["Tata Signa"],
+        }
+        self.assertEqual(product_part_number(product), "")
+        snippet = build_product_meta_description(product)
+        schema_description = build_product_schema_description(product)
+        self.assertNotIn("TL-67027AML", snippet)
+        self.assertNotIn("TL-67027AML", schema_description)
+
     def test_explicit_condition_maps_to_schema_offer_item_condition(self) -> None:
         self.assertEqual(
             schema_item_condition_url({"condition": "new"}),

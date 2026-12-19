@@ -16,7 +16,9 @@ from merchant_readiness import (
     build_mpn_review_queue,
     catalogue_mpn_value,
     inspect_product_page,
+    jsonld_nodes,
     money,
+    types,
     unique_product_rows,
 )  # noqa: E402
 
@@ -159,6 +161,45 @@ class MerchantReadinessTests(unittest.TestCase):
         selected = unique_product_rows(rows)
         self.assertEqual(selected["SVKS000001"]["path"], "en/products/example.html")
         self.assertEqual(selected["SVKS000002"]["path"], "bn/products/second.html")
+
+    def test_unominda_tail_lamp_mpn_is_source_backed_and_emitted_without_visible_disclosure(self) -> None:
+        products = json.loads((ROOT / "assets" / "data" / "products.json").read_text(encoding="utf-8"))
+        product = next(row for row in products if row.get("id") == "SVKS000558")
+        evidence = json.loads(
+            (ROOT / "assets" / "data" / "product-mpn-evidence-2026-12-19.json").read_text(encoding="utf-8")
+        )
+        approval = next(row for row in evidence["records"] if row.get("product_id") == "SVKS000558")
+
+        self.assertEqual(product.get("manufacturer_part_number"), "TL-67027AML")
+        self.assertEqual(product.get("part_number"), "")
+        self.assertEqual(product.get("partNumber"), "")
+        self.assertTrue(product.get("suppress_public_part_number"))
+        self.assertEqual(approval["part_number"], "TL-67027AML")
+        self.assertEqual(approval["matched_side"], "RH")
+        self.assertEqual(approval["rated_voltage"], "24V")
+        self.assertEqual(approval["confidence"], "high")
+        self.assertTrue(any("unomindakart.com" in url for url in approval["source_urls"]))
+
+        page_path = ROOT / "en" / "products" / "tail-lamp-signa-24v.html"
+        page = page_path.read_text(encoding="utf-8")
+        nodes, errors = jsonld_nodes(page)
+        self.assertEqual(errors, [])
+        product_nodes = [node for node in nodes if "Product" in types(node)]
+        self.assertEqual(len(product_nodes), 1)
+        self.assertEqual(product_nodes[0].get("sku"), "SVKS000558")
+        self.assertEqual(product_nodes[0].get("mpn"), "TL-67027AML")
+
+        title = re.search(r"<title[^>]*>(.*?)</title>", page, flags=re.I | re.S)
+        self.assertIsNotNone(title)
+        self.assertNotIn("TL-67027AML", title.group(1))
+        description = re.search(
+            r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)["\']',
+            page,
+            flags=re.I | re.S,
+        )
+        self.assertIsNotNone(description)
+        self.assertNotIn("TL-67027AML", description.group(1))
+        self.assertIn("Available on request", page)
 
     def test_catalogue_mpn_value_does_not_promote_internal_or_cross_reference_values(self) -> None:
         product = {

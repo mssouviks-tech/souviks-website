@@ -336,6 +336,85 @@ def reconcile_catalogue_projections():
     def text(v):
         return str(v or "").strip()
 
+    # Apply manufacturer-backed MPN evidence through a dated, idempotent overlay.
+    # The branded number is retained in structured data, while this record's
+    # disclosure policy keeps it out of the visible part-number row and snippets.
+    mpn_evidence_path = ROOT / "assets/data/product-mpn-evidence-2026-12-19.json"
+    try:
+        mpn_evidence = json.loads(mpn_evidence_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Invalid product MPN evidence manifest: {exc}")
+    mpn_records = mpn_evidence.get("records") if isinstance(mpn_evidence, dict) else None
+    if (
+        not isinstance(mpn_evidence, dict)
+        or mpn_evidence.get("schema_version") != 1
+        or mpn_evidence.get("reviewed_on") != "2026-12-19"
+        or mpn_evidence.get("scope") != "explicit_manufacturer_part_number_evidence"
+        or not isinstance(mpn_records, list)
+        or len(mpn_records) != mpn_evidence.get("record_count")
+    ):
+        raise SystemExit("Product MPN evidence manifest has an unsupported schema or record count")
+
+    mpn_catalogue_by_id = {
+        text(product.get("id")): product
+        for product in catalogue
+        if isinstance(product, dict) and text(product.get("id"))
+    }
+    seen_mpn_ids = set()
+    applied_mpn_count = 0
+    for approval in mpn_records:
+        if not isinstance(approval, dict):
+            raise SystemExit("Every product MPN evidence record must be an object")
+        product_id = text(approval.get("product_id"))
+        part_number = text(approval.get("part_number"))
+        source_urls = approval.get("source_urls")
+        if (
+            not product_id
+            or product_id in seen_mpn_ids
+            or not part_number
+            or text(approval.get("source_type")) != "manufacturer_catalogue_visual_match"
+            or text(approval.get("confidence")) != "high"
+            or text(approval.get("field_to_update")) != "manufacturer_part_number"
+            or text(approval.get("public_part_number_disclosure")) != "suppress_visible_and_meta"
+            or not isinstance(source_urls, list)
+            or not source_urls
+            or text(approval.get("brand_id")) != "unominda"
+            or text(approval.get("product_name")) != "Tail Lamp Signa 24V"
+            or text(approval.get("matched_side")) != "RH"
+            or text(approval.get("rated_voltage")) != "24V"
+        ):
+            raise SystemExit(f"Invalid or duplicate manufacturer MPN evidence for {product_id!r}")
+        seen_mpn_ids.add(product_id)
+
+        for source_url in source_urls:
+            parsed_source = urlparse(text(source_url))
+            if parsed_source.scheme != "https" or parsed_source.hostname != "unomindakart.com":
+                raise SystemExit(f"MPN source URL is not on the approved Uno Minda domain: {source_url!r}")
+
+        product = mpn_catalogue_by_id.get(product_id)
+        if product is None:
+            raise SystemExit(f"MPN evidence references unknown catalogue SKU: {product_id}")
+        if (
+            product.get("active") is False
+            or text(product.get("brand_id")).casefold() != "unominda"
+            or text(product.get("product_name") or product.get("name")) != "Tail Lamp Signa 24V"
+            or text(product.get("vehicles") and ", ".join(product.get("vehicles") or [])) != "Tata Signa"
+        ):
+            raise SystemExit(f"MPN evidence identity does not match catalogue SKU: {product_id}")
+
+        existing_mpn = text(product.get("manufacturer_part_number"))
+        if existing_mpn and existing_mpn != part_number:
+            raise SystemExit(f"Conflicting manufacturer MPN already exists for {product_id}: {existing_mpn!r}")
+        if text(product.get("part_number") or product.get("partNumber")):
+            raise SystemExit(f"Refusing to overwrite an existing visible part number for {product_id}")
+
+        product["manufacturer_part_number"] = part_number
+        product["suppress_public_part_number"] = True
+        applied_mpn_count += 1
+
+    if applied_mpn_count:
+        print(f"Applied {applied_mpn_count} manufacturer-backed MPN evidence record(s).")
+
     # Apply Souviks' dated verification of the 90 ASK brake-lining SKUs.
     # The image reconciliation below still validates the actual binary assets.
     ask_batch_approval_path = ROOT / "assets/data/ask-product-verification-approval-2026-12-04.json"

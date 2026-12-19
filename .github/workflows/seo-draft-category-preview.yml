@@ -40,6 +40,7 @@ on:
       - "hi/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html"
       - "assets/data/catalogue-index.json"
       - "assets/data/product-offer-facts-approval-*.json"
+      - "assets/data/product-mpn-evidence-*.json"
       - "scripts/catalogue/enrich_entities.py"
       - "scripts/catalogue/generate_missing_brand_pages.py"
       - "scripts/audit/test_entity_titles.py"
