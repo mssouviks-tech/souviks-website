@@ -49,6 +49,9 @@ on:
       - "scripts/catalogue/product_seo.py"
       - "scripts/catalogue/product_title.py"
       - "scripts/audit/test_priority_product_page_seo_output.py"
+      - "scripts/audit/merchant_readiness.py"
+      - "scripts/audit/test_merchant_readiness.py"
+      - "scripts/audit/structured_data.py"
       - "scripts/catalogue/apply_def_product_accuracy_correction.py"
       - "scripts/catalogue/apply_seo_catalogue_slug_corrections.py"
       - "scripts/audit/test_entity_category_rendered_output.py"
@@ -199,6 +202,23 @@ jobs:
 
       - name: Verify generated priority product SEO output
         run: python3 scripts/audit/test_priority_product_page_seo_output.py
+
+      - name: Test Merchant Center readiness audit
+        run: python3 scripts/audit/test_merchant_readiness.py
+
+      - name: Audit generated Product and BreadcrumbList structured data
+        run: python3 scripts/audit/structured_data.py
+
+      - name: Audit Merchant Center product readiness
+        run: python3 scripts/audit/merchant_readiness.py --report-file "$RUNNER_TEMP/merchant-readiness-report.json"
+
+      - name: Upload Merchant Center readiness report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: merchant-readiness-report-pr-${{ github.event.pull_request.number }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/merchant-readiness-report.json
+          if-no-files-found: warn
 
       - name: Verify approved product slug, localized PDPs, redirects and sitemap
         run: python3 scripts/audit/test_seo_catalogue_slug_corrections.py
