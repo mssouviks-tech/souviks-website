@@ -216,7 +216,7 @@ class MerchantReadinessTests(unittest.TestCase):
         evidence = json.loads(
             (ROOT / "assets" / "data" / "product-mpn-evidence-2026-12-19.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(evidence["record_count"], 3)
+        self.assertEqual(evidence["record_count"], 6)
         approvals = {row["product_id"]: row for row in evidence["records"]}
         expected = {
             "SVKS000067": ("M19560-0200", "M16X1.5X143", "Third Arm Bolt (Small) (1312 ONLY)"),
@@ -266,6 +266,99 @@ class MerchantReadinessTests(unittest.TestCase):
             self.assertIsNotNone(description)
             self.assertNotIn(mpn, description.group(1))
             self.assertIn("Available on request", page)
+
+    def test_sfl_wheel_bolt_nut_mpn_pairs_use_component_numbers_and_preserve_assembly_reference(self) -> None:
+        products = json.loads(
+            (ROOT / "assets" / "data" / "catalogue-index.json").read_text(encoding="utf-8")
+        )
+        projected = json.loads(
+            (ROOT / "assets" / "data" / "products.json").read_text(encoding="utf-8")
+        )
+        evidence = json.loads(
+            (ROOT / "assets" / "data" / "product-mpn-evidence-2026-12-19.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(evidence["record_count"], 6)
+        approvals = {row["product_id"]: row for row in evidence["records"]}
+        master = {row["id"]: row for row in products}
+        projection = {row["id"]: row for row in projected}
+        expected = {
+            "SVKS000811": {
+                "assembly": "A02309020-0200",
+                "bolt": "M23090-0200",
+                "nut": "M01510-0200",
+                "mpn": "M23090-0200 + M01510-0200",
+            },
+            "SVKS000812": {
+                "assembly": "A15979020-0200",
+                "bolt": "M15970-0200",
+                "nut": "M85900-0200",
+                "mpn": "M15970-0200 + M85900-0200",
+            },
+            "SVKS000813": {
+                "assembly": "A22479020-0200",
+                "bolt": "M22470-0200",
+                "nut": "M85900-0200",
+                "mpn": "M22470-0200 + M85900-0200",
+            },
+        }
+
+        for product_id, values in expected.items():
+            product = master[product_id]
+            emitted = projection[product_id]
+            approval = approvals[product_id]
+            self.assertEqual(product.get("part_number"), values["assembly"])
+            self.assertEqual(product.get("manufacturer_part_number"), values["mpn"])
+            self.assertEqual(product.get("manufacturer_part_number_is_composite"), True)
+            self.assertEqual(emitted.get("part_number"), values["assembly"])
+            self.assertEqual(emitted.get("manufacturer_part_number"), values["mpn"])
+            self.assertEqual(emitted.get("manufacturer_part_numbers"), [values["mpn"]])
+            self.assertEqual(emitted.get("manufacturer_part_number_is_composite"), True)
+            self.assertEqual(approval.get("bolt_part_number"), values["bolt"])
+            self.assertEqual(approval.get("nut_part_number"), values["nut"])
+            self.assertEqual(approval.get("assembly_reference_part_number"), values["assembly"])
+            self.assertEqual(approval.get("part_number"), values["mpn"])
+            self.assertEqual(
+                approval.get("source_type"),
+                "uploaded_sfl_catalogue_bolt_nut_pair",
+            )
+            self.assertEqual(approval.get("source_file"), "SFL.pdf")
+            self.assertEqual(
+                approval.get("source_file_sha256"),
+                "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d",
+            )
+            self.assertIn(approval.get("source_pages"), ([11], [13], [14]))
+            self.assertIn("SFL%20AUTO%202022%2019Oct22.pdf", approval.get("companion_source_url", ""))
+
+            for language in ("en", "hi", "bn"):
+                page_path = ROOT / language / "products" / f"{product['slug']}.html"
+                page = page_path.read_text(encoding="utf-8")
+                nodes, errors = jsonld_nodes(page)
+                self.assertEqual(errors, [], f"{product_id} {language}")
+                product_nodes = [node for node in nodes if "Product" in types(node)]
+                self.assertEqual(len(product_nodes), 1, f"{product_id} {language}")
+                self.assertEqual(product_nodes[0].get("sku"), product_id)
+                self.assertEqual(product_nodes[0].get("mpn"), values["mpn"])
+                title = re.search(r"<title[^>]*>(.*?)</title>", page, flags=re.I | re.S)
+                self.assertIsNotNone(title)
+                self.assertNotIn(values["mpn"], title.group(1))
+                self.assertIn(values["assembly"], page)
+                self.assertIn(values["mpn"], page)  # structured Product.mpn
+
+            english_page = (ROOT / "en" / "products" / f"{product['slug']}.html").read_text(encoding="utf-8")
+            visible_part_row = re.search(
+                r'<strong>\\s*Part Number\\s*</strong>\\s*<span>(.*?)</span>',
+                english_page,
+                flags=re.I | re.S,
+            )
+            self.assertIsNotNone(visible_part_row)
+            self.assertEqual(visible_part_row.group(1).strip(), values["assembly"])
+            description = re.search(
+                r'<meta[^>]+name=["\\']description["\\'][^>]+content=["\\']([^"\\']*)["\\']',
+                english_page,
+                flags=re.I | re.S,
+            )
+            self.assertIsNotNone(description)
+            self.assertNotIn(values["mpn"], description.group(1))
 
     def test_catalogue_mpn_value_does_not_promote_internal_or_cross_reference_values(self) -> None:
         product = {

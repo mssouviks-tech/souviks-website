@@ -399,10 +399,18 @@ def reconcile_catalogue_projections():
             or source_type not in {
                 "manufacturer_catalogue_visual_match",
                 "uploaded_tvs_catalogue_exact_dimension_match",
+                "uploaded_sfl_catalogue_bolt_nut_pair",
             }
             or text(approval.get("confidence")) != "high"
             or text(approval.get("field_to_update")) != "manufacturer_part_number"
-            or text(approval.get("public_part_number_disclosure")) != "suppress_visible_and_meta"
+            or (
+                source_type != "uploaded_sfl_catalogue_bolt_nut_pair"
+                and text(approval.get("public_part_number_disclosure")) != "suppress_visible_and_meta"
+            )
+            or (
+                source_type == "uploaded_sfl_catalogue_bolt_nut_pair"
+                and text(approval.get("public_part_number_disclosure")) != "retain_existing_assembly_part_number"
+            )
         ):
             raise SystemExit(f"Invalid or duplicate manufacturer MPN evidence for {product_id!r}")
         seen_mpn_ids.add(product_id)
@@ -433,7 +441,7 @@ def reconcile_catalogue_projections():
                 or text(product.get("vehicles") and ", ".join(product.get("vehicles") or [])) != "Tata Signa"
             ):
                 raise SystemExit(f"MPN evidence identity does not match catalogue SKU: {product_id}")
-        else:
+        elif source_type == "uploaded_tvs_catalogue_exact_dimension_match":
             expected = tvs_sfl_approvals.get(product_id)
             source_pages = approval.get("source_pages")
             if (
@@ -465,15 +473,90 @@ def reconcile_catalogue_projections():
                 or text(product.get("product_name") or product.get("name")) != expected["product_name"]
             ):
                 raise SystemExit(f"TVS SFL evidence identity does not match catalogue SKU: {product_id}")
+        else:
+            expected = {
+                "SVKS000811": {
+                    "product_name": "Tata M20 x   2.5 x 78 Knurled Bolt & Nut",
+                    "assembly_reference": "A02309020-0200",
+                    "bolt_part_number": "M23090-0200",
+                    "nut_part_number": "M01510-0200",
+                    "dimensions": {"Nominal thread diameter": 20, "Thread pitch": 2.5, "Nominal bolt length": 78},
+                    "uploaded_source_page": 11,
+                },
+                "SVKS000812": {
+                    "product_name": "M22 x 2.5   x 115 Bolt W/M85900 Nut",
+                    "assembly_reference": "A15979020-0200",
+                    "bolt_part_number": "M15970-0200",
+                    "nut_part_number": "M85900-0200",
+                    "dimensions": {"Nominal thread diameter": 22, "Thread pitch": 2.5, "Nominal bolt length": 115},
+                    "uploaded_source_page": 13,
+                },
+                "SVKS000813": {
+                    "product_name": "M22 x 2.5   x 125 Hub Bolt W/Nut Knurlbolt",
+                    "assembly_reference": "A22479020-0200",
+                    "bolt_part_number": "M22470-0200",
+                    "nut_part_number": "M85900-0200",
+                    "dimensions": {"Nominal thread diameter": 22, "Thread pitch": 2.5, "Nominal bolt length": 125},
+                    "uploaded_source_page": 14,
+                },
+            }.get(product_id)
+            source_url = text(approval.get("companion_source_url"))
+            parsed_source = urlparse(source_url)
+            companion_page = approval.get("companion_source_page")
+            if (
+                expected is None
+                or text(approval.get("brand_id")) != "tvs-girling"
+                or text(approval.get("product_name")) != expected["product_name"]
+                or part_number != f'{expected["bolt_part_number"]} + {expected["nut_part_number"]}'
+                or text(approval.get("bolt_part_number")) != expected["bolt_part_number"]
+                or text(approval.get("nut_part_number")) != expected["nut_part_number"]
+                or text(approval.get("assembly_reference_part_number")) != expected["assembly_reference"]
+                or text(approval.get("source_file")) != "SFL.pdf"
+                or text(approval.get("source_file_sha256")) != "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d"
+                or approval.get("source_pages") != [expected["uploaded_source_page"]]
+                or parsed_source.scheme != "https"
+                or parsed_source.hostname != "pssao.com"
+                or "SFL%20AUTO%202022%2019Oct22.pdf" not in parsed_source.path
+                or companion_page != 31
+                or text(approval.get("catalogue_dimensions")) not in {
+                    "M20X2.5X78", "M22X2.5X115", "M22X2.5X125"
+                }
+            ):
+                raise SystemExit(f"Invalid TVS SFL bolt-and-nut component evidence for {product_id!r}")
+            actual_dimensions = {}
+            for dimension in product.get("dimension_specs_mm") or []:
+                if not isinstance(dimension, dict):
+                    continue
+                try:
+                    actual_dimensions[text(dimension.get("name"))] = float(dimension.get("value_mm"))
+                except (TypeError, ValueError):
+                    continue
+            if any(actual_dimensions.get(name) != value for name, value in expected["dimensions"].items()):
+                raise SystemExit(f"TVS SFL bolt-and-nut dimensions do not match catalogue SKU: {product_id}")
+            if (
+                product.get("active") is False
+                or text(product.get("brand_id")).casefold() != "tvs-girling"
+                or text(product.get("product_name") or product.get("name")) != expected["product_name"]
+                or text(product.get("part_number") or product.get("partNumber")) != expected["assembly_reference"]
+                or text(approval.get("catalogue_description")) == ""
+            ):
+                raise SystemExit(f"TVS SFL bolt-and-nut identity does not match catalogue SKU: {product_id}")
+            if part_number != f'{text(approval.get("bolt_part_number"))} + {text(approval.get("nut_part_number"))}':
+                raise SystemExit(f"Composite MPN components do not compose exactly for {product_id}")
 
         existing_mpn = text(product.get("manufacturer_part_number"))
         if existing_mpn and existing_mpn != part_number:
             raise SystemExit(f"Conflicting manufacturer MPN already exists for {product_id}: {existing_mpn!r}")
-        if text(product.get("part_number") or product.get("partNumber")):
-            raise SystemExit(f"Refusing to overwrite an existing visible part number for {product_id}")
+        if source_type == "uploaded_sfl_catalogue_bolt_nut_pair":
+            if text(product.get("part_number") or product.get("partNumber")) != text(approval.get("assembly_reference_part_number")):
+                raise SystemExit(f"Refusing to replace a changed assembly reference for composite MPN {product_id}")
+            product["manufacturer_part_number_is_composite"] = True
+        else:
+            if text(product.get("part_number") or product.get("partNumber")):
+                raise SystemExit(f"Refusing to overwrite an existing visible part number for {product_id}")
+            product["suppress_public_part_number"] = True
 
         product["manufacturer_part_number"] = part_number
-        product["suppress_public_part_number"] = True
         applied_mpn_count += 1
 
     if applied_mpn_count:
@@ -2065,6 +2148,7 @@ def reconcile_catalogue_projections():
             "part_number": part,
             "manufacturer_part_number": text(p.get("manufacturer_part_number")),
             "manufacturer_part_numbers": [text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else [],
+            "manufacturer_part_number_is_composite": bool(p.get("manufacturer_part_number_is_composite")),
             "alternate_part_numbers": list(p.get("alternate_part_numbers") or []),
             "oem_numbers": list(p.get("oem_numbers") or []),
             "cross_references": list(p.get("cross_references") or []),
@@ -2188,6 +2272,7 @@ def reconcile_catalogue_projections():
             "part_number": part,
             "manufacturer_part_number": text(p.get("manufacturer_part_number")),
             "manufacturer_part_numbers": [text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else [],
+            "manufacturer_part_number_is_composite": bool(p.get("manufacturer_part_number_is_composite")),
             "alternate_part_numbers": list(p.get("alternate_part_numbers") or []),
             "oem_numbers": list(p.get("oem_numbers") or []),
             "cross_references": list(p.get("cross_references") or []),
@@ -2250,7 +2335,7 @@ def reconcile_catalogue_projections():
     
         projection_fields = (
             "slug", "part_number", "manufacturer_part_number",
-            "manufacturer_part_numbers", "alternate_part_numbers",
+            "manufacturer_part_numbers", "manufacturer_part_number_is_composite", "alternate_part_numbers",
             "oem_numbers", "cross_references", "mrp", "selling_price", "prior_price_30d",
             "price_history_1m", "price_history_3m", "price_history_6m",
             "price_history_all_time", "price_history_since", "approx_weight_g",
@@ -2315,7 +2400,7 @@ def reconcile_catalogue_projections():
     search_fields = (
         "title", "subtitle", "keywords", "description", "applications",
         "vehicles", "part_number", "manufacturer_part_number",
-        "manufacturer_part_numbers", "alternate_part_numbers",
+        "manufacturer_part_numbers", "manufacturer_part_number_is_composite", "alternate_part_numbers",
         "oem_numbers", "cross_references", "slug", "image",
         "vehicle_count", "featured", "active", "approx_weight_g", "declared_net_content_g", "declared_net_content_status", "declared_net_content_source", "declared_net_content_notes", "dimensions_mm", "dimension_specs_mm", "weight_calculation_quantity", "dimensions_label", "dimensions_source", "calculated_weight_g", "weight_estimation_status", "weight_estimation_method", "weight_estimation_notes",
         "manufacturer_weight_kg", "manufacturer_weight_status",
@@ -2766,6 +2851,7 @@ def reconcile_catalogue_projections():
                 product.get("manufacturer_part_numbers")
                 or ([data["manufacturer_part_number"]] if data["manufacturer_part_number"] else [])
             )
+            data["manufacturer_part_number_is_composite"] = bool(product.get("manufacturer_part_number_is_composite"))
             data["mrp"] = product.get("mrp")
             data["selling_price"] = product.get("selling_price")
             data["gst_rate_percent"] = product.get("gst_rate_percent")
@@ -4262,9 +4348,12 @@ def sync_product_seo_and_schema():
                 # Product.mpn identifies the branded part. OEM /
                 # vehicle references stay in identifier and catalogue reference
                 # fields; they must not replace the component manufacturer's code.
-                mpn = str(product.get("part_number") or product.get("partNumber") or "").strip()
-                if not mpn:
+                if product.get("manufacturer_part_number_is_composite"):
                     mpn = str(product.get("manufacturer_part_number") or "").strip()
+                else:
+                    mpn = str(product.get("part_number") or product.get("partNumber") or "").strip()
+                    if not mpn:
+                        mpn = str(product.get("manufacturer_part_number") or "").strip()
                 if mpn:
                     product_schema["mpn"] = mpn
                 if identifiers:
@@ -4435,12 +4524,15 @@ def sync_product_seo_and_schema():
                     # Refresh identifiers on legacy Product nodes too. The old
                     # repair path updated other schema fields but left stale or
                     # blank MPNs untouched.
-                    mpn = str(
-                        product.get("part_number")
-                        or product.get("partNumber")
-                        or product.get("manufacturer_part_number")
-                        or ""
-                    ).strip()
+                    if product.get("manufacturer_part_number_is_composite"):
+                        mpn = str(product.get("manufacturer_part_number") or "").strip()
+                    else:
+                        mpn = str(
+                            product.get("part_number")
+                            or product.get("partNumber")
+                            or product.get("manufacturer_part_number")
+                            or ""
+                        ).strip()
                     if mpn:
                         node["mpn"] = re.sub(r"\s+", " ", mpn)
                     else:

@@ -179,3 +179,29 @@ The PDF contains more same-size fastener entries, but the following are not uniq
 - The SFL sections reviewed do not provide manufacturer part numbers for the generic benjo, flat, mounting or spring-washer listings.
 
 These candidates remain in the review queue rather than receiving guessed codes. The updated remaining gap is **165 products**: TVS Girling 81, Harish 30, Rider 29, HP 7, Bapi 4, Nirmal 3, Phoenix 2, CI 2, and one each for Comet, GS, BGL, JMP, Everest, AutoPly and Gulf. By category, Fasteners & Hardware is now 82; the other category counts are unchanged.
+
+
+## Bolt-and-nut MPN composition — three SFL wheel kits (19 December 2026)
+
+The three TVS Girling wheel-bolt products whose SFL catalogue references identify both component numbers now store the manufacturer MPN in the requested **bolt part number + nut part number** format. The existing assembly reference remains unchanged in `Product.part_number`.
+
+| Souviks SKU | Existing assembly reference | Bolt component | Nut component | Composite manufacturer MPN |
+|---|---|---|---|---|
+| SVKS000811 | A02309020-0200 | M23090-0200 | M01510-0200 | **M23090-0200 + M01510-0200** |
+| SVKS000812 | A15979020-0200 | M15970-0200 | M85900-0200 | **M15970-0200 + M85900-0200** |
+| SVKS000813 | A22479020-0200 | M22470-0200 | M85900-0200 | **M22470-0200 + M85900-0200** |
+
+Evidence:
+- SFL.pdf, printed pages 11, 13 and 14: exact bolt dimensions, knurling and bolt references.
+- SFL 2022 automotive price list, printed page 31: full nut part numbers `M01510-0200` and `M85900-0200`, plus assembly listings confirming the M22 bolt-and-nut combinations with M85900.
+- SFL 2022 source: https://pssao.com/catlog/sfl/SFL%20AUTO%202022%2019Oct22.pdf#page=31
+- The manifest records both component references, the existing assembly reference, uploaded source checksum and the specific catalogue page.
+
+The catalogue build marks these as composite manufacturer MPNs so Product JSON-LD uses the bolt-plus-nut string as `Product.mpn`, while the existing assembly reference remains in the visible Part Number row. This is a metadata precedence rule for these reviewed composite records only; other products retain their existing part-number/MPN precedence.
+
+### Combinations not split
+
+- **SVKS000814 — B00941020-0200:** SFL lists this as an M10 × 1.5 × 30 old-A/F shaft-bolt-and-nut assembly. A separate standard-nut part number is not identified alongside the assembly reference.
+- **SVKS000815 — B14305020-0200:** SFL lists this as an M14 × 1.5 × 50 old-A/F bolt-and-nut assembly. The reviewed source identifies the complete assembly code, not both constituent component part numbers.
+
+Their current assembly references remain intact. No guessed bolt/nut split has been written. These three composite MPN additions do not change the audit count of products with any explicit part identifier: these records already had assembly references, and the separate 165-product no-identifier gap remains unchanged.

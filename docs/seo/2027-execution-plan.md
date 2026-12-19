@@ -632,3 +632,17 @@ The 167 remaining gaps consist of TVS Girling (83), Harish (30), Rider (29), HP 
 - [ ] Keep PR #291 Draft. The catalogue release gate remains separate from draft preview, regression and performance checks.
 
 Source provenance: uploaded `SFL.pdf`, SHA-256 `f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d`, printed pages 15 and 20.
+
+
+## 19 December 2026 — compose TVS wheel-kit MPNs from bolt and nut component numbers
+
+- [x] Identified three SFL wheel-bolt-and-nut SKUs with separate component references.
+- [x] Set `manufacturer_part_number` to `{bolt part number} + {nut part number}`:
+  - SVKS000811 — `M23090-0200 + M01510-0200`.
+  - SVKS000812 — `M15970-0200 + M85900-0200`.
+  - SVKS000813 — `M22470-0200 + M85900-0200`.
+- [x] Preserve existing Souviks/SFL assembly references in `part_number`.
+- [x] Mark composite MPN records so Product JSON-LD uses the composite value, without changing visible Part Number text.
+- [x] Add manifest, dimension, component-pair, locale and structured-data regression coverage.
+- [ ] Keep SVKS000814 and SVKS000815 as assembly-only references until separate component MPNs are explicitly documented.
+- [ ] Continue to keep PR #291 Draft and do not release while the GitHub approval gate remains active.

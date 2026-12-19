@@ -2,7 +2,7 @@
   "schema_version": 1,
   "reviewed_on": "2026-12-19",
   "scope": "explicit_manufacturer_part_number_evidence",
-  "record_count": 3,
+  "record_count": 6,
   "policy": "Only exact, manufacturer-assigned identifiers with verified product and variant evidence may populate Product.mpn. Keep the identifier out of the visible part-number row, title and meta description when public disclosure is not approved.",
   "records": [
     {
@@ -74,6 +74,82 @@
       "catalogue_dimensions": "M16X1.5X174",
       "vehicle_application": "Tata 1312 only",
       "verification_method": "Matched the Souviks record's M16 nominal thread diameter, 1.5 mm pitch and 174 mm length to the explicit M16X1.5X174 Third Arm Bolt (Big) entry on printed page 15 of the TVS-logo SFL catalogue. The catalogue prints M19570-0200 beside that exact item. Compared the Souviks product gallery with the page illustration. The catalogue's 1312-only application is retained as source context; no broader vehicle fitment is inferred.",
+      "date_checked": "2026-12-19"
+    },
+    {
+      "product_id": "SVKS000811",
+      "brand_id": "tvs-girling",
+      "brand_name": "TVS Girling",
+      "product_name": "Tata M20 x   2.5 x 78 Knurled Bolt & Nut",
+      "part_number": "M23090-0200 + M01510-0200",
+      "source_type": "uploaded_sfl_catalogue_bolt_nut_pair",
+      "confidence": "high",
+      "field_to_update": "manufacturer_part_number",
+      "public_part_number_disclosure": "retain_existing_assembly_part_number",
+      "assembly_reference_part_number": "A02309020-0200",
+      "bolt_part_number": "M23090-0200",
+      "nut_part_number": "M01510-0200",
+      "nut_reference_in_uploaded_catalogue": "M01510",
+      "source_file": "SFL.pdf",
+      "source_file_sha256": "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d",
+      "source_pages": [
+        11
+      ],
+      "companion_source_url": "https://pssao.com/catlog/sfl/SFL%20AUTO%202022%2019Oct22.pdf#page=31",
+      "companion_source_page": 31,
+      "catalogue_dimensions": "M20X2.5X78",
+      "catalogue_description": "Front wheel bolt - knurling; with M01510 nut",
+      "verification_method": "Matched the Souviks bolt-and-nut SKU assembly reference A02309020-0200 to the SFL 2022 wheel-fastener schedule. The uploaded SFL catalogue page 11 identifies the exact M20X2.5X78 knurled bolt M23090-0200 and prints the M01510 nut reference. The SFL 2022 schedule identifies the full standalone nut part number M01510-0200 and the A02309020-0200 M20X2.5X78 knurled bolt-and-nut assembly. The composite MPN is therefore the bolt component number followed by the nut component number; the existing assembly reference remains in Product.part_number.",
+      "date_checked": "2026-12-19"
+    },
+    {
+      "product_id": "SVKS000812",
+      "brand_id": "tvs-girling",
+      "brand_name": "TVS Girling",
+      "product_name": "M22 x 2.5   x 115 Bolt W/M85900 Nut",
+      "part_number": "M15970-0200 + M85900-0200",
+      "source_type": "uploaded_sfl_catalogue_bolt_nut_pair",
+      "confidence": "high",
+      "field_to_update": "manufacturer_part_number",
+      "public_part_number_disclosure": "retain_existing_assembly_part_number",
+      "assembly_reference_part_number": "A15979020-0200",
+      "bolt_part_number": "M15970-0200",
+      "nut_part_number": "M85900-0200",
+      "source_file": "SFL.pdf",
+      "source_file_sha256": "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d",
+      "source_pages": [
+        13
+      ],
+      "companion_source_url": "https://pssao.com/catlog/sfl/SFL%20AUTO%202022%2019Oct22.pdf#page=31",
+      "companion_source_page": 31,
+      "catalogue_dimensions": "M22X2.5X115",
+      "catalogue_description": "Rear wheel bolt - knurling (oversize); bolt-and-nut assembly with M85900 nut",
+      "verification_method": "Matched the existing assembly reference A15979020-0200 to the SFL 2022 wheel-fastener schedule, which explicitly lists the M22X2.5X115 bolt-and-nut assembly with M85900 nut. The uploaded SFL catalogue page 13 identifies the standalone bolt component as M15970-0200; the 2022 schedule identifies the full nut part number M85900-0200. The composite MPN stores those component numbers in bolt-then-nut order, while retaining the assembly reference in Product.part_number.",
+      "date_checked": "2026-12-19"
+    },
+    {
+      "product_id": "SVKS000813",
+      "brand_id": "tvs-girling",
+      "brand_name": "TVS Girling",
+      "product_name": "M22 x 2.5   x 125 Hub Bolt W/Nut Knurlbolt",
+      "part_number": "M22470-0200 + M85900-0200",
+      "source_type": "uploaded_sfl_catalogue_bolt_nut_pair",
+      "confidence": "high",
+      "field_to_update": "manufacturer_part_number",
+      "public_part_number_disclosure": "retain_existing_assembly_part_number",
+      "assembly_reference_part_number": "A22479020-0200",
+      "bolt_part_number": "M22470-0200",
+      "nut_part_number": "M85900-0200",
+      "source_file": "SFL.pdf",
+      "source_file_sha256": "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d",
+      "source_pages": [
+        14
+      ],
+      "companion_source_url": "https://pssao.com/catlog/sfl/SFL%20AUTO%202022%2019Oct22.pdf#page=31",
+      "companion_source_page": 31,
+      "catalogue_dimensions": "M22X2.5X125",
+      "catalogue_description": "Rear wheel bolt - knurling; bolt-and-nut assembly with M85900 nut",
+      "verification_method": "Matched the existing assembly reference A22479020-0200 to the SFL 2022 wheel-fastener schedule, which explicitly lists the M22X2.5X125 knurled bolt-and-nut assembly with M85900 nut. The uploaded SFL catalogue page 14 identifies the standalone bolt component as M22470-0200; the 2022 schedule identifies the full nut part number M85900-0200. The composite MPN stores those component numbers in bolt-then-nut order, while retaining the assembly reference in Product.part_number.",
       "date_checked": "2026-12-19"
     }
   ]
