@@ -92456,8 +92456,10 @@
     "id": "SVKS000558",
     "slug": "tail-lamp-signa-24v",
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "TL-67027AML",
+    "manufacturer_part_numbers": [
+      "TL-67027AML"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
