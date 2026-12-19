@@ -19,7 +19,7 @@ CATALOGUE_SCRIPTS = str(ROOT / "scripts" / "catalogue")
 if CATALOGUE_SCRIPTS not in sys.path:
     sys.path.insert(0, CATALOGUE_SCRIPTS)
 
-from product_seo import schema_availability_url
+from product_seo import schema_availability_url, schema_item_condition_url
 
 BASE = "https://www.souviks.co.in"
 CANONICAL_RE = re.compile(r'<link\b[^>]*\brel=["\']canonical["\'][^>]*\bhref=["\']([^"\']+)["\']', re.I | re.S)
@@ -279,8 +279,23 @@ def validate_html(path: Path, catalogue: dict[str, dict], errors: list[str], ima
             except (TypeError, ValueError):
                 errors.append(f"{path}: Offer price is not numeric: {schema_price!r}")
 
-        if "availability" in offers and not schema_availability_url(expected_product):
+        expected_availability = schema_availability_url(expected_product)
+        if expected_availability:
+            if offers.get("availability") != expected_availability:
+                errors.append(
+                    f"{path}: Offer.availability {offers.get('availability')!r} != catalogue {expected_availability!r}"
+                )
+        elif "availability" in offers:
             errors.append(f"{path}: Offer declares availability without an explicit recognized catalogue stock state")
+
+        expected_condition = schema_item_condition_url(expected_product)
+        if expected_condition:
+            if offers.get("itemCondition") != expected_condition:
+                errors.append(
+                    f"{path}: Offer.itemCondition {offers.get('itemCondition')!r} != catalogue {expected_condition!r}"
+                )
+        elif "itemCondition" in offers:
+            errors.append(f"{path}: Offer declares itemCondition without an explicit recognized catalogue condition")
 
         offer_url = offers.get("url")
         if isinstance(offer_url, str) and canonical and normalize_url(offer_url) != normalize_url(canonical):
