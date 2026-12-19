@@ -42,8 +42,8 @@ def stabilize_entity_font_display(page: str, language: str) -> str:
         if "https://fonts.googleapis.com/css2?" not in tag:
             return tag
         return re.sub(
-            r"([?&]display=)(?:swap|optional)\b",
-            lambda found: found.group(1) + display_policy,
+            r"(&amp;|&)display=(?:swap|optional)\b",
+            lambda found: found.group(1) + "display=" + display_policy,
             tag,
             flags=re.I,
         )
