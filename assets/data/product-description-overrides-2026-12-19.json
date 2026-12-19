@@ -4,6 +4,7 @@
   "source": "TVS Girling part-number index and the supplier invoice match recorded for SKU SVKS000484 (29068161).",
   "note": "The source identifies a Tata TML LPO-series clutch master-cylinder assembly but does not specify an exact chassis/model or clutch actuation configuration. Do not describe it as a confirmed Tata LPT fitment.",
   "product_description_overrides": {
-    "SVKS000484": "The TVS Girling 29068161 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. The supplier reference identifies a Tata TML LPO-series assembly but does not specify the exact chassis/model or clutch actuation configuration. Confirm the existing master-cylinder reference and the vehicle's LPO variant with the supplier before ordering."
+    "SVKS000484": "The TVS Girling 29068161 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. The supplier reference identifies a Tata TML LPO-series assembly but does not specify the exact chassis/model or clutch actuation configuration. Confirm the existing master-cylinder reference and the vehicle's LPO variant with the supplier before ordering.",
+    "SVKS000482": "The TVS Girling 29068117 Clutch Master Cylinder is listed for Tata 2515 and Tata 3515 applications. Confirm the cylinder bore, port configuration and clutch actuation arrangement against the vehicle chassis before ordering."
   }
 }
