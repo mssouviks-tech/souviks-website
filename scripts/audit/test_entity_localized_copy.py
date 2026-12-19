@@ -18,6 +18,7 @@ from enrich_entities import (  # noqa: E402
     localized_entity_description,
     vehicle_hero_description,
     tvs_girling_brand_hero_description,
+    tata_genuine_parts_brand_hero_description,
 )
 
 
@@ -250,6 +251,64 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
             meta = entity_meta_description("vehicle", vehicle, self.products, language)
             self.assertIn(expected, meta)
             self.assertLessEqual(len(meta), 158)
+
+    def test_tata_genuine_parts_hero_and_meta_use_verified_catalogue_coverage(self) -> None:
+        category_counts = (
+            ("engine-components", "Engine Components", 27),
+            ("filters", "Filters", 19),
+            ("clutch-parts", "Clutch Parts", 11),
+            ("brakes", "Brakes", 9),
+            ("rubber-parts", "Rubber Parts", 9),
+            ("suspension-steering", "Suspension & Steering", 8),
+            ("cooling-system", "Cooling System", 5),
+            ("lubricants", "Lubricants", 5),
+            ("electricals", "Electricals", 4),
+            ("bearings", "Bearings", 3),
+            ("fasteners-hardware", "Fasteners & Hardware", 1),
+        )
+        products = []
+        for category_id, category_name, total in category_counts:
+            for _ in range(total):
+                index = len(products)
+                vehicles = (
+                    ["Tata Ace"] if index < 49 else
+                    ["Tata Magic"] if index < 78 else
+                    ["Tata LPT"] if index < 97 else
+                    ["Universal"]
+                )
+                products.append({
+                    "id": f"SVKS{index:06d}",
+                    "category_id": category_id,
+                    "category_name": category_name,
+                    "selling_price": 299 if index < 101 else None,
+                    "vehicles": vehicles,
+                })
+
+        self.assertEqual(len(products), 101)
+        hero = tata_genuine_parts_brand_hero_description(products)
+        self.assertIn("101 active Tata Genuine Parts products", hero)
+        self.assertIn("11 categories", hero)
+        self.assertIn("prices are shown on 101 listings", hero)
+        self.assertIn("Engine Components (27)", hero)
+        self.assertIn("Filters (19)", hero)
+        self.assertIn("Clutch Parts (11)", hero)
+        self.assertIn("Brakes (9)", hero)
+        self.assertIn("Tata Ace, Tata Magic and Tata LPT", hero)
+        self.assertIn("product's application and exact fitment", hero)
+        self.assertNotIn("authorised", hero.casefold())
+        self.assertNotIn("official stockist", hero.casefold())
+        self.assertNotIn("Part No.", hero)
+
+        item = {"id": "tata-genuine-parts", "name": "Tata Genuine Parts"}
+        meta = entity_meta_description("brand", item, products, "en")
+        self.assertLessEqual(len(meta), 158)
+        self.assertGreaterEqual(len(meta), 70)
+        self.assertIn("Tata Genuine Parts", meta)
+        self.assertIn("101 commercial-vehicle listings", meta)
+        self.assertIn("101", meta)
+        self.assertIn("fitment", meta.casefold())
+        self.assertNotIn("authorised", meta.casefold())
+        self.assertNotIn("official stockist", meta.casefold())
 
     def test_tvs_girling_hero_promotes_verified_high_intent_product_families(self) -> None:
         products = (
