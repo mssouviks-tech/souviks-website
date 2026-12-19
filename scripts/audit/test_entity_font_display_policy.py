@@ -7,6 +7,10 @@ import sys
 import unittest
 from pathlib import Path
 
+GENERATED_OUTPUT = "--generated-output" in sys.argv
+if GENERATED_OUTPUT:
+    sys.argv.remove("--generated-output")
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
@@ -39,6 +43,7 @@ class EntityFontDisplayPolicyTests(unittest.TestCase):
         once = stabilize_entity_font_display(source)
         self.assertEqual(stabilize_entity_font_display(once), once)
 
+    @unittest.skipUnless(GENERATED_OUTPUT, "requires the catalogue generator to have run first")
     def test_all_generated_entity_pages_use_optional_google_fonts(self) -> None:
         checked = 0
         missing: list[str] = []
