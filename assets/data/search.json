@@ -8395,7 +8395,7 @@
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
-    "slug": "45-mm-bell-crank-washer-6mm-thickness",
+    "slug": "50-mm-bell-crank-washer-6mm-thickness",
     "url": "/en/products/45-mm-bell-crank-washer-6mm-thickness",
     "image": "1.webp",
     "icon": "",
@@ -56538,17 +56538,14 @@
       "Tata Genuine Parts",
       "Lubricants",
       "Def Fluid",
-      "Tata Genuine Parts 886399000003 – Tata Genuine DEF 20L bucket. A replacement component for the commercial-vehicle lubrication and fluid-maintenance system. Fitment/specification context: Tata Genuine DEF 20L bucket. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering.",
-      "Universal"
+      "Tata Genuine Diesel Exhaust Fluid (DEF) 20 L is a consumable for diesel vehicles equipped with Selective Catalytic Reduction (SCR) exhaust-aftertreatment systems. It is injected into the exhaust stream to support the reduction of nitrogen oxides (NOx) into nitrogen and water. Use only the DEF specification recommended by the vehicle manufacturer."
     ],
-    "description": "Tata Genuine Parts 886399000003 – Tata Genuine DEF 20L bucket. A replacement component for the commercial-vehicle lubrication and fluid-maintenance system. Fitment/specification context: Tata Genuine DEF 20L bucket. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering.",
+    "description": "Tata Genuine Diesel Exhaust Fluid (DEF) 20 L is a consumable for diesel vehicles equipped with Selective Catalytic Reduction (SCR) exhaust-aftertreatment systems. It is injected into the exhaust stream to support the reduction of nitrogen oxides (NOx) into nitrogen and water. Use only the DEF specification recommended by the vehicle manufacturer.",
     "applications": [
-      "Commercial-vehicle lubrication and fluid-maintenance system",
-      "fitment/specification: Tata Genuine DEF 20L bucket."
+      "Diesel Exhaust Fluid (DEF)",
+      "Selective Catalytic Reduction (SCR) exhaust-aftertreatment system"
     ],
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "part_number": "886399000003",
     "manufacturer_part_number": "",
     "manufacturer_part_numbers": [],
@@ -56567,7 +56564,7 @@
       "id": "tata-genuine-parts",
       "name": "Tata Genuine Parts"
     },
-    "vehicle_count": 1,
+    "vehicle_count": 0,
     "product_count": 0,
     "featured": false,
     "active": true,

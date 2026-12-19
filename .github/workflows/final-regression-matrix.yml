@@ -10,6 +10,7 @@ on:
       - 'bn/**'
       - 'scripts/catalogue/**'
       - 'scripts/audit/test_product_checkout_actions.py'
+      - 'scripts/audit/test_pdp_inquiry_handoff.py'
       - 'scripts/audit/critical_build.py'
       - 'scripts/audit/performance_guard.py'
       - 'scripts/audit/generate_product_thumbnails.py'
@@ -22,6 +23,9 @@ on:
     paths:
       - 'scripts/regression/final-matrix.cjs'
       - 'scripts/audit/test_product_checkout_actions.py'
+      - 'scripts/audit/test_pdp_inquiry_handoff.py'
+      - 'assets/js/site-core.js'
+      - 'assets/js/product/product-page.js'
       - 'scripts/regression/static-server.cjs'
       - '.github/workflows/final-regression-matrix.yml'
   workflow_dispatch:
@@ -35,7 +39,8 @@ concurrency:
 
 jobs:
   regression:
-    if: ${{ github.event_name != 'pull_request' }}
+    # Run the static regression matrix on draft PRs as well; the separate
+    # catalogue release gate remains responsible for merge/deployment readiness.
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -70,6 +75,7 @@ jobs:
           npm run build:js
           python3 scripts/audit/test_navigation_dropdowns.py
           python3 scripts/audit/test_product_checkout_actions.py
+          python3 scripts/audit/test_pdp_inquiry_handoff.py
 
       - name: Build and validate SKU-level HSN verification worklist
         run: |

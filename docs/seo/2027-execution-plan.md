@@ -1,0 +1,591 @@
+# Souviks SEO Growth Programme — Execution Control
+
+**Strategy source:** Souviks Consolidated SEO Growth Strategy, prepared 12 December 2026
+**Strategy window:** January–June 2027
+**Working branch:** `seo/priority-category-titles-2026-12-12`
+**Pull request:** #291 — Draft; consolidated merge only
+
+This file converts the strategy into a controlled delivery backlog. It is not a substitute for the source PDF, and it does not mark recommendations complete merely because relevant code already exists. Existing foundations are recorded separately from validation still required.
+
+
+## Draft PR implementation snapshot — 12 December 2026
+
+| Workstream | Work now staged in PR #291 | Still open |
+|---|---|---|
+| Measurement | Archived GSC baselines reconciled; authenticated live page-filtered and device-filtered GSC query samples, initial GA4 baseline and 80-resource public crawl recorded on 14 December. | Reconcile full device metrics (most page/device rows unclassified), URL Inspection/index coverage, GA4 lead/order event validation and first-party reconciliation, CrUX/CWV and a complete backlink baseline. |
+| Category landing pages | Five approved English category title overrides and query-informed Filters/Suspension & Steering hero/snippet copy plus a clearer Tata Genuine Parts title are generated and verified in the branch preview. | Complete fitment/content approval, visual mobile QA and post-release CTR measurement. |
+| Product snippets | Product query mapping for 16 high-impression PDPs added; exact word-boundary title truncation fix and regressions staged; priority PDP generated-output audit extended to Crown Wheel & Pinion and Tata water pump. | Verify the latest generated PDP titles in preview/CI; reconcile duplicate part identities, then audit price, stock, image, schema and feed eligibility. |
+| Part identification | Acceptance specification and exact-reference regression contract added to the draft gate. | Live behaviour/zero-result measurement and decision whether a guided finder is needed. |
+| Knowledge Centre | Four sourced internal draft guides prepared. | Named technical reviewers, permissioned illustrations, editorial approval and publication QA. |
+| Authority | Chamber/industry prospect research and an outreach pack prepared. | Budget, eligibility confirmation and business approval before contact or spend. |
+| Technical SEO | Repository audit register created; production robots.txt and five sitemap groups fetched on 12 December; staged hreflang synchronizer and contracts added. | Google URL Inspection, index coverage, reciprocal hreflang generated-output verification, mobile field CWV and full release validation. |
+
+**No public articles have been published, no external organisation has been contacted and no Merchant Center feed/account setting has been changed.**
+
+## Operating principles
+
+1. Improve the catalogue and pages with demonstrated demand before creating new landing pages.
+2. Approve a keyword-to-URL map before publishing content or creating an indexable route.
+3. Use only verified catalogue/manufacturer evidence for product identity, fitment, OEM equivalence, specifications, stock and availability.
+4. No URL, routing, robots, canonical or hreflang changes without evidence, regression tests and production validation.
+5. Technical content must have traceable sources and a named subject-matter reviewer. Brake and steering material must not present general information as a substitute for qualified inspection.
+6. Do not buy ranking links, use PBNs, automate bulk links, condition partner work on followed links, or publish unsupported authorisation/endorsement claims.
+7. Review actual enquiries and orders alongside search traffic; clicks alone are not the business outcome.
+
+## Evidence baseline and limitations
+
+### Search Console baseline recorded in the strategy
+- Reporting window: 11 September–10 December 2026 (91 days).
+- Clicks: 1,050.
+- Impressions: 43,322.
+- Weighted CTR: 2.42%.
+- Impression-weighted average position: 8.34.
+- Latest 30-day clicks: 665; first 30-day clicks: 110.
+- Latest 30-day impressions: 28,469; first 30-day impressions: 5,100.
+
+These are historical baseline values, not live performance. The underlying Queries and Pages exports are capped and incomplete; query totals must not be treated as the complete search-demand inventory, and separate Query/Page tables do not prove exclusive query-to-URL attribution.
+
+### Baselines still required
+- Authenticated, page-filtered Search Console query exports and page-level performance for all seven priority URLs are now recorded in `docs/seo/gsc-live-page-query-baseline-2026-12-14.md`. Fresh URL Inspection samples for indexation, fetch state and Google-selected canonicals are still required.
+- Live GA4 organic-session and available event baseline captured on 14 December; submitted-lead/purchase key-event reporting and sales reconciliation remain open.
+- Fresh mobile CrUX and repeatable Lighthouse/Web Vitals baseline by page template.
+- Current referring-domain baseline from Search Console Links and one third-party backlink index.
+- Merchant Center diagnostics and free-listing eligibility for products that satisfy its requirements.
+
+The initial audit lacked a connected Search Console reporting permission. The owner authenticated the GSC property on 14 December and the page-filtered query snapshot is now recorded; historical workbook exports remain separately dated and are not treated as live account evidence.
+
+## Performance measurement update — 12 December 2026
+
+- [x] Retrieved the latest successful Production Performance Monitor job from 12 December: homepage median LCP 1.56s, product listing 1.66s, product detail 1.52s in three CDP 3G/4× CPU browser runs; each below 4.0s.
+- [x] Added a detailed baseline record at docs/seo/production-performance-baseline-2026-12-12.md.
+- [x] Extended the scheduled production monitor and hard gate to cover Filters, Suspension & Steering, TVS Girling, Tata Genuine Parts, Tata Signa, Tata LPT and Tata Ace; added route/element classification tests.
+- [ ] Expanded production monitor will execute after release. Fresh CrUX field LCP/INP/CLS data remains required; synthetic LCP is not field CWV.
+
+## Product-reference audit additions — 12 December 2026
+
+- [x] Checked mapped PDP identity/MPN against generated Product JSON-LD and visible title/description for FF5551, WABCO DDU, Tata DEF, Tata 2518 water pump, Fenner 4PK-986SPV, LF9028 and Tata 278618999994.
+- [x] Narrowed the Fenner 4PK-986SPV fitment wording to the recorded Bolero PIK UP and Bolero Maxx PIK UP applications.
+- [x] Resolved the LF0902800/LF9028 field semantics on 16 December: Fleetguard LF9028 remains the branded Part Number and Product.mpn; Tata/Tata Hispano 252718130145 remains a separate OEM / Manufacturer Reference. The public PDP already renders both correctly. Bosch's 2023 filter chart and a procurement specification corroborate this relationship. A regression now protects the distinct visible label.
+- [ ] Reconcile Texspin TXL 3 grease records SVKS000556, SVKS000769 and SVKS000770 against a current supplier sheet, invoice and pack-label photos. The Aug-25 catalogue shows TXL3-5SG+/TXL3-10SG+ as Superior Grease and TXL1-5IP+/TXL1-10IP+ as Premium Grease, while current Souviks records pair TXL3 references with conflicting Premium Grease names. No name, reference, fitment or price has been changed pending supplier confirmation.
+
+## Competitor and landing-page response registers
+
+- Competitor observations and the response backlog are recorded in docs/seo/competitor-response-register.md. The three competitors from the PDF remain a qualitative set; no market-share, backlink or ranking-cause claim is inferred.
+- Seven page-specific briefs based on the Search Console workbook and current catalogue relationships are recorded in docs/seo/priority-landing-page-briefs.md.
+- The 60 keyword targets are mapped in docs/seo/2027-keyword-to-url-map.md; proposed knowledge routes remain unapproved until the content and URL assignment is reviewed.
+- Existing homepage Organization/LocalBusiness markup is present in index.html. Name, address, contacts, hours, service area and profile consistency still require business-owner/Google Business Profile verification before local citation expansion.
+
+## Live technical validation — 12 December 2026
+
+- [x] Fetched the published robots.txt in HTML mode. The wildcard is valid `User-agent: *`; a text-only extraction escape was not a served backslash. Cloudflare's content signals and named crawler restrictions are intact; no robots change is indicated.
+- [x] Fetched the sitemap index and all five child groups successfully: pages 39, products 6,204, brands 186, categories 39, vehicles 66 URLs. Product count here means sitemap URLs, not unique catalogue products.
+- [x] Rechecked the Bengali Filters and Tata Signa pages with a cache-bypassed production fetch. Their current product counts (113 and 96) match the repository; the earlier 80/106 extraction was stale.
+- [ ] Fresh Google Search Console URL Inspection and CWV field-data access remain unavailable. Do not use the historical workbook as current performance data.
+
+## Additional implementation staged — 12 December 2026
+
+- [x] Improve entity page discovery: quick navigation above category/brand/vehicle product galleries now links to the largest real catalogue groups and shows current group counts.
+- [x] Correct category and brand page content order: actual product galleries come before supporting context cards and FAQs; vehicle pages retain product-first ordering and gain the same quick navigation.
+- [x] Add localized, bounded and idempotent navigation regression tests.
+- [x] Align staged hreflang codes with the PDF's India-targeted `en-IN`, `bn-IN`, `hi-IN` values while preserving existing URLs and `x-default`. The shared synchronizer is wired into both candidate build and publication workflow paths; final generated candidate reciprocity check remains pending.
+- [x] Draft validation passed on commit `91bb2c953190aacfb53f5836bc6711c9f9bf6473`: category title tests, entity navigation tests, hreflang synchronizer tests, LocalBusiness NAP, product SEO snippets, product title truncation, part identification, analytics privacy, lead attribution, contact intent, ecommerce analytics, whitespace check.
+- [x] Final Regression Matrix passed on the same candidate; Business/Accessibility contract passed on the immediately preceding validation candidate.
+- [ ] Full Catalogue PR Release Gate and Lighthouse A/B remain deliberately deferred while PR #291 is Draft.
+
+## Additional content assets staged — 12 December 2026
+
+- [x] Draft the Commercial Vehicle Parts Identification Centre for internal review; it reuses existing catalogue search and Request a Part rather than creating a second search index.
+- [x] Draft the Vehicle Fitment Reference Centre as an index into existing vehicle/product pages; it explicitly avoids unsupported variant-wide fitment claims and new duplicate routes.
+- [x] Add docs/seo/fitment-evidence-template.md so product-to-vehicle claims can be tied to a source, exact variant, limitations, reviewer and public-disclosure approval.
+- [ ] Both Centre drafts remain internal pending keyword/URL approval, named reviewer, asset permissions and public part-number disclosure decision.
+
+## P0 evidence audit from the archive — 13 December 2026
+
+### Search Console performance export
+- [x] Reconciled the six-month Search Console workbook (Web; 13 June–10 December 2026), the separate 91-day report (11 September–10 December 2026), and the 13 December 2026 aggregate export. The latest workbook filter is Last 12 months, but its daily Chart contains 182 dates only (13 June–11 December); latest totals are 1,208 clicks / 51,392 impressions / 2.35% CTR / position 8.81. It adds only 11 December (24 clicks / 1,195 impressions) to the earlier six-month series. The 91-day baseline remains 1,050 / 43,322 / 2.42% / 8.34. Updated priority-page, device, country, search-appearance and visible-query evidence is in docs/seo/search-console-priority-page-baseline-2026-12-12.md.
+- [x] Exported Queries with an individual page filter for each of the seven priority URLs (Web search; 14 November–13 December 2026) and page-level metrics for 15 September–13 December plus the same recent 30-day window. Exact query/page relationships and anonymised-query limitations are documented in `docs/seo/gsc-live-page-query-baseline-2026-12-14.md`.
+- [x] Retrieve device-filtered query lists (MOBILE and DESKTOP) for all seven priority URLs on 14 November–13 December; device-specific intent examples are added to `gsc-live-page-query-baseline-2026-12-14.md`.
+- [ ] Reconcile full page-level mobile/desktop totals: the connector's `(unknown),(unknown)` row accounts for most page impressions/clicks, so the explicit device rows are only a partial subset. Do not publish a mobile-vs-desktop CTR or share comparison from these incomplete rows.
+- [ ] Run representative URL Inspection checks for product, category, brand and vehicle URLs; page-filtered performance queries do not confirm index verdicts or Google's selected canonical.
+- [x] Record export limitations: the 13 December visible top-1,000 query rows total 74 clicks / 5,862 impressions, substantially below property totals; the visible Pages rows sum to 1,251 clicks / 48,043 impressions and are not additive to Chart totals. Use daily Chart totals for property-level reporting and individual Pages rows for page ranking.
+
+### Historical index coverage / canonical evidence
+- [x] Re-read the archived 23–24 November coverage classifications. The 306 discovered-not-indexed set contains 298 products, 4 brands and 4 static pages; all are marked with a 1970-01-01 no-crawl sentinel, not an actual crawl date.
+- [x] Re-read the archived 351 Google-selected-canonical-difference set. It contains 324 product, 16 brand, 8 vehicle, 1 category and 2 other URLs; 268 are `.html` aliases and 83 are clean extensionless URLs. The classification file records 249 existing clean-route redirects, 79 clean URLs requiring Google-selected-canonical comparison, 22 routes that were awaiting PR #268 at export time, and 1 existing Pages redirect. PR #268 merged on 24 November; its middleware normalization and representative production smoke checks passed. Those 22 are code-level remediated, while Google's current canonical selection remains unverified.
+- [ ] Run fresh URL Inspection on representative product, category, brand and vehicle pages. The archived coverage exports are historical and do not provide current indexing verdicts, fetch state, last crawl or Google-selected canonical.
+
+### GA4, backlinks and field performance — updated 14 December 2026
+- [x] Captured an initial live GA4 baseline through the authenticated read-only Supermetrics connector for 11 September–10 December 2026, filtered to `www.souviks.co.in`. The richer of two identically named Souviks properties returned 1,050 Organic Search sessions and 607 engaged sessions (57.81% engagement rate); it also returned product, search, cart and contact-intent event counts. Full evidence: [ga4-live-measurement-baseline-2026-12-14.md](ga4-live-measurement-baseline-2026-12-14.md).
+- [x] Confirmed the production GA4 property and web stream by matching `G-FDLYP5QB8V` in repository `main` and live production `site-core.js` to property `556058033`, stream `15850488562`. Do not combine the second property `545011344` / `G-1JKLCL794E`; retain the exact production hostname filter.
+- [ ] DebugView/Realtime and first-party lead/order reconciliation remain open. The live event report did not return `request_part_start`, `request_part_submit`, `generate_lead` or `purchase`; configured lead/purchase key-event and ecommerce purchase queries returned no rows. Do not report zero business enquiries or orders from this observation.
+- [ ] Backlinks: the two archived 16 November GSC Links CSVs (`Latest links` and `More sample links`) contain headers only and zero data rows. This is an empty export, not evidence that Souviks has zero backlinks. Obtain a complete Search Console Links export plus one third-party referring-domain index before setting an authority baseline.
+- [ ] Core Web Vitals: the 12 December synthetic CDP LCP baseline is already recorded, but it is not CrUX field data. Fresh mobile and desktop field LCP/INP/CLS remains open.
+
+## Live public crawl and PR preview verification — 14 December 2026
+
+- [x] Completed a focused Firecrawl crawl of 80 resources: 74 HTML pages and the sitemap index plus five sitemap groups; all returned HTTP 200. The 74-page HTML sample had titles, descriptions and H1s, with no duplicate titles/descriptions in that sample.
+- [x] Checked production raw HTML on representative category/product pages: self-referencing canonicals and reciprocal `en`, `bn`, `hi`, `x-default` links are present. PR preview retains production canonical and language-alternate URLs. This does not prove Google's selected canonical or inspect all generated URLs.
+- [x] Verified all five staged category title outputs in the PR preview: Filters, Brakes, Bearings, Clutch Parts and Suspension & Steering. Production still serves the prior short titles while PR 291 is Draft.
+- [x] Rechecked two high-intent Tata Ace clutch product snippets. The PR preview improves the clipped title for reference 885425102829; its meta description still omits the final “Bush” qualifier. Reference 885425092829 remains in the generated-output verification set.
+- [x] Identified a metadata-label ambiguity for KFL KF3738/KF3748: the product record intentionally distinguishes catalogue and manufacturer references, but the description labels the latter simply “Part No.”. Preserve both source values and resolve the metadata label; do not overwrite product data.
+- [x] Live page-filtered GSC query evidence for all seven priority URLs has been captured; see `gsc-live-page-query-baseline-2026-12-14.md`.
+- [ ] Live GSC URL Inspection, Google-selected canonical and current index verdicts remain open. The public crawl and performance query export are not substitutes.
+- [ ] Fresh CrUX and mobile/desktop field LCP/INP/CLS remain open; Firecrawl did not measure Core Web Vitals.
+- [x] Full crawl details: [live-site-crawl-audit-2026-12-14.md](live-site-crawl-audit-2026-12-14.md).
+
+## Analytics privacy remediation — 14 December 2026
+
+A live GA4 page-path breakdown showed that the product-detail enquiry form was using native GET submission and placing customer-entered fields in the URL. This is a P0 privacy defect, not a routine analytics-tagging improvement.
+
+- [x] Implement draft-side PDP form interception; hand off user fields through ten-minute same-tab session storage to the existing Request-a-Part workflow.
+- [x] Restrict GA4 page-location/referrer query parameters to a validated campaign/ad allowlist; strip filter, search, form and unknown parameters.
+- [x] Extend the analytics privacy regression to simulate PDP submission and check that customer fields do not enter the destination URL or GA4 payload.
+- [x] Confirm the analytics privacy, lead attribution, contact-intent and ecommerce contracts plus whitespace validation pass in PR Preview Performance run `49237877447` on commit `31011e357572923de52d4818cf968c924bd2a4e3` (14 December). The updated URL-scrubbing assertion was also corrected to preserve in-page fragments; rerun on the current head is in progress.
+- [ ] Verify generated PDP markup, the PR preview and one complete Request-a-Part journey before release.
+- [ ] Keep PR #291 Draft. The change is not deployed; historical GA4 collection is not retroactively erased by this code fix.
+
+Evidence and implementation detail: [GA4 live baseline and privacy finding](ga4-live-measurement-baseline-2026-12-14.md).
+
+## Existing foundations to preserve and verify
+
+| Area | Existing implementation found | Remaining verification |
+|---|---|---|
+| SEO contracts | `scripts/audit/seo_contract.py` checks title/snippet issues, canonicals, hreflang contracts, internal links and sitemap discovery diagnostics. | Run on the final generated candidate; triage warnings rather than blindly rewriting pages. |
+| Structured data | `scripts/audit/structured_data.py` validates Product and BreadcrumbList data against catalogue projections. | Review Organization/LocalBusiness and offer/availability consistency; inspect live rich-result and Merchant Center diagnostics. |
+| Sitemap system | Sitemap index separates pages, products, brands, categories and vehicles; entity/product generators create language routes. | Reconcile current submitted URLs, GSC index state and live responses. |
+| Internal links | Product-to-brand/category/vehicle relationships and entity product galleries are generated from catalogue mappings. | Use the SEO report's zero/low inbound-link lists to prioritise real crawl paths. |
+| Image/performance controls | `performance_guard.py`, mobile hero preparation and image optimisation already exist. | Re-test current LCP/INP/CLS on mobile and desktop; fix measured bottlenecks, not historical Lighthouse scores. |
+| GA4 ecommerce | Regression contract covers view_item, view_item_list, select_item, add_to_cart, remove_from_cart, view_cart, begin_checkout, add_shipping_info and server-verified purchase. | Verify live GA4 receipt and deduplication; reconcile event counts with orders. |
+| Contact intent | Email/phone clicks are recorded as privacy-minimised contact-intent touchpoints; WhatsApp CTA clicks now emit `whatsapp_click` with type only. Actual WhatsApp enquiries remain staff-recorded leads. | Verify live GA4 receipt and lead linkage in production; do not count a click as a confirmed enquiry. |
+| Lead attribution | First/last-touch attribution and CRM lead capture have regression coverage. | Verify reporting in GA4 and the sales funnel; never treat a phone/WhatsApp click as a confirmed enquiry. |
+
+## Consolidated backlog
+
+### P0 — Measurement and evidence baseline
+- [x] Reconcile the archived six-month GSC workbook (13 June–10 December 2026), the separate 91-day workbook/report (11 September–10 December 2026), and the 13 December aggregate export (daily chart 13 June–11 December). Detailed historical property, device, country, page, visible-query and search-appearance evidence is recorded in `docs/seo/search-console-priority-page-baseline-2026-12-12.md`.
+- [x] Complete page-filtered Web query exports for all seven priority URLs after GSC authentication on 14 December. Keep them separate from the archived, unpaired Queries/Pages workbook; full page-level figures, identifiable terms and limitations are in `docs/seo/gsc-live-page-query-baseline-2026-12-14.md`.
+- [x] Review archived index coverage classifications: 306 discovered-not-indexed URLs and 351 historical Google-selected-canonical-difference rows. Their route/language composition and staleness limitations are recorded in docs/seo/technical-seo-audit-register-2026-12-12.md.
+- [ ] Run fresh URL Inspection on representative product, category, brand and vehicle URLs; compare verdict, fetch state, last crawl, user canonical and Google-selected canonical. Historical coverage CSVs are not a current substitute.
+- [x] Add privacy-minimised `whatsapp_click` event tracking for WhatsApp CTAs; preserve distinction between click and received enquiry.
+- [x] Record a live GA4 organic-session, landing-page and available-event snapshot for 11 September–10 December 2026 on the production hostname; the production Measurement ID is matched to property `556058033` / stream `15850488562`.
+- [x] Capture a fresh seven-day production event pulse for 7–13 December 2026 on the same property and hostname. The observed events and missing enquiry/purchase rows are recorded in the GA4 baseline; missing rows are not interpreted as zero actual business activity.
+- [ ] Debug `request_part_start`/`request_part_submit` and `purchase` in the deployed form/checkout journeys, then reconcile successful form delivery to first-party leads and verified paid orders. See [GA4 baseline](ga4-live-measurement-baseline-2026-12-14.md).
+- [x] Establish a third-party referring-domain baseline and assess detected link quality/relevance. DataForSEO returned one nofollow referring domain; the five listed links and their target/source pages were checked on 13 December and were stale 404s. See docs/seo/technical-seo-audit-register-2026-12-12.md. The archived 16 November GSC Links CSVs contain headers only and remain a separate historical limitation. On 15 December, a free Ahrefs Domain Rating snapshot returned 0 for Souviks, 1 for PartsDeal, 6 for Trendy Automobile Components and 0 for CV Spares; full Ahrefs referring-domain/backlink endpoints were blocked by the connected plan. Domain Rating is a third-party comparative indicator, not a referring-domain count or Google metric. The complete referring-domain baseline requirement therefore remains open.
+- [x] Capture a synthetic browser LCP baseline for homepage, listing and product templates (12 December 2026); it is recorded separately from field Core Web Vitals.
+- [ ] Complete mobile and desktop CrUX field LCP/INP/CLS data and extend page-template coverage. A phone-only origin dataset is now available for 14 November–11 December: p75 LCP 2.049 s, INP 128 ms and CLS 0; FCP 1.870 s and TTFB 1.185 s need improvement. Desktop has no CrUX data; synthetic Lighthouse/CDP results are not field CWV.
+- [x] Save the archive findings and evidence limitations in the dated Search Console priority-page and technical SEO audit registers.
+
+### P1 — Existing landing pages and technical SEO
+### Local business identity
+- [x] Align the visible contact-page address in English, Hindi and Bengali with the existing homepage LocalBusiness structured data; add a regression contract for address, phones, email, hours and map presence.
+- [ ] Confirm the same NAP, map pin and hours against the current Google Business Profile and legal business records. No GBP edits were made.
+
+- [x] Apply the five approved English category title overrides for Filters, Brakes, Bearings, Clutch Parts and Suspension & Steering in the live category records consumed by the entity generator; add a regression test against those repository records. Hindi/Bengali titles remain unchanged. The H1 rewrite remains disabled until the separate content-review condition in the strategy is approved.
+- [ ] Review TVS Girling and Tata Genuine Parts pages against their actual query and product coverage.
+- [ ] Review Tata Signa, Tata LPT and Tata Ace pages for verified component groups, accurate fitment and useful first-screen content.
+- [ ] Audit high-impression products (exact references, Texspin grease, WABCO DDU and other product targets) for title/snippet, product data, image, price/availability and Product schema parity.
+- [x] Verify the raw published robots.txt response; the wildcard is valid and no robots.txt change is indicated.
+- [ ] Audit reciprocal hreflang targets and locale-page content. The PDF-aligned candidate uses India-targeted `en-IN`, `bn-IN` and `hi-IN` annotations on the existing language URLs; verify complete reciprocal sets, target existence, self-canonicals and visible language on the final generated output. Do not create new regional URLs or change canonicals/routes as part of this annotation.
+- [ ] Reconcile sitemap URLs, canonicals, redirect variants, indexability and parameter URLs.
+- [ ] Verify Product, BreadcrumbList, Organization/LocalBusiness, Offer/availability and image markup.
+- [ ] Re-test current image priority, dimensions, compression, alt text and loading boundaries.
+- [ ] Fix verified mobile CWV bottlenecks and add regression thresholds only when they reflect stable measurements.
+
+### P1 — Part identification and commercial discovery
+- [x] Document acceptance criteria for exact part number, manufacturer reference, cross-reference and vehicle-model lookup in docs/seo/part-identification-spec.md.
+- [x] Include `manufacturer_part_numbers` in the product listing's searchable field allowlist, matching the existing browse-index projection and shared search engine.
+- [x] Add privacy-minimised catalogue-search analytics for query-present state, result count (including zero) and source. Search text itself is not sent to GA4.
+- [x] Add Request a Part funnel events for first user interaction and successful submission. Events contain form type and standard page metadata only; no customer or part-request field values are sent.
+- [ ] Validate live GA4 receipt and use observed event counts to quantify zero-result searches and Request a Part start-to-success abandonment. The live page-path report also identified a PDP GET-form privacy defect; draft-side remediation is recorded in the analytics privacy section and must pass CI/preview verification before release.
+- [x] Add a blocking draft/release regression contract for exact part number, manufacturer reference, alternate/OEM/cross-reference, punctuation normalisation, strict long identifiers and Indic numerals. The current implementation is retained; CI result is pending.
+- [x] Capture page-level and individually page-filtered GSC query evidence for 16 high-impression product pages for 14 November–13 December 2026. Record anonymised-query limitations, duplicate-reference cases and query/fitment guardrails in `docs/seo/gsc-live-product-query-audit-2026-12-14.md`.
+- [x] Fix exact-word-boundary truncation in the product SEO title generator and add regressions for the 170 mm clutch-cover/disc set and Crown Wheel & Pinion title phrase.
+- [ ] Verify the regenerated product title/metadata outputs for the clutch set, Crown Wheel & Pinion and water pump pages in the latest PR preview and green CI.
+- [ ] Reconcile the two active `29068117` records (same TVS Girling part and manufacturer reference, different recorded applications) against supplier catalogues before merging records or changing public fitment.
+- [ ] Review anomalous page-filtered GSC query associations for references absent from the corresponding product records; verify any possible cross-reference with supplier evidence before adding it.
+- [ ] Run a focused product snippet/CTR review for high-impression, low-CTR pages including 4PK-986SPV, 886399000003, 886720000003 and 29068161 without inventing fitment or part aliases.
+- [x] Verify and protect the path from homepage search matches to typed product/brand/category/vehicle routes, catalogue no-result Request-a-Part recovery, PDP compatible-vehicle evidence and Request Quote/Request a Part actions. The extended `scripts/regression/part-identification-contract.cjs` blocks regressions.
+- [ ] Do not expose private or unapproved reference data in public marketing formats.
+
+### P2 — Knowledge Centre
+Initial clusters from the strategy have internal draft articles and source registers in docs/seo/content-drafts/knowledge-centre-drafts.md:
+- [x] Air-brake systems — internal draft prepared; reviewer and publication approval pending.
+- [x] Filtration — internal draft prepared; reviewer and publication approval pending.
+- [x] Clutch systems — internal draft prepared; reviewer and publication approval pending.
+- [x] Suspension and steering — internal draft prepared; reviewer and publication approval pending.
+
+Each resource needs a genuine user need, source references, named technical reviewer, approved target URL, appropriate internal links and a visible review/update method. Prepare original diagrams/photos where possible. The strategy's safety note applies to brake and steering content: source manufacturer documentation and do not replace qualified inspection advice.
+
+### P2 — Link-worthy assets
+- [ ] Commercial Vehicle Parts Identification Centre.
+- [ ] Vehicle Fitment Reference Centre.
+- [ ] Technical Resource Library (illustrated PDFs, maintenance checklists and system glossaries).
+- [ ] India Commercial Vehicle Parts Insights Report, based on permissioned original interviews/survey data.
+
+Each asset must add original, verifiable value. Obtain permission for partner names, logos, photos, client identities and testimonials.
+
+### P2 — Partnerships, local authority and digital PR
+Prospect categories from the strategy:
+- [ ] The Bengal Chamber of Commerce & Industry.
+- [ ] Durgapur Chamber of Commerce & Industry.
+- [ ] Indian Chamber of Commerce.
+- [ ] Existing suppliers/brand channel partners (only where the claimed relationship is documented).
+- [ ] Workshops, fleets and transport businesses.
+- [ ] ITIs and technical institutes.
+- [ ] Relevant trade publications.
+
+For each prospect, validate current eligibility, contact, relationship context and a specific collaboration. No membership, sponsorship, paid placement or outreach is initiated by this backlog without business-owner approval. Directory and editorial links must be editorially justified; paid links must be qualified.
+
+### P3 — Original research and iteration
+- [ ] Conduct permission-based interviews/survey on parts sourcing, identification and fitment-verification friction.
+- [ ] Publish the Insights Report only when the sample, methodology and findings are supportable.
+- [ ] Measure new/lost relevant domains, referrals, content use and assisted conversions.
+- [ ] Refresh, expand or stop each content/outreach workstream based on monthly evidence.
+
+## Product-level snippet and reference audit
+
+A dated reconciliation worklist is staged in `docs/seo/product-snippet-reference-reconciliation.md`. It records exact catalogue identities for the high-intent references and specific source-review gates:
+- FF5551 is a direct Fleetguard `part_number` match.
+- LF9028 is a direct Fleetguard `part_number` match, while the current `manufacturer_part_number` field contains a Tata Genuine Parts reference; field semantics require source confirmation.
+- WABCO DDU kit carries part number 300003086 and manufacturer reference 885444202516.
+- Tata Genuine Parts clutch references 885425092829 and 885425102829 have verified, distinct catalogue product IDs.
+- Texspin TXL 3 grease has multiple pack-size records and two active 5 kg records sharing the same reference but carrying different names/fitment labels. Supplier/manufacturer reconciliation is required before snippet or cross-reference changes.
+
+These are catalogue-data reconciliation items; do not silently rewrite manufacturer references, application or pack-size details to improve search snippets.
+
+## Six-month delivery sequence
+
+| Period | Strategy phase | Expected outputs |
+|---|---|---|
+| January 2027 | Baseline and quick wins | Baseline pack; technical validation log; priority landing-page updates; competitor SERP sample; outreach prospect database. |
+| February 2027 | Discovery and partnerships | Part-finder specification; outreach pack; 2–3 expert-reviewed resources drafted; initial qualified partnership conversations after approval. |
+| March 2027 | Core content launch | Parts Identification Centre foundation; first vehicle fitment reference coverage; first technical PDF; internal-link map. |
+| April 2027 | Industry participation | Permission-based knowledge session; trade-publication pitches; workshop/fleet engagement; clutch and filtration guides. |
+| May 2027 | Original research / digital PR | Interview/survey; Insights Report; media pitch kit; documented partner case study. |
+| June 2027 | Audit and consolidate | Six-month authority report; link register; content/performance review; next roadmap. |
+
+## Effort allocation (not an approved cash budget)
+
+| Workstream | Share of effort |
+|---|---:|
+| Industry partnerships | 30% |
+| Link-worthy content | 30% |
+| Digital PR and outreach | 25% |
+| Local business authority | 15% |
+
+Memberships, event costs, design, software and backlink-tool expenditure require separate costing and approval.
+
+## Approval gates still open
+
+- [ ] Confirm cash budget for memberships, design, research, events and backlink tooling.
+- [ ] Name technical reviewers for air-brake, filtration, clutch and steering resources.
+- [ ] Confirm which part numbers/references may appear in each public format.
+- [ ] Decide whether export-market SEO is secondary or should receive a dedicated campaign after fulfilment/support readiness is confirmed.
+- [ ] Approve the first five commercial landing pages and first four technical guides.
+- [ ] Approve each qualified partnership/outreach action before it is initiated.
+
+## Final consolidated merge gate
+
+PR #291 remains draft until the workstreams above have been addressed to an agreed completion state, all user approval gates are respected, the generated website is validated end-to-end, and the final full release/regression/performance checks pass. External activity that requires business approval must be clearly recorded as awaiting approval—not falsely marked complete.
+
+
+## Production content crawl — 13 December 2026
+
+- [x] Confirmed Firecrawl can reach the public site and its sitemaps. URL mapping returned 1,000 entries at the configured cap; this is not a complete URL census.
+- [x] Completed a cache-bypassed targeted crawl of 16 selected English/Bengali/Hindi category, brand and vehicle pages. All 16 returned HTTP 200 and `index,follow,max-image-preview:large`; sampled pages exposed product galleries and page-specific title/description metadata.
+- [x] Recorded rendered product-link counts: Filters 113; Suspension & Steering 571; Brakes 412; Bearings 161; Clutch Parts 83; TVS Girling 129; Tata Genuine Parts 101; Tata Signa 96; Tata LPT 262; Tata Ace 74.
+- [ ] Reconcile live rendered Tata LPT (262) and Tata Ace (74) counts against the production catalogue projection. Earlier URL-map snippets reported 330 and 80 respectively; do not change copy or counts until the source-of-truth comparison is complete.
+- [ ] Fetch Bengali and Hindi Suspension & Steering directly; those two requested locale paths were not returned in this crawl.
+- [ ] Re-run selected pages with HTML preserved to verify canonical, reciprocal hreflang and JSON-LD. PII-redacted markdown crawl did not expose raw HTML or those tags.
+- [ ] Keep Google URL Inspection, page-filtered queries, GA4 lead/order reconciliation, backlink baseline and CrUX field CWV as separate P0 requirements. Public crawlability does not verify those data sources.
+
+The targeted crawl used 80 Firecrawl credits. Full details and limits are in `docs/seo/technical-seo-audit-register-2026-12-12.md`.
+
+
+
+## Category title source-data correction — 13 December 2026
+
+A fresh fetch of the five PR preview pages showed that the category-title generator and mock-based unit tests passed, but the generated pages still served generic titles. The category records did not contain the five approval flags/titles, so the code path had nothing to apply. Added the approved title values and `apply_title_to_page` flags to the five canonical category records, and added a regression test that reads `assets/data/categories.json` rather than relying only on fixture objects. H1 changes remain disabled (`apply_h1_to_page: false`) pending separate content approval. The draft-safe preview build completed and generated HTML was verified at Cloudflare preview `https://e65b4de2.souviks-website.pages.dev` on 13 December 2026: all five pages return HTTP 200; document, Open Graph and Twitter titles match; canonicals retain their production URLs; robots remain indexable; and the existing H1s are unchanged. Production is not updated because PR #291 remains a draft.
+
+
+## Priority landing-page evidence and copy refresh — 14 December 2026
+
+- [x] Updated `docs/seo/priority-landing-page-briefs.md` with the 13 December Search Console export. All seven per-page metrics are refreshed in both the summary and individual briefs; the export's 182-day daily range and capped, unpaired Query/Pages tables are documented.
+- [x] Rechecked the PR branch preview for Filters, Suspension & Steering, TVS Girling, Tata Genuine Parts, Tata Signa, Tata LPT and Tata Ace. All seven returned HTTP 200 and indexable robots metadata. Their candidate title metadata and product-group sections were present; section counts are recorded in the landing-page brief.
+- [x] Verified the five approved category title overrides through candidate title metadata; H1 values remain unchanged because `apply_h1_to_page` is intentionally disabled pending content approval.
+- [x] Obtain page-filtered query exports for the seven URLs before making query-informed copy decisions; the completed evidence is recorded in `gsc-live-page-query-baseline-2026-12-14.md`.
+- [x] Stage query-informed English first-screen copy for Filters and Suspension & Steering plus a clearer Tata Genuine Parts title through `scripts/catalogue/enrich_entities.py`. Tests cover catalogue-backed product-group wording and bounded snippets. H1s remain unchanged.
+- [ ] Verify the regenerated pages and social snippets in the latest preview, complete visual mobile review and obtain content/fitment approval. A preview HTML check is not a substitute for URL Inspection, Google-selected canonical checks or production monitoring.
+- [ ] Re-run the full candidate checks and inspect the regenerated preview after all remaining work is complete. Keep PR #291 Draft and do not merge or publish the candidate.
+
+
+## Source-level HTML and product-sitemap audit — 13 December 2026
+
+- [x] Read the live product sitemap: 6,204 language-specific URLs, split evenly across English, Bengali and Hindi (2,068 per locale). This is not a count of distinct products.
+- [x] Crawl a stratified 15-URL product sample (five product records across three locales). Sampled pages returned HTTP 200, self-canonicals, indexable robots directives, reciprocal `en`/`bn`/`hi`/`x-default` alternates and consistent Product JSON-LD identity and INR price across language variants.
+- [x] Verify category, brand, vehicle and product structured-data types in raw source HTML. Entity pages use CollectionPage/ItemList/BreadcrumbList with Brand or Vehicle where appropriate; Product JSON-LD is confined to PDPs in the inspected sample. The crawler's initial AI summary was a false positive; it is not used as defect evidence.
+- [x] Confirm Offer availability is intentionally emitted only from explicit recognized stock-state fields. Do not infer `InStock` or another status from price or an “availability subject to confirmation” message.
+- [x] Identify and correct GS SBAM 495 stale PDP markup in the PR branch: H1/image alt now say 10-inch and the visible fitment row/embedded vehicles now say Ashok Leyland U-Truck across English, Hindi and Bengali. The generator synchronizes those fields on every build; regression tests cover stale identity, English/Bengali vehicle rows and no-fitment fallback. Latest SEO draft validation passed all 16 Product SEO tests. Production deployment and post-release three-locale re-crawl remain pending.
+- [x] Check the Bosch F002-H27-738-4AR legacy URL and current catalogue destination. The declared canonical target `...0-5-litre-diesel-filter-kit-cloth-coil` returns 200 and is in the product sitemap; the unused intermediate 404 is not the canonical.
+- [ ] Re-crawl the generated candidate after its final build, including the corrected SBAM 495 PDPs in en/bn/hi.
+- [x] Reconciled Tata LPT and Tata Ace generated output across EN/HI/BN: full catalogue/group totals match 262 and 74 respectively. The smaller rendered card totals (70 and 49) are intentional eight-card-per-group previews with View All routes, not missing products. Directly verified localized Hindi/Bengali Suspension & Steering first-screen copy, navigation and catalogue context (571 products) on 16 December.
+- [ ] Keep Google URL Inspection, GA4 lead/order reconciliation and the complete backlink baseline open. Site-level mobile CrUX field CWV is now recorded; per-URL/template field segmentation remains unavailable because the seven priority URLs return insufficient Chrome traffic.
+
+Full sample scope, evidence boundaries and the SBAM 495 repair are recorded in `docs/seo/technical-seo-audit-register-2026-12-12.md`.
+
+
+## Programme progress estimate — 14 December 2026
+
+This estimate counts the explicit checked/unchecked action items in the Consolidated backlog above once each. Draft preparation or code changes are not counted as publication, and a technical implementation is not treated as a measured SEO result.
+
+| Strategy phase | Completed | Total | Progress |
+|---|---:|---:|---:|
+| P0 — Measurement and evidence | 9 | 12 | 75.0% |
+| P1 — Existing pages, technical SEO and part discovery | 11 | 26 | 42.3% |
+| P2 — Knowledge Centre and authority assets | 4 | 15 | 26.7% |
+| P3 — Original research and iteration | 0 | 4 | 0% |
+| **Total tracked backlog** | **24** | **57** | **42.1%** |
+
+This is a transparent checklist count across the four phases and all seven backlog headings, not a weighted assessment of SEO outcomes. It does not measure rankings, organic traffic, submitted leads or sales uplift. Counts are 9/12 for P0; 11/26 across both P1 headings; 4/15 across the Knowledge Centre and link-worthy/authority P2 headings; and 0/4 for P3. PR #291 remains Draft and unmerged; no programme outcome improvement is attributed to these staged changes.
+## Authenticated live Search Console page-query refresh — 14 December 2026
+
+- [x] Owner completed Google Search Console authentication for `sc-domain:souviks.co.in` through the read-only Supermetrics connector.
+- [x] Captured page-level performance for all seven strategy priority URLs for 15 September–13 December 2026 and 14 November–13 December 2026.
+- [x] Retrieved individually page-filtered Web search query reports for all seven URLs for 14 November–13 December 2026. This resolves the previous query-to-page evidence gap; anonymised `(unknown)` query rows are not keyword targets.
+- [x] Added the dated report `docs/seo/gsc-live-page-query-baseline-2026-12-14.md`, including query intent, page-level metrics, limitations and priority actions.
+- [x] Retrieved device-filtered query samples for every priority URL for 14 November–13 December; see the device-filtered section of `gsc-live-page-query-baseline-2026-12-14.md`.
+- [ ] Resolve the unclassified page/device totals before drawing full mobile-versus-desktop performance conclusions; run non-overlapping period comparisons before trend claims.
+- [ ] Complete Google URL Inspection and verify index status, last crawl and Google-selected canonical for representative and priority URLs.
+- [x] Implement query-informed first-screen descriptions/snippets for Filters and Suspension & Steering and a non-redundant Tata Genuine Parts title in the canonical generator; retain catalogue-backed group names and leave H1s unchanged.
+- [x] Verify the generated hero/meta/Open Graph/Twitter outputs for all seven priority landing pages in the Cloudflare branch preview on 14 December; all pages returned HTTP 200 with indexable robots, production self-canonicals and `en`/`bn`/`hi`/`x-default` alternates. See `priority-landing-page-briefs.md`.
+- [ ] Complete visual mobile QA and obtain fitment/content approval before release.
+
+The new live GSC baseline is distinct from the historical 13 December workbook. The two reporting sources must retain their own date windows and aggregation scope.
+
+## Product-query audit and title-output follow-up — 14 December 2026
+
+- [x] Captured the 500-row GSC page performance export for 14 November–13 December and individually filtered 16 selected high-impression product PDPs for query evidence.
+- [x] Recorded the product-page mapping, anonymised-query limitations, 29068117 duplicate-identity review and anomalous reference/query cases in `gsc-live-product-query-audit-2026-12-14.md`.
+- [x] Identified and fixed a product-title truncation edge case where a complete final word was dropped if the character limit ended exactly at its boundary. Regression coverage now protects `170 mm Clutch Cover & Disc` and a complete `Crown Wheel & Pinion` phrase.
+- [x] Added Crown Wheel & Pinion 886335000005 and water pump 886720000003 to the SEO draft preview build's generated-output test/staging scope.
+- [ ] Confirm new product HTML, metadata and social title output from the latest generator run; review CI and Cloudflare preview before closing the product-title work.
+- [ ] Supplier-reconcile same-reference TVS Girling 29068117 records; do not merge the distinct vehicle rows without documentary evidence.
+- [ ] Verify suspicious page/query reference mappings with supplier records before updating product data or cross-references.
+
+## GA4 recent event pulse — 14 December 2026
+
+- [x] Captured a second seven-day GA4 event query for 7–13 December 2026 on the production-configured property `556058033` / Measurement ID `G-FDLYP5QB8V` and the exact `www.souviks.co.in` hostname filter.
+- [x] Recorded available events and the continued absence of Request-a-Part start/submit, generate_lead, purchase and key-event rows in the GA4 baseline. Missing analytics rows are not interpreted as zero actual leads/orders.
+- [ ] Debug the deployed form and purchase flows, then reconcile GA4 receipt against first-party enquiries and payment-confirmed orders.
+
+## Live production metadata audit — 15 December 2026
+
+- [x] Retrieved current page title, H1, meta description, canonical and robots tag fields for all seven priority landing pages using the authenticated Search Console reporting connector.
+- [x] Retrieved the same production tag fields for seven high-intent PDPs: 885425092829, 885425102829, 554629100109, 278618999994, 886720000004, LF9028 and WABCO 300003086.
+- [x] Confirmed all 14 sampled URLs report self-referencing canonicals and `index,follow,max-image-preview:large` in the page-tag output. This is an HTML-tag observation, not Google URL Inspection or proof of indexation.
+- [x] Confirmed the production category titles for Filters and Suspension & Steering remain generic; the staged PR titles are not yet live.
+- [x] Confirmed the five sampled Tata PDPs still expose clipped production title tags. The 885425102829 meta description also leaves “Bearing and” before the Part No. label.
+- [x] Captured the LF9028 and WABCO production meta-description reference-label mismatch: the current snippets label the separate reference field as “Part No.”. PR #291 changes the SEO/schema helper to prefer the branded `part_number`; the new rendered-output contract also checks that the secondary reference remains visible.
+- [x] Manually verified all 20 exact target PDP routes in `scripts/audit/test_priority_product_page_seo_output.py` against the deployed PR preview raw HTML: title, meta description, H1, production canonical, Product JSON-LD brand/SKU/MPN and visible primary part number. LF9028, WABCO, LF19662 and TVS reference fields remain separate; the two 29068117 entries remain distinct SKUs/routes. The regression still requires an actual GitHub Actions run.
+- [ ] Complete mobile visual QA and the final candidate build/release checks.
+
+Full page-by-page values and evidence boundaries: [production metadata baseline — 15 December 2026](production-metadata-baseline-2026-12-15.md).
+
+## GA4 one-day production pulse — 15 December 2026
+
+- [x] Queried 14 December event counts on the verified production property `556058033`, filtered to `www.souviks.co.in`. The report returned 99 `session_start`, 118 `page_view`, 36 `view_item`, 23 `search` and 2 `whatsapp_click` events, among the 11 event types recorded.
+- [x] Confirmed the report still returned no `request_part_start`, `request_part_submit`, `generate_lead` or `purchase` rows; the conversion metric was null across the returned rows. This is an analytics observation, not evidence of zero real enquiries/orders.
+- [ ] Debug the live form and checkout journeys and reconcile successful submissions and verified paid orders to first-party records. Keep PR #291 Draft until the privacy fix has passed candidate validation and the final release gates.
+
+Detailed single-day counts: [GA4 live measurement baseline](ga4-live-measurement-baseline-2026-12-14.md).
+
+## Expanded production PDP metadata audit and preview-output fix — 15 December 2026
+
+- [x] Extended the production tag audit beyond the initial seven-PDP sample: 886335000005, 554629100110, 886720000003, SVKS000001 / Fleetguard LF19662, and both separate TVS Girling 29068117 listings.
+- [x] Recorded additional production title truncations and three incorrect secondary-reference labels in meta descriptions. The catalogue master confirms LF19662 and 29068117 as primary branded part numbers; 278609113002 and 278229100111 remain separate manufacturer references.
+- [x] Preserved the two 29068117 catalogue records as separate SKUs/applications. Do not merge or change fitment based on their shared reference number; supplier reconciliation remains open.
+- [x] Traced the missed PDP output to the SEO preview workflow's fixed `git add` allowlist: the generator could update all pages in its temporary runner, but the three pages were not committed to the PR branch.
+- [x] Expanded `.github/workflows/seo-draft-category-preview.yml` staging to include SVKS000001 and both 29068117 PDPs.
+- [x] Added these three PDPs to `test_priority_product_page_seo_output.py` and corrected the double-escaped forbidden-reference regex. The check must reject a secondary manufacturer reference labelled as the primary “Part No.”
+- [ ] Obtain GitHub Actions approval/maintainer action for the current PR head; its runs are presently `action_required` with no jobs executed. This is a workflow gate, not a code-pass or code-failure result.
+- [ ] Re-run the generator/test workflow on the updated head. Confirm the three regenerated HTML pages and their Product JSON-LD MPNs before considering this defect closed.
+- [ ] Inspect the full new candidate diff and run the appropriate release gates. Keep PR #291 Draft; no production release has been made.
+
+Evidence and detailed tag values: [production metadata baseline — 15 December 2026](production-metadata-baseline-2026-12-15.md).
+
+
+## SEO preview generation correction — 15 December 2026
+
+A generated-output inspection found that the five English priority category pages could show correct "Browse by" subcategory counts while the corresponding product-gallery headings retained the full category total. For example, Filters had 31 Air Filter products in the catalogue but the rendered gallery label showed 113.
+
+The entity gallery generator groups product records by subcategory and calculates each gallery count from that subgroup. The draft preview workflow was missing the final entity-page refresh used by the full catalogue publishing sequence: it ran entity enrichment before the product projection build, but did not refresh the entity pages after that build.
+
+- [x] Added a final `enrich_entities.py` pass after the product projection build in the SEO preview workflow.
+- [x] Extended the generated-category regression to compare every rendered priority category gallery count against active `catalogue-index.json` records grouped by `subcategory_id`.
+- [x] Kept the title/H1 and canonical/robots assertions in the same generated-output contract.
+- [ ] Current-head GitHub Actions execution and regenerated HTML remain pending; the workflow has not yet been approved/run on the latest PR head. Do not mark the count correction validated until the test passes and the regenerated preview HTML is inspected.
+
+
+### Locale-output correction — 15 December 2026
+
+A fresh source inspection of the five priority category templates found language-only alternates (`en`, `bn`, `hi`) even though the strategy and synchronizer specify India-targeted codes. The synchronizer existed in the full publishing workflow but was absent from the draft SEO preview sequence.
+
+- [x] Added `sync_hreflang.py` after the final entity refresh in the preview workflow.
+- [x] Added the synchronizer contract test to the preview workflow.
+- [x] Extended generated-output tests to require reciprocal `en-IN`, `bn-IN`, `hi-IN` and `x-default` targets on the English, Hindi and Bengali versions of all five priority categories.
+- [x] Included those 15 localized category HTML files in the preview-generated commit scope.
+- [ ] Current-head execution and preview output verification are pending; the codes have not yet been counted as corrected in the deployed preview.
+
+
+## Supplementary P0 evidence — owner uploads reviewed 15 December 2026
+
+- [x] Reviewed the production Tag Assistant export for tag initialization and event sequence. The capture records `request_part_click`, `view_cart` and two `begin_checkout` submit attempts. It contains no `generate_lead` or `purchase`; a successful Request-a-Part EmailJS response is not proven. See `ga4-live-measurement-baseline-2026-12-14.md`.
+- [x] Reviewed the populated four-row Search Console `Latest links` export and classified the three linking hostnames. See `gsc-links-review-2026-12-15.md`.
+- [ ] Confirm a successful Request-a-Part test in GA4 DebugView, then reconcile it to the first-party lead record. Do not count the cancelled GTM form-submit event as a delivered enquiry.
+- [ ] Obtain the Search Console Top linking sites/Top linked pages exports and verify Cloudflare Pages preview-host crawl controls. The four-row sample does not close the complete backlink baseline.
+
+These are supplementary evidence checks; they do not change the dated 14 December phase checklist ratio (24/57) or close the outstanding P0 blockers.
+
+
+## Live measurement refresh — 16 December 2026
+
+- [x] Refreshed page-level GSC performance for all seven priority landing pages for 17 November–14 December 2026 (uncached Web-search queries); kept page totals distinct from earlier date windows.
+- [x] Retrieved individually page-filtered query examples for all seven URLs. Tata Signa intent includes "tata signa parts", "tata signa parts catalogue" and "tata signa spare parts price list"; this supports a browsable catalogue and quotation journey, not a downloadable PDF or complete static price list.
+- [x] Re-ran combined `page,device` GSC queries for all seven priority URLs. The known device rows plus `(unknown),(unknown)` residuals now reconcile exactly to the page-level totals. Between 67.7% and 98.3% of page impressions remain unclassified, so complete mobile/desktop shares and CTR comparisons are still not reportable.
+- [x] Captured an uncached 9–15 December production GA4 event pulse from property `556058033` with `hostName == www.souviks.co.in`. No `generate_lead`, `purchase`, submitted Request-a-Part event or configured key-event row was returned. This is missing analytics evidence, not proof of zero actual enquiries/orders.
+- [x] Re-ran mobile and desktop PageSpeed checks for all seven priority URLs. Mobile scores were 93–100 with lab LCP 1.1–1.5 s; desktop scores were 90–98 with lab LCP 0.3–0.4 s.
+- [x] Queried six-month mobile p75 real-user Web Vitals for all seven priority URLs; each URL returned `no_data` due to insufficient Chrome traffic. A separate site-level bare-domain query returned 27 June–12 December p75: LCP 2.1 s Good, INP 129 ms Good, CLS 0.00 Good, FCP 1.9 s Needs improvement, TTFB 1.2 s Needs improvement (TTFB increased from 1.1 s; INP from 116 ms). Domain-level field CWV baseline is complete; page/template and desktop field segmentation remain open.
+- [x] Compared live production HTML with the PR-generated routes for Tata LPT, Tata Signa and TVS Girling: product cards/images reduce respectively from 262 to 70 (73.3%), 96 to 46 (52.1%) and 129 to 40 (69.0%). All product-group totals and filtered View All routes remain; 107 of 156 candidate images use WebP card-thumbnail derivatives. This is a source-output comparison only, not a deployed or PSI result.
+- [x] Extended the vehicle-page regression to verify exact catalogue totals, the eight-card preview cap and the filtered View All destination for every generated vehicle route in EN/HI/BN. Test execution remains pending GitHub Actions approval.
+- [x] Prioritised above-the-fold hero images on Tata Signa, Tata LPT and Tata Ace across EN/HI/BN (nine pages): eager loading, high fetch priority and corrected 400×300 intrinsic dimensions; product-gallery images remain lazy. The current deployment-specific preview (74654d2) confirms all nine HTML outputs carry those attributes. Preview PSI was run on all seven priority landing pages; hero and image metadata are now deployed in preview, not production.
+- [x] Traced and fixed entity-page thumbnail overwrite: `vehicle.js`, `brand.js` and `category.js` now prefer a safely validated `card_image_url` and fall back to the original image only when no valid card derivative exists.
+- [x] Added regression coverage for products.json/catalogue-index.json thumbnail parity, safe thumbnail paths, all three bundle implementations, and SHA-256 cache tokens on EN/HI/BN entity HTML. The Draft preview workflow now refreshes immutable asset versions and runs this regression before its generated-page commit.
+- [x] Verified latest Cloudflare preview deployment (`74654d2`, `e8e3c1e8.souviks-website.pages.dev`) serves the corrected vehicle, brand and category bundles with `card_image_url` validation, safe thumbnail-path checks and original-image fallback; the previous unconditional full-image overwrite is absent. Current page HTML uses deployment-specific bundle tokens `274b4bed43f3`, `9c9f992c7cb9` and `16708db1b584` respectively.
+- [x] Re-ran mobile/desktop PSI on all seven preview priority landing pages plus the LF9028 PDP. Mobile scores are 91–100 with lab LCP 1.1–1.2 s on landing pages (1.5 s on LF9028); desktop scores are 90–98 with lab LCP 0.3–0.4 s on landing pages. LF9028 desktop returned no performance score. Tata Genuine Parts mobile CLS 0.142 repeated on a second fresh run and remains open for layout-shift attribution. Image-delivery and JS opportunities remain flagged; actual bytes saved and a consistent user-visible gain are not proven. Preview SEO score 69/is-crawlable warning reflects the deployment preview and is not a production SEO score.
+- [ ] Obtain an actual GitHub Actions run for the Draft PR. Current head 74654d2 has a successful Cloudflare deployment but no Actions workflow run records; the generated-copy, entity-layout, thumbnail-parity/cache-token and priority-PDP tests remain unexecuted. Then verify the generated output and resolve the reproduced Tata Genuine Parts mobile CLS before release.
+- [ ] Obtain authenticated Google URL Inspection responses for index verdict, last crawl and Google-selected canonical.
+- [ ] Run a controlled GA4 DebugView test after the production Request-a-Part repair is merged and reconcile delivered enquiries/paid orders to first-party records.
+- [ ] Obtain Search Console Top linking sites and Top linked pages exports; the connected Ahrefs backlink-statistics endpoint remains plan-restricted.
+
+- [x] Staged and deployed the query-informed Tata Signa first-screen and meta/social descriptions. The 74654d2 preview confirms the title, description, product count (96), 10 categories and exact-variant/year/engine/axle quotation prompt in raw HTML.
+- [x] Confirmed LF9028 preview Product JSON-LD (`mpn=LF9028`), separate identifier `252718130145`, visible Part Number and OEM / Manufacturer Reference rows. Also verified current priority metadata/canonicals/hreflang for Tata Genuine Parts and Filters.
+- [ ] Complete a browser visual QA of the mobile first screen and investigate Tata Genuine Parts CLS 0.142. GitHub Actions tests remain unexecuted.
+
+Full results and source limitations are recorded in [Live SEO Measurement Pulse — 16 December 2026](live-measurement-pulse-2026-12-16.md). These refreshes do not change the earlier programme percentage baseline or close the P0 access/attribution gaps.
+
+
+## Live GA4 measurement refresh — 17 December 2026
+
+- [x] Re-ran the production GA4 event report using property `556058033` / stream `15850488562` / Measurement ID `G-FDLYP5QB8V`, exact hostname `www.souviks.co.in`, and a fixed 17 November–16 December 2026 window. The uncached event query is recorded in `docs/seo/ga4-live-measurement-baseline-2026-12-14.md`.
+- [x] Recorded 5,277 page views, 4,356 sessions, 1,036 product views, 339 internal searches, 33 cart additions, 17 checkout starts, 13 WhatsApp clicks, 11 Request-a-Part CTA clicks and 8 generic form-submit events.
+- [x] Ran separate uncached checks for `request_part_start`, `request_part_submit`, `generate_lead` and `purchase`; no event rows were returned. The ecommerce query also returned no transaction/purchase/revenue rows.
+- [ ] Keep DebugView/Realtime, EmailJS-success validation and first-party lead/order reconciliation open. Generic `form_submit`, `request_part_click`, `whatsapp_click`, `add_to_cart` and `begin_checkout` are not submitted leads or paid orders.
+- [ ] The request-start/submit instrumentation is staged in PR #291, not live production code. Validate it after a controlled, approved deployment; do not count its absence from production as a failed live test before release.
+
+This is a measurement refresh, not a conversion result or a programme-completion claim. Use the exact property and hostname filter and keep this 30-day window separate from earlier dated baselines.
+
+## 19 December 2026 — current PR branch and validation refresh
+
+This entry supersedes older statements in this working plan that say GitHub Actions has not executed on the current SEO branch. It records the exact branch/check state observed before this documentation commit.
+
+### Branch integrity
+
+- Active working branch: `seo/priority-category-titles-2026-12-12`.
+- Compared with `main` at `33f116c48c504d3a3245782a890cc0da920fcdea`, the active branch was **90 commits ahead and 0 behind**. Continue work on this branch.
+- The backup `seo/priority-category-titles-2026-12-12-pre-refresh-2026-12-17` was **567 commits ahead and 30 behind** and remains divergent. Do not use it for new work or overwrite the refreshed branch from it.
+- PR #291 remains open and Draft. This status is intentional; do not mark ready or merge as part of this update.
+
+### Latest candidate validation
+
+Candidate before this documentation update: `06b9e89a8e14f49d8b3e199266a1cdfe80531774`.
+
+- [x] **SEO Draft Category Preview Build** — run `50381779253` completed successfully. The workflow regenerated the canonical entity/product projections, refreshed EN/HI/BN entity outputs, synchronized India-targeted hreflang, refreshed immutable asset versions and passed its generated-output checks. It specifically passed the five priority category output checks, Tata Signa, Tata LPT, Tata Ace, Ashok Leyland 2516 and Tata Intra vehicle output checks, Tata Genuine DEF and priority PDP output checks, slug/redirect/sitemap checks, and generated-diff validation.
+- [x] **Final Regression Matrix** — successful on the candidate.
+- [x] **Secret Scan** — successful on the candidate.
+- [x] **Business and Accessibility Contract (A45–A50)** — successful on the candidate.
+- [x] **Refactor Static JavaScript** — successful on the candidate.
+- [x] **PR Preview Performance draft validation** — run `50381779116` completed successfully. Its SEO/privacy/attribution/contact/ecommerce contracts, whitespace check and LCP diagnostic route/syntax checks passed.
+- [ ] **Fresh Lighthouse / browser performance measurement** — not produced by run `50381779116`: the workflow's change classifier marked the revision as not containing browser-visible runtime changes, so its Lighthouse and browser diagnostic job was skipped. A successful workflow conclusion is not a fresh LCP/CLS measurement.
+- [ ] **Full Catalogue PR Release Gate** — skipped because PR #291 remains Draft. This is not a pass.
+- [ ] **Final mobile visual QA** — still outstanding. In particular, Tata Genuine Parts previously reproduced mobile lab CLS 0.142 on the 16 December preview. The saved PageSpeed report did not identify a definitive shifting source element; do not apply speculative shared CSS changes. Capture a browser layout-shift source trace and verify the correction with repeat runs.
+
+### Remaining programme work not closed by this run
+
+1. Complete visual mobile QA and resolve any identified layout shift with repeatable browser evidence.
+2. Obtain named technical/content review and fitment approval for public-facing vehicle and technical-resource claims. Passing generated-page tests does not constitute subject-matter approval.
+3. Complete Merchant Center account/feed diagnostics and reconcile shipping, price, availability and returns data before activating any feed or free-listing configuration.
+4. Keep Google URL Inspection, full device attribution and GA4/first-party lead and order reconciliation as separate evidence tasks; no new Google account inspection or GA4 conversion validation is claimed in this refresh.
+5. Run the full catalogue release gate, final regression, preview deployment and performance checks on the final candidate only after the remaining review and visual QA work is complete.
+
+The prior **24/57 (42.1%)** phase checklist figure is the dated 14 December baseline. It is not recalculated here because the newer page-specific tasks and their approval/measurement gates have not yet been reconciled into a revised denominator. Do not present that historical ratio as a current weighted measure of programme completion.
+
+## 19 December 2026 — Tata Genuine Parts layout-shift correction: final candidate
+
+The 16 December PageSpeed report recorded a Tata Genuine Parts mobile CLS of **0.142** but did not identify a shifting element. A controlled Playwright comparison isolated the reproducible cause: late Google Font swaps changed the widths of the entity intro, breadcrumb and quick-navigation links. An initial preload-plus-`display=swap` attempt was not robust: it produced CLS 0 in two repetitions but **0.117669 in the third** when Inter arrived late. That approach has been superseded.
+
+### Final font policy and browser evidence
+
+- [x] Updated `scripts/catalogue/enrich_entities.py` so Google Fonts links on EN/HI/BN entity pages use `display=optional`. English pages also preload the critical Inter and Poppins Latin WOFF2 files; Hindi and Bengali do not preload Latin-only font files.
+- [x] Updated `scripts/audit/test_entity_font_display_policy.py` to verify the no-late-swap policy, English font preloads, no Latin preloads on HI/BN pages, idempotence and generated HTML.
+- [x] Verified generated English Tata Genuine Parts HTML contains two `display=optional` Google Fonts links, zero `display=swap` links and both expected font preloads.
+- [x] Completed the mobile Playwright A/B diagnostic on code revision `33e575883458491373113e96e58a80da1efbf0be`, run `50471682730`. At 412×823 with the workflow's mobile network/CPU throttle, the base branch recorded CLS **0.002821** in each of three repetitions; the revised PR candidate recorded CLS **0.000000** in all three. The candidate emitted no layout-shift entries. The no-font-files control also remained at CLS 0.
+- [x] Compared the 5-second candidate screenshot with the baseline and no-font-files control. The candidate retains the intended Poppins heading and body text appearance; the no-font-files control visibly differs. The optional policy prevents the delayed face from replacing the text after initial render.
+- [x] **Final Regression Matrix** — run `50471682581` passed **494 checks with 0 failures**.
+- [x] **PR Preview Performance** — run `50471682730` completed successfully; SEO draft validation passed **27/27**, and the dedicated mobile layout-shift diagnostic passed.
+- [x] **SEO Draft Category Preview Build** — run `50471682548` completed successfully. Generated localized entity/product output checks passed and committed 309 rendered HTML files as `5be25afcb932ff71d874982ca4babc09cb1063ce`.
+- [x] **Secret Scan** — run `50471682550` passed.
+- [x] **Business and Accessibility Contract (A45–A50)** — run `50471682597` passed.
+- [x] **Refactor Static JavaScript** — run `50471682549` passed.
+
+### Remaining release and field-measurement boundaries
+
+- [ ] **Historical PageSpeed score confirmation** — the original PSI result of 0.142 is a separate measurement from the controlled Playwright CLS metric. No branch preview deployment URL was available for a new PSI run, and no deployment was made. Do not claim the historical PSI figure has been independently remeasured.
+- [ ] **Current generated-head approval** — after the Actions bot committed generated HTML as `5be25af`, GitHub placed its follow-on runs in `action_required`. They are approval-gated, not failures, and not passes. Re-run checks on a human-authored follow-up commit if needed; do not mistake the parent-code results above for direct checks on this generated commit.
+- [ ] **Full Catalogue PR Release Gate / Lighthouse release validation** — skipped because PR #291 remains Draft. Do not mark the PR ready, merge it or deploy it as part of this update.
+
+The code-level layout-shift correction is verified by the final three-run mobile comparison and the full regression matrix. The older PSI 0.142 result remains an unverified historical value pending a separately accessible preview deployment; production was not changed.
+
+
+## 19 December 2026 — Product structured-data and Merchant listing readiness audit
+
+The next P1 technical task is now implemented as a repeatable, generated-output audit. This is a **readiness and data-parity diagnostic**, not a Merchant Center account approval, feed activation or Google indexing verdict.
+
+### Audit implementation and validation
+
+- [x] Added `scripts/audit/merchant_readiness.py` to compare the canonical active catalogue, generated EN/HI/BN product pages, visible PDP prices and Product/Offer JSON-LD.
+- [x] Added `scripts/audit/test_merchant_readiness.py` for price parity, INR handling, explicit availability, quote-only products, single-Offer enforcement, MPN whitespace normalization and per-product locale deduplication.
+- [x] Wired the generated-output audit into `.github/workflows/seo-draft-category-preview.yml` after catalogue generation and the existing Product/BreadcrumbList structured-data validator. The JSON report is uploaded as a workflow artifact.
+- [x] **SEO Draft Category Preview Build** — run `50477570385` completed successfully (**34/34 steps**). The new unit test, full Product/BreadcrumbList structured-data audit and Merchant readiness audit all passed.
+- [x] **Merchant readiness report** — artifact `merchant-readiness-report-pr-291-50477570385` produced from the generated catalogue. It reports **0 hard price/schema parity errors**.
+
+### Measured generated-catalogue coverage
+
+The active catalogue has **2,068 unique products** and the generated EN/HI/BN output has **6,204 indexable PDPs**.
+
+| Check | Result | Interpretation |
+|---|---:|---|
+| Product JSON-LD | 6,204 / 6,204 pages | Product schema present on every audited PDP |
+| Product image and primary-image parity | 6,204 / 6,204 pages | Schema image present and first image agrees with catalogue primary image |
+| Positive catalogue selling price | 2,028 / 2,068 unique products | 40 active products have no positive selling price and must remain quote-only until priced |
+| Offer coverage | 6,084 / 6,204 pages | One Offer on every priced PDP; no Offer is invented for unpriced catalogue items |
+| Offer price vs catalogue and visible PDP | 6,084 / 6,084 priced pages | All audited prices agree and use INR |
+| Manufacturer part number | 1,900 / 2,068 unique products | 168 products have no explicit MPN in the catalogue |
+| Explicit GTIN | 0 / 2,068 unique products | No GTIN was supplied to the schema audit |
+| Explicit stock availability | 0 / 6,084 Offer pages | No recognized stock-state value is recorded; price, active status and Add to Cart UI are not stock evidence |
+| Item condition | 0 / 6,084 Offer pages | No condition field is sourced |
+| Offer shipping details | 0 / 6,084 Offer pages | No product-level structured shipping details are emitted |
+| Offer MerchantReturnPolicy | 0 / 6,084 Offer pages | No product-level return policy is emitted |
+| Organization shipping / return policy | Missing / missing | Organization JSON-LD does not yet publish these Merchant policy nodes |
+
+### Decisions and remaining dependencies
+
+- [x] Keep the 40 unpriced products without fabricated Offer prices. They require commercial price confirmation before they can be included as priced listings.
+- [x] Keep stock availability, condition and GTIN absent where source data is absent. Do not map “active”, catalogue presence, price or an Add to Cart button to `InStock`.
+- [x] Keep Offer price, visible price, catalogue price and primary-image parity as blocking generated-output checks.
+- [ ] Reconcile the 168 MPN gaps against supplier/manufacturer references; do not auto-fill OEM, alternate or cross-reference values into the branded Product.mpn field.
+- [ ] Obtain supplier-backed GTINs where available. Do not derive GTIN from Souviks internal IDs or other part references.
+- [ ] Establish a reliable stock-status source and its update process before adding `Offer.availability`.
+- [ ] Obtain approved structured shipping and return-policy data before adding Offer or Organization policy markup. The current shipping price varies with destination, packed/chargeable weight, dimensions, serviceability and carrier tariff; the refund policy is case-specific and subject to statutory rights. Do not encode a blanket return window or shipping promise.
+- [ ] Inspect Merchant Center account diagnostics, feed matching, free-listing status and item disapprovals after the account/feed data source is available. The repository audit does not inspect those account-level results or Google URL Inspection.
+
+The audit does not change catalogue prices, product status, stock, identifiers, shipping charges, legal terms, feed settings or production output. PR #291 remains Draft; no production deployment or Merchant Center feed activation was made. The full regression matrix and the separate mobile browser diagnostic remain distinct CI checks and are not represented by the 34/34 generated SEO build result.

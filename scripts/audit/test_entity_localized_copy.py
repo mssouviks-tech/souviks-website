@@ -1,0 +1,367 @@
+#!/usr/bin/env python3
+"""Ensure localized entity-page body copy uses the chosen language and factual catalogue data."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
+
+from enrich_entities import (  # noqa: E402
+    category_hero_description,
+    category_short_description,
+    context_section,
+    entity_meta_description,
+    localized_entity_description,
+    vehicle_hero_description,
+    tvs_girling_brand_hero_description,
+)
+
+
+class LocalizedEntityDescriptionTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.products = [
+            {
+                "category_name": "Filters",
+                "subcategory_name": "Fuel Filter",
+                "brand_name": "Fleetguard",
+                "vehicles": ["Tata LPT"],
+            },
+            {
+                "category_name": "Filters",
+                "subcategory_name": "Fuel Water Separator",
+                "brand_name": "Fleetguard",
+                "vehicles": ["Tata LPT"],
+            },
+        ]
+
+    def test_category_intro_is_localized_with_actual_count_and_terms(self) -> None:
+        item = {"id": "filters", "name": "Filters", "description": "English fallback"}
+        hindi = localized_entity_description("category", item, self.products, "hi")
+        bengali = localized_entity_description("category", item, self.products, "bn")
+        self.assertIn("2 सक्रिय", hindi)
+        self.assertIn("Fuel Filter", hindi)
+        self.assertNotEqual(hindi, "English fallback")
+        self.assertIn("2টি সক্রিয়", bengali)
+        self.assertIn("Fuel Water Separator", bengali)
+        self.assertNotEqual(bengali, "English fallback")
+
+    def test_vehicle_and_brand_intros_localize_factual_application_data(self) -> None:
+        vehicle = {"id": "tata-lpt", "model": "Tata LPT"}
+        brand = {"id": "fleetguard", "name": "Fleetguard"}
+        vehicle_bn = localized_entity_description("vehicle", vehicle, self.products, "bn")
+        brand_hi = localized_entity_description("brand", brand, self.products, "hi")
+        self.assertIn("Tata LPT", vehicle_bn)
+        self.assertIn("2টি সক্রিয়", vehicle_bn)
+        self.assertIn("Fleetguard", brand_hi)
+        self.assertIn("2 सक्रिय", brand_hi)
+        self.assertIn("Filters", brand_hi)
+
+    def test_context_faq_answers_and_heading_are_localized(self) -> None:
+        item = {"id": "filters", "name": "Filters"}
+        section_hi = context_section(
+            "category", item, self.products, "hi",
+            {"brand": {}, "vehicle": {}, "category": {}},
+        )
+        section_bn = context_section(
+            "category", item, self.products, "bn",
+            {"brand": {}, "vehicle": {}, "category": {}},
+        )
+        self.assertIn("Filters कैटलॉग जानकारी", section_hi)
+        self.assertIn("Filters ক্যাটালগ তথ্য", section_bn)
+        self.assertIn("कैटलॉग में", section_hi)
+        self.assertIn("ক্যাটালগে", section_bn)
+        self.assertNotIn("The current Filters catalogue includes", section_bn)
+
+    def test_tata_signa_search_copy_reflects_pricing_coverage_and_component_groups(self) -> None:
+        category_counts = (
+            ("suspension-steering", "Suspension & Steering", 55),
+            ("bearings", "Bearings", 11),
+            ("electricals", "Electricals", 7),
+            ("filters", "Filters", 6),
+            ("clutch-parts", "Clutch Parts", 6),
+            ("brakes", "Brakes", 4),
+            ("engine-components", "Engine Components", 3),
+            ("air-system", "Air System", 2),
+            ("cooling-system", "Cooling System", 1),
+            ("fasteners-hardware", "Fasteners & Hardware", 1),
+        )
+        products = []
+        for category_id, category_name, total in category_counts:
+            for _ in range(total):
+                products.append(
+                    {
+                        "category_id": category_id,
+                        "category_name": category_name,
+                        "selling_price": 1250 if len(products) < 94 else None,
+                    }
+                )
+
+        self.assertEqual(len(products), 96)
+        hero = vehicle_hero_description("tata-signa", 96, 10, "Generic fallback.", products)
+        self.assertIn("96 active Tata Signa spare parts", hero)
+        self.assertIn("10 catalogue categories", hero)
+        self.assertIn("Prices are displayed on 94 listings; 2 currently require a quotation.", hero)
+        self.assertIn(
+            "Suspension & Steering (55), Bearings (11), Electricals (7), Clutch Parts (6)",
+            hero,
+        )
+        self.assertIn("recorded application", hero)
+        self.assertIn("exact Signa variant, model year, engine and axle", hero)
+        self.assertNotIn("fixed price list", hero.casefold())
+        self.assertNotIn("downloadable pdf", hero.casefold())
+
+        item = {
+            "id": "tata-signa",
+            "model": "Tata Signa",
+            "categories": [
+                {"id": category_id, "name": category_name}
+                for category_id, category_name, _ in category_counts
+            ],
+        }
+        meta = entity_meta_description("vehicle", item, products, "en")
+        self.assertEqual(
+            meta,
+            "Tata Signa parts catalogue at Souviks: 96 active listings across 10 categories; "
+            "94 show prices. Confirm variant, model year, engine and axle before ordering.",
+        )
+        self.assertLessEqual(len(meta), 158)
+        self.assertNotIn("price list", meta.casefold())
+
+
+
+    def test_tata_lpt_hero_qualifies_series_level_fitment_and_verified_groups(self) -> None:
+        category_counts = (
+            ("Suspension & Steering", 156),
+            ("Bearings", 19),
+            ("Filters", 19),
+            ("Clutch Parts", 16),
+            ("Electricals", 15),
+            ("Engine Components", 15),
+            ("Air System", 7),
+            ("Brakes", 6),
+            ("Rubber Parts", 5),
+            ("Fasteners & Hardware", 3),
+            ("Lubricants", 1),
+        )
+        products = []
+        for category_name, total in category_counts:
+            products.extend({"category_name": category_name} for _ in range(total))
+
+        self.assertEqual(len(products), 262)
+        hero = vehicle_hero_description("tata-lpt", 262, 11, "Generic fallback.", products)
+        self.assertIn("262 active spare parts mapped to Tata LPT", hero)
+        self.assertIn("11 catalogue categories", hero)
+        self.assertIn(
+            "Suspension & Steering (156), Bearings (19), Filters (19), "
+            "Clutch Parts (16), Electricals (15)",
+            hero,
+        )
+        self.assertIn("recorded application", hero)
+        self.assertIn("exact LPT series or model, vehicle year, engine and axle", hero)
+
+    def test_tata_ace_hero_uses_verified_references_prices_and_variant_guardrails(self) -> None:
+        category_counts = (
+            ("Suspension & Steering", 21),
+            ("Engine Components", 15),
+            ("Filters", 12),
+            ("Brakes", 9),
+            ("Electricals", 6),
+            ("Clutch Parts", 3),
+            ("Rubber Parts", 3),
+            ("Bearings", 2),
+            ("Cooling System", 2),
+            ("Fasteners & Hardware", 1),
+        )
+        products = []
+        for category_name, total in category_counts:
+            for index in range(total):
+                product = {"category_name": category_name, "selling_price": 1250, "vehicles": ["Tata Ace"]}
+                if category_name == "Suspension & Steering" and index == 0:
+                    product.update({"brand": "KFL", "name": "I.J. Cross Tata Ace Mint", "part_number": "KF5110"})
+                if category_name == "Clutch Parts" and index == 0:
+                    product.update({
+                        "brand": "Tata Genuine Parts",
+                        "name": "Set of 3 (CP + PR + CRB) 190 Dia",
+                        "part_number": "885425092829",
+                        "vehicles": ["Tata Ace", "Tata Magic"],
+                    })
+                products.append(product)
+
+        self.assertEqual(len(products), 74)
+        hero = vehicle_hero_description("tata-ace", 74, 10, "Generic fallback.", products)
+        self.assertIn("74 active Tata Ace spare parts", hero)
+        self.assertIn("Prices are displayed on 74 listings.", hero)
+        self.assertIn(
+            "Suspension & Steering (21), Engine Components (15), Filters (12), "
+            "Brakes (9), Electricals (6)",
+            hero,
+        )
+        self.assertIn("KFL I.J. Cross (KF5110) is recorded for Tata Ace.", hero)
+        self.assertIn(
+            "Tata Genuine Parts clutch set (885425092829) is recorded for Tata Ace and Tata Magic.",
+            hero,
+        )
+        self.assertIn("Ace Gold, Ace HT / HT Diesel, Ace XL, Ace Zip, Ace Mega and Super Ace", hero)
+        self.assertIn("rather than assuming interchangeability", hero)
+
+        item = {"id": "tata-ace", "model": "Tata Ace"}
+        meta = entity_meta_description("vehicle", item, products, "en")
+        self.assertEqual(
+            meta,
+            "Tata Ace spare parts at Souviks: 74 active listings; prices shown on 74. "
+            "Check exact variant, year, engine and each product's recorded application.",
+        )
+        self.assertLessEqual(len(meta), 158)
+
+    def test_tata_ace_copy_distinguishes_related_recorded_applications(self) -> None:
+        vehicle = {"id": "tata-ace", "model": "Tata Ace"}
+        hindi = localized_entity_description("vehicle", vehicle, self.products, "hi")
+        bengali = localized_entity_description("vehicle", vehicle, self.products, "bn")
+        self.assertIn("Tata Ace HT / HT Diesel", hindi)
+        self.assertIn("Tata Ace Mega", hindi)
+        self.assertIn("Tata Super Ace", hindi)
+        self.assertIn("कुछ पार्ट्स एक से अधिक अनुप्रयोगों", hindi)
+        self.assertIn("Tata Ace HT / HT Diesel", bengali)
+        self.assertIn("Tata Ace Mega", bengali)
+        self.assertIn("Tata Super Ace", bengali)
+        self.assertIn("কিছু পার্ট একাধিক প্রয়োগের", bengali)
+
+        # Other vehicle pages keep the existing generic model/variant reminder.
+        other = localized_entity_description(
+            "vehicle", {"id": "tata-lpt", "model": "Tata LPT"}, self.products, "bn"
+        )
+        self.assertNotIn("Tata Super Ace", other)
+
+    def test_tata_ace_meta_description_is_localized_and_bounded(self) -> None:
+        vehicle = {
+            "id": "tata-ace",
+            "model": "Tata Ace",
+            "categories": [{"id": "brakes"}],
+        }
+        for language, expected in (
+            ("en", "exact variant, year, engine"),
+            ("hi", "HT, Mega या Super Ace"),
+            ("bn", "HT, Mega বা Super Ace"),
+        ):
+            meta = entity_meta_description("vehicle", vehicle, self.products, language)
+            self.assertIn(expected, meta)
+            self.assertLessEqual(len(meta), 158)
+
+    def test_tvs_girling_hero_promotes_verified_high_intent_product_families(self) -> None:
+        products = (
+            [{"subcategory_name": "Clutch Master Cylinder"}] * 16
+            + [{"subcategory_name": "Brake Pad"}] * 3
+            + [{"subcategory_name": "Air Repair Kit"}] * 14
+            + [{}] * 96
+        )
+        hero = tvs_girling_brand_hero_description(products)
+
+        self.assertIn("129 active TVS Girling products", hero)
+        self.assertIn("16 Clutch Master Cylinder listings", hero)
+        self.assertIn("3 Brake Pad kit listings", hero)
+        self.assertIn("14 Air Repair Kit listings", hero)
+        self.assertIn("Brakes, Air System and Clutch Parts", hero)
+        self.assertIn("exact part reference", hero)
+        self.assertIn("caliper and pad profile", hero)
+        self.assertNotIn("10 mm Benjo Washer", hero)
+
+
+    def test_suspension_steering_meta_prioritizes_verified_category_groups(self) -> None:
+        item = {"id": "suspension-steering", "name": "Suspension & Steering"}
+        category_products = [{}] * 571
+
+        meta = entity_meta_description("category", item, category_products, "en")
+        hero = category_hero_description("suspension-steering", 571, "")
+        short = category_short_description("suspension-steering", 571, "")
+
+        self.assertEqual(
+            meta,
+            "Souviks supplies 571 truck suspension and steering parts, including "
+            "leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment.",
+        )
+        self.assertLessEqual(len(meta), 158)
+        self.assertNotIn("steering yoke", meta.casefold())
+        self.assertNotIn("manufacturer", meta.casefold())
+        # The broader category intro still names the verified lower-volume yoke/teeth groups.
+        self.assertIn("slip yokes", hero.casefold())
+        self.assertIn("drive-flange teeth", hero.casefold())
+        self.assertIn("slip yokes", short.casefold())
+        self.assertIn("drive-flange teeth", short.casefold())
+
+    def test_english_copy_remains_unchanged(self) -> None:
+        item = {"id": "filters", "name": "Filters", "description": "Approved English copy."}
+        self.assertEqual(
+            localized_entity_description("category", item, self.products, "en"),
+            "Approved English copy.",
+        )
+
+
+    def test_ashok_leyland_2516_hero_and_snippets_use_catalogue_evidence(self) -> None:
+        category_counts = (
+            ("Suspension & Steering", 82),
+            ("Filters", 22),
+            ("Brakes", 18),
+            ("Electricals", 17),
+            ("Engine Components", 17),
+            ("Clutch Parts", 13),
+            ("Bearings", 11),
+            ("Air System", 7),
+            ("Rubber Parts", 3),
+            ("Lubricants", 3),
+        )
+        products = []
+        for category_name, total in category_counts:
+            for _ in range(total):
+                products.append({
+                    "category_name": category_name,
+                    "selling_price": None if len(products) >= 191 else 1250,
+                    "vehicles": ["Ashok Leyland 2516"],
+                })
+
+        self.assertEqual(len(products), 193)
+        self.assertEqual(sum(1 for product in products if product.get("selling_price")), 191)
+        vehicle = {
+            "id": "ashok-leyland-2516",
+            "model": "Ashok Leyland 2516",
+            "categories": [{"name": name} for name, _ in category_counts],
+        }
+        hero = vehicle_hero_description(
+            "ashok-leyland-2516", len(products), len(category_counts), "Generic fallback.", products
+        )
+        self.assertIn("Souviks maps 193 active catalogue listings", hero)
+        self.assertIn("across 10 categories", hero)
+        self.assertIn("Prices are displayed on 191 listings.", hero)
+        self.assertIn(
+            "Suspension & Steering (82), Filters (22), Brakes (18), Electricals (17), Engine Components (17)",
+            hero,
+        )
+        self.assertIn("part reference and recorded application", hero)
+        self.assertIn("exact 2516 variant, model year, engine and axle", hero)
+        self.assertNotIn("2516 XL", hero)
+        self.assertNotIn("tipper", hero.casefold())
+        self.assertNotIn("all variants", hero.casefold())
+
+        for language in ("en", "hi", "bn"):
+            meta = entity_meta_description("vehicle", vehicle, products, language)
+            self.assertLessEqual(len(meta), 158)
+            self.assertIn("191", meta)
+            localized = localized_entity_description(
+                "vehicle", {**vehicle, "description": hero}, products, language
+            )
+            self.assertIn("193", localized)
+            self.assertIn("191", localized)
+            if language == "en":
+                self.assertIn("recorded application", localized.casefold())
+
+        self.assertIn("spare parts", entity_meta_description("vehicle", vehicle, products, "en"))
+        self.assertIn("part reference", entity_meta_description("vehicle", vehicle, products, "en"))
+        self.assertIn("वेरिएंट", entity_meta_description("vehicle", vehicle, products, "hi"))
+        self.assertIn("ভ্যারিয়েন্ট", entity_meta_description("vehicle", vehicle, products, "bn"))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

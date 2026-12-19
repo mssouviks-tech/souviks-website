@@ -129,6 +129,8 @@ jobs:
           for path in (
               "scripts/catalogue/build.py",
               "scripts/catalogue/apply_sku_audit_overrides.py",
+              "scripts/catalogue/apply_seo_catalogue_slug_corrections.py",
+              "scripts/audit/test_seo_catalogue_slug_corrections.py",
               "scripts/audit/test_sku_audit_compatibility.py",
               "scripts/catalogue/build_browse_index.py",
               "scripts/catalogue/internal_redirects.py",
@@ -206,6 +208,7 @@ jobs:
             python3 scripts/audit/structured_data.py
             python3 scripts/audit/test_product_seo.py
             python3 scripts/audit/test_product_title.py
+            python3 scripts/audit/test_seo_catalogue_slug_corrections.py
             python3 scripts/audit/test_seo_contract.py
             python3 scripts/audit/test_product_breadcrumb_home.py
             python3 scripts/audit/test_entity_titles.py
@@ -236,6 +239,7 @@ jobs:
             # Apply reviewed fitment/category corrections before build-time GST,
             # vehicle and sitemap validation reads the canonical catalogue.
             python3 scripts/catalogue/apply_sku_audit_overrides.py
+            python3 scripts/catalogue/apply_seo_catalogue_slug_corrections.py
             python3 scripts/catalogue/enrich_entities.py
             python3 scripts/catalogue/build.py
             python3 scripts/audit/build_hsn_verification_worklist.py

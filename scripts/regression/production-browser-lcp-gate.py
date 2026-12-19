@@ -12,28 +12,65 @@ from urllib.parse import urlsplit
 DIAGNOSTIC_DIR = Path("lcp-diagnostic")
 RUNS_REQUIRED = 3
 LCP_LIMIT_SECONDS = 4.0
-ROUTES = ("Homepage", "Product listing", "Product detail")
+ROUTES = (
+    "Homepage",
+    "Product listing",
+    "Product detail",
+    "Category page",
+    "Brand page",
+    "Vehicle page",
+)
 
 
 def classify(pathname: str) -> str | None:
     path = pathname.rstrip("/") or "/"
     if path in {"/", "/index.html"}:
         return "Homepage"
-    if path.endswith("/products/10-x-15-nut.html") or path.endswith("/products/10-x-15-nut"):
+    normalized = path[:-5] if path.endswith(".html") else path
+    if normalized.endswith("/products/10-x-15-nut"):
         return "Product detail"
-    if path.endswith("/products.html") or path.endswith("/products"):
+    if normalized.endswith("/products"):
         return "Product listing"
+    if normalized.startswith(("/en/categories/", "/bn/categories/", "/hi/categories/")):
+        return "Category page"
+    if normalized.startswith(("/en/brands/", "/bn/brands/", "/hi/brands/")):
+        return "Brand page"
+    if normalized.startswith(("/en/vehicles/", "/bn/vehicles/", "/hi/vehicles/")):
+        return "Vehicle page"
+    if normalized.startswith(("/en/products/", "/bn/products/", "/hi/products/")):
+        return "Product detail"
     return None
 
 
 def expected_lcp_element(route: str, entry: dict) -> bool:
-    if entry.get("tagName") != "IMG":
-        return False
     if route == "Homepage":
-        return "home-hero-image" in (entry.get("className") or "")
+        return (
+            entry.get("tagName") == "IMG"
+            and "home-hero-image" in (entry.get("className") or "")
+        )
     if route == "Product listing":
-        return "products-hero-media" in (entry.get("className") or "")
-    return route == "Product detail" and entry.get("id") == "pdpMainImage"
+        return (
+            entry.get("tagName") == "IMG"
+            and "products-hero-media" in (entry.get("className") or "")
+        )
+    if route == "Product detail":
+        return entry.get("tagName") == "IMG" and entry.get("id") == "pdpMainImage"
+
+    # Entity templates may use a representative photo or a text block as the
+    # largest visible element. Require a real, measurable viewport element,
+    # but don't force an image where the page design does not provide one.
+    if route in {"Category page", "Brand page", "Vehicle page"}:
+        rect = entry.get("rect") or {}
+        width = rect.get("width")
+        height = rect.get("height")
+        return (
+            bool(entry.get("tagName"))
+            and isinstance(width, (int, float))
+            and isinstance(height, (int, float))
+            and width > 0
+            and height > 0
+        )
+    return False
 
 
 def main() -> int:
@@ -123,7 +160,7 @@ def main() -> int:
         return 1
 
     print(
-        "[PASS] Homepage, product listing and product detail LCP are each below "
+        "[PASS] All monitored page-template LCP values are below "
         "4.0s in all three production browser runs."
     )
     return 0

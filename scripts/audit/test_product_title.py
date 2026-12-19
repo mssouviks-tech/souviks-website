@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from product_title import (  # noqa: E402
     build_product_page_title,
+    seo_product_name_for_title,
     shorten_product_name_for_title,
     unique_vehicle_title_variants,
 )
@@ -59,12 +60,144 @@ class ProductTitleShorteningTests(unittest.TestCase):
         self.assertTrue(size_variant.endswith("4mm Thickness"), size_variant)
         self.assertTrue(oversize_variant.endswith("1st O/S"), oversize_variant)
 
+    def test_exact_word_boundary_preserves_the_complete_final_word(self) -> None:
+        name = "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic"
+        self.assertEqual(
+            shorten_product_name_for_title(name, 26),
+            "170 mm Clutch Cover & Disc",
+        )
+
     def test_shortening_does_not_leave_dangling_punctuation(self) -> None:
         title = shorten_product_name_for_title(
             "Very Long Commercial Vehicle Component Description, RH", 24
         )
         self.assertLessEqual(len(title), 24)
         self.assertFalse(title.endswith((" ", ",", ";", ":", "-", ".")))
+
+    def test_shortening_removes_incomplete_parenthetical_component_lists(self) -> None:
+        title_name = shorten_product_name_for_title(
+            "Set of 3 (CP + PR + CRB) 190 Dia", 24
+        )
+        self.assertEqual(title_name, "Set of 3 190 Dia")
+        self.assertFalse(title_name.endswith(("(", "+", "&", "and")))
+
+    def test_shortening_does_not_leave_dangling_conjunctions_or_operators(self) -> None:
+        examples = [
+            ("170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic", 24),
+            ("Assembly with bracket and support", 26),
+            ("Set of 3 (CP + PR + CRB) 190 Dia", 24),
+        ]
+        for name, limit in examples:
+            with self.subTest(name=name):
+                shortened = shorten_product_name_for_title(name, limit)
+                self.assertLessEqual(len(shortened), limit)
+                self.assertFalse(
+                    shortened.casefold().endswith((" and", " or", " with", " of", " for", "+", "&", "/")),
+                    shortened,
+                )
+                self.assertFalse(shortened.endswith("("), shortened)
+
+    def test_product_page_title_stays_readable_for_long_clutch_product_names(self) -> None:
+        cases = [
+            (
+                "Tata Genuine Parts",
+                "885425092829",
+                "Set of 3 (CP + PR + CRB) 190 Dia",
+                "Set of 3",
+            ),
+            (
+                "Tata Genuine Parts",
+                "885425102829",
+                "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic",
+                "170 mm Clutch Cover & Disc",
+            ),
+        ]
+        for brand, part, name, expected in cases:
+            with self.subTest(part=part):
+                title = build_product_page_title(brand, part, name)
+                self.assertLessEqual(len(title), 70)
+                self.assertIn(expected, title)
+                self.assertFalse(title.endswith(("(", "+", "&", "and", "with", "of", "for")))
+
+    def test_crown_wheel_title_keeps_the_complete_component_pair(self) -> None:
+        title = build_product_page_title(
+            "Tata Genuine Parts",
+            "886335000005",
+            "ACE Crown Wheel & Pinion Set 39x8",
+        )
+        self.assertLessEqual(len(title), 70)
+        self.assertIn("Crown Wheel & Pinion", title)
+        self.assertFalse(title.endswith("& | Souviks"), title)
+
+    def test_diameter_qualifier_survives_parenthetical_component_list_shortening(self) -> None:
+        shortened = shorten_product_name_for_title(
+            "Set of 3 (CP + PR + CRB) 190 Dia", 24
+        )
+        self.assertEqual(shortened, "Set of 3 190 Dia")
+        title = build_product_page_title(
+            "Tata Genuine Parts",
+            "885425092829",
+            "Set of 3 (CP + PR + CRB) 190 Dia",
+        )
+        self.assertLessEqual(len(title), 70)
+        self.assertIn("190 Dia", title)
+        self.assertNotIn("(CP +", title)
+
+    def test_high_impression_product_titles_preserve_distinguishing_terms(self) -> None:
+        cases = [
+            (
+                "Tata Genuine Parts",
+                "886720000004",
+                "Water Pump 2518 E3 Mod. High Flow",
+                ("Water Pump 2518", "High Flow"),
+            ),
+            (
+                "Tata Genuine Parts",
+                "278618999994",
+                "Oil Filter Element Spinon BS4",
+                ("Oil Filter", "Spinon BS4"),
+            ),
+            (
+                "Tata Genuine Parts",
+                "554629100109",
+                "Concentric Slave Cylinder Assy. BS6",
+                ("Concentric Slave Cylinder",),
+            ),
+        ]
+        for brand, part, name, required_terms in cases:
+            with self.subTest(part=part):
+                title = build_product_page_title(brand, part, name)
+                self.assertLessEqual(len(title), 80 if name.upper().endswith((" BS3", " BS4", " BS6")) else 70)
+                for term in required_terms:
+                    self.assertIn(term, title)
+
+    def test_complete_terminal_emission_variant_titles_use_a_controlled_extended_budget(self) -> None:
+        cases = [
+            ("272425000235", "Clutch Set Assy. Dia 215 BS6", "Tata Genuine Parts - 272425000235 Clutch Set Assy. Dia 215 BS6 | Souviks"),
+            ("272425400235", "Clutch Cover Assy. Dia 215 BS6", "Tata Genuine Parts - 272425400235 Clutch Cover Assy. Dia 215 BS6 | Souviks"),
+            ("554629100109", "Concentric Slave Cylinder Assy. BS6", "Tata Genuine Parts - 554629100109 Concentric Slave Cylinder Assy. BS6 | Souviks"),
+            ("554629100110", "Clutch Master Cylinder with Hose BS6", "Tata Genuine Parts - 554629100110 Clutch Master Cylinder with Hose BS6 | Souviks"),
+            ("278618999994", "Oil Filter Element Spinon BS4", "Tata Genuine Parts - 278618999994 Oil Filter Element Spinon BS4 | Souviks"),
+            ("570918130102", "Oil Filter Element Spinon BS4", "Tata Genuine Parts - 570918130102 Oil Filter Element Spinon BS4 | Souviks"),
+            ("208230100108", "Accelerator Cable 3105 mm BS3", "Tata Genuine Parts - 208230100108 Accelerator Cable 3105 mm BS3 | Souviks"),
+        ]
+        for part, name, expected in cases:
+            with self.subTest(part=part):
+                title = build_product_page_title("Tata Genuine Parts", part, name)
+                self.assertEqual(title, expected)
+                self.assertLessEqual(len(title), 80)
+
+    def test_terminal_emission_variant_survives_when_complete_title_exceeds_budget(self) -> None:
+        cases = [
+            ("886409000006", "Fuel Filter Element Kit 1.5L/2.2L BS6"),
+            ("TX 6396SC", "Clutch Release Bearing for Ashok Leyland 1.75\" 6S GB 380 dia BS6"),
+        ]
+        for part, name in cases:
+            with self.subTest(part=part):
+                brand = "Texspin" if part == "TX 6396SC" else "Tata Genuine Parts"
+                title = build_product_page_title(brand, part, name)
+                self.assertLessEqual(len(title), 70)
+                self.assertIn("BS6", title)
 
     def test_shared_part_identity_uses_distinct_recorded_vehicle_qualifiers(self) -> None:
         products = [
@@ -160,6 +293,41 @@ class ProductTitleShorteningTests(unittest.TestCase):
         ]
         self.assertEqual(unique_vehicle_title_variants(products), {})
 
+
+
+    def test_gsc_supported_product_name_overrides_only_affect_title_projection(self) -> None:
+        cases = [
+            (
+                "SVKS000981",
+                "Tata Genuine DEF 20L bucket",
+                "DEF 20L Bucket",
+                "886399000003",
+            ),
+            (
+                "SVKS000188",
+                "Assy. Water Pump ACE/Magic/Super Ace/Venture",
+                "Water Pump ACE/Magic",
+                "886720000003",
+            ),
+        ]
+        for product_id, original_name, compact_name, part in cases:
+            with self.subTest(product_id=product_id):
+                title_name = seo_product_name_for_title(product_id, original_name)
+                self.assertEqual(title_name, compact_name)
+                title = build_product_page_title(
+                    "Tata Genuine Parts", part, title_name
+                )
+                self.assertLessEqual(len(title), 70)
+                self.assertIn(compact_name, title)
+                self.assertIn(part, title)
+        self.assertEqual(
+            seo_product_name_for_title("SVKS000981X", "A different product"),
+            "A different product",
+        )
+        self.assertEqual(
+            seo_product_name_for_title("SVKS000188X", "A different product"),
+            "A different product",
+        )
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

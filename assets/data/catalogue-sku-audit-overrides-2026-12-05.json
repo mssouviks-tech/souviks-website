@@ -1296,12 +1296,12 @@
     {
       "id": "SVKS000142",
       "fields": {
-        "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+        "description": "The Harish 50 mm bell-crank washer with 6 mm thickness is listed for bell-crank assembly and steering-linkage pivot spacing. Confirm inner/outer diameter, shoulder depth, material and exact linkage variant before ordering; no manufacturer part number or chassis-specific OE cross-reference is recorded.",
         "vehicles": [],
         "applications": [
           "Bell Crank Assembly",
           "Steering Linkage Pivot Spacing",
-          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+          "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
         ]
       }
     },

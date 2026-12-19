@@ -86,10 +86,12 @@ def product_identity(product: dict[str, Any]) -> str:
 
 
 def product_part_number(product: dict[str, Any]) -> str:
+    # The catalogue's part_number is the branded product number. The
+    # manufacturer_part_number field is often an OEM/vehicle cross-reference.
     return clean_text(
-        product.get("manufacturer_part_number")
-        or product.get("part_number")
+        product.get("part_number")
         or product.get("partNumber")
+        or product.get("manufacturer_part_number")
     )
 
 
@@ -269,7 +271,23 @@ def build_product_meta_description(
     part = product_part_number(product)
 
     def finalize(candidate: str) -> str:
-        """Preserve a complete catalogue part number on every return path."""
+        """Preserve a complete part number and remove dangling text before it."""
+        reference = re.search(r"\s+\(Part No\.", candidate, flags=re.IGNORECASE)
+        if reference:
+            identity_fragment = candidate[: reference.start()].rstrip()
+            # A bounded snippet can hit the middle of a component list. Do not
+            # leave a conjunction/operator immediately before the part reference.
+            identity_fragment = re.sub(
+                r"(?:\b(?:and|or|with|of|for|plus)|[&+])\s*$",
+                "",
+                identity_fragment,
+                flags=re.IGNORECASE,
+            ).rstrip()
+            opening = identity_fragment.rfind("(")
+            closing = identity_fragment.rfind(")")
+            if opening > closing:
+                identity_fragment = identity_fragment[:opening].rstrip()
+            candidate = identity_fragment + candidate[reference.start():]
         if part and part.casefold() not in candidate.casefold():
             safe_identity = _part_number_safe_meta_identity(
                 identity_lead or identity or detail,
@@ -433,3 +451,79 @@ def schema_availability_url(product: dict[str, Any]) -> str | None:
             if mapped:
                 return mapped
     return None
+
+
+def sync_product_page_identity_markup(source_html: str, product: dict[str, Any]) -> str:
+    """Keep the visible PDP heading and primary-image accessibility labels on the catalogue name.
+
+    The embedded product record can already be correct while an old static
+    shell still carries a stale H1 or image alt. Do not condition this repair
+    on comparing the embedded name: synchronize the visible HTML every build.
+    """
+    name = clean_text(product.get("product_name") or product.get("name"))
+    if not name:
+        return source_html
+
+    escaped_text = html.escape(name, quote=False)
+    escaped_attr = html.escape(name, quote=True)
+
+    h1_pattern = re.compile(
+        r'(<h1\b[^>]*class=["\'][^"\']*\bpdp-title\b[^"\']*["\'][^>]*>)(.*?)(</h1>)',
+        flags=re.I | re.S,
+    )
+    source_html = h1_pattern.sub(
+        lambda match: match.group(1) + escaped_text + match.group(3),
+        source_html,
+        count=1,
+    )
+
+    image_alt_pattern = re.compile(
+        r'(<img\b(?=[^>]*\bid=["\']pdpMainImage["\'])[^>]*\balt=["\'])([^"\']*)(["\'])',
+        flags=re.I | re.S,
+    )
+    source_html = image_alt_pattern.sub(
+        lambda match: match.group(1) + escaped_attr + match.group(3),
+        source_html,
+        count=1,
+    )
+
+    main_image_label_pattern = re.compile(
+        r'(<div\b(?=[^>]*class=["\'][^"\']*\bpdp-main-image\b[^"\']*["\'])[^>]*\baria-label=["\'])([^"\']*)(["\'])',
+        flags=re.I | re.S,
+    )
+    source_html = main_image_label_pattern.sub(
+        lambda match: (
+            match.group(1)
+            + html.escape(f"Enlarge {name} image", quote=True)
+            + match.group(3)
+        ),
+        source_html,
+        count=1,
+    )
+    return source_html
+
+
+def sync_product_page_vehicle_summary_markup(
+    source_html: str,
+    vehicles: Any,
+    language: str = "en",
+) -> str:
+    """Refresh the PDP's visible Compatible Vehicles row from approved catalogue fitment."""
+    vehicle_values = values(vehicles)
+    fallback = {
+        "en": "Confirm vehicle application",
+        "hi": "वाहन अनुप्रयोग की पुष्टि करें",
+        "bn": "গাড়ির প্রয়োগ নিশ্চিত করুন",
+    }.get(str(language or "en").lower(), "Confirm vehicle application")
+    summary = ", ".join(vehicle_values) if vehicle_values else fallback
+
+    row_pattern = re.compile(
+        r'(<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>\s*'
+        r'<strong>\s*(?:Compatible Vehicles|संगत वाहन|उपयुक्त वाहन|সামঞ্জস্যপূর্ণ যানবাহন|সামঞ্জস্যপূর্ণ গাড়ি|উপযুক্ত যানবাহন|উপযুক্ত গাড়ি)\s*</strong>\s*<span>)(.*?)(</span>)',
+        flags=re.I | re.S,
+    )
+    return row_pattern.sub(
+        lambda match: match.group(1) + html.escape(summary, quote=False) + match.group(3),
+        source_html,
+        count=1,
+    )

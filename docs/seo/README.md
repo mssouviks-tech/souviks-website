@@ -1,0 +1,53 @@
+# Souviks SEO 2027 — Working Documents
+
+**Strategy source:** Souviks Consolidated SEO Growth Strategy, 12 December 2026.
+**Working PR:** #291 — Draft; consolidated merge only.
+
+## Programme controls
+
+- [2027 execution plan](2027-execution-plan.md) — backlog, phases, current work and release gates.
+- [Keyword-to-URL map](2027-keyword-to-url-map.md) — all 60 strategic targets with candidate destinations and approval states.
+- [Search Console baseline](search-console-priority-page-baseline-2026-12-12.md) — six-month workbook metrics and seven priority landing pages.
+- [Priority landing-page briefs](priority-landing-page-briefs.md) — page-specific work for categories, brand and vehicle targets.
+- [Ashok Leyland 2516 page brief](ashok-leyland-2516-page-brief.md) — 18 December GSC snapshot, catalogue coverage, qualified first-screen copy and fitment guardrails.
+- [Tata Intra page brief](tata-intra-page-brief.md) — 18 December GSC pulse, 14-product catalogue audit, V10/V20/V30 application caveats and supplier-confirmation limits.
+- [Technical SEO audit register](technical-seo-audit-register-2026-12-12.md) — robots, sitemap, hreflang, canonical, schema and live-verification evidence.
+- [Production performance baseline](production-performance-baseline-2026-12-12.md) — current synthetic browser LCP and expanded monitor scope.
+- [Production metadata baseline](production-metadata-baseline-2026-12-15.md) — live production tag audit for seven priority landing pages and seven PDPs; separates production state from PR preview.
+- [Live verification and next step — 15 December](live-verification-and-next-step-2026-12-15.md) — fresh mobile/desktop PageSpeed results, homepage canonical/hreflang checks, PR workflow correction and remaining P0 evidence gaps.
+- [GSC and GA4 access guide — 15 December](gsc-ga4-access-guide-2026-12-15.md) — exact owner/API setup for URL Inspection, Tag Assistant/DebugView event testing, and the Search Console Links export.
+- [Live GA4 event baseline — 14–17 December 2026](ga4-live-measurement-baseline-2026-12-14.md) — production property/hostname selection, dated event counts and open lead/purchase validation.
+- [GSC Links review — 15 December 2026](gsc-links-review-2026-12-15.md) — four-row latest-links export, initial referring-host classifications, Cloudflare Pages preview signal and evidence limitations.
+- [GSC URL Inspection access gap and live technical crawl — 15 December](gsc-url-inspection-access-and-live-crawl-2026-12-15.md) — 15 live page URLs across five templates and three locales, robots/sitemap checks, structured-data presence, and the exact missing authenticated Google URL Inspection API capability.
+- [Live SEO measurement pulse — 16 December 2026](live-measurement-pulse-2026-12-16.md) — fresh seven-page GSC query/page sample, GA4 production event pulse, mobile/desktop PageSpeed and field-data limitations.
+- [GSC priority-page pulse — 17 December 2026](gsc-priority-page-pulse-2026-12-17.md) — refreshed 28-day request for seven priority URLs, updated query samples, device unknown residuals and the Suspension & Steering supplier-intent title change.
+- [Organic search and conversion measurement map](organic-conversion-measurement-map.md) — production-host GA4 baseline plus 17 December Supabase lead, contact-intent and order reconciliation.
+- [Merchant Center readiness](merchant-center-readiness.md) — product rich-result and free-listing conditions; live account/feed checks remain open.
+- [Competitor response register](competitor-response-register.md) — PartsDeal, Trendy Automobile Components and CV Spares feature comparison and response actions.
+
+## Product discovery and fitment
+
+- [Part identification specification](part-identification-spec.md) — search journeys, acceptance criteria and privacy safeguards.
+- [Fitment evidence template](fitment-evidence-template.md) — source, exact variant, reviewer, public wording and reference-disclosure record.
+
+## Content drafts — internal only
+
+- [Parts Identification Centre](content-drafts/parts-identification-centre.md) — proposed central part-identification resource; no route created.
+- [Vehicle Fitment Reference Centre](content-drafts/vehicle-fitment-reference-centre.md) — proposed index into existing vehicle/product records; no route created.
+- [Knowledge Centre drafts](content-drafts/knowledge-centre-drafts.md) — air brakes, filtration, clutch systems, suspension/steering; technical reviewers still required.
+- [Insights Report research design](insights-report-research-design.md) — research questions, sample, survey and consent controls; no interviews or survey conducted.
+
+## Authority and business profile
+
+- [Authority outreach pack](authority-outreach-pack.md) — BCC&I, DCCI, ICC and industry-prospect research; draft outreach messages; no contact or spend initiated.
+- [Souviks industry profile draft](souviks-industry-profile-draft.md) — factual internal profile; confirm business details before external distribution.
+
+## Working rules
+
+1. This is an internal working pack, not evidence that all tasks are complete.
+2. Proposed routes are not created until the keyword map, content brief and owner approval are complete.
+3. Technical/fitment claims require source evidence and named review.
+4. Do not publish partner names/logos/testimonials without written permission.
+5. No paid memberships, sponsorships, link placements or external outreach without approval.
+6. Do not invent stock, prices, delivery, author credentials, reviews or manufacturer authorisation.
+7. Keep PR #291 Draft until the final consolidated release and approvals are ready.

@@ -1,0 +1,344 @@
+#!/usr/bin/env python3
+"""Validate rendered SEO metadata for priority, high-intent product pages."""
+from __future__ import annotations
+
+import json
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = "https://www.souviks.co.in"
+
+TARGETS = {
+    "885425092829-set-of-3-cp-pr-crb-190-dia": {
+        "part": "885425092829",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("190 Dia",),
+    },
+    "885425102829-kit-clpr-plate-tata-ace-wbrg": {
+        "part": "885425102829",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("170 mm Clutch Cover & Disc",),
+        "forbid_description": ("bearing and (part no.",),
+    },
+    "554629100109-concentric-slave-cylinder-assy-bs6": {
+        "part": "554629100109",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Concentric Slave Cylinder Assy. BS6",),
+        "max_title_length": 80,
+    },
+    "554629100110-clutch-master-cylinder-with-hose-bs6": {
+        "part": "554629100110",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Clutch Master Cylinder with Hose BS6",),
+        "max_title_length": 80,
+    },
+    "272425000235-clutch-set-assy-dia-215-bs6": {
+        "part": "272425000235",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Clutch Set Assy. Dia 215 BS6",),
+        "max_title_length": 80,
+        "emission_variant": True,
+    },
+    "272425400235-clutch-cover-assy-dia-215-bs6": {
+        "part": "272425400235",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Clutch Cover Assy. Dia 215 BS6",),
+        "max_title_length": 80,
+        "emission_variant": True,
+    },
+    "278618999994-oil-filter-element-spinon-bs4": {
+        "part": "278618999994",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Oil Filter Element Spinon BS4",),
+        "max_title_length": 80,
+        "emission_variant": True,
+    },
+    "570918130102-oil-filter-element-spinon-bs4": {
+        "part": "570918130102",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Oil Filter Element Spinon BS4",),
+        "max_title_length": 80,
+        "emission_variant": True,
+    },
+    "tata-genuine-208230100108-accelerator-cable-3105-mm-bs3": {
+        "part": "208230100108",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Accelerator Cable 3105 mm BS3",),
+        "max_title_length": 80,
+        "emission_variant": True,
+    },
+    "886409000006-kit-filter-element-15l22l-bs6": {
+        "part": "886409000006",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Fuel Filter Element", "BS6"),
+        "emission_variant": True,
+    },
+    "texspin-tx-6396sc-clutch-release-bearing-for-ashok-leyland-1-75-6s-gb-380-dia-bs6": {
+        "part": "TX 6396SC",
+        "brand": "Texspin",
+        "required_title_terms": ("Clutch Release Bearing", "BS6"),
+        "emission_variant": True,
+    },
+    "886335000005-ace-crown-wheel-and-pinion-set-39x8": {
+        "part": "886335000005",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Crown Wheel & Pinion",),
+    },
+    "886720000003-assy-water-pump-tata-acemagic": {
+        "part": "886720000003",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Water Pump ACE/Magic",),
+        "expected_schema_name": "Assy. Water Pump ACE/Magic/Super Ace/Venture",
+    },
+    "tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket": {
+        "part": "886399000003",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("DEF 20L Bucket",),
+        "expected_schema_name": "Tata Genuine DEF 20L bucket",
+    },
+    "886720000004-water-pump-2518-e3-mod-high-flow": {
+        "part": "886720000004",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("High Flow",),
+    },
+    "19606200-filter-assy-kit": {
+        "part": "LF19662",
+        "brand": "Fleetguard",
+        "required_title_terms": ("LF19662",),
+        "forbidden_meta_part_number": "278609113002",
+    },
+    "29068117-clutch-master-cylinder": {
+        "part": "29068117",
+        "brand": "TVS Girling",
+        "required_title_terms": ("Clutch Master Cylinder",),
+        "forbidden_meta_part_number": "278229100111",
+    },
+    "29068117-cmc-assy-29066705-tml-25153515": {
+        "part": "29068117",
+        "brand": "TVS Girling",
+        "required_title_terms": ("CMC Assy 29066705",),
+        "forbidden_meta_part_number": "278229100111",
+    },
+    "lf0902800-lf9028": {
+        "part": "LF9028",
+        "brand": "Fleetguard",
+        "required_title_terms": ("LF9028",),
+        "oem_reference": "252718130145",
+        "oem_reference_label": "OEM / Manufacturer Reference",
+        "forbidden_meta_part_number": "252718130145",
+    },
+    "wabco-300003086-ddu-repair-kit": {
+        "part": "300003086",
+        "brand": "WABCO",
+        "required_title_terms": ("DDU Repair Kit",),
+        "oem_reference": "885444202516",
+        "forbidden_meta_part_number": "885444202516",
+    },
+}
+
+
+
+# This priced PDP follows the purchase-cart path and correctly has no
+# product-detail enquiry form. Keep it explicit so the enquiry-panel test
+# doesn't turn every SEO target into a forced RFQ page.
+PURCHASE_ONLY_TARGETS = {
+    "tata-genuine-208230100108-accelerator-cable-3105-mm-bs3",
+}
+
+
+class ProductMetadataParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.metadata: dict[str, str] = {}
+        self.title_parts: list[str] = []
+        self.jsonld_scripts: list[str] = []
+        self.canonical = ""
+        self.in_title = False
+        self.in_script = False
+        self.visible_text_parts: list[str] = []
+        self.current_script: list[str] | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = {key.casefold(): value or "" for key, value in attrs}
+        if tag == "meta":
+            key = values.get("name") or values.get("property")
+            if key:
+                self.metadata[key.casefold()] = values.get("content", "")
+        elif tag == "link" and "canonical" in values.get("rel", "").casefold().split():
+            self.canonical = values.get("href", "")
+        elif tag == "title":
+            self.in_title = True
+        elif tag == "script":
+            self.in_script = True
+            if values.get("type", "").casefold() == "application/ld+json":
+                self.current_script = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.in_title = False
+        elif tag == "script":
+            if self.current_script is not None:
+                self.jsonld_scripts.append("".join(self.current_script))
+                self.current_script = None
+            self.in_script = False
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title:
+            self.title_parts.append(data)
+        if self.current_script is not None:
+            self.current_script.append(data)
+        elif not self.in_script and not self.in_title:
+            self.visible_text_parts.append(data)
+
+
+def _structured_product(parser: ProductMetadataParser) -> dict:
+    for raw in parser.jsonld_scripts:
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        objects = payload if isinstance(payload, list) else payload.get("@graph", [payload])
+        if isinstance(objects, dict):
+            objects = [objects]
+        for item in objects:
+            if isinstance(item, dict) and item.get("@type") == "Product":
+                return item
+    return {}
+
+
+class PriorityProductSeoOutputTests(unittest.TestCase):
+    def test_generated_priority_pdp_enquiry_fields_are_not_form_serialized(self) -> None:
+        for slug in TARGETS:
+            with self.subTest(slug=slug):
+                path = ROOT / "en" / "products" / f"{slug}.html"
+                source = path.read_text(encoding="utf-8")
+                aside = re.search(
+                    r'(<aside\b(?=[^>]*\bclass=["\'][^"\']*\bpdp-inquiry\b[^"\']*["\'])[^>]*>)([\s\S]*?)(</aside\s*>)',
+                    source,
+                    flags=re.I | re.S,
+                )
+                if slug in PURCHASE_ONLY_TARGETS:
+                    self.assertIsNone(aside, "A priced purchase-cart PDP must not render the quote-only enquiry panel")
+                    self.assertRegex(source, r"\badd-to-purchase-cart\b", "Expected the priced PDP purchase action")
+                    self.assertNotRegex(
+                        source,
+                        r'id=["\']pdpInquiry(?:Name|Phone|Vehicle|PartNumber|Requirement)["\']',
+                        "A purchase-only PDP must not include stale enquiry fields",
+                    )
+                    continue
+
+                self.assertIsNotNone(aside, "Missing PDP enquiry panel")
+                controls = re.findall(
+                    r'<(?:input|textarea|select)\b[^>]*>',
+                    aside.group(2),
+                    flags=re.I,
+                )
+                self.assertTrue(controls, "PDP enquiry controls should be present")
+                for control in controls:
+                    with self.subTest(control=control[:100]):
+                        self.assertRegex(control, r'\bid=["\'][^"\']+["\']')
+                        self.assertNotRegex(control, r'\bname\s*=')
+
+    def test_rendered_product_metadata_is_complete_and_consistent(self) -> None:
+        for slug, expected in TARGETS.items():
+            with self.subTest(slug=slug):
+                path = ROOT / "en" / "products" / f"{slug}.html"
+                self.assertTrue(path.is_file(), f"Missing generated product page: {path}")
+                parser = ProductMetadataParser()
+                parser.feed(path.read_text(encoding="utf-8"))
+
+                title = "".join(parser.title_parts).strip()
+                description = parser.metadata.get("description", "").strip()
+                self.assertTrue(title, "Missing document title")
+                self.assertLessEqual(len(title), expected.get("max_title_length", 70), title)
+                self.assertGreaterEqual(len(description), 70, description)
+                self.assertLessEqual(len(description), 158, description)
+                self.assertIn(expected["part"], description)
+                self.assertIn(expected["brand"].casefold(), title.casefold())
+                self.assertIn(expected["part"], title)
+                for term in expected["required_title_terms"]:
+                    self.assertIn(term.casefold(), title.casefold())
+                self.assertFalse(
+                    re.search(r"\b(?:and|or|with|of|for|plus|[&+])\s*(?:\|\s*)souviks$",
+                               title, flags=re.IGNORECASE),
+                    title,
+                )
+                self.assertEqual(parser.metadata.get("og:title"), title)
+                self.assertEqual(parser.metadata.get("twitter:title"), title)
+                self.assertEqual(parser.metadata.get("og:description"), description)
+                self.assertEqual(parser.metadata.get("twitter:description"), description)
+                self.assertEqual(
+                    parser.canonical,
+                    f"{BASE}/en/products/{slug}",
+                )
+                lower_description = description.casefold()
+                for forbidden in expected.get("forbid_description", ()):
+                    self.assertNotIn(forbidden, lower_description)
+
+                forbidden_meta_part_number = expected.get("forbidden_meta_part_number")
+                if forbidden_meta_part_number:
+                    mislabelled_reference = re.search(
+                        rf"\bPart No\.\s*{re.escape(forbidden_meta_part_number)}\b",
+                        description,
+                        flags=re.IGNORECASE,
+                    )
+                    self.assertIsNone(
+                        mislabelled_reference,
+                        "An OEM/cross-reference must not be labelled as the primary Part No.",
+                    )
+                product = _structured_product(parser)
+                self.assertTrue(product, "Missing Product JSON-LD")
+                expected_schema_name = expected.get("expected_schema_name")
+                if expected_schema_name:
+                    self.assertEqual(product.get("name"), expected_schema_name)
+                self.assertEqual(product.get("mpn"), expected["part"])
+                self.assertEqual(product.get("brand", {}).get("name"), expected["brand"])
+                self.assertTrue(product.get("sku"), "Missing catalogue SKU")
+                visible_text = " ".join(parser.visible_text_parts)
+                if expected.get("oem_reference"):
+                    self.assertIn(
+                        expected["oem_reference"],
+                        visible_text,
+                        "OEM reference must remain visible separately from Product.mpn.",
+                    )
+                if expected.get("oem_reference_label"):
+                    self.assertIn(
+                        expected["oem_reference_label"],
+                        visible_text,
+                        "OEM/reference values must retain a separate, accurate field label.",
+                    )
+                offers = product.get("offers")
+                if isinstance(offers, dict):
+                    self.assertNotIn(
+                        "availability",
+                        offers,
+                        "Do not infer stock availability when the catalogue has no verified stock state.",
+                    )
+
+
+    def test_emission_variant_titles_and_mpn_are_consistent_across_locales(self) -> None:
+        for slug, expected in TARGETS.items():
+            if not expected.get("emission_variant"):
+                continue
+            for language in ("en", "bn", "hi"):
+                with self.subTest(slug=slug, language=language):
+                    source = (ROOT / language / "products" / f"{slug}.html").read_text(encoding="utf-8")
+                    parser = ProductMetadataParser()
+                    parser.feed(source)
+                    title = "".join(parser.title_parts).strip()
+                    self.assertLessEqual(len(title), expected.get("max_title_length", 70))
+                    for term in expected["required_title_terms"]:
+                        self.assertIn(term.casefold(), title.casefold())
+                    self.assertEqual(parser.canonical, f"{BASE}/{language}/products/{slug}")
+                    self.assertIn(expected["part"], title)
+                    self.assertIn(expected["part"], parser.metadata.get("description", ""))
+                    product = _structured_product(parser)
+                    self.assertEqual(product.get("mpn"), expected["part"])
+                    for hreflang in ("en-IN", "bn-IN", "hi-IN", "x-default"):
+                        self.assertIn(f'hreflang="{hreflang}"', source)
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

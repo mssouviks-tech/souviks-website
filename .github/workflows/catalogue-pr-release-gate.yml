@@ -85,6 +85,18 @@ jobs:
               "scripts/catalogue/application_display.py",
               "scripts/catalogue/product_seo.py",
               "scripts/catalogue/product_title.py",
+              "scripts/catalogue/apply_seo_catalogue_slug_corrections.py",
+              "scripts/audit/test_seo_catalogue_slug_corrections.py",
+              "scripts/audit/test_def_product_page_output.py",
+              "scripts/audit/test_entity_category_rendered_output.py",
+              "scripts/audit/test_entity_group_navigation.py",
+              "scripts/audit/test_entity_localized_copy.py",
+              "scripts/audit/test_pdp_inquiry_handoff.py",
+              "scripts/audit/test_hreflang_sync.py",
+              "scripts/audit/test_local_business_schema.py",
+              "scripts/audit/test_priority_product_page_seo_output.py",
+              "scripts/audit/test_production_browser_lcp_gate.py",
+              "scripts/audit/test_seo_product_slug_overrides.py",
               "scripts/catalogue/price_history_markup.py",
               "scripts/catalogue/sync_supabase_module.py",
               "scripts/audit/test_price_history_markup.py",
@@ -202,6 +214,17 @@ jobs:
           python3 scripts/audit/test_navigation_dropdowns.py
           python3 scripts/audit/test_product_seo.py
           python3 scripts/audit/test_product_title.py
+          python3 scripts/audit/test_def_product_page_output.py
+          python3 scripts/audit/test_entity_category_rendered_output.py
+          python3 scripts/audit/test_entity_group_navigation.py
+          python3 scripts/audit/test_entity_localized_copy.py
+          python3 scripts/audit/test_pdp_inquiry_handoff.py
+          python3 scripts/audit/test_hreflang_sync.py
+          python3 scripts/audit/test_local_business_schema.py
+          python3 scripts/audit/test_priority_product_page_seo_output.py
+          python3 scripts/audit/test_production_browser_lcp_gate.py
+          python3 scripts/audit/test_seo_product_slug_overrides.py
+          python3 scripts/audit/test_seo_catalogue_slug_corrections.py
           python3 scripts/audit/test_seo_contract.py
           python3 scripts/audit/test_product_breadcrumb_home.py
           python3 scripts/audit/test_entity_titles.py
