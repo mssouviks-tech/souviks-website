@@ -156,7 +156,12 @@ class BrandPageTitleTests(unittest.TestCase):
 
     def test_entity_meta_descriptions_are_complete_localized_and_bounded(self) -> None:
         products = [
-            {"category_name": category, "subcategory_name": "Replacement Part"}
+            {
+                "category_id": category,
+                "category_name": category,
+                "subcategory_name": "Replacement Part",
+                "selling_price": 125.0,
+            }
             for category in (
                 "Air System", "Bearings", "Brakes", "Clutch Parts", "Cooling Pump"
             )
@@ -174,8 +179,9 @@ class BrandPageTitleTests(unittest.TestCase):
                 self.assertIn("Tata Genuine Parts", description)
                 self.assertNotIn("The listed range.", description)
                 self.assertTrue(description.endswith((".", "।")))
-        self.assertIn("Air System", descriptions["en"])
-        self.assertIn("active products", descriptions["en"])
+        self.assertIn("101 commercial-vehicle listings", descriptions["en"])
+        self.assertIn("5 categories", descriptions["en"])
+        self.assertIn("prices shown on 101", descriptions["en"])
         self.assertIn("सक्रिय", descriptions["hi"])
         self.assertIn("সক্রিয়", descriptions["bn"])
 
