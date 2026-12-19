@@ -249,12 +249,15 @@ def validate_html(path: Path, catalogue: dict[str, dict], errors: list[str], ima
     elif expected_brand and str(brand.get("name") or "").strip() != expected_brand:
         errors.append(f"{path}: Product.brand.name {brand.get('name')!r} != catalogue brand {expected_brand!r}")
 
-    expected_mpn = str(
-        expected_product.get("part_number")
-        or expected_product.get("partNumber")
-        or expected_product.get("manufacturer_part_number")
-        or ""
-    ).strip()
+    if expected_product.get("manufacturer_part_number_is_composite"):
+        expected_mpn = str(expected_product.get("manufacturer_part_number") or "").strip()
+    else:
+        expected_mpn = str(
+            expected_product.get("part_number")
+            or expected_product.get("partNumber")
+            or expected_product.get("manufacturer_part_number")
+            or ""
+        ).strip()
     schema_mpn = re.sub(r"\s+", " ", str(product_node.get("mpn") or "").strip())
     expected_mpn_normalized = re.sub(r"\s+", " ", expected_mpn)
     if expected_mpn_normalized and schema_mpn != expected_mpn_normalized:

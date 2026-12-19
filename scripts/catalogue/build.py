@@ -481,6 +481,8 @@ def reconcile_catalogue_projections():
                     "bolt_part_number": "M23090-0200",
                     "nut_part_number": "M01510-0200",
                     "dimensions": {"Nominal thread diameter": 20, "Thread pitch": 2.5, "Nominal bolt length": 78},
+                    "catalogue_dimensions": "M20X2.5X78",
+                    "catalogue_description": "Front wheel bolt - knurling; with M01510 nut",
                     "uploaded_source_page": 11,
                 },
                 "SVKS000812": {
@@ -489,6 +491,8 @@ def reconcile_catalogue_projections():
                     "bolt_part_number": "M15970-0200",
                     "nut_part_number": "M85900-0200",
                     "dimensions": {"Nominal thread diameter": 22, "Thread pitch": 2.5, "Nominal bolt length": 115},
+                    "catalogue_dimensions": "M22X2.5X115",
+                    "catalogue_description": "Rear wheel bolt - knurling (oversize); bolt-and-nut assembly with M85900 nut",
                     "uploaded_source_page": 13,
                 },
                 "SVKS000813": {
@@ -497,6 +501,8 @@ def reconcile_catalogue_projections():
                     "bolt_part_number": "M22470-0200",
                     "nut_part_number": "M85900-0200",
                     "dimensions": {"Nominal thread diameter": 22, "Thread pitch": 2.5, "Nominal bolt length": 125},
+                    "catalogue_dimensions": "M22X2.5X125",
+                    "catalogue_description": "Rear wheel bolt - knurling; bolt-and-nut assembly with M85900 nut",
                     "uploaded_source_page": 14,
                 },
             }.get(product_id)
@@ -518,9 +524,8 @@ def reconcile_catalogue_projections():
                 or parsed_source.hostname != "pssao.com"
                 or "SFL%20AUTO%202022%2019Oct22.pdf" not in parsed_source.path
                 or companion_page != 31
-                or text(approval.get("catalogue_dimensions")) not in {
-                    "M20X2.5X78", "M22X2.5X115", "M22X2.5X125"
-                }
+                or text(approval.get("catalogue_dimensions")) != expected["catalogue_dimensions"]
+                or text(approval.get("catalogue_description")) != expected["catalogue_description"]
             ):
                 raise SystemExit(f"Invalid TVS SFL bolt-and-nut component evidence for {product_id!r}")
             actual_dimensions = {}

@@ -100,11 +100,14 @@ def catalogue_mpn_value(product: dict[str, Any]) -> str:
     Never derive MPN from the Souviks internal SKU, HSN, GTIN, OEM lists,
     alternate references or cross-reference arrays.
     """
-    raw = (
-        product.get("part_number")
-        or product.get("partNumber")
-        or product.get("manufacturer_part_number")
-    )
+    if product.get("manufacturer_part_number_is_composite"):
+        raw = product.get("manufacturer_part_number")
+    else:
+        raw = (
+            product.get("part_number")
+            or product.get("partNumber")
+            or product.get("manufacturer_part_number")
+        )
     return SPACE_RE.sub(" ", str(raw or "").strip())
 
 

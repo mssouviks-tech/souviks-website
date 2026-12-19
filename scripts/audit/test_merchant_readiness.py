@@ -317,6 +317,7 @@ class MerchantReadinessTests(unittest.TestCase):
             self.assertEqual(approval.get("nut_part_number"), values["nut"])
             self.assertEqual(approval.get("assembly_reference_part_number"), values["assembly"])
             self.assertEqual(approval.get("part_number"), values["mpn"])
+            self.assertEqual(catalogue_mpn_value(emitted), values["mpn"])
             self.assertEqual(
                 approval.get("source_type"),
                 "uploaded_sfl_catalogue_bolt_nut_pair",
@@ -372,6 +373,14 @@ class MerchantReadinessTests(unittest.TestCase):
         }
         self.assertEqual(catalogue_mpn_value(product), "")
         self.assertEqual(catalogue_mpn_value({"part_number": "MP  58"}), "MP 58")
+        self.assertEqual(
+            catalogue_mpn_value({
+                "part_number": "ASSEMBLY-REF",
+                "manufacturer_part_number": "BOLT-1 + NUT-2",
+                "manufacturer_part_number_is_composite": True,
+            }),
+            "BOLT-1 + NUT-2",
+        )
 
     def test_mpn_review_queue_records_evidence_without_inventing_candidates(self) -> None:
         products = [
