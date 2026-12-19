@@ -589,3 +589,15 @@ The active catalogue has **2,068 unique products** and the generated EN/HI/BN ou
 - [ ] Inspect Merchant Center account diagnostics, feed matching, free-listing status and item disapprovals after the account/feed data source is available. The repository audit does not inspect those account-level results or Google URL Inspection.
 
 The audit does not change catalogue prices, product status, stock, identifiers, shipping charges, legal terms, feed settings or production output. PR #291 remains Draft; no production deployment or Merchant Center feed activation was made. The full regression matrix and the separate mobile browser diagnostic remain distinct CI checks and are not represented by the 34/34 generated SEO build result.
+
+## 19 December 2026 — Tata Genuine Parts landing-page discovery refinement
+
+- [x] Rechecked the 17 December GSC priority-page pulse: Tata Genuine Parts recorded 6 clicks / 449 impressions / 1.34% CTR / average position 17.02. Broad brand phrases remain weak in the identifiable query sample, while several exact-reference queries appear at stronger positions. Query rows are incomplete and must not be treated as total demand.
+- [x] Reconciled the active catalogue source: 101 Tata Genuine Parts products across 11 categories; all 101 have a positive selling price. The largest groups are Engine Components (27), Filters (19), Clutch Parts (11) and Brakes (9).
+- [x] Updated the canonical entity generator to focus the English hero and meta description on verified catalogue breadth, category counts, displayed price coverage and the leading recorded vehicle applications.
+- [x] Prioritised the category quick navigation as Clutch Parts, Engine Components, Filters and Brakes, followed by other live groups ranked by current catalogue count.
+- [x] Added a second localized Applications navigation row linking only to existing indexable Tata Ace, Tata Magic and Tata LPT vehicle pages. Counts use recorded application labels and accepted page aliases; they are navigation counts, not evidence of universal variant fitment.
+- [x] Added regression coverage for the exact navigation order, indexed vehicle destinations, locale labels, alias handling, generated hero copy and bounded meta description.
+- [ ] Verify the regenerated EN/HI/BN preview output and the latest SEO Draft Preview / regression checks on the current head. Keep PR #291 Draft. Do not claim a CTR gain before an approved production release and an equivalent post-release GSC window.
+
+No title, H1, URL, canonical, hreflang, product identifier, price, fitment, stock status or brand-authorisation claim is changed by this landing-page task.
