@@ -43,7 +43,7 @@ CATALOGUE_SCRIPTS = str(ROOT / "scripts" / "catalogue")
 if CATALOGUE_SCRIPTS not in sys.path:
     sys.path.insert(0, CATALOGUE_SCRIPTS)
 
-from product_seo import schema_availability_url  # noqa: E402
+from product_seo import schema_availability_url, schema_item_condition_url  # noqa: E402
 
 
 def clean_text(value: Any) -> str:
@@ -111,12 +111,12 @@ def has_explicit_gtin(product: dict[str, Any], product_node: dict[str, Any]) -> 
 
 
 def has_explicit_condition(product: dict[str, Any], product_node: dict[str, Any], offers: list[dict[str, Any]]) -> bool:
-    source_fields = ("item_condition", "itemCondition", "condition", "product_condition")
-    if any(str(product.get(key) or "").strip() for key in source_fields):
+    expected = schema_item_condition_url(product)
+    if not expected:
+        return False
+    if str(product_node.get("itemCondition") or "").strip() == expected:
         return True
-    if str(product_node.get("itemCondition") or "").strip():
-        return True
-    return any(str(offer.get("itemCondition") or "").strip() for offer in offers)
+    return any(str(offer.get("itemCondition") or "").strip() == expected for offer in offers)
 
 
 def expected_image(product: dict[str, Any]) -> str:
@@ -221,6 +221,15 @@ def inspect_product_page(path: Path, product: dict[str, Any]) -> dict[str, Any]:
         errors.append("explicit catalogue availability is missing from the Offer")
     elif actual_availability and actual_availability != expected_availability:
         errors.append("Offer availability does not match the explicit catalogue stock state")
+
+    expected_condition = schema_item_condition_url(product)
+    actual_condition = str(schema_offer.get("itemCondition") or "").strip() if schema_offer else ""
+    if actual_condition and not expected_condition:
+        errors.append("Offer declares itemCondition without an explicit recognized catalogue condition")
+    elif expected_condition and positive_catalogue_price and not actual_condition:
+        errors.append("explicit catalogue condition is missing from the Offer")
+    elif actual_condition and actual_condition != expected_condition:
+        errors.append("Offer itemCondition does not match the explicit catalogue condition")
 
     if not positive_catalogue_price and shown_price is not None and not noindex:
         errors.append(f"catalogue has no positive selling_price but the PDP visibly shows {shown_price}")
