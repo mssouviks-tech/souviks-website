@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "audit"))
 
-from merchant_readiness import inspect_product_page, money  # noqa: E402
+from merchant_readiness import inspect_product_page, money, unique_product_rows  # noqa: E402
 
 
 class MerchantReadinessTests(unittest.TestCase):
@@ -130,6 +130,16 @@ class MerchantReadinessTests(unittest.TestCase):
         self.assertFalse(result["catalogue_has_positive_price"])
         self.assertFalse(result["single_offer_present"])
         self.assertFalse(result["offer_price_matches_catalogue"])
+
+    def test_unique_product_report_prefers_english_page_for_product_level_counts(self) -> None:
+        rows = [
+            {"product_id": "SVKS000001", "path": "en/products/example.html"},
+            {"product_id": "SVKS000001", "path": "hi/products/example.html"},
+            {"product_id": "SVKS000002", "path": "bn/products/second.html"},
+        ]
+        selected = unique_product_rows(rows)
+        self.assertEqual(selected["SVKS000001"]["path"], "en/products/example.html")
+        self.assertEqual(selected["SVKS000002"]["path"], "bn/products/second.html")
 
     def test_mpn_whitespace_is_normalized_like_the_structured_data_validator(self) -> None:
         self.product["part_number"] = "MP  58"
