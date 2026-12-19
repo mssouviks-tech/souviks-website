@@ -519,24 +519,28 @@ Candidate before this documentation update: `06b9e89a8e14f49d8b3e199266a1cdfe805
 
 The prior **24/57 (42.1%)** phase checklist figure is the dated 14 December baseline. It is not recalculated here because the newer page-specific tasks and their approval/measurement gates have not yet been reconciled into a revised denominator. Do not present that historical ratio as a current weighted measure of programme completion.
 
-## 19 December 2026 — Tata Genuine Parts layout-shift correction measured
+## 19 December 2026 — Tata Genuine Parts layout-shift correction: final candidate
 
-The 16 December mobile PageSpeed report recorded CLS 0.142 on Tata Genuine Parts but did not identify a shifting element. The new controlled browser test now has repeatable candidate evidence. This does **not** replace a fresh PageSpeed run on a deployed preview.
+The 16 December PageSpeed report recorded a Tata Genuine Parts mobile CLS of **0.142** but did not identify a shifting element. A controlled Playwright comparison isolated the reproducible cause: late Google Font swaps changed the widths of the entity intro, breadcrumb and quick-navigation links. An initial preload-plus-`display=swap` attempt was not robust: it produced CLS 0 in two repetitions but **0.117669 in the third** when Inter arrived late. That approach has been superseded.
 
-- [x] Added the exact English Tata Genuine Parts brand URL to the LCP route-classification regression and the main / PR-candidate / no-font-files browser comparison.
-- [x] Added a locale-aware font strategy in `scripts/catalogue/enrich_entities.py`: English entity pages preload the critical Inter and Poppins WOFF2 resources and retain `display=swap`; Hindi and Bengali use `display=optional` without Latin-only preloads.
-- [x] Added regression tests for the English preloads, the HI/BN policy, idempotence and generated output. The unit test passed (4 tests); the generated-output audit also passed (4 tests) across the rendered EN/HI/BN entity-page set.
-- [x] Completed the mobile Playwright A/B diagnostic on candidate code commit `6f73c85b5fa984e6dfaac7bc6d9dcb9e98721335`, run `50461011454`. At 412×823 with mobile network/CPU throttling, the base branch recorded CLS **0.002821** in all three repetitions; the PR candidate recorded **0.000000** in all three. The base trace's non-input shift sources were the hero paragraph (`P`) and active breadcrumb item (`LI.breadcrumb-item.active`); the H1/H2 movements were marked `hadRecentInput=true` and are excluded from CLS. The candidate produced no layout-shift entries in the three runs.
-- [x] Compared candidate and base screenshots at the 2.5-second and 5-second checkpoints. The candidate's settled typography matches the existing page; the earlier optional-font fallback appearance is not present.
-- [ ] Re-run PageSpeed Insights for the historical **0.142** result on a branch preview built from this candidate. The local browser diagnostic's base value (0.002821) is not the same measurement as that historical PSI value, and the current Draft PR has not been deployed for a new PSI check. Keep the PSI-level issue open until this is measured.
+### Final font policy and browser evidence
 
-### Latest candidate and workflow state
+- [x] Updated `scripts/catalogue/enrich_entities.py` so Google Fonts links on EN/HI/BN entity pages use `display=optional`. English pages also preload the critical Inter and Poppins Latin WOFF2 files; Hindi and Bengali do not preload Latin-only font files.
+- [x] Updated `scripts/audit/test_entity_font_display_policy.py` to verify the no-late-swap policy, English font preloads, no Latin preloads on HI/BN pages, idempotence and generated HTML.
+- [x] Verified generated English Tata Genuine Parts HTML contains two `display=optional` Google Fonts links, zero `display=swap` links and both expected font preloads.
+- [x] Completed the mobile Playwright A/B diagnostic on code revision `33e575883458491373113e96e58a80da1efbf0be`, run `50471682730`. At 412×823 with the workflow's mobile network/CPU throttle, the base branch recorded CLS **0.002821** in each of three repetitions; the revised PR candidate recorded CLS **0.000000** in all three. The candidate emitted no layout-shift entries. The no-font-files control also remained at CLS 0.
+- [x] Compared the 5-second candidate screenshot with the baseline and no-font-files control. The candidate retains the intended Poppins heading and body text appearance; the no-font-files control visibly differs. The optional policy prevents the delayed face from replacing the text after initial render.
+- [x] **Final Regression Matrix** — run `50471682581` passed **494 checks with 0 failures**.
+- [x] **PR Preview Performance** — run `50471682730` completed successfully; SEO draft validation passed **27/27**, and the dedicated mobile layout-shift diagnostic passed.
+- [x] **SEO Draft Category Preview Build** — run `50471682548` completed successfully. Generated localized entity/product output checks passed and committed 309 rendered HTML files as `5be25afcb932ff71d874982ca4babc09cb1063ce`.
+- [x] **Secret Scan** — run `50471682550` passed.
+- [x] **Business and Accessibility Contract (A45–A50)** — run `50471682597` passed.
+- [x] **Refactor Static JavaScript** — run `50471682549` passed.
 
-- Current PR #291 head: `d914eb3da081ac4b57b00dd55cf7bdedcf78203c`; its parent is the browser-tested `6f73c85b5fa984e6dfaac7bc6d9dcb9e98721335`. The newer commit was generated by the successful SEO preview workflow and contains the rendered HTML outputs, including the English font preload hints.
-- [x] **PR Preview Performance** — run `50461011454` passed SEO draft validation and the dedicated layout-shift diagnostic. The font generated-output audit passed; the diagnostic artifact contains all three base / candidate / no-font-files repetitions and screenshots.
-- [x] **SEO Draft Category Preview Build** — run `50461011471` generated and checked the localized entity/product outputs and committed the generated pages as `d914eb3`.
-- [x] **Final Regression Matrix** — run `50461011490` passed **494 checks with 0 failures**.
-- [ ] **Current-head reruns** — after the Actions bot pushed generated HTML commit `d914eb3`, GitHub created seven follow-on workflow runs with conclusion `action_required` and no jobs. These are approval-gated, not test failures, and they are not passes. The successful validation/build/regression runs above were completed on the parent code revision that generated this exact output.
-- [ ] **Full Catalogue PR Release Gate / Lighthouse release validation** — not run because PR #291 remains Draft. This is intentional; do not mark the PR ready, merge it or deploy it as part of this task.
+### Remaining release and field-measurement boundaries
 
-No production deployment was made. The code-level candidate has passed the controlled repeat test, but the historical PageSpeed CLS 0.142 still needs a fresh preview measurement before it can be declared resolved end-to-end.
+- [ ] **Historical PageSpeed score confirmation** — the original PSI result of 0.142 is a separate measurement from the controlled Playwright CLS metric. No branch preview deployment URL was available for a new PSI run, and no deployment was made. Do not claim the historical PSI figure has been independently remeasured.
+- [ ] **Current generated-head approval** — after the Actions bot committed generated HTML as `5be25af`, GitHub placed its follow-on runs in `action_required`. They are approval-gated, not failures, and not passes. Re-run checks on a human-authored follow-up commit if needed; do not mistake the parent-code results above for direct checks on this generated commit.
+- [ ] **Full Catalogue PR Release Gate / Lighthouse release validation** — skipped because PR #291 remains Draft. Do not mark the PR ready, merge it or deploy it as part of this update.
+
+The code-level layout-shift correction is verified by the final three-run mobile comparison and the full regression matrix. The older PSI 0.142 result remains an unverified historical value pending a separately accessible preview deployment; production was not changed.
