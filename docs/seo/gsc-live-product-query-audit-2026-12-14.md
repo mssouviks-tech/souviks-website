@@ -86,7 +86,7 @@ Two active catalogue records share the same brand, product reference `29068117` 
 | SVKS000119 | `29068117-cmc-assy-29066705-tml-25153515` | Tata 2515, Tata 3515 | 8 clicks / 75 impressions |
 | SVKS000482 | `29068117-clutch-master-cylinder` | Tata LPT | 0 clicks / 19 impressions |
 
-**Action:** Treat this as a catalogue identity/fitment reconciliation item. Do not merge the pages, combine fitment lists, or change the public cross-reference until the source catalogue confirms whether this is one component with multiple applications or two separately supplied variants.
+**Action / 19 December update:** A current TVS Girling part-number list identifies 29068117 as a CMC assembly for Tata 2515/3515 (https://ashvinautoparts.com/tvs-girling/); the matching Brakes India source recorded for SVKS000119 supports the same models. PR #291 now maps SVKS000482 to Tata 2515 and Tata 3515 and removes its broad Tata LPT tag. Both SKUs remain separate because their selling prices differ; do not merge or consolidate URLs before reconciling the two internal stock records.
 
 ### WABCO 300003079 relay valve kit
 
