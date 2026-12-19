@@ -12,6 +12,31 @@ const targets = process.argv.slice(2).map((value) => {
   return { label: value.slice(0, split), url: value.slice(split + 1) };
 });
 
+function calculateClsScore(entries) {
+  const shifts = (entries || [])
+    .filter((entry) => !entry.hadRecentInput && Number.isFinite(entry.value))
+    .sort((a, b) => a.startTime - b.startTime);
+  let sessionStart = null;
+  let previousTime = null;
+  let sessionScore = 0;
+  let maxScore = 0;
+  for (const shift of shifts) {
+    const startsNewSession =
+      sessionStart === null ||
+      previousTime === null ||
+      shift.startTime - previousTime > 1000 ||
+      shift.startTime - sessionStart > 5000;
+    if (startsNewSession) {
+      sessionStart = shift.startTime;
+      sessionScore = 0;
+    }
+    sessionScore += shift.value;
+    maxScore = Math.max(maxScore, sessionScore);
+    previousTime = shift.startTime;
+  }
+  return Math.round(maxScore * 1_000_000) / 1_000_000;
+}
+
 if (targets.length < 2) {
   throw new Error("Pass at least main=url and PR=url.");
 }
@@ -120,6 +145,8 @@ try {
       await page.addInitScript(() => {
         const round = (value) =>
           Number.isFinite(value) ? Math.round(value * 10) / 10 : null;
+        const roundScore = (value) =>
+          Number.isFinite(value) ? Math.round(value * 1_000_000) / 1_000_000 : null;
         const authStorageKey = "sb-kjxrfmujzdxatpgegqcs-auth-token";
         let supabaseSessionStoragePresent = false;
         let authCallbackInUrl = false;
@@ -254,7 +281,7 @@ try {
               });
               window.__souviksLcpDiagnostics.layoutShifts.push({
                 startTime: round(entry.startTime),
-                value: round(entry.value),
+                value: roundScore(entry.value),
                 hadRecentInput: Boolean(entry.hadRecentInput),
                 sources,
               });
@@ -483,8 +510,10 @@ try {
             };
           }, { requests: runtimeRequests, route: routeType, primarySelector });
 
+      const clsScore = calculateClsScore(final.layoutShifts || []);
       const result = {
         label: target.label,
+        clsScore,
         repeat,
         routeType,
 
@@ -516,6 +545,7 @@ try {
             ?.startTime,
           lcp: final.lcpEntries?.at(-1) || null,
           layoutShiftCount: final.layoutShifts?.length || 0,
+          clsScore,
           runtime: final.runtime || null,
           screenshotCheckpoints: screenshots.map((item) => ({
             requested: item.checkpoint,
