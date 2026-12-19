@@ -203,3 +203,23 @@ The source evidence is narrower than the prior public vehicle mapping:
 - [ ] Rebuild the PR preview and verify the regression guard passes on generated HTML. The latest Actions approval state must be checked; no pass is claimed until the workflow executes.
 
 The part number, brand, product URL, price, category and brake/clutch hydraulic-system applications remain unchanged. The SKU remains available on its own product page; it is simply no longer promoted as a confirmed Tata LPT fitment. Re-add a specific vehicle association only when the exact LPO chassis/model or clutch actuation configuration is supplier-verified.
+
+
+## 10. TVS Girling 29068117 — reconcile duplicate records and correct fitment — 19 December 2026
+
+Two active catalogue records use the same TVS Girling part number `29068117` and the same recorded reference `278229100111`:
+
+| SKU | Catalogue name | Selling price | Existing application |
+|---|---|---:|---|
+| SVKS000119 | CMC Assy 29066705 - TML 2515/3515 | ₹1,249.00 | Tata 2515 / Tata 3515 |
+| SVKS000482 | Clutch Master Cylinder | ₹1,334.75 | Tata LPT |
+
+The supplier reference listing identifies TVS Girling `29068117` as a CMC assembly for `2515/3515` (Ashvin Auto Parts, TVS Girling part-number list: https://ashvinautoparts.com/tvs-girling/). The existing source record for SVKS000119 also cites a Brakes India list with the same exact code and 2515/3515 application. The broad Tata LPT tag on SVKS000482 was not an acceptable substitute for those specific chassis models.
+
+**Correction staged in PR #291:**
+- [x] Add a persistent override mapping SVKS000482 to Tata 2515 and Tata 3515.
+- [x] Replace its public description with a bounded 2515/3515 application statement and require confirmation of bore, port configuration and clutch actuation arrangement.
+- [x] Extend the localized regression guard to confirm the 29068117 PDPs show Tata 2515 / Tata 3515 and the Tata LPT page no longer lists SVKS000482.
+- [ ] Do not merge SVKS000119 and SVKS000482 or remove either URL yet. Although the part number and recorded reference match, their active catalogue selling prices differ (₹1,249.00 vs ₹1,334.75) and their separate inventory/stock-record identity has not been reconciled. Resolve pricing and product-master identity before consolidating their public URLs or catalogue records.
+
+The part number and reference fields have not been rewritten. This correction addresses vehicle-fitment accuracy; it does not establish that the two internal stock records should be merged.
