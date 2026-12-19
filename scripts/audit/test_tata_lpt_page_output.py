@@ -101,8 +101,31 @@ def main() -> None:
         for product_id in sorted(vehicle_product_ids)
         if product_by_id[product_id].get("active") is not False
     ]
-    if len(products) != 262:
-        raise SystemExit(f"Expected 262 active Tata LPT products; found {len(products)}")
+    tagged_product_ids = {
+        str(product.get("id") or "").strip()
+        for product in catalogue
+        if product.get("active") is not False
+        and any(
+            str(application).strip().casefold() == "tata lpt"
+            for application in (product.get("vehicles") or [])
+        )
+        and str(product.get("id") or "").strip()
+    }
+    if vehicle_product_ids != tagged_product_ids:
+        missing_from_vehicle = sorted(tagged_product_ids - vehicle_product_ids)
+        stale_in_vehicle = sorted(vehicle_product_ids - tagged_product_ids)
+        raise SystemExit(
+            "Tata LPT vehicle master differs from active product fitment tags: "
+            f"missing={missing_from_vehicle[:10]}, stale={stale_in_vehicle[:10]}"
+        )
+    unresolved_tvs = {"SVKS000484", "SVKS000482"} & vehicle_product_ids
+    if unresolved_tvs:
+        raise SystemExit(
+            "Tata LPT must not include corrected TVS Girling fitment SKUs: "
+            + ", ".join(sorted(unresolved_tvs))
+        )
+    if not products:
+        raise SystemExit("Tata LPT must retain at least one active catalogue product.")
 
     category_counts = Counter(
         str(product.get("category_id") or "").strip()
