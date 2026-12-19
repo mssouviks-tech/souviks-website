@@ -219,7 +219,7 @@ def inspect_product_page(path: Path, product: dict[str, Any]) -> dict[str, Any]:
     actual_availability = str(schema_offer.get("availability") or "").strip() if schema_offer else ""
     if actual_availability and not expected_availability:
         errors.append("Offer declares availability without an explicit recognized catalogue stock state")
-    elif expected_availability and not actual_availability:
+    elif expected_availability and not actual_availability and (positive_catalogue_price or offers):
         errors.append("explicit catalogue availability is missing from the Offer")
     elif actual_availability and actual_availability != expected_availability:
         errors.append("Offer availability does not match the explicit catalogue stock state")
