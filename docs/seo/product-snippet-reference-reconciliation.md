@@ -185,3 +185,21 @@ The supplier invoice match/source-name metadata for SVKS000769 and SVKS000770 su
 - Confirmation of the Ashok Leyland 2516 application for the named SKU records. The Aug-25 family table does not itself establish that fitment.
 
 Until those records are reconciled, retain separate SKUs and current prices; mark the family/name/reference relationship for owner/supplier review rather than publishing a guessed correction.
+
+
+## 9. TVS Girling 29068161 — remove broad Tata LPT fitment pending exact LPO evidence — 19 December 2026
+
+**Catalogue SKU:** SVKS000484 — TVS Girling `29068161` Clutch Master Cylinder.
+
+The source evidence is narrower than the prior public vehicle mapping:
+- The supplier-invoice match identifies the item as a TVS Girling clutch master-cylinder assembly (6664) for Tata TML.
+- The TVS part-number index recorded in the catalogue identifies a TML LPO-series assembly, but does not specify the chassis/model variant or clutch actuation configuration.
+- The catalogue previously mapped the item to the generic `Tata LPT` vehicle label. The generated English, Hindi and Bengali PDPs repeated that label, and the Tata LPT vehicle page included the product card. That was broader than the available evidence supports.
+
+**Correction staged in PR #291:**
+- [x] Add a persistent empty vehicle-compatibility override for `SVKS000484` so it is not treated as a confirmed Tata LPT fitment.
+- [x] Replace the public description with a source-bounded TML LPO-series description that asks buyers to confirm the exact chassis/model and clutch actuation configuration.
+- [x] Add an idempotent catalogue-description correction step and a dedicated regression guard for source data, Product projections, all three localized PDPs and the Tata LPT entity page.
+- [ ] Rebuild the PR preview and verify the regression guard passes on generated HTML. The latest Actions approval state must be checked; no pass is claimed until the workflow executes.
+
+The part number, brand, product URL, price, category and brake/clutch hydraulic-system applications remain unchanged. The SKU remains available on its own product page; it is simply no longer promoted as a confirmed Tata LPT fitment. Re-add a specific vehicle association only when the exact LPO chassis/model or clutch actuation configuration is supplier-verified.
