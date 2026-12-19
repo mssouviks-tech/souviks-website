@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep TVS Girling 29068161 out of unverified Tata LPT fitment claims."""
+"""Guard source-backed fitment for TVS Girling clutch master-cylinder references."""
 from __future__ import annotations
 
 import html
@@ -12,6 +12,10 @@ DATA = ROOT / "assets" / "data"
 SKU = "SVKS000484"
 PART_NUMBER = "29068161"
 SLUG = "29068161-clutch-master-cylinder"
+RELATED_SKU = "SVKS000482"
+RELATED_PART_NUMBER = "29068117"
+RELATED_SLUG = "29068117-clutch-master-cylinder"
+RELATED_OE_REFERENCE = "278229100111"
 LANGUAGES = {
     "en": "Compatible Vehicles",
     "hi": "संगत वाहन",
@@ -24,65 +28,119 @@ def load(name: str):
 
 
 def fail(message: str) -> None:
-    raise SystemExit("TVS GIRLING 29068161 FITMENT ERROR: " + message)
+    raise SystemExit("TVS GIRLING FITMENT ERROR: " + message)
+
+
+def compatible_vehicle_value(page: str, label: str, language: str) -> str:
+    row = re.search(
+        r"<div\b[^>]*class=[\"'][^\"']*\bpdp-row\b[^\"']*[\"'][^>]*>\s*"
+        r"<strong>\s*" + re.escape(label) + r"\s*</strong>\s*<span>(.*?)</span>\s*</div>",
+        page,
+        flags=re.I | re.S,
+    )
+    if not row:
+        fail(f"{language} PDP is missing its compatible-vehicle row.")
+    return html.unescape(re.sub(r"<[^>]+>", " ", row.group(1))).strip()
 
 
 def main() -> None:
     compatibility = load("vehicle-compatibility-overrides-2026-12-05.json")
-    if compatibility.get("product_vehicle_overrides", {}).get(SKU) != []:
-        fail("the persistent vehicle-compatibility override must explicitly map the SKU to no vehicle.")
+    overrides = compatibility.get("product_vehicle_overrides", {})
+    if overrides.get(SKU) != []:
+        fail("29068161 must be explicitly unmapped while its exact TML LPO variant remains unresolved.")
+    if overrides.get(RELATED_SKU) != ["Tata 2515", "Tata 3515"]:
+        fail("29068117 must use the evidenced Tata 2515/3515 applications, not generic Tata LPT.")
 
     description_manifest = load("product-description-overrides-2026-12-19.json")
     expected_description = description_manifest.get("product_description_overrides", {}).get(SKU)
     if not isinstance(expected_description, str) or "TML LPO-series" not in expected_description:
-        fail("the reviewed description must preserve the bounded TML LPO-series qualification.")
+        fail("the reviewed 29068161 description must preserve the bounded TML LPO-series qualification.")
+    expected_related_description = description_manifest.get("product_description_overrides", {}).get(RELATED_SKU)
+    if (
+        not isinstance(expected_related_description, str)
+        or "Tata 2515" not in expected_related_description
+        or "Tata 3515" not in expected_related_description
+    ):
+        fail("the reviewed 29068117 description must name the supported Tata 2515/3515 applications.")
 
     catalogue = load("catalogue-index.json")
     projection = load("products.json")
     by_id = {str(item.get("id") or ""): item for item in catalogue if isinstance(item, dict)}
     projected = {str(item.get("id") or ""): item for item in projection if isinstance(item, dict)}
+
     product = by_id.get(SKU)
     public_product = projected.get(SKU)
     if product is None or public_product is None:
-        fail("the SKU must remain in both the canonical catalogue and public product projection.")
+        fail("the 29068161 SKU must remain in both the canonical catalogue and public product projection.")
     if str(product.get("part_number") or "") != PART_NUMBER or str(product.get("brand") or "") != "TVS Girling":
-        fail("brand and exact catalogue part number must remain unchanged.")
+        fail("29068161 brand and exact catalogue part number must remain unchanged.")
     if product.get("description") != expected_description or public_product.get("description") != expected_description:
-        fail("the reviewed description must be present in both catalogue and public projection.")
+        fail("the reviewed 29068161 description must be present in both catalogue and public projection.")
     if product.get("vehicles") or public_product.get("vehicles"):
-        fail("Tata LPT must not remain as an unverified vehicle mapping.")
+        fail("Tata LPT must not remain as an unverified 29068161 vehicle mapping.")
     if not {"Brake Hydraulic System", "Clutch Hydraulic System"}.issubset(set(product.get("applications") or [])):
-        fail("system-level brake/clutch hydraulic applications must be retained.")
+        fail("29068161 system-level brake/clutch hydraulic applications must be retained.")
+
+    related = by_id.get(RELATED_SKU)
+    related_public = projected.get(RELATED_SKU)
+    established = by_id.get("SVKS000119")
+    if related is None or related_public is None or established is None:
+        fail("both active 29068117 catalogue records must remain available.")
+    if (
+        str(related.get("part_number") or "") != RELATED_PART_NUMBER
+        or str(related.get("manufacturer_part_number") or "") != RELATED_OE_REFERENCE
+        or str(related.get("brand") or "") != "TVS Girling"
+    ):
+        fail("the 29068117 branded reference, OE reference and brand must remain unchanged.")
+    if related.get("description") != expected_related_description or related_public.get("description") != expected_related_description:
+        fail("the reviewed 29068117 description must reach the public projection.")
+    if related.get("vehicles") != ["Tata 2515", "Tata 3515"] or related_public.get("vehicles") != ["Tata 2515", "Tata 3515"]:
+        fail("the 29068117 public product mapping must be exactly Tata 2515 and Tata 3515.")
+    if established.get("part_number") != RELATED_PART_NUMBER or established.get("manufacturer_part_number") != RELATED_OE_REFERENCE:
+        fail("the original 29068117 reference record must preserve the same manufacturer/OE identity.")
 
     vehicles = load("vehicles.json")
     lpt = next((item for item in vehicles if str(item.get("id") or "") == "tata-lpt"), None)
-    if lpt is None or SKU in {str(value) for value in (lpt.get("products") or [])}:
-        fail("the Tata LPT vehicle entity must not list this unresolved SKU.")
+    tata_2515 = next((item for item in vehicles if str(item.get("id") or "") == "tata-2515"), None)
+    tata_3515 = next((item for item in vehicles if str(item.get("id") or "") == "tata-3515"), None)
+    if lpt is None:
+        fail("the Tata LPT vehicle entity is missing.")
+    lpt_products = {str(value) for value in (lpt.get("products") or [])}
+    if SKU in lpt_products or RELATED_SKU in lpt_products:
+        fail("the Tata LPT vehicle entity must not list either corrected SKU.")
+    if (
+        tata_2515 is None or tata_3515 is None
+        or RELATED_SKU not in {str(value) for value in (tata_2515.get("products") or [])}
+        or RELATED_SKU not in {str(value) for value in (tata_3515.get("products") or [])}
+    ):
+        fail("Tata 2515 and Tata 3515 entity product lists must include the corrected 29068117 SKU.")
 
     for language, vehicle_label in LANGUAGES.items():
-        pdp_path = ROOT / language / "products" / f"{SLUG}.html"
-        vehicle_path = ROOT / language / "vehicles" / "tata-lpt.html"
-        if not pdp_path.is_file() or not vehicle_path.is_file():
-            fail(f"localized {language} PDP and Tata LPT page must both exist.")
-        pdp = pdp_path.read_text(encoding="utf-8")
-        vehicle_page = vehicle_path.read_text(encoding="utf-8")
-        row = re.search(
-            r"<div\b[^>]*class=[\"'][^\"']*\bpdp-row\b[^\"']*[\"'][^>]*>\s*"
-            r"<strong>\s*" + re.escape(vehicle_label) + r"\s*</strong>\s*<span>(.*?)</span>\s*</div>",
-            pdp,
-            flags=re.I | re.S,
-        )
-        if not row:
-            fail(f"{language} PDP is missing its compatible-vehicle row.")
-        row_value = html.unescape(re.sub(r"<[^>]+>", " ", row.group(1))).strip()
-        if "tata lpt" in row_value.casefold():
-            fail(f"{language} PDP still exposes Tata LPT as a confirmed compatible vehicle.")
-        if SKU in vehicle_page:
-            fail(f"{language} Tata LPT page still includes the unresolved product card.")
-        if "Vehicle applications include Tata LPT" in html.unescape(pdp):
-            fail(f"{language} PDP still contains the superseded Tata LPT description.")
+        lpt_pdp_path = ROOT / language / "products" / f"{SLUG}.html"
+        related_pdp_path = ROOT / language / "products" / f"{RELATED_SLUG}.html"
+        lpt_vehicle_path = ROOT / language / "vehicles" / "tata-lpt.html"
+        if not lpt_pdp_path.is_file() or not related_pdp_path.is_file() or not lpt_vehicle_path.is_file():
+            fail(f"localized {language} product or Tata LPT page is missing.")
+        lpt_pdp = lpt_pdp_path.read_text(encoding="utf-8")
+        related_pdp = related_pdp_path.read_text(encoding="utf-8")
+        lpt_vehicle_page = lpt_vehicle_path.read_text(encoding="utf-8")
 
-    print("TVS Girling 29068161 fitment guard passed across source data and en/hi/bn pages.")
+        value_29068161 = compatible_vehicle_value(lpt_pdp, vehicle_label, language)
+        if "tata lpt" in value_29068161.casefold():
+            fail(f"{language} 29068161 PDP still exposes Tata LPT as a confirmed compatible vehicle.")
+        if "Vehicle applications include Tata LPT" in html.unescape(lpt_pdp):
+            fail(f"{language} 29068161 PDP still contains the superseded Tata LPT description.")
+
+        value_29068117 = compatible_vehicle_value(related_pdp, vehicle_label, language)
+        if "Tata 2515" not in value_29068117 or "Tata 3515" not in value_29068117:
+            fail(f"{language} 29068117 PDP must show Tata 2515 and Tata 3515.")
+        if "tata lpt" in value_29068117.casefold() or "Vehicle applications include Tata LPT" in html.unescape(related_pdp):
+            fail(f"{language} 29068117 PDP still shows the broad Tata LPT fitment claim.")
+
+        if SKU in lpt_vehicle_page or RELATED_SKU in lpt_vehicle_page:
+            fail(f"{language} Tata LPT page still includes one of the corrected SKUs.")
+
+    print("TVS Girling 29068161/29068117 fitment guard passed across source data and en/hi/bn pages.")
 
 
 if __name__ == "__main__":
