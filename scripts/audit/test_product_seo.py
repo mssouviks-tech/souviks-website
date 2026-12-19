@@ -16,6 +16,8 @@ from product_seo import (  # noqa: E402
     is_weak_product_description,
     product_part_number,
     schema_availability_url,
+    schema_item_condition_url,
+    sync_product_offer_facts_markup,
     sync_product_page_identity_markup,
     sync_product_page_vehicle_summary_markup,
 )
@@ -327,6 +329,53 @@ class ProductSeoTests(unittest.TestCase):
         )
         self.assertIsNone(schema_availability_url({"availability": "available on request"}))
         self.assertIsNone(schema_availability_url({"selling_price": 95}))
+
+
+    def test_explicit_condition_maps_to_schema_offer_item_condition(self) -> None:
+        self.assertEqual(
+            schema_item_condition_url({"condition": "new"}),
+            "https://schema.org/NewCondition",
+        )
+        self.assertEqual(
+            schema_item_condition_url({"item_condition": "USED"}),
+            "https://schema.org/UsedCondition",
+        )
+        self.assertEqual(
+            schema_item_condition_url({"itemCondition": "https://schema.org/RefurbishedCondition"}),
+            "https://schema.org/RefurbishedCondition",
+        )
+        self.assertIsNone(schema_item_condition_url({"condition": "available on request"}))
+        self.assertIsNone(schema_item_condition_url({"selling_price": 95}))
+
+    def test_verified_offer_facts_are_rendered_and_idempotent(self) -> None:
+        source = (
+            '<div class="pdp-badges"><span class="pdp-stock">Availability subject to confirmation</span></div>'
+            '<div class="pdp-meta"><div class="pdp-row"><strong>Brand</strong><span>Fleetguard</span></div></div>'
+            '<section id="product-delivery-estimator"></section>'
+        )
+        product = {"availability": "in_stock", "condition": "new"}
+        rendered = sync_product_offer_facts_markup(source, product, language="en")
+        self.assertIn('<span class="pdp-stock">In Stock</span>', rendered)
+        self.assertIn('<strong>Condition</strong><span>New</span>', rendered)
+        self.assertEqual(rendered.count("<strong>Condition</strong>"), 1)
+        self.assertEqual(
+            sync_product_offer_facts_markup(rendered, product, language="en"),
+            rendered,
+        )
+
+    def test_verified_offer_facts_are_localized(self) -> None:
+        source = (
+            '<div class="pdp-badges"><span class="pdp-stock">Pending</span></div>'
+            '<div class="pdp-meta"><div class="pdp-row"><strong>Brand</strong><span>Fleetguard</span></div></div>'
+            '<section id="product-delivery-estimator"></section>'
+        )
+        product = {"availability": "in_stock", "condition": "new"}
+        hindi = sync_product_offer_facts_markup(source, product, language="hi")
+        bengali = sync_product_offer_facts_markup(source, product, language="bn")
+        self.assertIn("स्टॉक में उपलब्ध", hindi)
+        self.assertIn("<strong>स्थिति</strong><span>नया</span>", hindi)
+        self.assertIn("স্টকে উপলব্ধ", bengali)
+        self.assertIn("<strong>অবস্থা</strong><span>নতুন</span>", bengali)
 
 
     def test_stale_static_h1_and_primary_image_alt_are_synced_even_when_embedded_name_is_current(self) -> None:
