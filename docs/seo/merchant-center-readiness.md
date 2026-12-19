@@ -27,6 +27,20 @@ Official documentation:
 
 These controls should be retained and extended, not replaced with duplicate schema generation.
 
+## Owner-confirmed stock and condition — 19 December 2026
+
+The owner has confirmed the following values for every record in the current catalogue snapshot:
+
+- **Availability:** In Stock (`availability=in_stock`)
+- **Condition:** New (`condition=new`)
+- **Catalogue scope at approval:** 2,083 records — 2,068 active and 15 inactive.
+- **Approval record:** `assets/data/product-offer-facts-approval-2026-12-19.json`.
+
+The catalogue build applies these values through the dated approval record and checks the exact catalogue-record count. A catalogue expansion therefore requires a refreshed approval rather than inheriting stock status silently. The public product projection carries the same fields. Product-page Offer JSON-LD uses `https://schema.org/InStock` and `https://schema.org/NewCondition`, and the rendered product page displays the stock badge and condition.
+
+At this snapshot, 41 catalogue records have no positive selling price. They remain enquiry-only: no zero/placeholder price or Product Offer is generated for them. The stock/condition confirmation does not establish a selling price or make an unpriced item eligible for a Merchant listing.
+
+This is an owner-confirmed catalogue data update, **not** confirmation that the connected Merchant Center account, feed, shipping services, return policy, or item-level listing diagnostics have passed. Those account-side checks and the freight configuration review below remain open.
 ## Shipping decision for the Merchant Center feed
 
 Souviks' freight calculation may depend on packed dimensions/weight, destination and carrier quote. The business has also instructed that final delivery fees may be shared after order confirmation once a suitable quotation is calculated.
