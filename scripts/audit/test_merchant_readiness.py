@@ -131,6 +131,20 @@ class MerchantReadinessTests(unittest.TestCase):
         self.assertFalse(result["single_offer_present"])
         self.assertFalse(result["offer_price_matches_catalogue"])
 
+    def test_mpn_whitespace_is_normalized_like_the_structured_data_validator(self) -> None:
+        self.product["part_number"] = "MP  58"
+        result = self.inspect(self.page({
+            "mpn": "MP 58",
+            "offers": {
+                "@type": "Offer",
+                "priceCurrency": "INR",
+                "price": 1250.50,
+                "availability": "https://schema.org/InStock",
+            },
+        }))
+        self.assertEqual(result["errors"], [])
+        self.assertTrue(result["mpn_present"])
+
     def test_multiple_offers_are_not_counted_as_a_single_product_offer(self) -> None:
         result = self.inspect(self.page({
             "offers": [
