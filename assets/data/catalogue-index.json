@@ -9689,7 +9689,7 @@
     "id": "SVKS000067",
     "slug": "16-x-15-x-143-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "M19560-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -9813,7 +9813,8 @@
     "availability": "in_stock",
     "condition": "new",
     "availability_verified_at": "2026-12-19",
-    "condition_verified_at": "2026-12-19"
+    "condition_verified_at": "2026-12-19",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000068",
@@ -9979,7 +9980,7 @@
     "id": "SVKS000069",
     "slug": "16-x-15-x-174-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "M19570-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -10133,7 +10134,8 @@
     "availability": "in_stock",
     "condition": "new",
     "availability_verified_at": "2026-12-19",
-    "condition_verified_at": "2026-12-19"
+    "condition_verified_at": "2026-12-19",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000070",
