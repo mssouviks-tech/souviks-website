@@ -30,6 +30,8 @@ from product_seo import (
     build_product_schema_description,
     is_weak_product_description,
     schema_availability_url,
+    schema_item_condition_url,
+    sync_product_offer_facts_markup,
     sync_product_page_identity_markup,
     sync_product_page_vehicle_summary_markup,
 )
@@ -302,6 +304,34 @@ def reconcile_catalogue_projections():
     SEARCH_PATH = ROOT / "assets/data/search.json"
     
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+
+    # Apply the user's dated, catalogue-wide stock and condition confirmation.
+    # The exact record-count guard prevents newly added SKUs from inheriting
+    # this approval without a fresh review and updated approval manifest.
+    offer_facts_approval_path = ROOT / "assets/data/product-offer-facts-approval-2026-12-19.json"
+    try:
+        offer_facts_approval = json.loads(offer_facts_approval_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Invalid product offer-facts approval: {exc}")
+    if (
+        not isinstance(offer_facts_approval, dict)
+        or offer_facts_approval.get("schema_version") != 1
+        or offer_facts_approval.get("approved_on") != "2026-12-19"
+        or offer_facts_approval.get("scope") != "all_catalogue_records"
+        or offer_facts_approval.get("catalogue_record_count") != len(catalogue)
+        or offer_facts_approval.get("availability") != "in_stock"
+        or offer_facts_approval.get("condition") != "new"
+    ):
+        raise SystemExit(
+            "Product offer-facts approval does not match the catalogue count or approved values"
+        )
+    for product in catalogue:
+        if not isinstance(product, dict):
+            raise SystemExit("Catalogue contains a non-object product while applying offer facts")
+        product["availability"] = offer_facts_approval["availability"]
+        product["condition"] = offer_facts_approval["condition"]
+        product["availability_verified_at"] = offer_facts_approval["approved_on"]
+        product["condition_verified_at"] = offer_facts_approval["approved_on"]
 
     def text(v):
         return str(v or "").strip()
@@ -1897,6 +1927,10 @@ def reconcile_catalogue_projections():
             "cross_references": list(p.get("cross_references") or []),
             "mrp": p.get("mrp"),
             "selling_price": p.get("selling_price"),
+            "availability": text(p.get("availability")),
+            "condition": text(p.get("condition")),
+            "availability_verified_at": text(p.get("availability_verified_at")),
+            "condition_verified_at": text(p.get("condition_verified_at")),
             "prior_price_30d": p.get("prior_price_30d"),
             "price_history_1m": p.get("price_history_1m"),
             "price_history_3m": p.get("price_history_3m"),
@@ -2074,7 +2108,9 @@ def reconcile_catalogue_projections():
         projection_fields = (
             "slug", "part_number", "manufacturer_part_number",
             "manufacturer_part_numbers", "alternate_part_numbers",
-            "oem_numbers", "cross_references", "mrp", "selling_price", "prior_price_30d",
+            "oem_numbers", "cross_references", "mrp", "selling_price",
+            "availability", "condition", "availability_verified_at", "condition_verified_at",
+            "prior_price_30d",
             "price_history_1m", "price_history_3m", "price_history_6m",
             "price_history_all_time", "price_history_since", "approx_weight_g",
             "hsn_code", "hsn_description", "hsn_confidence",
@@ -2889,21 +2925,9 @@ def reconcile_catalogue_projections():
             if price_history_html and not pricing_block_found:
                 raise SystemExit(f"Could not insert recorded price history panel in {path}")
 
-            # A priced product must not retain the template's stale "Price & availability on request" badge.
-            # Stock is still confirmed separately, so use an availability-only label once any price is shown.
-            if mrp_display is not None or selling_display is not None:
-                availability_label = {
-                    "en": "Availability subject to confirmation",
-                    "hi": "उपलब्धता की पुष्टि आवश्यक",
-                    "bn": "উপলভ্যতা নিশ্চিতকরণ সাপেক্ষে",
-                }.get(lang, "Availability subject to confirmation")
-                html = re.sub(
-                    r'(<span\b(?=[^>]*class=["\'][^"\']*\bpdp-stock\b[^"\']*["\'])[^>]*>).*?(</span>)',
-                    lambda match: match.group(1) + html_module.escape(availability_label, quote=False) + match.group(2),
-                    html,
-                    count=1,
-                    flags=re.I | re.S,
-                )
+            # Render the same confirmed offer facts used in Product JSON-LD.
+            # The helper updates the stock badge and inserts a localized Condition row.
+            html = sync_product_offer_facts_markup(html, product, language=lang)
 
             part_row_pattern = (
                 r'(<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>\s*'
@@ -4123,6 +4147,9 @@ def sync_product_seo_and_schema():
                     explicit_availability = schema_availability_url(product)
                     if explicit_availability:
                         offer["availability"] = explicit_availability
+                    explicit_condition = schema_item_condition_url(product)
+                    if explicit_condition:
+                        offer["itemCondition"] = explicit_condition
                     product_schema["offers"] = offer
     
                 schema_html = (
@@ -4305,6 +4332,11 @@ def sync_product_seo_and_schema():
                         # Never retain a stock claim that is not supported by
                         # the current product catalogue record.
                         offers.pop("availability", None)
+                    explicit_condition = schema_item_condition_url(product)
+                    if explicit_condition:
+                        offers["itemCondition"] = explicit_condition
+                    else:
+                        offers.pop("itemCondition", None)
                     try:
                         numeric_price = float(product.get("selling_price"))
                     except (TypeError, ValueError):
