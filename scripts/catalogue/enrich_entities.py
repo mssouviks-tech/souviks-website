@@ -498,6 +498,9 @@ ENTITY_GROUP_NAV_LIMIT = 8
 # systems first; other entities retain their catalogue-count ordering.
 ENTITY_GROUP_NAV_PRIORITIES = {
     ("brand", "tvs-girling"): ("brakes", "air-system", "clutch-parts"),
+    # Page-filtered queries 885425092829 and 554629100109 resolve to Tata
+    # Genuine Parts clutch products; 571005116302 resolves to an engine component.
+    ("brand", "tata-genuine-parts"): ("clutch-parts", "engine-components", "filters", "brakes"),
 }
 
 
@@ -629,6 +632,78 @@ def entity_brand_navigation(kind, item, products, language, entity_indexes):
     label = ENTITY_BRAND_NAV_LABELS[lang]
     return (
         f'<nav class="entity-quick-nav entity-quick-nav--brands" aria-label="{esc(label)}">'
+        f'<span class="entity-quick-nav__label">{esc(label)}</span>'
+        f'{"".join(links)}</nav>'
+    )
+
+
+ENTITY_APPLICATION_NAV_LABELS = {
+    "en": "Applications",
+    "hi": "वाहन अनुप्रयोग",
+    "bn": "গাড়ির প্রয়োগ",
+}
+ENTITY_APPLICATION_NAV_LIMIT = 3
+ENTITY_APPLICATION_NAV_PRIORITIES = {
+    ("brand", "tata-genuine-parts"): ("tata-ace", "tata-magic", "tata-lpt"),
+}
+
+
+def entity_application_navigation(kind, item, products, language, entity_indexes):
+    """Link a priority brand page to active, indexable vehicle pages in its records."""
+    item_id = clean(item.get("id"))
+    if kind != "brand" or item_id != "tata-genuine-parts":
+        return ""
+
+    vehicle_index = entity_indexes.get("vehicle", {})
+    by_label = vehicle_index.get("by_label", {})
+    groups = {}
+    for product in products:
+        raw_values = product.get("vehicles") or []
+        if isinstance(raw_values, str):
+            raw_values = [raw_values]
+        matched_ids = set()
+        for raw_value in raw_values:
+            target = by_label.get(clean(raw_value).casefold())
+            if not isinstance(target, dict):
+                continue
+            target_id = clean(target.get("id"))
+            slug = clean(target.get("slug"))
+            name = clean(target.get("name") or target.get("model"))
+            if not target_id or not slug or not name:
+                continue
+            groups.setdefault(
+                target_id,
+                {"slug": slug, "name": name, "count": 0},
+            )
+            matched_ids.add(target_id)
+        for target_id in matched_ids:
+            groups[target_id]["count"] += 1
+
+    priorities = ENTITY_APPLICATION_NAV_PRIORITIES.get((kind, item_id), ())
+    priority_order = {vehicle_id: index for index, vehicle_id in enumerate(priorities)}
+    ranked = sorted(
+        groups.items(),
+        key=lambda pair: (
+            0 if pair[0] in priority_order else 1,
+            priority_order.get(pair[0], 0),
+            -pair[1]["count"],
+            pair[1]["name"].casefold(),
+            pair[0],
+        ),
+    )[:ENTITY_APPLICATION_NAV_LIMIT]
+    if not ranked:
+        return ""
+
+    lang = language if language in ENTITY_APPLICATION_NAV_LABELS else "en"
+    label = ENTITY_APPLICATION_NAV_LABELS[lang]
+    links = [
+        f'<a class="entity-quick-nav__link" href="/{lang}/vehicles/{esc(details["slug"])}">'
+        f'{esc(details["name"])}'
+        f'<span class="entity-quick-nav__count" title="Tata Genuine Parts products mapped to this application">{details["count"]}</span></a>'
+        for _, details in ranked
+    ]
+    return (
+        f'<nav class="entity-quick-nav entity-quick-nav--applications" aria-label="{esc(label)}">'
         f'<span class="entity-quick-nav__label">{esc(label)}</span>'
         f'{"".join(links)}</nav>'
     )
@@ -1499,6 +1574,19 @@ def entity_meta_description(kind, item, products, language):
             "Check reference and fitment."
         )
 
+    if lang == "en" and kind == "brand" and clean(item.get("id")) == "tata-genuine-parts":
+        priced_count = count_priced_catalogue_products(products)
+        category_count = len({
+            clean(product.get("category_id") or product.get("category_name"))
+            for product in products
+            if clean(product.get("category_id") or product.get("category_name"))
+        })
+        return _bounded_meta_description(
+            f"Tata Genuine Parts at Souviks: {count} commercial-vehicle listings across "
+            f"{category_count} categories; prices shown on {priced_count}. "
+            "Check each product's application and fitment."
+        )
+
     if lang == "en" and kind == "category":
         if clean(item.get("id")) == "filters":
             return (
@@ -1702,6 +1790,7 @@ def insert_entity_page_content(page, kind, item, products, language, entity_inde
     quick_navs = [
         entity_group_navigation(kind, item, products, language),
         entity_brand_navigation(kind, item, products, language, entity_indexes),
+        entity_application_navigation(kind, item, products, language, entity_indexes),
     ]
     quick_navs = [markup for markup in quick_navs if markup]
     if quick_navs:
@@ -1780,6 +1869,46 @@ def tvs_girling_brand_hero_description(products):
     )
 
 
+def tata_genuine_parts_brand_hero_description(products):
+    """Describe Tata Genuine Parts using current product, category and price coverage."""
+    category_counts = Counter(
+        clean(product.get("category_name") or product.get("category"))
+        for product in products
+        if clean(product.get("category_name") or product.get("category"))
+    )
+    priority_categories = ("Engine Components", "Filters", "Clutch Parts", "Brakes")
+    priority_order = {
+        name.casefold(): index
+        for index, name in enumerate(priority_categories)
+    }
+    ranked_categories = sorted(
+        category_counts.items(),
+        key=lambda pair: (
+            0 if pair[0].casefold() in priority_order else 1,
+            priority_order.get(pair[0].casefold(), 0),
+            -pair[1],
+            pair[0].casefold(),
+        ),
+    )[:4]
+    category_summary = ", ".join(
+        f"{name} ({count})"
+        for name, count in ranked_categories
+    ) or "the recorded commercial-vehicle categories"
+    applications = [
+        value
+        for value in top(arr_products(products, "vehicles"), 6)
+        if value.casefold() != "universal"
+    ][:3]
+    application_summary = list_text(applications, 3) or "the applications recorded on each product"
+    priced_count = count_priced_catalogue_products(products)
+    return (
+        f"Souviks lists {len(products)} active Tata Genuine Parts products across "
+        f"{len(category_counts)} categories; prices are shown on {priced_count} listings. "
+        f"The largest groups are {category_summary}. Recorded vehicle applications include "
+        f"{application_summary}. Check each product's application and exact fitment before ordering."
+    )
+
+
 def enrich_entity_pages(kind, data, catalogue, entity_indexes):
     for item in data:
         if item.get("active") is False:
@@ -1824,6 +1953,12 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                 item["short_description"] = (
                     "TVS Girling at Souviks includes clutch master cylinders, brake-pad kits "
                     "and air repair kits. Check each product's recorded vehicle application."
+                )
+            elif item_id == "tata-genuine-parts":
+                item["description"] = tata_genuine_parts_brand_hero_description(products)
+                item["short_description"] = (
+                    f"Tata Genuine Parts at Souviks: {len(products)} active listings across "
+                    "verified commercial-vehicle categories. Check the product-level application."
                 )
             else:
                 item["description"] = (
