@@ -2602,7 +2602,7 @@ def reconcile_catalogue_projections():
             page = replace_row_value(page, ("Category", "श्रेणी", "विभाग", "বিভাগ", "ক্যাটাগরি"), category or "—")
             page = replace_row_value(page, ("Sub Category", "Subcategory", "उपश्रेणी", "उप-विभाग", "উপ-বিভাগ", "উপবিভাগ"), subcategory or "—")
             page = replace_row_value(page, ("Applications", "अनुप्रयोग", "एप्लिकेशन", "उपयोग", "অ্যাপ্লিকেশন", "প্রয়োগ", "ব্যবহার"), ", ".join(applications[:2]) if applications else "Confirm by part number")
-            page = replace_row_value(page, ("Compatible Vehicles", "संगत वाहन", "उपयुक्त वाहन", "সামঞ্জস্যপূর্ণ গাড়ি", "উপযুক্ত গাড়ি"), ", ".join(vehicles) if vehicles else "Confirm vehicle application")
+            page = replace_row_value(page, ("Compatible Vehicles", "संगत वाहन", "उपयुक्त वाहन", "সামঞ্জস্যপূর্ণ যানবাহন", "সামঞ্জস্যপূর্ণ গাড়ি", "উপযুক্ত গাড়ি"), ", ".join(vehicles) if vehicles else "Confirm vehicle application")
 
             # Replace the visible price values in MRP-then-selling-price order.
             price_re = re.compile(
@@ -3578,6 +3578,39 @@ def sync_static_product_images():
                     for vehicle in (product.get("vehicles") or [])
                     if str(vehicle).strip()
                 ]
+                # The compact metadata row must be kept in sync with the same
+                # canonical vehicle list as the full vehicle-card section. Older
+                # generated PDPs otherwise retain stale fitment text after a
+                # catalogue compatibility correction.
+                vehicle_row_labels = (
+                    "Compatible Vehicles",
+                    "संगत वाहन",
+                    "उपयुक्त वाहन",
+                    "সামঞ্জস্যপূর্ণ যানবাহন",
+                    "সামঞ্জস্যপূর্ণ গাড়ি",
+                    "উপযুক্ত গাড়ি",
+                )
+                vehicle_row_value = ", ".join(vehicle_names) if vehicle_names else {
+                    "en": "Confirm vehicle application",
+                    "hi": "वाहन अनुप्रयोग की पुष्टि करें",
+                    "bn": "গাড়ির প্রয়োগ নিশ্চিত করুন",
+                }.get(lang, "Confirm vehicle application")
+                vehicle_label_pattern = "|".join(re.escape(label) for label in vehicle_row_labels)
+                vehicle_row_pattern = (
+                    r'(<div\\b[^>]*class=["\\'][^"\\']*\\bpdp-row\\b[^"\\']*["\\'][^>]*>\\s*'
+                    r'<strong>\\s*(?:' + vehicle_label_pattern + r')\\s*</strong>\\s*<span>)(.*?)(</span>\\s*</div>)'
+                )
+                text = re.sub(
+                    vehicle_row_pattern,
+                    lambda match: (
+                        match.group(1)
+                        + html_module.escape(vehicle_row_value, quote=False)
+                        + match.group(3)
+                    ),
+                    text,
+                    count=1,
+                    flags=re.I | re.S,
+                )
                 vehicle_cards = (
                     '<div class="pdp-vehicle-grid">'
                     + ''.join(
