@@ -118,7 +118,13 @@ class MerchantReadinessTests(unittest.TestCase):
 
     def test_unpriced_request_item_does_not_receive_an_invented_offer(self) -> None:
         self.product["selling_price"] = None
-        page = self.page({})
+        page = self.page({}).replace(
+            '<div class="pdp-pricing"><div class="pdp-price-selling">'
+            '<span class="pdp-price-label">Selling Price</span>'
+            '<span class="pdp-price-value">₹1,250.50</span>'
+            "</div></div>",
+            "",
+        )
         result = self.inspect(page)
         self.assertEqual(result["errors"], [])
         self.assertFalse(result["catalogue_has_positive_price"])
