@@ -85,6 +85,19 @@ class MerchantReadinessTests(unittest.TestCase):
         self.assertTrue(result["shipping_details_present"])
         self.assertTrue(result["merchant_return_policy_present"])
 
+    def test_offer_condition_must_match_confirmed_catalogue_condition(self) -> None:
+        result = self.inspect(self.page({
+            "offers": {
+                "@type": "Offer",
+                "priceCurrency": "INR",
+                "price": 1250.50,
+                "availability": "https://schema.org/InStock",
+                "itemCondition": "https://schema.org/UsedCondition",
+            }
+        }))
+        self.assertTrue(any("itemCondition" in error for error in result["errors"]))
+        self.assertFalse(result["item_condition_present"])
+
     def test_unknown_stock_state_is_not_promoted_to_availability(self) -> None:
         product = dict(self.product)
         product.pop("availability")
