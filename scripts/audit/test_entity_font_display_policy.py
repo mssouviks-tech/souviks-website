@@ -22,7 +22,7 @@ class EntityFontDisplayPolicyTests(unittest.TestCase):
         source = (
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
             'family=Inter:wght@400;700&amp;family=Poppins:wght@600;700&amp;display=swap" '
-            'media="print" onload="this.media=\\'all\\'">'
+            "media=\"print\" onload=\"this.media='all'\">"
             '<link rel="stylesheet" href="/assets/css/site-base.css?v=1&amp;display=swap">'
             '<noscript><link href="https://fonts.googleapis.com/css2?family=Inter&amp;display=swap" '
             'rel="stylesheet"></noscript>'
