@@ -452,6 +452,122 @@ def schema_availability_url(product: dict[str, Any]) -> str | None:
                 return mapped
     return None
 
+ITEM_CONDITION_MAP = {
+    "new": "https://schema.org/NewCondition",
+    "new condition": "https://schema.org/NewCondition",
+    "newcondition": "https://schema.org/NewCondition",
+    "used": "https://schema.org/UsedCondition",
+    "used condition": "https://schema.org/UsedCondition",
+    "usedcondition": "https://schema.org/UsedCondition",
+    "refurbished": "https://schema.org/RefurbishedCondition",
+    "refurbished condition": "https://schema.org/RefurbishedCondition",
+    "refurbishedcondition": "https://schema.org/RefurbishedCondition",
+    "damaged": "https://schema.org/DamagedCondition",
+    "damaged condition": "https://schema.org/DamagedCondition",
+    "damagedcondition": "https://schema.org/DamagedCondition",
+}
+
+
+def schema_item_condition_url(product: dict[str, Any]) -> str | None:
+    """Map only an explicit, recognized product condition to Schema.org."""
+    for field in ("condition", "item_condition", "itemCondition"):
+        raw = clean_text(product.get(field))
+        if not raw:
+            continue
+        mapped = ITEM_CONDITION_MAP.get(raw.casefold())
+        if mapped:
+            return mapped
+        normalized = raw.rstrip("/")
+        prefix = "https://schema.org/"
+        if normalized.casefold().startswith(prefix.casefold()):
+            enum_value = normalized.rsplit("/", 1)[-1]
+            mapped = ITEM_CONDITION_MAP.get(enum_value.casefold())
+            if mapped:
+                return mapped
+    return None
+
+
+def sync_product_offer_facts_markup(
+    source_html: str,
+    product: dict[str, Any],
+    language: str = "en",
+) -> str:
+    """Render verified availability and condition consistently on the product page."""
+    lang = language if language in {"en", "hi", "bn"} else "en"
+    availability_url = schema_availability_url(product)
+    condition_url = schema_item_condition_url(product)
+
+    if availability_url == "https://schema.org/InStock":
+        stock_labels = {
+            "en": "In Stock",
+            "hi": "स्टॉक में उपलब्ध",
+            "bn": "স্টকে উপলব্ধ",
+        }
+        stock_pattern = re.compile(
+            r'(<span\b(?=[^>]*class=["\'][^"\']*\bpdp-stock\b[^"\']*["\'])[^>]*>)(.*?)(</span>)',
+            flags=re.I | re.S,
+        )
+        source_html, stock_count = stock_pattern.subn(
+            lambda match: match.group(1) + html.escape(stock_labels[lang], quote=False) + match.group(3),
+            source_html,
+            count=1,
+        )
+        if stock_count != 1:
+            raise ValueError("Could not render verified stock status in product page badge")
+
+    if condition_url:
+        condition_enum = condition_url.rsplit("/", 1)[-1]
+        condition_labels = {
+            "NewCondition": {
+                "en": ("Condition", "New"),
+                "hi": ("स्थिति", "नया"),
+                "bn": ("অবস্থা", "নতুন"),
+            },
+            "UsedCondition": {
+                "en": ("Condition", "Used"),
+                "hi": ("स्थिति", "पुराना"),
+                "bn": ("অবস্থা", "ব্যবহৃত"),
+            },
+            "RefurbishedCondition": {
+                "en": ("Condition", "Refurbished"),
+                "hi": ("स्थिति", "नवीनीकृत"),
+                "bn": ("অবস্থা", "পুনর্নবীকৃত"),
+            },
+            "DamagedCondition": {
+                "en": ("Condition", "Damaged"),
+                "hi": ("स्थिति", "क्षतिग्रस्त"),
+                "bn": ("অবস্থা", "ক্ষতিগ্রস্ত"),
+            },
+        }
+        label, value = condition_labels[condition_enum][lang]
+        row_pattern = re.compile(
+            r'<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>\s*'
+            r'<strong>\s*(?:Condition|Product Condition|स्थिति|अवस्था|অবস্থা|পণ্যের অবস্থা)\s*</strong>\s*'
+            r'<span>.*?</span>\s*</div>',
+            flags=re.I | re.S,
+        )
+        source_html = row_pattern.sub("", source_html)
+        condition_row = (
+            '<div class="pdp-row"><strong>'
+            + html.escape(label, quote=False)
+            + '</strong><span>'
+            + html.escape(value, quote=False)
+            + '</span></div>'
+        )
+        meta_pattern = re.compile(
+            r'(<div\b(?=[^>]*class=["\'][^"\']*\bpdp-meta\b[^"\']*["\'])[^>]*>.*?)'
+            r'(</div>\s*<section\b[^>]*id=["\']product-delivery-estimator["\'])',
+            flags=re.I | re.S,
+        )
+        source_html, meta_count = meta_pattern.subn(
+            lambda match: match.group(1) + condition_row + match.group(2),
+            source_html,
+            count=1,
+        )
+        if meta_count != 1:
+            raise ValueError("Could not insert verified condition into product metadata")
+    return source_html
+
 
 def sync_product_page_identity_markup(source_html: str, product: dict[str, Any]) -> str:
     """Keep the visible PDP heading and primary-image accessibility labels on the catalogue name.
