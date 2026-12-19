@@ -130,12 +130,20 @@ def main() -> None:
             fail(f"{language} 29068161 PDP still exposes Tata LPT as a confirmed compatible vehicle.")
         if "Vehicle applications include Tata LPT" in html.unescape(lpt_pdp):
             fail(f"{language} 29068161 PDP still contains the superseded Tata LPT description.")
+        if "Vehicle-system qualification" in html.unescape(lpt_pdp):
+            fail(f"{language} 29068161 PDP still exposes an internal fitment-qualification note.")
+        if language == "en" and expected_description not in html.unescape(lpt_pdp):
+            fail("the English 29068161 PDP must display its source-bounded TML LPO-series description.")
 
         value_29068117 = compatible_vehicle_value(related_pdp, vehicle_label, language)
         if "Tata 2515" not in value_29068117 or "Tata 3515" not in value_29068117:
             fail(f"{language} 29068117 PDP must show Tata 2515 and Tata 3515.")
         if "tata lpt" in value_29068117.casefold() or "Vehicle applications include Tata LPT" in html.unescape(related_pdp):
             fail(f"{language} 29068117 PDP still shows the broad Tata LPT fitment claim.")
+        if "Vehicle fitment evidence" in html.unescape(related_pdp):
+            fail(f"{language} 29068117 PDP still exposes an internal fitment-evidence note.")
+        if language == "en" and expected_related_description not in html.unescape(related_pdp):
+            fail("the English 29068117 PDP must display its corrected Tata 2515/3515 description.")
 
         if SKU in lpt_vehicle_page or RELATED_SKU in lpt_vehicle_page:
             fail(f"{language} Tata LPT page still includes one of the corrected SKUs.")
