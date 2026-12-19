@@ -228,3 +228,16 @@ The page selection includes recorded applications for Tata Ace and variants/mode
 - Do not advertise a complete downloadable price list, all-variant fitment or comprehensive body-parts/accessories range.
 
 A generated-page regression now checks the 74-SKU vehicle-ID selection, the two query-relevant reference records and applications, rendered title/meta/H1/canonical, hero text and catalogue-derived navigation anchors. No production deployment or CTR improvement is claimed.
+
+## 10. Tata Genuine Parts brand-page discovery refinement — 19 December 2026
+
+The exact-page GSC baseline remains **6 clicks / 449 impressions / 1.34% CTR / average position 17.02**. Broad brand terms are weak in the visible sample, while product-reference rows such as `885425092829` and `554629100109` have stronger average positions. This supports improving navigation to the recorded product categories and relevant vehicle pages, not repeating the exact product identifiers in the brand hero or changing their product records.
+
+The active catalogue join confirms 101 Tata Genuine Parts records across 11 categories, and all 101 have a positive selling price. The leading groups are Engine Components (27), Filters (19), Clutch Parts (11) and Brakes (9).
+
+PR #291 now stages the following through `scripts/catalogue/enrich_entities.py`:
+- an English hero summary and meta description based on the current active count, category distribution, positive-price coverage and recorded vehicle applications;
+- category navigation ordered Clutch Parts, Engine Components, Filters and Brakes, then remaining live groups;
+- a localized Applications navigation row to the existing indexable Tata Ace, Tata Magic and Tata LPT pages. Counts are based on recorded application labels and accepted vehicle-page aliases; they do not imply variant-wide interchangeability.
+
+Title, H1, URL, canonical and hreflang stay unchanged. Exact product references continue to resolve to PDPs; no new public part numbers, fitment claims, authorised-dealer statements or downloadable catalogue claims were added. Regression coverage is staged for category order, application links, alias-aware counts and generated hero/meta copy. This change is not yet a production deployment or a measured CTR improvement.
