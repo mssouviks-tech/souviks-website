@@ -15,6 +15,7 @@ from enrich_entities import (  # noqa: E402
     ENTITY_GROUP_NAV_LIMIT,
     entity_group_navigation,
     entity_brand_navigation,
+    entity_application_navigation,
     entity_product_galleries,
     insert_entity_page_content,
 )
@@ -71,6 +72,143 @@ class EntityGroupNavigationTests(unittest.TestCase):
         self.assertIn('href="#brand-wabco-brakes"', brand)
         self.assertIn('href="#vehicle-tata-signa-air-system"', vehicle)
         self.assertIn('href="#vehicle-tata-signa-brakes"', vehicle)
+
+    def test_tata_genuine_parts_navigation_promotes_query_supported_categories(self) -> None:
+        products = []
+        for group_id, group_name, count in (
+            ("engine-components", "Engine Components", 27),
+            ("filters", "Filters", 19),
+            ("clutch-parts", "Clutch Parts", 11),
+            ("brakes", "Brakes", 9),
+            ("rubber-parts", "Rubber Parts", 9),
+            ("suspension-steering", "Suspension & Steering", 8),
+            ("cooling-system", "Cooling System", 5),
+            ("lubricants", "Lubricants", 5),
+            ("electricals", "Electricals", 4),
+            ("bearings", "Bearings", 3),
+            ("fasteners-hardware", "Fasteners & Hardware", 1),
+        ):
+            products.extend(
+                {"category_id": group_id, "category_name": group_name}
+                for _ in range(count)
+            )
+
+        markup = entity_group_navigation(
+            "brand", {"id": "tata-genuine-parts"}, products, "en"
+        )
+        targets = re.findall(r'href="#([^"]+)"', markup)
+        self.assertEqual(
+            targets,
+            [
+                "brand-tata-genuine-parts-clutch-parts",
+                "brand-tata-genuine-parts-engine-components",
+                "brand-tata-genuine-parts-filters",
+                "brand-tata-genuine-parts-brakes",
+                "brand-tata-genuine-parts-rubber-parts",
+                "brand-tata-genuine-parts-suspension-steering",
+                "brand-tata-genuine-parts-cooling-system",
+                "brand-tata-genuine-parts-lubricants",
+            ],
+        )
+        self.assertIn('>Clutch Parts<span class="entity-quick-nav__count">11</span>', markup)
+        self.assertIn('>Engine Components<span class="entity-quick-nav__count">27</span>', markup)
+        self.assertNotIn("885425092829", markup)
+        self.assertNotIn("554629100109", markup)
+
+    def test_tata_genuine_parts_application_navigation_links_only_indexed_vehicle_pages(self) -> None:
+        vehicle_records = {
+            "tata-ace": {"id": "tata-ace", "slug": "tata-ace", "name": "Tata Ace"},
+            "tata-magic": {"id": "tata-magic", "slug": "tata-magic", "name": "Tata Magic"},
+            "tata-lpt": {"id": "tata-lpt", "slug": "tata-lpt", "name": "Tata LPT"},
+            # This model is deliberately below the 11-product indexing threshold.
+            "tata-super-ace": {"id": "tata-super-ace", "slug": "tata-super-ace", "name": "Tata Super Ace"},
+        }
+        by_label = {
+            "tata ace": vehicle_records["tata-ace"],
+            "tata ace gold": vehicle_records["tata-ace"],
+            "tata magic": vehicle_records["tata-magic"],
+            "tata lpt": vehicle_records["tata-lpt"],
+            # A thin/non-indexed entity is not present in the generated index.
+        }
+        products = [
+            {"vehicles": ["Tata Ace", "Tata Ace Gold"]},
+            {"vehicles": ["Tata Ace"]},
+            {"vehicles": ["Tata Magic"]},
+            {"vehicles": ["Tata LPT"]},
+            {"vehicles": ["Tata Super Ace"]},
+            {"vehicles": ["Universal"]},
+        ]
+        indexes = {"vehicle": {"by_id": vehicle_records, "by_label": by_label}}
+        markup = entity_application_navigation(
+            "brand", {"id": "tata-genuine-parts"}, products, "en", indexes
+        )
+        self.assertEqual(
+            re.findall(r'href="([^"]+)"', markup),
+            [
+                "/en/vehicles/tata-ace",
+                "/en/vehicles/tata-magic",
+                "/en/vehicles/tata-lpt",
+            ],
+        )
+        self.assertIn('>Tata Ace<span class="entity-quick-nav__count" title="Tata Genuine Parts products mapped to this application">2</span>', markup)
+        self.assertNotIn("Tata Super Ace", markup)
+        self.assertNotIn("Universal", markup)
+
+        hindi = entity_application_navigation(
+            "brand", {"id": "tata-genuine-parts"}, products, "hi", indexes
+        )
+        bengali = entity_application_navigation(
+            "brand", {"id": "tata-genuine-parts"}, products, "bn", indexes
+        )
+        self.assertIn('aria-label="वाहन अनुप्रयोग"', hindi)
+        self.assertIn('href="/hi/vehicles/tata-ace"', hindi)
+        self.assertIn('aria-label="গাড়ির প্রয়োগ"', bengali)
+        self.assertIn('href="/bn/vehicles/tata-ace"', bengali)
+
+        self.assertEqual(
+            entity_application_navigation("brand", {"id": "tvs-girling"}, products, "en", indexes),
+            "",
+        )
+
+    def test_tata_genuine_parts_application_navigation_is_inserted_before_galleries(self) -> None:
+        products = [
+            {
+                "category_id": "clutch-parts",
+                "category_name": "Clutch Parts",
+                "vehicles": ["Tata Ace"],
+            }
+        ]
+        indexes = {
+            "brand": {"by_id": {}, "by_label": {}},
+            "vehicle": {
+                "by_id": {"tata-ace": {"id": "tata-ace", "slug": "tata-ace", "name": "Tata Ace"}},
+                "by_label": {"tata ace": {"id": "tata-ace", "slug": "tata-ace", "name": "Tata Ace"}},
+            },
+            "category": {"by_id": {}, "by_label": {}},
+        }
+        page = """<main id="main-content">
+<div class="brand-detail"><div class="brand-info"><h1>Tata Genuine Parts</h1><p>Hero.</p></div></div>
+<!-- BRAND PRODUCTS -->
+<section class="catalogue-products"><div id="product-grid" data-static-rendered="true">
+<section class="entity-product-gallery" id="brand-tata-genuine-parts-clutch-parts"><h2>Clutch Parts</h2></section>
+</div></section>
+</main>"""
+        result = insert_entity_page_content(
+            page,
+            "brand",
+            {"id": "tata-genuine-parts", "name": "Tata Genuine Parts"},
+            products,
+            "en",
+            indexes,
+        )
+        application_nav_at = result.index('aria-label="Applications"')
+        gallery_at = result.index('id="brand-tata-genuine-parts-clutch-parts"')
+        context_at = result.index('class="entity-context section-spacing"')
+        self.assertLess(application_nav_at, gallery_at)
+        self.assertLess(gallery_at, context_at)
+        self.assertIn('href="/en/vehicles/tata-ace"', result)
+        self.assertIn('href="#brand-tata-genuine-parts-clutch-parts"', result)
+        self.assertEqual(result.count('class="container entity-quick-nav-wrap"'), 1)
 
     def test_tvs_girling_navigation_promotes_gsc_supported_groups(self) -> None:
         products = []
