@@ -26,16 +26,17 @@ def stabilize_entity_font_display(page: str, language: str) -> str:
     """Load critical English text fonts early; prevent late swaps on other locales.
 
     English entity pages use Inter for body copy and Poppins 700 for headings.
-    Preloading those exact Google Fonts WOFF2 resources lets the intended faces
-    arrive before first contentful paint under the mobile throttle, so the normal
-    swap policy does not replace fallback metrics after the page is visible.
+    Preloading the critical Latin WOFF2 resources improves the chance that those
+    faces are ready for first paint. Keep font-display: optional in every locale:
+    a font that misses the initial render window must not replace visible text
+    later and move the hero copy, breadcrumbs or quick-navigation links.
 
-    Hindi and Bengali pages keep font-display: optional because the same Latin
-    font files do not provide their primary scripts and must not create a late
-    mixed-script layout shift.
+    Hindi and Bengali pages do not preload Latin-only files because those files
+    do not provide their primary scripts. The optional policy still prevents
+    late mixed-script swaps when the shared stylesheet resolves.
     """
     is_english = language == "en"
-    display_policy = "swap" if is_english else "optional"
+    display_policy = "optional"
 
     def update_google_fonts_link(match: re.Match[str]) -> str:
         tag = match.group(0)
