@@ -42,7 +42,7 @@ def sample_page() -> str:
 
 
 class EntityFontDisplayPolicyTests(unittest.TestCase):
-    def test_english_pages_preload_critical_faces_and_keep_swap(self) -> None:
+    def test_english_pages_preload_critical_faces_and_prevent_late_swaps(self) -> None:
         updated = stabilize_entity_font_display(sample_page(), "en")
 
         font_links = [
@@ -51,8 +51,8 @@ class EntityFontDisplayPolicyTests(unittest.TestCase):
             if "fonts.googleapis.com/css2?" in match.group(0)
         ]
         self.assertEqual(len(font_links), 2)
-        self.assertTrue(all("display=swap" in tag for tag in font_links))
-        self.assertTrue(all("display=optional" not in tag for tag in font_links))
+        self.assertTrue(all("display=optional" in tag for tag in font_links))
+        self.assertTrue(all("display=swap" not in tag for tag in font_links))
         self.assertEqual(updated.count(f'href="{INTER_LATIN}"'), 1)
         self.assertEqual(updated.count(f'href="{POPPINS_LATIN_700}"'), 1)
         self.assertIn('as="font" type="font/woff2" crossorigin', updated)
@@ -114,8 +114,10 @@ class EntityFontDisplayPolicyTests(unittest.TestCase):
                     ]
                     relative = str(path.relative_to(ROOT))
                     if language == "en":
-                        if any("display=swap" not in tag for tag in font_tags):
-                            violations.append(f"{relative}: English Google Fonts link is not swap.")
+                        if any("display=optional" not in tag for tag in font_tags):
+                            violations.append(f"{relative}: English Google Fonts link is not optional.")
+                        if any("display=swap" in tag for tag in font_tags):
+                            violations.append(f"{relative}: late-swap policy remains on English entity page.")
                         for url in (INTER_LATIN, POPPINS_LATIN_700):
                             if not any(url in tag and "crossorigin" in tag for tag in preloads):
                                 violations.append(f"{relative}: missing preload for {url.rsplit('/', 1)[-1]}.")
