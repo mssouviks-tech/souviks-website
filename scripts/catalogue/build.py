@@ -591,7 +591,7 @@ def reconcile_catalogue_projections():
     # Fleetguard additions made after the 27 November accountant approval have
     # their own dated pending candidate manifest. They inherit the 18% default
     # rate but must not be promoted to invoice-ready without approval.
-    fleetguard_pending_path = ROOT / "assets/data/fleetguard-pending-gst-2026-12-20.json"
+    fleetguard_pending_path = ROOT / "assets/data/fleetguard-pending-gst-2026-12-21.json"
     try:
         fleetguard_pending_data = json.loads(fleetguard_pending_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -599,9 +599,9 @@ def reconcile_catalogue_projections():
     fleetguard_pending_records = fleetguard_pending_data.get("records") if isinstance(fleetguard_pending_data, dict) else None
     if (
         fleetguard_pending_data.get("schema_version") != 1
-        or fleetguard_pending_data.get("record_count") != 147
+        or fleetguard_pending_data.get("record_count") != 222
         or not isinstance(fleetguard_pending_records, list)
-        or len(fleetguard_pending_records) != 147
+        or len(fleetguard_pending_records) != 222
     ):
         raise SystemExit("Fleetguard pending GST manifest has an unsupported schema or count")
     existing_pending_ids = {
@@ -613,7 +613,7 @@ def reconcile_catalogue_projections():
         if isinstance(record, dict) and text(record.get("id"))
     ]
     if (
-        len(fleetguard_pending_ids) != 147
+        len(fleetguard_pending_ids) != 222
         or len(set(fleetguard_pending_ids)) != 147
         or existing_pending_ids.intersection(fleetguard_pending_ids)
     ):
