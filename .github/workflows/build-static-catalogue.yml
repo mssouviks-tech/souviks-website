@@ -8,6 +8,7 @@ on:
       - "assets/data/catalogue-index.json"
       - "assets/data/fleetguard-pr285-payload-2026-12-20/**"
       - ".github/fleetguard-payload-2026-12-20/**"
+      - ".github/fleetguard-payload-2026-12-21/**"
       - "assets/data/catalogue-browse.json"
       - "assets/data/leykart-catalogue-import-2026-11-27.json.gz"
       - "assets/data/hsn-dpiit-ministry-mappings.json"
