@@ -95,3 +95,19 @@ The current public listing shows 094342 16018, mssouvik@gmail.com and 06:00–21
 - GSC Links export: open; the Search Console report needs the authenticated UI export because Supermetrics has no Links dimensions and OpenSEO's project has no Google account connected.
 - Justdial/BharatiBiz/Sunaam/Facebook edits: open; owner-controlled profile/account access and confirmed NAP required.
 - No outreach, listing changes, memberships or payments have been initiated.
+
+## 8. Second GSC export — More sample links, 20 December 2026
+
+Owner-uploaded file: `souviks.co.in-More sample links-2026-12-20.csv`.
+
+The file contains one column, `Linking page`, and four data rows. They are:
+- `https://fix-price-history-and-monito.souviks-website.pages.dev/en/forgot-password`
+- `https://fix-price-history-and-monito.souviks-website.pages.dev/en/products/886720000004-water-pump-2518-e3-mod-high-flow`
+- `https://sunaam.io/directory/bahula/car_parts/souviks-ondal`
+- `https://www.facebook.com/souviksandal/`
+
+All four rows exactly match the source pages in the 15 December Latest links sample. This adds a second export dated 20 December but no new source URL, source hostname or referring domain relative to that prior sample. Do not add the two CSVs together as eight separate links.
+
+The file contains no target URL, anchor, link attribute, last-crawled date, link count or source status. The two Cloudflare Pages rows remain a likely controlled preview hostname; Sunaam remains a directory citation to verify; Facebook remains an owned social reference. None can be classified as a followed editorial backlink from this file.
+
+**BL-01 remains open.** This is a second sample export, not the complete GSC Links tables. Top linking sites, Top linked pages and Top linking text are still required from the authenticated Search Console UI.
