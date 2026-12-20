@@ -2,7 +2,7 @@
 
 ## Current result
 
-The baseline contained 2,068 active products: 1,900 with an explicit part identifier and 168 without one. Three source-backed recoveries have now been applied (UnoMinda Tail Lamp Signa, plus two TVS third-arm bolts from the uploaded SFL catalogue). The current catalogue build is expected to report **1,903 products with an MPN and 165 remaining without an MPN**.
+The current generated catalogue contains **2,068 active products: 1,918 with either a part number or a source-backed manufacturer part number, and 150 with neither**. The dated MPN evidence manifest has 21 validated records: the UnoMinda Tail Lamp Signa recovery, two TVS third-arm bolts, three bolt-and-nut wheel kits, and 15 standard TVS Girling hex bolts selected under the owner's 8.8 → 10.9 → 12.9 grade priority. The latest generated catalogue index confirms the 15 standard-hex MPN values are applied while their visible Part Number fields remain suppressed.
 
 ## First verified recovery
 
@@ -28,7 +28,7 @@ The recovery is stored in `assets/data/product-mpn-evidence-2026-12-19.json`. Th
 
 | Brand | Products missing MPN |
 |---|---:|
-| TVS Girling | 81 |
+| TVS Girling | 66 |
 | Harish | 30 |
 | Rider | 29 |
 | HP | 7 |
@@ -43,13 +43,13 @@ The recovery is stored in `assets/data/product-mpn-evidence-2026-12-19.json`. Th
 | Everest | 1 |
 | AutoPly | 1 |
 | Gulf | 1 |
-| **Total** | **165** |
+| **Total** | **150** |
 
 ### By category
 
 | Category | Products missing MPN |
 |---|---:|
-| Fasteners & Hardware | 82 |
+| Fasteners & Hardware | 67 |
 | Air System | 49 |
 | Suspension & Steering | 11 |
 | Electricals | 8 |
@@ -58,7 +58,7 @@ The recovery is stored in `assets/data/product-mpn-evidence-2026-12-19.json`. Th
 | Rubber Parts | 2 |
 | Cooling System | 1 |
 | Brakes | 1 |
-| **Total** | **167** |
+| **Total** | **150** |
 
 ## Supplier-invoice and HSN provenance
 
@@ -76,7 +76,7 @@ These are provenance indicators, not manufacturer part numbers. The original 168
 
 For each remaining SKU, require a manufacturer catalogue/product master, a supplier document that explicitly names the manufacturer-assigned number, or a legible product/carton label. Record the evidence URL/document, date, exact variant and reviewer before changing catalogue data. Keep internal SKUs, HSNs, GTINs, OEM references and cross-references separate. Generic nuts, bolts, washers and fittings without an assigned code remain blank.
 
-The generated Merchant-readiness report carries the SKU-level queue. The 165 remaining records are data-quality follow-ups, not price/schema parity errors. PR #291 remains Draft; no production release or Merchant Center feed activation is included.
+The generated Merchant-readiness report carries the SKU-level queue. The 150 remaining records are data-quality follow-ups, not price/schema parity errors. PR #291 remains Draft; no production release or Merchant Center feed activation is included.
 
 
 ## Additional candidate review — BGL Sonalika pressure plate (held, not populated)
@@ -306,3 +306,41 @@ The selected items are standard hexagonal bolts, not the separate application-sp
 The six recovered MPNs are written through the dated manifest and remain suppressed from the visible Part Number row, title and meta description. Product JSON-LD may carry the manufacturer identifiers. The original visible `part_number` remains blank for these six generic bolt-only products.
 
 **Recomputed gap:** the six recoveries reduce the no-identifier queue from 165 to **159 / 2,068 active products**. TVS Girling falls from 81 to **75**; Fasteners & Hardware falls from 82 to **76**. The unresolved M10 × 1.5 × 30 product remains in the queue.
+
+## Nine further standard-hex MPN recoveries — 20 December 2026
+
+The wider TVS Girling blank-MPN fastener queue was checked against the SFL Standard Fasteners catalogue and the 25 June 2025 supplier stock list. The owner-confirmed geometry remains hexagonal A/F, with old A/F selected where the SFL table distinguishes old/revised dimensions. The user's grade priority is **8.8 → 10.9 → 12.9**; all nine items below have exact 8.8 code matches, so no higher-grade fallback was necessary.
+
+| Souviks SKU | Product | Manufacturer MPN | Grade | A/F |
+|---|---|---|---:|---:|
+| SVKS000009 | M10 × 1.5 × 45 bolt | **212103045-0201** | 8.8 | Old, 17 mm |
+| SVKS000010 | M10 × 1.5 × 50 bolt | **212103050-0200** | 8.8 | Old, 17 mm |
+| SVKS000011 | M10 × 1.5 × 60 bolt | **212103060-0201** | 8.8 | Old, 17 mm |
+| SVKS000027 | M12 × 1.5 × 45 bolt | **212123045-0201** | 8.8 | Old, 19 mm |
+| SVKS000029 | M12 × 1.5 × 50 bolt | **212123050-0200** | 8.8 | Old, 19 mm |
+| SVKS000032 | M12 × 1.5 × 60 bolt | **212123060-0201** | 8.8 | Old, 19 mm |
+| SVKS000066 | M16 × 1.5 × 125 bolt | **212163125-0200** | 8.8 | 24 mm |
+| SVKS000071 | M16 × 1.5 × 60 bolt | **212163060-0201** | 8.8 | 24 mm |
+| SVKS000072 | M16 × 1.5 × 75 bolt | **212163075-0200** | 8.8 | 24 mm |
+
+### Evidence and treatment
+
+- The SFL Standard Fasteners catalogue, Hexagonal Head Bolt - 21, covers M10 × 1.5 from 35 mm, M12 × 1.5 from 40 mm and M16 × 1.5 from 50 mm; it lists 8.8, 10.9 and 12.9 grades. It gives old/revised A/F as 17/16 mm for M10 and 19/18 mm for M12; M16 uses 24 mm.
+- The 25 June 2025 supplier stock list prints the full MPNs and exact dimensions for the M10 × 1.5 × 45/50/60, M12 × 1.5 × 45/60 and M16 × 1.5 × 60/75/125 bolts. The SFL standard catalogue's 212-series code structure distinguishes the old-A/F selection from the revised-A/F code marker.
+- SVKS000029 is specifically listed on printed page 26 of the SFL Parts Catalogue as a rear hanger bolt, M12 × 1.5 × 50, part number 212123050-0200. This is recorded as component-code provenance only; no Tata 407 or other vehicle fitment has been added to the generic Souviks product.
+- For all nine, only `manufacturer_part_number` is populated. Existing `part_number` and `partNumber` remain blank, and the build suppresses the MPN from the visible PDP Part Number row, title and meta description. Product JSON-LD `Product.mpn` carries the manufacturer code.
+
+Sources:
+- SFL Standard Fasteners Catalogue, printed page 1 (PDF page 10): https://www.dsons.net/wp-content/uploads/2023/07/Fasteners-Catalogue.pdf#page=13
+- Supplier stock list, 25 June 2025: https://www.scribd.com/document/912641418/Stock-for-Customer-25-06-2025-2-edited
+- SFL Parts Catalogue, printed page 26: https://pssao.com/catlog/sfl/PARTS%20CATALOGUE.pdf#page=26
+
+### Remaining exact-size gaps not promoted
+
+- SVKS000007 — M10 × 1.5 × 30: below the standard hex-bolt range; the 30 mm catalogue entries are a bolt-and-nut assembly or application-specific shaft bolt, not a proven standalone generic bolt.
+- SVKS000026 — M12 × 1.5 × 35: below the standard hex-bolt range for M12 × 1.5.
+- SVKS000028 — M12 × 1.5 × 45 crown bolt: crown-bolt application/head identity is distinct from the standard hex-bolt series.
+- SVKS000068 — M16 × 1.5 × 150: no full SFL MPN for this exact size was found in the supplier stock list; do not extrapolate the numeric code sequence.
+- SVKS000015 and SVKS000078 remain unresolved because the catalogue records omit the thread diameter/pitch needed for an exact match.
+
+**Updated generated-catalogue baseline:** **1,918 / 2,068** active products now have a part number or source-backed MPN; **150 remain without either**. TVS Girling's blank-MPN queue is **66**, and Fasteners & Hardware is **67**. The manifest contains 21 evidence records, including 15 standard hex-bolt matches added under the owner's grade-priority rule.
