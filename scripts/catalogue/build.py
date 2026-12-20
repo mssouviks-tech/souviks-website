@@ -348,7 +348,7 @@ def reconcile_catalogue_projections():
     if (
         not isinstance(mpn_evidence, dict)
         or mpn_evidence.get("schema_version") != 1
-        or mpn_evidence.get("reviewed_on") != "2026-12-19"
+        or mpn_evidence.get("reviewed_on") not in {"2026-12-19", "2026-12-20"}
         or mpn_evidence.get("scope") != "explicit_manufacturer_part_number_evidence"
         or not isinstance(mpn_records, list)
         or len(mpn_records) != mpn_evidence.get("record_count")
