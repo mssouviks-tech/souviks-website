@@ -502,3 +502,20 @@ The following Edge Functions are now deployed and their source snapshots match t
 A no-order preflight against production returned `live_checkout_not_approved` after configuration and checkout-policy checks passed. This confirms the production mode/credentials and checkout policy are readable, while the live-payment approval flag remains closed. The preflight intentionally used an empty cart and created no order. It is not a sandbox transaction; no live payment was activated or attempted.
 
 **Remaining:** a sandbox-configured end-to-end order/payment test, staff-authenticated freight quote creation, freight payment reconciliation, and final GST invoice issuance. Do not enable production payments until the required operational, webhook and tax approvals are complete.
+
+
+## 17. Backlink and external citation recheck — 20 December 2026
+
+The 13 December DataForSEO observation in Section 11 remains a **historical partial index sample**, not a current live authority baseline. It found one referring domain (`agenttru.st`) and five nofollow link rows pointing to root/variant agent-card URLs; the sampled source pages and target cards returned 404 on 13 December. No disavow action is justified by those records.
+
+A current 20 December Ahrefs free Domain Rating lookup returned DR 0 for both `souviks.co.in` and `www.souviks.co.in`. The connected Site Explorer referring-domain and project endpoints returned `Insufficient plan`; the DR value is not a referring-domain count and does not establish that the site has no links.
+
+The 15 December Search Console `Latest links` sample is populated with four rows across three hostnames. Two rows are on the same Souviks-labelled Cloudflare Pages preview host; the other source pages are on Sunaam and Facebook. Destination URL, anchor and link attribute are absent. The 16 November exports remain header-only.
+
+The current AgentTru.st directory page now advertises an A2A agent card on `wwe.souviks.co.in`, but the current host/card could not be retrieved in this review and the directory states that it verified hostname control, not operator identity. Treat it as an unresolved technical discovery reference, not a verified editorial backlink.
+
+Public citation QA also found:
+- BharatiBiz displays phone, email and hours that differ from the current Souviks Contact page and does not list a website URL.
+- Justdial's Asansol Wheel Spare Parts result associates Souviks with a Rear Hatchback Hinge Kit for hatchback vehicles. Verify the owned business listing and correct any unrelated product/category associations before relying on it as a citation.
+
+**Decision:** The full refdomain baseline remains open. Obtain GSC Top linking sites and Top linked pages, verify Cloudflare preview controls, and acquire an entitled current third-party refdomain export before reporting a domain count or link-growth trend. Full evidence, public-source links and corrective actions are consolidated in [Backlink and external citation baseline — 20 December 2026](backlink-baseline-2026-12-20.md).
