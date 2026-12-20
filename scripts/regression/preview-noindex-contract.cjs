@@ -34,7 +34,7 @@ async function main() {
     "https://fix-price-history-and-monito.souviks-website.pages.dev/robots.txt",
   );
   const previewRobotsBody = await previewRobots.text();
-  assert.match(previewRobotsBody, /^User-agent: \\*\\nAllow: \\/\\n$/);
+  assert.match(previewRobotsBody, /^User-agent: \*\nAllow: \/\n$/);
   assert.doesNotMatch(
     previewRobotsBody,
     /^Sitemap:/m,
@@ -56,10 +56,10 @@ async function main() {
     "https://www.souviks.co.in/robots.txt",
   );
   const productionRobotsBody = await productionRobots.text();
-  assert.match(productionRobotsBody, /^User-agent: \\*\\n\\nAllow: \\/\\n/m);
+  assert.match(productionRobotsBody, /^User-agent: \*\n\nAllow: \/\n/m);
   assert.match(
     productionRobotsBody,
-    /^Sitemap: https:\\/\\/www\\.souviks\\.co\\.in\\/sitemap\\.xml$/m,
+    /^Sitemap: https:\/\/www\.souviks\.co\.in\/sitemap\.xml$/m,
     "Production robots.txt must retain its canonical sitemap",
   );
   assert.equal(productionRobots.headers.get("X-Robots-Tag"), null);
