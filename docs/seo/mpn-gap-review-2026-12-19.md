@@ -205,3 +205,48 @@ The catalogue build marks these as composite manufacturer MPNs so Product JSON-L
 - **SVKS000815 — B14305020-0200:** SFL lists this as an M14 × 1.5 × 50 old-A/F bolt-and-nut assembly. The reviewed source identifies the complete assembly code, not both constituent component part numbers.
 
 Their current assembly references remain intact. No guessed bolt/nut split has been written. These three composite MPN additions do not change the audit count of products with any explicit part identifier: these records already had assembly references, and the separate 165-product no-identifier gap remains unchanged.
+
+## SFL catalogue residual fastener sweep — 20 December 2026
+
+The full 50-page uploaded SFL catalogue was rechecked against the active catalogue records, including the HCV, Tata LCV, passenger-car and tractor sections. The review covered printed pages 5–21, 25–30, 33–38 and 41–47. The source file checksum remains `f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d`.
+
+### Reconciled live catalogue baseline on the PR branch
+
+The generated catalogue index at the current review head contains 2,068 active products. A product is counted as missing a part identifier only when both `part_number` and `manufacturer_part_number` are blank. On that definition, **165 active products remain unresolved**:
+
+| Brand | Products |
+|---|---:|
+| TVS Girling | 81 |
+| Harish | 30 |
+| Rider | 29 |
+| HP | 7 |
+| Bapi | 4 |
+| Nirmal | 3 |
+| Phoenix | 2 |
+| CI | 2 |
+| Comet, GS, BGL, JMP, Everest, AutoPly, Gulf | 1 each |
+| **Total** | **165** |
+
+The category split is Fasteners & Hardware 82, Air System 49, Suspension & Steering 11, Electricals 8, Lubricants 8, Clutch Parts 3, Rubber Parts 2, and one each in Cooling System and Brakes.
+
+All six entries in `assets/data/product-mpn-evidence-2026-12-19.json` were checked against both `assets/data/products.json` and the generated `assets/data/catalogue-index.json`. The applied single-component records (SVKS000067, SVKS000069 and SVKS000558) and the three composite wheel-kit records (SVKS000811–SVKS000813) agree across the manifest, source records and generated index. The three composite records retain their existing assembly references in `part_number`; their MPN is stored in bolt-plus-nut order.
+
+### Additional SFL overlaps reviewed but not assigned
+
+The SFL pages contain similar nominal dimensions, but these Souviks records still lack enough detail to establish the exact catalogue item. They remain blank:
+
+| Souviks SKU | Current product specification | SFL candidate | Why it is not a safe match |
+|---|---|---|---|
+| SVKS000007–000008 | M10 × 1.5 × 30 / 35 generic bolts | Tata joint-bolt assemblies on pp. 19–20 | SFL distinguishes new/old A/F and standard/Sunloc nut variants. The generic Souviks records do not identify those variants or confirm an assembly. |
+| SVKS000043 | M14 × 1.5 generic nut | Ashok Leyland hanger nuts on p. 10 | SFL distinguishes standard and Sunloc locking types; the Souviks record does not state either. |
+| SVKS000044–000046 | M14 × 1.5 × 50 / 60 / 75 generic bolts | Hanger bolts on p. 7 | SFL identifies a hanger application and multiple part-number series. The Souviks records do not identify the hanger use or exact series. |
+| SVKS000058 | M16 × 1.5 generic nut | Tata third-arm castle nut on p. 20 | SFL distinguishes castle profile and Grade 8 / Grade 10 numbers. Neither profile nor grade is specified in the Souviks record. |
+| SVKS000059 | M16 × 1.5 × 100 generic bolt | Eicher rim bolt on p. 43 | The Souviks record does not identify a rim-bolt application or Eicher variant. |
+| SVKS000070 | M16 × 1.5 × 50 generic bolt | Spicer crown bolt on p. 6 | The Souviks record does not identify the crown-bolt head/application or Spicer variant. |
+
+The later Tata LCV, Tata Ace, passenger-car and tractor pages were also checked against the remaining blank TVS Girling fasteners. No additional row aligned on exact thread diameter, pitch, length, component type and the SFL application/variant description. Same-size washers, unions and generic fasteners are not assigned a manufacturer number from an unrelated item.
+
+### Decision
+
+**No additional MPN was assigned in this sweep.** This is an evidence-based non-match result, not a claim that the remaining products have no manufacturer numbers. Continue the 165-item queue only when a supplier/manufacturer product master, readable package label or invoice explicitly ties the manufacturer-assigned code to the exact Souviks item and variant. Keep generic nuts, bolts, washers and air fittings blank when that identification is absent.
+
