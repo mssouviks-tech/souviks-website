@@ -105,7 +105,7 @@ jobs:
     runs-on: ubuntu-latest
     concurrency:
       group: souviks-main-publisher
-      cancel-in-progress: false
+      cancel-in-progress: true
 
     steps:
       - name: Check out main
