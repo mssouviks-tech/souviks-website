@@ -1057,7 +1057,7 @@
     "id": "SVKS000008",
     "slug": "10-x-15-x-35-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212103035-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -1184,7 +1184,8 @@
     "availability": "in_stock",
     "condition": "new",
     "availability_verified_at": "2026-12-19",
-    "condition_verified_at": "2026-12-19"
+    "condition_verified_at": "2026-12-19",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000009",
@@ -6407,7 +6408,7 @@
     "id": "SVKS000044",
     "slug": "14-x-15-x-50-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212143050-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -6533,13 +6534,14 @@
     "availability": "in_stock",
     "condition": "new",
     "availability_verified_at": "2026-12-19",
-    "condition_verified_at": "2026-12-19"
+    "condition_verified_at": "2026-12-19",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000045",
     "slug": "14-x-15-x-60-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212143060-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -6665,13 +6667,14 @@
     "availability": "in_stock",
     "condition": "new",
     "availability_verified_at": "2026-12-19",
-    "condition_verified_at": "2026-12-19"
+    "condition_verified_at": "2026-12-19",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000046",
     "slug": "14-x-15-x-75-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212143075-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -6827,7 +6830,8 @@
     "availability": "in_stock",
     "condition": "new",
     "availability_verified_at": "2026-12-19",
-    "condition_verified_at": "2026-12-19"
+    "condition_verified_at": "2026-12-19",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000047",
@@ -8598,7 +8602,7 @@
     "id": "SVKS000059",
     "slug": "16-x-15-x-100-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212163100-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -8752,7 +8756,8 @@
     "availability": "in_stock",
     "condition": "new",
     "availability_verified_at": "2026-12-19",
-    "condition_verified_at": "2026-12-19"
+    "condition_verified_at": "2026-12-19",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000060",
@@ -10141,7 +10146,7 @@
     "id": "SVKS000070",
     "slug": "16-x-15-x-50-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212163050-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -10269,7 +10274,8 @@
     "availability": "in_stock",
     "condition": "new",
     "availability_verified_at": "2026-12-19",
-    "condition_verified_at": "2026-12-19"
+    "condition_verified_at": "2026-12-19",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000071",

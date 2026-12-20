@@ -611,8 +611,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212103035-0201",
+    "manufacturer_part_numbers": [
+      "212103035-0201"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -3074,8 +3076,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212143050-0201",
+    "manufacturer_part_numbers": [
+      "212143050-0201"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -3144,8 +3148,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212143060-0201",
+    "manufacturer_part_numbers": [
+      "212143060-0201"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -3214,8 +3220,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212143075-0200",
+    "manufacturer_part_numbers": [
+      "212143075-0200"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -4139,8 +4147,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212163100-0200",
+    "manufacturer_part_numbers": [
+      "212163100-0200"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -4483,8 +4493,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212163050-0201",
+    "manufacturer_part_numbers": [
+      "212163050-0201"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
