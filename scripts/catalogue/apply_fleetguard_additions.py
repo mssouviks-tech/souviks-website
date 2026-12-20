@@ -65,6 +65,15 @@ def validate_record(record, seen_ids):
         raise SystemExit(f"{product_id}: GST component rates are inconsistent with 18%.")
     if record.get("discount_percent") != EXPECTED_DISCOUNT:
         raise SystemExit(f"{product_id}: website discount is not 5%.")
+    # The source register used a shared flat image directory for most SKUs.
+    # The current main branch now stores all 232 galleries in canonical per-SKU
+    # folders, so normalize every incoming record to the exact local paths.
+    record["image_folder"] = product_id
+    record["image"] = "1.webp"
+    record["primary_image"] = "1.webp"
+    record["image_url"] = f"/assets/images/products/{product_id}/1.webp"
+    record["gallery"] = ["1.webp", "2.webp", "3.webp", "4.webp"]
+    record["gallery_dimensions"] = {}
     if record.get("base_mrp_2024") is None:
         if record.get("mrp") is not None or record.get("selling_price") is not None:
             raise SystemExit(f"{product_id}: an unpriced item must remain on Request a Part.")
