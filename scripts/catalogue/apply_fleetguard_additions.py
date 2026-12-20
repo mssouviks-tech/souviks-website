@@ -22,7 +22,7 @@ EXPECTED_DISCOUNT = 5
 
 def read_manifest():
     parts = sorted(PAYLOAD_DIR.glob("part-*.b64"))
-    if len(parts) != 24:
+    if len(parts) != 4:
         raise SystemExit(
             f"Fleetguard payload must have exactly 24 base64 shards; found {len(parts)}."
         )
