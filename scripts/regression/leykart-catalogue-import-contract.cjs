@@ -63,15 +63,15 @@ if (imageBackedIds.length !== EXPECTED_IMAGE_BACKED_COUNT || noImageIds.length !
 }
 const pendingGstRecords = gstManifest.pending_records || [];
 const fleetguardPendingRecords = fleetguardPending.records || [];
-if (catalogue.length !== 2230 || byId.size !== catalogue.length) {
+if (catalogue.length !== 2305 || byId.size !== catalogue.length) {
   throw new Error("Expected 2,230 unique canonical catalogue records including 90 ASK and 147 Fleetguard additions");
 }
-if (products.length !== 2215 || projected.size !== products.length) {
+if (products.length !== 2290 || projected.size !== products.length) {
   throw new Error("Expected 2,215 unique active product projections after adding Fleetguard");
 }
 if (gstManifest.record_count !== 1993 || gstManifest.records.length !== 1993 ||
     pendingGstRecords.length !== 90 || fleetguardPending.schema_version !== 1 ||
-    fleetguardPending.record_count !== 147 || fleetguardPendingRecords.length !== 147 ||
+    fleetguardPending.record_count !== 222 || fleetguardPendingRecords.length !== 222 ||
     gstManifest.records.length + pendingGstRecords.length + fleetguardPendingRecords.length !== catalogue.length ||
     askApproval.schema_version !== 1 || askApproval.approval_status !== "approved" ||
     askApproval.approved_on !== "2026-12-04" || askApproval.product_ids.length !== 90) {
