@@ -71,3 +71,27 @@ Direct property entry point:
 `https://search.google.com/search-console/links?resource_id=sc-domain%3Asouviks.co.in`
 
 Fresh page-level and query-level Search Analytics evidence, plus the resource recommendation based on Tata Signa demand, is recorded in [Supermetrics GSC capability check — 20 December 2026](supermetrics-gsc-capability-check-2026-12-20.md). These search-performance data are not backlink data and do not close the complete referring-domain baseline.
+
+## 7. Current owner-alias and listing correction findings — 20 December 2026
+
+### Legacy alias routing
+
+Repository review on the active PR branch shows that functions/_middleware.js already declares souviks.co.in, w.souviks.co.in, ww.souviks.co.in, ww2.souviks.co.in, wwe.souviks.co.in, wwww.souviks.co.in and qqq.souviks.co.in as legacy hosts, redirecting them to https://www.souviks.co.in with HTTP 301. The four historical GSC redirect-error rows on wwe.souviks.co.in were also recorded in the 23 November coverage reconciliation. Code-level routing is therefore intentional; live Cloudflare DNS/custom-domain bindings and TLS validity remain unverified.
+
+The current AgentTru.st wwe listing describes Souviks' machine-readable catalogue and says hostname control was checked, but explicitly does not identify the operator. Its displayed certificate validity date is 12 December 2026 even though the same listing displays a recent check around 16 hours before the 20 December retrieval. Treat its freshness/TLS details as inconsistent or stale, not as a current verified certificate. No hostname or card edit was made.
+
+### Current wrong Justdial product association
+
+The public Asansol Wheel Spare Parts listing currently associates Souviks with “Rear Hatchback Hinge Kit”, “Suitable For: Hatchback Vehicles” and “Hinge Kit Model X”. This is inconsistent with Souviks' commercial-vehicle parts positioning. Another category result also surfaces a “Universal Hood Hinge Assembly” association. This is the most concrete current directory-data correction lead. No Justdial account is connected, so the listing could not be edited here.
+
+### BharatiBiz mismatch
+
+The current public listing shows 094342 16018, mssouvik@gmail.com and 06:00–21:00 daily, and states that no website is listed. These values differ from Souviks' current official contact page. Confirm canonical contact details with the owner before any listing edit; no profile access is connected.
+
+### Action status
+
+- Code-level alias redirects: verified in the active repository branch.
+- Cloudflare DNS/custom-domain and TLS check: open; requires Cloudflare control-plane access.
+- GSC Links export: open; the Search Console report needs the authenticated UI export because Supermetrics has no Links dimensions and OpenSEO's project has no Google account connected.
+- Justdial/BharatiBiz/Sunaam/Facebook edits: open; owner-controlled profile/account access and confirmed NAP required.
+- No outreach, listing changes, memberships or payments have been initiated.
