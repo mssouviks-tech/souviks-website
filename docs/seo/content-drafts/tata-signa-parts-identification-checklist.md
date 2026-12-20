@@ -1,8 +1,8 @@
 # Tata Signa Parts Identification & RFQ Checklist — Editorial Draft
 
-**Status:** Internal draft only. Not published, indexed, downloadable or assigned a new URL.  
-**GSC evidence:** Supermetrics Google Search Console, property `sc-domain:souviks.co.in`, 21 September–19 December 2026.  
-**Primary page:** Existing `/en/vehicles/tata-signa` page.  
+**Status:** Internal draft only. Not published, indexed, downloadable or assigned a new URL.\
+**GSC evidence:** Supermetrics Google Search Console, property `sc-domain:souviks.co.in`, 21 September–19 December 2026.\
+**Primary page:** Existing `/en/vehicles/tata-signa` page.\
 **Primary audience:** Workshops, fleet-maintenance teams, parts retailers and commercial-vehicle buyers.
 
 ## 1. Why this resource is being prepared
@@ -21,7 +21,7 @@ The opportunity is to help a buyer identify the correct part and request an accu
 
 Keep the resource attached to the existing vehicle page unless a separate route is approved through the keyword-to-URL process.
 
-**Proposed anchor:** `/en/vehicles/tata-signa#parts-identification`  
+**Proposed anchor:** `/en/vehicles/tata-signa#parts-identification`\
 **Proposed section heading:** Tata Signa Parts Identification — What to Confirm Before Ordering
 
 The existing Tata Signa page remains the source of truth for the current product list, prices, categories and product applications. The checklist should link to relevant live product/category cards rather than replicate the catalogue.
