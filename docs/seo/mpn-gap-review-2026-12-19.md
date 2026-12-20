@@ -2,7 +2,7 @@
 
 ## Current result
 
-The current generated catalogue contains **2,068 active products: 1,918 with either a part number or a source-backed manufacturer part number, and 150 with neither**. The dated MPN evidence manifest has 21 validated records: the UnoMinda Tail Lamp Signa recovery, two TVS third-arm bolts, three bolt-and-nut wheel kits, and 15 standard TVS Girling hex bolts selected under the owner's 8.8 → 10.9 → 12.9 grade priority. The latest generated catalogue index confirms the 15 standard-hex MPN values are applied while their visible Part Number fields remain suppressed.
+The last completed generated catalogue build contains **2,068 active products with 159 still missing both part_number and manufacturer_part_number**; that build includes the first six of the 15 standard-hex recoveries. The current evidence manifest now has **21 records**: one UnoMinda recovery, two TVS third-arm bolts, three bolt-and-nut wheel kits and 15 standard TVS Girling hex-bolt matches selected under the owner's **8.8 → 10.9 → 12.9** grade priority. Nine of those standard-hex records were added after the last successful generated build. The current PR head's catalogue generation and readiness tests are running; the expected post-build result is **1,918 / 2,068 identified and 150 remaining gaps**, subject to CI confirmation. All 15 MPNs remain suppressed from visible Part Number rows, titles and meta descriptions.
 
 ## First verified recovery
 
@@ -22,7 +22,10 @@ Only the separate `manufacturer_part_number` field is populated. The brand part-
 
 The recovery is stored in `assets/data/product-mpn-evidence-2026-12-19.json`. The catalogue build validates the source host, brand, SKU, product identity, RH/24V variant and no-conflict rule before applying it.
 
-## Remaining gap distribution
+## Expected remaining gap distribution after the pending catalogue rebuild
+
+
+**State distinction:** the 150-product table below is the target after the nine newly added manifest entries are applied by the current build. The last completed generated index still reports 159 missing; use the CI-generated projection before treating 150 as the final applied result.
 
 ### By brand
 
@@ -76,7 +79,7 @@ These are provenance indicators, not manufacturer part numbers. The original 168
 
 For each remaining SKU, require a manufacturer catalogue/product master, a supplier document that explicitly names the manufacturer-assigned number, or a legible product/carton label. Record the evidence URL/document, date, exact variant and reviewer before changing catalogue data. Keep internal SKUs, HSNs, GTINs, OEM references and cross-references separate. Generic nuts, bolts, washers and fittings without an assigned code remain blank.
 
-The generated Merchant-readiness report carries the SKU-level queue. The 150 remaining records are data-quality follow-ups, not price/schema parity errors. PR #291 remains Draft; no production release or Merchant Center feed activation is included.
+The generated Merchant-readiness report carries the SKU-level queue. The remaining no-identifier records are data-quality follow-ups, not price/schema parity errors. The last completed build contains 159; this is expected to fall to 150 when the current nine-record extension is generated and validated. PR #291 remains Draft; no production release or Merchant Center feed activation is included.
 
 
 ## Additional candidate review — BGL Sonalika pressure plate (held, not populated)
