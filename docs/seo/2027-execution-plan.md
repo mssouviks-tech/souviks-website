@@ -735,3 +735,24 @@ Source provenance: uploaded `SFL.pdf`, SHA-256 `f6af4ba895402db31f748770b9a83f40
 - [ ] Keep bolt-only and bolt-and-nut assembly identities separate; when an assembly's two component MPNs are documented, compose the manufacturer MPN as bolt number + nut number, while retaining the assembly reference in `part_number`.
 
 **Catalogue effect:** no product records or MPN manifest entries were changed by this clarification. The no-identifier queue remains 165 / 2,068 active products.
+
+## 20 December 2026 — Apply owner grade-priority rule to standard hex bolts
+
+The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “12 grade” as property class 12.9) for exact-match fasteners, retaining the previously confirmed **hexagonal old-A/F** requirement. This supersedes the earlier 10.9-only candidate hold recorded immediately above.
+
+- [x] Checked SFL's Standard Hexagonal Head Bolt - 21 range: 8.8, 10.9 and 12.9 grades are supported; the documented M10/M14 old-A/F dimensions are 17 mm and 22 mm respectively; M16 is 24 mm A/F.
+- [x] Verified the 212-series standard hex-bolt code as Grade 8.8 and the `0` A/F code marker as revised A/F. The matching old-A/F 212-series MPNs therefore meet the user's preference for the 8.8 grade and old-A/F geometry.
+- [x] Added six exact size/code matches to the MPN evidence manifest:
+  - SVKS000008 — M10 × 1.5 × 35 — `212103035-0201` — 8.8 — old A/F 17 mm.
+  - SVKS000044 — M14 × 1.5 × 50 — `212143050-0201` — 8.8 — old A/F 22 mm.
+  - SVKS000045 — M14 × 1.5 × 60 — `212143060-0201` — 8.8 — old A/F 22 mm.
+  - SVKS000046 — M14 × 1.5 × 75 — `212143075-0200` — 8.8 — old A/F 22 mm.
+  - SVKS000059 — M16 × 1.5 × 100 — `212163100-0200` — 8.8 — 24 mm A/F.
+  - SVKS000070 — M16 × 1.5 × 50 — `212163050-0201` — 8.8 — 24 mm A/F.
+- [x] Added a dedicated guarded validation path in `scripts/catalogue/build.py` for the six allowed SKUs, including exact MPN, product identity, brand, grade, head style, A/F, dimensions, code family and permitted evidence hosts. The identifiers remain in manufacturer_part_number and are suppressed from visible part-number/title/meta fields.
+- [x] Kept SVKS000007 (M10 × 1.5 × 30) blank. The standard hex-bolt range begins at 35 mm for M10; the other 30 mm entries found are a bolt-and-nut assembly or a propeller-shaft-specific bolt and are not safe bolt-only matches.
+- [x] Kept bolt-and-nut assemblies separate from bolt-only products. Where both constituent component numbers are documented, use `bolt MPN + nut MPN` and preserve the assembly reference in `part_number`.
+- [ ] Confirm generated catalogue output, Product JSON-LD MPN values and visible Part Number suppression on the current CI build.
+- [ ] Obtain the exact M10 × 1.5 × 30 standalone old-A/F hex-bolt code if SFL or the supplier has a component-level record; otherwise keep it blank.
+
+**Updated audit baseline:** six additional manufacturer MPNs reduce the no-identifier queue from **165 to 159 / 2,068 active products**. TVS Girling reduces from 81 to **75**; Fasteners & Hardware reduces from 82 to **76**. This count uses both `part_number` and `manufacturer_part_number` blank as the gap definition. Existing assembly-reference products remain outside this 159-item queue.
