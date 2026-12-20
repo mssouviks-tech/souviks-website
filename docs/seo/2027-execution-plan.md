@@ -709,3 +709,17 @@ Source provenance: uploaded `SFL.pdf`, SHA-256 `f6af4ba895402db31f748770b9a83f40
 - [x] Reviewed Tata LCV, Tata Ace, passenger-car and tractor sections; no further exact product identity + dimension + application match was supported.
 - [ ] Continue the remaining 165 only from exact manufacturer/supplier evidence. Do not assign the closest same-size catalogue reference or infer manufacturer numbers from HSN/stock references.
 - [ ] Keep PR #291 Draft; the latest docs-only change is not a generated catalogue build or a CI verification.
+
+## 20 December 2026 — Tata Signa identification resource and route audit
+
+- [x] Revalidated the active Tata Signa catalogue cohort in the generated index: **96 product records across 10 categories**. Category counts: Suspension & Steering 55, Bearings 11, Electricals 7, Filters 6, Clutch Parts 6, Brakes 4, Engine Components 3, Air System 2, Cooling System 1 and Fasteners & Hardware 1.
+- [x] Checked price completeness in that cohort: 94 records have a positive catalogue `selling_price`; two do not. Treat this as an internal 20 December snapshot, not a static public price assertion.
+- [x] Confirmed the current PR tree contains the Tata Signa vehicle page, all ten relevant category HTML routes and all 96 matching English product-detail HTML files. The contact page links to the Request a Part route `/en/request-part`.
+- [x] Updated `docs/seo/content-drafts/tata-signa-parts-identification-checklist.md` with the complete supported category destinations and dated internal coverage snapshot. The copy keeps chassis/VIN information in a private enquiry channel and avoids static prices, internal SKU disclosure, universal fitment and manufacturer-authorisation claims.
+- [ ] Obtain a named qualified commercial-vehicle parts reviewer for the fitment and vehicle-identification wording.
+- [ ] Confirm the private enquiry flow does not send chassis/VIN values to analytics or public-facing logs.
+- [ ] Obtain owner approval for placement on the existing `/en/vehicles/tata-signa` page; no new route or public content has been created.
+- [ ] After approval, run live mobile/accessibility/link QA and verify the RFQ submission journey. Do not treat repository HTML existence as proof of live form success.
+
+**Publication status:** internal draft only. No live page, metadata, sitemap, analytics or public downloadable asset was changed.
+
