@@ -1,8 +1,8 @@
 # Backlink and external citation baseline — 20 December 2026
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Property:** `sc-domain:souviks.co.in`  
-**Pull request:** #291 (Draft)  
+**Programme:** Souviks SEO Growth Programme 2027
+**Property:** `sc-domain:souviks.co.in`
+**Pull request:** #291 (Draft)
 **Status:** Partial evidence review; a complete referring-domain baseline is **not established**. No outreach or paid activity has been initiated.
 
 ## 1. Executive finding
