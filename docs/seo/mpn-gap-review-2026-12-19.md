@@ -249,3 +249,26 @@ The later Tata LCV, Tata Ace, passenger-car and tractor pages were also checked 
 ### Decision
 
 **No additional MPN was assigned in this sweep.** This is an evidence-based non-match result, not a claim that the remaining products have no manufacturer numbers. Continue the 165-item queue only when a supplier/manufacturer product master, readable package label or invoice explicitly ties the manufacturer-assigned code to the exact Souviks item and variant. Keep generic nuts, bolts, washers and air fittings blank when that identification is absent.
+
+## User-confirmed fastener specification — 20 December 2026
+
+The owner clarified the physical specification for the held bolt candidates: **property class 10.9, hexagonal A/F head, old A/F**. This confirmation is recorded as product-side evidence; it is not a manufacturer catalogue reference and does not, by itself, identify a unique SFL number where the catalogue lists multiple applications or bolt-and-nut assemblies.
+
+| Souviks SKU | Product dimensions | Reassessment using the confirmed specification | MPN decision |
+|---|---|---|---|
+| SVKS000007 | M10 × 1.5 × 30 bolt | SFL's old-A/F M10 × 1.5 × 30 entry is a bolt-and-standard-nut assembly (**B00941020-0200**). The 2022 TVS Auto Hex List also lists a separate M10 × 1.5 × 30 propeller-shaft bolt (**M09412-0200**), but the Souviks record does not establish that specific propeller-shaft application. | Keep blank. Do not copy an assembly MPN to the bolt-only record or infer propeller-shaft use from size alone. |
+| SVKS000008 | M10 × 1.5 × 35 bolt | The SFL old-A/F reference **B10303520-0200** is described in the 2021/2022 TVS price lists as a bolt-and-nut assembly. The Souviks record is a bolt-only product. | Keep blank until a separate bolt component reference is evidenced. |
+| SVKS000044 | M14 × 1.5 × 50 bolt | SFL p. 7 lists an exact-dimension hanger bolt, but prints two part-number series: 212143050 and 202143050. | 202-series is not selected: a supplier listing identifies 202143060-0200 as Grade 8.8, inconsistent with the owner-confirmed 10.9 specification. The 212-series remains a candidate, not yet promoted, because the SFL page does not explicitly state the grade-to-series mapping or prove the Souviks item is the hanger application. |
+| SVKS000045 | M14 × 1.5 × 60 bolt | SFL p. 7 lists an exact-dimension hanger bolt, again with 212 and 202 part-number series. | Same decision as SVKS000044. 212143060 is a candidate only; no MPN is written pending direct confirmation of the 10.9 code series and hanger identity. |
+| SVKS000046 | M14 × 1.5 × 75 bolt | SFL p. 7 lists an exact-dimension hanger bolt, again with 212 and 202 part-number series. | Same decision as SVKS000044. 212143075 is a candidate only; no MPN is written pending direct confirmation of the 10.9 code series and hanger identity. |
+| SVKS000059 | M16 × 1.5 × 100 bolt | The SFL Eicher long rim bolt M44520-0400 on p. 43 has a broad rounded rim-bolt head in the catalogue illustration, not the owner-confirmed hexagonal A/F head. | Remove M44520-0400 as a match. Keep blank. |
+| SVKS000070 | M16 × 1.5 × 50 bolt | SFL p. 6 lists M42680-5964 as a Spicer crown bolt at the exact dimensions. The product-side grade/head confirmation does not establish the Spicer crown-bolt application. | Keep blank pending exact crown-bolt/application confirmation. |
+
+### Source cross-checks
+
+- Uploaded SFL.pdf, printed pp. 6–7, 19–20 and 43.
+- SFL 2021 TVS Automotive Products price list, pp. 24 and 32: the M10 × 1.5 × 35 B10303520-0200 line is explicitly a bolt-and-nut assembly; the M14 × 1.5 × 50/60 lines distinguish old-A/F bolt-and-nut assemblies. https://pssao.com/catlog/sfl/TVS%20AUTOMOTIVE%20PRODUCTS%20w.e.f.%201.9.2021.pdf
+- SFL 2022 Auto Hex List, pp. 7 and 29: the standalone M10 × 1.5 × 30 M09412-0200 is described as a propeller-shaft bolt; this does not establish the Souviks item's application. https://pssao.com/catlog/sfl/TVS%20AUTO%20HEX%20LIST%2001-03-2022.pdf
+- Supplier listing for 202143060-0200 states M14 × 1.5 × 60, Grade 8.8. This helps exclude that listed version from the owner-confirmed Grade 10.9 candidates; it does not prove the alternative 212-series grade. https://dhw.co.in/subcategories/product/1612
+
+**Result:** no new MPN has been populated from this clarification alone. The specification narrows the candidate set and eliminates the rounded-head Eicher rim-bolt cross-match, but the remaining codes still require exact component/application or component-level evidence. The audit queue remains **165 products with both part_number and manufacturer_part_number blank**; assembly-only references are not counted as blank identifiers.
