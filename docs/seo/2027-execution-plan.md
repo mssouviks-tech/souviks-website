@@ -709,4 +709,3 @@ Source provenance: uploaded `SFL.pdf`, SHA-256 `f6af4ba895402db31f748770b9a83f40
 - [x] Reviewed Tata LCV, Tata Ace, passenger-car and tractor sections; no further exact product identity + dimension + application match was supported.
 - [ ] Continue the remaining 165 only from exact manufacturer/supplier evidence. Do not assign the closest same-size catalogue reference or infer manufacturer numbers from HSN/stock references.
 - [ ] Keep PR #291 Draft; the latest docs-only change is not a generated catalogue build or a CI verification.
-
