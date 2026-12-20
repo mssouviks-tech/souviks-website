@@ -27,7 +27,7 @@ export function onRequestGet({ request }) {
   // X-Robots-Tag: noindex header set by _middleware.js. Do not advertise
   // the production sitemap from a non-canonical preview hostname.
   const robots = hostname.endsWith(".pages.dev")
-    ? ["User-agent: *", "Allow: /", ""].join("\\n")
+    ? ["User-agent: *", "Allow: /", ""].join("\n")
     : ROBOTS;
 
   return new Response(robots, {
