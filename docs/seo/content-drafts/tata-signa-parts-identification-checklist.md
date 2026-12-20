@@ -13,7 +13,7 @@ The existing Tata Signa vehicle page received 861 impressions and 12 clicks duri
 - `tata signa parts catalogue pdf` — 4 impressions.
 - `tata signa spare parts price list` — 15 impressions.
 
-Most page impressions were in Google's `(unknown)` query row, so these terms are directional evidence rather than a complete keyword inventory. The page currently renders 96 active product listings in ten categories; 94 display prices and two require a quotation. These counts are current-page observations, not permanent claims to copy into a static document.
+Most page impressions were in Google's `(unknown)` query row, so these terms are directional evidence rather than a complete keyword inventory. A 20 December 2026 audit of the current generated catalogue index found 96 active product records tagged to Tata Signa across ten categories; 94 carry a positive catalogue `selling_price`, while two records have no positive `selling_price`. This is an internal catalogue snapshot, not a fresh technical fitment review or a permanent claim to copy into static content; refresh it before publication.
 
 The opportunity is to help a buyer identify the correct part and request an accurate quotation. It is not a reason to publish a static price list or an unverified full-range catalogue.
 
@@ -133,13 +133,35 @@ Braking, steering, suspension, clutch actuation and air-system components can af
 
 The published version should link to:
 - Existing Tata Signa vehicle catalogue page: `/en/vehicles/tata-signa`.
-- Existing verified category pages for Filters, Brakes, Clutch Parts, Bearings, Suspension & Steering and Air System, where the current catalogue supports them.
-- Existing product pages only when their product application explicitly includes Tata Signa.
-- Existing Request a Part / quotation route.
+- Existing category pages where the current catalogue contains active Tata Signa-tagged records: Suspension & Steering (`/en/categories/suspension-steering`), Bearings (`/en/categories/bearings`), Electricals (`/en/categories/electricals`), Filters (`/en/categories/filters`), Clutch Parts (`/en/categories/clutch-parts`), Brakes (`/en/categories/brakes`), Engine Components (`/en/categories/engine-components`), Air System (`/en/categories/air-system`), Cooling System (`/en/categories/cooling-system`) and Fasteners & Hardware (`/en/categories/fasteners-hardware`).
+- Existing product pages only when the active product record explicitly includes Tata Signa in its vehicle application array.
+- Existing Request a Part link: `/en/request-part` (linked from the current contact page).
 
 No new indexable vehicle × category route should be created solely to host this checklist.
 
-## 7. External reference and outreach use
+## 7. Internal catalogue and route validation — 20 December 2026
+
+The current PR branch's generated catalogue index was checked against the exact vehicle value `Tata Signa` and active status:
+
+| Category | Active Tata Signa-tagged product records |
+|---|---:|
+| Suspension & Steering | 55 |
+| Bearings | 11 |
+| Electricals | 7 |
+| Filters | 6 |
+| Clutch Parts | 6 |
+| Brakes | 4 |
+| Engine Components | 3 |
+| Air System | 2 |
+| Cooling System | 1 |
+| Fasteners & Hardware | 1 |
+| **Total** | **96** |
+
+The same snapshot contains 94 records with a positive catalogue `selling_price` and two without one. The category split and price state are internal working evidence; they are not static public promises. The two unpriced records are Rear Engine Mount Signa 16mm (BIR) and BS IV Oil Filter (Tata Autocomp).
+
+A repository-output check confirmed that the existing Tata Signa vehicle HTML, all ten category HTML routes listed above and all 96 matching English product-detail HTML files exist in the current PR tree. The contact page links to `/en/request-part`. This is a generated-file existence check only; it does not replace a live browser, mobile, accessibility or submission test. The 96 product rows reflect catalogue vehicle tags and are not, by themselves, independent manufacturer confirmation of fitment.
+
+## 8. External reference and outreach use
 
 The checklist may be offered as a genuinely useful resource to:
 - Commercial-vehicle workshops and fleet-maintenance teams.
@@ -150,7 +172,7 @@ The checklist may be offered as a genuinely useful resource to:
 
 The approach should be to share a practical identification resource, invite correction or review, and let the recipient decide whether it is useful to cite. Do not request a guaranteed followed link, paid link or reciprocal link.
 
-## 8. Approval checklist
+## 9. Approval checklist
 
 - [ ] Confirm the current Tata Signa page remains the correct canonical destination for this content.
 - [ ] Review the vehicle-detail checklist with a qualified commercial-vehicle parts reviewer.
