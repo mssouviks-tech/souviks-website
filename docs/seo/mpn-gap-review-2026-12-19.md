@@ -272,3 +272,37 @@ The owner clarified the physical specification for the held bolt candidates: **p
 - Supplier listing for 202143060-0200 states M14 × 1.5 × 60, Grade 8.8. This helps exclude that listed version from the owner-confirmed Grade 10.9 candidates; it does not prove the alternative 212-series grade. https://dhw.co.in/subcategories/product/1612
 
 **Result:** no new MPN has been populated from this clarification alone. The specification narrows the candidate set and eliminates the rounded-head Eicher rim-bolt cross-match, but the remaining codes still require exact component/application or component-level evidence. The audit queue remains **165 products with both part_number and manufacturer_part_number blank**; assembly-only references are not counted as blank identifiers.
+
+## Owner grade-priority instruction and six 8.8 MPN recoveries — 20 December 2026
+
+The owner confirmed the preferred fastener selection order: **8.8 first, then 10.9, then 12.9** (interpreting “12 grade” as property class 12.9), while retaining the confirmed **hexagonal old-A/F** head requirement. The SFL standard-fastener schedule supports classes 8.8, 10.9 and 12.9 for its standard hex-head family. Its coding example associates the 212-series code with the 8.8 quality and identifies the revised-A/F code option separately. The dimensional table lists old/revised across-flats values for M10 and M14; M16 uses 24 mm A/F.
+
+### Applied 8.8 old-A/F matches
+
+The selected items are standard hexagonal bolts, not the separate application-specific rim, crown or propeller-shaft variants. The full manufacturer references below retain the finish suffix shown in the supplier stock list.
+
+| Souviks SKU | Product | Manufacturer MPN | Grade | A/F |
+|---|---|---|---:|---:|
+| SVKS000008 | M10 × 1.5 × 35 bolt | **212103035-0201** | 8.8 | Old, 17 mm |
+| SVKS000044 | M14 × 1.5 × 50 bolt | **212143050-0201** | 8.8 | Old, 22 mm |
+| SVKS000045 | M14 × 1.5 × 60 bolt | **212143060-0201** | 8.8 | Old, 22 mm |
+| SVKS000046 | M14 × 1.5 × 75 bolt | **212143075-0200** | 8.8 | Old, 22 mm |
+| SVKS000059 | M16 × 1.5 × 100 bolt | **212163100-0200** | 8.8 | 24 mm |
+| SVKS000070 | M16 × 1.5 × 50 bolt | **212163050-0201** | 8.8 | 24 mm |
+
+**Selection logic:** all six have an exact diameter, pitch and length match in the standard hex-bolt schedule/stock listing. The M10 and M14 codes use the old-A/F selection; M16 is listed with a 24 mm across-flats dimension without a separate old/revised value. No 10.9 or 12.9 substitution was needed for these six because the 8.8 standard-hex match exists.
+
+### M10 × 1.5 × 30 remains unassigned
+
+**SVKS000007 — M10 × 1.5 × 30 bolt** remains without an MPN. The SFL standard hex-bolt range starts at 35 mm for M10 × 1.5, so the standard 8.8 code cannot be shortened to 30 mm. The separate SFL M09412-0200 reference is a propeller-shaft bolt; B00941020-0200 is an old-A/F bolt-and-standard-nut assembly. Neither proves the standalone, generic bolt-only SKU. The 10.9/12.9 fallback rule does not justify transferring an unrelated SFL code.
+
+### Sources and controls
+
+- SFL Fasteners Division, *Product Catalogue for Standard Fasteners*, printed page 10: standard hexagonal-head bolt - 21; manufacturing ranges, 8.8/10.9/12.9 grades, across-flats values and the 212-series grade/A/F coding example: https://www.dsons.net/wp-content/uploads/2023/07/Fasteners-Catalogue.pdf#page=13
+- Distributor stock list dated 25 June 2025: exact full 212-series part references and dimensions for the six selected sizes: https://www.scribd.com/document/912641418/Stock-for-Customer-25-06-2025-2-edited
+- Uploaded SFL Parts Catalogue, printed page 7: M14 × 1.5 × 50/55/60/65/70/75 hanger-bolt 212/202 code family: https://pssao.com/catlog/sfl/PARTS%20CATALOGUE.pdf#page=7
+- SFL/DHW listing for 202143060-0200 identifies that alternate code as M14 × 1.5 × 60, Grade 8.8; it is not selected here because the owner's requested old-A/F variant is the 212-series code: https://dhw.co.in/subcategories/product/1612
+
+The six recovered MPNs are written through the dated manifest and remain suppressed from the visible Part Number row, title and meta description. Product JSON-LD may carry the manufacturer identifiers. The original visible `part_number` remains blank for these six generic bolt-only products.
+
+**Recomputed gap:** the six recoveries reduce the no-identifier queue from 165 to **159 / 2,068 active products**. TVS Girling falls from 81 to **75**; Fasteners & Hardware falls from 82 to **76**. The unresolved M10 × 1.5 × 30 product remains in the queue.
