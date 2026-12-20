@@ -188,3 +188,10 @@ The live authenticated Supermetrics GSC pull for 21 September–19 December 2026
 A secondary TVS Girling master-cylinder identification note may be prepared from the 29068161 page-filtered query signal, but any vehicle application must remain within the current supplier evidence.
 
 The draft resource should be reviewed by a named technical owner before publication. No publication or outreach has been initiated. See [Supermetrics GSC capability check — 20 December 2026](supermetrics-gsc-capability-check-2026-12-20.md).
+
+
+## 13. Tata Signa identification resource — draft created 20 December 2026
+
+A GSC-informed draft, [Tata Signa Parts Identification & RFQ Checklist](content-drafts/tata-signa-parts-identification-checklist.md), is now prepared for workshop, fleet and retailer audiences. It uses the existing Tata Signa page as its proposed destination and does not create a new route or duplicate catalogue. The draft explains the vehicle, chassis, engine/emission, axle, component-position, reference and photo details buyers should supply; includes quotation guidance; and preserves fitment/safety caveats.
+
+**Status:** internal draft only. It has not been added to the live page, published as a PDF, or sent to any external party. A qualified technical reviewer and owner approval are required before publication or outreach. It intentionally omits private/internal SKU values and static prices.
