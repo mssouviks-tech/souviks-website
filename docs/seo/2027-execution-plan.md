@@ -690,3 +690,12 @@ Source provenance: uploaded `SFL.pdf`, SHA-256 `f6af4ba895402db31f748770b9a83f40
 - [ ] Obtain a reconciled referring-domain export. The OpenSEO competitor comparison has provider total-count mismatches: PartsDeal headline 72 vs referring-domain table 66; Trendy headline 237 vs table 206. Treat both as vendor estimates pending a full data export or second provider.
 
 **Status:** the third-party backlink snapshot and prospect research are now substantially complete. The first-party GSC Links export, live DNS/TLS verification and owner-controlled profile corrections remain blocked by missing connected account access—not by a lack of research or code changes. Keep PR #291 Draft.
+
+## GSC Links sample reconciliation — 20 December 2026
+
+- [x] Inspected the owner-uploaded `souviks.co.in-More sample links-2026-12-20.csv` export.
+- [x] Confirmed it contains four `Linking page` values, exactly matching all four rows in the 15 December `Latest links` sample: two pages on the Souviks-labelled Cloudflare Pages preview host, one Sunaam directory page and one Facebook profile.
+- [x] Recorded the second export in `docs/seo/backlink-baseline-2026-12-20.md` and `docs/seo/gsc-links-review-2026-12-15.md`.
+- [ ] Still obtain Top linking sites, Top linked pages and Top linking text UI exports. The new More sample links file does not contain destination URLs, anchors, link attributes or crawl dates, and adds no new source page/hostname to the previously examined sample.
+
+**Counting rule:** do not add the two CSVs together as eight unique linking pages. The 20 December file is a second export of the same four source pages; it is evidence of repeated sample presence, not backlink growth.
