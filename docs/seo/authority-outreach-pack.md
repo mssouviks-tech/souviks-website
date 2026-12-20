@@ -162,3 +162,18 @@ Souviks
 The PDF's effort model is 30% industry partnerships, 30% link-worthy content, 25% digital PR/outreach and 15% local business authority. It is an allocation of effort, not an approved cash budget.
 
 **No paid activity is authorised by this preparation document.** Memberships, events, design, research, software and backlink-tool costs must be costed and approved after each prospect and deliverable is validated.
+
+
+## 11. Backlink baseline refresh — 20 December 2026
+
+The complete referring-domain baseline remains open. The four-row GSC Links sample (15 December), the dated DataForSEO snapshot (13 December), and the limited Ahrefs free Domain Rating response are reconciled in [Backlink and external citation baseline — 20 December 2026](backlink-baseline-2026-12-20.md).
+
+**Revised prospect order:**
+1. Correct existing business/profile data first: Sunaam, Facebook, BharatiBiz and Justdial. Confirm ownership, canonical website URL and NAP; do not treat social profiles or inaccurate product-listing associations as earned editorial links.
+2. Qualify the Bengal Chamber MSME Business Directory: confirm proprietorship eligibility, fee, public profile fields, website-link policy and whether a listing is indexable. The published directory is a prospect, not a guaranteed backlink.
+3. Keep DCCI and ICC as later membership prospects. Verify current listing terms and actual member benefit before any spend; do not join solely for a link.
+4. Approach suppliers, workshops, fleets, ITIs or trade publications only where a genuine documented business/technical relationship exists and a useful resource has a named reviewer.
+
+**New evidence gate:** do not set the 12–20 referring-domain target as a performance commitment until a complete Top linking sites/Top linked pages export and a current third-party referring-domain inventory are available. Ahrefs endpoints are plan-restricted on both connected accounts; no upgrade, paid tool or membership is approved.
+
+No outreach, listing submission, membership application, sponsorship or paid placement has been initiated.
