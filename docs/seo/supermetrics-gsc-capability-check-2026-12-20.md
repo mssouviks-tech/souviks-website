@@ -1,8 +1,8 @@
 # Supermetrics Google Search Console capability check — 20 December 2026
 
-**Property:** `sc-domain:souviks.co.in`  
-**Source connector:** Supermetrics Google Search Console (`GW`)  
-**Authorised connection:** `souviksadhu98@gmail.com`  
+**Property:** `sc-domain:souviks.co.in`\
+**Source connector:** Supermetrics Google Search Console (`GW`)\
+**Authorised connection:** `souviksadhu98@gmail.com`\
 **Status:** Search Analytics access verified; GSC Links report not exposed by this connector.
 
 ## 1. Connection test
