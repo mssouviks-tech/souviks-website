@@ -442,7 +442,7 @@ A fresh source inspection of the five priority category templates found language
 - [x] Reviewed the production Tag Assistant export for tag initialization and event sequence. The capture records `request_part_click`, `view_cart` and two `begin_checkout` submit attempts. It contains no `generate_lead` or `purchase`; a successful Request-a-Part EmailJS response is not proven. See `ga4-live-measurement-baseline-2026-12-14.md`.
 - [x] Reviewed the populated four-row Search Console `Latest links` export and classified the three linking hostnames. See `gsc-links-review-2026-12-15.md`.
 - [ ] Confirm a successful Request-a-Part test in GA4 DebugView, then reconcile it to the first-party lead record. Do not count the cancelled GTM form-submit event as a delivered enquiry.
-- [ ] Obtain the Search Console Top linking sites/Top linked pages exports; verify Cloudflare Pages preview-host ownership, indexability and crawl controls; correct inaccurate public directory/product associations. The 15 December four-row sample and the 13 December third-party snapshot do not close the complete backlink baseline. See `docs/seo/backlink-baseline-2026-12-20.md`.
+- [ ] Export the Search Console Links UI tables (Top linking sites, Top linked pages, Top linking text) for `sc-domain:souviks.co.in`; Supermetrics GSC is authenticated but its 64-field connector schema does not expose the Links report. Then verify Cloudflare Pages preview-host ownership/indexability, live source/target URLs and inaccurate public directory/product associations. The 15 December four-row sample and 13 December third-party snapshot do not close the complete backlink baseline. See `docs/seo/backlink-baseline-2026-12-20.md` and `docs/seo/supermetrics-gsc-capability-check-2026-12-20.md`.
 
 These are supplementary evidence checks; they do not change the dated 14 December phase checklist ratio (24/57) or close the outstanding P0 blockers.
 
@@ -660,3 +660,12 @@ Source provenance: uploaded `SFL.pdf`, SHA-256 `f6af4ba895402db31f748770b9a83f40
 - [x] Reconcile the two active records against the exact part-number listing: TVS Girling 29068117 is listed as a CMC assembly for Tata 2515 / Tata 3515. Corrected SVKS000482 from generic Tata LPT to those exact models.
 - [x] Add a source-backed description and localized regression coverage for the Tata 2515/3515 PDP fitment; keep both stock SKUs and their existing part references intact.
 - [ ] Do not merge or canonicalize the two product URLs until the separate internal inventory records and different selling prices (₹1,249.00 and ₹1,334.75) are reconciled.
+
+
+## Supermetrics GSC connector verification — 20 December 2026
+
+- [x] Verified the Google Search Console source `GW` is authenticated for `sc-domain:souviks.co.in` through Supermetrics.
+- [x] Retrieved 90-day English landing-page performance and page-filtered query samples for Tata Signa, TVS Girling, Tata Genuine Parts and TVS Girling 29068161; evidence and query limitations are recorded in `docs/seo/supermetrics-gsc-capability-check-2026-12-20.md`.
+- [x] Inspected the complete connector field inventory (64 fields). It exposes Search Analytics and Sitemaps data, but no Links-report dimensions or report type. The absence is connector/API scope, not a connection failure.
+- [ ] Export GSC UI Links tables (Top linking sites / Top linked pages / Top linking text) using the property link recorded in the backlink baseline. Then reconcile root domains and live source/target URLs against a current third-party backlink dataset.
+- [ ] Prepare a reviewed Tata Signa Parts Identification & RFQ Checklist as a link-worthy asset. GSC query demand informs its topic; it must not become a downloadable live price list or reveal private/internal SKUs.
