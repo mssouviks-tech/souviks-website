@@ -756,3 +756,24 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 - [ ] Obtain the exact M10 × 1.5 × 30 standalone old-A/F hex-bolt code if SFL or the supplier has a component-level record; otherwise keep it blank.
 
 **Updated audit baseline:** six additional manufacturer MPNs reduce the no-identifier queue from **165 to 159 / 2,068 active products**. TVS Girling reduces from 81 to **75**; Fasteners & Hardware reduces from 82 to **76**. This count uses both `part_number` and `manufacturer_part_number` blank as the gap definition. Existing assembly-reference products remain outside this 159-item queue.
+
+## 20 December 2026 — Nine additional SFL standard-hex 8.8 MPN matches
+
+- [x] Re-audited the remaining blank TVS Girling fastener SKUs against the SFL standard hexagonal-head bolt schedule and 25 June 2025 supplier stock list.
+- [x] Applied nine further exact size/code matches under the owner's 8.8 → 10.9 → 12.9 grade priority, retaining old A/F where the SFL table distinguishes old/revised dimensions:
+  - SVKS000009 — M10 × 1.5 × 45 — `212103045-0201` — 8.8 — old A/F 17 mm.
+  - SVKS000010 — M10 × 1.5 × 50 — `212103050-0200` — 8.8 — old A/F 17 mm.
+  - SVKS000011 — M10 × 1.5 × 60 — `212103060-0201` — 8.8 — old A/F 17 mm.
+  - SVKS000027 — M12 × 1.5 × 45 — `212123045-0201` — 8.8 — old A/F 19 mm.
+  - SVKS000029 — M12 × 1.5 × 50 — `212123050-0200` — 8.8 — old A/F 19 mm.
+  - SVKS000032 — M12 × 1.5 × 60 — `212123060-0201` — 8.8 — old A/F 19 mm.
+  - SVKS000066 — M16 × 1.5 × 125 — `212163125-0200` — 8.8 — 24 mm A/F.
+  - SVKS000071 — M16 × 1.5 × 60 — `212163060-0201` — 8.8 — 24 mm A/F.
+  - SVKS000072 — M16 × 1.5 × 75 — `212163075-0200` — 8.8 — 24 mm A/F.
+- [x] For SVKS000029, used the SFL Parts Catalogue's exact M12 × 1.5 × 50 rear-hanger-bolt reference. Recorded it as component-code provenance only; did not add a Tata vehicle application to the generic Souviks product.
+- [x] Extended the guarded `sfl_standard_hex_bolt_grade_match` build map with exact SKU, product name, MPN, grade, head, A/F, dimensions and source-host checks for all nine new items.
+- [x] Extended Merchant Center readiness tests to cover all 15 standard-hex recoveries, their generated Product JSON-LD MPN values, source properties, and suppression from visible Part Number/title/meta copy.
+- [x] Kept SVKS000007 (M10 × 1.5 × 30), SVKS000026 (M12 × 1.5 × 35), SVKS000028 (crown-bolt variant), SVKS000068 (M16 × 1.5 × 150 without an exact full part number), SVKS000015 and SVKS000078 unresolved.
+- [ ] Verify the full catalogue generation and Merchant Center readiness test on the latest head. The previous six-record generation passed; this nine-record extension requires its own completed build.
+
+**Updated MPN baseline:** **1,918 / 2,068 active products** now carry a part number or source-backed manufacturer MPN; **150 remain without either**. TVS Girling's blank-MPN queue is 66 and Fasteners & Hardware is 67. The evidence manifest now contains 21 records, including 15 standard hex-bolt MPNs. PR #291 remains Draft and unmerged.
