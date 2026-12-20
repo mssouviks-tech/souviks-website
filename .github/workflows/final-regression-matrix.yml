@@ -8,6 +8,7 @@ on:
       - 'en/**'
       - 'hi/**'
       - 'bn/**'
+      - 'functions/**'
       - 'scripts/catalogue/**'
       - 'scripts/audit/test_product_checkout_actions.py'
       - 'scripts/audit/test_pdp_inquiry_handoff.py'
@@ -106,6 +107,10 @@ jobs:
           node --check scripts/regression/delhivery-estimate-contract.cjs
           node --check scripts/regression/supabase-lazy-loader-contract.cjs
           node --check scripts/regression/analytics-ecommerce-contract.cjs
+          node --check scripts/regression/preview-noindex-contract.cjs
+
+      - name: Validate Cloudflare Pages preview noindex policy
+        run: node scripts/regression/preview-noindex-contract.cjs
 
       - name: Validate RFQ security contract
         run: node scripts/regression/rfq-security-contract.cjs
