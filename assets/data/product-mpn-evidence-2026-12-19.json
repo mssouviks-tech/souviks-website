@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-19",
+  "reviewed_on": "2026-12-20",
   "scope": "explicit_manufacturer_part_number_evidence",
-  "record_count": 6,
+  "record_count": 12,
   "policy": "Only exact, manufacturer-assigned identifiers with verified product and variant evidence may populate Product.mpn. Keep the identifier out of the visible part-number row, title and meta description when public disclosure is not approved.",
   "records": [
     {
@@ -151,6 +151,154 @@
       "catalogue_description": "Rear wheel bolt - knurling; bolt-and-nut assembly with M85900 nut",
       "verification_method": "Matched the existing assembly reference A22479020-0200 to the SFL 2022 wheel-fastener schedule, which explicitly lists the M22X2.5X125 knurled bolt-and-nut assembly with M85900 nut. The uploaded SFL catalogue page 14 identifies the standalone bolt component as M22470-0200; the 2022 schedule identifies the full nut part number M85900-0200. The composite MPN stores those component numbers in bolt-then-nut order, while retaining the assembly reference in Product.part_number.",
       "date_checked": "2026-12-19"
+    },
+    {
+      "product_id": "SVKS000008",
+      "brand_id": "tvs-girling",
+      "brand_name": "TVS Girling",
+      "product_name": "10 x 1.5 x 35 bolt",
+      "part_number": "212103035-0201",
+      "source_type": "sfl_standard_hex_bolt_grade_match",
+      "confidence": "high",
+      "field_to_update": "manufacturer_part_number",
+      "public_part_number_disclosure": "suppress_visible_and_meta",
+      "property_class": "8.8",
+      "head_style": "hexagonal A/F",
+      "af_variant": "old",
+      "across_flats_mm": 17,
+      "standard": "SFL standard hexagonal head bolt - 21",
+      "source_catalogue_page": "10",
+      "source_urls": [
+        "https://www.dsons.net/wp-content/uploads/2023/07/Fasteners-Catalogue.pdf#page=13",
+        "https://www.scribd.com/document/912641418/Stock-for-Customer-25-06-2025-2-edited"
+      ],
+      "stock_list_date": "2025-06-25",
+      "verification_method": "Selected the SFL 8.8-grade metric hexagonal-head bolt series in the owner's specified grade priority. The SFL Standard Fasteners catalogue lists hexagonal head bolt - 21, grades 8.8/10.9/12.9, the metric pitch/length manufacturing ranges and across-flats dimensions; its codification example identifies the 212-series quality-8.8 code and marks 0 as the revised-A/F option. The matching 212-series code therefore supplies the old-A/F variant where the table provides old/revised dimensions. The supplier stock list gives the exact full part number and matching M10 x 1.5 x 35 size. This is an identifier/specification match only; no vehicle fitment is inferred.",
+      "date_checked": "2026-12-20"
+    },
+    {
+      "product_id": "SVKS000044",
+      "brand_id": "tvs-girling",
+      "brand_name": "TVS Girling",
+      "product_name": "14 x 1.5 x 50 bolt",
+      "part_number": "212143050-0201",
+      "source_type": "sfl_standard_hex_bolt_grade_match",
+      "confidence": "high",
+      "field_to_update": "manufacturer_part_number",
+      "public_part_number_disclosure": "suppress_visible_and_meta",
+      "property_class": "8.8",
+      "head_style": "hexagonal A/F",
+      "af_variant": "old",
+      "across_flats_mm": 22,
+      "standard": "SFL standard hexagonal head bolt - 21",
+      "source_catalogue_page": "10",
+      "source_urls": [
+        "https://www.dsons.net/wp-content/uploads/2023/07/Fasteners-Catalogue.pdf#page=13",
+        "https://www.scribd.com/document/912641418/Stock-for-Customer-25-06-2025-2-edited",
+        "https://pssao.com/catlog/sfl/PARTS%20CATALOGUE.pdf#page=7"
+      ],
+      "stock_list_date": "2025-06-25",
+      "verification_method": "Selected the SFL 8.8-grade metric hexagonal-head bolt series in the owner's specified grade priority. The SFL Standard Fasteners catalogue lists hexagonal head bolt - 21, grades 8.8/10.9/12.9, the metric pitch/length manufacturing ranges and across-flats dimensions; its codification example identifies the 212-series quality-8.8 code and marks 0 as the revised-A/F option. The matching 212-series code therefore supplies the old-A/F variant where the table provides old/revised dimensions. The supplier stock list gives the exact full part number and matching M14 x 1.5 x 50 size. The uploaded SFL parts catalogue also lists the corresponding 212-series hanger-bolt family at the same M14 x 1.5 lengths. This is an identifier/specification match only; no vehicle fitment is inferred.",
+      "date_checked": "2026-12-20"
+    },
+    {
+      "product_id": "SVKS000045",
+      "brand_id": "tvs-girling",
+      "brand_name": "TVS Girling",
+      "product_name": "14 x 1.5 x 60 bolt",
+      "part_number": "212143060-0201",
+      "source_type": "sfl_standard_hex_bolt_grade_match",
+      "confidence": "high",
+      "field_to_update": "manufacturer_part_number",
+      "public_part_number_disclosure": "suppress_visible_and_meta",
+      "property_class": "8.8",
+      "head_style": "hexagonal A/F",
+      "af_variant": "old",
+      "across_flats_mm": 22,
+      "standard": "SFL standard hexagonal head bolt - 21",
+      "source_catalogue_page": "10",
+      "source_urls": [
+        "https://www.dsons.net/wp-content/uploads/2023/07/Fasteners-Catalogue.pdf#page=13",
+        "https://www.scribd.com/document/912641418/Stock-for-Customer-25-06-2025-2-edited",
+        "https://pssao.com/catlog/sfl/PARTS%20CATALOGUE.pdf#page=7"
+      ],
+      "stock_list_date": "2025-06-25",
+      "verification_method": "Selected the SFL 8.8-grade metric hexagonal-head bolt series in the owner's specified grade priority. The SFL Standard Fasteners catalogue lists hexagonal head bolt - 21, grades 8.8/10.9/12.9, the metric pitch/length manufacturing ranges and across-flats dimensions; its codification example identifies the 212-series quality-8.8 code and marks 0 as the revised-A/F option. The matching 212-series code therefore supplies the old-A/F variant where the table provides old/revised dimensions. The supplier stock list gives the exact full part number and matching M14 x 1.5 x 60 size. The uploaded SFL parts catalogue also lists the corresponding 212-series hanger-bolt family at the same M14 x 1.5 lengths. This is an identifier/specification match only; no vehicle fitment is inferred.",
+      "date_checked": "2026-12-20"
+    },
+    {
+      "product_id": "SVKS000046",
+      "brand_id": "tvs-girling",
+      "brand_name": "TVS Girling",
+      "product_name": "14 x 1.5 x 75 bolt",
+      "part_number": "212143075-0200",
+      "source_type": "sfl_standard_hex_bolt_grade_match",
+      "confidence": "high",
+      "field_to_update": "manufacturer_part_number",
+      "public_part_number_disclosure": "suppress_visible_and_meta",
+      "property_class": "8.8",
+      "head_style": "hexagonal A/F",
+      "af_variant": "old",
+      "across_flats_mm": 22,
+      "standard": "SFL standard hexagonal head bolt - 21",
+      "source_catalogue_page": "10",
+      "source_urls": [
+        "https://www.dsons.net/wp-content/uploads/2023/07/Fasteners-Catalogue.pdf#page=13",
+        "https://www.scribd.com/document/912641418/Stock-for-Customer-25-06-2025-2-edited",
+        "https://pssao.com/catlog/sfl/PARTS%20CATALOGUE.pdf#page=7"
+      ],
+      "stock_list_date": "2025-06-25",
+      "verification_method": "Selected the SFL 8.8-grade metric hexagonal-head bolt series in the owner's specified grade priority. The SFL Standard Fasteners catalogue lists hexagonal head bolt - 21, grades 8.8/10.9/12.9, the metric pitch/length manufacturing ranges and across-flats dimensions; its codification example identifies the 212-series quality-8.8 code and marks 0 as the revised-A/F option. The matching 212-series code therefore supplies the old-A/F variant where the table provides old/revised dimensions. The supplier stock list gives the exact full part number and matching M14 x 1.5 x 75 size. The uploaded SFL parts catalogue also lists the corresponding 212-series hanger-bolt family at the same M14 x 1.5 lengths. This is an identifier/specification match only; no vehicle fitment is inferred.",
+      "date_checked": "2026-12-20"
+    },
+    {
+      "product_id": "SVKS000059",
+      "brand_id": "tvs-girling",
+      "brand_name": "TVS Girling",
+      "product_name": "16 x 1.5 x 100 bolt",
+      "part_number": "212163100-0200",
+      "source_type": "sfl_standard_hex_bolt_grade_match",
+      "confidence": "high",
+      "field_to_update": "manufacturer_part_number",
+      "public_part_number_disclosure": "suppress_visible_and_meta",
+      "property_class": "8.8",
+      "head_style": "hexagonal A/F",
+      "af_variant": "standard_24mm",
+      "across_flats_mm": 24,
+      "standard": "SFL standard hexagonal head bolt - 21",
+      "source_catalogue_page": "10",
+      "source_urls": [
+        "https://www.dsons.net/wp-content/uploads/2023/07/Fasteners-Catalogue.pdf#page=13",
+        "https://www.scribd.com/document/912641418/Stock-for-Customer-25-06-2025-2-edited"
+      ],
+      "stock_list_date": "2025-06-25",
+      "verification_method": "Selected the SFL 8.8-grade metric hexagonal-head bolt series in the owner's specified grade priority. The SFL Standard Fasteners catalogue lists hexagonal head bolt - 21, grades 8.8/10.9/12.9, the metric pitch/length manufacturing ranges and across-flats dimensions; its codification example identifies the 212-series quality-8.8 code and marks 0 as the revised-A/F option. The matching 212-series code therefore supplies the old-A/F variant where the table provides old/revised dimensions. The supplier stock list gives the exact full part number and matching M16 x 1.5 x 100 size. This is an identifier/specification match only; no vehicle fitment is inferred.",
+      "date_checked": "2026-12-20"
+    },
+    {
+      "product_id": "SVKS000070",
+      "brand_id": "tvs-girling",
+      "brand_name": "TVS Girling",
+      "product_name": "16 x 1.5 x 50 bolt",
+      "part_number": "212163050-0201",
+      "source_type": "sfl_standard_hex_bolt_grade_match",
+      "confidence": "high",
+      "field_to_update": "manufacturer_part_number",
+      "public_part_number_disclosure": "suppress_visible_and_meta",
+      "property_class": "8.8",
+      "head_style": "hexagonal A/F",
+      "af_variant": "standard_24mm",
+      "across_flats_mm": 24,
+      "standard": "SFL standard hexagonal head bolt - 21",
+      "source_catalogue_page": "10",
+      "source_urls": [
+        "https://www.dsons.net/wp-content/uploads/2023/07/Fasteners-Catalogue.pdf#page=13",
+        "https://www.scribd.com/document/912641418/Stock-for-Customer-25-06-2025-2-edited"
+      ],
+      "stock_list_date": "2025-06-25",
+      "verification_method": "Selected the SFL 8.8-grade metric hexagonal-head bolt series in the owner's specified grade priority. The SFL Standard Fasteners catalogue lists hexagonal head bolt - 21, grades 8.8/10.9/12.9, the metric pitch/length manufacturing ranges and across-flats dimensions; its codification example identifies the 212-series quality-8.8 code and marks 0 as the revised-A/F option. The matching 212-series code therefore supplies the old-A/F variant where the table provides old/revised dimensions. The supplier stock list gives the exact full part number and matching M16 x 1.5 x 50 size. This is an identifier/specification match only; no vehicle fitment is inferred.",
+      "date_checked": "2026-12-20"
     }
-  ]
+  ],
+  "notes": "Reviewed 20 December 2026. The 8.8 standard-hex matches use the 212-series old-A/F code family where the SFL dimensional table distinguishes old/revised A/F. The M10 x 1.5 x 30 bolt remains unresolved because the SFL standard hex-head range starts at 35 mm; the catalogue entries at 30 mm are application-specific or bolt-and-nut assemblies."
 }
