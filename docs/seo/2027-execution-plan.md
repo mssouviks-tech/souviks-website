@@ -722,3 +722,16 @@ Source provenance: uploaded `SFL.pdf`, SHA-256 `f6af4ba895402db31f748770b9a83f40
 - [ ] After approval, run live mobile/accessibility/link QA and verify the RFQ submission journey. Do not treat repository HTML existence as proof of live form success.
 
 **Publication status:** internal draft only. No live page, metadata, sitemap, analytics or public downloadable asset was changed.
+
+## 20 December 2026 — Owner-confirmed bolt grade and A/F variant
+
+- [x] Recorded the owner's clarification that the held bolt SKUs are property class **10.9**, hexagonal A/F head and **old A/F**.
+- [x] Rechecked the SFL M10 old-A/F entries: B00941020-0200 and B10303520-0200 are bolt-and-nut assemblies; they must not be copied into the M10 bolt-only product records as standalone MPNs.
+- [x] Identified M09412-0200 as a separate M10 × 1.5 × 30 propeller-shaft bolt in the TVS Auto Hex List, but left it unassigned because the Souviks record does not identify that application.
+- [x] Rechecked the M14 × 1.5 × 50/60/75 hanger-bolt alternatives. The 202-series version found in a supplier listing is Grade 8.8, so it is not selected for the owner-confirmed Grade 10.9 items. The 212-series remains a candidate only; the available SFL catalogue does not document the grade-to-series mapping clearly enough to promote it.
+- [x] Removed the M16 × 1.5 × 100 Eicher rim-bolt candidate because its SFL illustration shows a rounded rim-bolt head rather than the confirmed hexagonal A/F type.
+- [x] Retained the M16 × 1.5 × 50 Spicer crown-bolt candidate as unassigned because exact dimension and head style do not independently establish the Souviks product's crown-bolt application.
+- [ ] Obtain the manufacturer's/authorized supplier's component-level reference for the M10 bolt-only items and direct grade confirmation for the M14 212-series hanger bolts before populating any further MPN.
+- [ ] Keep bolt-only and bolt-and-nut assembly identities separate; when an assembly's two component MPNs are documented, compose the manufacturer MPN as bolt number + nut number, while retaining the assembly reference in `part_number`.
+
+**Catalogue effect:** no product records or MPN manifest entries were changed by this clarification. The no-identifier queue remains 165 / 2,068 active products.
