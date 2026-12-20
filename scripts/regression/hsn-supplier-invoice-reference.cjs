@@ -25,7 +25,7 @@ const byId=new Map(catalogue.map(p=>[p.id,p]));
 const projections=new Map(products.map(p=>[p.id,p]));
 const matched=catalogue.filter(p=>p.hsn_supplier_invoice_match_status==="matched");
 const conflicts=catalogue.filter(p=>p.hsn_supplier_invoice_match_status==="conflict");
-if(catalogue.length!==2230||products.length!==2215)throw new Error("Unexpected catalogue/projection coverage after publishing the 90 ASK and 147 Fleetguard additions");
+if(catalogue.length!==2305||products.length!==2290)throw new Error("Unexpected catalogue/projection coverage after publishing the 90 ASK and 147 Fleetguard additions");
 if(matched.length!==850||conflicts.length!==17)throw new Error("Unexpected SKU totals");
 if(matches.length!==913||review.length!==121||matches.length+review.length!==1034)throw new Error("Supplier source rows not fully accounted for");
 for(const p of [...matched,...conflicts]){
