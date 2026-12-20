@@ -30,6 +30,9 @@
 
 ## Product discovery and fitment
 
+- [Manufacturer part-number gap review](mpn-gap-review-2026-12-19.md) — verified MPN recoveries, SFL residual-match review and the remaining 165-product no-identifier queue.
+
+
 - [Part identification specification](part-identification-spec.md) — search journeys, acceptance criteria and privacy safeguards.
 - [Fitment evidence template](fitment-evidence-template.md) — source, exact variant, reviewer, public wording and reference-disclosure record.
 
