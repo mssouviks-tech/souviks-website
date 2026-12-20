@@ -213,3 +213,42 @@ The third-party provider inventory requirement is now partially satisfied: a dat
 2. Directly test production and non-production agent-card hosts; confirm which hostnames are actually controlled and intended, and redirect/retire accidental variants only after DNS and service ownership are confirmed.
 3. Correct existing directory NAP/product errors through owner-controlled accounts after business details are confirmed.
 4. Only then qualify relevant industry citations, supplier listings and trade references; do not buy links or treat nofollow machine listings as authority acquisition.
+
+## 11. Legacy-host, preview and public-citation reconciliation — 20 December 2026
+
+### 11.1 AgentTru.st aliases are present in the website's redirect contract
+
+Repository review of the active PR branch confirms that functions/_middleware.js defines the following legacy hostnames: souviks.co.in, w.souviks.co.in, ww.souviks.co.in, ww2.souviks.co.in, wwe.souviks.co.in, wwww.souviks.co.in and qqq.souviks.co.in. Requests on these hosts are redirected with HTTP 301 to the canonical www.souviks.co.in host, retaining the normalized page path. This means the five AgentTru.st card destinations are aliases already acknowledged by the repository, not evidence by themselves of an attacker-created hostname.
+
+The 23 November GSC coverage reconciliation also recorded four historical redirect-error URLs on wwe.souviks.co.in and explicitly noted that the alias must be configured as a Cloudflare Pages custom domain/DNS alias; repository code cannot create or prove that DNS binding. The code review therefore closes the question of intended application routing, but not the live DNS/TLS state of each alias.
+
+The PR also adds X-Robots-Tag: noindex, nofollow to Cloudflare Pages preview hosts ending in .pages.dev, with a regression contract. That addresses the separate preview-host duplication risk; it does not change the legacy production alias redirects.
+
+### 11.2 AgentTru.st listing recheck
+
+The current public AgentTru.st listing for wwe.souviks.co.in describes a Souviks Catalogue Agent and enumerates the site's public catalogue/search resources. It records that hostname control was checked but explicitly says this does not establish who operates the hostname. It also reports a Google Trust Services certificate valid until 12 December 2026 while simultaneously showing a check approximately 16 hours ago on the page retrieved 20 December. That timestamp/certificate combination is inconsistent or stale and must not be treated as a verified current TLS observation.
+
+The listing is therefore classified as a machine-discovery reference with unverified operator identity and stale/inconsistent freshness metadata. The provider's DataForSEO record reports no broken backlinks, but this is not a live HTTPS fetch. Direct card and alias-host fetches were not completed in this environment: the public fetch provider had exhausted its available credits, and the direct endpoint was not retrievable through the available web fetch path. No DNS changes, certificate changes, or card edits were made.
+
+**Corrective decision:** keep the existing 301 legacy-host handling; do not create additional alias hosts. Complete an owner-side Cloudflare DNS/custom-domain and TLS check for wwe, qqq, wwww, ww and ww2; confirm all intended aliases resolve and redirect directly to www.souviks.co.in. If a hostname is no longer intentionally owned, remove its DNS/custom-domain binding only after confirming it is not used by another business system.
+
+### 11.3 Current public business-citation recheck
+
+| Listing | Current public evidence | Assessment / action |
+|---|---|---|
+| Justdial — Asansol Wheel Spare Parts | The Souviks seller row is attached to “Rear Hatchback Hinge Kit”, with “Suitable For: Hatchback Vehicles” and “Hinge Kit Model X”. Another category result attaches a “Universal Hood Hinge Assembly” to Souviks and describes universal application. | Product/category mapping is inconsistent with the commercial-vehicle parts positioning presented on Souviks' website. This is a high-priority listing correction. No Justdial owner account is connected here, so no listing was edited. Use owner-side Justdial account/support to remove or correct the wrong product associations and verify category, seller address and official website URL. |
+| BharatiBiz | Shows phone 094342 16018, mssouvik@gmail.com and 06:00–21:00 daily; the profile says no website URL is listed. | These details differ from Souviks' official contact page, which shows +91 94343 31896 and +91 79082 15701, and Monday–Saturday 07:00–19:30 / Sunday 08:00–19:00. Owner must confirm canonical NAP and email before any edit. No profile ownership or edit access is connected. |
+| Sunaam | The 15 December GSC sample records the Sunaam directory page as a linking page; direct re-fetch still did not produce a readable listing. | Existing discovery evidence only; actual target URL, link attribute, current listing fields and page availability remain unverified. |
+| Facebook | The 15 December GSC sample records the Souviks Facebook profile page. | Treat as an owned social profile, not an independent editorial reference. Verify the profile's website button points to the canonical production domain through the owner account. |
+
+Google Business Profile is not connected to the available publishing profile (the location-list action returned no connected Google Business account). The current Google Business Profile could therefore not be inspected or edited. No directory profile, Facebook profile or Google Business Profile has been changed.
+
+### 11.4 Remaining hard gates
+
+- **GSC Links export:** still not retrievable in this environment. Supermetrics is authenticated but does not provide Links report fields; the new OpenSEO project has no Google account connected; the browser session has no Search Console tab; the Search Console Links report is a UI export and the official API has no Links endpoint. Top linking sites, Top linked pages and Top linking text must be exported from the connected property UI and saved to the project. Direct entry point: https://search.google.com/search-console/links?resource_id=sc-domain%3Asouviks.co.in.
+- **Live hostname/DNS/TLS:** code-level alias behavior is confirmed; Cloudflare DNS/custom-domain bindings and certificate validity require the connected Cloudflare account or owner-side dashboard. Do not guess or change DNS from the repository.
+- **Third-party listing corrections:** Justdial and BharatiBiz are actionable, but no authenticated owner account or verified business-data approval is available in this session. No public edit has been submitted.
+- **External outreach and paid membership:** no chamber, publication, supplier or directory has been contacted; no form, membership, sponsorship or link placement has been purchased or submitted. The revised prospect qualification is in authority-outreach-pack.md.
+- **Competitor link baseline:** a dated three-domain provider comparison is now recorded in competitor-backlink-benchmark-2026-12-20.md. CV Spares remains unbenchmarked because the provider returned null fields, not zero.
+
+**Updated conclusion:** Souviks has one machine-discovery referring domain in the current third-party index, with five nofollow source-page rows. The repository has an explicit redirect contract for the agent hostname variants. The most concrete existing citation issue is the wrong Justdial product/application mapping; the main acquisition opportunity is a properly qualified local BCC&I MSME directory profile and relevant CV-industry editorial/technical contributions. The full first-party GSC Links export and live Cloudflare DNS/TLS verification remain open.
