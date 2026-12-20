@@ -30,6 +30,7 @@ on:
       - "scripts/catalogue/build_browse_index.py"
       - "scripts/catalogue/internal_redirects.py"
       - "scripts/catalogue/apply_product_workbook_import.py"
+      - "scripts/catalogue/apply_fleetguard_additions.py"
       - "scripts/catalogue/sync_entity_directories.py"
       - "scripts/catalogue/sync_pdp_recommendation_cards.py"
       - "scripts/regression/entity-directory-sync-contract.cjs"
