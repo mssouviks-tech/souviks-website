@@ -15,7 +15,7 @@ permissions:
   checks: read
 
 concurrency:
-  group: souviks-main-publisher
+  group: souviks-price-history-recorder
   cancel-in-progress: false
 
 jobs:
