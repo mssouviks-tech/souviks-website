@@ -94,6 +94,12 @@ export async function onRequest({ request, next }) {
     headers.set(name, value);
   }
 
+  // Cloudflare Pages preview hosts are test deployments, never canonical
+  // search destinations. Keep the canonical production host crawlable.
+  if (url.hostname.toLowerCase().endsWith(".pages.dev")) {
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
