@@ -134,3 +134,8 @@ Preserve the original exports and date. Google notes that Links report data is a
 - Google Search Console Links report help: https://support.google.com/webmasters/answer/9049606?hl=en — describes the Links report and its table/export behaviour.
 
 **Decision:** the Supermetrics GSC connection is functioning. The requested Top linking sites/Top linked pages exports are not accessible through the current connector schema. Do not retry this query as a Search Analytics report or present its results as backlink evidence.
+
+
+## 7. Link-worthy asset created
+
+The GSC query signal has been turned into an internal draft: [Tata Signa Parts Identification & RFQ Checklist](content-drafts/tata-signa-parts-identification-checklist.md). It proposes using the existing Tata Signa vehicle page as the destination, avoiding a duplicate route or static price list. It is not published and requires a qualified technical review and owner approval.
