@@ -172,7 +172,7 @@ class MerchantReadinessTests(unittest.TestCase):
             if not str(row.get("part_number") or row.get("partNumber") or row.get("manufacturer_part_number") or "").strip()
         ]
         self.assertEqual(len(active_products), 2068)
-        self.assertEqual(len(products_missing_mpn), 165)
+        self.assertEqual(len(products_missing_mpn), 159)
         evidence = json.loads(
             (ROOT / "assets" / "data" / "product-mpn-evidence-2026-12-19.json").read_text(encoding="utf-8")
         )
@@ -216,7 +216,7 @@ class MerchantReadinessTests(unittest.TestCase):
         evidence = json.loads(
             (ROOT / "assets" / "data" / "product-mpn-evidence-2026-12-19.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(evidence["record_count"], 6)
+        self.assertEqual(evidence["record_count"], 12)
         approvals = {row["product_id"]: row for row in evidence["records"]}
         expected = {
             "SVKS000067": ("M19560-0200", "M16X1.5X143", "Third Arm Bolt (Small) (1312 ONLY)"),
@@ -228,7 +228,7 @@ class MerchantReadinessTests(unittest.TestCase):
             if not str(row.get("part_number") or row.get("partNumber") or row.get("manufacturer_part_number") or "").strip()
         ]
         self.assertEqual(len(active_products), 2068)
-        self.assertEqual(len(missing_mpn), 165)
+        self.assertEqual(len(missing_mpn), 159)
 
         for product_id, (mpn, spec, catalogue_name) in expected.items():
             product = next(row for row in products if row.get("id") == product_id)
@@ -266,6 +266,121 @@ class MerchantReadinessTests(unittest.TestCase):
             self.assertIsNotNone(description)
             self.assertNotIn(mpn, description.group(1))
             self.assertIn("Available on request", page)
+
+    def test_sfl_standard_hex_bolt_mpns_follow_grade_priority_and_old_af_spec(self) -> None:
+        products = json.loads(
+            (ROOT / "assets" / "data" / "catalogue-index.json").read_text(encoding="utf-8")
+        )
+        projected = json.loads(
+            (ROOT / "assets" / "data" / "products.json").read_text(encoding="utf-8")
+        )
+        evidence = json.loads(
+            (ROOT / "assets" / "data" / "product-mpn-evidence-2026-12-19.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(evidence["record_count"], 12)
+        approvals = {row["product_id"]: row for row in evidence["records"]}
+        master = {row["id"]: row for row in products}
+        projection = {row["id"]: row for row in projected}
+        expected = {
+            "SVKS000008": {
+                "mpn": "212103035-0201",
+                "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 35},
+                "af_variant": "old",
+                "across_flats_mm": 17,
+            },
+            "SVKS000044": {
+                "mpn": "212143050-0201",
+                "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 50},
+                "af_variant": "old",
+                "across_flats_mm": 22,
+            },
+            "SVKS000045": {
+                "mpn": "212143060-0201",
+                "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 60},
+                "af_variant": "old",
+                "across_flats_mm": 22,
+            },
+            "SVKS000046": {
+                "mpn": "212143075-0200",
+                "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 75},
+                "af_variant": "old",
+                "across_flats_mm": 22,
+            },
+            "SVKS000059": {
+                "mpn": "212163100-0200",
+                "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 100},
+                "af_variant": "standard_24mm",
+                "across_flats_mm": 24,
+            },
+            "SVKS000070": {
+                "mpn": "212163050-0201",
+                "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 50},
+                "af_variant": "standard_24mm",
+                "across_flats_mm": 24,
+            },
+        }
+        active = [row for row in products if row.get("active") is not False]
+        missing = [
+            row for row in active
+            if not str(row.get("part_number") or row.get("partNumber") or row.get("manufacturer_part_number") or "").strip()
+        ]
+        self.assertEqual(len(active), 2068)
+        self.assertEqual(len(missing), 159)
+
+        for product_id, values in expected.items():
+            product = master[product_id]
+            emitted = projection[product_id]
+            approval = approvals[product_id]
+            self.assertEqual(product.get("brand_id"), "tvs-girling")
+            self.assertEqual(product.get("manufacturer_part_number"), values["mpn"])
+            self.assertEqual(product.get("part_number"), "")
+            self.assertEqual(product.get("partNumber"), "")
+            self.assertTrue(product.get("suppress_public_part_number"))
+            self.assertEqual(emitted.get("manufacturer_part_number"), values["mpn"])
+            self.assertEqual(emitted.get("manufacturer_part_numbers"), [values["mpn"]])
+            self.assertEqual(emitted.get("part_number"), "")
+            self.assertFalse(emitted.get("manufacturer_part_number_is_composite", False))
+
+            self.assertEqual(approval.get("source_type"), "sfl_standard_hex_bolt_grade_match")
+            self.assertEqual(approval.get("part_number"), values["mpn"])
+            self.assertEqual(approval.get("property_class"), "8.8")
+            self.assertEqual(approval.get("head_style"), "hexagonal A/F")
+            self.assertEqual(approval.get("af_variant"), values["af_variant"])
+            self.assertEqual(approval.get("across_flats_mm"), values["across_flats_mm"])
+            self.assertEqual(approval.get("standard"), "SFL standard hexagonal head bolt - 21")
+            self.assertEqual(approval.get("source_catalogue_page"), "10")
+            self.assertGreaterEqual(len(approval.get("source_urls") or []), 2)
+            self.assertEqual(product.get("dimension_specs_mm"), [
+                {"name": name, "value_mm": value, "source": "product_name"}
+                for name, value in values["dimensions"].items()
+            ])
+
+            page_path = ROOT / "en" / "products" / f"{product['slug']}.html"
+            page = page_path.read_text(encoding="utf-8")
+            nodes, errors = jsonld_nodes(page)
+            self.assertEqual(errors, [])
+            product_nodes = [node for node in nodes if "Product" in types(node)]
+            self.assertEqual(len(product_nodes), 1)
+            self.assertEqual(product_nodes[0].get("sku"), product_id)
+            self.assertEqual(product_nodes[0].get("mpn"), values["mpn"])
+
+            title = re.search(r"<title[^>]*>(.*?)</title>", page, flags=re.I | re.S)
+            self.assertIsNotNone(title)
+            self.assertNotIn(values["mpn"], title.group(1))
+            description = re.search(
+                r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)["\']',
+                page,
+                flags=re.I | re.S,
+            )
+            self.assertIsNotNone(description)
+            self.assertNotIn(values["mpn"], description.group(1))
+            visible_part_row = re.search(
+                r'<strong>\s*Part Number\s*</strong>\s*<span>(.*?)</span>',
+                page,
+                flags=re.I | re.S,
+            )
+            self.assertIsNotNone(visible_part_row)
+            self.assertEqual(visible_part_row.group(1).strip(), "Available on request")
 
     def test_sfl_wheel_bolt_nut_mpn_pairs_use_component_numbers_and_preserve_assembly_reference(self) -> None:
         products = json.loads(
@@ -468,7 +583,7 @@ class MerchantReadinessTests(unittest.TestCase):
 
         report = build_mpn_review_queue(products)
         queued = {row["product_id"]: row for row in report["items"]}
-        self.assertEqual(report["summary"]["active_products_missing_mpn"], 165)
+        self.assertEqual(report["summary"]["active_products_missing_mpn"], 159)
         for product_id in held_ids:
             self.assertIn(product_id, queued)
             self.assertIsNone(queued[product_id]["mpn_candidate"], product_id)
