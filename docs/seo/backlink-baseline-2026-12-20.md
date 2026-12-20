@@ -252,3 +252,29 @@ Google Business Profile is not connected to the available publishing profile (th
 - **Competitor link baseline:** a dated three-domain provider comparison is now recorded in competitor-backlink-benchmark-2026-12-20.md. CV Spares remains unbenchmarked because the provider returned null fields, not zero.
 
 **Updated conclusion:** Souviks has one machine-discovery referring domain in the current third-party index, with five nofollow source-page rows. The repository has an explicit redirect contract for the agent hostname variants. The most concrete existing citation issue is the wrong Justdial product/application mapping; the main acquisition opportunity is a properly qualified local BCC&I MSME directory profile and relevant CV-industry editorial/technical contributions. The full first-party GSC Links export and live Cloudflare DNS/TLS verification remain open.
+
+## 12. Google Search Console “More sample links” export — 20 December 2026
+
+**Source file:** owner-uploaded `souviks.co.in-More sample links-2026-12-20.csv`  
+**Export date:** 20 December 2026  
+**Property:** `sc-domain:souviks.co.in` (as named by the export)  
+**CSV shape:** one column (`Linking page`), four data rows.
+
+| Linking page | Source-host classification |
+|---|---|
+| `https://fix-price-history-and-monito.souviks-website.pages.dev/en/forgot-password` | Souviks-labelled Cloudflare Pages preview hostname; likely controlled preview source, not earned external authority. |
+| `https://fix-price-history-and-monito.souviks-website.pages.dev/en/products/886720000004-water-pump-2518-e3-mod-high-flow` | Same preview hostname; second source page, not a separate referring domain. |
+| `https://sunaam.io/directory/bahula/car_parts/souviks-ondal` | Local business directory listing; actual destination URL, live state and link attribute not shown. |
+| `https://www.facebook.com/souviksandal/` | Branded/owned social profile; not an independent editorial endorsement. |
+
+### Reconciliation with the 15 December “Latest links” sample
+
+All four source-page URLs in this 20 December More sample links export exactly match the four rows already recorded from the 15 December Latest links export. The file adds a new export date and confirms those sample pages are still present in a second GSC export, but it does **not** add a new source page, source hostname or referring root domain relative to the existing sample.
+
+The CSV does not contain a destination URL, anchor text, link attribute, link count, last-crawled date or source-page status. It therefore cannot establish that any of these links is followed, currently live, or points to the canonical production host. In particular, the two preview rows should not be counted as external links and the Facebook profile should remain separately classified as an owned social profile.
+
+**Updated first-party sample position:** the 15 December Latest links export (four source-page rows) and the 20 December More sample links export (the same four source-page rows) currently provide four distinct linking pages across three hostnames in the examined samples: one likely controlled Cloudflare Pages preview hostname, Sunaam and Facebook. This remains a sample-level observation, not a complete referring-domain inventory. Do not sum the two exports to eight rows or three earned referring domains.
+
+### Next step
+
+Continue to require the authenticated GSC Links report exports for Top linking sites, Top linked pages and Top linking text, plus direct source/target checks. The More sample links CSV alone does not close BL-01.
