@@ -180,9 +180,54 @@ def main():
             json.dumps(categories, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
+    pending_records = []
+    for product in records:
+        product_id = str(product.get("id") or "").strip()
+        hsn_code = str(product.get("hsn_code") or "").strip()
+        pending_records.append({
+            "id": product_id,
+            "hsn_code": hsn_code,
+            "gst_rate_candidate": {
+                "total_rate_percent": 18,
+                "cgst_rate_percent": 9,
+                "sgst_rate_percent": 9,
+                "igst_rate_percent": 18,
+                "status": "candidate_for_accountant_review",
+                "effective_from": "2025-09-22",
+                "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
+                "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
+                "source_references": [
+                    "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+                    "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf",
+                ],
+                "last_checked_on": "2026-12-20",
+                "review_note": (
+                    "18% default GST rate recorded per Souviks instruction. This Fleetguard SKU "
+                    "is outside the 27 November 2026 accountant-approved catalogue scope. "
+                    "The rate is not invoice-ready until specifically approved; HSN classification "
+                    "and supplier-declared HSN evidence remain separate controls."
+                ),
+                "accountant_approval_required": True,
+                "invoice_ready": False,
+                "accountant_approval_status": "pending",
+            },
+        })
+    pending_gst_path = ROOT / "assets/data/fleetguard-pending-gst-2026-12-20.json"
+    pending_gst_path.write_text(
+        json.dumps({
+            "schema_version": 1,
+            "generated_on": "2026-12-20",
+            "source_manifest": ".github/fleetguard-payload-2026-12-20/",
+            "record_count": len(pending_records),
+            "note": "All Fleetguard additions remain pending accountant GST approval. Listing rate is 18%; do not mark invoice-ready.",
+            "records": pending_records,
+        }, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     print(
         f"Fleetguard import applied: {inserted} inserted, {updated} already present/updated, "
-        f"{len(records)} source records, {len(seen_ids)} unique SKUs."
+        f"{len(records)} source records, {len(seen_ids)} unique SKUs; "
+        f"{len(pending_records)} pending GST candidates written."
     )
 
 

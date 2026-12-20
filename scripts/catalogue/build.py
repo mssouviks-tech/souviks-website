@@ -588,6 +588,37 @@ def reconcile_catalogue_projections():
         raise SystemExit(f"Invalid GST rate candidate manifest: {exc}")
     source_gst_records = gst_rate_overrides_data.get("records") if isinstance(gst_rate_overrides_data, dict) else None
     source_pending_gst_records = gst_rate_overrides_data.get("pending_records", []) if isinstance(gst_rate_overrides_data, dict) else []
+    # Fleetguard additions made after the 27 November accountant approval have
+    # their own dated pending candidate manifest. They inherit the 18% default
+    # rate but must not be promoted to invoice-ready without approval.
+    fleetguard_pending_path = ROOT / "assets/data/fleetguard-pending-gst-2026-12-20.json"
+    try:
+        fleetguard_pending_data = json.loads(fleetguard_pending_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Invalid Fleetguard pending GST manifest: {exc}")
+    fleetguard_pending_records = fleetguard_pending_data.get("records") if isinstance(fleetguard_pending_data, dict) else None
+    if (
+        fleetguard_pending_data.get("schema_version") != 1
+        or fleetguard_pending_data.get("record_count") != 147
+        or not isinstance(fleetguard_pending_records, list)
+        or len(fleetguard_pending_records) != 147
+    ):
+        raise SystemExit("Fleetguard pending GST manifest has an unsupported schema or count")
+    existing_pending_ids = {
+        text(record.get("id")) for record in source_pending_gst_records
+        if isinstance(record, dict) and text(record.get("id"))
+    }
+    fleetguard_pending_ids = [
+        text(record.get("id")) for record in fleetguard_pending_records
+        if isinstance(record, dict) and text(record.get("id"))
+    ]
+    if (
+        len(fleetguard_pending_ids) != 147
+        or len(set(fleetguard_pending_ids)) != 147
+        or existing_pending_ids.intersection(fleetguard_pending_ids)
+    ):
+        raise SystemExit("Fleetguard pending GST IDs are blank, duplicated or overlap the existing pending batch")
+    source_pending_gst_records = [*source_pending_gst_records, *fleetguard_pending_records]
     if (
         gst_rate_overrides_data.get("schema_version") != 2
         or not isinstance(source_gst_records, list)
