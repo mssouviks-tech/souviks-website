@@ -98,7 +98,7 @@ The current public listing shows 094342 16018, mssouvik@gmail.com and 06:00–21
 
 ## 8. Second GSC export — More sample links, 20 December 2026
 
-Owner-uploaded file: `souviks.co.in-More sample links-2026-12-20.csv`.
+Owner-uploaded file: `docs/seo/source-evidence/gsc-more-sample-links-2026-12-20.csv` (original export preserved in this PR).
 
 The file contains one column, `Linking page`, and four data rows. They are:
 - `https://fix-price-history-and-monito.souviks-website.pages.dev/en/forgot-password`
