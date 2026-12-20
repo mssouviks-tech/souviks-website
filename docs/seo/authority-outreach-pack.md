@@ -177,3 +177,14 @@ The complete referring-domain baseline remains open. The four-row GSC Links samp
 **New evidence gate:** do not set the 12–20 referring-domain target as a performance commitment until a complete Top linking sites/Top linked pages export and a current third-party referring-domain inventory are available. Ahrefs endpoints are plan-restricted on both connected accounts; no upgrade, paid tool or membership is approved.
 
 No outreach, listing submission, membership application, sponsorship or paid placement has been initiated.
+
+
+## 12. GSC-informed link-worthy asset priority — 20 December 2026
+
+The live authenticated Supermetrics GSC pull for 21 September–19 December 2026 found the Tata Signa vehicle landing page at 861 impressions / 12 clicks (average position 11.57). Identifiable query rows include `tata signa parts` (19 impressions), `tata signa parts catalogue` (9), `tata signa parts catalogue pdf` (4), and `tata signa spare parts price list` (15). Most page impressions were anonymised as `(unknown)`, so this is a directional topic signal, not a complete query list.
+
+**Next resource to prepare:** *Tata Signa Parts Identification & RFQ Checklist*. It should help a workshop/fleet buyer provide exact variant, chassis, model year, engine/emissions, axle/wheel configuration, installed part references and clear photos so the right item can be confirmed. Include links to existing verified vehicle/product catalogue pages. Do not publish a downloadable static price list, disclose private/internal SKUs, claim unverified fitment, or include unsupported authorisation claims.
+
+A secondary TVS Girling master-cylinder identification note may be prepared from the 29068161 page-filtered query signal, but any vehicle application must remain within the current supplier evidence.
+
+The draft resource should be reviewed by a named technical owner before publication. No publication or outreach has been initiated. See [Supermetrics GSC capability check — 20 December 2026](supermetrics-gsc-capability-check-2026-12-20.md).
