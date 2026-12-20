@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Idempotently import the scoped Fleetguard additions manifest into the catalogue master.
+"""Idempotently import the image-backed Fleetguard additions manifest into the catalogue master.
 
 The compressed manifest is stored as ordered base64 text shards so GitHub Actions
 can reconstruct the exact source JSON without relying on Git LFS or generated files.
@@ -14,8 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE_PATH = ROOT / "assets/data/catalogue-index.json"
 CATEGORIES_PATH = ROOT / "assets/data/categories.json"
-PAYLOAD_DIR = ROOT / ".github/fleetguard-payload-2026-12-20"
-EXPECTED_COUNT = 147
+PAYLOAD_DIR = ROOT / ".github/fleetguard-payload-2026-12-21"
+EXPECTED_COUNT = 222
 EXPECTED_GST_RATE = 18
 EXPECTED_DISCOUNT = 5
 
@@ -136,24 +136,35 @@ def main():
     for source in records:
         if not isinstance(source, dict):
             raise SystemExit("Every Fleetguard additions record must be an object.")
-        validate_record(source, seen_ids)
-        product_id = str(source["id"]).strip()
         category_id = str(source.get("category_id") or "").strip()
         category = categories_by_id.get(category_id)
         if category is None:
-            raise SystemExit(f"{product_id}: unknown category {category_id!r}.")
+            raise SystemExit(f"{source.get('id')}: unknown category {category_id!r}.")
+        subcategory_id = str(source.get("subcategory_id") or "").strip()
         subcategories = category.get("subcategories")
         if not isinstance(subcategories, list):
             raise SystemExit(f"{category_id}: category subcategories must be an array.")
-        subcategory_id = str(source.get("subcategory_id") or "").strip()
-        subcategory_name = str(source.get("subcategory_name") or source.get("subcategory") or "").strip()
-        if not any(
-            isinstance(item, dict) and str(item.get("id") or "").strip() == subcategory_id
-            for item in subcategories
-        ):
-            subcategories.append({"id": subcategory_id, "name": subcategory_name})
+        subcategory = next(
+            (
+                item for item in subcategories
+                if isinstance(item, dict) and str(item.get("id") or "").strip() == subcategory_id
+            ),
+            None,
+        )
+        canonical_subcategory_name = (
+            str(subcategory.get("name") or "").strip()
+            if subcategory else str(source.get("subcategory_name") or source.get("subcategory") or "").strip()
+        )
+        if not subcategory and canonical_subcategory_name:
+            subcategories.append({"id": subcategory_id, "name": canonical_subcategory_name})
+            categories_by_id[category_id] = category
             changed_categories = True
-
+        source["category_name"] = str(category.get("name") or "").strip()
+        source["category"] = source["category_name"]
+        source["subcategory_name"] = canonical_subcategory_name
+        source["subcategory"] = canonical_subcategory_name
+        validate_record(source, seen_ids)
+        product_id = str(source["id"]).strip()
         current = catalogue_by_id.get(product_id)
         if current is None:
             catalogue.append(dict(source))
@@ -212,14 +223,14 @@ def main():
                 "accountant_approval_status": "pending",
             },
         })
-    pending_gst_path = ROOT / "assets/data/fleetguard-pending-gst-2026-12-20.json"
+    pending_gst_path = ROOT / "assets/data/fleetguard-pending-gst-2026-12-21.json"
     pending_gst_path.write_text(
         json.dumps({
             "schema_version": 1,
-            "generated_on": "2026-12-20",
-            "source_manifest": ".github/fleetguard-payload-2026-12-20/",
+            "generated_on": "2026-12-21",
+            "source_manifest": ".github/fleetguard-payload-2026-12-21/",
             "record_count": len(pending_records),
-            "note": "All Fleetguard additions remain pending accountant GST approval. Listing rate is 18%; do not mark invoice-ready.",
+            "note": "All 222 image-backed Fleetguard additions remain pending accountant GST approval. Listing rate is 18%; do not mark invoice-ready.",
             "records": pending_records,
         }, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
