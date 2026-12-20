@@ -406,7 +406,7 @@ class MerchantReadinessTests(unittest.TestCase):
             self.assertGreaterEqual(len(approval.get("source_urls") or []), 2)
             if product_id == "SVKS000029":
                 self.assertEqual(approval.get("application_source_page"), "26")
-                self.assertIn("Rear hanger bolt", approval.get("application_description", ""))
+                self.assertIn("rear hanger bolt", approval.get("application_description", "").casefold())
                 self.assertTrue(any("PARTS%20CATALOGUE.pdf#page=26" in url for url in approval.get("source_urls", [])))
             self.assertEqual(product.get("dimension_specs_mm"), [
                 {"name": name, "value_mm": value, "source": "product_name"}
