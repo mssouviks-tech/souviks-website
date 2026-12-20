@@ -59,3 +59,15 @@ Additional public checks found:
 The public Souviks Contact page currently displays +91 94343 31896 and +91 79082 15701, Andal More, Mon–Sat 07:00–19:30 and Sunday 08:00–19:00. Do not copy older directory data into new citations until the owner confirms the canonical NAP and map pin.
 
 No listing has been edited, no organisation contacted and no paid link or membership activity initiated.
+
+
+## 6. Supermetrics GSC connector test — 20 December 2026
+
+The connected Supermetrics Google Search Console source `GW` is authenticated for `sc-domain:souviks.co.in`. A fresh page-filtered Search Analytics query succeeded for 21 September–19 December 2026. However, field discovery returned 64 fields and no Links-report fields (Top linking sites, Top linked pages, top linking text, linking page, target URL, anchor text or referring domain). Available report types are Default, Error Counts, Error Samples, Search Appearance, Sitemaps and Standard. The Supermetrics GSC connection is working, but this connector does not expose the GSC Links report.
+
+The official Search Console API reference lists Search Analytics, Sitemaps, Sites and URL Inspection; it does not list a Links report API service: https://developers.google.com/webmaster-tools/v1/api_reference_index. Google's Links report is exported from the authenticated UI: https://support.google.com/webmasters/answer/9049606?hl=en.
+
+Direct property entry point:
+`https://search.google.com/search-console/links?resource_id=sc-domain%3Asouviks.co.in`
+
+Fresh page-level and query-level Search Analytics evidence, plus the resource recommendation based on Tata Signa demand, is recorded in [Supermetrics GSC capability check — 20 December 2026](supermetrics-gsc-capability-check-2026-12-20.md). These search-performance data are not backlink data and do not close the complete referring-domain baseline.
