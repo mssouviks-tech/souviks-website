@@ -68,7 +68,7 @@ The strategy notes that comparable Domain Rating/Authority, referring-domain cou
 
 - [ ] For the 60 target queries, record current India SERP page types, top ranking URLs, intent and observed snippets.
 - [ ] Record competitor page-level content, product taxonomy, internal paths and exact-reference handling for each comparable search intent.
-- [x] Establish Souviks' referring-domain baseline and obtain the same third-party index snapshot for the three named competitors. The 13 December DataForSEO comparison is recorded below. Search Console Links remains unavailable as a separate first-party data source.
+- [ ] Complete Souviks' referring-domain baseline and obtain a comparable current third-party index snapshot for the three named competitors. The 13 December DataForSEO comparison is a dated historical sample (10 links from one nofollow referring domain, with stale 404 source/target rows); the 15 December GSC export is a four-row linking-page sample; Ahrefs referring-domain endpoints are plan-restricted. See `docs/seo/backlink-baseline-2026-12-20.md`. Search Console Links remains a separate first-party evidence source.
 - [ ] Collect the same third-party referring-domain and link-quality indicators for the three competitor domains, annotating tool and date.
 - [ ] Separate link relevance/editorial context from third-party authority scores.
 - [ ] Re-run the comparison quarterly and after major catalogue/content releases.
