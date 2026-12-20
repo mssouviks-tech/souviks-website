@@ -176,3 +176,40 @@ Google's own documentation says its Links report is a sample rather than a compl
 The live Search Analytics snapshot is recorded in [Supermetrics GSC capability check — 20 December 2026](supermetrics-gsc-capability-check-2026-12-20.md). It identified the Tata Signa vehicle page as a useful link-worthy resource opportunity (861 impressions / 12 clicks in the 90-day period; identifiable queries include “tata signa parts”, “tata signa parts catalogue” and “tata signa spare parts price list”). This supports preparing an identification/RFQ checklist, not publishing a static price list.
 
 **Current decision:** GSC authentication is confirmed and Search Analytics data has been retrieved. The complete GSC Links export remains outstanding because the current Supermetrics connector does not expose it; no backlink count is inferred from the Search Analytics rows.
+
+## 10. OpenSEO live backlink recheck — 20 December 2026
+
+A refreshed OpenSEO / DataForSEO Backlinks API collection was completed on 20 December 2026 for `souviks.co.in`, scope `subdomains`. The individual backlink profile returned five source-page rows grouped under one referring domain. The overview summary reports 10 backlinks, five referring pages and one referring domain; each displayed source-page row has `linksCount: 2`, explaining the 10-link total.
+
+| Metric | OpenSEO result, fetched 20 Dec 2026 |
+|---|---:|
+| Backlinks | 10 |
+| Referring domains | 1 |
+| Referring pages | 5 |
+| Dofollow rows | 0 |
+| Nofollow rows | 5 |
+| Broken backlinks / pages in summary | 0 / 0 |
+| Referring-domain spam score | 5 |
+| Referring domain | `agenttru.st` |
+
+All five returned rows have `rel=nofollow noopener`, rank 0 and spam score 5. Their source pages are:
+- `https://agenttru.st/agent/souviks.co.in` → `https://souviks.co.in/.well-known/agent-card.json`
+- `https://agenttru.st/agent/ww.souviks.co.in` → `https://ww.souviks.co.in/.well-known/agent-card.json`
+- `https://agenttru.st/agent/wwww.souviks.co.in` → `https://wwww.souviks.co.in/.well-known/agent-card.json`
+- `https://agenttru.st/agent/qqq.souviks.co.in` → `https://qqq.souviks.co.in/.well-known/agent-card.json`
+- `https://agenttru.st/agent/wwe.souviks.co.in` → `https://wwe.souviks.co.in/.well-known/agent-card.json`
+
+The provider overview's spam-filtered and unfiltered totals are identical (10 backlinks / one referring domain). This does not validate the HTTP status of each target URL: the API's `isBroken=false` is a provider status field, not a fresh browser fetch in this audit. The public AgentTru.st profile currently describes the Souviks Catalogue Agent and says that it checked hostname control, not operator identity. Keep this in the machine-discovery category, not editorial authority or an independent partner endorsement.
+
+**Reconciliation with the earlier 13 December snapshot:** the 20 December result repeats the same one-domain/five-page/10-link profile and same five hostname variants. It strengthens confidence that the provider's index is stable; it does not create new referring-domain growth. No link acquisition, listing submission, disavowal or outreach has been performed.
+
+### BL-07 status
+
+The third-party provider inventory requirement is now partially satisfied: a dated 20 December provider export is recorded with source/target URLs, link attributes, first/last seen, spam score and root-domain grouping. It does **not** constitute a multi-provider or independently verified full-link inventory. The remaining P0 work is the complete GSC UI export (Top linking sites, Top linked pages, Top linking text) and direct live checks of source/target URLs.
+
+### Next backlink work
+
+1. Obtain the GSC Links UI exports for the property and retain the original files.
+2. Directly test production and non-production agent-card hosts; confirm which hostnames are actually controlled and intended, and redirect/retire accidental variants only after DNS and service ownership are confirmed.
+3. Correct existing directory NAP/product errors through owner-controlled accounts after business details are confirmed.
+4. Only then qualify relevant industry citations, supplier listings and trade references; do not buy links or treat nofollow machine listings as authority acquisition.
