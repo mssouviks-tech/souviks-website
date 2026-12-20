@@ -204,15 +204,15 @@ The current official MSME Directory landing page is the strongest immediate loca
 
 Before any submission, confirm in writing: (a) whether a West Bengal proprietorship based in Andal/Durgapur is eligible; (b) free vs paid options and all recurring/one-time fees; (c) whether the profile includes a clickable external website URL; (d) whether the listing is public and indexable; (e) what documents are required for verification; and (f) how corrections/removal work. Do not assume the directory's advertised search visibility means that a followed backlink is included.
 
-Official page: https://msme.bengalchamber.com/  
+Official page: https://msme.bengalchamber.com/
 Published registration route (do not submit until owner approval): https://forms.gle/t6vSm2SiHWRcJgMM7
 
 ### P2 — Bengal Chamber membership / Durgapur-Asansol activity
 
 The Chamber's 2026–27 Expert Committees page lists a Durgapur Asansol Focus Committee, MSME National Committee, Shipping and Logistics National Committee, International Trade National Committee and Manufacturing National Committee. Committee access is for member organisations and has an eligibility process. Membership benefits, proprietor eligibility and fees are not fully stated on the public page; request the current written schedule before considering membership.
 
-Official committee page: https://bengalchamber.com/expert-committees.html  
-Membership information: https://bengalchamber.com/memberships.html  
+Official committee page: https://bengalchamber.com/expert-committees.html
+Membership information: https://bengalchamber.com/memberships.html
 Published committee contact: bencham@bengalchamber.com
 
 ### P2 — Indian Chamber of Commerce (ICC): optional, not a backlink purchase
@@ -221,23 +221,23 @@ The current ICC page lists Associate membership and related business services. A
 
 ICC may be considered only if export-networking, buyer-seller meets, Certificate of Origin services or trade delegations are commercially useful. It should not be joined solely for a directory entry or backlink.
 
-Official membership page: https://indianchamber.org/membership/  
-Published Associate form/fee schedule: https://indianchamber.org/upload/pdf/new-associate-membership-form.pdf  
+Official membership page: https://indianchamber.org/membership/
+Published Associate form/fee schedule: https://indianchamber.org/upload/pdf/new-associate-membership-form.pdf
 ICC membership contact: debasis.gupta@indianchamber.net
 
 ### P3 — Durgapur Chamber of Commerce & Industry (DCCI)
 
 DCCI publishes a contact route at info@dcci.org.in / +91-343-258-2342, Nachan Road, Benachity, Durgapur-13. However, its public members page still displays an Executive Committee year of 2015–16. Treat the website's membership directory details as stale. Before any membership decision, request a current member list, proprietorship eligibility, fee schedule and actual member services directly from the Chamber.
 
-Official contact page: https://www.dcci.org.in/contact  
+Official contact page: https://www.dcci.org.in/contact
 Members page (visibly dated 2015–16): https://dcci.org.in/members
 
 ### P2 — MotorIndia technical/editorial contribution
 
 MotorIndia's current About page confirms that its editorial scope covers commercial vehicles, component suppliers, dealers, fleets and aftermarket. This makes a technically reviewed Souviks explainer potentially relevant. The Advertise page is a paid advertising route and must not be mistaken for editorial submission. The next appropriate step, after the Tata Signa checklist has a named technical reviewer and owner sign-off, is to ask the publisher for its editorial contribution and speaker-opportunity process; do not buy advertorials or links.
 
-About: https://www.motorindiaonline.in/about-us/  
-Advertising contact page (paid placement route only): https://www.motorindiaonline.in/advertise/  
+About: https://www.motorindiaonline.in/about-us/
+Advertising contact page (paid placement route only): https://www.motorindiaonline.in/advertise/
 Published advertising contact: bala@motorindiaonline.in / +91 9840597082
 
 ### Existing directory corrections — priority before new citations
