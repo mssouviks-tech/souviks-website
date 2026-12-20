@@ -44,3 +44,18 @@ The `Last crawled` values show Google crawled those source pages on 25 November 
 5. If a complete competitor-grade link graph is required, use an entitled backlink index; do not upgrade or purchase a plan without approval.
 
 **P0 status:** a first-party GSC Links sample has been reviewed. The programme's complete referring-domain/backlink baseline remains open.
+
+
+## 5. Wider external-citation and directory-quality checks — 20 December 2026
+
+The 15 December file remains a four-row source-page sample, not a complete link graph. The current follow-up is recorded in [Backlink and external citation baseline — 20 December 2026](backlink-baseline-2026-12-20.md).
+
+Additional public checks found:
+- **AgentTru.st:** the current public directory page is a machine-readable Souviks Catalogue Agent profile and advertises `wwe.souviks.co.in/.well-known/agent-card.json`. It says hostname control was checked, not the operator's business identity; direct access to the advertised host/card was unavailable in this review. Treat this as an unverified technical discovery reference, not a confirmed editorial link.
+- **BharatiBiz:** the public Souviks listing shows phone `094342 16018`, email `mssouvik@gmail.com`, and hours 06:00–21:00 daily, and says no website URL is listed. These details differ from the current Souviks Contact page. Verify control and current business details before correcting or claiming the listing.
+- **Justdial:** the currently crawled Asansol Wheel Spare Parts result associates Souviks with a “Rear Hatchback Hinge Kit” for hatchback vehicles, despite Souviks' public site describing a commercial-vehicle parts business. This is a data-quality correction lead, not a useful backlink. Verify the owner listing and product mapping before requesting an edit.
+- **Bengal Chamber MSME Business Directory:** the official directory presents a possible West Bengal business-profile opportunity. Eligibility, costs, profile fields and website-link policy still need confirmation; no form has been submitted and no contact has been made.
+
+The public Souviks Contact page currently displays +91 94343 31896 and +91 79082 15701, Andal More, Mon–Sat 07:00–19:30 and Sunday 08:00–19:00. Do not copy older directory data into new citations until the owner confirms the canonical NAP and map pin.
+
+No listing has been edited, no organisation contacted and no paid link or membership activity initiated.
