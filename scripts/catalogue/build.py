@@ -399,6 +399,7 @@ def reconcile_catalogue_projections():
             or source_type not in {
                 "manufacturer_catalogue_visual_match",
                 "uploaded_tvs_catalogue_exact_dimension_match",
+                "sfl_standard_hex_bolt_grade_match",
                 "uploaded_sfl_catalogue_bolt_nut_pair",
             }
             or text(approval.get("confidence")) != "high"
@@ -473,6 +474,89 @@ def reconcile_catalogue_projections():
                 or text(product.get("product_name") or product.get("name")) != expected["product_name"]
             ):
                 raise SystemExit(f"TVS SFL evidence identity does not match catalogue SKU: {product_id}")
+        elif source_type == "sfl_standard_hex_bolt_grade_match":
+            expected = {
+                "SVKS000008": {
+                    "product_name": "10 x 1.5 x 35 bolt",
+                    "part_number": "212103035-0201",
+                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 35},
+                    "across_flats_mm": 17,
+                    "af_variant": "old",
+                },
+                "SVKS000044": {
+                    "product_name": "14 x 1.5 x 50 bolt",
+                    "part_number": "212143050-0201",
+                    "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 50},
+                    "across_flats_mm": 22,
+                    "af_variant": "old",
+                },
+                "SVKS000045": {
+                    "product_name": "14 x 1.5 x 60 bolt",
+                    "part_number": "212143060-0201",
+                    "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 60},
+                    "across_flats_mm": 22,
+                    "af_variant": "old",
+                },
+                "SVKS000046": {
+                    "product_name": "14 x 1.5 x 75 bolt",
+                    "part_number": "212143075-0200",
+                    "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 75},
+                    "across_flats_mm": 22,
+                    "af_variant": "old",
+                },
+                "SVKS000059": {
+                    "product_name": "16 x 1.5 x 100 bolt",
+                    "part_number": "212163100-0200",
+                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 100},
+                    "across_flats_mm": 24,
+                    "af_variant": "standard_24mm",
+                },
+                "SVKS000070": {
+                    "product_name": "16 x 1.5 x 50 bolt",
+                    "part_number": "212163050-0201",
+                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 50},
+                    "across_flats_mm": 24,
+                    "af_variant": "standard_24mm",
+                },
+            }.get(product_id)
+            source_urls = approval.get("source_urls")
+            if (
+                expected is None
+                or text(approval.get("brand_id")) != "tvs-girling"
+                or text(approval.get("product_name")) != expected["product_name"]
+                or part_number != expected["part_number"]
+                or text(approval.get("property_class")) != "8.8"
+                or text(approval.get("head_style")) != "hexagonal A/F"
+                or text(approval.get("af_variant")) != expected["af_variant"]
+                or approval.get("across_flats_mm") != expected["across_flats_mm"]
+                or text(approval.get("standard")) != "SFL standard hexagonal head bolt - 21"
+                or text(approval.get("source_catalogue_page")) != "10"
+                or not isinstance(source_urls, list)
+                or len(source_urls) < 2
+            ):
+                raise SystemExit(f"Invalid SFL standard hex-bolt grade evidence for {product_id!r}")
+            allowed_hosts = {"dsons.net", "scribd.com"}
+            for source_url in source_urls:
+                parsed = urlparse(text(source_url))
+                if parsed.scheme != "https" or parsed.hostname not in allowed_hosts:
+                    raise SystemExit(f"Unapproved SFL standard hex-bolt evidence URL: {source_url!r}")
+            if (
+                product.get("active") is False
+                or text(product.get("brand_id")).casefold() != "tvs-girling"
+                or text(product.get("product_name") or product.get("name")) != expected["product_name"]
+                or text(product.get("part_number") or product.get("partNumber"))
+            ):
+                raise SystemExit(f"SFL standard hex-bolt evidence identity does not match catalogue SKU: {product_id}")
+            actual_dimensions = {}
+            for dimension in product.get("dimension_specs_mm") or []:
+                if not isinstance(dimension, dict):
+                    continue
+                try:
+                    actual_dimensions[text(dimension.get("name"))] = float(dimension.get("value_mm"))
+                except (TypeError, ValueError):
+                    continue
+            if any(actual_dimensions.get(name) != value for name, value in expected["dimensions"].items()):
+                raise SystemExit(f"SFL standard hex-bolt dimensions do not match catalogue SKU: {product_id}")
         else:
             expected = {
                 "SVKS000811": {
