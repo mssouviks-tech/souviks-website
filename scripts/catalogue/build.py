@@ -535,7 +535,7 @@ def reconcile_catalogue_projections():
                 or len(source_urls) < 2
             ):
                 raise SystemExit(f"Invalid SFL standard hex-bolt grade evidence for {product_id!r}")
-            allowed_hosts = {"dsons.net", "scribd.com", "pssao.com"}
+            allowed_hosts = {"dsons.net", "www.dsons.net", "scribd.com", "www.scribd.com", "pssao.com"}
             for source_url in source_urls:
                 parsed = urlparse(text(source_url))
                 if parsed.scheme != "https" or parsed.hostname not in allowed_hosts:
