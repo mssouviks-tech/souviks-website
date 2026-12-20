@@ -699,3 +699,14 @@ Source provenance: uploaded `SFL.pdf`, SHA-256 `f6af4ba895402db31f748770b9a83f40
 - [ ] Still obtain Top linking sites, Top linked pages and Top linking text UI exports. The new More sample links file does not contain destination URLs, anchors, link attributes or crawl dates, and adds no new source page/hostname to the previously examined sample.
 
 **Counting rule:** do not add the two CSVs together as eight unique linking pages. The 20 December file is a second export of the same four source pages; it is evidence of repeated sample presence, not backlink growth.
+
+## 20 December 2026 — SFL residual MPN sweep and manifest reconciliation
+
+- [x] Rechecked the full uploaded SFL catalogue's remaining HCV, Tata LCV, passenger-car and tractor fastener references against the current active catalogue index.
+- [x] Recomputed the no-identifier queue from the PR branch using the correct definition (both `part_number` and `manufacturer_part_number` blank): **165 / 2,068 active products**, including 81 TVS Girling and 82 Fasteners & Hardware products.
+- [x] Reconciled all six records in `assets/data/product-mpn-evidence-2026-12-19.json` against source product records and the generated catalogue index. The three composite bolt-and-nut MPNs retain their original assembly part numbers and use bolt-plus-nut order.
+- [x] Recorded the additional exact-dimension but variant-ambiguous SFL overlaps in `docs/seo/mpn-gap-review-2026-12-19.md`. These remain blank: generic M10 joint bolts (A/F and nut variants unresolved), generic M14 hanger bolts/nut (application/locking type unresolved), M16 generic nut (castle profile/grade unresolved), M16x1.5x100 generic bolt (Eicher rim application unproven), and M16x1.5x50 generic bolt (Spicer crown-bolt identity unproven).
+- [x] Reviewed Tata LCV, Tata Ace, passenger-car and tractor sections; no further exact product identity + dimension + application match was supported.
+- [ ] Continue the remaining 165 only from exact manufacturer/supplier evidence. Do not assign the closest same-size catalogue reference or infer manufacturer numbers from HSN/stock references.
+- [ ] Keep PR #291 Draft; the latest docs-only change is not a generated catalogue build or a CI verification.
+
