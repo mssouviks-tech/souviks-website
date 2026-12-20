@@ -36,6 +36,7 @@
 
 - [Parts Identification Centre](content-drafts/parts-identification-centre.md) — proposed central part-identification resource; no route created.
 - [Vehicle Fitment Reference Centre](content-drafts/vehicle-fitment-reference-centre.md) — proposed index into existing vehicle/product records; no route created.
+- [Tata Signa Parts Identification & RFQ Checklist](content-drafts/tata-signa-parts-identification-checklist.md) — GSC-informed internal draft for workshops/fleets; not published and requires technical/owner approval.
 - [Knowledge Centre drafts](content-drafts/knowledge-centre-drafts.md) — air brakes, filtration, clutch systems, suspension/steering; technical reviewers still required.
 - [Insights Report research design](insights-report-research-design.md) — research questions, sample, survey and consent controls; no interviews or survey conducted.
 
