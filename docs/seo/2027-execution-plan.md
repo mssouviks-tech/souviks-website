@@ -669,3 +669,24 @@ Source provenance: uploaded `SFL.pdf`, SHA-256 `f6af4ba895402db31f748770b9a83f40
 - [x] Inspected the complete connector field inventory (64 fields). It exposes Search Analytics and Sitemaps data, but no Links-report dimensions or report type. The absence is connector/API scope, not a connection failure.
 - [ ] Export GSC UI Links tables (Top linking sites / Top linked pages / Top linking text) using the property link recorded in the backlink baseline. Then reconcile root domains and live source/target URLs against a current third-party backlink dataset.
 - [ ] Prepare a reviewed Tata Signa Parts Identification & RFQ Checklist as a link-worthy asset. GSC query demand informs its topic; it must not become a downloadable live price list or reveal private/internal SKUs.
+
+## Backlink and external authority work — 20 December 2026
+
+### Completed in this working phase
+
+- [x] Created a Souviks project in OpenSEO and ran a current DataForSEO backlink overview/profile for souviks.co.in. The provider reports 10 backlinks across five source pages on one referring domain; all five displayed rows are nofollow and lead to the AgentTru.st machine-discovery listing.
+- [x] Reconciled the agent-card host variants against the repository redirect contract: apex, w, ww, ww2, wwe, wwww and qqq aliases are routed to the canonical www host. The DNS/custom-domain/TLS bindings remain infrastructure-side checks.
+- [x] Added a same-provider 20 December competitor backlink comparison for Souviks, PartsDeal and Trendy. CV Spares returned no usable profile data and is marked unbenchmarked, not zero.
+- [x] Audited public citation inconsistencies on Justdial and BharatiBiz. Justdial attaches Souviks to a Rear Hatchback Hinge Kit/Hatchback Vehicles; BharatiBiz displays a phone, email and hours different from the official contact page.
+- [x] Requalified local and industry prospects. The BCC&I MSME Business Directory is the top local citation prospect, subject to written eligibility/fee/website-link confirmation. DCCI's public member page is visibly stale (2015–16); ICC fees and terms must be confirmed; MotorIndia is a relevant technical/editorial target, but its advertised contact route is for paid advertising.
+- [x] Created or refreshed backlink, competitor benchmark, authority-outreach, GSC link review and index documents. No directory edits, external outreach, membership application, spend or paid link placement has been initiated.
+
+### Remaining owner-side / connected-account gates
+
+- [ ] Export GSC Links UI tables for Top linking sites, Top linked pages and Top linking text from property sc-domain:souviks.co.in. Supermetrics Search Analytics is authenticated but does not expose Links fields; OpenSEO's newly created project currently has no Google account connected; the authenticated browser session does not have Search Console open.
+- [ ] Verify Cloudflare DNS/custom-domain and TLS bindings for the documented legacy aliases. The code's 301 routing is verified; DNS control-plane state is not available in the current connected tools.
+- [ ] Correct the Justdial product/category mapping and BharatiBiz NAP only after the owner confirms canonical business data and provides owner-level listing access. Google Business Profile is not connected to the publishing profile.
+- [ ] After the directory terms are documented, decide whether BCC&I MSME listing has genuine business value and whether the profile should be submitted. Do not submit before eligibility, fee, data fields and owner approval.
+- [ ] Obtain a reconciled referring-domain export. The OpenSEO competitor comparison has provider total-count mismatches: PartsDeal headline 72 vs referring-domain table 66; Trendy headline 237 vs table 206. Treat both as vendor estimates pending a full data export or second provider.
+
+**Status:** the third-party backlink snapshot and prospect research are now substantially complete. The first-party GSC Links export, live DNS/TLS verification and owner-controlled profile corrections remain blocked by missing connected account access—not by a lack of research or code changes. Keep PR #291 Draft.
