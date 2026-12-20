@@ -242,6 +242,10 @@ def reconcile_catalogue_projections():
     
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
 
+    # Import the versioned Fleetguard additions manifest before projections are built.
+    runpy.run_path(str(ROOT / "scripts/catalogue/apply_fleetguard_additions.py"), run_name="__main__")
+    catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+
     def text(v):
         return str(v or "").strip()
 
@@ -1921,6 +1925,9 @@ def reconcile_catalogue_projections():
             "applications": public_applications(p.get("applications")),
             "featured": bool(p.get("featured")),
             "active": p.get("active") is not False,
+            "availability": text(p.get("availability")),
+            "availability_status": text(p.get("availability_status")),
+            "stock_status": text(p.get("stock_status")),
             "description": text(p.get("description")),
             "image_folder": text(p.get("image_folder") or p.get("id")),
             "gallery": list(p.get("gallery") or []),
@@ -1985,6 +1992,9 @@ def reconcile_catalogue_projections():
             "product_count": 0,
             "featured": bool(p.get("featured")),
             "active": p.get("active") is not False,
+            "availability": text(p.get("availability")),
+            "availability_status": text(p.get("availability_status")),
+            "stock_status": text(p.get("stock_status")),
             "weight": 100,
         }
     
@@ -2034,7 +2044,7 @@ def reconcile_catalogue_projections():
             "brand", "category_id", "category_name", "category",
             "subcategory_id", "subcategory_name", "subcategory",
             "image", "primary_image", "image_url", "card_image_url", "vehicles",
-            "applications", "featured", "active", "description",
+            "applications", "featured", "active", "availability", "availability_status", "stock_status", "description",
             "image_folder", "gallery", "gallery_dimensions",
             "catalogue_updated_at", "updated_at",
         )
@@ -2077,7 +2087,7 @@ def reconcile_catalogue_projections():
         "vehicles", "part_number", "manufacturer_part_number",
         "manufacturer_part_numbers", "alternate_part_numbers",
         "oem_numbers", "cross_references", "slug", "image",
-        "vehicle_count", "featured", "active", "approx_weight_g", "declared_net_content_g", "declared_net_content_status", "declared_net_content_source", "declared_net_content_notes", "dimensions_mm", "dimension_specs_mm", "weight_calculation_quantity", "dimensions_label", "dimensions_source", "calculated_weight_g", "weight_estimation_status", "weight_estimation_method", "weight_estimation_notes",
+        "vehicle_count", "featured", "active", "availability", "availability_status", "stock_status", "approx_weight_g", "declared_net_content_g", "declared_net_content_status", "declared_net_content_source", "declared_net_content_notes", "dimensions_mm", "dimension_specs_mm", "weight_calculation_quantity", "dimensions_label", "dimensions_source", "calculated_weight_g", "weight_estimation_status", "weight_estimation_method", "weight_estimation_notes",
         "manufacturer_weight_kg", "manufacturer_weight_status",
         "manufacturer_dimensions_mm", "manufacturer_dimension_specs",
         "manufacturer_spec_source", "manufacturer_spec_notes",
@@ -2525,6 +2535,9 @@ def reconcile_catalogue_projections():
             data["mrp"] = product.get("mrp")
             data["selling_price"] = product.get("selling_price")
             data["gst_rate_percent"] = product.get("gst_rate_percent")
+            data["availability"] = text(product.get("availability"))
+            data["availability_status"] = text(product.get("availability_status"))
+            data["stock_status"] = text(product.get("stock_status"))
             gst_candidate = product.get("gst_rate_candidate") if isinstance(product.get("gst_rate_candidate"), dict) else {}
             data["gst_rate_candidate_approved"] = (
                 gst_candidate.get("invoice_ready") is True
@@ -2805,9 +2818,21 @@ def reconcile_catalogue_projections():
             if price_history_html and not pricing_block_found:
                 raise SystemExit(f"Could not insert recorded price history panel in {path}")
 
-            # A priced product must not retain the template's stale "Price & availability on request" badge.
-            # Stock is still confirmed separately, so use an availability-only label once any price is shown.
-            if mrp_display is not None or selling_display is not None:
+            # Explicit stock state wins; otherwise preserve the conservative default for other brands.
+            if schema_availability_url(product) == "https://schema.org/InStock":
+                availability_label = {
+                    "en": "In Stock",
+                    "hi": "स्टॉक में उपलब्ध",
+                    "bn": "স্টকে উপলভ্য",
+                }.get(lang, "In Stock")
+                html = re.sub(
+                    r'(<span\b(?=[^>]*class=["\'][^"\']*\bpdp-stock\b[^"\']*["\'])[^>]*>).*?(</span>)',
+                    lambda match: match.group(1) + html_module.escape(availability_label, quote=False) + match.group(2),
+                    html,
+                    count=1,
+                    flags=re.I | re.S,
+                )
+            elif mrp_display is not None or selling_display is not None:
                 availability_label = {
                     "en": "Availability subject to confirmation",
                     "hi": "उपलब्धता की पुष्टि आवश्यक",

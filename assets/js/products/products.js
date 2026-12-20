@@ -1279,7 +1279,7 @@ ${galleryHtml}
             <div class="pdp-badges">
 
                 <span class="pdp-stock">
-                    ${product.selling_price !== null && product.selling_price !== undefined && product.selling_price !== "" || product.mrp !== null && product.mrp !== undefined && product.mrp !== "" ? "Availability subject to confirmation" : "Price &amp; availability on request"}
+                    ${["in stock", "in_stock", "instock"].includes(String(product.availability || product.availability_status || product.stock_status || "").trim().toLowerCase()) ? "In Stock" : (product.selling_price !== null && product.selling_price !== undefined && product.selling_price !== "" || product.mrp !== null && product.mrp !== undefined && product.mrp !== "" ? "Availability subject to confirmation" : "Price &amp; availability on request")}
                 </span>
 
                 <span class="pdp-genuine">
