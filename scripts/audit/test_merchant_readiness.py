@@ -392,7 +392,7 @@ class MerchantReadinessTests(unittest.TestCase):
         evidence = json.loads(
             (ROOT / "assets" / "data" / "product-mpn-evidence-2026-12-19.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(evidence["record_count"], 6)
+        self.assertEqual(evidence["record_count"], 12)
         approvals = {row["product_id"]: row for row in evidence["records"]}
         master = {row["id"]: row for row in products}
         projection = {row["id"]: row for row in projected}
