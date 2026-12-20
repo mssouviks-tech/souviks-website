@@ -108,7 +108,7 @@ jobs:
     if: ${{ github.actor != 'github-actions[bot]' }}
     runs-on: ubuntu-latest
     concurrency:
-      group: souviks-main-publisher
+      group: souviks-main-publisher-latest
       cancel-in-progress: true
 
     steps:
