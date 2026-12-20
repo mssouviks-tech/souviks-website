@@ -139,3 +139,18 @@ A current free Ahrefs Domain Rating lookup was run for Souviks and the three com
 - The full Ahrefs Site Explorer referring-domain/backlink endpoints returned an insufficient-plan error on the connected account. Do not infer that any domain has zero backlinks from this limitation.
 - The earlier DataForSEO review found one nofollow referring domain and five stale 404 source/target link records. That evidence remains weak and should not be presented as a complete backlink baseline.
 - The PDF's authority baseline requirement remains open until a usable Search Console Links export and a third-party referring-domain dataset can be reconciled. Domain Rating may be tracked separately as a comparative indicator only.
+
+## 8. Current backlink index comparison — 20 December 2026
+
+A fresh OpenSEO/DataForSEO Backlinks API comparison was fetched for Souviks, PartsDeal and Trendy using the same subdomain-inclusive scope. The full table and cautions are recorded in [Competitor backlink benchmark — 20 December 2026](competitor-backlink-benchmark-2026-12-20.md).
+
+| Domain | Backlinks | Referring domains | Backlink spam score | Broken backlinks | Interpretation |
+|---|---:|---:|---:|---:|---|
+| Souviks | 10 | 1 | 5 | 0 | Five source rows on agenttru.st, all nofollow; machine discovery, not editorial authority. |
+| PartsDeal | 91 | 72 | 47 | 0 | Larger domain count, but sample contains low-quality/automated sources; quality review required. |
+| Trendy | 2,496 | 237 | 18 | 2,226 | About 89.2% provider-flagged broken; 1,898 broken rows aggregate under one directory domain. Do not imitate raw volume. |
+| CV Spares | Not returned | Not returned | — | — | Provider response was null/empty, not a zero-backlink finding. |
+
+**Date correction:** section 7 is the earlier 13 December historical snapshot and must remain labelled historical. The 20 December results above supersede it for the current provider snapshot; the two dates are not combined into one trend because the 13 December snapshot used a different provider run and some returned counts have shifted.
+
+**Strategic response:** do not use a raw competitor backlink count as a ranking cause. Investigate the strongest relevant supplier, chamber, technical-publication and buyer-community references only. Trendy's enormous broken-link count and PartsDeal's high spam score reinforce the decision not to replicate volume-driven directory/automated link tactics. CV Spares needs another provider before any comparison.
