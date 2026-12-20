@@ -614,7 +614,7 @@ def reconcile_catalogue_projections():
     ]
     if (
         len(fleetguard_pending_ids) != 222
-        or len(set(fleetguard_pending_ids)) != 147
+        or len(set(fleetguard_pending_ids)) != 222
         or existing_pending_ids.intersection(fleetguard_pending_ids)
     ):
         raise SystemExit("Fleetguard pending GST IDs are blank, duplicated or overlap the existing pending batch")
