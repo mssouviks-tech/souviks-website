@@ -680,8 +680,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212103045-0201",
+    "manufacturer_part_numbers": [
+      "212103045-0201"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -747,8 +749,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212103050-0200",
+    "manufacturer_part_numbers": [
+      "212103050-0200"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -814,8 +818,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212103060-0201",
+    "manufacturer_part_numbers": [
+      "212103060-0201"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -1771,8 +1777,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212123045-0201",
+    "manufacturer_part_numbers": [
+      "212123045-0201"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -1905,8 +1913,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212123050-0200",
+    "manufacturer_part_numbers": [
+      "212123050-0200"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -1975,8 +1985,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212123060-0201",
+    "manufacturer_part_numbers": [
+      "212123060-0201"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -4217,8 +4229,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212163125-0200",
+    "manufacturer_part_numbers": [
+      "212163125-0200"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -4563,8 +4577,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212163060-0201",
+    "manufacturer_part_numbers": [
+      "212163060-0201"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
@@ -4631,8 +4647,10 @@
     ],
     "vehicles": [],
     "part_number": "",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "manufacturer_part_number": "212163075-0200",
+    "manufacturer_part_numbers": [
+      "212163075-0200"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
