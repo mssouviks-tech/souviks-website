@@ -195,3 +195,55 @@ The draft resource should be reviewed by a named technical owner before publicat
 A GSC-informed draft, [Tata Signa Parts Identification & RFQ Checklist](content-drafts/tata-signa-parts-identification-checklist.md), is now prepared for workshop, fleet and retailer audiences. It uses the existing Tata Signa page as its proposed destination and does not create a new route or duplicate catalogue. The draft explains the vehicle, chassis, engine/emission, axle, component-position, reference and photo details buyers should supply; includes quotation guidance; and preserves fitment/safety caveats.
 
 **Status:** internal draft only. It has not been added to the live page, published as a PDF, or sent to any external party. A qualified technical reviewer and owner approval are required before publication or outreach. It intentionally omits private/internal SKU values and static prices.
+
+## 14. Prospect qualification refresh — 20 December 2026
+
+### P1 — Bengal Chamber MSME Business Directory
+
+The current official MSME Directory landing page is the strongest immediate local-citation prospect identified. It describes a verified business directory for Kolkata/West Bengal MSMEs, with sector categories, contact details, PDF brochures/photo profiles, and visibility to Chamber members, stakeholders and international bodies. The page lists Shaswata Mukherjee (shaswata@bengalchamber.com, 9330679490) as contact and links to a Google registration form.
+
+Before any submission, confirm in writing: (a) whether a West Bengal proprietorship based in Andal/Durgapur is eligible; (b) free vs paid options and all recurring/one-time fees; (c) whether the profile includes a clickable external website URL; (d) whether the listing is public and indexable; (e) what documents are required for verification; and (f) how corrections/removal work. Do not assume the directory's advertised search visibility means that a followed backlink is included.
+
+Official page: https://msme.bengalchamber.com/  
+Published registration route (do not submit until owner approval): https://forms.gle/t6vSm2SiHWRcJgMM7
+
+### P2 — Bengal Chamber membership / Durgapur-Asansol activity
+
+The Chamber's 2026–27 Expert Committees page lists a Durgapur Asansol Focus Committee, MSME National Committee, Shipping and Logistics National Committee, International Trade National Committee and Manufacturing National Committee. Committee access is for member organisations and has an eligibility process. Membership benefits, proprietor eligibility and fees are not fully stated on the public page; request the current written schedule before considering membership.
+
+Official committee page: https://bengalchamber.com/expert-committees.html  
+Membership information: https://bengalchamber.com/memberships.html  
+Published committee contact: bencham@bengalchamber.com
+
+### P2 — Indian Chamber of Commerce (ICC): optional, not a backlink purchase
+
+The current ICC page lists Associate membership and related business services. A currently published Associate membership PDF explicitly includes proprietorship firms and provides turnover-based fee bands: annual subscription ₹6,000–₹25,000 plus admission fee ₹10,000 (or ₹15,000 above ₹100 crore), with 18% GST; annual fees depend on audited turnover. This PDF is an older published form, so confirm current rates, applicable category, all benefits and annual renewal in writing. The user has not supplied current turnover for fee-band selection; no total payable is calculated.
+
+ICC may be considered only if export-networking, buyer-seller meets, Certificate of Origin services or trade delegations are commercially useful. It should not be joined solely for a directory entry or backlink.
+
+Official membership page: https://indianchamber.org/membership/  
+Published Associate form/fee schedule: https://indianchamber.org/upload/pdf/new-associate-membership-form.pdf  
+ICC membership contact: debasis.gupta@indianchamber.net
+
+### P3 — Durgapur Chamber of Commerce & Industry (DCCI)
+
+DCCI publishes a contact route at info@dcci.org.in / +91-343-258-2342, Nachan Road, Benachity, Durgapur-13. However, its public members page still displays an Executive Committee year of 2015–16. Treat the website's membership directory details as stale. Before any membership decision, request a current member list, proprietorship eligibility, fee schedule and actual member services directly from the Chamber.
+
+Official contact page: https://www.dcci.org.in/contact  
+Members page (visibly dated 2015–16): https://dcci.org.in/members
+
+### P2 — MotorIndia technical/editorial contribution
+
+MotorIndia's current About page confirms that its editorial scope covers commercial vehicles, component suppliers, dealers, fleets and aftermarket. This makes a technically reviewed Souviks explainer potentially relevant. The Advertise page is a paid advertising route and must not be mistaken for editorial submission. The next appropriate step, after the Tata Signa checklist has a named technical reviewer and owner sign-off, is to ask the publisher for its editorial contribution and speaker-opportunity process; do not buy advertorials or links.
+
+About: https://www.motorindiaonline.in/about-us/  
+Advertising contact page (paid placement route only): https://www.motorindiaonline.in/advertise/  
+Published advertising contact: bala@motorindiaonline.in / +91 9840597082
+
+### Existing directory corrections — priority before new citations
+
+- Justdial: current results associate Souviks with a Rear Hatchback Hinge Kit and Hatchback Vehicles, which is inconsistent with the commercial-vehicle parts positioning. Correct the owner-controlled product/category association and verify the public website and address before pursuing more directory profiles.
+- BharatiBiz: current page displays phone 094342 16018, email mssouvik@gmail.com and 06:00–21:00 daily, and says no website is listed. This differs from Souviks' official contact page. Confirm canonical public phone, email, hours and address before editing; do not propagate the directory's values into new citations.
+- Sunaam and Facebook: both remain first-party GSC sample sources, but Sunaam was not directly readable and Facebook link target/rel values are not exposed by the CSV. Verify through owner-controlled profiles.
+
+**Execution boundary:** no emails, phone calls, contact forms, membership applications, directory updates, event registrations, paid placements or cash commitments have been made. Drafting and qualification are complete; external action requires verified owner account access and explicit business-owner approval.
