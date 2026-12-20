@@ -154,3 +154,25 @@ The Bengal Chamber’s official MSME directory describes business visibility and
 ## 8. Next review
 
 Re-run this audit only after the GSC Links exports and an entitled third-party link inventory are available. Preserve the same property, subdomain scope, country/language database, provider and collection date for comparisons. The six-month proposal of 12–20 new relevant referring domains remains a planning hypothesis; reassess it after the defensible starting baseline is established.
+
+
+## 9. Supermetrics Google Search Console capability check — 20 December 2026
+
+The connected Supermetrics Google Search Console source is authenticated for `sc-domain:souviks.co.in`. A fresh 90-day Search Analytics query completed successfully for 21 September–19 December 2026. However, the connector's 64-field discovery returns Search Analytics and Sitemaps fields only; it has no `Top linking sites`, `Top linked pages`, linking-page, destination-URL, link-text or referring-domain fields. The GSC data source exposes only the report types Default, Error Counts, Error Samples, Search Appearance, Sitemaps and Standard. This is not an authentication failure; the requested Links tables are not in the connector's supported schema.
+
+The official Search Console API reference lists Search Analytics, Sitemaps, Sites and URL Inspection services, but no Links report API service: https://developers.google.com/webmaster-tools/v1/api_reference_index. The Links report itself is available in the authenticated Search Console UI: https://support.google.com/webmasters/answer/9049606?hl=en.
+
+For the actual GSC link inventory, export from the Links UI:
+- External links → Top linking sites → MORE → export the full table.
+- External links → Top linked pages → MORE → export the full table.
+- Top linking text → export the table.
+- Drill into valuable or suspicious sites/pages to retain source linking-page and target-URL detail.
+
+Direct entry point for the connected property:
+`https://search.google.com/search-console/links?resource_id=sc-domain%3Asouviks.co.in`
+
+Google's own documentation says its Links report is a sample rather than a complete inventory, groups sites by root domain, may include links that are no longer live, and does not state whether a link is nofollow. The output must therefore be reconciled against a third-party live link index and direct source-page checks.
+
+The live Search Analytics snapshot is recorded in [Supermetrics GSC capability check — 20 December 2026](supermetrics-gsc-capability-check-2026-12-20.md). It identified the Tata Signa vehicle page as a useful link-worthy resource opportunity (861 impressions / 12 clicks in the 90-day period; identifiable queries include “tata signa parts”, “tata signa parts catalogue” and “tata signa spare parts price list”). This supports preparing an identification/RFQ checklist, not publishing a static price list.
+
+**Current decision:** GSC authentication is confirmed and Search Analytics data has been retrieved. The complete GSC Links export remains outstanding because the current Supermetrics connector does not expose it; no backlink count is inferred from the Search Analytics rows.
