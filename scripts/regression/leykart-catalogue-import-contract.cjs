@@ -64,7 +64,7 @@ if (imageBackedIds.length !== EXPECTED_IMAGE_BACKED_COUNT || noImageIds.length !
 const pendingGstRecords = gstManifest.pending_records || [];
 const fleetguardPendingRecords = fleetguardPending.records || [];
 if (catalogue.length !== 2305 || byId.size !== catalogue.length) {
-  throw new Error("Expected 2,230 unique canonical catalogue records including 90 ASK and 147 Fleetguard additions");
+  throw new Error("Expected 2,305 unique canonical catalogue records including 90 ASK and 222 Fleetguard additions");
 }
 if (products.length !== 2290 || projected.size !== products.length) {
   throw new Error("Expected 2,215 unique active product projections after adding Fleetguard");
