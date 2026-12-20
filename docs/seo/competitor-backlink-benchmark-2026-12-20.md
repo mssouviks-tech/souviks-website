@@ -65,3 +65,15 @@ Six-month targets of 12–20 new relevant referring domains, 5+ industry referen
 - For CV Spares, repeat with a distinct provider only when a suitable entitlement is available; do not use a zero placeholder.
 
 **Decision:** The competitor benchmark is now populated for Souviks, PartsDeal and Trendy; CV Spares remains unbenchmarked. It supports a relevance-first, quality-controlled link strategy, not a volume race.
+
+## 5. Reconciliation caveat: overview vs referring-domain table
+
+The provider's headline summary and its separate referring-domain list are not perfectly reconciled in the returned payloads:
+
+| Domain | Overview referring-domain summary | Referring-domain table totalCount |
+|---|---:|---:|
+| PartsDeal | 72 | 66 |
+| Trendy | 237 | 206 |
+| Souviks | 1 | 1 |
+
+The discrepancy is 6 domains for PartsDeal and 31 for Trendy. It may reflect endpoint aggregation/filtering differences, but the payload does not explain the delta. Keep the overview values as vendor-reported headline estimates and retain the table counts separately; do not add or average them. A new provider or downloadable full export would be needed to reconcile the discrepancy. This reinforces that these are indicative comparisons, not audited backlink inventories.
