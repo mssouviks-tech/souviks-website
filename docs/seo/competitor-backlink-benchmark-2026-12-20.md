@@ -1,10 +1,10 @@
 # Competitor backlink benchmark — 20 December 2026
 
-**Programme:** Souviks SEO Growth Programme 2027  
-**Property:** souviks.co.in  
-**Provider:** OpenSEO backlink tools using the DataForSEO Backlinks API  
-**Collection date:** 20 December 2026  
-**Scope:** Domain plus subdomains (subdomains)  
+**Programme:** Souviks SEO Growth Programme 2027
+**Property:** souviks.co.in
+**Provider:** OpenSEO backlink tools using the DataForSEO Backlinks API
+**Collection date:** 20 December 2026
+**Scope:** Domain plus subdomains (subdomains)
 **Purpose:** directional link-index comparison against the three competitor domains named in the consolidated SEO strategy.
 
 ## 1. Provider summary
