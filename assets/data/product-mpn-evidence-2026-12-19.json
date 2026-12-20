@@ -413,13 +413,12 @@
       "source_catalogue_page": "10",
       "source_urls": [
         "https://www.dsons.net/wp-content/uploads/2023/07/Fasteners-Catalogue.pdf#page=13",
-        "https://www.scribd.com/document/912641418/Stock-for-Customer-25-06-2025-2-edited",
         "https://pssao.com/catlog/sfl/PARTS%20CATALOGUE.pdf#page=26"
       ],
       "stock_list_date": "2025-06-25",
       "application_source_page": "26",
-      "application_description": "Rear hanger bolt, M12X1.5X50, part number 212123050-0200. No vehicle fitment is copied into the Souviks product record.",
-      "verification_method": "Matched the Souviks product's exact nominal diameter, 1.5 mm pitch and length to the supplier stock list's full 212-series part number. The SFL Standard Fasteners catalogue identifies Hexagonal Head Bolt - 21, lists the 8.8/10.9/12.9 quality options and old-A/F dimensions (M12 A/F 19 mm). Its codification example distinguishes the revised-A/F code marker from the old-A/F 212-series selection. The 212-series number is therefore selected as the 8.8 old-A/F standard hex-bolt code. SFL Parts Catalogue printed page 26 separately lists this exact M12X1.5X50 code as a rear hanger bolt; this source establishes a code and size only, and no Tata vehicle application is added to this generic Souviks record. No 10.9 or 12.9 alternative is substituted because an exact 8.8 match is present.",
+      "application_description": "SFL Parts Catalogue: REAR HANGER BOLT M12X1.5X50, part number 212123050-0200. This application description is provenance only; no vehicle fitment is added to the Souviks product record.",
+      "verification_method": "Matched the Souviks SKU's M12 nominal thread diameter, 1.5 mm pitch and 50 mm length to the explicit SFL Parts Catalogue entry on printed page 26: REAR HANGER BOLT, M12X1.5X50, PART No. 212123050-0200. The SFL Standard Fasteners catalogue identifies the standard hexagonal-head bolt family as Grade 8.8 / 10.9 / 12.9 and gives M12 old A/F as 19 mm; the 212-series code is the old-A/F selection. This is an exact dimension/code match, but the SFL application is a rear hanger bolt; no Tata 407 or other vehicle fitment is added to the generic Souviks product record.",
       "date_checked": "2026-12-20"
     },
     {
