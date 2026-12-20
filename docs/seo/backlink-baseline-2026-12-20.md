@@ -255,9 +255,9 @@ Google Business Profile is not connected to the available publishing profile (th
 
 ## 12. Google Search Console “More sample links” export — 20 December 2026
 
-**Source file:** owner-uploaded `docs/seo/source-evidence/gsc-more-sample-links-2026-12-20.csv` (original export preserved in this PR)  
-**Export date:** 20 December 2026  
-**Property:** `sc-domain:souviks.co.in` (as named by the export)  
+**Source file:** owner-uploaded `docs/seo/source-evidence/gsc-more-sample-links-2026-12-20.csv` (original export preserved in this PR)\
+**Export date:** 20 December 2026\
+**Property:** `sc-domain:souviks.co.in` (as named by the export)\
 **CSV shape:** one column (`Linking page`), four data rows.
 
 | Linking page | Source-host classification |
