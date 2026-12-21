@@ -109,6 +109,24 @@ The export also returned partial visible query rows; anonymised `(unknown)` rows
 
 The search phrases, including “manufacturer”, are evidence of searcher wording only. They do not establish that Souviks manufactures any product, and they do not establish new vehicle fitment. No product record, application, part number, page title, price or production page was changed by this navigation update.
 
+## Tata Genuine Parts query review — uncached GSC refresh, 21 December 2026
+
+A fresh finalized Search Console page/query extraction for `/en/brands/tata-genuine-parts` returned a page-level `(unknown)` row of 13 clicks, 736 impressions, 1.77% CTR and average position 11.35. This is the current page-level total from the uncached query export; visible query rows are partial because GSC anonymises some queries.
+
+The strongest visible product-reference queries align with catalogue records:
+
+| Search query | GSC evidence | Catalogue match |
+|---|---:|---|
+| `885425092829` | 1 click, 25 impressions, position 7.52 | Tata Genuine Parts clutch assembly; recorded for Tata Ace and Tata Magic |
+| `554629100109` | 28 impressions, position 7.79 | Tata Genuine Parts concentric slave cylinder; no vehicle application is recorded |
+| `571005116302` | 16 impressions, position 7.00 | Tata Genuine Parts timing belt; recorded for Tata Magic Mantra |
+
+The broader visible sample contains vehicle searches such as `tata ace spare parts` (21 impressions, position 67.19), `tata magic parts` (12, position 54.75), and several passenger-car/light-vehicle terms. Query text is not fitment proof. The catalogue includes 101 active Tata Genuine Parts products, but only the Tata Ace (49 product applications), Tata Magic (29) and Tata LPT (19) application clusters currently meet the 11-product vehicle-page threshold used by this navigation system. The exact product-level application remains authoritative; the Tata Magic Mantra timing belt is not generalized to every Tata Magic variant.
+
+**Decision:** keep the current brand-page category priorities (Clutch Parts, Engine Components, Filters, Brakes) and the existing vehicle navigation to verified/indexable Tata Ace, Tata Magic and Tata LPT pages. Do not add Tata Aria, Manza, Harrier, Telcoline, Venture, Winger or other pages based only on the brand-page query sample. The catalogue has thin or no coverage for several of these models, and the current review does not justify creating new fitment or indexable pages.
+
+No new vehicle application, product cross-reference, price, manufacturer-authorisation statement or public-page content was added as a result of this review.
+
 ## Remaining priorities
 
 1. Verify the Clutch Parts metadata and the two new navigation orders in regenerated EN/HI/BN HTML and the candidate preview after automated validation.
