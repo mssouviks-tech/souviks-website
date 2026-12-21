@@ -1162,6 +1162,7 @@ def vehicle_hero_description(vehicle_id, product_count, category_count, fallback
 
 CATEGORY_HERO_COPY = {
     "brakes": {
+        "verified_count": 412,
         "description": (
             "Souviks lists {count} active commercial-vehicle brake parts, including brake linings, "
             "brake valves, brake chambers, brake hardware, brake assemblies, brake drums, "
@@ -1174,6 +1175,7 @@ CATEGORY_HERO_COPY = {
         ),
     },
     "bearings": {
+        "verified_count": 161,
         "description": (
             "Souviks lists {count} active commercial-vehicle bearing parts, including kingpin "
             "bearings, taper roller bearings, center bearings and clutch release bearings. "
@@ -1186,6 +1188,7 @@ CATEGORY_HERO_COPY = {
         ),
     },
     "filters": {
+        "verified_count": 113,
         "description": (
             "Souviks lists {count} active commercial-vehicle filter parts. Browse air, coolant, "
             "fuel, hydraulic and oil filters, filter elements, heads, housings and fuel-water "
@@ -1197,6 +1200,7 @@ CATEGORY_HERO_COPY = {
         ),
     },
     "suspension-steering": {
+        "verified_count": 571,
         "description": (
             "Souviks lists {count} active truck suspension and steering parts, including leaf "
             "springs, spring pins, tie-rod ends, drag links, king-pin kits, U-bolts, cross-joint "
@@ -1213,19 +1217,31 @@ CATEGORY_HERO_COPY = {
 
 
 def category_hero_description(category_id, product_count, fallback):
-    """Use query-informed English landing-page copy only where catalogue coverage is verified."""
+    """Use query-informed hero copy only while the reviewed catalogue count still matches."""
     copy = CATEGORY_HERO_COPY.get(clean(category_id))
     if not copy:
         return clean(fallback)
-    return copy["description"].format(count=int(product_count))
+    try:
+        count = int(product_count)
+    except (TypeError, ValueError):
+        return clean(fallback)
+    if count != copy["verified_count"]:
+        return clean(fallback)
+    return copy["description"].format(count=count)
 
 
 def category_short_description(category_id, product_count, fallback):
-    """Return a concise summary for the two evidence-prioritised category pages."""
+    """Return evidence-reviewed summaries only while their catalogue count remains current."""
     copy = CATEGORY_HERO_COPY.get(clean(category_id))
     if not copy:
         return clean(fallback)
-    return copy["short_description"].format(count=int(product_count))
+    try:
+        count = int(product_count)
+    except (TypeError, ValueError):
+        return clean(fallback)
+    if count != copy["verified_count"]:
+        return clean(fallback)
+    return copy["short_description"].format(count=count)
 
 
 def brand_page_title(name, language):
