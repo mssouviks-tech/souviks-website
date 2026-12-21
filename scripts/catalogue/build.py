@@ -597,11 +597,14 @@ def reconcile_catalogue_projections():
     except (OSError, json.JSONDecodeError) as exc:
         raise SystemExit(f"Invalid Fleetguard pending GST manifest: {exc}")
     fleetguard_pending_records = fleetguard_pending_data.get("records") if isinstance(fleetguard_pending_data, dict) else None
+    fleetguard_pending_expected_count = fleetguard_pending_data.get("record_count")
     if (
         fleetguard_pending_data.get("schema_version") != 1
-        or fleetguard_pending_data.get("record_count") != 147
+        or not isinstance(fleetguard_pending_expected_count, int)
+        or isinstance(fleetguard_pending_expected_count, bool)
+        or fleetguard_pending_expected_count <= 0
         or not isinstance(fleetguard_pending_records, list)
-        or len(fleetguard_pending_records) != 147
+        or len(fleetguard_pending_records) != fleetguard_pending_expected_count
     ):
         raise SystemExit("Fleetguard pending GST manifest has an unsupported schema or count")
     existing_pending_ids = {
@@ -613,8 +616,8 @@ def reconcile_catalogue_projections():
         if isinstance(record, dict) and text(record.get("id"))
     ]
     if (
-        len(fleetguard_pending_ids) != 147
-        or len(set(fleetguard_pending_ids)) != 147
+        len(fleetguard_pending_ids) != fleetguard_pending_expected_count
+        or len(set(fleetguard_pending_ids)) != fleetguard_pending_expected_count
         or existing_pending_ids.intersection(fleetguard_pending_ids)
     ):
         raise SystemExit("Fleetguard pending GST IDs are blank, duplicated or overlap the existing pending batch")

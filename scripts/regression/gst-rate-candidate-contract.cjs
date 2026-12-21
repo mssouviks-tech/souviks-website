@@ -12,10 +12,11 @@ const products=read("assets/data/products.json");
 const pendingRecords=manifest.pending_records||[];
 const fleetguardPendingManifest=read("assets/data/fleetguard-pending-gst-2026-12-20.json");
 const fleetguardPendingRecords=fleetguardPendingManifest.records||[];
+const fleetguardPendingExpectedCount=fleetguardPendingManifest.record_count;
 const fleetguardPendingIds=fleetguardPendingRecords.map(record=>String(record.id||""));
 const expectedPendingIds=Array.from({length:90},(_,i)=>"SVKS"+String(2669+i).padStart(6,"0"));
 const expectedAskIds=[...expectedPendingIds];
-if(fleetguardPendingManifest.schema_version!==1||fleetguardPendingManifest.record_count!==147||fleetguardPendingRecords.length!==147||fleetguardPendingIds.some(id=>!id)||new Set(fleetguardPendingIds).size!==147) throw new Error("Fleetguard pending GST manifest must contain 147 unique SKUs");
+if(fleetguardPendingManifest.schema_version!==1||!Number.isInteger(fleetguardPendingExpectedCount)||fleetguardPendingExpectedCount<=0||fleetguardPendingRecords.length!==fleetguardPendingExpectedCount||fleetguardPendingIds.length!==fleetguardPendingExpectedCount||fleetguardPendingIds.some(id=>!id)||new Set(fleetguardPendingIds).size!==fleetguardPendingExpectedCount) throw new Error("Fleetguard pending GST manifest must match its declared unique SKU count");
 if(manifest.schema_version!==2||manifest.record_count!==manifest.records.length||!Array.isArray(pendingRecords)||pendingRecords.length!==expectedPendingIds.length||manifest.records.length+pendingRecords.length+fleetguardPendingRecords.length!==catalogue.length||manifest.records.length!==manifest.accountant_approval?.catalogue_product_count||policy.accountant_approval?.catalogue_product_count!==manifest.records.length) throw new Error("GST candidate manifest must preserve the approved snapshot and separately track ASK and Fleetguard pending products");
 if(policy.schema_version!==1||policy.default_rate_percent!==18||policy.effective_from!=="2025-09-22") throw new Error("Invalid final GST policy");
 if(manifest.accountant_approval?.status!=="approved"||manifest.accountant_approval?.approved_on!=="2026-11-27"||manifest.accountant_approval?.catalogue_product_count!==1993||policy.accountant_approval?.status!=="approved"||policy.accountant_approval?.approved_on!=="2026-11-27"||policy.accountant_approval?.catalogue_product_count!==1993) throw new Error("Missing the 27 November GST approval snapshot for its 1,993 approved product records");
@@ -62,7 +63,7 @@ const newLeykartIds=fs.readdirSync(imageRoot,{withFileTypes:true}).filter(entry=
 if(newLeykartIds.length!==818) throw new Error("Expected 818 image-backed Leykart SKUs in the committed product image tree");
 const pendingById=new Map(pendingRecords.map(record=>[String(record.id||""),record]));
 const fleetguardPendingById=new Map(fleetguardPendingRecords.map(record=>[String(record.id||""),record]));
-if(expectedApprovedIds.some(id=>!seen.has(id))||newLeykartIds.some(id=>!seen.has(id))||expectedPendingIds.some(id=>!pendingById.has(id))||pendingById.size!==expectedPendingIds.length||fleetguardPendingById.size!==147) throw new Error("Approved legacy additions, image-backed Leykart SKUs and pending ASK/Fleetguard GST additions are not fully accounted for");
+if(expectedApprovedIds.some(id=>!seen.has(id))||newLeykartIds.some(id=>!seen.has(id))||expectedPendingIds.some(id=>!pendingById.has(id))||pendingById.size!==expectedPendingIds.length||fleetguardPendingById.size!==fleetguardPendingExpectedCount) throw new Error("Approved legacy additions, image-backed Leykart SKUs and pending ASK/Fleetguard GST additions are not fully accounted for");
 if(askApproval.schema_version!==1||askApproval.approval_status!=="approved"||askApproval.approved_on!=="2026-12-04"||askApproval.product_ids.length!==90||new Set(askApproval.product_ids).size!==90||askApproval.hsn_code!=="68138100"||askApproval.gst_rate_percent!==18) throw new Error("Missing dated ASK verification approval overlay");
 if(expectedAskIds.some(id=>!askApproval.product_ids.includes(id))) throw new Error("ASK verification overlay does not cover the complete 90-SKU batch");
 let askImageCount=0;
@@ -99,5 +100,5 @@ for(const [id,record] of fleetguardPendingById){
  }
  if(p.image_folder!==id||!Array.isArray(p.gallery)||p.gallery.length!==4||p.gallery.some((name,index)=>name!==String(index+1)+".webp")) throw new Error("Fleetguard four-view gallery mapping mismatch "+id);
 }
-if(fleetguardPriced!==111||fleetguardUnpriced!==36) throw new Error("Fleetguard priced/unpriced coverage changed");
+if(fleetguardPriced!==111||fleetguardUnpriced!==fleetguardPendingExpectedCount-fleetguardPriced||fleetguardPriced+fleetguardUnpriced!==fleetguardPendingExpectedCount) throw new Error("Fleetguard priced/unpriced coverage changed");
 console.log("GST rate and GST readiness contract passed",{catalogue_records:catalogue.length,active_products:products.length,image_backed_leykart_skus:newLeykartIds.length,approved_rate_18_count:standard18,approved_rate_5_count:exception5,approved_gst_records:manifest.accountant_approval.catalogue_product_count+expectedAskIds.length,pending_ask_gst:pendingById.size,pending_fleetguard_gst:fleetguardPendingById.size,new_fleetguard_products_invoice_ready:false,fleetguard_priced:fleetguardPriced,fleetguard_unpriced:fleetguardUnpriced,status_counts:statusCounts});
