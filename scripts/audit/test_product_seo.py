@@ -318,6 +318,59 @@ class ProductSeoTests(unittest.TestCase):
                 self.assertNotIn("(Part No. Souviks", snippet)
             self.assertNotEqual(first_snippet, second_snippet)
 
+    def test_search_console_priority_meta_overrides_are_bounded_and_identity_guarded(self) -> None:
+        cases = [
+            (
+                {
+                    "id": "SVKS000188",
+                    "brand_name": "Tata Genuine Parts",
+                    "product_name": "Assy. Water Pump ACE/Magic/Super Ace/Venture",
+                    "part_number": "886720000003",
+                },
+                "Tata Ace water pump assembly (Part No. 886720000003) for Tata Ace, Tata Magic, Tata Super Ace and Tata Venture. Check engine variant and fitment with Souviks.",
+            ),
+            (
+                {
+                    "id": "SVKS000286",
+                    "brand_name": "Fenner",
+                    "product_name": "V Belt Mahindra Bolero",
+                    "part_number": "4PK-986SPV",
+                },
+                "Fenner 4PK-986SPV V belt for Mahindra Bolero Pik-Up and Bolero MaXX Pik-Up. Check fitment and current price with Souviks.",
+            ),
+            (
+                {
+                    "id": "SVKS000981",
+                    "brand_name": "Tata Genuine Parts",
+                    "product_name": "Tata Genuine DEF 20L bucket",
+                    "part_number": "886399000003",
+                },
+                "Tata Genuine DEF 20 L bucket (Part No. 886399000003) is diesel exhaust fluid for SCR-equipped vehicles. Check specification and current price with Souviks.",
+            ),
+        ]
+
+        for product, expected in cases:
+            with self.subTest(product_id=product["id"]):
+                snippet = build_product_meta_description(product, language="en")
+                self.assertEqual(snippet, expected)
+                self.assertGreaterEqual(len(snippet), 70)
+                self.assertLessEqual(len(snippet), 158)
+                self.assertIn(product["part_number"], snippet)
+                self.assertNotIn("₹", snippet)
+                self.assertNotIn("in stock", snippet.casefold())
+
+                localized = build_product_meta_description(product, language="hi")
+                self.assertNotEqual(localized, snippet)
+                self.assertIn(product["part_number"], localized)
+
+        wrong_part = dict(cases[0][0], part_number="WRONG-REFERENCE")
+        with self.assertRaisesRegex(ValueError, "part identity does not match"):
+            build_product_meta_description(wrong_part, language="en")
+
+        wrong_brand = dict(cases[1][0], brand_name="Other Brand")
+        with self.assertRaisesRegex(ValueError, "brand does not match"):
+            build_product_meta_description(wrong_brand, language="en")
+
     def test_availability_is_never_inferred(self) -> None:
         self.assertEqual(
             schema_availability_url({"availability": "in_stock"}),
