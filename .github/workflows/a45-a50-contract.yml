@@ -30,6 +30,12 @@ on:
       - "bn/**"
       - "scripts/audit/a45-a50-contract.cjs"
       - ".github/workflows/a45-a50-contract.yml"
+  workflow_call:
+    inputs:
+      candidate_ref:
+        description: "Exact generated candidate commit to validate."
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -40,6 +46,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_ref || github.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
