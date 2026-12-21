@@ -421,3 +421,4 @@ jobs:
     uses: ./.github/workflows/pr-preview-performance.yml
     with:
       candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
+      base_ref: ${{ github.event.pull_request.base.sha }}
