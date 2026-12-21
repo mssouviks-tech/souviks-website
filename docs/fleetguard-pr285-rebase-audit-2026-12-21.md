@@ -26,8 +26,8 @@ The importer rebuilds the product ID arrays and counts for affected categories f
 - Availability is set to `In Stock`, following Souviks' instruction.
 - No base MRP source was available for these 65 part numbers. MRP and selling price remain blank; the 20% uplift and 5% discount cannot be computed without a base MRP. These items therefore use Request a Part instead of a placeholder price.
 - The 5% discount field is retained to match the current Fleetguard importer validation.
-- GST is 18% (9% CGST + 9% SGST / 18% IGST) as a candidate only. Accountant approval remains pending and the records are not invoice-ready.
-- HSN candidates and confidence/status values come from Fleetguard research enrichment. Review-required values remain review-required. Fifteen existing Fleetguard SKUs plus four new drain-valve additions have blank HSN codes with explicit review-required evidence holds; no HSN is invented where specifications are insufficient. Brake-lining HSN treatment also requires confirmation of non-asbestos composition.
+- GST is 18% (9% CGST + 9% SGST / 18% IGST) and is accountant-approved for all 212 in-scope Fleetguard SKUs, based on Souviks' confirmation received on 21 December 2026. The build emits a separate dated approval addendum; this approval covers the GST rate only, not HSN classification or missing source prices.
+- The 15 formerly blank existing HSN records now have owner-supplied mappings: 14 brake-lining SKUs to `87083000` and the Water-in-Fuel Indicator to `90328990`; these are recorded as classified/high. The four new drain valves have the supplied `84213920` candidate populated but remain `review_required`: the current tariff description for that code is 'Air purifiers or cleaners', which does not obviously describe a standalone diesel-filter drain valve. Do not treat those four HSN values as final until the accountant confirms their applicability.
 - OEM references are retained only where the source research attributes them to a maker. Other numbers remain cross-references and are not promoted to OEM references.
 
 ## Fitment and image identity
@@ -38,10 +38,10 @@ AI-generated images are explicitly labelled illustrative, not official Fleetguar
 
 ## Validation findings and remaining release gates
 
-- The current importer successfully inserted 65 records, verified 147 existing records and emitted 212 pending GST candidates.
+- The current importer successfully inserts 65 records, reconciles 147 existing records, applies the 19-SKU HSN mapping overlay, and emits a separate 212-SKU accountant-approved GST addendum.
 - The full Catalogue PR Release Gate then failed in `test_hsn_verification_worklist.py` because its test incorrectly required every unresolved SKU to have an HSN candidate, even if the source says no code can be established. The test is being corrected to allow a blank candidate only when HSN status is `review_required` and a source-backed review note exists.
 - Static Catalogue validation, remaining regression contracts, browser regression, and release-gate completion must pass after that fix.
-- Keep this PR in draft until all checks pass and the remaining source-price, exact fitment, HSN and image-identity reviews are resolved.
+- Keep this PR unmerged until all checks pass and the remaining source-price, exact fitment, four drain-valve HSN and image-identity reviews are resolved.
 
 
 ## Taxonomy label normalization
