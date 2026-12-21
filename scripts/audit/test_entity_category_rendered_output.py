@@ -160,6 +160,11 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                         description,
                         "Souviks supplies 571 truck suspension and steering parts, including leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment.",
                     )
+                elif slug == "clutch-parts":
+                    self.assertEqual(
+                        description,
+                        "Commercial vehicle clutch parts at Souviks: 83 listings for assemblies, boosters, covers, discs and kits. Check part reference and vehicle fitment.",
+                    )
                 self.assertEqual(parser.h1, expected["h1"])
                 self.assertEqual(
                     parser.canonical,
