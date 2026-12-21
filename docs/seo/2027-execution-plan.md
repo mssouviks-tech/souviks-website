@@ -785,7 +785,20 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 - [x] Recorded page-level clicks, impressions, CTR and average position plus visible query examples for 4PK-986SPV, Tata DEF 886399000003, Tata water pump 886720000003 and TVS Girling 29068161.
 - [x] Prioritised the water pump (0.30% CTR at average position 8.04) and Fenner belt (0.72% at position 8.99) for snippet review; recorded separate query/position caveats and the anonymised-query limitation.
 - [x] Confirmed the existing branch-side source corrections for DEF 886399000003 (DEF/SCR description; no unsupported Universal fitment) and TVS Girling 29068161 (TML/LPO-series description; no confirmed Tata LPT chassis fitment). Current-head CI approval remains outstanding.
-- [ ] Implement and validate bounded per-product meta-description refinements. Proposed changes must preserve exact part numbers and approved fitment; do not edit generated HTML or invent aliases.
-- [ ] Verify current-head generated EN/HI/BN output, Product JSON-LD, visible vehicle rows and release regression after the bot-triggered GitHub Actions runs are approved.
+- [x] Implement guarded, per-SKU English meta-description overrides for Tata water pump 886720000003, Fenner 4PK-986SPV and Tata DEF 886399000003. The generator validates SKU, brand, exact part number and 70–158 character length; unit and rendered-output regression assertions have been added. Current CI execution remains pending.
+- [ ] Verify current-head generated EN/HI/BN output, Product JSON-LD, visible vehicle rows and release regression after the automatic validation chain has actually run. The generated multilingual pages must be inspected before treating this work as complete.
 
 **Evidence:** [product-snippet-ctr-review-2026-12-21.md](product-snippet-ctr-review-2026-12-21.md). This is a four-page sample, not a sitewide CTR report. Search Console's anonymised `(unknown)` query rows prevent complete query attribution. No public PDP or Google account setting was changed by this review.
+
+
+## GitHub Actions automatic validation — 21 December 2026
+
+- [x] Confirmed the repeated `action_required` state was caused by generated PR updates made with the default `GITHUB_TOKEN`, not by a failing test. GitHub requires a separate authenticated identity (fine-grained PAT or GitHub App installation token) for generated pushes that should trigger downstream workflows.
+- [x] Converted Final Regression Matrix, Secret Scan, JavaScript Architecture, Business/Accessibility and PR Preview Performance workflows to reusable `workflow_call` jobs with an explicit candidate SHA input.
+- [x] Updated SEO Draft Category Preview to capture the generated commit SHA and orchestrate those validations in the same parent run, as a fallback when the dedicated token is absent.
+- [x] Added support for repository secret `SOUVIKS_GITHUB_ACTIONS_TOKEN`; when present, the generator uses it for checkout/push so the normal downstream PR checks can run automatically.
+- [x] Added the one-time owner setup instructions at `docs/seo/github-actions-auto-validation-setup-2026-12-21.md`.
+- [ ] Owner must create the fine-grained token and add the repository secret once. The connected GitHub integration cannot create Actions secrets or change workflow-approval settings.
+- [ ] Confirm end-to-end automatic PR checks after the secret is configured and a new preview workflow run is triggered. A Cloudflare Pages build is not proof of the GitHub Actions checks.
+
+**Current gate:** PR #291 remains Draft. No action-approval setting was changed, no token was created or stored by the assistant, no production deployment was initiated, and no merge was attempted. Keep the full Catalogue PR Release Gate separate from draft validations.
