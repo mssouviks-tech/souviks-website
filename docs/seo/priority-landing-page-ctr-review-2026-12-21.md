@@ -86,10 +86,32 @@ Brakes has 484 impressions, 5 clicks and 1.03% CTR at average position 12.90. Be
 - `scripts/audit/test_entity_category_rendered_output.py`: requires the generated English Clutch Parts meta description to contain the broad range of categories.
 - Scheduled candidate validation in the separate automation PR includes both tests after running the entity/product generator.
 
+## Follow-on internal-navigation priority — uncached GSC refresh, 21 December 2026
+
+A separate, uncached Search Console query export was run for each of the three priority category URLs using finalized Web Search data, the last-90-day range and page-level discrepancy correction. The page-level aggregate rows returned in that query export were:
+
+| Page | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| Filters | 5 | 1,315 | 0.38% | 8.53 |
+| Clutch Parts | 1 | 502 | 0.20% | 22.06 |
+| Suspension & Steering | 1 | 594 | 0.17% | 16.09 |
+
+The export also returned partial visible query rows; anonymised `(unknown)` rows account for the remainder. The page-level numbers above are from this uncached query extraction and are kept separate from the earlier cached page-level snapshot in this report.
+
+### Evidence-backed group ordering added to the candidate
+
+- **Clutch Parts:** `clutch assembly kit` (16 impressions, average position 1.13) and `clutch kit assembly` (13 impressions, position 5.23) support showing the existing **Clutch Assembly** and **Clutch Kit** galleries first. Both groups exist in the product catalogue. The category's other groups remain ranked by catalogue count.
+- **Suspension & Steering:** `steering yoke & teeth manufacturer` (27 impressions, position 55.07), `steering yoke & teeth supplier` (21 impressions, position 34.86) and `drag link manufacturer in india` (12 impressions, position 42.75) support surfacing existing **Slip Yoke**, **Cross Joint** and **Drag Link** groups first. The catalogue contains a `Yoke & Teeth` product under Slip Yoke, half-yokes under Cross Joint, and drag-link records under Drag Link.
+- **Filters:** its current brand-navigation treatment is retained. The visible generic term `truck filters india aftermarket` has 67 impressions at average position 30.93, while `filter gasket kit` has 23 impressions at position 36.30. The catalogue evidence reviewed for this change does not justify creating a filter-gasket group or changing fitment/brand claims; existing subcategory ordering remains based on catalogue counts.
+
+**Implementation:** `scripts/catalogue/enrich_entities.py` now prioritises only those existing group IDs for the two category pages. `scripts/audit/test_entity_group_navigation.py` adds regression cases for the order and verifies every generated quick-navigation target exists in the page's product-gallery output. These tests have been added to the candidate but have not yet been confirmed by the first scheduled PR #291 validation run.
+
+The search phrases, including “manufacturer”, are evidence of searcher wording only. They do not establish that Souviks manufactures any product, and they do not establish new vehicle fitment. No product record, application, part number, page title, price or production page was changed by this navigation update.
+
 ## Remaining priorities
 
-1. Verify the new Clutch Parts meta description in generated EN/HI/BN HTML, social metadata and the published preview after the automatic validation path runs.
-2. Improve category-to-subcategory and vehicle-to-product internal links using measured group relevance; begin with Filters, Clutch Parts and Suspension & Steering.
+1. Verify the Clutch Parts metadata and the two new navigation orders in regenerated EN/HI/BN HTML and the candidate preview after automated validation.
+2. Continue measured internal-link work on Filters and the vehicle pages; the current update deliberately changes neither their fitment records nor the Filters subcategory ranking.
 3. Review the Tata Genuine Parts broad-query landing-page intent and strengthen accurate internal links without implying Tata authorisation.
 4. Obtain qualified review and owner approval for the unpublished Tata Signa identification checklist before adding it to the public page.
 5. Re-measure after release over a comparable observation window. CTR and average position are affected by query mix, SERP layout, device and ranking; this report does not claim a causal uplift.
