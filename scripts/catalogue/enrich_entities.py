@@ -827,6 +827,33 @@ def localized_entity_description(kind, item, products, language):
         )
 
     if kind == "category":
+        category_id = clean(item.get("id"))
+        if category_id == "brakes":
+            if lang == "hi":
+                return (
+                    f"Souviks की Brakes श्रेणी में {count} सक्रिय कमर्शियल-वाहन ब्रेक पार्ट्स सूचीबद्ध हैं: "
+                    "ब्रेक लाइनिंग, ब्रेक वाल्व, ब्रेक चैंबर, ब्रेक हार्डवेयर, ब्रेक असेंबली, "
+                    "ब्रेक ड्रम, ब्रेक होज़, स्लैक एडजस्टर और एक्टुएटर। ऑर्डर से पहले सटीक "
+                    "पार्ट नंबर, एक्सल और ब्रेक कॉन्फ़िगरेशन मिलाएँ।"
+                )
+            return (
+                f"Souviks-এর Brakes বিভাগে {count}টি সক্রিয় বাণিজ্যিক-যানের ব্রেক পার্ট তালিকাভুক্ত: "
+                "ব্রেক লাইনিং, ব্রেক ভালভ, ব্রেক চেম্বার, ব্রেক হার্ডওয়্যার, ব্রেক অ্যাসেম্বলি, "
+                "ব্রেক ড্রাম, ব্রেক হোস, স্ল্যাক অ্যাডজাস্টার ও অ্যাকচুয়েটর। অর্ডারের আগে সঠিক "
+                "পার্ট নম্বর, অ্যাক্সেল ও ব্রেক কনফিগারেশন মিলিয়ে নিন।"
+            )
+        if category_id == "bearings":
+            if lang == "hi":
+                return (
+                    f"Souviks की Bearings श्रेणी में {count} सक्रिय कमर्शियल-वाहन बेयरिंग पार्ट्स सूचीबद्ध हैं: "
+                    "किंगपिन, टेपर रोलर, सेंटर और क्लच रिलीज़ बेयरिंग। ऑर्डर से पहले पार्ट नंबर, "
+                    "आयाम और असेंबली की स्थिति मिलाएँ।"
+                )
+            return (
+                f"Souviks-এর Bearings বিভাগে {count}টি সক্রিয় বাণিজ্যিক-যানের বেয়ারিং পার্ট তালিকাভুক্ত: "
+                "কিংপিন, টেপার রোলার, সেন্টার ও ক্লাচ রিলিজ বেয়ারিং। অর্ডারের আগে পার্ট নম্বর, "
+                "মাপ ও অ্যাসেম্বলি অবস্থান মিলিয়ে নিন।"
+            )
         if lang == "hi":
             return (
                 f"Souviks की {name} श्रेणी में {count} सक्रिय वाणिज्यिक-वाहन स्पेयर पार्ट्स सूचीबद्ध हैं। "
@@ -1134,6 +1161,30 @@ def vehicle_hero_description(vehicle_id, product_count, category_count, fallback
 
 
 CATEGORY_HERO_COPY = {
+    "brakes": {
+        "description": (
+            "Souviks lists {count} active commercial-vehicle brake parts, including brake linings, "
+            "brake valves, brake chambers, brake hardware, brake assemblies, brake drums, "
+            "brake hoses, slack adjusters and actuators. Confirm the exact part number, axle "
+            "and brake configuration before ordering."
+        ),
+        "short_description": (
+            "Commercial-vehicle brake parts: {count} active listings across brake linings, "
+            "brake valves, chambers, drums and actuators."
+        ),
+    },
+    "bearings": {
+        "description": (
+            "Souviks lists {count} active commercial-vehicle bearing parts, including kingpin "
+            "bearings, taper roller bearings, center bearings and clutch release bearings. "
+            "Compare the bearing reference, dimensions and assembly position with the original "
+            "before ordering."
+        ),
+        "short_description": (
+            "Commercial-vehicle bearings: {count} active parts across kingpin, taper roller, "
+            "center and clutch release bearing groups."
+        ),
+    },
     "filters": {
         "description": (
             "Souviks lists {count} active commercial-vehicle filter parts. Browse air, coolant, "
