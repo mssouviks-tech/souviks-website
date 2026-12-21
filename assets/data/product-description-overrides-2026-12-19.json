@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-19",
-  "source": "TVS Girling part-number index and the supplier invoice match recorded for SKU SVKS000484 (29068161).",
-  "note": "The source identifies a Tata TML LPO-series clutch master-cylinder assembly but does not specify an exact chassis/model or clutch actuation configuration. Do not describe it as a confirmed Tata LPT fitment.",
+  "updated_on": "2026-12-21",
+  "source": "Supplier invoice hsn.xlsx exact-reference match for WABCO 300003079 plus WABCO Customer Centre India exact-material listing.",
+  "note": "The source identifies a Tata TML LPO-series clutch master-cylinder assembly but does not specify an exact chassis/model or clutch actuation configuration. Do not describe it as a confirmed Tata LPT fitment. 21 December 2026: retain supplier invoice wording “Relay Valve Kit” for SKU SVKS000871, part 300003079. WABCO describes the same material as “Kit: Valve” and lists it as a repair kit for an Ashok Leyland twin-cylinder 704 cc flange-mounted compressor; no truck model or kit contents are specified.",
   "product_description_overrides": {
     "SVKS000484": "The TVS Girling 29068161 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. The supplier reference identifies a Tata TML LPO-series assembly but does not specify the exact chassis/model or clutch actuation configuration. Confirm the existing master-cylinder reference and the vehicle's LPO variant with the supplier before ordering.",
-    "SVKS000482": "The TVS Girling 29068117 Clutch Master Cylinder is listed for Tata 2515 and Tata 3515 applications. Confirm the cylinder bore, port configuration and clutch actuation arrangement against the vehicle chassis before ordering."
+    "SVKS000482": "The TVS Girling 29068117 Clutch Master Cylinder is listed for Tata 2515 and Tata 3515 applications. Confirm the cylinder bore, port configuration and clutch actuation arrangement against the vehicle chassis before ordering.",
+    "SVKS000871": "The supplier invoice lists WABCO 300003079 as a Relay Valve Kit. WABCO Customer Centre identifies the same material number as “Kit: Valve”, a repair kit for the Ashok Leyland twin-cylinder 704 cc flange-mounted compressor. Confirm the kit contents and compressor configuration against the original unit before ordering; the manufacturer listing does not specify an exact truck model."
   }
 }
