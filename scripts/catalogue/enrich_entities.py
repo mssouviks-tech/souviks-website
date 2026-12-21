@@ -2244,7 +2244,18 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
             else:
                 selector = r'(<div class="category-info">\s*<h1>.*?</h1>\s*<p>)[\s\S]*?(</p>)'
             localized_description = localized_entity_description(kind, item, products, lang)
-            page = re.sub(selector, lambda m: m.group(1) + esc(localized_description) + m.group(2), page, count=1, flags=re.I)
+            page, hero_replacements = re.subn(
+                selector,
+                lambda match: match.group(1) + esc(localized_description) + match.group(2),
+                page,
+                count=1,
+                flags=re.I | re.S,
+            )
+            if hero_replacements != 1:
+                raise ValueError(
+                    f"{path}: expected exactly one {kind}-info hero description; "
+                    f"found {hero_replacements}."
+                )
             if kind == "category":
                 page = re.sub(
                     r'(<div>\s*Products:\s*)\d+(\s*</div>)',
