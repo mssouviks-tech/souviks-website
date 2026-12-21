@@ -136,7 +136,9 @@ The page-only Search Console query for `/en/vehicles/tata-ace` returned 7 clicks
 - `tata ace spare parts list`: 23 impressions, position 38.87; `tata ace spare parts`: 10 impressions, position 48.90.
 - `tata ace accessories online`: 41 impressions, position 42.51; `tata super ace accessories`: 38 impressions, position 51.29. These searches do not establish that the current catalogue offers accessories.
 
-The page's current GSC-observed title is `Tata Ace Spare Parts | Souviks`; its cached description says there are 74 active listings and reminds users to verify exact variant, year, engine and recorded application. The evidence supports keeping the page focused on spare parts and exact fitment. It does not justify adding an accessories claim, promoting unverified vehicle fitments or changing the current product-category order: Suspension & Steering remains the largest recorded group (21 products), followed by Engine Components (15) and Filters (12). The two exact product-reference rows already resolve to displayed catalogue categories.
+The current GSC-observed title is `Tata Ace Spare Parts | Souviks`; its cached description says there are 74 active listings and reminds users to verify exact variant, year, engine and recorded application. The query `tata ace spare parts list` (23 impressions) and the smaller `tata ace spare parts catalogue` query support adding the word “Catalogue” to the title. The candidate now generates `Tata Ace Spare Parts Catalogue | Souviks` and a bounded description that identifies the page as a catalogue of active listings, mentions part numbers and retains exact variant/year/engine checks.
+
+The evidence does not justify adding an accessories claim, promoting unverified vehicle fitments or changing the current product-category order: Suspension & Steering remains the largest recorded group (21 products), followed by Engine Components (15) and Filters (12). The two exact product-reference rows already resolve to displayed catalogue categories.
 
 ## Remaining priorities
 
