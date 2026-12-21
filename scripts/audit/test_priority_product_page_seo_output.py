@@ -143,6 +143,7 @@ TARGETS = {
     "4pk-986spv-v-belt-mahindra-bolero": {
         "part": "4PK-986SPV",
         "brand": "Fenner",
+        "required_title_terms": ("V Belt",),
         "required_description_terms": (
             "V belt",
             "Mahindra Bolero Pik-Up",
@@ -222,23 +223,25 @@ TARGETS = {
         "part": "TXL 3 - 5SG + 5KG",
         "brand": "Texspin",
         "required_title_terms": ("Premium Grease 5KG Texspin",),
+        # Meta-description assertions stay within the 158-character snippet;
+        # detailed manufacturer applications and performance claims are checked
+        # separately against the visible long description.
         "required_description_terms": (
             "TEXLUBE Premium Gel Grease",
             "5 kg",
             "lithium-complex grease",
             "automotive bearings",
             "off-road vehicles",
-            "agricultural equipment",
             "industrial applications",
-            "oxidation",
-            "water washout",
         ),
         "required_visible_terms": (
             "Texspin TXL 3 - 5SG + 5KG is a 5 kg pack of TEXLUBE Premium Gel Grease",
             "lithium-complex grease",
             "automotive bearings in passenger and commercial vehicles",
+            "off-road vehicles",
             "agricultural equipment under extreme-pressure conditions",
             "industrial applications",
+            "resistance to oxidation and water washout",
             "compatibility with the grease already in use",
         ),
     },
