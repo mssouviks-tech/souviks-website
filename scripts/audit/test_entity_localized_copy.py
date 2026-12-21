@@ -397,6 +397,53 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         self.assertIn("slip yokes", short.casefold())
         self.assertIn("drive-flange teeth", short.casefold())
 
+    def test_brakes_and_bearings_meta_descriptions_are_localized_and_bounded(self) -> None:
+        cases = {
+            "brakes": {
+                "count": 412,
+                "expected": {
+                    "en": (
+                        "Browse 412 truck and bus brake parts at Souviks, including brake linings, "
+                        "valves, chambers, drums and actuators. Check part number and vehicle fitment."
+                    ),
+                    "hi": (
+                        "Souviks पर 412 कमर्शियल वाहन ब्रेक पार्ट्स देखें: ब्रेक लाइनिंग, वाल्व, "
+                        "चैंबर, ड्रम और एक्टुएटर। ऑर्डर से पहले पार्ट नंबर और वाहन फिटमेंट जाँचें।"
+                    ),
+                    "bn": (
+                        "Souviks-এ 412টি বাণিজ্যিক-যানের ব্রেক পার্ট দেখুন: ব্রেক লাইনিং, ভালভ, "
+                        "চেম্বার, ড্রাম ও অ্যাকচুয়েটর। অর্ডারের আগে পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
+                    ),
+                },
+            },
+            "bearings": {
+                "count": 161,
+                "expected": {
+                    "en": (
+                        "Browse 161 commercial-vehicle bearings at Souviks: kingpin, taper roller, "
+                        "center and clutch release types. Check part number and fitment."
+                    ),
+                    "hi": (
+                        "Souviks पर 161 कमर्शियल वाहन बेयरिंग पार्ट्स देखें: किंगपिन, टेपर रोलर, "
+                        "सेंटर और क्लच रिलीज़ बेयरिंग। ऑर्डर से पहले पार्ट नंबर और फिटमेंट जाँचें।"
+                    ),
+                    "bn": (
+                        "Souviks-এ 161টি বাণিজ্যিক-যানের বেয়ারিং পার্ট দেখুন: কিংপিন, টেপার রোলার, "
+                        "সেন্টার ও ক্লাচ রিলিজ বেয়ারিং। অর্ডারের আগে পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
+                    ),
+                },
+            },
+        }
+        for category_id, case in cases.items():
+            item = {"id": category_id, "name": category_id.title()}
+            products = [{} for _ in range(case["count"])]
+            for language, expected in case["expected"].items():
+                with self.subTest(category=category_id, language=language):
+                    actual = entity_meta_description("category", item, products, language)
+                    self.assertEqual(actual, expected)
+                    self.assertGreaterEqual(len(actual), 70)
+                    self.assertLessEqual(len(actual), 158)
+
     def test_english_copy_remains_unchanged(self) -> None:
         item = {"id": "filters", "name": "Filters", "description": "Approved English copy."}
         self.assertEqual(
