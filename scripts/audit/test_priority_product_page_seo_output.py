@@ -240,6 +240,19 @@ TARGETS = {
         ),
         "forbidden_visible_terms": ("braking system",),
     },
+    "19606200-filter-assy-kit": {
+        "part": "LF19662",
+        "brand": "Fleetguard",
+        "required_title_terms": ("Filter Assy. Kit",),
+        "required_description_terms": (
+            "filter assembly kit",
+            "matching filter housing",
+            "fluid circuit",
+            "element",
+            "housing reference",
+        ),
+        "forbidden_meta_part_number": "278609113002",
+    },
 }
 
 
