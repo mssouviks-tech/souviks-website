@@ -16,6 +16,7 @@ permissions:
   checks: write
   contents: read
   pull-requests: read
+  issues: read
 
 concurrency:
   group: souviks-pr-291-auto-validation
