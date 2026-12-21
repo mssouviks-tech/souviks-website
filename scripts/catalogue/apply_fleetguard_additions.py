@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE_PATH = ROOT / "assets/data/catalogue-index.json"
 CATEGORIES_PATH = ROOT / "assets/data/categories.json"
+BRANDS_PATH = ROOT / "assets/data/brands.json"
 PAYLOAD_DIR = ROOT / ".github/fleetguard-payload-2026-12-20"
 EXPECTED_COUNT = 147
 EXPECTED_GST_RATE = 18
@@ -40,6 +41,24 @@ def read_manifest():
         or len(records) != EXPECTED_COUNT
     ):
         raise SystemExit("Fleetguard additions manifest has an unsupported schema or record count.")
+    # Load the additional, newly discovered PR #285 records. The original
+    # 147-record compressed import remains unchanged and idempotent.
+    extra_path = ROOT / "assets/data/fleetguard-pr285-additions-2026-12-21.json"
+    try:
+        extra_manifest = json.loads(extra_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Invalid PR #285 Fleetguard additions manifest: {exc}")
+    extra_records = extra_manifest.get("records") if isinstance(extra_manifest, dict) else None
+    if (
+        not isinstance(extra_manifest, dict)
+        or extra_manifest.get("schema_version") != 1
+        or not isinstance(extra_records, list)
+        or len(extra_records) != extra_manifest.get("record_count")
+    ):
+        raise SystemExit("PR #285 Fleetguard additions schema or record count is invalid.")
+    records = list(records) + extra_records
+    manifest = dict(manifest)
+    manifest["record_count"] = len(records)
     return manifest, records
 
 
@@ -118,8 +137,9 @@ def main():
     manifest, records = read_manifest()
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
     categories = json.loads(CATEGORIES_PATH.read_text(encoding="utf-8"))
-    if not isinstance(catalogue, list) or not isinstance(categories, list):
-        raise SystemExit("Catalogue master and category master must be arrays.")
+    brands = json.loads(BRANDS_PATH.read_text(encoding="utf-8"))
+    if not isinstance(catalogue, list) or not isinstance(categories, list) or not isinstance(brands, list):
+        raise SystemExit("Catalogue, category and brand masters must be arrays.")
 
     catalogue_by_id = {
         str(product.get("id") or "").strip(): product
@@ -175,11 +195,73 @@ def main():
             json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
+    # Rebuild category and Fleetguard-brand membership projections from the
+    # active catalogue. This keeps filters, category pages and brand pages
+    # aligned with the records imported above.
+    active_products = [p for p in catalogue if isinstance(p, dict) and p.get("id") and p.get("active") is not False]
+    affected_category_ids = {str(p.get("category_id") or "").strip() for p in records}
+    products_by_category = {}
+    for product in active_products:
+        products_by_category.setdefault(str(product.get("category_id") or "").strip(), []).append(product)
+    for category in categories:
+        category_id = str(category.get("id") or "").strip()
+        if not category_id or category_id not in affected_category_ids:
+            continue
+        members = products_by_category.get(category_id, [])
+        product_ids = sorted(str(p.get("id")) for p in members)
+        brand_names = {}
+        for product in members:
+            brand_id = str(product.get("brand_id") or "").strip()
+            if brand_id:
+                brand_names[brand_id] = str(product.get("brand_name") or product.get("brand") or brand_id).strip()
+        desired_brands = [{"id": bid, "name": brand_names[bid]} for bid in sorted(brand_names)]
+        vehicles = sorted({str(v).strip() for p in members for v in (p.get("vehicles") or []) if str(v).strip()})
+        featured_ids = sorted(str(p.get("id")) for p in members if p.get("featured") is True)
+        category["products"] = product_ids
+        category["product_count"] = len(product_ids)
+        category["brands"] = desired_brands
+        category["vehicles"] = vehicles
+        category["featured_products"] = featured_ids
+        changed_categories = True
+
+    fleetguard_brand = next((b for b in brands if isinstance(b, dict) and str(b.get("id") or "").strip() == "fleetguard"), None)
+    if fleetguard_brand is None:
+        raise SystemExit("Fleetguard brand record is missing from brands.json.")
+    fleetguard_products = [p for p in active_products if str(p.get("brand_id") or "").strip().casefold() == "fleetguard"]
+    fleetguard_ids = sorted(str(p.get("id")) for p in fleetguard_products)
+    fleetguard_categories = sorted({str(p.get("category_id") or "").strip() for p in fleetguard_products if str(p.get("category_id") or "").strip()})
+    fleetguard_subcategories = sorted({str(p.get("subcategory_id") or "").strip() for p in fleetguard_products if str(p.get("subcategory_id") or "").strip()})
+    fleetguard_vehicles = sorted({str(v).strip() for p in fleetguard_products for v in (p.get("vehicles") or []) if str(v).strip()})
+    fleetguard_brand["products"] = fleetguard_ids
+    fleetguard_brand["product_count"] = len(fleetguard_ids)
+    fleetguard_brand["categories"] = fleetguard_categories
+    fleetguard_brand["subcategories"] = fleetguard_subcategories
+    fleetguard_brand["vehicles"] = fleetguard_vehicles
+    category_names = {str(c.get("id") or ""): str(c.get("name") or c.get("id") or "") for c in categories if isinstance(c, dict)}
+    category_label = ", ".join(category_names.get(cid, cid) for cid in fleetguard_categories)
+    fleetguard_brand["description"] = (
+        f"Souviks currently lists {len(fleetguard_ids)} active Fleetguard products across {category_label}. "
+        "Use the Fleetguard part number and exact engine/application details to confirm fitment. "
+        "Newly added unpriced items are routed through Request a Part."
+    )
+    fleetguard_brand["short_description"] = f"Fleetguard commercial-vehicle parts across {category_label}."
+    if isinstance(fleetguard_brand.get("seo"), dict):
+        fleetguard_brand["seo"]["description"] = fleetguard_brand["description"]
+
+    if inserted or updated:
+        CATALOGUE_PATH.write_text(
+            json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
     if changed_categories:
         CATEGORIES_PATH.write_text(
             json.dumps(categories, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
+    BRANDS_PATH.write_text(
+        json.dumps(brands, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     pending_records = []
     for product in records:
         product_id = str(product.get("id") or "").strip()
