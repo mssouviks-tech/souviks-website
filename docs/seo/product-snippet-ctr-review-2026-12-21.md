@@ -270,3 +270,20 @@ Neither source names the individual filter medium for each of the 9902/9904/9916
 The long description now identifies the exact three references and gives the source-supported Ace-family cross-reference context, while telling buyers to confirm the exact engine, model year, filter medium and housing arrangement. Tests validate the primary SKU/brand/part number, all three set references, generated standard/Open Graph/Twitter descriptions, and reject the old broad “air, fuel, oil, hydraulic or coolant service” claim.
 
 **Not changed:** product title, part number, MPN/reference fields, Tata Ace vehicle tag, price, HSN, GST, stock, or the separate Fleetguard 826107400 page. No public PDP has been deployed; generated-output verification is pending the current candidate validation run.
+
+
+## Texspin TXL 3 - 5SG + 5KG — TEXLUBE Premium Grease — 21 December 2026
+
+The page-only last-90-day GSC result for `/en/products/premium-grease-5kg-texspin` is 2 clicks, 365 impressions, 0.55% CTR and average position 9.00. Visible query rows show:
+- `texspin's tex-lube a premium gel grease for multi purpose applications`: 125 impressions, average position 6.45.
+- `texspin's tex-lube a superior grease for multi purpose applications`: 46 impressions, average position 7.50.
+- `texspin grease`: 47 impressions, average position 9.28.
+- `texspin grease price`: 9 impressions, average position 4.00.
+
+The current SKU is `SVKS000770`, Texspin, part reference `TXL 3 - 5SG + 5KG`, a 5 kg grease pack. The official [Texspin TEXLUBE product page](https://www.texspin.com/texlube) calls the product family **Premium Grease** and identifies TEXLUBE Gel Grease as a **lithium-complex grease**. It describes structural and thermal stability, resistance to oxidation and water washout, and recommends the grease for automotive bearings in passenger and commercial vehicles, off-road vehicles, agricultural equipment under extreme-pressure conditions and industrial applications.
+
+**Staged English meta description (137 characters):** `Texspin TXL 3 - 5SG + 5KG TEXLUBE Premium Gel Grease, 5 kg. Lithium-complex grease for automotive bearings, off-road and industrial uses.`
+
+The long PDP description now uses the official manufacturer chemistry and application scope, and asks customers to check the equipment maker's grease specification, bearing requirements, operating conditions and compatibility with the grease already in use.
+
+**Not added:** NLGI grade, dropping point, viscosity, base-oil percentage or other numerical performance specifications; the opened official page does not publish these for this product. The catalogue's declared 5 kg net content remains separate from gross/packaged shipping mass. The vehicle field (Ashok Leyland 2516), title, part number, HSN, GST and selling price are unchanged. Tests require the exact branded part reference, 5 kg content, lithium-complex description and manufacturer-supported applications in the generated English PDP. The change remains staged in PR #291; generated output and Actions verification are pending.
