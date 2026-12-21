@@ -180,3 +180,22 @@ The supplier invoice workbook `hsn.xlsx` matches the exact material reference an
 **Not changed:** HSN values, GST, price, availability, part identity, title, vehicle mapping or category. The supplier invoice HSN and provisional catalogue HSN differ; this snippet/content task does not resolve tariff classification. No additional truck model is inferred from the compressor-family listing.
 
 The changes are staged in PR #291. They have not yet been verified by a successful current-head scheduled run, merged, or deployed.
+
+
+## TVS Girling 29066426 — vehicle-label consistency review — 21 December 2026
+
+The page-only GSC result for `/en/products/29066426-concentric-slave-cylinder` is 11 clicks, 161 impressions, 6.83% CTR and average position 6.38 (cache timestamp 21 December 2026 13:42:54 UTC). Visible query rows include `tata 709 clutch cylinder price` (3 impressions, average position 11.00) and `554629100109` (1 click, 14 impressions, average position 8.14). The exact-reference query belongs to a different Tata Genuine Parts concentric-slave-cylinder SKU; it is not evidence that the two part numbers are interchangeable. The `(unknown)` row is an anonymised-query bucket, not the page total.
+
+### Conflicting catalogue fields
+
+- PDP/product name: `Concentric Slave Cylinder for Tata 407/608/609/709`.
+- Current product vehicle field and public PDP compatible-vehicle row: `Tata LPT`.
+- Current catalogue description says the cylinder is for the 407/608/609/709 family, but then says “Vehicle applications include Tata LPT”.
+- The product's internal application evidence note already flags the mismatch and asks for reconciliation.
+
+The exact reference is corroborated by several non-primary sources:
+- A 2025 revised MRP list effective September 2025 hosted on Scribd lists `29066426 C S C ASSY TML 407/608/609/709` and classifies it as a clutch-actuation part: https://www.scribd.com/document/977579110/Circular-No-33-001-GST-MRP-Reduction-for-Parts.
+- A TVS Girling 25th price list hosted on Scribd lists the same part number and model family, with a 25.4 mm bore / M10 inlet: https://www.scribd.com/document/440447931/25th-Price-List.
+- Current reseller index Ashvin Auto Parts independently lists `29066426` as a concentric slave-cylinder assembly for TML 407/608/609/709: https://ashvinautoparts.com/tvs-girling/.
+
+**Decision:** no vehicle mapping or product-description change is made in the SEO PR. These corroborating records support a narrower model-family candidate, but the available online sources are a reseller listing and hosted copies of price lists rather than a current primary manufacturer fitment document. In addition, the existing LCV indexing policy must be preserved: do not create or index new LCV pages as a side effect of product-fitment correction. A dedicated product-data PR should reconcile the precise product-level fitment and vehicle-page/indexing treatment together, without modifying the SEO-only PR #291. The existing title already contains the specific model family, and the page is performing at a 6.83% CTR, so no snippet rewrite is justified before this data issue is resolved.
