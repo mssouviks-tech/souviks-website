@@ -1,10 +1,14 @@
-# Texspin grease product-identity and duplicate-URL audit — 21 December 2026
+# Texspin grease product-family and reference-collision audit — 22 December 2026
 
 ## Decision
 
-**Do not change product names, manufacturer references, stock identity, pricing, HSN/GST, vehicle applications, canonical URLs or redirects yet.** The source record is inconsistent and the 5 kg item has two separate catalogue/Odoo identities using the same part reference. Resolve the physical product identity with the supplier invoice and pack-label photographs first.
+**SVKS000556 and SVKS000770 are two different products and must remain separate.** The user has confirmed:
+- `SVKS000556` — **Superior Grease**, 5 kg.
+- `SVKS000770` — **Premium Grease**, 5 kg.
 
-This is now a documented data-quality issue with strong supporting evidence, but not a safe automatic merge.
+This is not a duplicate-product case. The current catalogue assigns the same `TXL 3 - 5SG + 5KG` reference to both records, although historical Texspin/Narayan Motors nomenclature distinguishes TXL3 Superior from TXL1 Premium. Keep both product records, URLs, prices and stock identities. Do not merge, canonicalize or redirect either PDP.
+
+The Premium 5 kg catalogue reference and the Premium 10 kg reference still require reconciliation to current pack-label/invoice evidence. Do not silently replace either value using historical distributor paperwork alone.
 
 ## 1. Manufacturer/distributor nomenclature evidence
 
@@ -17,80 +21,82 @@ Two dated Narayan Motors price dockets carrying Texspin branding use the same na
 
 The split appears in the Narayan Motors docket dated December 2024 and again in the August 2025 docket:
 - [Narayan Motors / Texspin price docket — December 2024](https://img1.wsimg.com/blobby/go/d9b2b195-f65e-4aae-848f-9899d2a5231e/Narayan%20Motors%20Price%20Docket%20-%20Dec%2724%20%28-bb992eb.pdf)
-- [Narayan Motors / Texspin price docket — August 2025](https://img1.wsimg.com/blobby/go/d9b2b195-f65e-4aae-848f-9899d2a5231e/Texspin.pdf)
+- [Narayan Motors / Texspin price docket — August 2025](https://img1.wsimg.com/blobby/go/d9b2b195-f65e-4aae-848f-9899d2d9a5231e/Texspin.pdf)
 
-These are dated distributor price documents, not a current manufacturer-issued SKU confirmation. They establish a consistent historical nomenclature pattern, not the identity of the physical stock currently held by Souviks.
+These are dated distributor price documents, not a current manufacturer-issued SKU confirmation. They establish the historical nomenclature pattern; they do not conclusively establish which code is printed on the current stock held by Souviks.
 
-Texspin's current [Texlube product page](https://www.texspin.com/texlube) describes TEXLUBE Gel Grease as a lithium-complex grease and states automotive-bearing, passenger/commercial vehicle, off-road, agricultural and industrial applications. The page does not map the `TXL1` or `TXL3` stock codes to the current product family. It therefore does not resolve the SKU-level discrepancy.
+Texspin's current [Texlube product page](https://www.texspin.com/texlube) describes TEXLUBE Gel Grease generally, but it does not map the `TXL1` and `TXL3` stock codes to the current product family. Do not infer lithium-complex chemistry or other detailed properties for either SKU from that general page.
 
 ## 2. Souviks catalogue evidence
 
-The 11 November 2026 product-import source and the 5 November 2026 Ashok Leyland price list contain these conflicting rows:
+The 11 November 2026 product-import source and the 5 November 2026 Ashok Leyland price list contain these rows:
 
-| Souviks SKU | Catalogue part number | Current product name | Pack | MRP | Selling price | Finding |
+| Souviks SKU | Catalogue part number | Product family/name | Pack | MRP | Selling price | Finding |
 |---|---|---|---:|---:|---:|---|
-| `SVKS000556` | `TXL 3 - 5SG + 5KG` | Superior Grease | 5 kg | ₹2,850 | ₹2,150 | Name agrees with the dated TXL3 family listing. |
-| `SVKS000769` | `TXL 3 - 10SG + 10KG` | Premium Grease 10KG TXL1-10LP | 10 kg | ₹6,350 | ₹5,150 | Product name embeds a TXL1-style label while the reference is TXL3. |
-| `SVKS000770` | `TXL 3 - 5SG + 5KG` | Premium Grease 5KG Texspin | 5 kg | ₹2,850 | ₹2,489 | Product name says Premium while the reference is identical to the TXL3 Superior 5 kg item. |
+| `SVKS000556` | `TXL 3 - 5SG + 5KG` | Superior Grease | 5 kg | ₹2,850 | ₹2,150 | Family/name agrees with the historical TXL3/SG+ listing. |
+| `SVKS000770` | `TXL 3 - 5SG + 5KG` | Premium Grease 5KG Texspin | 5 kg | ₹2,850 | ₹2,489 | User confirms this is Premium, not the Superior product in SKU 556. Its catalogue reference conflicts with the historical TXL1/IP+ Premium nomenclature. |
+| `SVKS000769` | `TXL 3 - 10SG + 10KG` | Premium Grease 10KG TXL1-10LP | 10 kg | ₹6,350 | ₹5,150 | Product name says Premium/TXL1-style, while the catalogue reference says TXL3/10SG+. Resolve independently. |
 
-The 5 November 2026 Souviks price list repeats the same Premium-name/TXL3-reference pairing for SKUs 769 and 770. It is a record of what Souviks currently lists, not independent confirmation that those combinations match the physical pack.
+The source data has two discrepancies:
+1. A **5 kg reference collision**: a confirmed Superior product and a confirmed Premium product share the same catalogue part-number field.
+2. A **10 kg Premium code mismatch**: the product name and catalogue reference point to different historical code families.
 
-## 3. Duplicate identity and live-page impact
+Neither issue is a reason to merge product records.
 
-The 10 November 2026 Odoo reconciliation explicitly flags a repeated default code, `txl35sg5kg`, across two distinct Odoo products:
+## 3. Distinct product identities and live-page impact
+
+The 10 November 2026 Odoo reconciliation flags the repeated default code `txl35sg5kg` across two distinct Odoo products:
 - `SVKS000770` — Premium Grease 5KG Texspin.
 - `SVKS000556` — Texspin TXL 3 - 5SG + 5 KG Superior Grease.
 
-The export labels this as a potential duplicate manufacturer/OEM reference and warns not to merge without checking the physical item. The two records also carry different selling prices (₹2,489 and ₹2,150), despite sharing the same catalogue reference and ₹2,850 MRP.
+That duplicate-code flag is a **reference/data-quality collision**, not evidence that the products are interchangeable or duplicates. The different family names and selling prices are consistent with the user's confirmation that these are two different grease versions.
 
-Both product pages are currently publicly reachable:
+Both product pages are publicly reachable and must remain distinct:
 - [SVKS000556 — Superior Grease](https://www.souviks.co.in/en/products/txl-3-5sg-5kg-txl-3-5sg-5kg)
 - [SVKS000770 — Premium Grease 5KG Texspin](https://www.souviks.co.in/en/products/premium-grease-5kg-texspin)
 - [SVKS000769 — Premium Grease 10KG TXL1-10LP](https://www.souviks.co.in/en/products/premium-grease-10kg-txl1-10lp)
 
-The two 5 kg pages display the same part number but different titles, product IDs and prices. This creates a product-identity conflict for buyers and splits organic-search signals across duplicate-looking PDPs. It is not safe to resolve the SEO duplication with a canonical or redirect until the stock records are reconciled.
+**SEO consequence:** do not consolidate the two 5 kg URLs. They represent distinct product families. Keep their product names and Product JSON-LD names separate. The shared part number is unsafe as a distinguishing manufacturer identifier, so do not use it to claim that the two products are the same.
 
-## 4. What can and cannot be concluded
+## 4. What is established and what remains open
 
-**Supported by the evidence**
-- The historical Narayan Motors/Texspin price dockets distinguish TXL1/IP+ Premium Grease from TXL3/SG+ Superior Grease.
-- Souviks' 769 and 770 records pair TXL3 references with Premium product names.
-- Souviks' 556 and 770 records share the same 5 kg part reference but are separate stock/product records with different selling prices.
-- The current public product pages expose that conflict.
+**Established**
+- The user confirms that `SVKS000556` is Superior Grease and `SVKS000770` is Premium Grease.
+- The two records are separate products and must remain separate.
+- Historical Narayan Motors/Texspin dockets distinguish TXL1/IP+ Premium Grease from TXL3/SG+ Superior Grease.
+- The current catalogue assigns the same TXL3 5 kg reference to both products.
+- The 10 kg Premium record also has a TXL3 catalogue reference alongside a TXL1-style product name.
 
-**Not established**
-- Whether the current physical 5 kg and 10 kg stock packs carry the TXL1 or TXL3 label.
-- Whether SKUs 556 and 770 refer to the same physical item, separate stock lots, or differently sourced products.
-- Which stock balance, purchase cost, selling price and SKU should survive if the 5 kg records are consolidated.
-- Whether the current product family or packaging nomenclature has changed since the dated distributor dockets.
-- Any vehicle-specific fitment beyond what can be independently verified for the supplied grease specification.
+**Not yet established**
+- The exact current manufacturer/distributor part code printed on the physical 5 kg Premium pack.
+- Whether the present Premium 10 kg code is `TXL1-10IP+`, `TXL1-10LP`, another current variant, or a revised nomenclature.
+- Current family formulation, grade or performance claims beyond the product names confirmed by the user.
+- Technical properties, grease grade, NLGI rating, operating-temperature range or vehicle-specific fitment not stated on a current product label or manufacturer datasheet.
 
-No HSN/GST, price, MPN, net weight, fitment or product-status change is justified from these records alone.
+No price, HSN/GST, stock balance, MPN, net-weight or fitment change is justified by this SEO audit.
 
-## 5. Supplier evidence required to close the issue
+## 5. Evidence required to correct the catalogue references
 
-Obtain and match all of the following to the exact received stock:
-1. A clear pack-label photograph for the 5 kg and 10 kg products, showing the full product name, part/code, net content, batch and manufacturer branding.
-2. The supplier invoice line(s) for those exact packs, with the supplier's full description and part number.
-3. Confirmation from the supplier/Texspin that `TXL3-5SG+` and `TXL3-10SG+` map to the stated Superior Grease family, and whether the current pack nomenclature has changed.
-4. The on-hand quantity, purchase cost and intended selling price attached to `SVKS000556` and `SVKS000770`.
+For the 5 kg Premium and 10 kg Premium products, obtain:
+1. A clear current pack-label photograph showing product family, full code, net content, batch and manufacturer branding.
+2. The supplier invoice line for each pack, with full description and part number.
+3. Supplier/Texspin confirmation if the current codes differ from the TXL1/IP+ and TXL3/SG+ historical nomenclature.
 
-## 6. Resolution sequence after evidence arrives
+Keep the existing stock/product records, prices and on-hand balances separate while this is pending.
 
-- If 556 and 770 are the same physical product: select one canonical catalogue identity after reconciling stock, cost and pricing; preserve the inventory/audit trail; then plan a controlled redirect and update product references, structured data and internal links. Do not simply delete one record.
-- If they are different products: obtain separate manufacturer part references and pack evidence, then differentiate the product titles and metadata using those exact verified identifiers.
-- Resolve SKU 769's TXL1/TXL3 mismatch independently; do not infer its correct name from the 5 kg record.
-- Only after the source product identity is fixed should the SEO title, meta description, Product JSON-LD, offers, canonical and Merchant Center data be changed together.
+## 6. Controlled resolution sequence
 
-**Current status:** evidence review complete; supplier/physical-stock confirmation open. No production data or URLs were modified by this audit.
+1. Keep `SVKS000556` as Superior Grease and `SVKS000770` as Premium Grease. Do not merge, deactivate, canonicalize or redirect either.
+2. Preserve current prices and stock identity. Do not rewrite the part-number field until the current pack/invoice establishes the correct code for each family.
+3. Resolve SKU 769's Premium 10 kg code independently.
+4. Once the codes are verified, update catalogue references, visible part-reference labels, page titles, meta descriptions, Product JSON-LD and Merchant Center/feed identifiers as a coordinated correction. Keep both 5 kg URLs indexable with self-canonicals.
 
+**Current status:** product families confirmed by the user; separate PDP identities retained; catalogue part-reference collision and 10 kg reference mismatch remain open for current supplier/pack evidence. No production data or URLs were modified by this audit.
 
-## 7. SEO copy safeguard — 21 December 2026
+## 7. SEO copy safeguard — 22 December 2026
 
-A previously staged product-description override and meta description for `SVKS000770` attributed the generic Texspin TEXLUBE Premium Gel Grease lithium-complex chemistry and application list to the exact `TXL 3 - 5SG + 5KG` reference. The generic manufacturer page does not map this part code to the Premium family, while the dated distributor dockets distinguish TXL3 Superior from TXL1 Premium. That mapping was not sufficiently established for a product-level claim.
+The earlier neutral copy for `SVKS000770` treated the product family as unknown. That uncertainty is no longer correct: the user has confirmed that this SKU is Premium Grease and that `SVKS000556` is a separate Superior Grease product.
 
-The staged override has therefore been revised to a neutral 141-character snippet:
+The staged Premium description now says only what is established: Texspin Premium Grease, 5 kg pack. It does not assert TXL1/TXL3 chemistry, NLGI grade, performance interval, application or vehicle-specific fitment. The buyer is asked to verify the current product code and grade against the pack label and supplier invoice.
 
-> Texspin TXL 3 - 5SG + 5KG, 5 kg grease pack. Confirm grease family, grade and equipment specification against the pack label before ordering.
-
-The long description now asks buyers to confirm the family and grade against the current pack label and supplier invoice. The existing product title/name, stock IDs, price, part number, vehicle field and HSN/GST are untouched pending supplier confirmation. Tests have been updated to prevent the unsupported TEXLUBE Premium/lithium-complex wording from reappearing.
+The product title/part reference, stock IDs, prices, vehicle field and HSN/GST are not changed by this SEO copy update. The duplicate-code report is treated as a reference collision, not a duplicate-product instruction.
