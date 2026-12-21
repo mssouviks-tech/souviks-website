@@ -290,7 +290,7 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
             "categories": [{"id": "brakes"}],
         }
         for language, expected in (
-            ("en", "exact variant, year, engine"),
+            ("en", "exact variant, year and engine"),
             ("hi", "HT, Mega या Super Ace"),
             ("bn", "HT, Mega বা Super Ace"),
         ):
