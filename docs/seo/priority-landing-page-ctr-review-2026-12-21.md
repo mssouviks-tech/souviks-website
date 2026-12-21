@@ -183,3 +183,29 @@ Signa queries include `tata signa parts` (19 impressions), `tata signa spare par
 5. Re-measure after release over a comparable observation window. CTR and average position are affected by query mix, SERP layout, device and ranking; this report does not claim a causal uplift.
 
 No production page, canonical, sitemap, vehicle fitment, product price or catalogue part identifier was changed by this landing-page review.
+
+
+## Brakes and Bearings category-page review — 21 December 2026
+
+Fresh finalized last-90-day Search Console page-only results:
+
+| Category | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| Brakes | 5 | 484 | 1.03% | 12.90 |
+| Bearings | 2 | 196 | 1.02% | 20.01 |
+
+Query-dimension results are partial because anonymised queries are returned separately:
+- **Brakes:** the anonymised `(unknown)` bucket has 5 clicks / 458 impressions. Visible terms are mostly isolated references. `9954kl01` is the largest visible part-reference row (9 impressions, average position 24.33); `air brake chamber` has one impression at position 6. The page's ranking and predominance of part-reference queries mean the low overall CTR cannot be attributed to the snippet alone.
+- **Bearings:** the anonymised `(unknown)` bucket has 2 clicks / 141 impressions. The visible query `internal bearings` has 27 impressions at average position 22.85; `plain bearings for seat frames` has 8 impressions at position 50.25; `bearing assembly parts` has 3 at position 23. These rankings are too weak to infer a meta-only CTR problem, and “internal bearings” is not an existing verified subcategory.
+
+The canonical catalogue confirms:
+- **Brakes:** 412 active items. Largest groups are Brake Lining (118), Brake Valve (98), Brake Chamber (33), Brake Hardware (20), Brake Assembly (18), Brake Drum (16), Brake Hose (15), Brake Slack Adjuster (14) and Brake Actuator (13).
+- **Bearings:** 161 active items. Largest groups are Kingpin Bearings (67), Taper Roller Bearing (37), Center Bearing (24) and Clutch Release Bearing (23), followed by Ball Bearings (6) and Hub Units & Wheel Bearings (4).
+
+**Changes staged in PR #291:**
+- Keep the approved titles unchanged: `Truck & Bus Brake Components | Souviks` and `Commercial Vehicle Bearings | Souviks`.
+- Add English, Hindi and Bengali meta descriptions that identify each category's active count and the real high-coverage subcategory families. The English Bearings description deliberately does not target “internal bearings” as a product group because that phrase has no verified matching subcategory in the catalogue.
+- Preserve the existing count-based gallery order. No new category, product, part reference, vehicle fitment or brand claim is introduced.
+- Add unit tests for the exact text and 70–158 character limit, plus generated-HTML assertions for the standard, Open Graph and Twitter description tags in all three locales.
+
+These updates are staged only. The pages have not been regenerated and the tests have not been executed against the current candidate. No public metadata or production page has been changed by this review.
