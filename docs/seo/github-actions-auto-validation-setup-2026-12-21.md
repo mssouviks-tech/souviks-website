@@ -1,39 +1,31 @@
-# One-time GitHub Actions automation setup — 21 December 2026
+# Automatic GitHub Actions validation for PR #291 — 21 December 2026
 
-## Purpose
+## Why the repeated approvals occurred
 
-The SEO draft preview workflow regenerates category, vehicle and product outputs and then commits the generated candidate back to the PR branch. A push made with the default repository `GITHUB_TOKEN` does not start a new `pull_request` workflow run. GitHub suppresses those token-triggered workflow events to prevent recursive workflow execution.
+GitHub suppresses new workflow runs when a repository workflow pushes commits using the default `GITHUB_TOKEN`. This prevents recursive workflow execution. The repeated `action_required` entries on generated bot pushes were not failed tests; no jobs had started.
 
-The workflow now supports a dedicated secret named:
+The connected GitHub integration does not expose the repository Actions approval-setting or workflow-dispatch APIs, so I cannot change that setting directly.
 
-`SOUVIKS_GITHUB_ACTIONS_TOKEN`
+## Permanent automation
 
-When this secret is present, the SEO preview workflow uses it for the checkout's Git credentials and for the generated `git push`. That push is authenticated separately from `GITHUB_TOKEN`, so it can trigger the normal branch validation workflows. The five reusable validation workflows remain as an automatic fallback when the secret is absent.
+A separate infrastructure change is being prepared in branch `ops/seo-pr291-validation-poller-2026-12-21`.
 
-## One-time owner setup
+It adds a scheduled workflow to the repository's default branch. Once that small infrastructure PR is merged:
 
-1. In GitHub, open **mssouviks-tech/souviks-website → Settings → Secrets and variables → Actions**.
-2. Choose **New repository secret**.
-3. Set the name to exactly `SOUVIKS_GITHUB_ACTIONS_TOKEN`.
-4. Set its value to a fine-grained personal access token limited to the `mssouviks-tech/souviks-website` repository, with **Contents: Read and write**. The token must be allowed to push to the SEO working branch. Use an expiry/rotation period permitted by GitHub's account policy.
-5. Save the secret. Do not paste the token into ChatGPT, a PR comment, a commit, or a workflow file.
+- Every 15 minutes, GitHub reads the latest open PR #291 head SHA and base SHA.
+- If that exact head has not already completed the aggregate validation, it checks out that commit and runs the Final Regression Matrix, Secret Scan, JavaScript Architecture, Business/Accessibility and draft SEO/performance checks.
+- A single aggregate check named **SEO PR 291 Automated Validation** is attached to the exact PR head SHA.
+- A completed result is not rerun repeatedly for the same commit. A new PR commit is picked up automatically. A manual `workflow_dispatch` with `force_run=true` is available for a retry of the same SHA.
+- The poller does not modify the PR branch, merge the PR, activate the Catalogue PR Release Gate while PR #291 is Draft, or deploy to production.
 
-A GitHub App installation token can be used instead, but it requires a separately created/installed App and securely stored App ID/private key credentials; the ChatGPT GitHub App credentials are not available to this repository workflow.
+GitHub's scheduled jobs can start later than their nominal cron time under load; the 15-minute schedule is a polling interval, not a hard execution-time guarantee.
 
-## What happens after setup
+## One-time owner action
 
-- A user-authored PR update starts the SEO draft preview workflow.
-- The generator builds and commits the candidate.
-- The generated push uses `SOUVIKS_GITHUB_ACTIONS_TOKEN`, so the normal pull-request checks can start without the GITHUB_TOKEN approval gate.
-- The normal checks include the catalogue release gate (still skipped while the PR is Draft), Secret Scan, JavaScript architecture, Final Regression Matrix, business/accessibility, and PR preview validation.
-- The release gate remains separate. Adding the secret does not make the PR ready, merge it, or deploy it to production.
+Review and merge the separate scheduled-validator infrastructure PR once. After that, no recurring approval, token paste, or workflow button press is required for each PR #291 code update. PR #291 itself remains Draft and SEO-only.
 
-If the secret is missing, the preview workflow runs the five reusable validation workflows in the same parent run as a fallback and emits a warning. These checks validate the candidate commit passed to them; a missing secret does not enable the usual separate `pull_request` workflows for later bot pushes.
+The poller is a small, separate operational PR so these automation changes do not get mixed into the SEO deliverables or cause a merge of the 6,700-file SEO branch.
 
-## Current integration limitation
+## Validation caveat
 
-The connected GitHub integration can read repository settings and write repository files, but it does not expose Actions-secret creation or workflow-dispatch/approval operations. Therefore it cannot save this secret on the owner's behalf. This is a one-time GitHub Settings action; the token value must remain private.
-
-## Validation status
-
-The workflow and reusable-call changes are committed to the PR branch. The latest branch Actions event has not yet completed an end-to-end run of the new reusable chain. Confirm it after the secret is saved and a new owner-authored update triggers the preview workflow. Do not interpret a Cloudflare Pages preview build as proof that the GitHub regression jobs passed.
+The poller code is committed to its infrastructure branch but cannot run on a schedule until the infrastructure PR is merged into `main`. The Cloudflare Pages preview is not evidence that GitHub Actions regression jobs passed. The first scheduled run after merge must complete successfully before this automation is considered verified.
