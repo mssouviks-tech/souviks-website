@@ -101,8 +101,15 @@ class ProductMpnEvidenceTests(unittest.TestCase):
 
     def test_catalogue_overlay_is_idempotent_and_reduces_only_18_blank_identifiers(self) -> None:
         products = copy.deepcopy(self.catalogue)
-        before = _missing_identifier_count(products)
-        active_before = len(_active_products(products))
+        baseline = copy.deepcopy(products)
+        for approval in self.records:
+            product = next(row for row in baseline if row.get("id") == approval["product_id"])
+            product.pop("manufacturer_part_number", None)
+            product.pop("manufacturer_part_numbers", None)
+            product.pop("manufacturer_part_number_is_composite", None)
+            product.pop("suppress_public_part_number", None)
+        before = _missing_identifier_count(baseline)
+        active_before = len(_active_products(baseline))
         self.assertEqual(active_before, 2280)
         self.assertEqual(before, 168)
 
