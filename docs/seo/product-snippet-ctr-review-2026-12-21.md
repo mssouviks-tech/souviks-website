@@ -100,3 +100,65 @@ The branch already removes the broad Tata LPT vehicle mapping and describes the 
 - Average position is an average, not a fixed rank. CTR is affected by query mix, device, SERP features, brand familiarity and position.
 - Search Console performance data does not establish conversion, product availability, commercial value or correct fitment.
 - No live page edits, external outreach, Google account changes or production deployment were made during this review.
+
+
+## Expanded product-page refresh — 21 December 2026
+
+A second, selected-page Search Console refresh covered the 18 PDPs from the 14 December high-impression product audit. It used the same authenticated GSC property, Web search, `last_90_days`, finalized Search Analytics data and the connector cache time **21 December 2026 10:49:47 UTC**. The connector returned all 18 exact URLs. This is a selected PDP cohort, not a sitewide inventory export.
+
+### Page-level performance
+
+| Product page | Clicks | Impressions | CTR | Avg. position |
+|---|---:|---:|---:|---:|
+| Tata Genuine 885425102829 — 170 mm clutch cover/disc set | 38 | 851 | 4.47% | 10.29 |
+| Tata Genuine 886409000006 — fuel filter element kit | 32 | 335 | 9.55% | 6.36 |
+| Tata Genuine 885425092829 — 190 Dia clutch set | 25 | 172 | 14.53% | 5.77 |
+| TVS Girling 29068161 — clutch master cylinder | 16 | 537 | 2.98% | 13.22 |
+| Tata Genuine 554629100110 — clutch master cylinder with hose | 15 | 537 | 2.79% | 7.20 |
+| Leyparts FAT02000 — clutch disc | 15 | 110 | 13.64% | 3.97 |
+| TVS Girling 29066426 — concentric slave cylinder | 11 | 161 | 6.83% | 6.38 |
+| WABCO 300003079 — relay valve kit | 11 | 181 | 6.08% | 11.37 |
+| TVS Girling 29068117 — SKU SVKS000119 | 10 | 117 | 8.55% | 4.54 |
+| Tata Genuine 278609990141 — BS4 fuel-filter spin-on | 8 | 364 | 2.20% | 6.12 |
+| TVS Girling SIAS7705 — air spring | 8 | 128 | 6.25% | 11.68 |
+| Tata Genuine 886399000003 — DEF 20 L bucket | 6 | 530 | 1.13% | 7.98 |
+| Fenner 4PK-986SPV — V-belt | 5 | 693 | 0.72% | 8.99 |
+| Fleetguard LF19662 — filter assembly kit | 4 | 170 | 2.35% | 11.05 |
+| Tata Genuine 886720000003 — water pump assembly | 2 | 656 | 0.30% | 8.04 |
+| Bosch F002-H27-738-4AR — 0.5 L diesel-filter kit | 2 | 41 | 4.88% | 4.17 |
+| TVS Girling 29068117 — second SKU SVKS000482 | 0 | 30 | 0.00% | 6.10 |
+| Tata Genuine 886335000005 — ACE crown wheel & pinion 39x8 | 0 | 90 | 0.00% | 6.03 |
+
+Page-level metrics are source-reported GSC results; CTR and position are not recalculated from visible query rows. The relative 90-day range is not assigned an inclusive calendar date here because the connector response supplied the relative window, not explicit start/end dates. The result was served from the platform cache at the timestamp above.
+
+### Further query-level observations
+
+**Tata 886335000005 — crown wheel and pinion (SVKS000184).** The page has 90 impressions, zero clicks and an average position of 6.03. Visible relevant queries include `tata ace crown pinion set price` (5 impressions, average position 15.00), `tata ace crown price` (2 impressions, position 4.00) and the `39x8` dimension (2 impressions, position 7.00). The catalogue confirms a 39-tooth crown wheel and 8-tooth pinion, with published applications Tata Ace BS1/BS3/BS4 and Tata Ace Gold BS6-PH1/PH2. The revised snippet identifies the exact 39x8 product and both recorded vehicle names and asks buyers to confirm axle ratio and variant. Do not broaden to Tata Magic or other 39x8 sets.
+
+**Tata 278609990141 — BS4 fuel-filter spin-on (SVKS000458).** The page has 364 impressions, 8 clicks, 2.20% CTR and average position 6.12. Visible queries include `fuel filter spinon bs4` (24 impressions, position 6.63) and the exact reference `278609990141` (91 impressions, one click, position 6.26). The canonical catalogue supports Tata Ace and Tata Magic. The revised snippet calls it a BS4 diesel fuel filter spin-on and retains those two vehicle applications. It does not add other Tata models or engine variants.
+
+**Tata 885425102829 — 170 mm clutch cover/disc kit (SVKS000181).** The page has 851 impressions and an average position of 10.29. The exact reference returned 14 clicks / 104 impressions (13.46% CTR; average position 2.13). Other visible demand includes `tata ace ht clutch plate price original` (29 impressions), `tata ace clutch plate price original` (13) and `tata ace clutch plate original` (9). The source catalogue lists the kit with a release bearing and bush for Tata Ace/Magic, but the query's Ace HT wording does not prove additional fitment. The revised snippet now includes the complete supplied configuration—170 mm cover/disc, release bearing and bush—and retains only Tata Ace/Magic.
+
+**Tata 554629100110 — clutch master cylinder with hose (SVKS000146).** The most visible identifiable reference association is `554629100109` (40 impressions, average position 7.08), but 554629100109 is a separate Tata Genuine Parts concentric slave-cylinder product. It is not added as an alternate reference, cross-reference or synonym for 554629100110. The product record has no vehicle fitment; do not add Tata 1109, 1613, 407, Intra or Yodha solely from one- to three-impression query rows.
+
+**TVS Girling 29068117 — second listing (SVKS000482).** The URL has 30 impressions, zero clicks and average position 6.10. This is a duplicate reference listing with a separate internal stock record and different price from SVKS000119. The record's confirmed Tata 2515/3515 mapping remains as already reconciled in the plan. Do not merge or canonicalize the two product URLs until stock identity and price reconciliation is completed.
+
+### Additional implementation
+
+Three new guarded English snippets were added to the same per-SKU override manifest, alongside the earlier water pump, Fenner belt and DEF changes:
+
+| SKU | Part number | Change |
+|---|---|---|
+| SVKS000181 | 885425102829 | Explicitly names the 170 mm clutch cover/disc, release bearing and bush; Tata Ace/Magic only. |
+| SVKS000184 | 886335000005 | Names the 39x8 crown wheel/pinion set; Tata Ace and Ace Gold only; includes axle-ratio/variant confirmation. |
+| SVKS000458 | 278609990141 | Names the BS4 diesel fuel filter spin-on; Tata Ace/Magic only. |
+
+The generator verifies each override against SKU, brand and exact public part number, retains the 70–158 character range, and uses the standard generator for unprovided locales. Product-specific regression assertions now require the part-specific description terms in the generated PDP metadata. No part number, MPN, catalogue description, vehicle mapping, product title, product price or URL was rewritten by these snippet overrides.
+
+### Further prioritisation
+
+1. Verify generated English, Hindi and Bengali PDPs, Product JSON-LD, Open Graph and Twitter descriptions on the current candidate.
+2. Review live page content and conversion evidence for the low-CTR 886335000005, 278609990141, 886720000003, 886399000003 and 4PK-986SPV pages after the generated output is released and has accumulated a comparable observation window.
+3. Reconcile the 554629100109/554629100110 GSC association only if a manufacturer or supplier document establishes a direct relationship; the current source records treat them as different components.
+4. Keep the two 29068117 URLs separate until the inventory/price discrepancy is resolved.
+5. Do not use anonymised `(unknown)` query rows as search terms or treat query/page association as fitment or cross-reference evidence.
