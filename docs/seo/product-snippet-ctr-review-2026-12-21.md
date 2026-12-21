@@ -210,3 +210,14 @@ The existing PDP description incorrectly called the item a generic commercial-ve
 **Staged correction:** the public product description now identifies SIAS7705 as an RLM48-30 main air spring and correctly describes it as part of the air-suspension system. It asks customers to compare the original mounting plate, axle position, bellows dimensions and fittings. The English meta description is: `TVS Girling SIAS7705 RLM48-30 main air spring for Tata Motors HDT 16-wheel use. Verify mounting, axle position and fitment.` (123 characters). Rendered-page tests assert the part identity and source-bounded application and reject the old “braking system” wording.
 
 **Not changed:** the four existing compatible-vehicle values (Ashok Leyland U-Truck, Tata Signa, Tata Prima and Tata Ultra), title, price, HSN, GST, stock or category. The source row does not individually verify those four model/variant mappings; a separate fitment review is needed before narrowing or expanding the list. These copy changes are staged in PR #291 and have not been verified by a completed current-head CI run, merged or deployed.
+
+
+## Fleetguard LF19662 — fluid-neutral filter assembly snippet — 21 December 2026
+
+The page-only GSC result for `/en/products/19606200-filter-assy-kit` is 4 clicks, 170 impressions, 2.35% CTR and average position 11.05 (cache timestamp 21 December 2026 15:21:25 UTC). The visible query export includes `assy filter` (3 impressions, position 12), `fleetguard diesel filter` (2, position 67), `278609110106` (2, position 46.5), `FS19674` (1, position 2) and `F002H24851 filter cross reference fleetguard` (1, position 1). The anonymised `(unknown)` bucket accounts for 4 clicks / 155 impressions; query text does not establish a fluid-circuit match or interchangeability.
+
+The canonical record identifies **Fleetguard LF19662 — Filter Assy. Kit** and separate manufacturer references `278609113002` and `278609110106`. Its description explicitly states that available evidence does not establish whether LF19662 is a fuel or oil filter or interchangeable with FS19662. The GSC terms `FS19674` and `F002H24851` do not establish cross-references to this SKU.
+
+**Staged English meta description (158 characters):** `Fleetguard LF19662 filter assembly kit is a replacement for the matching filter housing. Confirm fluid circuit, element and housing reference before ordering.`
+
+The snippet includes the exact brand part number and the matching-housing context, without calling it a fuel or oil filter, adding a vehicle application, publishing the manufacturer part numbers as the primary part number, or asserting interchangeability. Unit tests enforce the exact text and character bound; generated-output tests enforce the title, meta and social metadata identity and reject the supplier/Mfr part reference from the search snippet. No source product description, HSN, price, GST, vehicle mapping or product title was changed.
