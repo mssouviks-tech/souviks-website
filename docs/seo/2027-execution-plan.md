@@ -781,14 +781,13 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 
 ## Product snippet CTR review — 21 December 2026
 
-- [x] Queried the authenticated GSC property through the read-only Supermetrics connector for the four priority product URLs over the last 90 days, using finalized Search Analytics results.
-- [x] Recorded page-level clicks, impressions, CTR and average position plus visible query examples for 4PK-986SPV, Tata DEF 886399000003, Tata water pump 886720000003 and TVS Girling 29068161.
-- [x] Prioritised the water pump (0.30% CTR at average position 8.04) and Fenner belt (0.72% at position 8.99) for snippet review; recorded separate query/position caveats and the anonymised-query limitation.
-- [x] Confirmed the existing branch-side source corrections for DEF 886399000003 (DEF/SCR description; no unsupported Universal fitment) and TVS Girling 29068161 (TML/LPO-series description; no confirmed Tata LPT chassis fitment). Current-head CI approval remains outstanding.
-- [x] Implement guarded, per-SKU English meta-description overrides for Tata water pump 886720000003, Fenner 4PK-986SPV and Tata DEF 886399000003. The generator validates SKU, brand, exact part number and 70–158 character length; unit and rendered-output regression assertions have been added. Current CI execution remains pending.
-- [ ] Verify current-head generated EN/HI/BN output, Product JSON-LD, visible vehicle rows and release regression after the automatic validation chain has actually run. The generated multilingual pages must be inspected before treating this work as complete.
-
-**Evidence:** [product-snippet-ctr-review-2026-12-21.md](product-snippet-ctr-review-2026-12-21.md). This is a four-page sample, not a sitewide CTR report. Search Console's anonymised `(unknown)` query rows prevent complete query attribution. No public PDP or Google account setting was changed by this review.
+- [x] Queried the authenticated GSC property through the read-only Supermetrics connector for 18 selected high-impression product URLs over the last 90 days, using finalized Search Analytics results.
+- [x] Recorded page-level clicks, impressions, CTR and average position plus visible query samples for the priority clutch sets, filter products, 29068117/29068161 cylinders, Leyparts clutch disc, TVS air spring, WABCO relay-valve kit, Bosch filter kit, Tata crown-wheel/pinion, DEF, Fenner V-belt, Tata water pump and Fleetguard LF19662.
+- [x] Confirmed the new priorities: Tata water pump 886720000003 (0.30% CTR; position 8.04), Tata crown wheel 886335000005 (0% CTR; position 6.03), Fenner 4PK-986SPV (0.72%; position 8.99), Tata DEF 886399000003 (1.13%; position 7.98) and Tata fuel-filter spin-on 278609990141 (2.20%; position 6.12).
+- [x] Confirmed the branch-side source corrections for DEF 886399000003 (DEF/SCR description; no unsupported Universal fitment) and TVS Girling 29068161 (TML/LPO-series description; no confirmed Tata LPT chassis fitment).
+- [x] Implement six guarded, per-SKU English meta-description overrides: 886720000003, 4PK-986SPV, 886399000003, 885425102829, 886335000005 and 278609990141. The generator validates SKU, brand, exact part number and 70–158 character length; generator tests and rendered-output assertions cover their key identity/fitment terms.
+- [x] Documented the expanded 18-page cohort, query anomalies and scope guardrails in [product-snippet-ctr-review-2026-12-21.md](product-snippet-ctr-review-2026-12-21.md). Search Console's anonymised `(unknown)` rows prevent complete query attribution; they are not search terms.
+- [ ] Verify current-head generated EN/HI/BN output, Product JSON-LD, Open Graph/Twitter metadata, visible vehicle rows and regression after the automatic validation chain runs. No product title, catalogue part number, MPN, price, vehicle mapping, public PDP or production deployment was changed by these snippet overrides.
 
 
 ## GitHub Actions automatic validation — 21 December 2026
