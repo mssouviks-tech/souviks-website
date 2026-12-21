@@ -43,6 +43,7 @@ on:
       - "assets/data/product-mpn-evidence-*.json"
       - "assets/data/vehicle-compatibility-overrides-2026-12-05.json"
       - "assets/data/product-description-overrides-2026-12-19.json"
+      - "assets/data/product-meta-description-overrides-2026-12-21.json"
       - "scripts/catalogue/apply_product_description_overrides.py"
       - "scripts/audit/test_tvs_girling_29068161_fitment_guard.py"
       - "scripts/catalogue/enrich_entities.py"
@@ -122,7 +123,11 @@ on:
       - "en/products/wabco-300003086-ddu-repair-kit.html"
 
 permissions:
+  actions: read
+  checks: read
   contents: write
+  issues: read
+  pull-requests: read
 
 concurrency:
   group: souviks-seo-category-preview-${{ github.event.pull_request.number }}
@@ -130,6 +135,8 @@ concurrency:
 
 jobs:
   generate:
+    outputs:
+      candidate_ref: ${{ steps.capture-candidate.outputs.candidate_ref }}
     if: ${{ github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'github-actions[bot]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -355,3 +362,46 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Build approved SEO category preview pages"
           git push origin "HEAD:${HEAD_BRANCH}"
+
+      - name: Capture generated candidate revision
+        id: capture-candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "candidate_ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  final-regression-matrix:
+    name: Final Regression Matrix (generated candidate)
+    needs: generate
+    uses: ./.github/workflows/final-regression-matrix.yml
+    with:
+      candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
+
+  secret-scan:
+    name: Secret Scan (generated candidate)
+    needs: generate
+    uses: ./.github/workflows/secret-scan.yml
+    with:
+      candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
+    secrets: inherit
+
+  refactor-static-javascript:
+    name: JavaScript Architecture (generated candidate)
+    needs: generate
+    uses: ./.github/workflows/refactor-static-javascript.yml
+    with:
+      candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
+
+  business-accessibility-contract:
+    name: Business and Accessibility Contract (generated candidate)
+    needs: generate
+    uses: ./.github/workflows/a45-a50-contract.yml
+    with:
+      candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
+
+  preview-performance:
+    name: SEO Preview and Draft Layout Diagnostics (generated candidate)
+    needs: generate
+    uses: ./.github/workflows/pr-preview-performance.yml
+    with:
+      candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
