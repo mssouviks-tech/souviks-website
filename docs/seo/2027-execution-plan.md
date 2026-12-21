@@ -203,7 +203,7 @@ Evidence and implementation detail: [GA4 live baseline and privacy finding](ga4-
 - [ ] Verify the regenerated product title/metadata outputs for the clutch set, Crown Wheel & Pinion and water pump pages in the latest PR preview and green CI.
 - [x] Reconcile the two active `29068117` records against the supplier part-number listing: the exact code is listed for Tata 2515/3515, so the broad Tata LPT tag on SVKS000482 has been corrected. The records remain separate because their active selling prices differ and inventory identity must be reconciled before merging or URL consolidation.
 - [ ] Review anomalous page-filtered GSC query associations for references absent from the corresponding product records; verify any possible cross-reference with supplier evidence before adding it.
-- [ ] Run a focused product snippet/CTR review for high-impression, low-CTR pages including 4PK-986SPV, 886399000003, 886720000003 and 29068161 without inventing fitment or part aliases.
+- [x] Complete the focused product snippet/CTR review for 4PK-986SPV, 886399000003, 886720000003 and 29068161 using the 21 December 90-day GSC sample. Findings and evidence-based next edits: `docs/seo/product-snippet-ctr-review-2026-12-21.md`. No public data was changed by the review.
 - [x] Verify and protect the path from homepage search matches to typed product/brand/category/vehicle routes, catalogue no-result Request-a-Part recovery, PDP compatible-vehicle evidence and Request Quote/Request a Part actions. The extended `scripts/regression/part-identification-contract.cjs` blocks regressions.
 - [ ] Do not expose private or unapproved reference data in public marketing formats.
 
@@ -777,3 +777,15 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 - [ ] Verify the full catalogue generation and Merchant Center readiness test on the latest head. The previous six-record generation passed; this nine-record extension requires its own completed build.
 
 **Expected post-build MPN baseline:** **1,918 / 2,068 active products** with a part number or source-backed manufacturer MPN; **150 expected to remain without either**. TVS Girling's blank-MPN queue is expected to be 66 and Fasteners & Hardware 67. The evidence manifest contains 21 records, including 15 standard hex-bolt MPNs. The last completed generated index still shows 159 gaps (the first six standard-hex additions); the latest nine-record extension is awaiting generated-output and Merchant Center CI confirmation. PR #291 remains Draft and unmerged.
+
+
+## Product snippet CTR review — 21 December 2026
+
+- [x] Queried the authenticated GSC property through the read-only Supermetrics connector for the four priority product URLs over the last 90 days, using finalized Search Analytics results.
+- [x] Recorded page-level clicks, impressions, CTR and average position plus visible query examples for 4PK-986SPV, Tata DEF 886399000003, Tata water pump 886720000003 and TVS Girling 29068161.
+- [x] Prioritised the water pump (0.30% CTR at average position 8.04) and Fenner belt (0.72% at position 8.99) for snippet review; recorded separate query/position caveats and the anonymised-query limitation.
+- [x] Confirmed the existing branch-side source corrections for DEF 886399000003 (DEF/SCR description; no unsupported Universal fitment) and TVS Girling 29068161 (TML/LPO-series description; no confirmed Tata LPT chassis fitment). Current-head CI approval remains outstanding.
+- [ ] Implement and validate bounded per-product meta-description refinements. Proposed changes must preserve exact part numbers and approved fitment; do not edit generated HTML or invent aliases.
+- [ ] Verify current-head generated EN/HI/BN output, Product JSON-LD, visible vehicle rows and release regression after the bot-triggered GitHub Actions runs are approved.
+
+**Evidence:** [product-snippet-ctr-review-2026-12-21.md](product-snippet-ctr-review-2026-12-21.md). This is a four-page sample, not a sitewide CTR report. Search Console's anonymised `(unknown)` query rows prevent complete query attribution. No public PDP or Google account setting was changed by this review.
