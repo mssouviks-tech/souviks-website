@@ -58,6 +58,102 @@ class EntityGroupNavigationTests(unittest.TestCase):
             markup.index('href="#category-filters-air-filter"'),
         )
 
+    def test_clutch_parts_navigation_promotes_query_supported_assembly_groups(self) -> None:
+        products = []
+        for group_id, group_name, count in (
+            ("clutch-master-cylinder", "Clutch Master Cylinder", 17),
+            ("clutch-release-bearing", "Clutch Release Bearing", 14),
+            ("collector-ring", "Collector Ring", 8),
+            ("clutch-plate", "Clutch Plate", 7),
+            ("clutch-cover", "Clutch Cover", 6),
+            ("clutch-kit", "Clutch Kit", 5),
+            ("clutch-assembly", "Clutch Assembly", 4),
+            ("flywheel-assembly", "Flywheel Assembly", 4),
+        ):
+            products.extend(
+                {"subcategory_id": group_id, "subcategory_name": group_name}
+                for _ in range(count)
+            )
+
+        markup = entity_group_navigation(
+            "category", {"id": "clutch-parts"}, products, "en"
+        )
+        targets = re.findall(r'href="#([^"]+)"', markup)
+        self.assertEqual(
+            targets[:2],
+            [
+                "category-clutch-parts-clutch-assembly",
+                "category-clutch-parts-clutch-kit",
+            ],
+        )
+        self.assertIn(
+            '>Clutch Assembly<span class="entity-quick-nav__count">4</span>',
+            markup,
+        )
+        self.assertIn(
+            '>Clutch Kit<span class="entity-quick-nav__count">5</span>',
+            markup,
+        )
+        # Every quick link must correspond to a group rendered by the gallery builder.
+        galleries = entity_product_galleries(
+            "category", {"id": "clutch-parts"}, products, "en"
+        )
+        gallery_targets = re.findall(
+            r'<section class="entity-product-gallery" id="([^"]+)"',
+            galleries,
+        )
+        self.assertTrue(set(targets).issubset(set(gallery_targets)))
+
+    def test_suspension_navigation_promotes_existing_yoke_and_drag_link_groups(self) -> None:
+        products = []
+        for group_id, group_name, count in (
+            ("leaf-spring", "Leaf Spring", 181),
+            ("spring-pin", "Spring Pin", 64),
+            ("suspension-bush", "Suspension Bush", 48),
+            ("cross-joint", "Cross Joint", 36),
+            ("u-bolt", "U Bolt", 29),
+            ("tie-rod-end", "Tie Rod End", 28),
+            ("slip-yoke", "Slip Yoke", 15),
+            ("drag-link", "Drag Link", 12),
+        ):
+            products.extend(
+                {"subcategory_id": group_id, "subcategory_name": group_name}
+                for _ in range(count)
+            )
+
+        markup = entity_group_navigation(
+            "category", {"id": "suspension-steering"}, products, "en"
+        )
+        targets = re.findall(r'href="#([^"]+)"', markup)
+        self.assertEqual(
+            targets[:3],
+            [
+                "category-suspension-steering-slip-yoke",
+                "category-suspension-steering-cross-joint",
+                "category-suspension-steering-drag-link",
+            ],
+        )
+        self.assertIn(
+            '>Slip Yoke<span class="entity-quick-nav__count">15</span>',
+            markup,
+        )
+        self.assertIn(
+            '>Cross Joint<span class="entity-quick-nav__count">36</span>',
+            markup,
+        )
+        self.assertIn(
+            '>Drag Link<span class="entity-quick-nav__count">12</span>',
+            markup,
+        )
+        galleries = entity_product_galleries(
+            "category", {"id": "suspension-steering"}, products, "en"
+        )
+        gallery_targets = re.findall(
+            r'<section class="entity-product-gallery" id="([^"]+)"',
+            galleries,
+        )
+        self.assertTrue(set(targets).issubset(set(gallery_targets)))
+
     def test_brand_and_vehicle_navigation_use_their_actual_gallery_prefixes(self) -> None:
         products = [
             {"category_id": "air-system", "category_name": "Air System"},
