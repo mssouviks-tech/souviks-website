@@ -111,7 +111,7 @@ jobs:
               started_at: new Date().toISOString(),
               output: {
                 title: "Automatic validation started",
-                summary: `Validating the latest open PR #291 candidate: ${candidateSha}. The schedule polls for a new commit every 15 minutes.`
+                summary: `Validating the latest open PR #291 candidate: ${candidateSha}. The schedule polls for a new commit every 5 minutes.`
               }
             });
 
