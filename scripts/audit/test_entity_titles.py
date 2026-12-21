@@ -291,7 +291,7 @@ class CategoryPageTitleTests(unittest.TestCase):
         for meta in (filters_meta, suspension_meta):
             self.assertGreaterEqual(len(meta), 70)
             self.assertLessEqual(len(meta), 158)
-        self.assertIn("Browse 113 truck filter parts at Souviks", filters_meta)
+        self.assertIn("Browse 113 truck filter parts in India at Souviks", filters_meta)
         self.assertIn("Fleetguard, Leyparts", filters_meta)
         self.assertIn("113 truck filter parts", filters_meta)
         self.assertIn("571 truck suspension and steering parts", suspension_meta)
@@ -416,6 +416,11 @@ class VehiclePageTitleTests(unittest.TestCase):
     def test_tata_signa_title_matches_catalogue_search_intent(self) -> None:
         title = vehicle_page_title("Tata Signa", "en")
         self.assertEqual(title, "Tata Signa Spare Parts Catalogue | Souviks")
+        self.assertLessEqual(len(title), 70)
+
+    def test_tata_ace_title_matches_spare_parts_list_intent(self) -> None:
+        title = vehicle_page_title("Tata Ace", "en")
+        self.assertEqual(title, "Tata Ace Spare Parts Catalogue | Souviks")
         self.assertLessEqual(len(title), 70)
 
     def test_long_model_name_uses_compact_descriptor_without_exceeding_limit(self) -> None:
