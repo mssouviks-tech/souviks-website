@@ -66,7 +66,7 @@ The initial audit lacked a connected Search Console reporting permission. The ow
 - [x] Checked mapped PDP identity/MPN against generated Product JSON-LD and visible title/description for FF5551, WABCO DDU, Tata DEF, Tata 2518 water pump, Fenner 4PK-986SPV, LF9028 and Tata 278618999994.
 - [x] Narrowed the Fenner 4PK-986SPV fitment wording to the recorded Bolero PIK UP and Bolero Maxx PIK UP applications.
 - [x] Resolved the LF0902800/LF9028 field semantics on 16 December: Fleetguard LF9028 remains the branded Part Number and Product.mpn; Tata/Tata Hispano 252718130145 remains a separate OEM / Manufacturer Reference. The public PDP already renders both correctly. Bosch's 2023 filter chart and a procurement specification corroborate this relationship. A regression now protects the distinct visible label.
-- [x] Completed a source-level identity audit for Texspin TXL 3 grease SKUs SVKS000556, SVKS000769 and SVKS000770. The Dec-24 and Aug-25 Narayan Motors/Texspin price dockets consistently map TXL3-…SG+ to Superior Grease and TXL1-…IP+ to Premium Grease. Souviks' 769/770 records pair TXL3 references with Premium names; 556 and 770 also duplicate the 5 kg reference across two Odoo/product IDs with different prices. Details and live URLs are in [Texspin grease identity audit](texspin-grease-identity-audit-2026-12-21.md).
+- [x] Confirmed the Texspin 5 kg product families with the user: SVKS000556 is Superior Grease and SVKS000770 is Premium Grease. These are distinct products, not duplicate stock identities. The repeated TXL3-5SG+ catalogue reference is a reference collision; historical Narayan Motors/Texspin dockets distinguish TXL1-…IP+ Premium from TXL3-…SG+ Superior. Current pack-label/invoice proof is still required before correcting the Premium 5 kg reference. SKU SVKS000769 has a separate 10 kg Premium/TXL1-name versus TXL3-reference mismatch. Details are in [Texspin grease product-family and reference-collision audit](texspin-grease-identity-audit-2026-12-21.md).
 
 ## Competitor and landing-page response registers
 
@@ -847,7 +847,7 @@ The SEO branch remains materially divergent from `main` (latest comparison befor
 
 - [x] Inspected exact-head automated run `50855978304` at pre-fix candidate `b331be9f77b74d1c9ecb125380beb6cc9082c9a6`. The generator built 2,068 active catalogue products across three language page sets (6,204 PDPs). Category title/description, Brakes/Bearings hero/meta, localized entity descriptions, vehicle SEO output, and the full regression matrix passed.
 - [x] Isolated the only failure in the generated priority-PDP metadata suite to two test/metadata mismatches: the Fenner `4PK-986SPV` fixture omitted `required_title_terms`, while the Texspin grease fixture expected full long-description claims to appear in the 158-character meta description.
-- [x] Added the Fenner `V Belt` title assertion and corrected the Texspin test boundary. Following the identity audit, the earlier 153-character Premium/lithium-complex TXL3 snippet and detailed chemistry/application claims were removed. The current 141-character snippet and visible copy remain neutral pending pack-label and supplier-invoice confirmation.
+- [x] Added the Fenner `V Belt` title assertion and corrected the Texspin test boundary. After the user confirmed the two separate grease families, the Premium 5 kg snippet was updated to identify Premium Grease without claiming an unverified product code, chemistry, NLGI grade or performance interval. Current generated output and CI for the latest candidate remain pending.
 - [x] Committed the snippet correction as `74362ecdd20f88b0f8c593bb913edfb54d7a84eb` and test correction as `b1138667b87ddcd133b2c277bd06a3f838d1d1e5`.
 - [ ] Validate the updated candidate and inspect generated EN/HI/BN PDP output, Product JSON-LD, social metadata and Merchant Center readiness. Run `50855978304` validates the prior SHA only; no pass is claimed for the updated head yet.
 
@@ -855,7 +855,7 @@ The SEO branch remains materially divergent from `main` (latest comparison befor
 
 
 
-## Texspin grease identity and duplicate-PDP audit — 21 December 2026
+## Texspin grease product-family and reference-collision audit — 22 December 2026
 
 - [x] Compared the Souviks product import and price list against dated Narayan Motors/Texspin dockets. Historical nomenclature distinguishes TXL1-…IP+ Premium Grease from TXL3-…SG+ Superior Grease.
 - [x] User confirmed that `SVKS000556` is 5 kg Superior Grease and `SVKS000770` is 5 kg Premium Grease. They are distinct products and must not be merged or redirected.
