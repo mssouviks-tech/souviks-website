@@ -91,12 +91,36 @@ TARGETS = {
         "part": "886720000003",
         "brand": "Tata Genuine Parts",
         "required_title_terms": ("Water Pump ACE/Magic",),
+        "required_description_terms": (
+            "Tata Ace water pump assembly",
+            "Tata Magic",
+            "Tata Super Ace",
+            "Tata Venture",
+            "engine variant",
+        ),
         "expected_schema_name": "Assy. Water Pump ACE/Magic/Super Ace/Venture",
+    },
+    "4pk-986spv-v-belt-mahindra-bolero": {
+        "part": "4PK-986SPV",
+        "brand": "Fenner",
+        "required_description_terms": (
+            "V belt",
+            "Mahindra Bolero Pik-Up",
+            "Mahindra Bolero MaXX Pik-Up",
+            "current price",
+        ),
     },
     "tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket": {
         "part": "886399000003",
         "brand": "Tata Genuine Parts",
         "required_title_terms": ("DEF 20L Bucket",),
+        "required_description_terms": (
+            "20 L bucket",
+            "diesel exhaust fluid",
+            "SCR-equipped vehicles",
+            "current price",
+        ),
+        "forbid_description": ("universal fitment",),
         "expected_schema_name": "Tata Genuine DEF 20L bucket",
     },
     "886720000004-water-pump-2518-e3-mod-high-flow": {
@@ -275,6 +299,8 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     f"{BASE}/en/products/{slug}",
                 )
                 lower_description = description.casefold()
+                for required in expected.get("required_description_terms", ()):
+                    self.assertIn(required.casefold(), lower_description)
                 for forbidden in expected.get("forbid_description", ()):
                     self.assertNotIn(forbidden, lower_description)
 
