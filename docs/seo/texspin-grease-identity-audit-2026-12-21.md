@@ -83,3 +83,14 @@ Obtain and match all of the following to the exact received stock:
 - Only after the source product identity is fixed should the SEO title, meta description, Product JSON-LD, offers, canonical and Merchant Center data be changed together.
 
 **Current status:** evidence review complete; supplier/physical-stock confirmation open. No production data or URLs were modified by this audit.
+
+
+## 7. SEO copy safeguard — 21 December 2026
+
+A previously staged product-description override and meta description for `SVKS000770` attributed the generic Texspin TEXLUBE Premium Gel Grease lithium-complex chemistry and application list to the exact `TXL 3 - 5SG + 5KG` reference. The generic manufacturer page does not map this part code to the Premium family, while the dated distributor dockets distinguish TXL3 Superior from TXL1 Premium. That mapping was not sufficiently established for a product-level claim.
+
+The staged override has therefore been revised to a neutral 141-character snippet:
+
+> Texspin TXL 3 - 5SG + 5KG, 5 kg grease pack. Confirm grease family, grade and equipment specification against the pack label before ordering.
+
+The long description now asks buyers to confirm the family and grade against the current pack label and supplier invoice. The existing product title/name, stock IDs, price, part number, vehicle field and HSN/GST are untouched pending supplier confirmation. Tests have been updated to prevent the unsupported TEXLUBE Premium/lithium-complex wording from reappearing.
