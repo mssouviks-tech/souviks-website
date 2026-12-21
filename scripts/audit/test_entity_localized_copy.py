@@ -50,6 +50,52 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         self.assertIn("Fuel Water Separator", bengali)
         self.assertNotEqual(bengali, "English fallback")
 
+    def test_clutch_category_meta_description_covers_multiple_real_subcategories(self) -> None:
+        subcategory_counts = (
+            ("Clutch Assembly", 20),
+            ("Clutch Booster", 10),
+            ("Clutch Cover", 15),
+            ("Clutch Disc", 15),
+            ("Clutch Kit", 12),
+            ("Clutch Lever", 4),
+            ("Clutch Master Cylinder", 7),
+        )
+        products = [
+            {
+                "category_id": "clutch-parts",
+                "category_name": "Clutch Parts",
+                "subcategory_name": subcategory,
+            }
+            for subcategory, total in subcategory_counts
+            for _ in range(total)
+        ]
+        self.assertEqual(len(products), 83)
+        item = {"id": "clutch-parts", "name": "Clutch Parts"}
+
+        expected = {
+            "en": (
+                "Commercial vehicle clutch parts at Souviks: 83 listings for assemblies, "
+                "boosters, covers, discs and kits. Check part reference and vehicle fitment."
+            ),
+            "hi": (
+                "Souviks पर 83 व्यावसायिक-वाहन क्लच पार्ट्स देखें: असेंबली, बूस्टर, "
+                "कवर, डिस्क और किट। ऑर्डर से पहले पार्ट नंबर और वाहन फिटमेंट जाँचें।"
+            ),
+            "bn": (
+                "Souviks-এ 83টি বাণিজ্যিক-যানের ক্লাচ পার্ট দেখুন: অ্যাসেম্বলি, বুস্টার, "
+                "কভার, ডিস্ক ও কিট। অর্ডারের আগে পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
+            ),
+        }
+        for language, expected_description in expected.items():
+            with self.subTest(language=language):
+                description = entity_meta_description("category", item, products, language)
+                self.assertEqual(description, expected_description)
+                self.assertGreaterEqual(len(description), 70)
+                self.assertLessEqual(len(description), 158)
+
+        self.assertIn("assemblies, boosters, covers, discs and kits", expected["en"])
+        self.assertNotIn("Clutch Master Cylinder.", expected["en"])
+
     def test_vehicle_and_brand_intros_localize_factual_application_data(self) -> None:
         vehicle = {"id": "tata-lpt", "model": "Tata LPT"}
         brand = {"id": "fleetguard", "name": "Fleetguard"}
