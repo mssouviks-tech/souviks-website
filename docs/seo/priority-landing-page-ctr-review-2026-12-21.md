@@ -1,0 +1,97 @@
+# Priority landing-page CTR review — 21 December 2026
+
+## Scope and method
+
+Authenticated Google Search Console property `sc-domain:souviks.co.in`, read through Supermetrics source `GW`. The report used Web Search Analytics, finalized results, the relative `last_90_days` window and page-level grouping.
+
+The page-level snapshot was served from the connector cache at **21 December 2026 10:56:07 UTC**. Visible page/query samples were retrieved separately through page filters; their cache timestamps were 10:56:18 and 10:59:10 UTC. The returned relative range did not include explicit inclusive start/end dates, so none are inferred here.
+
+Page-level CTR is the source-returned metric. It is not calculated from visible query rows. GSC anonymised `(unknown)` rows account for most impressions on several URLs, and the visible query sample is therefore incomplete.
+
+## Page-level performance — last 90 days
+
+| Priority page | Clicks | Impressions | CTR | Avg. position |
+|---|---:|---:|---:|---:|
+| Filters category | 5 | 1,456 | 0.34% | 11.22 |
+| Clutch Parts category | 1 | 502 | 0.20% | 22.06 |
+| Suspension & Steering category | 1 | 682 | 0.15% | 19.99 |
+| Brakes category | 5 | 484 | 1.03% | 12.90 |
+| Bearings category | 2 | 196 | 1.02% | 20.01 |
+| TVS Girling brand | 15 | 1,145 | 1.31% | 7.15 |
+| Tata Genuine Parts brand | 14 | 1,194 | 1.17% | 27.79 |
+| Tata Signa vehicle | 12 | 883 | 1.36% | 11.73 |
+| Tata LPT vehicle | 5 | 555 | 0.90% | 11.73 |
+| Tata Ace vehicle | 7 | 673 | 1.04% | 22.88 |
+
+These are English landing-page URLs only. Locale variants are not added to these totals. Category and entity-page traffic should not be added to product-page totals; the same search can result in multiple page impressions.
+
+## Findings and decisions
+
+### 1. Clutch Parts category — metadata defect corrected in source
+
+The current generated page used the description:
+
+`Clutch Parts commercial vehicle parts at Souviks: 83 active items across Clutch Master Cylinder. Check part numbers and vehicle fitment.`
+
+This is misleadingly narrow. The category's verified 83 active items span Clutch Assembly, Clutch Booster, Clutch Cover, Clutch Disc, Clutch Kit, Clutch Lever and Clutch Master Cylinder. The generated page's first-screen paragraph already described the wider range; only the search metadata had collapsed to the top subcategory because the generic three-subcategory candidate exceeded the 158-character limit.
+
+**Implemented source fix:** `entity_meta_description()` now returns a concise, localized category-specific description for Clutch Parts. English metadata now reads:
+
+`Commercial vehicle clutch parts at Souviks: 83 listings for assemblies, boosters, covers, discs and kits. Check part reference and vehicle fitment.`
+
+Hindi and Bengali versions carry the same factual range. The page title and H1 remain unchanged. Added a unit test for all three locales and a generated-HTML assertion for the exact English description.
+
+This fixes a demonstrable snippet mismatch; it does not claim that the low average position or CTR has already improved.
+
+### 2. Filters category — high visibility, low CTR; no unsupported rewrite
+
+The page has 1,456 impressions, 5 clicks and 0.34% CTR at average position 11.22. The current title is `Truck Filters for Commercial Vehicles in India | Souviks`, and the description lists 113 products and the Fleetguard, Leyparts, Tata Genuine Parts, Bosch and Mahle ranges. The first-screen copy describes air, coolant, fuel, hydraulic and oil filters, elements, heads, housings and fuel-water separators.
+
+Visible queries include `truck filters india aftermarket` (67 impressions, average position 30.93) and `filter gasket kit` (23 impressions, position 36.30). The broad aftermarket phrase ranks poorly; the evidence does not justify adding “aftermarket supplier” to copy or implying an authorised relationship. Priority should be accurate product-group discovery, internal links and page authority, not a speculative title change.
+
+### 3. Suspension & Steering category — ranking/relevance problem more than snippet length
+
+The page has 682 impressions, one click and 0.15% CTR at average position 19.99. Current title and meta description accurately identify truck suspension and steering products and include examples such as leaf springs, spring pins, tie-rod ends and drag links. The first-screen copy lists a wider set of components, including cross-joint components. No new snippet rewrite was made because the current wording is already descriptive and the visible query sample is not sufficient to support a precise replacement phrase.
+
+Next work should map the highest-value product groups to internal category navigation and vehicle-specific evidence; do not expand universal or variant-wide fitment.
+
+### 4. Tata Genuine Parts brand page — broad query visibility but weak ranking
+
+The page has 1,194 impressions, 14 clicks and 1.17% CTR at average position 27.79. Its generated title and description identify Tata Genuine Parts, 101 listings, 11 categories and price coverage. The hero copy names Engine Components, Filters, Clutch Parts and Brakes as the largest groups.
+
+Visible generic queries include `tata genuine parts` (23 impressions, average position 69.26), `tata genuine parts online` (13 impressions, position 65.85) and `tata ace spare parts` (7 impressions, position 71.00). The page-level average is therefore primarily a visibility/relevance problem for broad queries, not a reason to claim manufacturer authorisation or rewrite the page as an official Tata store. Continue with internal links to verified vehicle/category groups, an accurate product catalogue and documented relationship wording only.
+
+### 5. Tata Signa vehicle page — query intent points to a parts catalogue
+
+The page has 883 impressions, 12 clicks and 1.36% CTR at average position 11.73. Visible queries include `tata signa parts` (19 impressions, position 11.63), `tata signa spare parts price list` (17, position 14.47), `tata signa parts catalogue` (9, position 20.78) and `tata signa parts catalogue pdf` (5, position 7.80).
+
+The current page describes 96 active parts across 10 categories and directs buyers to verify variant, year, engine and axle. The internal Tata Signa Parts Identification & RFQ Checklist is already prepared, but it remains unpublished pending a named qualified reviewer, enquiry-data privacy verification and owner approval. Do not publish a static price list or disclose internal SKUs to answer a query phrase.
+
+### 6. Tata Ace and Tata LPT vehicle pages — price-list intent with variant guardrails
+
+Tata Ace has 673 impressions, 7 clicks, 1.04% CTR and average position 22.88. Visible queries include `tata ace body parts price list` (7 impressions, position 26.71) and `tata ace ht spare parts price list` (4, position 11.25). The current page presents 74 active products across 10 categories, with explicit Ace-family variant checks.
+
+Tata LPT has 555 impressions, 5 clicks, 0.90% CTR and average position 11.73. Visible query examples include `tata 1512 spare parts price list` and `tata 2518 spare parts list`; these do not prove that every model in those query phrases has exact fitment to every Tata LPT product. Keep the page's model/application verification and do not publish a blanket price list.
+
+### 7. TVS Girling, Brakes and Bearings — query intent is mixed
+
+TVS Girling has 1,145 impressions, 15 clicks, 1.31% CTR and average position 7.15. Visible query `tvs girling` has 48 impressions at average position 7.23; `tvs girling catalogue` has 7 impressions at position 22.00; `tvs girling part number search` has 2 impressions at position 13.50. This supports the existing focus on accurate product identification and searchable references; it does not justify publishing a full private supplier catalogue.
+
+Brakes has 484 impressions, 5 clicks and 1.03% CTR at average position 12.90. Bearings has 196 impressions, 2 clicks and 1.02% CTR at average position 20.01. The visible query samples include mostly low-volume reference/specification terms, so no new generic copy or vehicle-compatibility claim was added.
+
+## Implemented code change
+
+- `scripts/catalogue/enrich_entities.py`: added concise English/Hindi/Bengali Clutch Parts category meta descriptions, using the verified category count and real representative subcategory groups.
+- `scripts/audit/test_entity_localized_copy.py`: added a unit regression for the 83-item Clutch Parts category in all three locales.
+- `scripts/audit/test_entity_category_rendered_output.py`: requires the generated English Clutch Parts meta description to contain the broad range of categories.
+- Scheduled candidate validation in the separate automation PR includes both tests after running the entity/product generator.
+
+## Remaining priorities
+
+1. Verify the new Clutch Parts meta description in generated EN/HI/BN HTML, social metadata and the published preview after the automatic validation path runs.
+2. Improve category-to-subcategory and vehicle-to-product internal links using measured group relevance; begin with Filters, Clutch Parts and Suspension & Steering.
+3. Review the Tata Genuine Parts broad-query landing-page intent and strengthen accurate internal links without implying Tata authorisation.
+4. Obtain qualified review and owner approval for the unpublished Tata Signa identification checklist before adding it to the public page.
+5. Re-measure after release over a comparable observation window. CTR and average position are affected by query mix, SERP layout, device and ranking; this report does not claim a causal uplift.
+
+No production page, canonical, sitemap, vehicle fitment, product price or catalogue part identifier was changed by this landing-page review.
