@@ -14,11 +14,12 @@ The current main catalogue already contains 147 of the 212 in-scope Fleetguard c
 - All 65 records have all four canonical WebP views already present in current main.
 - This PR does not copy, replace, rename or delete any product image assets.
 - The importer validates that each gallery contains four readable WebP files in its per-SKU folder.
+- Six service-kit records use the existing Filters → Filter Repair Kit taxonomy; five universal-joint crosses use the existing Suspension & Steering → Cross Joint taxonomy. No parallel taxonomy branch is introduced.
 - The product addition manifest is imported by the current `scripts/catalogue/apply_fleetguard_additions.py` workflow, alongside the original 147-record import.
 
 ## Catalogue projections
 
-The importer now rebuilds the product ID arrays and counts for the affected categories from the active catalogue, and refreshes the Fleetguard brand membership, counts, categories, subcategories and vehicle list. It preserves existing featured-product flags and refreshes the affected category brand and vehicle facets.
+The importer rebuilds the product ID arrays and counts for affected categories from the active catalogue, and refreshes Fleetguard brand membership, counts, categories, subcategories and vehicle list. Existing featured-product flags are preserved; affected category brand and vehicle facets are refreshed.
 
 ## Pricing, stock, GST and HSN
 
@@ -26,15 +27,18 @@ The importer now rebuilds the product ID arrays and counts for the affected cate
 - No base MRP source was available for these 65 part numbers. MRP and selling price remain blank; the 20% uplift and 5% discount cannot be computed without a base MRP. These items therefore use Request a Part instead of a placeholder price.
 - The 5% discount field is retained to match the current Fleetguard importer validation.
 - GST is 18% (9% CGST + 9% SGST / 18% IGST) as a candidate only. Accountant approval remains pending and the records are not invoice-ready.
-- HSN candidates and confidence/status values come from the Fleetguard research enrichment. Review-required values remain review-required. In particular, brake-lining HSN treatment requires confirmation of non-asbestos composition, and some drain valves and filter kits have unresolved tariff classification.
+- HSN candidates and confidence/status values come from Fleetguard research enrichment. Review-required values remain review-required. Fifteen existing Fleetguard SKUs plus four new drain-valve additions have blank HSN codes with explicit review-required evidence holds; no HSN is invented where specifications are insufficient. Brake-lining HSN treatment also requires confirmation of non-asbestos composition.
 - OEM references are retained only where the source research attributes them to a maker. Other numbers remain cross-references and are not promoted to OEM references.
 
 ## Fitment and image identity
 
-Application notes are captured from the supplied Fleetguard 2021/22 catalogue. Vehicle tags are deliberately limited to explicit, narrow applications; other application statements remain in the application notes and must not be generalized to additional model/engine variants. The 5005043 kit source conflict is preserved, not silently resolved.
+Application notes are captured from the supplied Fleetguard 2021/22 catalogue. Vehicle tags are deliberately limited to explicit, narrow applications; other application statements remain in application notes and must not be generalized to additional model/engine variants. The 5005043 kit source conflict is preserved, not silently resolved.
 
 AI-generated images are explicitly labelled illustrative, not official Fleetguard photography. Physical construction, media, end caps, fittings, drain-valve configuration, dimensions and kit contents still require sample-level confirmation.
 
-## Remaining release gates
+## Validation findings and remaining release gates
 
-Run Static Catalogue validation, Final Regression Matrix, Catalogue PR Release Gate and Cloudflare Pages against the rebased head. Keep this PR in draft until those checks pass and the remaining source-price, exact fitment, HSN and image identity reviews are resolved.
+- The current importer successfully inserted 65 records, verified 147 existing records and emitted 212 pending GST candidates.
+- The full Catalogue PR Release Gate then failed in `test_hsn_verification_worklist.py` because its test incorrectly required every unresolved SKU to have an HSN candidate, even if the source says no code can be established. The test is being corrected to allow a blank candidate only when HSN status is `review_required` and a source-backed review note exists.
+- Static Catalogue validation, remaining regression contracts, browser regression, and release-gate completion must pass after that fix.
+- Keep this PR in draft until all checks pass and the remaining source-price, exact fitment, HSN and image-identity reviews are resolved.

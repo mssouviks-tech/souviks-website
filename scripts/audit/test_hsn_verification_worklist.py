@@ -68,14 +68,22 @@ for row in rows:
         assert candidate.get("accountant_approval_status") == "pending", row["catalogue_id"]
     assert row["gst_rate_percent"] in {"5", "18"}, row["catalogue_id"]
     assert not row["final_hsn_code"], row["catalogue_id"]
-    assert row["candidate_hsn_code"], row["catalogue_id"]
+    assert row["candidate_hsn_code"] == str(product.get("hsn_code") or ""), row["catalogue_id"]
+    if not row["candidate_hsn_code"]:
+        assert product.get("hsn_classification_status") == "review_required", row["catalogue_id"]
+        assert product.get("hsn_review_note") or product.get("hsn_basis"), row["catalogue_id"]
+        assert row["classification_status"] == "review_required", row["catalogue_id"]
     assert row["evidence_to_close"], row["catalogue_id"]
 
 for product in catalogue:
-    assert product.get("hsn_code"), product.get("id")
-    assert product.get("hsn_classification_status") in {
-        "classified", "provisional", "review_required"
-    }, product.get("id")
+    status = product.get("hsn_classification_status")
+    hsn_code = str(product.get("hsn_code") or "").strip()
+    assert status in {"classified", "provisional", "review_required"}, product.get("id")
+    if hsn_code:
+        assert len(hsn_code) == 8 and hsn_code.isdigit(), product.get("id")
+    else:
+        assert status == "review_required", product.get("id")
+        assert product.get("hsn_review_note") or product.get("hsn_basis"), product.get("id")
 
 # Rebuild into a temporary path and require byte-for-byte equality. This
 # prevents the committed CSV and its generator from drifting independently.
