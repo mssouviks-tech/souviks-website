@@ -395,9 +395,10 @@ class ProductSeoTests(unittest.TestCase):
                 self.assertNotIn("₹", snippet)
                 self.assertNotIn("in stock", snippet.casefold())
 
-                localized = build_product_meta_description(product, language="hi")
-                self.assertNotEqual(localized, snippet)
-                self.assertIn(product["part_number"], localized)
+                for language in ("hi", "bn"):
+                    localized = build_product_meta_description(product, language=language)
+                    self.assertNotEqual(localized, snippet)
+                    self.assertIn(product["part_number"], localized)
 
         wrong_part = dict(cases[0][0], part_number="WRONG-REFERENCE")
         with self.assertRaisesRegex(ValueError, "part identity does not match"):
