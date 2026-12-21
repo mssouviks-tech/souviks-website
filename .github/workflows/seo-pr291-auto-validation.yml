@@ -75,9 +75,14 @@ jobs:
             const latest = sameShaChecks[0];
 
             if (!forceRun && latest && latest.status !== "completed") {
-              core.info(`Validation for ${candidateSha} is already ${latest.status}; skipping duplicate poll.`);
-              core.setOutput("should_run", "false");
-              return;
+              const startedAt = Date.parse(latest.started_at || latest.created_at);
+              const ageMinutes = (Date.now() - startedAt) / 60000;
+              if (Number.isFinite(ageMinutes) && ageMinutes < 120) {
+                core.info(`Validation for ${candidateSha} is already ${latest.status} (${Math.round(ageMinutes)} minutes old); skipping duplicate poll.`);
+                core.setOutput("should_run", "false");
+                return;
+              }
+              core.warning(`The previous aggregate check is stale (${Math.round(ageMinutes)} minutes old); starting a fresh validation run.`);
             }
 
             if (!forceRun && latest?.status === "completed") {
