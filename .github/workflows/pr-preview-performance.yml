@@ -620,6 +620,7 @@ jobs:
           python3 scripts/audit/test_entity_category_rendered_output.py
           python3 scripts/audit/test_entity_titles.py
           python3 scripts/audit/test_entity_localized_copy.py
+          python3 scripts/audit/test_entity_category_rendered_output.py
           python3 scripts/audit/test_entity_font_display_policy.py --generated-output
           python3 scripts/audit/test_entity_group_navigation.py
           python3 scripts/audit/test_vehicle_page_layout.py
