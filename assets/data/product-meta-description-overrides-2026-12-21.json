@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_on": "2026-12-21",
-  "source": "Authenticated Google Search Console 90-day page/query review recorded in docs/seo/product-snippet-ctr-review-2026-12-21.md. Overrides are limited to English because the observed query evidence reviewed here is for English PDP URLs. The WABCO 300003079 description also reconciles the exact supplier invoice item name with the WABCO Customer Centre compressor-family application. SIAS7705 is described from its exact TVS air-spring listing row as RLM48-30 Main for Tata Motors HDT (16 Wheel). Fleetguard LF19662 is kept fluid-circuit-neutral; the current evidence does not establish fuel/oil classification or interchangeability with FS19662. The Tata Genuine Parts 278803990113 snippet targets visible Tata Ace piston-ring price queries while retaining the catalogue's Tata Ace and BS3/BS4 identity. Tata Genuine Parts 885418032516 snippet uses the Tata e-Dukaan-confirmed set references 9902+9904+9916; no air/fuel/oil medium is inferred. SVKS000770 Texspin grease description is aligned to Texspin's official TEXLUBE Premium Grease product page.",
+  "source": "Authenticated Google Search Console 90-day page/query review recorded in docs/seo/product-snippet-ctr-review-2026-12-21.md. Overrides are limited to English because the observed query evidence reviewed here is for English PDP URLs. The WABCO 300003079 description also reconciles the exact supplier invoice item name with the WABCO Customer Centre compressor-family application. SIAS7705 is described from its exact TVS air-spring listing row as RLM48-30 Main for Tata Motors HDT (16 Wheel). Fleetguard LF19662 is kept fluid-circuit-neutral; the current evidence does not establish fuel/oil classification or interchangeability with FS19662. The Tata Genuine Parts 278803990113 snippet targets visible Tata Ace piston-ring price queries while retaining the catalogue's Tata Ace and BS3/BS4 identity. Tata Genuine Parts 885418032516 snippet uses the Tata e-Dukaan-confirmed set references 9902+9904+9916; no air/fuel/oil medium is inferred. SVKS000770 uses a neutral snippet pending supplier/pack-label reconciliation because TXL3-5SG+ is not mapped by the generic TEXLUBE page.",
   "overrides": {
     "SVKS000188": {
       "brand": "Tata Genuine Parts",
@@ -66,7 +66,7 @@
     "SVKS000770": {
       "brand": "Texspin",
       "part_number": "TXL 3 - 5SG + 5KG",
-      "en": "Texspin TXL 3 - 5SG + 5KG TEXLUBE Premium Gel Grease, 5 kg lithium-complex grease for automotive bearings, off-road vehicles and industrial applications."
+      "en": "Texspin TXL 3 - 5SG + 5KG, 5 kg grease pack. Confirm grease family, grade and equipment specification against the pack label before ordering."
     }
   }
 }
