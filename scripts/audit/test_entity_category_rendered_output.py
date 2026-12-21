@@ -174,6 +174,33 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                 self.assertIn("index", robots)
                 self.assertNotIn("noindex", robots)
 
+    def test_brakes_and_bearings_hero_copy_is_present_in_generated_pages(self) -> None:
+        expected = {
+            "brakes": {
+                "en": (
+                    "Souviks lists 412 active commercial-vehicle brake parts, including brake linings, "
+                    "brake valves, brake chambers, brake hardware, brake assemblies, brake drums, "
+                    "brake hoses, slack adjusters and actuators."
+                ),
+                "hi": "Souviks की Brakes श्रेणी में 412 सक्रिय कमर्शियल-वाहन ब्रेक पार्ट्स सूचीबद्ध हैं:",
+                "bn": "Souviks-এর Brakes বিভাগে 412টি সক্রিয় বাণিজ্যিক-যানের ব্রেক পার্ট তালিকাভুক্ত:",
+            },
+            "bearings": {
+                "en": (
+                    "Souviks lists 161 active commercial-vehicle bearing parts, including kingpin "
+                    "bearings, taper roller bearings, center bearings and clutch release bearings."
+                ),
+                "hi": "Souviks की Bearings श्रेणी में 161 सक्रिय कमर्शियल-वाहन बेयरিং पार्ट्स सूचीबद्ध हैं:",
+                "bn": "Souviks-এর Bearings বিভাগে 161টি সক্রিয় বাণিজ্যিক-যানের বেয়ারিং পার্ট তালিকাভুক্ত:",
+            },
+        }
+        for category_id, languages in expected.items():
+            for language, phrase in languages.items():
+                with self.subTest(category=category_id, language=language):
+                    page_path = ROOT / language / "categories" / f"{category_id}.html"
+                    page = page_path.read_text(encoding="utf-8")
+                    self.assertIn(phrase, page)
+
     def test_brakes_and_bearings_meta_descriptions_are_localized_in_generated_html(self) -> None:
         expected = {
             "brakes": {
