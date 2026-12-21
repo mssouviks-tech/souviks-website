@@ -793,12 +793,12 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 
 ## GitHub Actions automatic validation — 21 December 2026
 
-- [x] Confirmed the repeated `action_required` state was caused by generated PR updates made with the default `GITHUB_TOKEN`, not by a failing test. GitHub requires a separate authenticated identity (fine-grained PAT or GitHub App installation token) for generated pushes that should trigger downstream workflows.
-- [x] Converted Final Regression Matrix, Secret Scan, JavaScript Architecture, Business/Accessibility and PR Preview Performance workflows to reusable `workflow_call` jobs with an explicit candidate SHA input.
-- [x] Updated SEO Draft Category Preview to capture the generated commit SHA and orchestrate those validations in the same parent run, as a fallback when the dedicated token is absent.
-- [x] Added support for repository secret `SOUVIKS_GITHUB_ACTIONS_TOKEN`; when present, the generator uses it for checkout/push so the normal downstream PR checks can run automatically.
-- [x] Added the one-time owner setup instructions at `docs/seo/github-actions-auto-validation-setup-2026-12-21.md`.
-- [ ] Owner must create the fine-grained token and add the repository secret once. The connected GitHub integration cannot create Actions secrets or change workflow-approval settings.
-- [ ] Confirm end-to-end automatic PR checks after the secret is configured and a new preview workflow run is triggered. A Cloudflare Pages build is not proof of the GitHub Actions checks.
+- [x] Confirmed that the repeated `action_required` states were created by generated PR updates authenticated with the default `GITHUB_TOKEN`; the affected runs contained no jobs and were not test passes or failures.
+- [x] Converted Final Regression Matrix, Secret Scan, JavaScript Architecture, Business/Accessibility and PR Preview Performance into reusable `workflow_call` workflows that accept an exact candidate SHA.
+- [x] Updated SEO Draft Category Preview to capture the generated candidate SHA and run the reusable draft validations in the same parent workflow run; it does not require a personal access token.
+- [x] Prepared a separate scheduled validator on branch `ops/seo-pr291-validation-poller-2026-12-21`. It polls PR #291 every 15 minutes, runs the reusable validations against the newest commit, and posts one aggregate check on the exact PR head.
+- [x] Added a guard so a completed candidate is not repeatedly re-run; a new commit is picked up automatically. A manual `workflow_dispatch` with `force_run=true` is available for a same-SHA retry.
+- [ ] Merge the separate scheduled-validator infrastructure PR into `main` once. This is the only owner action required to activate unattended polling.
+- [ ] Verify the first scheduled run after merge. Until then, the scheduler is committed but not active, and no current-head GitHub Actions pass is claimed.
 
-**Current gate:** PR #291 remains Draft. No action-approval setting was changed, no token was created or stored by the assistant, no production deployment was initiated, and no merge was attempted. Keep the full Catalogue PR Release Gate separate from draft validations.
+**Release control:** PR #291 remains Draft. The Catalogue PR Release Gate stays separate and does not run while this SEO PR is Draft. The scheduled validator does not push to the PR branch, change product data, merge the PR, or deploy to production.
