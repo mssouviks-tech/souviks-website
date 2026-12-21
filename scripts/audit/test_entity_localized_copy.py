@@ -50,6 +50,59 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         self.assertIn("Fuel Water Separator", bengali)
         self.assertNotEqual(bengali, "English fallback")
 
+    def test_brakes_and_bearings_hero_and_localized_intro_copy_use_verified_groups(self) -> None:
+        cases = {
+            "brakes": {
+                "count": 412,
+                "hero_terms": (
+                    "brake linings",
+                    "brake valves",
+                    "brake chambers",
+                    "brake hardware",
+                    "brake assemblies",
+                    "brake drums",
+                    "brake hoses",
+                    "slack adjusters",
+                    "actuators",
+                ),
+                "short_terms": ("brake linings", "brake valves", "chambers", "drums", "actuators"),
+                "hi_terms": ("412 सक्रिय", "ब्रेक लाइनिंग", "ब्रेक वाल्व", "ब्रेक चैंबर", "एक्सल"),
+                "bn_terms": ("412টি সক্রিয়", "ব্রেক লাইনিং", "ব্রেক ভালভ", "ব্রেক চেম্বার", "অ্যাক্সেল"),
+            },
+            "bearings": {
+                "count": 161,
+                "hero_terms": (
+                    "kingpin bearings",
+                    "taper roller bearings",
+                    "center bearings",
+                    "clutch release bearings",
+                    "dimensions",
+                    "assembly position",
+                ),
+                "short_terms": ("kingpin", "taper roller", "center", "clutch release bearing"),
+                "hi_terms": ("161 सक्रिय", "किंगपिन", "टेपर रोलर", "क्लच रिलीज़ बेयरिंग", "आयाम"),
+                "bn_terms": ("161টি সক্রিয়", "কিংপিন", "টেপার রোলার", "ক্লাচ রিলিজ বেয়ারিং", "মাপ"),
+            },
+        }
+        for category_id, case in cases.items():
+            item = {"id": category_id, "name": category_id.title(), "description": "Generic fallback"}
+            products = [{} for _ in range(case["count"])]
+            hero = category_hero_description(category_id, case["count"], item["description"])
+            short = category_short_description(category_id, case["count"], item["description"])
+            localized = localized_entity_description("category", item, products, "hi")
+            bengali = localized_entity_description("category", item, products, "bn")
+            with self.subTest(category=category_id):
+                for term in case["hero_terms"]:
+                    self.assertIn(term, hero.casefold())
+                for term in case["short_terms"]:
+                    self.assertIn(term, short.casefold())
+                for term in case["hi_terms"]:
+                    self.assertIn(term, localized)
+                for term in case["bn_terms"]:
+                    self.assertIn(term, bengali)
+                self.assertIn(str(case["count"]), hero)
+                self.assertNotEqual(hero, "Generic fallback")
+
     def test_clutch_category_meta_description_covers_multiple_real_subcategories(self) -> None:
         subcategory_counts = (
             ("Clutch Assembly", 20),
