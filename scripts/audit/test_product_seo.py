@@ -347,6 +347,33 @@ class ProductSeoTests(unittest.TestCase):
                 },
                 "Tata Genuine DEF 20 L bucket (Part No. 886399000003) is diesel exhaust fluid for SCR-equipped vehicles. Check specification and current price with Souviks.",
             ),
+            (
+                {
+                    "id": "SVKS000181",
+                    "brand_name": "Tata Genuine Parts",
+                    "product_name": "170 mm Clutch Cover & Disc Set with Bearing and Bush - Tata Ace/Magic",
+                    "part_number": "885425102829",
+                },
+                "Tata Genuine Parts 885425102829 170 mm clutch cover & disc set with release bearing and bush for Tata Ace/Magic. Confirm engine/gearbox before ordering.",
+            ),
+            (
+                {
+                    "id": "SVKS000184",
+                    "brand_name": "Tata Genuine Parts",
+                    "product_name": "ACE Crown Wheel & Pinion Set 39x8",
+                    "part_number": "886335000005",
+                },
+                "Tata Genuine Parts 886335000005 39x8 crown wheel and pinion set for Tata Ace and Tata Ace Gold. Confirm axle ratio and variant before ordering.",
+            ),
+            (
+                {
+                    "id": "SVKS000458",
+                    "brand_name": "Tata Genuine Parts",
+                    "product_name": "Fuel Filter Spinon BS4",
+                    "part_number": "278609990141",
+                },
+                "Tata Genuine Parts 278609990141 BS4 diesel fuel filter spin-on for Tata Ace and Tata Magic. Check fitment and current price with Souviks.",
+            ),
         ]
 
         for product, expected in cases:
