@@ -137,6 +137,7 @@ jobs:
   generate:
     outputs:
       candidate_ref: ${{ steps.capture-candidate.outputs.candidate_ref }}
+      auto_trigger_token_configured: ${{ steps.capture-candidate.outputs.auto_trigger_token_configured }}
     if: ${{ github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'github-actions[bot]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -146,6 +147,7 @@ jobs:
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ secrets.SOUVIKS_GITHUB_ACTIONS_TOKEN || github.token }}
           fetch-depth: 1
           persist-credentials: true
 
@@ -366,11 +368,21 @@ jobs:
       - name: Capture generated candidate revision
         id: capture-candidate
         shell: bash
+        env:
+          AUTO_TRIGGER_TOKEN: ${{ secrets.SOUVIKS_GITHUB_ACTIONS_TOKEN }}
         run: |
           set -euo pipefail
           echo "candidate_ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if [ -n "$AUTO_TRIGGER_TOKEN" ]; then
+            echo "auto_trigger_token_configured=true" >> "$GITHUB_OUTPUT"
+            echo "A dedicated repository token is configured; the generated push will trigger standard GitHub Actions workflows."
+          else
+            echo "auto_trigger_token_configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::SOUVIKS_GITHUB_ACTIONS_TOKEN is not configured. Reusable validations will run inside this workflow, but a later GITHUB_TOKEN push will not trigger separate pull_request workflows."
+          fi
 
   final-regression-matrix:
+    if: needs.generate.outputs.auto_trigger_token_configured != 'true'
     name: Final Regression Matrix (generated candidate)
     needs: generate
     uses: ./.github/workflows/final-regression-matrix.yml
@@ -378,6 +390,7 @@ jobs:
       candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
 
   secret-scan:
+    if: needs.generate.outputs.auto_trigger_token_configured != 'true'
     name: Secret Scan (generated candidate)
     needs: generate
     uses: ./.github/workflows/secret-scan.yml
@@ -386,6 +399,7 @@ jobs:
     secrets: inherit
 
   refactor-static-javascript:
+    if: needs.generate.outputs.auto_trigger_token_configured != 'true'
     name: JavaScript Architecture (generated candidate)
     needs: generate
     uses: ./.github/workflows/refactor-static-javascript.yml
@@ -393,6 +407,7 @@ jobs:
       candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
 
   business-accessibility-contract:
+    if: needs.generate.outputs.auto_trigger_token_configured != 'true'
     name: Business and Accessibility Contract (generated candidate)
     needs: generate
     uses: ./.github/workflows/a45-a50-contract.yml
@@ -400,6 +415,7 @@ jobs:
       candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
 
   preview-performance:
+    if: needs.generate.outputs.auto_trigger_token_configured != 'true'
     name: SEO Preview and Draft Layout Diagnostics (generated candidate)
     needs: generate
     uses: ./.github/workflows/pr-preview-performance.yml
