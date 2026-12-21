@@ -23,7 +23,11 @@ on:
       - 'scripts/regression/final-matrix.cjs'
       - 'scripts/audit/test_product_checkout_actions.py'
       - 'scripts/regression/static-server.cjs'
-      - '.github/workflows/final-regression-matrix.yml'
+      # Run after catalogue publication, not on the preceding merge commit.
+      # The GST regression consumes the generated Fleetguard approval addendum.
+      - 'assets/data/catalogue-index.json'
+      - 'assets/data/products.json'
+      - 'assets/data/fleetguard-accountant-approved-gst-2026-12-21.json'
   workflow_dispatch:
 
 permissions:
