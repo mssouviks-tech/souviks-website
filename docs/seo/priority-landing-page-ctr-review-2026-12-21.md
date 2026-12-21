@@ -83,7 +83,7 @@ Brakes has 484 impressions, 5 clicks and 1.03% CTR at average position 12.90. Be
 
 - `scripts/catalogue/enrich_entities.py`: added concise English/Hindi/Bengali Clutch Parts category meta descriptions, using the verified category count and real representative subcategory groups. A follow-up source review found that the Hindi/Bengali branches were nested under an English-only condition; that control-flow defect has now been corrected.
 - `scripts/audit/test_entity_localized_copy.py`: added an exact-output regression for the 83-item Clutch Parts category in all three locales, with the 70–158 character bounds.
-- `scripts/audit/test_entity_category_rendered_output.py`: requires the generated English Clutch Parts meta description to contain the broad range of categories.
+- `scripts/audit/test_entity_category_rendered_output.py`: checks the generated English category snippet and now also asserts that the English, Hindi and Bengali Clutch Parts descriptions reach the standard, Open Graph and Twitter metadata tags.
 - `scripts/catalogue/enrich_entities.py` and `scripts/audit/test_entity_group_navigation.py`: added query-supported quick-navigation ordering for existing Clutch Assembly/Clutch Kit, Slip Yoke/Cross Joint/Drag Link groups; new tests assert order and confirm the links correspond to generated gallery IDs.
 - Scheduled candidate validation in the separate automation PR runs the entity/product generator before the draft SEO assertions. The first scheduled execution has not yet been observed, so none of these tests is reported as passed.
 
