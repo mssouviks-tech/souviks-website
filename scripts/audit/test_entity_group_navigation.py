@@ -328,9 +328,9 @@ class EntityGroupNavigationTests(unittest.TestCase):
         self.assertEqual(
             tvs_targets,
             [
-                "brand-tvs-girling-brakes",
-                "brand-tvs-girling-air-system",
                 "brand-tvs-girling-clutch-parts",
+                "brand-tvs-girling-air-system",
+                "brand-tvs-girling-brakes",
                 "brand-tvs-girling-fasteners-hardware",
                 "brand-tvs-girling-cooling-system",
                 "brand-tvs-girling-lubricants",
