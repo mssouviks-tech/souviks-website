@@ -272,7 +272,7 @@ The long description now identifies the exact three references and gives the sou
 **Not changed:** product title, part number, MPN/reference fields, Tata Ace vehicle tag, price, HSN, GST, stock, or the separate Fleetguard 826107400 page. No public PDP has been deployed; generated-output verification is pending the current candidate validation run.
 
 
-## Texspin TXL 3 - 5SG + 5KG — product-identity hold — 21 December 2026
+## Texspin Premium and Superior Grease — separate product identities — 22 December 2026
 
 The page-only last-90-day GSC result for `/en/products/premium-grease-5kg-texspin` is 2 clicks, 365 impressions, 0.55% CTR and average position 9.00. Visible query rows show:
 - `texspin's tex-lube a premium gel grease for multi purpose applications`: 125 impressions, average position 6.45.
@@ -280,10 +280,12 @@ The page-only last-90-day GSC result for `/en/products/premium-grease-5kg-texspi
 - `texspin grease`: 47 impressions, average position 9.28.
 - `texspin grease price`: 9 impressions, average position 4.00.
 
-The current SKU is `SVKS000770`, Texspin, part reference `TXL 3 - 5SG + 5KG`, a 5 kg grease pack. Two dated Narayan Motors price dockets carrying Texspin branding (December 2024 and August 2025) distinguish `TXL1-5IP+` as Premium Grease from `TXL3-5SG+` as Superior Grease. Souviks' current 5 kg product name says Premium while the listed reference says TXL3; a second product record, `SVKS000556`, carries the same reference under the Superior Grease name. The dated dockets are distributor price documents, not current pack-label confirmation. The current [Texspin TEXLUBE product page](https://www.texspin.com/texlube) describes TEXLUBE Gel Grease generally, but does not map TXL1/TXL3 part-code families to that product page.
+The user has clarified the product identities: `SVKS000770` is **Premium Grease, 5 kg**, while `SVKS000556` is **Superior Grease, 5 kg**. These are two different product families and both records and product URLs must remain active and separate. The previous assessment that they might be duplicate physical products was incorrect.
 
-**Correction to the prior staged copy:** the earlier snippet and long description assigned generic TEXLUBE Premium/lithium-complex attributes to this exact TXL3 SKU without proof that this physical stock is the same product family. That was too specific. The claim has been removed from the staged product-description override and snippet; no generic TEXLUBE chemistry or applications are now assigned to TXL3-5SG+.
+The current catalogue gives both records the same reference, `TXL 3 - 5SG + 5KG`. Historical Narayan Motors/Texspin distributor dockets distinguish `TXL1-5IP+` as Premium Grease and `TXL3-5SG+` as Superior Grease. This supports treating the repeated catalogue reference as a reference collision, but the current Premium pack code still needs a current pack-label/invoice check before the part-number field is changed. SKU `SVKS000769` has a separate 10 kg Premium/TXL1-name versus TXL3-reference mismatch.
 
-**Staged neutral English meta description (141 characters):** `Texspin TXL 3 - 5SG + 5KG, 5 kg grease pack. Confirm grease family, grade and equipment specification against the pack label before ordering.`
+**SEO copy update:** the earlier neutral wording described the Premium/Superior family as unknown. It has been updated to state the user-confirmed Premium identity for SKU 770, without claiming a corrected TXL1 code, chemistry, grease grade, performance interval or vehicle application.
 
-The visible product description now identifies only the reference and 5 kg pack content and directs the buyer to verify the exact grease family and grade from the current pack label and supplier invoice, then check the equipment maker's specification and compatibility. The existing catalogue product name, vehicle field, price, part number and HSN/GST have not been changed. No merge, canonical, redirect or product-identity change is made pending physical-stock and supplier confirmation.
+**Staged English meta description:** `Texspin Premium Grease 5 kg pack. Confirm product code, grade and equipment specification against the current pack label before ordering.`
+
+The long description identifies the product as Premium Grease in a 5 kg pack and directs buyers to verify the current product code and grease grade against the pack label and supplier invoice. It also asks buyers to check the equipment manufacturer's grease specification and compatibility. The code, product URLs, prices, stock, vehicle field and HSN/GST remain unchanged. Both 5 kg PDPs must keep independent self-canonicals; no merge or redirect is appropriate.
