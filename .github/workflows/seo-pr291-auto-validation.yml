@@ -3,6 +3,16 @@ name: PR 291 Automatic SEO Validation
 on:
   schedule:
     - cron: "*/15 * * * *"
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
   workflow_dispatch:
     inputs:
       force_run:
@@ -25,6 +35,7 @@ concurrency:
 jobs:
   discover:
     name: Find latest open PR 291 candidate
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.number == 291 }}
     runs-on: ubuntu-latest
     outputs:
       candidate_ref: ${{ steps.select.outputs.candidate_ref }}
