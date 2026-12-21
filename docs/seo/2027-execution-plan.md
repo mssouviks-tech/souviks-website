@@ -66,7 +66,7 @@ The initial audit lacked a connected Search Console reporting permission. The ow
 - [x] Checked mapped PDP identity/MPN against generated Product JSON-LD and visible title/description for FF5551, WABCO DDU, Tata DEF, Tata 2518 water pump, Fenner 4PK-986SPV, LF9028 and Tata 278618999994.
 - [x] Narrowed the Fenner 4PK-986SPV fitment wording to the recorded Bolero PIK UP and Bolero Maxx PIK UP applications.
 - [x] Resolved the LF0902800/LF9028 field semantics on 16 December: Fleetguard LF9028 remains the branded Part Number and Product.mpn; Tata/Tata Hispano 252718130145 remains a separate OEM / Manufacturer Reference. The public PDP already renders both correctly. Bosch's 2023 filter chart and a procurement specification corroborate this relationship. A regression now protects the distinct visible label.
-- [ ] Reconcile Texspin TXL 3 grease records SVKS000556, SVKS000769 and SVKS000770 against a current supplier sheet, invoice and pack-label photos. The Aug-25 catalogue shows TXL3-5SG+/TXL3-10SG+ as Superior Grease and TXL1-5IP+/TXL1-10IP+ as Premium Grease, while current Souviks records pair TXL3 references with conflicting Premium Grease names. No name, reference, fitment or price has been changed pending supplier confirmation.
+- [x] Completed a source-level identity audit for Texspin TXL 3 grease SKUs SVKS000556, SVKS000769 and SVKS000770. The Dec-24 and Aug-25 Narayan Motors/Texspin price dockets consistently map TXL3-…SG+ to Superior Grease and TXL1-…IP+ to Premium Grease. Souviks' 769/770 records pair TXL3 references with Premium names; 556 and 770 also duplicate the 5 kg reference across two Odoo/product IDs with different prices. Details and live URLs are in [Texspin grease identity audit](texspin-grease-identity-audit-2026-12-21.md).
 
 ## Competitor and landing-page response registers
 
@@ -853,3 +853,16 @@ The SEO branch remains materially divergent from `main` (latest comparison befor
 
 **Current release state:** PR #291 remains Draft and unmerged. The corrected metadata/test commits do not alter product identity, price, HSN, GST, availability or vehicle mapping. The scheduled validator is configured for a five-minute polling interval; the latest commit still needs its own aggregate check.
 
+
+
+## Texspin grease identity and duplicate-PDP audit — 21 December 2026
+
+- [x] Compared the Souviks 11 November product import and 5 November Ashok Leyland list against two dated Narayan Motors price dockets carrying Texspin branding (December 2024 and August 2025) and Texspin's current Texlube page.
+- [x] Confirmed the dated dockets consistently distinguish `TXL1-…IP+` Premium Grease from `TXL3-…SG+` Superior Grease. The current Texspin page describes general TEXLUBE Premium Gel Grease but does not map those part-code families, so current pack identity is not yet manufacturer-confirmed.
+- [x] Confirmed that `SVKS000556` and `SVKS000770` share the same 5 kg `TXL3-5SG+` reference while remaining separate Odoo/catalogue identities with different selling prices; the Odoo reconciliation flags the duplicate default code.
+- [x] Verified the live site exposes both 5 kg PDPs, each with the same part reference but different product title and price; the 10 kg PDP also pairs a TXL3 reference with a TXL1-style Premium name.
+- [ ] Obtain current pack-label photos and supplier invoice confirmation for the exact 5 kg and 10 kg stock. Reconcile on-hand quantity, cost and price for SVKS000556/SVKS000770 before any merge, title correction, canonical or redirect.
+- [ ] Confirm SKU 769 independently with supplier/Texspin; do not infer a 10 kg product-name correction solely from the dated distributor docket.
+- [ ] After physical identity is resolved, implement one coordinated SEO/product-data correction across title, metadata, Product JSON-LD, offers, canonical/redirect and Merchant Center data. No production product data or URL was changed by this audit.
+
+**Decision:** source review completed; physical-stock and supplier confirmation remain a release gate. Keep the two 5 kg records separate until that evidence is available.
