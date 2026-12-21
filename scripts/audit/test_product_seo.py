@@ -383,6 +383,15 @@ class ProductSeoTests(unittest.TestCase):
                 },
                 "TVS Girling 29068161 clutch master cylinder for the clutch hydraulic system. Confirm Tata TML LPO-series vehicle and clutch actuation variant before ordering.",
             ),
+            (
+                {
+                    "id": "SVKS000871",
+                    "brand_name": "WABCO",
+                    "product_name": "Relay Valve Kit",
+                    "part_number": "300003079",
+                },
+                "WABCO 300003079 Relay Valve Kit: WABCO lists a valve repair kit for the Ashok Leyland twin-cylinder 704 cc flange-mounted compressor. Verify fitment.",
+            ),
         ]
 
         for product, expected in cases:
