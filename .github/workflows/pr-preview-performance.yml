@@ -16,6 +16,16 @@ on:
       - "scripts/catalogue/**"
       - "scripts/js/**"
       - "scripts/regression/**"
+  workflow_call:
+    inputs:
+      candidate_ref:
+        description: "Exact PR candidate commit to validate."
+        required: true
+        type: string
+      base_ref:
+        description: "PR base commit used for the diff check."
+        required: false
+        type: string
 
 permissions:
   actions: read
@@ -30,6 +40,7 @@ concurrency:
 
 jobs:
   changes:
+    if: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     outputs:
       runtime_changed: ${{ steps.classify.outputs.runtime_changed }}
@@ -87,7 +98,7 @@ jobs:
       - name: Check out pull request revision
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ inputs.candidate_ref || github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
 
       - name: Wait for the validated generated catalogue candidate
@@ -457,3 +468,203 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
           include-hidden-files: true
+
+  seo-draft-validation:
+    # Lightweight generator/search contracts run during draft development.
+    # Rendered CollectionPage checks run in SEO Draft Category Preview after page regeneration.
+    # Full catalogue, browser and Lighthouse gates remain deferred until the
+    # owner marks this consolidated PR ready for final review.
+    if: ${{ inputs.candidate_ref != '' || github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_ref || github.sha }}
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Compile SEO generators and tests
+        run: |
+          python -m py_compile \
+            scripts/catalogue/enrich_entities.py \
+            scripts/catalogue/product_title.py \
+            scripts/catalogue/apply_seo_catalogue_slug_corrections.py \
+            scripts/audit/test_seo_catalogue_slug_corrections.py \
+            scripts/audit/test_entity_titles.py \
+            scripts/audit/test_entity_group_navigation.py \
+            scripts/catalogue/sync_hreflang.py \
+            scripts/audit/test_hreflang_sync.py \
+            scripts/audit/test_local_business_schema.py \
+            scripts/audit/test_entity_localized_copy.py \
+            scripts/audit/test_entity_font_display_policy.py \
+            scripts/audit/test_production_browser_lcp_gate.py \
+            scripts/audit/test_product_seo.py \
+            scripts/audit/test_product_title.py \
+            scripts/audit/test_seo_product_slug_overrides.py \
+            scripts/audit/test_pdp_inquiry_handoff.py
+
+      - name: Validate single PDP inquiry handoff
+        run: python scripts/audit/test_pdp_inquiry_handoff.py
+
+      - name: Validate entity product-group navigation
+        run: python scripts/audit/test_entity_group_navigation.py
+
+      - name: Validate India-targeted hreflang synchronization
+        run: python scripts/audit/test_hreflang_sync.py
+
+      - name: Validate public contact and LocalBusiness NAP
+        run: python scripts/audit/test_local_business_schema.py
+
+      - name: Validate localized entity page copy
+        run: python scripts/audit/test_entity_localized_copy.py
+
+      - name: Validate entity font display policy
+        run: python scripts/audit/test_entity_font_display_policy.py
+
+      - name: Validate production LCP route coverage
+        run: python scripts/audit/test_production_browser_lcp_gate.py
+
+      - name: Validate browser LCP diagnostic route classification and syntax
+        run: |
+          node --check scripts/regression/lcp-diagnostic.mjs
+          node scripts/audit/test_lcp_diagnostic_routes.mjs
+
+      - name: Validate product snippet generation
+        run: python scripts/audit/test_product_seo.py
+
+      - name: Validate product title truncation
+        run: python scripts/audit/test_product_title.py
+
+      - name: Validate SVKS000142 washer slug and redirect source data
+        run: python scripts/audit/test_seo_product_slug_overrides.py
+
+      - name: Validate exact-reference part identification
+        run: node scripts/regression/part-identification-contract.cjs
+
+      - name: Validate search analytics privacy
+        run: node scripts/regression/analytics-privacy-contract.cjs
+
+      - name: Validate lead attribution contract
+        run: node scripts/regression/lead-attribution-contract.cjs
+
+      - name: Validate contact-intent analytics
+        run: node scripts/regression/contact-intent-analytics-contract.cjs
+
+      - name: Validate ecommerce analytics
+        run: node scripts/regression/analytics-ecommerce-contract.cjs
+
+      - name: Fetch PR base commit for diff validation
+        env:
+          BASE_REF: ${{ inputs.base_ref || github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "$BASE_REF" ]; then
+            git fetch --no-tags --depth=1 origin "$BASE_REF"
+          else
+            git fetch --no-tags --depth=1 origin main
+            BASE_REF="$(git rev-parse FETCH_HEAD)"
+          fi
+          echo "SEO validation diff base: $BASE_REF" >> "$GITHUB_STEP_SUMMARY"
+          git diff --check "$BASE_REF" HEAD
+
+
+  # Draft-safe diagnostic-only browser run. This does not publish or release the PR.
+  # It exists so layout-shift sources can be collected while the consolidated PR
+  # remains Draft and the full catalogue/Lighthouse release gate is intentionally deferred.
+  draft-layout-shift-diagnostic:
+    if: ${{ inputs.candidate_ref != '' || (github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out PR candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_ref || github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install image build dependencies
+        run: python3 -m pip install --user --break-system-packages Pillow pillow-avif-plugin
+
+      - name: Generate the exact PR catalogue and SEO candidate
+        run: |
+          set -euo pipefail
+          python3 scripts/catalogue/apply_seo_catalogue_slug_corrections.py
+          python3 scripts/catalogue/apply_def_product_accuracy_correction.py
+          python3 scripts/catalogue/enrich_entities.py
+          python3 scripts/catalogue/build.py
+          python3 scripts/catalogue/enrich_entities.py
+          python3 scripts/catalogue/sync_hreflang.py
+          python3 scripts/js/refresh_versions.py
+          python3 scripts/audit/test_entity_category_rendered_output.py
+          python3 scripts/audit/test_entity_titles.py
+          python3 scripts/audit/test_entity_localized_copy.py
+          python3 scripts/audit/test_entity_font_display_policy.py --generated-output
+          python3 scripts/audit/test_entity_group_navigation.py
+          python3 scripts/audit/test_vehicle_page_layout.py
+          python3 scripts/audit/test_hreflang_sync.py
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@latest
+          npx playwright install --with-deps chromium
+
+      - name: Start main and generated PR static servers
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main --depth=1
+          git worktree add --detach /tmp/souviks-main FETCH_HEAD
+          python3 -m http.server 4173 --directory /tmp/souviks-main >/tmp/souviks-main-http.log 2>&1 &
+          echo $! >/tmp/souviks-main-http.pid
+          python3 -m http.server 4174 --directory "$GITHUB_WORKSPACE" >/tmp/souviks-pr-http.log 2>&1 &
+          echo $! >/tmp/souviks-pr-http.pid
+
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/en/brands/tata-genuine-parts.html >/dev/null \
+              && curl -fsS http://127.0.0.1:4174/en/brands/tata-genuine-parts.html >/dev/null; then
+              echo "Main and generated PR brand pages are ready."
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "Static diagnostic servers did not become ready."
+          cat /tmp/souviks-main-http.log /tmp/souviks-pr-http.log
+          exit 1
+
+      - name: Capture Tata Genuine Parts mobile layout-shift sources
+        run: |
+          node scripts/regression/lcp-diagnostic.mjs \
+            "main=http://127.0.0.1:4173/en/brands/tata-genuine-parts.html" \
+            "PR=http://127.0.0.1:4174/en/brands/tata-genuine-parts.html" \
+            "PR-no-font-files=http://127.0.0.1:4174/en/brands/tata-genuine-parts.html"
+
+      - name: Upload Tata Genuine Parts layout-shift evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tata-genuine-parts-layout-shift-${{ github.run_id }}
+          path: lcp-diagnostic/
+          if-no-files-found: warn
+          retention-days: 14
