@@ -29,6 +29,12 @@ on:
       - 'assets/data/products.json'
       - 'assets/data/fleetguard-accountant-approved-gst-2026-12-21.json'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      candidate_ref:
+        description: "Exact PR candidate commit to validate."
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -39,7 +45,7 @@ concurrency:
 
 jobs:
   regression:
-    if: ${{ github.event_name != 'pull_request' }}
+    if: ${{ inputs.candidate_ref != '' || github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -47,6 +53,7 @@ jobs:
       - name: Check out candidate
         uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.candidate_ref || github.sha }}
           fetch-depth: 1
 
       - name: Set up Node
@@ -219,7 +226,7 @@ jobs:
       - name: Check out pull request revision
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ inputs.candidate_ref || github.event.pull_request.head.sha || github.sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

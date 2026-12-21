@@ -1,0 +1,201 @@
+name: PR 291 Automatic SEO Validation
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: "Re-run validation for the current PR head even if it was already checked."
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  checks: write
+  contents: read
+  pull-requests: read
+  issues: read
+
+concurrency:
+  group: souviks-pr-291-auto-validation
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    name: Find latest open PR 291 candidate
+    runs-on: ubuntu-latest
+    outputs:
+      candidate_ref: ${{ steps.select.outputs.candidate_ref }}
+      base_ref: ${{ steps.select.outputs.base_ref }}
+      check_run_id: ${{ steps.select.outputs.check_run_id }}
+      should_run: ${{ steps.select.outputs.should_run }}
+    steps:
+      - name: Select current PR head and create aggregate check
+        id: select
+        uses: actions/github-script@v7
+        env:
+          FORCE_RUN: ${{ inputs.force_run || 'false' }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pullNumber = 291;
+            const checkName = "SEO PR 291 Automated Validation";
+            const pr = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: pullNumber
+            });
+
+            if (pr.data.state !== "open") {
+              core.info("PR #291 is closed; no automated validation is needed.");
+              core.setOutput("should_run", "false");
+              return;
+            }
+
+            if (pr.data.head.repo?.full_name !== `${owner}/${repo}`) {
+              throw new Error("PR #291 no longer points to the expected same-repository branch.");
+            }
+
+            if (pr.data.head.ref !== "seo/priority-category-titles-2026-12-12") {
+              throw new Error(`Unexpected PR #291 head branch: ${pr.data.head.ref}`);
+            }
+
+            const candidateSha = pr.data.head.sha;
+            const baseSha = pr.data.base.sha;
+            const forceRun = process.env.FORCE_RUN === "true";
+            const existingRuns = await github.paginate(
+              github.rest.checks.listForRef,
+              { owner, repo, ref: candidateSha, per_page: 100 }
+            );
+            const sameShaChecks = existingRuns
+              .filter(run => run.name === checkName)
+              .sort((a, b) => Date.parse(b.started_at || b.created_at) - Date.parse(a.started_at || a.created_at));
+            const latest = sameShaChecks[0];
+
+            if (latest && latest.status !== "completed") {
+              const startedAt = Date.parse(latest.started_at || latest.created_at);
+              const ageMinutes = (Date.now() - startedAt) / 60000;
+              if (Number.isFinite(ageMinutes) && ageMinutes < 120) {
+                core.info(`Validation for ${candidateSha} is already ${latest.status} (${Math.round(ageMinutes)} minutes old); skipping duplicate poll.`);
+                core.setOutput("should_run", "false");
+                return;
+              }
+              core.warning(`The previous aggregate check is stale (${Math.round(ageMinutes)} minutes old); starting a fresh validation run.`);
+            }
+
+            if (!forceRun && latest?.status === "completed") {
+              core.info(`Candidate ${candidateSha} already has a completed aggregate result (${latest.conclusion}). A new commit or manual force_run is required to retry.`);
+              core.setOutput("should_run", "false");
+              return;
+            }
+
+            const created = await github.rest.checks.create({
+              owner,
+              repo,
+              name: checkName,
+              head_sha: candidateSha,
+              status: "in_progress",
+              started_at: new Date().toISOString(),
+              output: {
+                title: "Automatic validation started",
+                summary: `Validating the latest open PR #291 candidate: ${candidateSha}. The schedule polls for a new commit every 15 minutes.`
+              }
+            });
+
+            core.setOutput("candidate_ref", candidateSha);
+            core.setOutput("base_ref", baseSha);
+            core.setOutput("check_run_id", String(created.data.id));
+            core.setOutput("should_run", "true");
+            core.info(`Started aggregate validation for PR #291 at ${candidateSha}.`);
+
+  final-regression-matrix:
+    name: Final Regression Matrix
+    needs: discover
+    if: needs.discover.outputs.should_run == 'true'
+    uses: ./.github/workflows/final-regression-matrix.yml
+    with:
+      candidate_ref: ${{ needs.discover.outputs.candidate_ref }}
+
+  secret-scan:
+    name: Secret Scan
+    needs: discover
+    if: needs.discover.outputs.should_run == 'true'
+    uses: ./.github/workflows/secret-scan.yml
+    with:
+      candidate_ref: ${{ needs.discover.outputs.candidate_ref }}
+    secrets: inherit
+
+  refactor-static-javascript:
+    name: JavaScript Architecture
+    needs: discover
+    if: needs.discover.outputs.should_run == 'true'
+    uses: ./.github/workflows/refactor-static-javascript.yml
+    with:
+      candidate_ref: ${{ needs.discover.outputs.candidate_ref }}
+
+  business-accessibility-contract:
+    name: Business and Accessibility Contract
+    needs: discover
+    if: needs.discover.outputs.should_run == 'true'
+    uses: ./.github/workflows/a45-a50-contract.yml
+    with:
+      candidate_ref: ${{ needs.discover.outputs.candidate_ref }}
+
+  preview-performance:
+    name: SEO Preview and Draft Layout Diagnostics
+    needs: discover
+    if: needs.discover.outputs.should_run == 'true'
+    uses: ./.github/workflows/pr-preview-performance.yml
+    with:
+      candidate_ref: ${{ needs.discover.outputs.candidate_ref }}
+      base_ref: ${{ needs.discover.outputs.base_ref }}
+
+  complete:
+    name: Publish aggregate PR check result
+    needs:
+      - discover
+      - final-regression-matrix
+      - secret-scan
+      - refactor-static-javascript
+      - business-accessibility-contract
+      - preview-performance
+    if: ${{ always() && needs.discover.outputs.should_run == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Complete PR check
+        uses: actions/github-script@v7
+        env:
+          CHECK_RUN_ID: ${{ needs.discover.outputs.check_run_id }}
+          CANDIDATE_REF: ${{ needs.discover.outputs.candidate_ref }}
+          JOB_RESULTS: ${{ toJson(needs) }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const results = JSON.parse(process.env.JOB_RESULTS);
+            const requiredJobs = [
+              "final-regression-matrix",
+              "secret-scan",
+              "refactor-static-javascript",
+              "business-accessibility-contract",
+              "preview-performance"
+            ];
+            const failed = requiredJobs.filter(name => results[name]?.result !== "success");
+            const conclusion = failed.length === 0 ? "success" : "failure";
+            const summary = failed.length === 0
+              ? `All five automated validation workflows passed for PR #291 at ${process.env.CANDIDATE_REF}.`
+              : `The following validation workflows did not pass: ${failed.join(", ")}. Review their individual job logs before changing product data or attempting a release.`;
+
+            await github.rest.checks.update({
+              owner,
+              repo,
+              check_run_id: Number(process.env.CHECK_RUN_ID),
+              status: "completed",
+              conclusion,
+              completed_at: new Date().toISOString(),
+              output: {
+                title: conclusion === "success" ? "Automated validation passed" : "Automated validation requires attention",
+                summary
+              }
+            });
