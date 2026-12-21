@@ -790,6 +790,19 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 - [ ] Verify current-head generated EN/HI/BN output, Product JSON-LD, Open Graph/Twitter metadata, visible vehicle rows and regression after the automatic validation chain runs. No product title, catalogue part number, MPN, price, vehicle mapping, public PDP or production deployment was changed by these snippet overrides.
 
 
+## Priority category and entity landing-page CTR review — 21 December 2026
+
+- [x] Refreshed page-level GSC metrics for the five approved English categories, TVS Girling and Tata Genuine Parts brand pages, and Tata Signa, Tata LPT and Tata Ace vehicle pages using the last-90-day finalized Search Analytics snapshot.
+- [x] Recorded the visible query sample and anonymisation limits in [priority-landing-page-ctr-review-2026-12-21.md](priority-landing-page-ctr-review-2026-12-21.md).
+- [x] Found and corrected the Clutch Parts meta-description truncation defect: the generic generator fell back to only its top subcategory when three/two subcategory phrases exceeded the character limit, despite the canonical category containing 83 items across multiple groups.
+- [x] Added localized Clutch Parts category descriptions in English, Hindi and Bengali, covering assemblies, boosters, covers, discs and kits; added unit and generated-HTML regression assertions.
+- [ ] Verify generated EN/HI/BN category metadata, Open Graph/Twitter description and rendered output on the scheduled candidate validation.
+- [ ] Continue internal-link mapping for Filters, Clutch Parts and Suspension & Steering. Their low CTR is not automatically a title defect; rankings and query intent need to be addressed separately.
+- [ ] Strengthen Tata Genuine Parts and Tata Ace internal discovery without suggesting manufacturer authorisation or publishing blanket price lists.
+- [ ] Publish the Tata Signa identification checklist only after a qualified reviewer, enquiry-data privacy check and owner approval.
+
+**Evidence limits:** the page-level snapshot is a relative 90-day report and several pages have large anonymised `(unknown)` query rows. The report does not claim that visible query samples fully explain page-level clicks/impressions or establish a causal CTR change.
+
 ## GitHub Actions automatic validation — 21 December 2026
 
 - [x] Confirmed that the repeated `action_required` states were created by generated PR updates authenticated with the default `GITHUB_TOKEN`; the affected runs contained no jobs and were not test passes or failures.
