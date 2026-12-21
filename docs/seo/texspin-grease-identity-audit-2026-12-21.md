@@ -21,7 +21,7 @@ Two dated Narayan Motors price dockets carrying Texspin branding use the same na
 
 The split appears in the Narayan Motors docket dated December 2024 and again in the August 2025 docket:
 - [Narayan Motors / Texspin price docket — December 2024](https://img1.wsimg.com/blobby/go/d9b2b195-f65e-4aae-848f-9899d2a5231e/Narayan%20Motors%20Price%20Docket%20-%20Dec%2724%20%28-bb992eb.pdf)
-- [Narayan Motors / Texspin price docket — August 2025](https://img1.wsimg.com/blobby/go/d9b2b195-f65e-4aae-848f-9899d2d9a5231e/Texspin.pdf)
+- [Narayan Motors / Texspin price docket — August 2025](https://img1.wsimg.com/blobby/go/d9b2b195-f65e-4aae-848f-9899d2a5231e/Texspin.pdf)
 
 These are dated distributor price documents, not a current manufacturer-issued SKU confirmation. They establish the historical nomenclature pattern; they do not conclusively establish which code is printed on the current stock held by Souviks.
 
