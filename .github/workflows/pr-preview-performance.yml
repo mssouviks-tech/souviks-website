@@ -17,6 +17,12 @@ on:
       - "scripts/catalogue/**"
       - "scripts/js/**"
       - "scripts/regression/**"
+  workflow_call:
+    inputs:
+      candidate_ref:
+        description: "Exact generated candidate commit to validate."
+        required: true
+        type: string
 
 permissions:
   actions: read
@@ -88,7 +94,7 @@ jobs:
       - name: Check out pull request revision
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ inputs.candidate_ref || github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
 
       - name: Wait for the validated generated catalogue candidate
@@ -476,6 +482,7 @@ jobs:
       - name: Check out candidate
         uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.candidate_ref || github.sha }}
           fetch-depth: 1
 
       - name: Set up Python
@@ -576,7 +583,7 @@ jobs:
       - name: Check out PR candidate
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ inputs.candidate_ref || github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
 
       - name: Set up Python
