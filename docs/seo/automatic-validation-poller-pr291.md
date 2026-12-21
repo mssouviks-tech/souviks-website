@@ -2,6 +2,8 @@
 
 ## What this infrastructure PR adds
 
+Implementation PR: [#297 — Add unattended scheduled validation for PR #291](https://github.com/mssouviks-tech/souviks-website/pull/297).
+
 `.github/workflows/seo-pr291-auto-validation.yml` runs on a 15-minute schedule from the default branch and can also be started manually.
 
 The scheduled job:
