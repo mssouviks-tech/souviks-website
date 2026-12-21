@@ -1599,13 +1599,13 @@ def entity_meta_description(kind, item, products, language):
             "Check each product's application and fitment."
         )
 
-    if lang == "en" and kind == "category":
-        if clean(item.get("id")) == "filters":
+    if kind == "category":
+        if lang == "en" and clean(item.get("id")) == "filters":
             return (
                 f"Browse {count} truck filter parts at Souviks, including Fleetguard, Leyparts, "
                 "Tata Genuine Parts, Bosch and Mahle. Check the part reference and engine fitment."
             )
-        if clean(item.get("id")) == "suspension-steering":
+        if lang == "en" and clean(item.get("id")) == "suspension-steering":
             return (
                 f"Souviks supplies {count} truck suspension and steering parts, including "
                 "leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment."
