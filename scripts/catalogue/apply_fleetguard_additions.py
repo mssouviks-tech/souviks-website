@@ -135,6 +135,34 @@ def validate_record(record, seen_ids):
 
 def main():
     manifest, records = read_manifest()
+    hsn_override_path = ROOT / "assets/data/fleetguard-hsn-accountant-mappings-2026-12-21.json"
+    try:
+        hsn_override_data = json.loads(hsn_override_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Invalid Fleetguard accountant HSN mapping file: {exc}")
+    hsn_override_records = hsn_override_data.get("records") if isinstance(hsn_override_data, dict) else None
+    if (
+        not isinstance(hsn_override_data, dict)
+        or hsn_override_data.get("schema_version") != 1
+        or not isinstance(hsn_override_records, list)
+        or len(hsn_override_records) != hsn_override_data.get("record_count")
+    ):
+        raise SystemExit("Fleetguard accountant HSN mapping schema or record count is invalid.")
+    hsn_overrides_by_id = {}
+    for override in hsn_override_records:
+        product_id = str(override.get("id") or "").strip()
+        code = str(override.get("hsn_code") or "").strip()
+        if (
+            not product_id or product_id in hsn_overrides_by_id
+            or len(code) != 8 or not code.isdigit()
+            or not str(override.get("part_number") or "").strip()
+            or not str(override.get("product_name") or "").strip()
+            or override.get("hsn_classification_status") not in {"classified", "review_required"}
+            or not str(override.get("hsn_basis") or "").strip()
+        ):
+            raise SystemExit(f"Invalid or duplicate Fleetguard HSN mapping for {product_id!r}.")
+        hsn_overrides_by_id[product_id] = override
+
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
     categories = json.loads(CATEGORIES_PATH.read_text(encoding="utf-8"))
     brands = json.loads(BRANDS_PATH.read_text(encoding="utf-8"))
@@ -150,6 +178,7 @@ def main():
         for category in categories if isinstance(category, dict) and category.get("id")
     }
     seen_ids = set()
+    applied_hsn_override_ids = set()
     inserted = 0
     updated = 0
     changed_categories = False
@@ -158,6 +187,20 @@ def main():
             raise SystemExit("Every Fleetguard additions record must be an object.")
         validate_record(source, seen_ids)
         product_id = str(source["id"]).strip()
+        hsn_override = hsn_overrides_by_id.get(product_id)
+        if hsn_override is not None:
+            if (
+                str(source.get("part_number") or "").strip() != str(hsn_override.get("part_number") or "").strip()
+                or str(source.get("product_name") or source.get("name") or "").strip() != str(hsn_override.get("product_name") or "").strip()
+            ):
+                raise SystemExit(f"{product_id}: Fleetguard accountant HSN mapping identity does not match the source SKU.")
+            for field in (
+                "hsn_code", "hsn_description", "hsn_confidence",
+                "hsn_classification_status", "hsn_basis", "hsn_review_note",
+                "hsn_reference_date", "hsn_research_source",
+            ):
+                source[field] = hsn_override.get(field, "")
+            applied_hsn_override_ids.add(product_id)
         category_id = str(source.get("category_id") or "").strip()
         category = categories_by_id.get(category_id)
         if category is None:
@@ -262,13 +305,20 @@ def main():
         json.dumps(brands, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    pending_records = []
+    missing_hsn_override_ids = sorted(set(hsn_overrides_by_id) - applied_hsn_override_ids)
+    if missing_hsn_override_ids:
+        raise SystemExit(f"Fleetguard accountant HSN mappings do not match imported SKUs: {missing_hsn_override_ids}")
+
+    approved_records = []
+    gst_source_references = [
+        "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
+        "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf",
+    ]
     for product in records:
         product_id = str(product.get("id") or "").strip()
-        hsn_code = str(product.get("hsn_code") or "").strip()
-        pending_records.append({
+        approved_records.append({
             "id": product_id,
-            "hsn_code": hsn_code,
+            "hsn_code": str(product.get("hsn_code") or "").strip(),
             "gst_rate_candidate": {
                 "total_rate_percent": 18,
                 "cgst_rate_percent": 9,
@@ -278,38 +328,35 @@ def main():
                 "effective_from": "2025-09-22",
                 "cgst_notification": "Notification No. 9/2025-Central Tax (Rate), G.S.R. 641(E), 17 September 2025",
                 "igst_notification": "Notification No. 9/2025-Integrated Tax (Rate), 17 September 2025",
-                "source_references": [
-                    "https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications",
-                    "https://courier.cbic.gov.in/ECCS/advisory/2025/NOTIFICATION%20NO.%209_2025-INTEGRATED%20TAX%20%28RATE%29%20-1759486719.pdf",
-                ],
-                "last_checked_on": "2026-12-20",
+                "source_references": gst_source_references,
+                "last_checked_on": "2026-12-21",
                 "review_note": (
-                    "18% default GST rate recorded per Souviks instruction. This Fleetguard SKU "
-                    "is outside the 27 November 2026 accountant-approved catalogue scope. "
-                    "The rate is not invoice-ready until specifically approved; HSN classification "
-                    "and supplier-declared HSN evidence remain separate controls."
+                    "18% GST rate confirmed accountant-validated by Souviks on 2026-12-21. "
+                    "This approval applies to the GST rate only; HSN classification is a separate control."
                 ),
-                "accountant_approval_required": True,
-                "invoice_ready": False,
-                "accountant_approval_status": "pending",
+                "accountant_approval_required": False,
+                "invoice_ready": True,
+                "accountant_approval_status": "approved",
             },
         })
-    pending_gst_path = ROOT / "assets/data/fleetguard-pending-gst-2026-12-20.json"
-    pending_gst_path.write_text(
+    approved_gst_path = ROOT / "assets/data/fleetguard-accountant-approved-gst-2026-12-21.json"
+    approved_gst_path.write_text(
         json.dumps({
             "schema_version": 1,
-            "generated_on": "2026-12-20",
-            "source_manifest": ".github/fleetguard-payload-2026-12-20/",
-            "record_count": len(pending_records),
-            "note": "All Fleetguard additions remain pending accountant GST approval. Listing rate is 18%; do not mark invoice-ready.",
-            "records": pending_records,
+            "approved_on": "2026-12-21",
+            "approval_source": "Souviks confirmed on 2026-12-21 that all in-scope Fleetguard GST rates were validated by the accountant.",
+            "scope": "All 212 in-scope existing and newly added Fleetguard catalogue SKUs in PR #285; 18% GST (9% CGST + 9% SGST / 18% IGST).",
+            "limitation": "This approval covers GST rates only. HSN classification remains separately controlled; the four 84213920 drain-valve mappings remain review_required.",
+            "record_count": len(approved_records),
+            "records": approved_records,
         }, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(
         f"Fleetguard import applied: {inserted} inserted, {updated} already present/updated, "
         f"{len(records)} source records, {len(seen_ids)} unique SKUs; "
-        f"{len(pending_records)} pending GST candidates written."
+        f"{len(approved_records)} accountant-approved GST candidates written; "
+        f"{len(applied_hsn_override_ids)} accountant HSN mappings applied."
     )
 
 
