@@ -74,7 +74,7 @@ The current generated meta description remains generic: `Tata Genuine Parts Tata
 
 ### SVKS000484 — TVS Girling 29068161 clutch master cylinder
 
-**Priority: maintain factual fitment correction; snippet is secondary.**
+**Priority: keep the source-backed fitment correction and remove the misleading application label from the snippet.**
 
 Visible query evidence:
 
@@ -82,9 +82,9 @@ Visible query evidence:
 - `tvs girling master cylinder price`: 0 / 18; average position 25.67.
 - The largest query row is anonymised `(unknown)`; it cannot support a specific keyword rewrite.
 
-The branch already removes the broad Tata LPT vehicle mapping and describes the item as a Tata TML LPO-series assembly without asserting a specific chassis/model or clutch actuation configuration. The generated title retains brand, part number and component identity. The generated meta description currently names only “Brake Hydraulic System”, although the canonical source also records “Clutch Hydraulic System”.
+The branch removes the broad Tata LPT vehicle mapping and describes the item as a Tata TML LPO-series assembly without asserting a specific chassis/model or clutch actuation configuration. The prior generated meta description named only “Brake Hydraulic System”, despite the source-backed clutch-hydraulic purpose.
 
-**Recommended next edit:** consider exposing both recorded hydraulic-system applications in the snippet, while preserving the explicit LPO variant verification note in visible product copy. Do not re-add Tata LPT as a confirmed vehicle fitment.
+**Applied snippet correction:** `TVS Girling 29068161 clutch master cylinder for the clutch hydraulic system. Confirm Tata TML LPO-series vehicle and clutch actuation variant before ordering.` The exact reference is retained; the note does not restore Tata LPT fitment or imply a chassis-specific application.
 
 ## Implementation decisions
 
@@ -145,13 +145,14 @@ Page-level metrics are source-reported GSC results; CTR and position are not rec
 
 ### Additional implementation
 
-Three new guarded English snippets were added to the same per-SKU override manifest, alongside the earlier water pump, Fenner belt and DEF changes:
+Four additional guarded English snippets were added to the per-SKU override manifest, alongside the earlier water pump, Fenner belt and DEF changes:
 
 | SKU | Part number | Change |
 |---|---|---|
 | SVKS000181 | 885425102829 | Explicitly names the 170 mm clutch cover/disc, release bearing and bush; Tata Ace/Magic only. |
 | SVKS000184 | 886335000005 | Names the 39x8 crown wheel/pinion set; Tata Ace and Ace Gold only; includes axle-ratio/variant confirmation. |
 | SVKS000458 | 278609990141 | Names the BS4 diesel fuel filter spin-on; Tata Ace/Magic only. |
+| SVKS000484 | 29068161 | Identifies the clutch hydraulic system and retains the TML/LPO variant confirmation; no Tata LPT fitment claim. |
 
 The generator verifies each override against SKU, brand and exact public part number, retains the 70–158 character range, and uses the standard generator for unprovided locales. Product-specific regression assertions now require the part-specific description terms in the generated PDP metadata. No part number, MPN, catalogue description, vehicle mapping, product title, product price or URL was rewritten by these snippet overrides.
 
