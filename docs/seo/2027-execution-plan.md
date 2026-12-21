@@ -797,7 +797,7 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 - [x] Found and corrected the Clutch Parts meta-description truncation defect: the generic generator fell back to only its top subcategory when three/two subcategory phrases exceeded the character limit, despite the canonical category containing 83 items across multiple groups.
 - [x] Added localized Clutch Parts category descriptions in English, Hindi and Bengali, covering assemblies, boosters, covers, discs and kits; added unit and generated-HTML regression assertions.
 - [ ] Verify generated EN/HI/BN category metadata, Open Graph/Twitter description and rendered output on the scheduled candidate validation.
-- [ ] Continue internal-link mapping for Filters, Clutch Parts and Suspension & Steering. Their low CTR is not automatically a title defect; rankings and query intent need to be addressed separately.
+- [x] Added query-supported category quick-navigation priorities: Clutch Assembly and Clutch Kit for Clutch Parts; Slip Yoke, Cross Joint and Drag Link for Suspension & Steering. The code links only to groups already present in the catalogue galleries, with regression tests checking order and target existence. Generated EN/HI/BN output and automated validation remain pending.
 - [ ] Strengthen Tata Genuine Parts and Tata Ace internal discovery without suggesting manufacturer authorisation or publishing blanket price lists.
 - [ ] Publish the Tata Signa identification checklist only after a qualified reviewer, enquiry-data privacy check and owner approval.
 
@@ -810,7 +810,13 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 - [x] Updated SEO Draft Category Preview to capture the generated candidate SHA and run the reusable draft validations in the same parent workflow run; it does not require a personal access token.
 - [x] Opened separate infrastructure PR #297 from branch `ops/seo-pr291-validation-poller-2026-12-21`. It polls PR #291 every 15 minutes, runs the reusable validations against the newest commit, and posts one aggregate check on the exact PR head.
 - [x] Added a guard so a completed candidate is not repeatedly re-run; a new commit is picked up automatically. A manual `workflow_dispatch` with `force_run=true` is available for a same-SHA retry.
-- [ ] Review and merge infrastructure PR #297 into `main` once. This is the only owner action required to activate unattended polling.
-- [ ] Verify the first scheduled run after merge. Until then, the scheduler is committed but not active, and no current-head GitHub Actions pass is claimed.
+- [x] Reviewed and squash-merged infrastructure PR #297 into `main` on 21 December 2026 (merge commit `618a6174f3f30a62271cdab827314f5d2ab7536f`).
+- [x] Verified GitHub lists the scheduled workflow as active (`.github/workflows/seo-pr291-auto-validation.yml`, workflow ID `462495541`, cron `*/15 * * * *`).
+- [ ] Verify the first scheduled execution and the aggregate `SEO PR 291 Automated Validation` check on the exact current PR head. No first scheduled run had appeared at the latest check; end-to-end operation is not yet claimed.
 
 **Release control:** PR #291 remains Draft. The Catalogue PR Release Gate stays separate and does not run while this SEO PR is Draft. The scheduled validator does not push to the PR branch, change product data, merge the PR, or deploy to production.
+
+
+## PR #291 branch reconciliation — 21 December 2026
+
+The SEO branch currently compares as 311 commits ahead and 41 commits behind `main`, with the common ancestor at `0023d9ebb036f2652659d1aa63128e1baa691056`. This is a material divergence across generated catalogue, product and entity-page files. Keep PR #291 Draft. Do not merge `main` into it by a broad automatic merge or deploy the branch until the candidate diff is reviewed and branch-specific changes are reconciled without overwriting newer catalogue data. The scheduled poller validates the exact current head; it does not resolve branch divergence.
