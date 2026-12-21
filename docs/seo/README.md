@@ -27,6 +27,7 @@
 - [Merchant Center readiness](merchant-center-readiness.md) — product rich-result and free-listing conditions; live account/feed checks remain open.
 - [Competitor response register](competitor-response-register.md) — PartsDeal, Trendy Automobile Components and CV Spares feature comparison and response actions.
 - [Competitor backlink benchmark — 20 December 2026](competitor-backlink-benchmark-2026-12-20.md) — same-provider backlink snapshot for Souviks and named competitors, link-quality limitations and the provider's summary/list count mismatch.
+- [Texspin grease identity audit — 21 December 2026](texspin-grease-identity-audit-2026-12-21.md) — reconciles TXL1/TXL3 product nomenclature, duplicate 5 kg stock identifiers, current live PDPs and required supplier proof before consolidation.
 
 ## Product discovery and fitment
 
