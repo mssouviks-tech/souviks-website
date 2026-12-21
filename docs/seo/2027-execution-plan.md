@@ -829,3 +829,11 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 ## PR #291 branch reconciliation — 21 December 2026
 
 The SEO branch remains materially divergent from `main` (latest comparison before the WABCO documentation/code additions: 338 commits ahead and 42 behind), with the common ancestor at `0023d9ebb036f2652659d1aa63128e1baa691056`. This is a material divergence across generated catalogue, product and entity-page files. Keep PR #291 Draft. Do not merge `main` into it by a broad automatic merge or deploy the branch until the candidate diff is reviewed and branch-specific changes are reconciled without overwriting newer catalogue data. The scheduled poller validates the exact current head; it does not resolve branch divergence.
+
+
+## Brakes and Bearings category review — 21 December 2026
+
+- [x] Refreshed page-only and page/query GSC results for Brakes (484 impressions; 1.03% CTR; average position 12.90) and Bearings (196 impressions; 1.02% CTR; average position 20.01). Visible query samples are partial because GSC anonymises some rows.
+- [x] Matched the category descriptions to the live catalogue: Brakes has 412 active items across Brake Lining, Brake Valve, Brake Chamber and other groups; Bearings has 161 across Kingpin, Taper Roller, Center and Clutch Release Bearing groups.
+- [x] Added bounded EN/HI/BN meta descriptions for both categories and exact unit/rendered-output assertions for standard, Open Graph and Twitter metadata. No title or gallery order change was justified by the current query sample.
+- [ ] Verify regenerated EN/HI/BN category HTML and the new unit/rendered-output tests on the current PR #291 head. The descriptions are staged in source; no generated pass is claimed.
