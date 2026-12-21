@@ -278,3 +278,19 @@ The CSV does not contain a destination URL, anchor text, link attribute, link co
 ### Next step
 
 Continue to require the authenticated GSC Links report exports for Top linking sites, Top linked pages and Top linking text, plus direct source/target checks. The More sample links CSV alone does not close BL-01.
+
+## 3.4 Fresh free Ahrefs Domain Rating lookup — 21 December 2026
+
+A fresh Domain Rating v4 lookup was run for the same four competitors plus Souviks. The free endpoint returned:
+
+| Domain | Ahrefs DR4 |
+|---|---:|
+| souviks.co.in | 0.0 |
+| www.souviks.co.in | 0.0 |
+| partsdeal.com | 0.0 |
+| trucksparepart.in | 3.7 |
+| cvspares.in | 0.0 |
+
+This is a current free Ahrefs Domain Rating snapshot only. It is not a Google metric, not a referring-domain or backlink count, and a DR of 0.0 does not prove that a site has no backlinks. The two connected Ahrefs account links are both on the Free monthly plan with zero workspace API units; the paid Site Explorer referring-domain/backlink endpoints remain plan-restricted. No new/lost-link history, anchors, followed/nofollow inventory or competitor backlink comparison is claimed from this DR-only lookup.
+
+Retain the 20 December snapshot and its original DR values as a dated historical entry; use this 21 December DR4 lookup as the latest free metric. The first-party GSC link exports and a usable full referring-domain provider snapshot remain outstanding.
