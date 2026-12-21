@@ -11,6 +11,12 @@ on:
       - 'hi/*.html'
       - '.github/workflows/refactor-static-javascript.yml'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      candidate_ref:
+        description: "Exact generated candidate commit to validate."
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -28,6 +34,7 @@ jobs:
       - name: Checkout candidate
         uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.candidate_ref || github.sha }}
           fetch-depth: 1
 
       - name: Set up Node
