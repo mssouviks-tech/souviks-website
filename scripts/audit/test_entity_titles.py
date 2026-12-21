@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 from enrich_entities import (  # noqa: E402
     brand_page_title,
     category_hero_description,
+    category_short_description,
     category_page_title,
     category_page_h1,
     update_category_h1,
@@ -280,7 +281,12 @@ class CategoryPageTitleTests(unittest.TestCase):
         self.assertIn("tie-rod ends, drag links", suspension)
         self.assertIn("cross holders and half-yokes", suspension)
         self.assertNotIn("steering yokes", suspension)
+        brakes = category_hero_description("brakes", 412, "Existing copy")
+        bearings = category_hero_description("bearings", 161, "Existing copy")
+        self.assertIn("412 active commercial-vehicle brake parts", brakes)
+        self.assertIn("161 active commercial-vehicle bearing parts", bearings)
         self.assertEqual(category_hero_description("brakes", 42, "Existing copy"), "Existing copy")
+        self.assertEqual(category_short_description("brakes", 42, "Existing copy"), "Existing copy")
 
         filters_meta = entity_meta_description(
             "category", {"id": "filters", "name": "Filters"}, [{}] * 113, "en"
