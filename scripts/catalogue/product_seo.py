@@ -6,7 +6,10 @@ status, ratings, reviews, compatibility, or manufacturer claims.
 from __future__ import annotations
 
 import html
+import json
 import re
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from product_title import shorten_product_name_for_title
@@ -262,6 +265,72 @@ def _shorten_identity_for_meta(identity: str, limit: int) -> str:
     return shorten_product_name_for_title(value, limit)
 
 
+@lru_cache(maxsize=1)
+def _load_product_meta_description_overrides() -> dict[str, dict[str, Any]]:
+    """Load the reviewed per-SKU metadata override manifest, if present."""
+    path = (
+        Path(__file__).resolve().parents[2]
+        / "assets"
+        / "data"
+        / "product-meta-description-overrides-2026-12-21.json"
+    )
+    if not path.is_file():
+        return {}
+
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if (
+        not isinstance(payload, dict)
+        or payload.get("schema_version") != 1
+        or not isinstance(payload.get("overrides"), dict)
+    ):
+        raise ValueError("Product meta-description override manifest has an unsupported schema.")
+
+    overrides = payload["overrides"]
+    for product_id, record in overrides.items():
+        if not isinstance(product_id, str) or not isinstance(record, dict):
+            raise ValueError("Product meta-description overrides must be keyed by SKU.")
+        if not isinstance(record.get("brand"), str) or not isinstance(record.get("part_number"), str):
+            raise ValueError(f"{product_id}: override must declare its expected brand and part number.")
+        if not any(isinstance(record.get(language), str) for language in ("en", "hi", "bn")):
+            raise ValueError(f"{product_id}: override has no supported localized description.")
+    return overrides
+
+
+def _approved_product_meta_description_override(
+    product: dict[str, Any],
+    language: str,
+    limit: int,
+) -> str | None:
+    """Return a bounded override only when its SKU, brand and part identity still match."""
+    product_id = clean_text(product.get("id"))
+    record = _load_product_meta_description_overrides().get(product_id)
+    if not record:
+        return None
+
+    brand = clean_text(product.get("brand_name") or product.get("brand"))
+    expected_brand = clean_text(record.get("brand"))
+    if brand.casefold() != expected_brand.casefold():
+        raise ValueError(f"{product_id}: meta-description override brand does not match the catalogue.")
+
+    part_number = product_part_number(product)
+    expected_part_number = clean_text(record.get("part_number"))
+    if product.get("suppress_public_part_number") is True or part_number != expected_part_number:
+        raise ValueError(f"{product_id}: meta-description override part identity does not match the catalogue.")
+
+    candidate = record.get(str(language or "en").lower())
+    if candidate is None:
+        return None
+    if not isinstance(candidate, str):
+        raise ValueError(f"{product_id}: localized meta-description override must be text.")
+
+    candidate = SPACE_RE.sub(" ", candidate).strip()
+    if not MIN_META_DESCRIPTION <= len(candidate) <= limit:
+        raise ValueError(f"{product_id}: meta-description override must be between 70 and {limit} characters.")
+    if part_number and part_number.casefold() not in candidate.casefold():
+        raise ValueError(f"{product_id}: meta-description override must retain the complete public part number.")
+    return candidate
+
+
 def build_product_meta_description(
     product: dict[str, Any],
     language: str = "en",
@@ -269,6 +338,14 @@ def build_product_meta_description(
 ) -> str:
     """Build a factual, useful page-specific search snippet from 70 to 158 chars."""
     limit = max(MIN_META_DESCRIPTION, min(int(max_length), MAX_META_DESCRIPTION))
+    override = _approved_product_meta_description_override(
+        product,
+        str(language or "en").lower(),
+        limit,
+    )
+    if override:
+        return override
+
     suffix = META_SUFFIXES.get(str(language or "en").lower(), META_SUFFIXES["en"])
     detail = build_product_schema_description(product)
     identity = product_identity(product)
