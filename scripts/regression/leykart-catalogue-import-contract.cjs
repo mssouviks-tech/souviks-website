@@ -13,7 +13,7 @@ const products = read("assets/data/products.json");
 const brands = read("assets/data/brands.json");
 const categories = read("assets/data/categories.json");
 const gstManifest = read("assets/data/gst-rate-candidate-overrides-2026-11-08.json");
-const fleetguardPending = read("assets/data/fleetguard-pending-gst-2026-12-20.json");
+const fleetguardApproval = read("assets/data/fleetguard-accountant-approved-gst-2026-12-21.json");
 const askApproval = read("assets/data/ask-product-verification-approval-2026-12-04.json");
 const gstPolicy = read("assets/data/gst-rate-final-policy-2026-11-08.json");
 const byId = new Map(catalogue.map(product => [String(product.id), product]));
@@ -62,20 +62,21 @@ if (imageBackedIds.length !== EXPECTED_IMAGE_BACKED_COUNT || noImageIds.length !
   throw new Error("Repository image coverage changed: expected 818 image-backed Leykart SKUs and 674 unreassigned image-less source IDs");
 }
 const pendingGstRecords = gstManifest.pending_records || [];
-const fleetguardPendingRecords = fleetguardPending.records || [];
-if (catalogue.length !== 2230 || byId.size !== catalogue.length) {
-  throw new Error("Expected 2,230 unique canonical catalogue records including 90 ASK and 147 Fleetguard additions");
+const fleetguardApprovedRecords = fleetguardApproval.records || [];
+if (catalogue.length !== 2295 || byId.size !== catalogue.length) {
+  throw new Error("Expected 2,295 unique canonical catalogue records including 90 ASK and 212 Fleetguard SKUs");
 }
-if (products.length !== 2215 || projected.size !== products.length) {
-  throw new Error("Expected 2,215 unique active product projections after adding Fleetguard");
+if (products.length !== 2280 || projected.size !== products.length) {
+  throw new Error("Expected 2,280 unique active product projections after including 212 Fleetguard SKUs");
 }
 if (gstManifest.record_count !== 1993 || gstManifest.records.length !== 1993 ||
-    pendingGstRecords.length !== 90 || fleetguardPending.schema_version !== 1 ||
-    fleetguardPending.record_count !== 147 || fleetguardPendingRecords.length !== 147 ||
-    gstManifest.records.length + pendingGstRecords.length + fleetguardPendingRecords.length !== catalogue.length ||
+    pendingGstRecords.length !== 90 || fleetguardApproval.schema_version !== 1 ||
+    fleetguardApproval.approved_on !== "2026-12-21" || fleetguardApproval.record_count !== 212 ||
+    fleetguardApprovedRecords.length !== 212 ||
+    gstManifest.records.length + pendingGstRecords.length + fleetguardApprovedRecords.length !== catalogue.length ||
     askApproval.schema_version !== 1 || askApproval.approval_status !== "approved" ||
     askApproval.approved_on !== "2026-12-04" || askApproval.product_ids.length !== 90) {
-  throw new Error("GST manifest must preserve 1,993 approved records and track ASK and Fleetguard additions separately as pending");
+  throw new Error("GST manifest must preserve the 1,993-product approval snapshot and separately account for 90 ASK and 212 accountant-approved Fleetguard SKUs");
 }
 for (const approval of [gstManifest.accountant_approval, gstPolicy.accountant_approval]) {
   if (approval?.status !== "approved" || approval?.approved_on !== "2026-11-27" ||
