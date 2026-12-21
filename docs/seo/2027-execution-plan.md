@@ -249,7 +249,7 @@ A dated reconciliation worklist is staged in `docs/seo/product-snippet-reference
 - LF9028 is a direct Fleetguard `part_number` match, while the current `manufacturer_part_number` field contains a Tata Genuine Parts reference; field semantics require source confirmation.
 - WABCO DDU kit carries part number 300003086 and manufacturer reference 885444202516.
 - Tata Genuine Parts clutch references 885425092829 and 885425102829 have verified, distinct catalogue product IDs.
-- Texspin TXL 3 grease has multiple pack-size records and two active 5 kg records sharing the same reference but carrying different names/fitment labels. Supplier/manufacturer reconciliation is required before snippet or cross-reference changes.
+- Texspin has separate 5 kg Premium and Superior Grease products (SVKS000770 and SVKS000556). Both currently share the same catalogue reference, but are not duplicates and must not be merged or redirected. Current pack-label/invoice evidence is required to correct the Premium reference; the 10 kg Premium record also needs independent code reconciliation.
 
 These are catalogue-data reconciliation items; do not silently rewrite manufacturer references, application or pack-size details to improve search snippets.
 
@@ -792,7 +792,7 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 - [x] Added Fleetguard LF19662 meta-description and rendered-output assertions; the 158-character snippet preserves the branded part number and matching-housing requirement without inferring fuel/oil circuit or interchangeability.
 - [x] Added Tata Genuine Parts 278803990113 search-snippet and generated-output assertions for the exact Tata Ace piston-ring query intent and BS3/BS4 scope. No vehicle, HSN or price data changed.
 - [x] Added the twelfth guarded snippet for Tata Genuine Parts 885418032516, identifying the exact set references 9902/9904/9916 and requiring engine/housing checks. Long PDP copy is source-bounded to Tata e-Dukaan and Bosch data; it deliberately does not guess individual filter media. Documented the separate Fleetguard 826107400 record that carries 885418032516 only as an MPN/OE reference; no merge or redirect was made.
-- [x] Added an initial guarded snippet and product description for Texspin TXL 3 - 5SG + 5KG, then corrected both to remain neutral after the TXL1/TXL3 identity audit found that the generic TEXLUBE page does not map these stock codes. Current snippet asks buyers to confirm grease family and grade against the physical pack label; current generated output and CI remain pending.
+- [x] Added a guarded Premium Grease 5 kg snippet and long description for SVKS000770 after the user confirmed that this product is distinct from SVKS000556 Superior Grease. Copy states only the confirmed Premium family and 5 kg pack size; it asks buyers to verify code and grade on the current pack label and does not assert chemistry, NLGI grade or performance claims. The catalogue reference collision remains open for supplier evidence; generated output and CI remain pending.
 - [ ] Verify current-head generated EN/HI/BN output, Product JSON-LD, Open Graph/Twitter metadata, visible vehicle rows and regression after the automatic validation chain runs. This includes the new 885418032516 Tata filter-set long description and snippet; its separate Fleetguard product identity must remain intact. No PR #291 product title, catalogue part number, MPN, price, HSN or vehicle mapping has been changed by these SEO snippet updates; public PDPs and production remain unchanged.
 
 
@@ -857,12 +857,10 @@ The SEO branch remains materially divergent from `main` (latest comparison befor
 
 ## Texspin grease identity and duplicate-PDP audit — 21 December 2026
 
-- [x] Compared the Souviks 11 November product import and 5 November Ashok Leyland list against two dated Narayan Motors price dockets carrying Texspin branding (December 2024 and August 2025) and Texspin's current Texlube page.
-- [x] Confirmed the dated dockets consistently distinguish `TXL1-…IP+` Premium Grease from `TXL3-…SG+` Superior Grease. The current Texspin page describes general TEXLUBE Premium Gel Grease but does not map those part-code families, so current pack identity is not yet manufacturer-confirmed.
-- [x] Confirmed that `SVKS000556` and `SVKS000770` share the same 5 kg `TXL3-5SG+` reference while remaining separate Odoo/catalogue identities with different selling prices; the Odoo reconciliation flags the duplicate default code.
-- [x] Verified the live site exposes both 5 kg PDPs, each with the same part reference but different product title and price; the 10 kg PDP also pairs a TXL3 reference with a TXL1-style Premium name.
-- [ ] Obtain current pack-label photos and supplier invoice confirmation for the exact 5 kg and 10 kg stock. Reconcile on-hand quantity, cost and price for SVKS000556/SVKS000770 before any merge, title correction, canonical or redirect.
-- [ ] Confirm SKU 769 independently with supplier/Texspin; do not infer a 10 kg product-name correction solely from the dated distributor docket.
-- [ ] After physical identity is resolved, implement one coordinated SEO/product-data correction across title, metadata, Product JSON-LD, offers, canonical/redirect and Merchant Center data. No production product data or URL was changed by this audit.
+- [x] Compared the Souviks product import and price list against dated Narayan Motors/Texspin dockets. Historical nomenclature distinguishes TXL1-…IP+ Premium Grease from TXL3-…SG+ Superior Grease.
+- [x] User confirmed that `SVKS000556` is 5 kg Superior Grease and `SVKS000770` is 5 kg Premium Grease. They are distinct products and must not be merged or redirected.
+- [x] Identified the repeated TXL3 5 kg catalogue reference as a reference collision, not a duplicate-product signal. SKU `SVKS000769` has a separate TXL3 10 kg reference paired with a TXL1-style Premium name.
+- [ ] Obtain current pack-label photos and supplier invoice confirmation to correct the Premium 5 kg and 10 kg catalogue references. Preserve both product records, current URLs, prices and stock.
+- [ ] After reference confirmation, coordinate title, metadata, Product JSON-LD and Merchant Center/feed identifiers while keeping the Premium and Superior 5 kg pages separately indexable with self-canonicals.
 
 **Decision:** source review completed; physical-stock and supplier confirmation remain a release gate. Keep the two 5 kg records separate until that evidence is available.
