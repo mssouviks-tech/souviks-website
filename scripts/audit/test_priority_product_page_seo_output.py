@@ -220,6 +220,26 @@ TARGETS = {
             "does not specify an exact truck model",
         ),
     },
+    "sias7705-air-spring-for-tata-16wheels": {
+        "part": "SIAS7705",
+        "brand": "TVS Girling",
+        "required_title_terms": ("Air Spring", "TATA HDT 16 Wheel"),
+        "required_description_terms": (
+            "RLM48-30",
+            "main air spring",
+            "Tata Motors HDT 16-wheel",
+            "Verify mounting",
+        ),
+        "required_visible_terms": (
+            "RLM48-30 main air spring",
+            "Tata Motors HDT (16 Wheel)",
+            "air-suspension system",
+            "mounting plate",
+            "bellows dimensions",
+            "exact model and variant",
+        ),
+        "forbidden_visible_terms": ("braking system",),
+    },
 }
 
 
@@ -385,6 +405,8 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 visible_text = " ".join(parser.visible_text_parts)
                 for required_term in expected.get("required_visible_terms", ()):
                     self.assertIn(required_term.casefold(), visible_text.casefold())
+                for forbidden_term in expected.get("forbidden_visible_terms", ()):
+                    self.assertNotIn(forbidden_term.casefold(), visible_text.casefold())
                 if expected.get("oem_reference"):
                     self.assertIn(
                         expected["oem_reference"],
