@@ -259,8 +259,8 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         meta = entity_meta_description("vehicle", item, products, "en")
         self.assertEqual(
             meta,
-            "Tata Ace spare parts at Souviks: 74 active listings; prices shown on 74. "
-            "Check exact variant, year, engine and each product's recorded application.",
+            "Tata Ace spare parts catalogue at Souviks: 74 active listings; prices shown on 74. "
+            "Check part numbers, exact variant, year and engine before ordering.",
         )
         self.assertLessEqual(len(meta), 158)
 
