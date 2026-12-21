@@ -494,13 +494,25 @@ ENTITY_GROUP_NAV_LABELS = {
 }
 ENTITY_GROUP_NAV_LIMIT = 8
 
-# Search Console query evidence justifies surfacing these TVS Girling product
-# systems first; other entities retain their catalogue-count ordering.
+# Search Console query evidence is used only to order real catalogue groups
+# that are already rendered on each page. It never creates a product mapping,
+# vehicle application or manufacturer claim.
+#
+# Fresh, uncached GSC page-filtered queries (21 December 2026):
+# - Clutch Parts: "clutch assembly kit" (16 impressions) and
+#   "clutch kit assembly" (13 impressions).
+# - Suspension & Steering: "steering yoke & teeth manufacturer/supplier"
+#   (48 combined impressions) and "drag link manufacturer in india" (12).
+# Catalogue records place Yoke & Teeth in Slip Yoke and half-yokes in Cross
+# Joint; drag-link parts are in Drag Link. Only these existing group IDs are
+# promoted. Unspecified groups retain catalogue-count ordering.
 ENTITY_GROUP_NAV_PRIORITIES = {
     ("brand", "tvs-girling"): ("brakes", "air-system", "clutch-parts"),
     # Page-filtered queries 885425092829 and 554629100109 resolve to Tata
     # Genuine Parts clutch products; 571005116302 resolves to an engine component.
     ("brand", "tata-genuine-parts"): ("clutch-parts", "engine-components", "filters", "brakes"),
+    ("category", "clutch-parts"): ("clutch-assembly", "clutch-kit"),
+    ("category", "suspension-steering"): ("slip-yoke", "cross-joint", "drag-link"),
 }
 
 
