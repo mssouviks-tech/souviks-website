@@ -8,7 +8,7 @@ The connected GitHub integration does not expose the repository Actions approval
 
 ## Permanent automation
 
-A separate infrastructure change is being prepared in branch `ops/seo-pr291-validation-poller-2026-12-21`.
+A separate infrastructure pull request has been opened: [PR #297](https://github.com/mssouviks-tech/souviks-website/pull/297), from branch `ops/seo-pr291-validation-poller-2026-12-21`.
 
 It adds a scheduled workflow to the repository's default branch. Once that small infrastructure PR is merged:
 
