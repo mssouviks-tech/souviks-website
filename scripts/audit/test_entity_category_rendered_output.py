@@ -153,7 +153,7 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                 if slug == "filters":
                     self.assertEqual(
                         description,
-                        "Browse 113 truck filter parts at Souviks, including Fleetguard, Leyparts, Tata Genuine Parts, Bosch and Mahle. Check the part reference and engine fitment.",
+                        "Browse 113 truck filter parts in India at Souviks, including Fleetguard, Leyparts, Tata Genuine Parts, Bosch and Mahle. Confirm part and engine fitment.",
                     )
                 elif slug == "suspension-steering":
                     self.assertEqual(
