@@ -21,6 +21,14 @@ TARGETS = {
         "part": "885425102829",
         "brand": "Tata Genuine Parts",
         "required_title_terms": ("170 mm Clutch Cover & Disc",),
+        "required_description_terms": (
+            "170 mm clutch cover",
+            "disc set",
+            "release bearing",
+            "bush",
+            "Tata Ace/Magic",
+            "885425102829",
+        ),
         "forbid_description": ("bearing and (part no.",),
     },
     "554629100109-concentric-slave-cylinder-assy-bs6": {
@@ -86,6 +94,25 @@ TARGETS = {
         "part": "886335000005",
         "brand": "Tata Genuine Parts",
         "required_title_terms": ("Crown Wheel & Pinion",),
+        "required_description_terms": (
+            "39x8 crown wheel and pinion set",
+            "Tata Ace",
+            "Tata Ace Gold",
+            "axle ratio",
+            "886335000005",
+        ),
+    },
+    "278609990141-fuel-filter-spinon-bs4": {
+        "part": "278609990141",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Fuel Filter Spinon BS4",),
+        "required_description_terms": (
+            "BS4 diesel fuel filter spin-on",
+            "Tata Ace",
+            "Tata Magic",
+            "current price",
+            "278609990141",
+        ),
     },
     "886720000003-assy-water-pump-tata-acemagic": {
         "part": "886720000003",
