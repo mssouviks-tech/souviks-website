@@ -221,3 +221,19 @@ The canonical record identifies **Fleetguard LF19662 — Filter Assy. Kit** and 
 **Staged English meta description (158 characters):** `Fleetguard LF19662 filter assembly kit is a replacement for the matching filter housing. Confirm fluid circuit, element and housing reference before ordering.`
 
 The snippet includes the exact brand part number and the matching-housing context, without calling it a fuel or oil filter, adding a vehicle application, publishing the manufacturer part numbers as the primary part number, or asserting interchangeability. Unit tests enforce the exact text and character bound; generated-output tests enforce the title, meta and social metadata identity and reject the supplier/Mfr part reference from the search snippet. No source product description, HSN, price, GST, vehicle mapping or product title was changed.
+
+
+## Tata Genuine Parts 278803990113 — Piston Ring ACE BS3/4 — 21 December 2026
+
+The page-only last-90-day GSC result for `/en/products/278803990113-piston-ring-ace-bs34` is 3 clicks, 448 impressions, 0.67% CTR and average position 7.19. The visible query sample includes:
+- `tata ace piston ring price`: 25 impressions, average position 9.28.
+- `tata ace rings price`: 13 impressions, average position 11.08.
+- `tata ace ring price`: 17 impressions, average position 8.59.
+- `tata ace piston rings price list`: 8 impressions, average position 9.00.
+- `tata ace piston price`: 4 impressions, average position 11.00; `tata ace piston`: 3, position 10.67.
+
+The current catalogue record is SKU `SVKS000461`, Tata Genuine Parts, branded part number `278803990113`, product name `Piston Ring ACE BS3/4`, category Engine Components / Piston Ring. Its vehicle field currently lists **Tata Ace**. A separate application note cites a piston-ring application table that names ACE/MAGIC BS II/III/IV, but the product's current vehicle field is narrower. This SEO update does not expand that mapping or assert Ace Gold/CNG/other engine families. Buyers are asked to confirm engine code and ring grade.
+
+**Staged English meta description (144 characters):** `Tata Ace piston ring 278803990113, Tata Genuine Parts, BS3/BS4 listing. Confirm engine code and ring grade; check current price before ordering.`
+
+The copy moves the highest-volume visible phrase next to the exact public part number while preserving the recorded model/emission scope and price-verification cue. Unit tests validate the exact SKU, brand and part number plus the 70–158 character range; generated-output assertions require the exact snippet to reach standard, Open Graph and Twitter metadata. No product title, part number, MPN, price, HSN, GST, stock or vehicle mapping is changed by this snippet update.
