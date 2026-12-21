@@ -163,3 +163,20 @@ The generator verifies each override against SKU, brand and exact public part nu
 3. Reconcile the 554629100109/554629100110 GSC association only if a manufacturer or supplier document establishes a direct relationship; the current source records treat them as different components.
 4. Keep the two 29068117 URLs separate until the inventory/price discrepancy is resolved.
 5. Do not use anonymised `(unknown)` query rows as search terms or treat query/page association as fitment or cross-reference evidence.
+
+
+## WABCO 300003079 — Relay Valve Kit PDP reconciliation — 21 December 2026
+
+The English PDP `/en/products/wabco-300003079-relay-valve-kit` has 11 clicks, 181 impressions, 6.08% CTR and average position 11.37 in the last-90-day page-only GSC result (uncached at the 21 December 2026 refresh). Visible query rows include `relay valve` (17 impressions, average position 31.82), `relay valve kit` (12, 11.67), `wabco relay valve` (4, 24.50) and `wabco relay valve repair kit` (7, 19.71). The anonymous query bucket is excluded from phrase-specific conclusions.
+
+The supplier invoice workbook `hsn.xlsx` matches the exact material reference and calls it `WABCO - 300003079 - Relay Valve Kit` (supplier HSN 87083000). WABCO Customer Centre identifies material 300003079 as **“Kit: Valve”**, categorises it as a **repair kit**, and lists its India application as Ashok Leyland for a **twin-cylinder 704 cc flange-mounted compressor**. It does not identify a specific truck model or describe the kit contents. Manufacturer listing: https://www.wabco-customercentre.com/catalog/en/300003079.
+
+**Decision and staged correction:**
+- Keep the existing supplier-backed product name, slug and part number: **WABCO — 300003079 — Relay Valve Kit**.
+- Replace the generic PDP description with source-bounded wording that explains the supplier invoice name and the manufacturer’s “Kit: Valve” description, states the documented Ashok Leyland compressor family and tells buyers to confirm kit contents and compressor configuration. It explicitly notes that the manufacturer does not list an exact truck model.
+- Add the English meta description: `WABCO 300003079 Relay Valve Kit: WABCO lists a valve repair kit for the Ashok Leyland twin-cylinder 704 cc flange-mounted compressor. Verify fitment.` (149 characters).
+- Add regression assertions for the exact SKU/brand/part-number snippet, generated standard/Open Graph/Twitter metadata, and the full visible PDP description.
+
+**Not changed:** HSN values, GST, price, availability, part identity, title, vehicle mapping or category. The supplier invoice HSN and provisional catalogue HSN differ; this snippet/content task does not resolve tariff classification. No additional truck model is inferred from the compressor-family listing.
+
+The changes are staged in PR #291. They have not yet been verified by a successful current-head scheduled run, merged, or deployed.
