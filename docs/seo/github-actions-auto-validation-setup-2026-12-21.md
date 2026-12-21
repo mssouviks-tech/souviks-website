@@ -20,12 +20,21 @@ It adds a scheduled workflow to the repository's default branch. Once that small
 
 GitHub's scheduled jobs can start later than their nominal cron time under load; the 15-minute schedule is a polling interval, not a hard execution-time guarantee.
 
-## One-time owner action
+## Activation — completed 21 December 2026
 
-Review and merge the separate scheduled-validator infrastructure PR once. After that, no recurring approval, token paste, or workflow button press is required for each PR #291 code update. PR #291 itself remains Draft and SEO-only.
+The separate infrastructure PR #297 was reviewed, all 12 reported checks completed (the six SEO-only checks were correctly skipped for that infrastructure change), and it was squash-merged into `main`.
+
+- Merge commit: `618a6174f3f30a62271cdab827314f5d2ab7536f`.
+- Scheduled workflow: `.github/workflows/seo-pr291-auto-validation.yml`.
+- GitHub workflow ID: `462495541`; GitHub reports the workflow as active.
+- Schedule: every 15 minutes (`*/15 * * * *`).
+
+No recurring owner action is required for ordinary PR #291 commits. The current PR #291 remains Draft and SEO-only.
 
 The poller is a small, separate operational PR so these automation changes do not get mixed into the SEO deliverables or cause a merge of the 6,700-file SEO branch.
 
 ## Validation caveat
 
-The poller code is committed to its infrastructure branch but cannot run on a schedule until the infrastructure PR is merged into `main`. The Cloudflare Pages preview is not evidence that GitHub Actions regression jobs passed. The first scheduled run after merge must complete successfully before this automation is considered verified.
+Activation is confirmed, but end-to-end scheduling is not yet verified: at the last check, no scheduled run had appeared for the merge commit. The first scheduled run must complete and create the aggregate **SEO PR 291 Automated Validation** check on the exact PR head SHA. Cloudflare Pages preview status alone is not evidence that GitHub Actions regression jobs passed.
+
+The poller does not push to or rebase the SEO branch. PR #291 is currently 311 commits ahead of and 41 commits behind `main`; do not use this automated validator as a substitute for reconciling that branch divergence before any merge or release.
