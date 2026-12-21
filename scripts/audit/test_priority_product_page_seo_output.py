@@ -114,6 +114,19 @@ TARGETS = {
             "278609990141",
         ),
     },
+    "29068161-clutch-master-cylinder": {
+        "part": "29068161",
+        "brand": "TVS Girling",
+        "required_title_terms": ("Clutch Master Cylinder",),
+        "required_description_terms": (
+            "clutch master cylinder",
+            "clutch hydraulic system",
+            "Tata TML LPO-series",
+            "clutch actuation variant",
+            "29068161",
+        ),
+        "forbid_description": ("Tata LPT",),
+    },
     "886720000003-assy-water-pump-tata-acemagic": {
         "part": "886720000003",
         "brand": "Tata Genuine Parts",
