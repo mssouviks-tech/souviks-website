@@ -219,21 +219,34 @@ TARGETS = {
             "replacement component for the vehicle filtration system for air, fuel, oil, hydraulic or coolant service",
         ),
     },
+    "txl-3-5sg-5kg-txl-3-5sg-5kg": {
+        "part": "TXL 3 - 5SG + 5KG",
+        "brand": "Texspin",
+        "expected_sku": "SVKS000556",
+        "expected_schema_name": "Superior Grease",
+        "required_title_terms": ("Superior Grease",),
+        "required_description_terms": ("Superior Grease",),
+        "required_visible_terms": (
+            "The Texspin TXL 3 - 5SG + 5KG Superior Grease",
+            "reduce friction and wear",
+        ),
+    },
     "premium-grease-5kg-texspin": {
         "part": "TXL 3 - 5SG + 5KG",
         "brand": "Texspin",
+        "expected_sku": "SVKS000770",
+        "expected_schema_name": "Premium Grease 5KG Texspin",
         "required_title_terms": ("Premium Grease 5KG Texspin",),
-        # Keep the public snippet and description neutral until the exact
-        # TXL3 stock identity is confirmed from current pack-label/invoice evidence.
+        "part_required_in_meta": False,
         "required_description_terms": (
-            "TXL 3 - 5SG + 5KG",
-            "5 kg grease pack",
-            "grease family",
-            "pack label",
+            "Premium Grease",
+            "5 kg pack",
+            "product code",
+            "current pack label",
         ),
         "required_visible_terms": (
-            "Texspin TXL 3 - 5SG + 5KG is a 5 kg grease pack",
-            "grease family and grade",
+            "Texspin Premium Grease is listed as a 5 kg pack",
+            "exact product code and grease grade",
             "current pack label and supplier invoice",
             "equipment manufacturer's grease specification",
             "compatibility with the grease already in use",
@@ -437,7 +450,8 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 self.assertLessEqual(len(title), expected.get("max_title_length", 70), title)
                 self.assertGreaterEqual(len(description), 70, description)
                 self.assertLessEqual(len(description), 158, description)
-                self.assertIn(expected["part"], description)
+                if expected.get("part_required_in_meta", True):
+                    self.assertIn(expected["part"], description)
                 self.assertIn(expected["brand"].casefold(), title.casefold())
                 self.assertIn(expected["part"], title)
                 for term in expected["required_title_terms"]:
@@ -483,6 +497,8 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 expected_schema_name = expected.get("expected_schema_name")
                 if expected_schema_name:
                     self.assertEqual(product.get("name"), expected_schema_name)
+                if expected.get("expected_sku"):
+                    self.assertEqual(product.get("sku"), expected["expected_sku"])
                 self.assertEqual(product.get("mpn"), expected["part"])
                 self.assertEqual(product.get("brand", {}).get("name"), expected["brand"])
                 self.assertTrue(product.get("sku"), "Missing catalogue SKU")
@@ -519,6 +535,31 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                         "Offer itemCondition must match the confirmed catalogue condition.",
                     )
 
+
+    def test_texspin_premium_and_superior_5kg_pages_are_distinct_products(self) -> None:
+        pages = {
+            "superior": "txl-3-5sg-5kg-txl-3-5sg-5kg",
+            "premium": "premium-grease-5kg-texspin",
+        }
+        products = {}
+        canonicals = {}
+        for family, slug in pages.items():
+            with self.subTest(family=family):
+                parser = ProductMetadataParser()
+                parser.feed((ROOT / "en" / "products" / f"{slug}.html").read_text(encoding="utf-8"))
+                products[family] = _structured_product(parser)
+                canonicals[family] = parser.canonical
+
+        self.assertEqual(products["superior"].get("sku"), "SVKS000556")
+        self.assertEqual(products["premium"].get("sku"), "SVKS000770")
+        self.assertEqual(products["superior"].get("name"), "Superior Grease")
+        self.assertEqual(products["premium"].get("name"), "Premium Grease 5KG Texspin")
+        # A repeated catalogue reference must not collapse two confirmed product families.
+        self.assertEqual(products["superior"].get("mpn"), "TXL 3 - 5SG + 5KG")
+        self.assertEqual(products["premium"].get("mpn"), "TXL 3 - 5SG + 5KG")
+        self.assertNotEqual(canonicals["superior"], canonicals["premium"])
+        self.assertEqual(canonicals["superior"], f"{BASE}/en/products/{pages['superior']}")
+        self.assertEqual(canonicals["premium"], f"{BASE}/en/products/{pages['premium']}")
 
     def test_emission_variant_titles_and_mpn_are_consistent_across_locales(self) -> None:
         for slug, expected in TARGETS.items():
