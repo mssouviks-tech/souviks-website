@@ -796,9 +796,9 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 - [x] Confirmed that the repeated `action_required` states were created by generated PR updates authenticated with the default `GITHUB_TOKEN`; the affected runs contained no jobs and were not test passes or failures.
 - [x] Converted Final Regression Matrix, Secret Scan, JavaScript Architecture, Business/Accessibility and PR Preview Performance into reusable `workflow_call` workflows that accept an exact candidate SHA.
 - [x] Updated SEO Draft Category Preview to capture the generated candidate SHA and run the reusable draft validations in the same parent workflow run; it does not require a personal access token.
-- [x] Prepared a separate scheduled validator on branch `ops/seo-pr291-validation-poller-2026-12-21`. It polls PR #291 every 15 minutes, runs the reusable validations against the newest commit, and posts one aggregate check on the exact PR head.
+- [x] Opened separate infrastructure PR #297 from branch `ops/seo-pr291-validation-poller-2026-12-21`. It polls PR #291 every 15 minutes, runs the reusable validations against the newest commit, and posts one aggregate check on the exact PR head.
 - [x] Added a guard so a completed candidate is not repeatedly re-run; a new commit is picked up automatically. A manual `workflow_dispatch` with `force_run=true` is available for a same-SHA retry.
-- [ ] Merge the separate scheduled-validator infrastructure PR into `main` once. This is the only owner action required to activate unattended polling.
+- [ ] Review and merge infrastructure PR #297 into `main` once. This is the only owner action required to activate unattended polling.
 - [ ] Verify the first scheduled run after merge. Until then, the scheduler is committed but not active, and no current-head GitHub Actions pass is claimed.
 
 **Release control:** PR #291 remains Draft. The Catalogue PR Release Gate stays separate and does not run while this SEO PR is Draft. The scheduled validator does not push to the PR branch, change product data, merge the PR, or deploy to production.
