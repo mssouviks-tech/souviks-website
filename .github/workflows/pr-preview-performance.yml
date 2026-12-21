@@ -584,9 +584,6 @@ jobs:
           echo "SEO validation diff base: $BASE_REF" >> "$GITHUB_STEP_SUMMARY"
           git diff --check "$BASE_REF" HEAD
 
-      - name: Check whitespace errors
-        run: git diff --check "${{ inputs.base_ref || github.event.pull_request.base.sha || 'main' }}" HEAD
-
 
   # Draft-safe diagnostic-only browser run. This does not publish or release the PR.
   # It exists so layout-shift sources can be collected while the consolidated PR
