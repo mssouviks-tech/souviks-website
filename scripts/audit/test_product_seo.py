@@ -419,6 +419,15 @@ class ProductSeoTests(unittest.TestCase):
                 },
                 "Tata Ace piston ring 278803990113, Tata Genuine Parts, BS3/BS4 listing. Confirm engine code and ring grade; check current price before ordering.",
             ),
+            (
+                {
+                    "id": "SVKS000822",
+                    "brand_name": "Tata Genuine Parts",
+                    "product_name": "Set of 3 filter (9902+9904+9916)",
+                    "part_number": "885418032516",
+                },
+                "Tata Genuine Parts 885418032516: three-filter set 9902, 9904 and 9916 for Tata Ace. Verify engine variant, housing and each element before ordering.",
+            ),
         ]
 
         for product, expected in cases:
