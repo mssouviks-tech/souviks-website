@@ -237,3 +237,36 @@ The current catalogue record is SKU `SVKS000461`, Tata Genuine Parts, branded pa
 **Staged English meta description (144 characters):** `Tata Ace piston ring 278803990113, Tata Genuine Parts, BS3/BS4 listing. Confirm engine code and ring grade; check current price before ordering.`
 
 The copy moves the highest-volume visible phrase next to the exact public part number while preserving the recorded model/emission scope and price-verification cue. Unit tests validate the exact SKU, brand and part number plus the 70–158 character range; generated-output assertions require the exact snippet to reach standard, Open Graph and Twitter metadata. No product title, part number, MPN, price, HSN, GST, stock or vehicle mapping is changed by this snippet update.
+
+
+## Tata Genuine Parts 885418032516 — Set of 3 Filters — 21 December 2026
+
+The page-only last-90-day GSC result for `/en/products/tata-genuine-parts-885418032516-set-of-3-filter-9902-9904-9916` is 1 click, 182 impressions, 0.55% CTR and average position 7.75. Visible query rows include:
+- `9902 filter`: 11 impressions, average position 5.91.
+- Exact reference `885418032516`: 5 impressions, average position 4.20.
+- `filter 9902`: 1 impression, average position 2.00.
+- `tata fuel filter`: 1 impression, average position 86.00.
+The anonymised `(unknown)` bucket is 1 click / 162 impressions and is not used for keyword attribution.
+
+### Exact product identity and separate Fleetguard record
+
+The Tata page is SKU `SVKS000822`, brand **Tata Genuine Parts**, primary part number **885418032516**, title “Set of 3 filter (9902+9904+9916)”, current vehicle tag Tata Ace. The exact supplier invoice row in `hsn.xlsx` identifies the same Tata Genuine Parts item and its set of three filter references.
+
+A second, separate catalogue record exists:
+- Fleetguard SKU `SVKS000287`, primary Fleetguard part number `826107400`, product `TC Kit (FF5052 + FS1275 + LF3959)`.
+- `885418032516` is recorded on that Fleetguard record as a manufacturer/OE reference, not its primary part number.
+- The supplier invoice workbook contains a separate Fleetguard invoice row for `826107400` and a distinct Tata Genuine Parts invoice row for `885418032516`.
+
+These are separate supplier products and stock records. The shared reference field on the Fleetguard item is not grounds to merge, redirect or canonicalize the Tata page to the Fleetguard page. No such redirect or merge has been made. The two pages remain separate.
+
+### Source-backed copy decision
+
+The Tata e-Dukaan service-kit catalogue identifies `885418032516` as **Set of 3 Filter (9902+9904+9916)**. Bosch's Commercial Vehicle Filters catalogue identifies the same OE reference as filter kit **F 002 H24 504** for Tata Ace Magic, Ace XL 0.7D, Ace 0.7D and Ace Gold. Sources: [Tata e-Dukaan service-kit catalogue](https://edukaan.cv.tatamotors/service-kit) and [Bosch Commercial Vehicle Filters catalogue, page 9](https://www.boschaftermarket.com/xrm/media/images/country_specific/in/parts_11/filters_5/pdf_49/cv_filters.pdf#page=9).
+
+Neither source names the individual filter medium for each of the 9902/9904/9916 elements. Therefore, neither the snippet nor the long description labels them as air, fuel or oil filters. They request confirmation of the filter housing, engine variant, and contents.
+
+**Staged English meta description (148 characters):** `Tata Genuine Parts 885418032516: three-filter set 9902, 9904 and 9916 for Tata Ace. Verify engine variant, housing and each element before ordering.`
+
+The long description now identifies the exact three references and gives the source-supported Ace-family cross-reference context, while telling buyers to confirm the exact engine, model year, filter medium and housing arrangement. Tests validate the primary SKU/brand/part number, all three set references, generated standard/Open Graph/Twitter descriptions, and reject the old broad “air, fuel, oil, hydraulic or coolant service” claim.
+
+**Not changed:** product title, part number, MPN/reference fields, Tata Ace vehicle tag, price, HSN, GST, stock, or the separate Fleetguard 826107400 page. No public PDP has been deployed; generated-output verification is pending the current candidate validation run.
