@@ -821,10 +821,10 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 - [x] Confirmed that the repeated `action_required` states were created by generated PR updates authenticated with the default `GITHUB_TOKEN`; the affected runs contained no jobs and were not test passes or failures.
 - [x] Converted Final Regression Matrix, Secret Scan, JavaScript Architecture, Business/Accessibility and PR Preview Performance into reusable `workflow_call` workflows that accept an exact candidate SHA.
 - [x] Updated SEO Draft Category Preview to capture the generated candidate SHA and run the reusable draft validations in the same parent workflow run; it does not require a personal access token.
-- [x] Opened separate infrastructure PR #297 from branch `ops/seo-pr291-validation-poller-2026-12-21`. It polls PR #291 every 15 minutes, runs the reusable validations against the newest commit, and posts one aggregate check on the exact PR head.
+- [x] Opened separate infrastructure PR #297 from branch `ops/seo-pr291-validation-poller-2026-12-21`. It polls PR #291 every 5 minutes, runs the reusable validations against the newest commit, and posts one aggregate check on the exact PR head.
 - [x] Added a guard so a completed candidate is not repeatedly re-run; a new commit is picked up automatically. A manual `workflow_dispatch` with `force_run=true` is available for a same-SHA retry.
 - [x] Reviewed and squash-merged infrastructure PR #297 into `main` on 21 December 2026 (merge commit `618a6174f3f30a62271cdab827314f5d2ab7536f`).
-- [x] Verified GitHub lists the scheduled workflow as active (`.github/workflows/seo-pr291-auto-validation.yml`, workflow ID `462495541`, cron `*/15 * * * *`).
+- [x] Verified GitHub lists the scheduled workflow as active (`.github/workflows/seo-pr291-auto-validation.yml`, workflow ID `462495541`, cron `*/5 * * * *`).
 - [ ] Verify the first scheduled execution and the aggregate `SEO PR 291 Automated Validation` check on the exact current PR head. No first scheduled run had appeared at the latest check; end-to-end operation is not yet claimed.
 
 **Release control:** PR #291 remains Draft. The Catalogue PR Release Gate stays separate and does not run while this SEO PR is Draft. The scheduled validator does not push to the PR branch, change product data, merge the PR, or deploy to production.
@@ -841,3 +841,15 @@ The SEO branch remains materially divergent from `main` (latest comparison befor
 - [x] Matched the category descriptions to the live catalogue: Brakes has 412 active items across Brake Lining, Brake Valve, Brake Chamber and other groups; Bearings has 161 across Kingpin, Taper Roller, Center and Clutch Release Bearing groups.
 - [x] Added bounded EN/HI/BN meta descriptions for both categories and exact unit/rendered-output assertions for standard, Open Graph and Twitter metadata. No title or gallery order change was justified by the current query sample. Added catalogue-count-backed EN/HI/BN hero copy for their highest-coverage real product groups, with regression checks for the generated introductions.
 - [ ] Verify regenerated EN/HI/BN category HTML and the new unit/rendered-output tests on the current PR #291 head. The descriptions are staged in source; no generated pass is claimed.
+
+
+## Generated-output regression repair — 21 December 2026
+
+- [x] Inspected exact-head automated run `50855978304` at pre-fix candidate `b331be9f77b74d1c9ecb125380beb6cc9082c9a6`. The generator built 2,068 active catalogue products across three language page sets (6,204 PDPs). Category title/description, Brakes/Bearings hero/meta, localized entity descriptions, vehicle SEO output, and the full regression matrix passed.
+- [x] Isolated the only failure in the generated priority-PDP metadata suite to two test/metadata mismatches: the Fenner `4PK-986SPV` fixture omitted `required_title_terms`, while the Texspin grease fixture expected full long-description claims to appear in the 158-character meta description.
+- [x] Added the Fenner `V Belt` title assertion and separated Texspin snippet assertions from detailed visible-description assertions. The Texspin snippet now includes the manufacturer-supported wording "off-road vehicles" and "industrial applications" (153 characters); the full PDP copy retains agricultural use, oxidation and water-washout claims from the official product description.
+- [x] Committed the snippet correction as `74362ecdd20f88b0f8c593bb913edfb54d7a84eb` and test correction as `b1138667b87ddcd133b2c277bd06a3f838d1d1e5`.
+- [ ] Validate the updated candidate and inspect generated EN/HI/BN PDP output, Product JSON-LD, social metadata and Merchant Center readiness. Run `50855978304` validates the prior SHA only; no pass is claimed for the updated head yet.
+
+**Current release state:** PR #291 remains Draft and unmerged. The corrected metadata/test commits do not alter product identity, price, HSN, GST, availability or vehicle mapping. The scheduled validator is configured for a five-minute polling interval; the latest commit still needs its own aggregate check.
+
