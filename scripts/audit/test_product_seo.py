@@ -428,6 +428,15 @@ class ProductSeoTests(unittest.TestCase):
                 },
                 "Tata Genuine Parts 885418032516: three-filter set 9902, 9904 and 9916 for Tata Ace. Verify engine variant, housing and each element before ordering.",
             ),
+            (
+                {
+                    "id": "SVKS000770",
+                    "brand_name": "Texspin",
+                    "product_name": "Premium Grease 5KG Texspin",
+                    "part_number": "TXL 3 - 5SG + 5KG",
+                },
+                "Texspin TXL 3 - 5SG + 5KG TEXLUBE Premium Gel Grease, 5 kg. Lithium-complex grease for automotive bearings, off-road and industrial uses.",
+            ),
         ]
 
         for product, expected in cases:
