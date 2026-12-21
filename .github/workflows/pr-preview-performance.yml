@@ -23,6 +23,10 @@ on:
         description: "Exact generated candidate commit to validate."
         required: true
         type: string
+      base_ref:
+        description: "PR base commit used for the diff check."
+        required: false
+        type: string
 
 permissions:
   actions: read
@@ -37,6 +41,7 @@ concurrency:
 
 jobs:
   changes:
+    if: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     outputs:
       runtime_changed: ${{ steps.classify.outputs.runtime_changed }}
@@ -475,7 +480,7 @@ jobs:
     # Rendered CollectionPage checks run in SEO Draft Category Preview after page regeneration.
     # Full catalogue, browser and Lighthouse gates remain deferred until the
     # owner marks this consolidated PR ready for final review.
-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    if: ${{ inputs.candidate_ref != '' || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -576,7 +581,7 @@ jobs:
   # It exists so layout-shift sources can be collected while the consolidated PR
   # remains Draft and the full catalogue/Lighthouse release gate is intentionally deferred.
   draft-layout-shift-diagnostic:
-    if: ${{ github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    if: ${{ inputs.candidate_ref != '' || (github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
