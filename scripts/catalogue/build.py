@@ -247,6 +247,11 @@ def reconcile_catalogue_projections():
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
 
     # Apply exact, source-backed manufacturer identifiers after all product
+    # additions are loaded and before catalogue projections and PDPs are built.
+    runpy.run_path(str(ROOT / "scripts/catalogue/apply_product_mpn_evidence.py"), run_name="__main__")
+    catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+
+    # Apply exact, source-backed manufacturer identifiers after all product
     # additions are loaded and before the catalogue projections/PDPs are built.
     runpy.run_path(str(ROOT / "scripts/catalogue/apply_product_mpn_evidence.py"), run_name="__main__")
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
