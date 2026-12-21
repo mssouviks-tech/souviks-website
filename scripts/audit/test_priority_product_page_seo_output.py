@@ -174,6 +174,20 @@ TARGETS = {
         "required_title_terms": ("LF19662",),
         "forbidden_meta_part_numbers": ("278609113002", "278609110106"),
     },
+    "278803990113-piston-ring-ace-bs34": {
+        "part": "278803990113",
+        "brand": "Tata Genuine Parts",
+        "required_title_terms": ("Piston Ring ACE BS3/4",),
+        "required_description_terms": (
+            "Tata Ace piston ring",
+            "278803990113",
+            "Tata Genuine Parts",
+            "BS3/BS4 listing",
+            "engine code",
+            "ring grade",
+            "current price",
+        ),
+    },
     "29068117-clutch-master-cylinder": {
         "part": "29068117",
         "brand": "TVS Girling",
