@@ -42,3 +42,8 @@ AI-generated images are explicitly labelled illustrative, not official Fleetguar
 - The full Catalogue PR Release Gate then failed in `test_hsn_verification_worklist.py` because its test incorrectly required every unresolved SKU to have an HSN candidate, even if the source says no code can be established. The test is being corrected to allow a blank candidate only when HSN status is `review_required` and a source-backed review note exists.
 - Static Catalogue validation, remaining regression contracts, browser regression, and release-gate completion must pass after that fix.
 - Keep this PR in draft until all checks pass and the remaining source-price, exact fitment, HSN and image-identity reviews are resolved.
+
+
+## Taxonomy label normalization
+
+The Filters subcategory `fuel-water-separator` now uses the established public label `Fuel-Water Separator` in `categories.json`. The 13 new records assigned to this subcategory use the same canonical label. This resolves the existing product-page/category-master mismatch without relaxing the critical-build audit.
