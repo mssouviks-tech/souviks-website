@@ -374,6 +374,15 @@ class ProductSeoTests(unittest.TestCase):
                 },
                 "Tata Genuine Parts 278609990141 BS4 diesel fuel filter spin-on for Tata Ace and Tata Magic. Check fitment and current price with Souviks.",
             ),
+            (
+                {
+                    "id": "SVKS000484",
+                    "brand_name": "TVS Girling",
+                    "product_name": "Clutch Master Cylinder",
+                    "part_number": "29068161",
+                },
+                "TVS Girling 29068161 clutch master cylinder for the clutch hydraulic system. Confirm Tata TML LPO-series vehicle and clutch actuation variant before ordering.",
+            ),
         ]
 
         for product, expected in cases:
