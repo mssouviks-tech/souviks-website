@@ -172,7 +172,7 @@ TARGETS = {
         "part": "LF19662",
         "brand": "Fleetguard",
         "required_title_terms": ("LF19662",),
-        "forbidden_meta_part_number": "278609113002",
+        "forbidden_meta_part_numbers": ("278609113002", "278609110106"),
     },
     "29068117-clutch-master-cylinder": {
         "part": "29068117",
@@ -406,6 +406,12 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     self.assertIsNone(
                         mislabelled_reference,
                         "An OEM/cross-reference must not be labelled as the primary Part No.",
+                    )
+                for forbidden_reference in expected.get("forbidden_meta_part_numbers", ()):
+                    self.assertNotIn(
+                        forbidden_reference,
+                        description,
+                        "OEM/manufacturer references must not be copied into the search snippet as primary identity.",
                     )
                 product = _structured_product(parser)
                 self.assertTrue(product, "Missing Product JSON-LD")
