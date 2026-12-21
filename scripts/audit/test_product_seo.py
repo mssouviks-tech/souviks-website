@@ -410,6 +410,15 @@ class ProductSeoTests(unittest.TestCase):
                 },
                 "Fleetguard LF19662 filter assembly kit is a replacement for the matching filter housing. Confirm fluid circuit, element and housing reference before ordering.",
             ),
+            (
+                {
+                    "id": "SVKS000461",
+                    "brand_name": "Tata Genuine Parts",
+                    "product_name": "Piston Ring ACE BS3/4",
+                    "part_number": "278803990113",
+                },
+                "Tata Ace piston ring 278803990113, Tata Genuine Parts, BS3/BS4 listing. Confirm engine code and ring grade; check current price before ordering.",
+            ),
         ]
 
         for product, expected in cases:
