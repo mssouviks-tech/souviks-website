@@ -571,10 +571,21 @@ jobs:
         run: node scripts/regression/analytics-ecommerce-contract.cjs
 
       - name: Fetch PR base commit for diff validation
-        run: git fetch --no-tags --depth=1 origin "${{ github.event.pull_request.base.sha }}"
+        env:
+          BASE_REF: ${{ inputs.base_ref || github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "$BASE_REF" ]; then
+            git fetch --no-tags --depth=1 origin "$BASE_REF"
+          else
+            git fetch --no-tags --depth=1 origin main
+            BASE_REF="$(git rev-parse FETCH_HEAD)"
+          fi
+          echo "SEO validation diff base: $BASE_REF" >> "$GITHUB_STEP_SUMMARY"
+          git diff --check "$BASE_REF" HEAD
 
       - name: Check whitespace errors
-        run: git diff --check "${{ github.event.pull_request.base.sha }}" HEAD
+        run: git diff --check "${{ inputs.base_ref || github.event.pull_request.base.sha || 'main' }}" HEAD
 
 
   # Draft-safe diagnostic-only browser run. This does not publish or release the PR.
