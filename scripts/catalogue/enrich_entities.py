@@ -1602,8 +1602,8 @@ def entity_meta_description(kind, item, products, language):
     if kind == "category":
         if lang == "en" and clean(item.get("id")) == "filters":
             return (
-                f"Browse {count} truck filter parts at Souviks, including Fleetguard, Leyparts, "
-                "Tata Genuine Parts, Bosch and Mahle. Check the part reference and engine fitment."
+                f"Browse {count} truck filter parts in India at Souviks, including Fleetguard, "
+                "Leyparts, Tata Genuine Parts, Bosch and Mahle. Confirm part and engine fitment."
             )
         if lang == "en" and clean(item.get("id")) == "suspension-steering":
             return (
