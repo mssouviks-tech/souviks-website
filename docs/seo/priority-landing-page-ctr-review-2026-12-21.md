@@ -205,7 +205,8 @@ The canonical catalogue confirms:
 **Changes staged in PR #291:**
 - Keep the approved titles unchanged: `Truck & Bus Brake Components | Souviks` and `Commercial Vehicle Bearings | Souviks`.
 - Add English, Hindi and Bengali meta descriptions that identify each category's active count and the real high-coverage subcategory families. The English Bearings description deliberately does not target “internal bearings” as a product group because that phrase has no verified matching subcategory in the catalogue.
+- Replace the generic English category hero fallback with count-backed descriptions for both pages; add Hindi and Bengali category intros that identify the same verified dominant product families and require part-reference/fitment checks.
 - Preserve the existing count-based gallery order. No new category, product, part reference, vehicle fitment or brand claim is introduced.
-- Add unit tests for the exact text and 70–158 character limit, plus generated-HTML assertions for the standard, Open Graph and Twitter description tags in all three locales.
+- Add unit tests for the exact snippets, character limits and body-copy group terms, plus generated-HTML assertions for standard, Open Graph and Twitter metadata and the visible category introduction in all three locales.
 
 These updates are staged only. The pages have not been regenerated and the tests have not been executed against the current candidate. No public metadata or production page has been changed by this review.
