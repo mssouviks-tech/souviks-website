@@ -201,6 +201,25 @@ TARGETS = {
         "oem_reference": "885444202516",
         "forbidden_meta_part_number": "885444202516",
     },
+    "wabco-300003079-relay-valve-kit": {
+        "part": "300003079",
+        "brand": "WABCO",
+        "required_title_terms": ("Relay Valve Kit",),
+        "required_description_terms": (
+            "Ashok Leyland",
+            "twin-cylinder 704 cc",
+            "flange-mounted compressor",
+            "Verify fitment",
+        ),
+        "required_visible_terms": (
+            "supplier invoice lists WABCO 300003079 as a Relay Valve Kit",
+            "Kit: Valve",
+            "Ashok Leyland",
+            "704 cc",
+            "flange-mounted compressor",
+            "does not specify an exact truck model",
+        ),
+    },
 }
 
 
@@ -364,6 +383,8 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 self.assertEqual(product.get("brand", {}).get("name"), expected["brand"])
                 self.assertTrue(product.get("sku"), "Missing catalogue SKU")
                 visible_text = " ".join(parser.visible_text_parts)
+                for required_term in expected.get("required_visible_terms", ()):
+                    self.assertIn(required_term.casefold(), visible_text.casefold())
                 if expected.get("oem_reference"):
                     self.assertIn(
                         expected["oem_reference"],
