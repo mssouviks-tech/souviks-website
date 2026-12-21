@@ -401,6 +401,15 @@ class ProductSeoTests(unittest.TestCase):
                 },
                 "TVS Girling SIAS7705 RLM48-30 main air spring for Tata Motors HDT 16-wheel use. Verify mounting, axle position and fitment.",
             ),
+            (
+                {
+                    "id": "SVKS000001",
+                    "brand_name": "Fleetguard",
+                    "product_name": "Filter Assy. Kit",
+                    "part_number": "LF19662",
+                },
+                "Fleetguard LF19662 filter assembly kit is a replacement for the matching filter housing. Confirm fluid circuit, element and housing reference before ordering.",
+            ),
         ]
 
         for product, expected in cases:
