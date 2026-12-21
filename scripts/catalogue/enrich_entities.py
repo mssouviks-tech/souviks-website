@@ -1210,6 +1210,8 @@ def vehicle_page_title(name, language):
         lang = "en"
     if vehicle.casefold() == "tata signa" and lang == "en":
         return "Tata Signa Spare Parts Catalogue | Souviks"
+    if vehicle.casefold() == "tata ace" and lang == "en":
+        return "Tata Ace Spare Parts Catalogue | Souviks"
 
     descriptors = {
         "en": ("Spare Parts", "Parts"),
@@ -1538,9 +1540,9 @@ def entity_meta_description(kind, item, products, language):
         if lang == "en":
             priced_count = count_priced_catalogue_products(products)
             return (
-                f"Tata Ace spare parts at Souviks: {count} active listings; "
+                f"Tata Ace spare parts catalogue at Souviks: {count} active listings; "
                 f"prices shown on {priced_count}. "
-                "Check exact variant, year, engine and each product's recorded application."
+                "Check part numbers, exact variant, year and engine before ordering."
             )
         if lang == "hi":
             return (
