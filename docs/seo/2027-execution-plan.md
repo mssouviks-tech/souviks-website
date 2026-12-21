@@ -807,6 +807,10 @@ The owner set the selection order to **8.8 → 10.9 → 12.9** (interpreting “
 
 **Evidence limits:** the page-level snapshot is a relative 90-day report and several pages have large anonymised `(unknown)` query rows. The report does not claim that visible query samples fully explain page-level clicks/impressions or establish a causal CTR change.
 
+
+- [x] Reviewed TVS Girling 29066426 page against GSC and exact-reference supplier data. Identified product-name/description family (Tata 407/608/609/709) versus generic `Tata LPT` vehicle-field mismatch and documented the 2025 MRP-list / reseller evidence.
+- [ ] Resolve 29066426 product-level fitment and existing LCV page-indexing policy together in a dedicated product-data PR; do not mix it into PR #291 or create/index LCV pages as a side effect.
+
 ## GitHub Actions automatic validation — 21 December 2026
 
 - [x] Confirmed that the repeated `action_required` states were created by generated PR updates authenticated with the default `GITHUB_TOKEN`; the affected runs contained no jobs and were not test passes or failures.
