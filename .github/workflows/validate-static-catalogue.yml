@@ -405,20 +405,40 @@ jobs:
           missing = {"products": [], "brands": [], "categories": [], "vehicles": []}
           orphan = {"products": [], "brands": [], "categories": [], "vehicles": []}
 
-          def check_directory(kind, entries, pattern):
-              expected = {root / pattern.format(lang=lang, slug=item["slug"]) for lang in ("en", "hi", "bn") for item in entries}
-              actual = set(root.glob(pattern.format(lang="*", slug="*")))
-              # pathlib does not expand nested * as a shell glob, so enumerate explicitly.
-              actual = set()
-              for lang in ("en", "hi", "bn"):
-                  actual.update((root / pattern.format(lang=lang, slug="*")).parent.glob("*.html"))
-              missing[kind] = sorted(str(p) for p in expected - actual)
-              orphan[kind] = sorted(str(p) for p in actual - expected)
+          def check_directory(kind, entries, pattern, required_when=None):
+              active_slugs = {str(item.get("slug") or "").strip() for item in entries if item.get("slug")}
+              required_slugs = {
+                  str(item.get("slug") or "").strip()
+                  for item in entries
+                  if item.get("slug") and (required_when is None or required_when(item))
+              }
+              for language in ("en", "hi", "bn"):
+                  directory = (root / pattern.format(lang=language, slug="*")).parent
+                  actual = set(directory.glob("*.html"))
+                  expected = {
+                      root / pattern.format(lang=language, slug=slug)
+                      for slug in required_slugs
+                  }
+                  if required_when is not None:
+                      # Vehicle detail pages are required for models with more than 10
+                      # mapped products. Preserve already-published pages for active
+                      # below-threshold models, but do not require pages that were never
+                      # part of the indexable vehicle-page scope.
+                      expected.update(path for path in actual if path.stem in active_slugs)
+                  missing[kind].extend(str(path) for path in expected - actual)
+                  orphan[kind].extend(str(path) for path in actual if path.stem not in active_slugs)
+
+          def vehicle_page_required(vehicle):
+              try:
+                  product_count = int(vehicle.get("product_count") or len(vehicle.get("products") or []))
+              except (TypeError, ValueError):
+                  product_count = 0
+              return product_count > 10
 
           check_directory("products", products, "{lang}/products/{slug}.html")
           check_directory("brands", brands, "{lang}/brands/{slug}.html")
           check_directory("categories", categories, "{lang}/categories/{slug}.html")
-          check_directory("vehicles", vehicles, "{lang}/vehicles/{slug}.html")
+          check_directory("vehicles", vehicles, "{lang}/vehicles/{slug}.html", required_when=vehicle_page_required)
 
           for kind in missing:
               if missing[kind]:
