@@ -190,7 +190,7 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                     "Souviks lists 161 active commercial-vehicle bearing parts, including kingpin "
                     "bearings, taper roller bearings, center bearings and clutch release bearings."
                 ),
-                "hi": "Souviks की Bearings श्रेणी में 161 सक्रिय कमर्शियल-वाहन बेयरিং पार्ट्स सूचीबद्ध हैं:",
+                "hi": "Souviks की Bearings श्रेणी में 161 सक्रिय कमर्शियल-वाहन बेयरिंग पार्ट्स सूचीबद्ध हैं:",
                 "bn": "Souviks-এর Bearings বিভাগে 161টি সক্রিয় বাণিজ্যিক-যানের বেয়ারিং পার্ট তালিকাভুক্ত:",
             },
         }
