@@ -506,8 +506,14 @@ ENTITY_GROUP_NAV_LIMIT = 8
 # Catalogue records place Yoke & Teeth in Slip Yoke and half-yokes in Cross
 # Joint; drag-link parts are in Drag Link. Only these existing group IDs are
 # promoted. Unspecified groups retain catalogue-count ordering.
+#
+# The 21 December 2026 GSC page/query refresh shows exact clutch-cylinder
+# searches for 29067792 (12 impressions), 29068161 (4) and 29066296 (3).
+# Those references map to existing TVS Girling Clutch Parts records; vehicle
+# applications remain product-specific. Air System follows on catalogue
+# coverage, with Brakes third.
 ENTITY_GROUP_NAV_PRIORITIES = {
-    ("brand", "tvs-girling"): ("brakes", "air-system", "clutch-parts"),
+    ("brand", "tvs-girling"): ("clutch-parts", "air-system", "brakes"),
     # Page-filtered queries 885425092829 and 554629100109 resolve to Tata
     # Genuine Parts clutch products; 571005116302 resolves to an engine component.
     ("brand", "tata-genuine-parts"): ("clutch-parts", "engine-components", "filters", "brakes"),
