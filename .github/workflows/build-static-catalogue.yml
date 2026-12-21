@@ -20,6 +20,7 @@ on:
       - "assets/data/catalogue_overrides.json"
       - "assets/data/product-workbook-import-2026-11-11/**"
       - "assets/data/products.json"
+      - "assets/data/product-mpn-evidence-2026-12-21.json"
       - "assets/data/search.json"
       - "assets/images/hero/**"
       - "assets/images/products/**"
@@ -27,6 +28,7 @@ on:
       - "bn/products/**"
       - "hi/products/**"
       - "scripts/catalogue/build.py"
+      - "scripts/catalogue/apply_product_mpn_evidence.py"
       - "scripts/catalogue/build_browse_index.py"
       - "scripts/catalogue/internal_redirects.py"
       - "scripts/catalogue/apply_product_workbook_import.py"
@@ -78,6 +80,7 @@ on:
       - "scripts/audit/build_hsn_verification_worklist.py"
       - "scripts/audit/test_hsn_verification_worklist.py"
       - "scripts/audit/test_application_public_display.py"
+      - "scripts/audit/test_product_mpn_evidence.py"
       - "scripts/regression/hsn-candidate-overrides.cjs"
       - "scripts/regression/gst-rate-candidate-contract.cjs"
       - "scripts/audit/site_quality.py"
@@ -134,6 +137,7 @@ jobs:
           import py_compile
           for path in (
               "scripts/catalogue/build.py",
+              "scripts/catalogue/apply_product_mpn_evidence.py",
               "scripts/catalogue/apply_sku_audit_overrides.py",
               "scripts/audit/test_sku_audit_compatibility.py",
               "scripts/catalogue/build_browse_index.py",
@@ -185,6 +189,7 @@ jobs:
               "scripts/audit/build_hsn_verification_worklist.py",
               "scripts/audit/test_hsn_verification_worklist.py",
               "scripts/audit/test_application_public_display.py",
+              "scripts/audit/test_product_mpn_evidence.py",
               "scripts/js/refactor.py",
               "scripts/js/refresh_versions.py",
           ):
@@ -217,6 +222,7 @@ jobs:
             python3 scripts/audit/test_entity_titles.py
             python3 scripts/audit/test_hsn_verification_worklist.py
             python3 scripts/audit/test_application_public_display.py
+            python3 scripts/audit/test_product_mpn_evidence.py
             node scripts/regression/hsn-candidate-overrides.cjs
             node scripts/regression/gst-rate-candidate-contract.cjs
             node scripts/regression/leykart-catalogue-import-contract.cjs
@@ -300,6 +306,7 @@ jobs:
             python3 scripts/audit/test_entity_titles.py
             python3 scripts/audit/test_hsn_verification_worklist.py
             python3 scripts/audit/test_application_public_display.py
+            python3 scripts/audit/test_product_mpn_evidence.py
             node scripts/regression/hsn-candidate-overrides.cjs
             node scripts/regression/gst-rate-candidate-contract.cjs
             node scripts/regression/leykart-catalogue-import-contract.cjs
