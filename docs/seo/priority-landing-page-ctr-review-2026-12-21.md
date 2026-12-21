@@ -140,6 +140,40 @@ The current GSC-observed title is `Tata Ace Spare Parts | Souviks`; its cached d
 
 The evidence does not justify adding an accessories claim, promoting unverified vehicle fitments or changing the current product-category order: Suspension & Steering remains the largest recorded group (21 products), followed by Engine Components (15) and Filters (12). The two exact product-reference rows already resolve to displayed catalogue categories.
 
+## TVS Girling brand-page review — 21 December 2026
+
+The uncached page-only Search Console result for `/en/brands/tvs-girling` is 15 clicks, 1,145 impressions, 1.31% CTR and average position 7.15.
+
+The current generated page already has the approved intent match:
+- Title: `TVS Girling Parts Catalogue | Souviks`
+- Description: `TVS Girling at Souviks: 129 active parts, including 16 clutch master cylinders, 3 brake-pad kits and 14 air repair kits. Check reference and fitment.`
+
+The exact-reference queries support the existing Clutch Parts group:
+| Query | Impressions | Average position | Exact active catalogue record |
+|---|---:|---:|---|
+| `29067792` | 12 | 5.17 | Clutch Master Cylinder; applications recorded for Tata 1109, Tata 1210 and Tata 1312 |
+| `29068161` | 4 | 3.00 | Clutch Master Cylinder; no vehicle application recorded |
+| `29066296` | 3 | 9.00 | Concentric Slave Cylinder; application recorded for Tata LPT 1613 |
+| `29932629` | 1 | 2.00 | Brake Pad Kit; applications recorded for Tata Ace and Tata Magic |
+
+The candidate's TVS Girling quick-link order is now **Clutch Parts → Air System → Brakes**. Clutch Parts is promoted because the three exact clutch-cylinder queries total 19 impressions; Air System remains second because its catalogue coverage is substantial (14 Air Repair Kit and 9 Air Line Fitting listings); Brakes is third. The change reorders links only and does not alter product records, fitments or page copy.
+
+A further query, `29933457`, produced 1 click from 10 impressions. It has no exact active Souviks catalogue match. Two third-party retail pages describe it as a TVS Girling brake-pad reference for passenger-car applications (Ford Aspire / Maruti models), not a commercial-vehicle application: [Mark-1 listing](https://mark1india.com/products/29932220-tvsbrakepad) and [Ashvin Auto Parts TVS Girling list](https://ashvinautoparts.com/tvs-girling/). These are reseller references, not manufacturer confirmation. The item has not been added to the commercial-vehicle catalogue and no Souviks product fitment has been inferred.
+
+Other visible queries include `tvs girling` (48 impressions, position 7.23), `tvs girling catalogue` (7, position 22) and `tvs girling parts catalogue` (2, position 17.5). This supports retaining the current title and metadata rather than adding unsupported brake/vehicle claims. The generated page and quick-link order still require the scheduled candidate build and regression run.
+
+## Tata LPT and Tata Signa vehicle-page review — 21 December 2026
+
+Page-only, last-90-day Search Console results:
+| Page | Clicks | Impressions | CTR | Average position | Result source |
+|---|---:|---:|---:|---:|---|
+| Tata LPT | 5 | 555 | 0.90% | 11.73 | Uncached |
+| Tata Signa | 12 | 881 | 1.36% | 11.74 | Uncached |
+
+The LPT page's visible query rows are sparse. They include `29068161` (1 click, 2 impressions) and isolated queries for Tata 1512 / 2518 parts lists. The exact catalogue record for `29068161` is a TVS Girling Clutch Master Cylinder with **no vehicle application recorded**; its product description identifies a TML LPO-series supplier reference but not an exact chassis/model or actuation configuration. The page-level query does not justify re-adding Tata LPT fitment. The page's current title and fitment-qualified 260-listing description are retained.
+
+Signa queries include `tata signa parts` (19 impressions), `tata signa spare parts price list` (17) and `tata signa parts catalogue` (9). Its existing title `Tata Signa Spare Parts Catalogue | Souviks` and description (96 active listings; prices on 94; exact variant/model-year/engine/axle check) already address this intent. No additional copy or category-order change is warranted from the current query sample.
+
 ## Remaining priorities
 
 1. Verify the Clutch Parts metadata and the two new navigation orders in regenerated EN/HI/BN HTML and the candidate preview after automated validation.
