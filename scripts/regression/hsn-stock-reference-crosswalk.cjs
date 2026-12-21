@@ -89,7 +89,19 @@ assert.equal(conflictSourceRows, 44);
 assert.equal(uniqueSourceRows + conflictSourceRows + manifest.unmapped_source_record_count, manifest.source_record_count);
 assert.equal(catalogue.filter((p) => p.hsn_stock_reference_status === "unique_consistent").length, 796);
 assert.equal(catalogue.filter((p) => p.hsn_stock_reference_status === "conflict").length, 22);
-assert.equal(catalogue.filter((p) => p.hsn_stock_reference_status === "not_in_source").length, 1265);
+const notInSourceProducts = catalogue.filter((p) => p.hsn_stock_reference_status === "not_in_source");
+assert.equal(
+  notInSourceProducts.length,
+  catalogue.length - mappedIds.size,
+  "every catalogue SKU outside the Odoo stock crosswalk must be explicitly marked not_in_source"
+);
+for (const product of notInSourceProducts) {
+  assert.ok(!mappedIds.has(String(product.id)), `not_in_source SKU unexpectedly appears in Odoo crosswalk ${product.id}`);
+  assert.equal(product.hsn_stock_reference_code, "", `unexpected stock HSN code ${product.id}`);
+  assert.deepEqual(product.hsn_stock_reference_codes || [], [], `unexpected stock HSN code list ${product.id}`);
+  assert.equal(product.hsn_stock_reference_alignment, "not_in_source", `incorrect no-source alignment ${product.id}`);
+  assert.equal(product.hsn_stock_reference_record_count, 0, `incorrect no-source record count ${product.id}`);
+}
 for (const productId of Array.from({ length: 16 }, (_, index) => `SVKS${String(1161 + index).padStart(6, "0")}`)) {
   const product = byId.get(productId);
   assert.ok(product, `missing new catalogue SKU ${productId}`);
@@ -167,7 +179,7 @@ for (const id of imageBackedIds) {
 console.log("Odoo stock HSN crosswalk passed", {
   catalogue_records: catalogue.length, public_products: products.length, image_backed_leykart_skus: imageBackedIds.length,
   unique_website_hsn_references: 796, conflicting_website_skus: 22,
-  not_in_source_website_products: 1265,
+  not_in_source_website_products: notInSourceProducts.length,
   pending_ask_products: askIds.length,
   mapped_stock_source_rows: uniqueSourceRows,
   conflict_stock_source_rows: conflictSourceRows, unmapped_stock_source_rows: 162,
