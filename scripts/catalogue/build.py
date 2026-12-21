@@ -588,40 +588,43 @@ def reconcile_catalogue_projections():
         raise SystemExit(f"Invalid GST rate candidate manifest: {exc}")
     source_gst_records = gst_rate_overrides_data.get("records") if isinstance(gst_rate_overrides_data, dict) else None
     source_pending_gst_records = gst_rate_overrides_data.get("pending_records", []) if isinstance(gst_rate_overrides_data, dict) else []
-    # Fleetguard additions made after the 27 November accountant approval have
-    # their own dated pending candidate manifest. They inherit the 18% default
-    # rate but must not be promoted to invoice-ready without approval.
-    fleetguard_pending_path = ROOT / "assets/data/fleetguard-pending-gst-2026-12-20.json"
+    # Fleetguard GST rates have a separate, dated accountant-approval addendum.
+    # HSN classification is independent; the approval file records the exact HSN
+    # candidate in force for each SKU without turning a review_required HSN final.
+    fleetguard_approval_path = ROOT / "assets/data/fleetguard-accountant-approved-gst-2026-12-21.json"
     try:
-        fleetguard_pending_data = json.loads(fleetguard_pending_path.read_text(encoding="utf-8"))
+        fleetguard_approval_data = json.loads(fleetguard_approval_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
-        raise SystemExit(f"Invalid Fleetguard pending GST manifest: {exc}")
-    fleetguard_pending_records = fleetguard_pending_data.get("records") if isinstance(fleetguard_pending_data, dict) else None
-    fleetguard_pending_expected_count = fleetguard_pending_data.get("record_count")
+        raise SystemExit(f"Invalid Fleetguard accountant GST approval manifest: {exc}")
+    fleetguard_approved_records = fleetguard_approval_data.get("records") if isinstance(fleetguard_approval_data, dict) else None
+    fleetguard_approved_expected_count = fleetguard_approval_data.get("record_count")
     if (
-        fleetguard_pending_data.get("schema_version") != 1
-        or not isinstance(fleetguard_pending_expected_count, int)
-        or isinstance(fleetguard_pending_expected_count, bool)
-        or fleetguard_pending_expected_count <= 0
-        or not isinstance(fleetguard_pending_records, list)
-        or len(fleetguard_pending_records) != fleetguard_pending_expected_count
+        fleetguard_approval_data.get("schema_version") != 1
+        or fleetguard_approval_data.get("approved_on") != "2026-12-21"
+        or not text(fleetguard_approval_data.get("approval_source"))
+        or not text(fleetguard_approval_data.get("scope"))
+        or not text(fleetguard_approval_data.get("limitation"))
+        or not isinstance(fleetguard_approved_expected_count, int)
+        or isinstance(fleetguard_approved_expected_count, bool)
+        or fleetguard_approved_expected_count <= 0
+        or not isinstance(fleetguard_approved_records, list)
+        or len(fleetguard_approved_records) != fleetguard_approved_expected_count
     ):
-        raise SystemExit("Fleetguard pending GST manifest has an unsupported schema or count")
+        raise SystemExit("Fleetguard accountant GST approval manifest has an unsupported schema or count")
     existing_pending_ids = {
         text(record.get("id")) for record in source_pending_gst_records
         if isinstance(record, dict) and text(record.get("id"))
     }
-    fleetguard_pending_ids = [
-        text(record.get("id")) for record in fleetguard_pending_records
+    fleetguard_approved_id_list = [
+        text(record.get("id")) for record in fleetguard_approved_records
         if isinstance(record, dict) and text(record.get("id"))
     ]
     if (
-        len(fleetguard_pending_ids) != fleetguard_pending_expected_count
-        or len(set(fleetguard_pending_ids)) != fleetguard_pending_expected_count
-        or existing_pending_ids.intersection(fleetguard_pending_ids)
+        len(fleetguard_approved_id_list) != fleetguard_approved_expected_count
+        or len(set(fleetguard_approved_id_list)) != fleetguard_approved_expected_count
+        or existing_pending_ids.intersection(fleetguard_approved_id_list)
     ):
-        raise SystemExit("Fleetguard pending GST IDs are blank, duplicated or overlap the existing pending batch")
-    source_pending_gst_records = [*source_pending_gst_records, *fleetguard_pending_records]
+        raise SystemExit("Fleetguard accountant GST approval IDs are blank, duplicated or overlap the existing pending batch")
     if (
         gst_rate_overrides_data.get("schema_version") != 2
         or not isinstance(source_gst_records, list)
@@ -670,6 +673,35 @@ def reconcile_catalogue_projections():
         approved_ask_gst_ids.add(product_id)
     if approved_ask_gst_ids != ask_approved_ids:
         raise SystemExit("The ASK GST approval overlay did not promote the exact verified 90-SKU set")
+
+    fleetguard_approved_gst_ids = set()
+    for record in fleetguard_approved_records:
+        if not isinstance(record, dict):
+            raise SystemExit("Every Fleetguard accountant-approved GST record must be an object")
+        product_id = text(record.get("id"))
+        candidate = record.get("gst_rate_candidate")
+        product = next((p for p in catalogue if isinstance(p, dict) and text(p.get("id")) == product_id), None)
+        if (
+            not product_id or product_id in fleetguard_approved_gst_ids
+            or product is None or text(product.get("brand_id")).casefold() != "fleetguard"
+            or not isinstance(candidate, dict)
+            or candidate.get("total_rate_percent") != 18
+            or (candidate.get("cgst_rate_percent"), candidate.get("sgst_rate_percent"), candidate.get("igst_rate_percent")) != (9, 9, 18)
+            or candidate.get("effective_from") != "2025-09-22"
+            or candidate.get("invoice_ready") is not True
+            or candidate.get("accountant_approval_required") is not False
+            or candidate.get("accountant_approval_status") != "approved"
+            or candidate.get("status") != "candidate_for_accountant_review"
+            or not text(candidate.get("review_note"))
+            or not isinstance(candidate.get("source_references"), list)
+            or len(candidate.get("source_references")) < 2
+            or (text(record.get("hsn_code")) and text(product.get("hsn_code")) != text(record.get("hsn_code")))
+        ):
+            raise SystemExit(f"Invalid Fleetguard accountant GST approval evidence for {product_id!r}")
+        fleetguard_approved_gst_ids.add(product_id)
+        gst_records.append(record)
+    if fleetguard_approved_gst_ids != set(fleetguard_approved_id_list):
+        raise SystemExit("Fleetguard accountant GST approval overlay did not cover the exact declared SKU set")
 
     catalogue_by_id = {text(p.get("id")): p for p in catalogue if isinstance(p, dict) and text(p.get("id"))}
     gst_rate_override_ids = set()
@@ -738,7 +770,7 @@ def reconcile_catalogue_projections():
         not isinstance(accountant_approval, dict)
         or accountant_approval.get("status") != "approved"
         or accountant_approval.get("approved_on") != "2026-11-27"
-        or accountant_approval.get("catalogue_product_count") != len(gst_rate_override_ids) - len(approved_ask_gst_ids)
+        or accountant_approval.get("catalogue_product_count") != len(gst_rate_override_ids) - len(approved_ask_gst_ids) - len(fleetguard_approved_gst_ids)
         or not text(accountant_approval.get("approval_source"))
         or not text(accountant_approval.get("scope"))
         or not text(accountant_approval.get("limitation"))
@@ -772,7 +804,7 @@ def reconcile_catalogue_projections():
         or not isinstance(gst_rate_policy.get("accountant_approval"), dict)
         or gst_rate_policy["accountant_approval"].get("status") != "approved"
         or gst_rate_policy["accountant_approval"].get("approved_on") != "2026-11-27"
-        or gst_rate_policy["accountant_approval"].get("catalogue_product_count") != len(gst_rate_override_ids) - len(approved_ask_gst_ids)
+        or gst_rate_policy["accountant_approval"].get("catalogue_product_count") != len(gst_rate_override_ids) - len(approved_ask_gst_ids) - len(fleetguard_approved_gst_ids)
     ):
         raise SystemExit("Final GST rate policy has an unsupported schema/default rate")
 
