@@ -392,6 +392,15 @@ class ProductSeoTests(unittest.TestCase):
                 },
                 "WABCO 300003079 Relay Valve Kit: WABCO lists a valve repair kit for the Ashok Leyland twin-cylinder 704 cc flange-mounted compressor. Verify fitment.",
             ),
+            (
+                {
+                    "id": "SVKS000937",
+                    "brand_name": "TVS Girling",
+                    "product_name": "Air Spring for TATA HDT 16 Wheel",
+                    "part_number": "SIAS7705",
+                },
+                "TVS Girling SIAS7705 RLM48-30 main air spring for Tata Motors HDT 16-wheel use. Verify mounting, axle position and fitment.",
+            ),
         ]
 
         for product, expected in cases:
