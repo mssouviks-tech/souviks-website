@@ -223,25 +223,19 @@ TARGETS = {
         "part": "TXL 3 - 5SG + 5KG",
         "brand": "Texspin",
         "required_title_terms": ("Premium Grease 5KG Texspin",),
-        # Meta-description assertions stay within the 158-character snippet;
-        # detailed manufacturer applications and performance claims are checked
-        # separately against the visible long description.
+        # Keep the public snippet and description neutral until the exact
+        # TXL3 stock identity is confirmed from current pack-label/invoice evidence.
         "required_description_terms": (
-            "TEXLUBE Premium Gel Grease",
-            "5 kg",
-            "lithium-complex grease",
-            "automotive bearings",
-            "off-road vehicles",
-            "industrial applications",
+            "TXL 3 - 5SG + 5KG",
+            "5 kg grease pack",
+            "grease family",
+            "pack label",
         ),
         "required_visible_terms": (
-            "Texspin TXL 3 - 5SG + 5KG is a 5 kg pack of TEXLUBE Premium Gel Grease",
-            "lithium-complex grease",
-            "automotive bearings in passenger and commercial vehicles",
-            "off-road vehicles",
-            "agricultural equipment under extreme-pressure conditions",
-            "industrial applications",
-            "resistance to oxidation and water washout",
+            "Texspin TXL 3 - 5SG + 5KG is a 5 kg grease pack",
+            "grease family and grade",
+            "current pack label and supplier invoice",
+            "equipment manufacturer's grease specification",
             "compatibility with the grease already in use",
         ),
     },
