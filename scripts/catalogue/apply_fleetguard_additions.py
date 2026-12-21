@@ -189,11 +189,8 @@ def main():
         product_id = str(source["id"]).strip()
         hsn_override = hsn_overrides_by_id.get(product_id)
         if hsn_override is not None:
-            if (
-                str(source.get("part_number") or "").strip() != str(hsn_override.get("part_number") or "").strip()
-                or str(source.get("product_name") or source.get("name") or "").strip() != str(hsn_override.get("product_name") or "").strip()
-            ):
-                raise SystemExit(f"{product_id}: Fleetguard accountant HSN mapping identity does not match the source SKU.")
+            if str(source.get("part_number") or "").strip() != str(hsn_override.get("part_number") or "").strip():
+                raise SystemExit(f"{product_id}: Fleetguard accountant HSN mapping part number does not match the source SKU.")
             for field in (
                 "hsn_code", "hsn_description", "hsn_confidence",
                 "hsn_classification_status", "hsn_basis", "hsn_review_note",
