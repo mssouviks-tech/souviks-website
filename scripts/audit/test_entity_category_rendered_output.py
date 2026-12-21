@@ -174,6 +174,32 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                 self.assertIn("index", robots)
                 self.assertNotIn("noindex", robots)
 
+    def test_clutch_description_and_social_metadata_are_localized_in_generated_html(self) -> None:
+        expected_descriptions = {
+            "en": (
+                "Commercial vehicle clutch parts at Souviks: 83 listings for assemblies, "
+                "boosters, covers, discs and kits. Check part reference and vehicle fitment."
+            ),
+            "hi": (
+                "Souviks पर 83 व्यावसायिक-वाहन क्लच पार्ट्स देखें: असेंबली, बूस्टर, "
+                "कवर, डिस्क और किट। ऑर्डर से पहले पार्ट नंबर और वाहन फिटमेंट जाँचें।"
+            ),
+            "bn": (
+                "Souviks-এ 83টি বাণিজ্যিক-যানের ক্লাচ পার্ট দেখুন: অ্যাসেম্বলি, বুস্টার, "
+                "কভার, ডিস্ক ও কিট। অর্ডারের আগে পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
+            ),
+        }
+        for language, expected in expected_descriptions.items():
+            with self.subTest(language=language):
+                parser = CategoryPageParser()
+                page_path = ROOT / language / "categories" / "clutch-parts.html"
+                parser.feed(page_path.read_text(encoding="utf-8"))
+                self.assertEqual(parser.metadata.get("description"), expected)
+                self.assertEqual(parser.metadata.get("og:description"), expected)
+                self.assertEqual(parser.metadata.get("twitter:description"), expected)
+                self.assertGreaterEqual(len(expected), 70)
+                self.assertLessEqual(len(expected), 158)
+
     def test_priority_category_hreflang_is_region_targeted_and_reciprocal(self) -> None:
         for slug in APPROVED:
             expected = {
