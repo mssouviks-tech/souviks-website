@@ -89,15 +89,15 @@ Brakes has 484 impressions, 5 clicks and 1.03% CTR at average position 12.90. Be
 
 ## Follow-on internal-navigation priority — uncached GSC refresh, 21 December 2026
 
-A separate, uncached Search Console query export was run for each of the three priority category URLs using finalized Web Search data, the last-90-day range and page-level discrepancy correction. The page-level aggregate rows returned in that query export were:
+The page-only Search Console queries (without the search-query dimension) returned these finalized last-90-day page totals:
 
 | Page | Clicks | Impressions | CTR | Average position |
 |---|---:|---:|---:|---:|
-| Filters | 5 | 1,315 | 0.38% | 8.53 |
+| Filters | 5 | 1,456 | 0.34% | 11.22 |
 | Clutch Parts | 1 | 502 | 0.20% | 22.06 |
-| Suspension & Steering | 1 | 594 | 0.17% | 16.09 |
+| Suspension & Steering | 1 | 682 | 0.15% | 19.99 |
 
-The export also returned partial visible query rows; anonymised `(unknown)` rows account for the remainder. The page-level numbers above are from this uncached query extraction and are kept separate from the earlier cached page-level snapshot in this report.
+Clutch Parts was returned uncached; the Filters and Suspension & Steering page-only results were served from the Supermetrics result cache as of 21 December 2026 13:11 UTC. In separate query-dimension exports, `(unknown)` is an anonymised-query bucket, not the full page total. The visible query rows are therefore incomplete and are not added to or substituted for these page-only totals.
 
 ### Evidence-backed group ordering added to the candidate
 
@@ -111,7 +111,7 @@ The search phrases, including “manufacturer”, are evidence of searcher wordi
 
 ## Tata Genuine Parts query review — uncached GSC refresh, 21 December 2026
 
-A fresh finalized Search Console page/query extraction for `/en/brands/tata-genuine-parts` returned a page-level `(unknown)` row of 13 clicks, 736 impressions, 1.77% CTR and average position 11.35. This is the current page-level total from the uncached query export; visible query rows are partial because GSC anonymises some queries.
+A separate page-only Search Console query for `/en/brands/tata-genuine-parts` returned 14 clicks, 1,194 impressions, 1.17% CTR and average position 27.79 (served from the result cache as of 21 December 2026 13:11 UTC). The uncached page/query export returned a separate `(unknown)` anonymised-query bucket of 13 clicks and 736 impressions; that bucket is not the full page total.
 
 The strongest visible product-reference queries align with catalogue records:
 
@@ -126,6 +126,17 @@ The broader visible sample contains vehicle searches such as `tata ace spare par
 **Decision:** keep the current brand-page category priorities (Clutch Parts, Engine Components, Filters, Brakes) and the existing vehicle navigation to verified/indexable Tata Ace, Tata Magic and Tata LPT pages. Do not add Tata Aria, Manza, Harrier, Telcoline, Venture, Winger or other pages based only on the brand-page query sample. The catalogue has thin or no coverage for several of these models, and the current review does not justify creating new fitment or indexable pages.
 
 No new vehicle application, product cross-reference, price, manufacturer-authorisation statement or public-page content was added as a result of this review.
+
+## Tata Ace vehicle-page query review — 21 December 2026
+
+The page-only Search Console query for `/en/vehicles/tata-ace` returned 7 clicks, 673 impressions, 1.04% CTR and average position 22.88 (served from the result cache as of 21 December 2026 13:11 UTC). The separate uncached page/query extraction returned visible intent clusters:
+
+- `KF5110`: 38 impressions, average position 6.21. The catalogue record is KFL I.J. Cross, subcategory Cross Joint, recorded for Tata Ace.
+- `885425092829`: 1 click, 11 impressions, position 9.00. The catalogue record is Tata Genuine Parts Clutch Assembly, recorded for Tata Ace and Tata Magic.
+- `tata ace spare parts list`: 23 impressions, position 38.87; `tata ace spare parts`: 10 impressions, position 48.90.
+- `tata ace accessories online`: 41 impressions, position 42.51; `tata super ace accessories`: 38 impressions, position 51.29. These searches do not establish that the current catalogue offers accessories.
+
+The page's current GSC-observed title is `Tata Ace Spare Parts | Souviks`; its cached description says there are 74 active listings and reminds users to verify exact variant, year, engine and recorded application. The evidence supports keeping the page focused on spare parts and exact fitment. It does not justify adding an accessories claim, promoting unverified vehicle fitments or changing the current product-category order: Suspension & Steering remains the largest recorded group (21 products), followed by Engine Components (15) and Filters (12). The two exact product-reference rows already resolve to displayed catalogue categories.
 
 ## Remaining priorities
 
