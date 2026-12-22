@@ -100,7 +100,7 @@ def catalogue_mpn_value(product: dict[str, Any]) -> str:
     Never derive MPN from the Souviks internal SKU, HSN, GTIN, OEM lists,
     alternate references or cross-reference arrays.
     """
-    if product.get("suppress_public_part_number") is True:
+    if product.get("suppress_product_schema_identifiers") is True:
         return ""
     if product.get("manufacturer_part_number_is_composite"):
         raw = product.get("manufacturer_part_number")
@@ -432,11 +432,11 @@ def inspect_product_page(path: Path, product: dict[str, Any]) -> dict[str, Any]:
 
     expected_mpn = catalogue_mpn_value(product)
     schema_mpn = SPACE_RE.sub(" ", str(product_node.get("mpn") or "").strip())
-    if not noindex and product.get("suppress_public_part_number") is True:
+    if not noindex and product.get("suppress_product_schema_identifiers") is True:
         if "mpn" in product_node:
-            errors.append("Product.mpn must be omitted because public part-number disclosure is suppressed")
+            errors.append("Product.mpn must be omitted because Product schema identifier suppression is active")
         if "identifier" in product_node:
-            errors.append("Product.identifier must be omitted because public part-number disclosure is suppressed")
+            errors.append("Product.identifier must be omitted because Product schema identifier suppression is active")
     elif not noindex and expected_mpn and schema_mpn != expected_mpn:
         errors.append(f"Product.mpn {schema_mpn!r} does not match catalogue part number {expected_mpn!r}")
     gtin_present = has_explicit_gtin(product, product_node)
