@@ -133,6 +133,9 @@ window.RFQ.submitStandalone = async function (form) {
             rfq_items: window.RFQ.formatSubmissionItems(items)
         };
 
+        // The atomic RFQ RPC has returned and the persisted RFQ has been validated.
+        // Count the lead independently of the subsequent notification email.
+        window.souviksAnalytics?.trackLead("rfq");
         try {
             await emailjs.send(
                 "service_trsy6ll",
@@ -150,7 +153,6 @@ window.RFQ.submitStandalone = async function (form) {
             );
         }
 
-        window.souviksAnalytics?.trackLead("rfq");
         try {
             const cleared = await window.RFQ.clear();
             if (cleared === false) {
@@ -189,8 +191,20 @@ window.RFQ.submitStandalone = async function (form) {
         payload
     );
 
-    await window.SouviksAttribution?.recordLead?.(reference, "rfq_guest", payload);
-    window.souviksAnalytics?.trackLead("rfq_guest");
+    const guestLeadResult = await window.SouviksAttribution?.recordLead?.(
+        reference,
+        "rfq_guest",
+        payload
+    );
+    if (guestLeadResult?.recorded === true) {
+        window.souviksAnalytics?.trackLead("rfq_guest");
+    } else {
+        SouviksErrors?.log(
+            "[Souviks RFQ] Guest lead record was not confirmed; GA4 lead event was not emitted.",
+            guestLeadResult?.reason || "no_record_confirmation",
+            "warn"
+        );
+    }
     try {
         const cleared = await window.RFQ.clear();
         if (cleared === false) {

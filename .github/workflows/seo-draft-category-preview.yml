@@ -1,0 +1,408 @@
+name: SEO Draft Category Preview Build
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - ".github/workflows/seo-draft-category-preview.yml"
+      - "docs/seo/ashok-leyland-2516-page-brief.md"
+      - "docs/seo/tata-intra-page-brief.md"
+      - "index.html"
+      - "en/index.html"
+      - "hi/index.html"
+      - "bn/index.html"
+      - "en/*.html"
+      - "en/**/*.html"
+      - "bn/*.html"
+      - "bn/**/*.html"
+      - "hi/*.html"
+      - "hi/**/*.html"
+      - "assets/data/categories.json"
+      - "assets/data/vehicles.json"
+      - "en/brands/tata-genuine-parts.html"
+      - "bn/brands/tata-genuine-parts.html"
+      - "hi/brands/tata-genuine-parts.html"
+      - "en/brands/tvs-girling.html"
+      - "bn/brands/tvs-girling.html"
+      - "hi/brands/tvs-girling.html"
+      - "en/vehicles/tata-signa.html"
+      - "bn/vehicles/tata-signa.html"
+      - "hi/vehicles/tata-signa.html"
+      - "en/vehicles/tata-lpt.html"
+      - "bn/vehicles/tata-lpt.html"
+      - "hi/vehicles/tata-lpt.html"
+      - "en/vehicles/tata-ace.html"
+      - "bn/vehicles/tata-ace.html"
+      - "hi/vehicles/tata-ace.html"
+      - "bn/products/885425092829-set-of-3-cp-pr-crb-190-dia.html"
+      - "hi/products/885425092829-set-of-3-cp-pr-crb-190-dia.html"
+      - "bn/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html"
+      - "hi/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html"
+      - "assets/data/catalogue-index.json"
+      - "assets/data/product-offer-facts-approval-*.json"
+      - "assets/data/product-mpn-evidence-*.json"
+      - "assets/data/vehicle-compatibility-overrides-2026-12-05.json"
+      - "assets/data/product-description-overrides-2026-12-19.json"
+      - "assets/data/product-meta-description-overrides-2026-12-21.json"
+      - "scripts/catalogue/apply_product_description_overrides.py"
+      - "scripts/audit/test_tvs_girling_29068161_fitment_guard.py"
+      - "scripts/catalogue/enrich_entities.py"
+      - "scripts/catalogue/generate_missing_brand_pages.py"
+      - "scripts/audit/test_entity_titles.py"
+      - "scripts/audit/test_entity_group_navigation.py"
+      - "scripts/catalogue/product_card.py"
+      - "scripts/catalogue/application_display.py"
+      - "scripts/catalogue/build.py"
+      - "scripts/catalogue/product_seo.py"
+      - "scripts/catalogue/product_title.py"
+      - "scripts/audit/test_product_seo.py"
+      - "scripts/audit/test_priority_product_page_seo_output.py"
+      - "scripts/audit/merchant_readiness.py"
+      - "scripts/audit/test_merchant_readiness.py"
+      - "scripts/audit/structured_data.py"
+      - "scripts/catalogue/apply_def_product_accuracy_correction.py"
+      - "scripts/catalogue/apply_seo_catalogue_slug_corrections.py"
+      - "scripts/audit/test_entity_category_rendered_output.py"
+      - "scripts/audit/test_tata_signa_page_output.py"
+      - "scripts/audit/test_tata_lpt_page_output.py"
+      - "scripts/audit/test_tata_ace_page_output.py"
+      - "scripts/audit/test_ashok_leyland_2516_page_output.py"
+      - "scripts/audit/test_tata_intra_page_output.py"
+      - "scripts/catalogue/sync_hreflang.py"
+      - "scripts/js/refresh_versions.py"
+      - "assets/js/bundles/vehicle.js"
+      - "assets/js/bundles/brand.js"
+      - "assets/js/bundles/category.js"
+      - "scripts/audit/test_vehicle_page_layout.py"
+      - "scripts/audit/test_entity_localized_copy.py"
+      - "scripts/audit/test_hreflang_sync.py"
+      - "scripts/audit/test_def_product_page_output.py"
+      - "scripts/audit/test_seo_catalogue_slug_corrections.py"
+      - "en/categories/**"
+      - "hi/categories/**"
+      - "bn/categories/**"
+      - "en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html"
+      - "bn/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html"
+      - "hi/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html"
+      - "bn/products/886720000003-assy-water-pump-tata-acemagic.html"
+      - "hi/products/886720000003-assy-water-pump-tata-acemagic.html"
+      - "en/products/885425092829-set-of-3-cp-pr-crb-190-dia.html"
+      - "en/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html"
+      - "en/products/554629100109-concentric-slave-cylinder-assy-bs6.html"
+      - "en/products/554629100110-clutch-master-cylinder-with-hose-bs6.html"
+      - "bn/products/554629100110-clutch-master-cylinder-with-hose-bs6.html"
+      - "hi/products/554629100110-clutch-master-cylinder-with-hose-bs6.html"
+      - "en/products/272425000235-clutch-set-assy-dia-215-bs6.html"
+      - "bn/products/272425000235-clutch-set-assy-dia-215-bs6.html"
+      - "hi/products/272425000235-clutch-set-assy-dia-215-bs6.html"
+      - "en/products/272425400235-clutch-cover-assy-dia-215-bs6.html"
+      - "bn/products/272425400235-clutch-cover-assy-dia-215-bs6.html"
+      - "hi/products/272425400235-clutch-cover-assy-dia-215-bs6.html"
+      - "en/products/570918130102-oil-filter-element-spinon-bs4.html"
+      - "bn/products/570918130102-oil-filter-element-spinon-bs4.html"
+      - "hi/products/570918130102-oil-filter-element-spinon-bs4.html"
+      - "en/products/tata-genuine-208230100108-accelerator-cable-3105-mm-bs3.html"
+      - "bn/products/tata-genuine-208230100108-accelerator-cable-3105-mm-bs3.html"
+      - "hi/products/tata-genuine-208230100108-accelerator-cable-3105-mm-bs3.html"
+      - "en/products/886409000006-kit-filter-element-15l22l-bs6.html"
+      - "bn/products/886409000006-kit-filter-element-15l22l-bs6.html"
+      - "hi/products/886409000006-kit-filter-element-15l22l-bs6.html"
+      - "en/products/texspin-tx-6396sc-clutch-release-bearing-for-ashok-leyland-1-75-6s-gb-380-dia-bs6.html"
+      - "bn/products/texspin-tx-6396sc-clutch-release-bearing-for-ashok-leyland-1-75-6s-gb-380-dia-bs6.html"
+      - "hi/products/texspin-tx-6396sc-clutch-release-bearing-for-ashok-leyland-1-75-6s-gb-380-dia-bs6.html"
+      - "bn/products/554629100109-concentric-slave-cylinder-assy-bs6.html"
+      - "hi/products/554629100109-concentric-slave-cylinder-assy-bs6.html"
+      - "bn/products/278618999994-oil-filter-element-spinon-bs4.html"
+      - "hi/products/278618999994-oil-filter-element-spinon-bs4.html"
+
+      - "en/products/278618999994-oil-filter-element-spinon-bs4.html"
+      - "en/products/886335000005-ace-crown-wheel-and-pinion-set-39x8.html"
+      - "en/products/886720000003-assy-water-pump-tata-acemagic.html"
+      - "en/products/886720000004-water-pump-2518-e3-mod-high-flow.html"
+      - "en/products/lf0902800-lf9028.html"
+      - "en/products/wabco-300003086-ddu-repair-kit.html"
+
+permissions:
+  actions: read
+  checks: read
+  contents: write
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: souviks-seo-category-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    outputs:
+      candidate_ref: ${{ steps.capture-candidate.outputs.candidate_ref }}
+    if: ${{ github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'github-actions[bot]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out PR head
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Apply guarded SEO catalogue slug corrections
+        run: python3 scripts/catalogue/apply_seo_catalogue_slug_corrections.py
+
+      - name: Correct the Tata Genuine DEF source record
+        run: python3 scripts/catalogue/apply_def_product_accuracy_correction.py
+
+      - name: Apply reviewed product description accuracy overrides
+        run: python3 scripts/catalogue/apply_product_description_overrides.py
+
+      - name: Generate entity pages from canonical catalogue data
+        run: python3 scripts/catalogue/enrich_entities.py
+
+      - name: Generate product pages and SEO projections
+        run: python3 scripts/catalogue/build.py
+
+      - name: Refresh entity pages from the final catalogue projection
+        run: python3 scripts/catalogue/enrich_entities.py
+
+      - name: Synchronize India-targeted locale alternates
+        run: python3 scripts/catalogue/sync_hreflang.py
+
+      - name: Refresh immutable asset cache versions
+        run: python3 scripts/js/refresh_versions.py
+
+      - name: Verify entity gallery, thumbnail and immutable bundle contracts
+        run: python3 scripts/audit/test_vehicle_page_layout.py
+
+      - name: Verify localized entity copy and vehicle SEO descriptions
+        run: python3 scripts/audit/test_entity_localized_copy.py
+
+      - name: Verify search-informed entity group navigation
+        run: python3 scripts/audit/test_entity_group_navigation.py
+
+      - name: Verify document and CollectionPage structured-data titles
+        run: python3 scripts/audit/test_entity_titles.py
+
+      - name: Verify hreflang transformation contract
+        run: python3 scripts/audit/test_hreflang_sync.py
+
+      - name: Verify browser LCP diagnostic route classification
+        run: node scripts/audit/test_lcp_diagnostic_routes.mjs
+
+      - name: Verify generated category SEO output
+        run: python3 scripts/audit/test_entity_category_rendered_output.py
+
+      - name: Verify generated Tata Signa vehicle SEO output
+        run: python3 scripts/audit/test_tata_signa_page_output.py
+
+      - name: Verify generated Tata LPT vehicle SEO output
+        run: python3 scripts/audit/test_tata_lpt_page_output.py
+
+      - name: Verify generated Tata Ace vehicle SEO output
+        run: python3 scripts/audit/test_tata_ace_page_output.py
+
+      - name: Verify generated Ashok Leyland 2516 vehicle SEO output
+        run: python3 scripts/audit/test_ashok_leyland_2516_page_output.py
+
+      - name: Verify generated Tata Intra vehicle SEO output
+        run: python3 scripts/audit/test_tata_intra_page_output.py
+
+      - name: Verify generated Tata Genuine DEF product page
+        run: python3 scripts/audit/test_def_product_page_output.py
+
+      - name: Verify generated priority product SEO output
+        run: python3 scripts/audit/test_priority_product_page_seo_output.py
+
+      - name: Verify TVS Girling 29068161 and 29068117 fitment guards
+        run: python3 scripts/audit/test_tvs_girling_29068161_fitment_guard.py
+
+      - name: Test product SEO helper contracts
+        run: python3 scripts/audit/test_product_seo.py
+
+      - name: Test Merchant Center readiness audit
+        run: python3 scripts/audit/test_merchant_readiness.py
+
+      - name: Audit generated Product and BreadcrumbList structured data
+        run: python3 scripts/audit/structured_data.py
+
+      - name: Audit Merchant Center product readiness
+        run: python3 scripts/audit/merchant_readiness.py --report-file "$RUNNER_TEMP/merchant-readiness-report.json"
+
+      - name: Upload Merchant Center readiness report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: merchant-readiness-report-pr-${{ github.event.pull_request.number }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/merchant-readiness-report.json
+          if-no-files-found: warn
+
+      - name: Verify approved product slug, localized PDPs, redirects and sitemap
+        run: python3 scripts/audit/test_seo_catalogue_slug_corrections.py
+
+      - name: Check generated diff
+        run: git diff --check
+
+      - name: Commit generated SEO priority pages and localized hreflang updates
+        shell: bash
+        env:
+          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          git add -- \
+            index.html \
+            en/index.html \
+            hi/index.html \
+            bn/index.html \
+            assets/data/catalogue-index.json \
+            assets/data/products.json \
+            assets/data/vehicles.json \
+            assets/data/search.json \
+            sitemaps/products.xml \
+            en/categories/filters.html \
+            en/categories/brakes.html \
+            en/categories/bearings.html \
+            en/categories/clutch-parts.html \
+            en/categories/suspension-steering.html \
+            hi/categories/filters.html \
+            hi/categories/brakes.html \
+            hi/categories/bearings.html \
+            hi/categories/clutch-parts.html \
+            hi/categories/suspension-steering.html \
+            bn/categories/filters.html \
+            bn/categories/brakes.html \
+            bn/categories/bearings.html \
+            bn/categories/clutch-parts.html \
+            bn/categories/suspension-steering.html \
+            en/brands/tata-genuine-parts.html \
+            bn/brands/tata-genuine-parts.html \
+            hi/brands/tata-genuine-parts.html \
+            en/brands/tvs-girling.html \
+            bn/brands/tvs-girling.html \
+            hi/brands/tvs-girling.html \
+            en/vehicles/tata-signa.html \
+            bn/vehicles/tata-signa.html \
+            hi/vehicles/tata-signa.html \
+            en/vehicles/tata-lpt.html \
+            bn/vehicles/tata-lpt.html \
+            hi/vehicles/tata-lpt.html \
+            en/vehicles/tata-ace.html \
+            bn/vehicles/tata-ace.html \
+            hi/vehicles/tata-ace.html \
+            en/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
+            hi/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
+            bn/products/tata-genuine-parts-886399000003-tata-genuine-def-20l-bucket.html \
+            en/products/885425092829-set-of-3-cp-pr-crb-190-dia.html \
+            bn/products/885425092829-set-of-3-cp-pr-crb-190-dia.html \
+            hi/products/885425092829-set-of-3-cp-pr-crb-190-dia.html \
+            bn/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html \
+            hi/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html \
+            en/products/885425102829-kit-clpr-plate-tata-ace-wbrg.html \
+            en/products/554629100109-concentric-slave-cylinder-assy-bs6.html \
+            en/products/554629100110-clutch-master-cylinder-with-hose-bs6.html \
+            bn/products/554629100110-clutch-master-cylinder-with-hose-bs6.html \
+            hi/products/554629100110-clutch-master-cylinder-with-hose-bs6.html \
+            en/products/272425000235-clutch-set-assy-dia-215-bs6.html \
+            bn/products/272425000235-clutch-set-assy-dia-215-bs6.html \
+            hi/products/272425000235-clutch-set-assy-dia-215-bs6.html \
+            en/products/272425400235-clutch-cover-assy-dia-215-bs6.html \
+            bn/products/272425400235-clutch-cover-assy-dia-215-bs6.html \
+            hi/products/272425400235-clutch-cover-assy-dia-215-bs6.html \
+            en/products/570918130102-oil-filter-element-spinon-bs4.html \
+            bn/products/570918130102-oil-filter-element-spinon-bs4.html \
+            hi/products/570918130102-oil-filter-element-spinon-bs4.html \
+            en/products/tata-genuine-208230100108-accelerator-cable-3105-mm-bs3.html \
+            bn/products/tata-genuine-208230100108-accelerator-cable-3105-mm-bs3.html \
+            hi/products/tata-genuine-208230100108-accelerator-cable-3105-mm-bs3.html \
+            en/products/886409000006-kit-filter-element-15l22l-bs6.html \
+            bn/products/886409000006-kit-filter-element-15l22l-bs6.html \
+            hi/products/886409000006-kit-filter-element-15l22l-bs6.html \
+            en/products/texspin-tx-6396sc-clutch-release-bearing-for-ashok-leyland-1-75-6s-gb-380-dia-bs6.html \
+            bn/products/texspin-tx-6396sc-clutch-release-bearing-for-ashok-leyland-1-75-6s-gb-380-dia-bs6.html \
+            hi/products/texspin-tx-6396sc-clutch-release-bearing-for-ashok-leyland-1-75-6s-gb-380-dia-bs6.html \
+            bn/products/554629100109-concentric-slave-cylinder-assy-bs6.html \
+            hi/products/554629100109-concentric-slave-cylinder-assy-bs6.html \
+            bn/products/278618999994-oil-filter-element-spinon-bs4.html \
+            hi/products/278618999994-oil-filter-element-spinon-bs4.html \
+            en/products/278618999994-oil-filter-element-spinon-bs4.html \
+            en/products/lf0902800-lf9028.html \
+            en/products/19606200-filter-assy-kit.html \
+            en/products/29068117-clutch-master-cylinder.html \
+            en/products/29068117-cmc-assy-29066705-tml-25153515.html \
+            en/products/wabco-300003086-ddu-repair-kit.html \
+            en/products/886335000005-ace-crown-wheel-and-pinion-set-39x8.html \
+            en/products/886720000003-assy-water-pump-tata-acemagic.html \
+            bn/products/886720000003-assy-water-pump-tata-acemagic.html \
+            hi/products/886720000003-assy-water-pump-tata-acemagic.html \
+            en/products/886720000004-water-pump-2518-e3-mod-high-flow.html \
+            ':(glob)en/*.html' \
+            ':(glob)en/**/*.html' \
+            ':(glob)bn/*.html' \
+            ':(glob)bn/**/*.html' \
+            ':(glob)hi/*.html' \
+            ':(glob)hi/**/*.html'
+
+          if git diff --cached --quiet; then
+            echo "Generated category/product HTML and catalogue projections already match the approved source data."
+            exit 0
+          fi
+
+          if ! python3 -c 'import subprocess,sys; d=subprocess.run(["git","diff","--cached","--unified=0","--no-ext-diff"],check=True,capture_output=True,text=True).stdout; meaningful=any(line.startswith(("+","-")) and not line.startswith(("+++","---")) and bool(line[1:].strip()) for line in d.splitlines()); sys.exit(0 if meaningful else 1)'; then
+            echo "::notice::Skipping generated commit because only blank or whitespace-only lines changed."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build approved SEO category preview pages"
+          git push origin "HEAD:${HEAD_BRANCH}"
+
+      - name: Capture generated candidate revision
+        id: capture-candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "candidate_ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  final-regression-matrix:
+    name: Final Regression Matrix (generated candidate)
+    needs: generate
+    uses: ./.github/workflows/final-regression-matrix.yml
+    with:
+      candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
+
+  secret-scan:
+    name: Secret Scan (generated candidate)
+    needs: generate
+    uses: ./.github/workflows/secret-scan.yml
+    with:
+      candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
+    secrets: inherit
+
+  refactor-static-javascript:
+    name: JavaScript Architecture (generated candidate)
+    needs: generate
+    uses: ./.github/workflows/refactor-static-javascript.yml
+    with:
+      candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
+
+  business-accessibility-contract:
+    name: Business and Accessibility Contract (generated candidate)
+    needs: generate
+    uses: ./.github/workflows/a45-a50-contract.yml
+    with:
+      candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
+
+  preview-performance:
+    name: SEO Preview and Draft Layout Diagnostics (generated candidate)
+    needs: generate
+    uses: ./.github/workflows/pr-preview-performance.yml
+    with:
+      candidate_ref: ${{ needs.generate.outputs.candidate_ref }}
+      base_ref: ${{ github.event.pull_request.base.sha }}

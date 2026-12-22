@@ -2,7 +2,7 @@
   "schema_version": 1,
   "approved_on": "2026-12-05",
   "source": "ASK standard brake-lining technical-details workbook and current catalogue fitment audit",
-  "note": "Apply exact-source vehicle compatibility corrections. Bosch Rotating Machines, Starters and Alternators Auto Electrical Spares Manual V6.0 (2023) supports the additional model applications for SKUs SVKS000257, SVKS000259 and SVKS000260; Universal and Tractors remain compatibility-application buckets, not vehicle models. Corrected 8 December 2026: removed unsupported inherited model tags and replaced them only with the exact vehicle applications named by the cited supplier/manufacturer references; model-neutral or unresolved items retain no vehicle mapping.",
+  "note": "Apply exact-source vehicle compatibility corrections. Bosch Rotating Machines, Starters and Alternators Auto Electrical Spares Manual V6.0 (2023) supports the additional model applications for SKUs SVKS000257, SVKS000259 and SVKS000260; Universal and Tractors remain compatibility-application buckets, not vehicle models. Corrected 8 December 2026: removed unsupported inherited model tags and replaced them only with the exact vehicle applications named by the cited supplier/manufacturer references; model-neutral or unresolved items retain no vehicle mapping. 19 December 2026: SKU SVKS000484 (TVS Girling 29068161) is deliberately unmapped to a vehicle. The supplier invoice identifies a Tata TML clutch master-cylinder assembly; the TVS part-number index narrows it to the TML LPO series but does not specify the chassis/model or clutch actuation configuration. Keep system-level applications only until an exact LPO variant is source-verified. 19 December 2026: SKU SVKS000482 (TVS Girling 29068117) is mapped to Tata 2515 and Tata 3515, consistent with the exact TVS part-number index entry and the supplier references. Do not retain a generic Tata LPT tag. The separate active SKU SVKS000119 carries the same brand part number and OE reference; these separate stock records are not merged because their catalogue pricing differs and stock-record identity needs separate review.",
   "product_vehicle_overrides": {
     "SVKS002676": [
       "Tata 1618",
@@ -111,6 +111,11 @@
     "SVKS000986": [
       "Tata LPK 2518"
     ],
-    "SVKS001107": []
+    "SVKS001107": [],
+    "SVKS000484": [],
+    "SVKS000482": [
+      "Tata 2515",
+      "Tata 3515"
+    ]
   }
 }

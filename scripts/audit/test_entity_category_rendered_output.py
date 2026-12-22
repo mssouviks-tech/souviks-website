@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""Verify generated HTML for the five approved English category SEO titles."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
+
+from enrich_entities import ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT  # noqa: E402
+
+APPROVED = {
+    "filters": {
+        "title": "Truck Filters for Commercial Vehicles in India | Souviks",
+        "h1": "Filters",
+    },
+    "brakes": {
+        "title": "Truck & Bus Brake Components | Souviks",
+        "h1": "Brakes",
+    },
+    "bearings": {
+        "title": "Commercial Vehicle Bearings | Souviks",
+        "h1": "Bearings",
+    },
+    "clutch-parts": {
+        "title": "Truck Clutch Parts & Components | Souviks",
+        "h1": "Clutch Parts",
+    },
+    "suspension-steering": {
+        "title": "Truck Suspension & Steering Parts | Souviks",
+        "h1": "Suspension & Steering",
+    },
+}
+
+
+class CategoryPageParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.metadata: dict[str, str] = {}
+        self.links: list[tuple[str, str]] = []
+        self.alternate_hrefs: dict[str, str] = {}
+        self.title_parts: list[str] = []
+        self.h1_parts: list[str] = []
+        self.in_title = False
+        self.in_h1 = False
+        self.gallery_counts: dict[str, int] = {}
+        self.gallery_card_counts: dict[str, int] = {}
+        self.current_gallery_id = ""
+        self.in_gallery_count = False
+        self.gallery_count_parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = {key.casefold(): value or "" for key, value in attrs}
+        if tag == "meta":
+            key = attributes.get("property") or attributes.get("name")
+            if key:
+                self.metadata[key.casefold()] = attributes.get("content", "")
+        elif tag == "link":
+            rel = attributes.get("rel", "").casefold()
+            href = attributes.get("href", "")
+            self.links.append((rel, href))
+            hreflang = attributes.get("hreflang", "").casefold()
+            if "alternate" in rel.split() and hreflang:
+                self.alternate_hrefs[hreflang] = href
+        elif tag == "title":
+            self.in_title = True
+        elif tag == "h1" and not self.h1_parts:
+            self.in_h1 = True
+        elif tag == "section" and "entity-product-gallery" in attributes.get("class", "").split():
+            self.current_gallery_id = attributes.get("id", "")
+            if self.current_gallery_id:
+                self.gallery_card_counts[self.current_gallery_id] = 0
+        elif tag == "article" and self.current_gallery_id and "product-card" in attributes.get("class", "").split():
+            self.gallery_card_counts[self.current_gallery_id] += 1
+        elif tag == "span" and "entity-product-gallery__count" in attributes.get("class", "").split():
+            self.in_gallery_count = True
+            self.gallery_count_parts = []
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title:
+            self.title_parts.append(data)
+        if self.in_h1:
+            self.h1_parts.append(data)
+        if self.in_gallery_count:
+            self.gallery_count_parts.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.in_title = False
+        elif tag == "h1":
+            self.in_h1 = False
+        elif tag == "span" and self.in_gallery_count:
+            count_match = re.search(r"\d+", "".join(self.gallery_count_parts))
+            if self.current_gallery_id and count_match:
+                self.gallery_counts[self.current_gallery_id] = int(count_match.group(0))
+            self.in_gallery_count = False
+            self.gallery_count_parts = []
+        elif tag == "section" and self.current_gallery_id:
+            self.current_gallery_id = ""
+
+    @property
+    def title(self) -> str:
+        return "".join(self.title_parts).strip()
+
+    @property
+    def h1(self) -> str:
+        return "".join(self.h1_parts).strip()
+
+    @property
+    def canonical(self) -> str:
+        for rel, href in self.links:
+            if "canonical" in rel.split():
+                return href
+        return ""
+
+
+class GeneratedCategoryTitleTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        categories = json.loads(
+            (ROOT / "assets" / "data" / "categories.json").read_text(encoding="utf-8")
+        )
+        cls.categories = {item.get("id"): item for item in categories}
+        cls.catalogue = json.loads(
+            (ROOT / "assets" / "data" / "catalogue-index.json").read_text(encoding="utf-8")
+        )
+
+    def test_approved_titles_reach_generated_document_and_social_metadata(self) -> None:
+        for slug, expected in APPROVED.items():
+            with self.subTest(category=slug):
+                record = self.categories[slug]
+                seo = record.get("seo", {})
+                self.assertTrue(seo.get("apply_title_to_page"))
+                self.assertEqual(seo.get("title"), expected["title"])
+                self.assertFalse(seo.get("apply_h1_to_page", False))
+
+                page_path = ROOT / "en" / "categories" / f"{slug}.html"
+                parser = CategoryPageParser()
+                parser.feed(page_path.read_text(encoding="utf-8"))
+
+                self.assertEqual(parser.title, expected["title"])
+                self.assertEqual(parser.metadata.get("og:title"), expected["title"])
+                self.assertEqual(parser.metadata.get("twitter:title"), expected["title"])
+                description = parser.metadata.get("description", "").strip()
+                self.assertGreaterEqual(len(description), 70)
+                self.assertLessEqual(len(description), 158)
+                self.assertNotIn("The listed range.", description)
+                if slug == "filters":
+                    self.assertEqual(
+                        description,
+                        "Browse 113 truck filter parts in India at Souviks, including Fleetguard, Leyparts, Tata Genuine Parts, Bosch and Mahle. Confirm part and engine fitment.",
+                    )
+                elif slug == "suspension-steering":
+                    self.assertEqual(
+                        description,
+                        "Souviks supplies 571 truck suspension and steering parts, including leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment.",
+                    )
+                elif slug == "clutch-parts":
+                    self.assertEqual(
+                        description,
+                        "Commercial vehicle clutch parts at Souviks: 83 listings for assemblies, boosters, covers, discs and kits. Check part reference and vehicle fitment.",
+                    )
+                self.assertEqual(parser.h1, expected["h1"])
+                self.assertEqual(
+                    parser.canonical,
+                    f"https://www.souviks.co.in/en/categories/{slug}",
+                )
+                robots = parser.metadata.get("robots", "").casefold()
+                self.assertIn("index", robots)
+                self.assertNotIn("noindex", robots)
+
+    def test_brakes_and_bearings_hero_copy_is_present_in_generated_pages(self) -> None:
+        expected = {
+            "brakes": {
+                "en": (
+                    "Souviks lists 412 active commercial-vehicle brake parts, including brake linings, "
+                    "brake valves, brake chambers, brake hardware, brake assemblies, brake drums, "
+                    "brake hoses, slack adjusters and actuators."
+                ),
+                "hi": "Souviks की Brakes श्रेणी में 412 सक्रिय कमर्शियल-वाहन ब्रेक पार्ट्स सूचीबद्ध हैं:",
+                "bn": "Souviks-এর Brakes বিভাগে 412টি সক্রিয় বাণিজ্যিক-যানের ব্রেক পার্ট তালিকাভুক্ত:",
+            },
+            "bearings": {
+                "en": (
+                    "Souviks lists 161 active commercial-vehicle bearing parts, including kingpin "
+                    "bearings, taper roller bearings, center bearings and clutch release bearings."
+                ),
+                "hi": "Souviks की Bearings श्रेणी में 161 सक्रिय कमर्शियल-वाहन बेयरिंग पार्ट्स सूचीबद्ध हैं:",
+                "bn": "Souviks-এর Bearings বিভাগে 161টি সক্রিয় বাণিজ্যিক-যানের বেয়ারিং পার্ট তালিকাভুক্ত:",
+            },
+        }
+        for category_id, languages in expected.items():
+            for language, phrase in languages.items():
+                with self.subTest(category=category_id, language=language):
+                    page_path = ROOT / language / "categories" / f"{category_id}.html"
+                    page = page_path.read_text(encoding="utf-8")
+                    self.assertIn(phrase, page)
+
+    def test_brakes_and_bearings_meta_descriptions_are_localized_in_generated_html(self) -> None:
+        expected = {
+            "brakes": {
+                "en": (
+                    "Browse 412 truck and bus brake parts at Souviks, including brake linings, "
+                    "valves, chambers, drums and actuators. Check part number and vehicle fitment."
+                ),
+                "hi": (
+                    "Souviks पर 412 कमर्शियल वाहन ब्रेक पार्ट्स देखें: ब्रेक लाइनिंग, वाल्व, "
+                    "चैंबर, ड्रम और एक्टुएटर। ऑर्डर से पहले पार्ट नंबर और वाहन फिटमेंट जाँचें।"
+                ),
+                "bn": (
+                    "Souviks-এ 412টি বাণিজ্যিক-যানের ব্রেক পার্ট দেখুন: ব্রেক লাইনিং, ভালভ, "
+                    "চেম্বার, ড্রাম ও অ্যাকচুয়েটর। অর্ডারের আগে পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
+                ),
+            },
+            "bearings": {
+                "en": (
+                    "Browse 161 commercial-vehicle bearings at Souviks: kingpin, taper roller, "
+                    "center and clutch release types. Check part number and fitment."
+                ),
+                "hi": (
+                    "Souviks पर 161 कमर्शियल वाहन बेयरिंग पार्ट्स देखें: किंगपिन, टेपर रोलर, "
+                    "सेंटर और क्लच रिलीज़ बेयरिंग। ऑर्डर से पहले पार्ट नंबर और फिटमेंट जाँचें।"
+                ),
+                "bn": (
+                    "Souviks-এ 161টি বাণিজ্যিক-যানের বেয়ারিং পার্ট দেখুন: কিংপিন, টেপার রোলার, "
+                    "সেন্টার ও ক্লাচ রিলিজ বেয়ারিং। অর্ডারের আগে পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
+                ),
+            },
+        }
+        for category_id, languages in expected.items():
+            for language, description in languages.items():
+                with self.subTest(category=category_id, language=language):
+                    parser = CategoryPageParser()
+                    page_path = ROOT / language / "categories" / f"{category_id}.html"
+                    parser.feed(page_path.read_text(encoding="utf-8"))
+                    self.assertEqual(parser.metadata.get("description"), description)
+                    self.assertEqual(parser.metadata.get("og:description"), description)
+                    self.assertEqual(parser.metadata.get("twitter:description"), description)
+                    self.assertGreaterEqual(len(description), 70)
+                    self.assertLessEqual(len(description), 158)
+
+    def test_clutch_description_and_social_metadata_are_localized_in_generated_html(self) -> None:
+        expected_descriptions = {
+            "en": (
+                "Commercial vehicle clutch parts at Souviks: 83 listings for assemblies, "
+                "boosters, covers, discs and kits. Check part reference and vehicle fitment."
+            ),
+            "hi": (
+                "Souviks पर 83 व्यावसायिक-वाहन क्लच पार्ट्स देखें: असेंबली, बूस्टर, "
+                "कवर, डिस्क और किट। ऑर्डर से पहले पार्ट नंबर और वाहन फिटमेंट जाँचें।"
+            ),
+            "bn": (
+                "Souviks-এ 83টি বাণিজ্যিক-যানের ক্লাচ পার্ট দেখুন: অ্যাসেম্বলি, বুস্টার, "
+                "কভার, ডিস্ক ও কিট। অর্ডারের আগে পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
+            ),
+        }
+        for language, expected in expected_descriptions.items():
+            with self.subTest(language=language):
+                parser = CategoryPageParser()
+                page_path = ROOT / language / "categories" / "clutch-parts.html"
+                parser.feed(page_path.read_text(encoding="utf-8"))
+                self.assertEqual(parser.metadata.get("description"), expected)
+                self.assertEqual(parser.metadata.get("og:description"), expected)
+                self.assertEqual(parser.metadata.get("twitter:description"), expected)
+                self.assertGreaterEqual(len(expected), 70)
+                self.assertLessEqual(len(expected), 158)
+
+    def test_priority_category_hreflang_is_region_targeted_and_reciprocal(self) -> None:
+        for slug in APPROVED:
+            expected = {
+                "en-in": f"https://www.souviks.co.in/en/categories/{slug}",
+                "bn-in": f"https://www.souviks.co.in/bn/categories/{slug}",
+                "hi-in": f"https://www.souviks.co.in/hi/categories/{slug}",
+                "x-default": f"https://www.souviks.co.in/en/categories/{slug}",
+            }
+            for language in ("en", "hi", "bn"):
+                with self.subTest(category=slug, language=language):
+                    parser = CategoryPageParser()
+                    page_path = ROOT / language / "categories" / f"{slug}.html"
+                    parser.feed(page_path.read_text(encoding="utf-8"))
+                    self.assertEqual(parser.alternate_hrefs, expected)
+                    self.assertEqual(
+                        parser.canonical,
+                        f"https://www.souviks.co.in/{language}/categories/{slug}",
+                    )
+
+    def test_generated_subcategory_galleries_preserve_totals_and_bound_card_previews(self) -> None:
+        for slug in APPROVED:
+            expected: dict[str, int] = {}
+            for product in self.catalogue:
+                if product.get("active") is False or product.get("category_id") != slug:
+                    continue
+                subcategory_id = str(product.get("subcategory_id") or "").strip()
+                if not subcategory_id:
+                    continue
+                gallery_id = f"category-{slug}-{subcategory_id}"
+                expected[gallery_id] = expected.get(gallery_id, 0) + 1
+
+            self.assertTrue(expected, f"{slug}: expected at least one active subcategory gallery")
+            for language in ("en", "hi", "bn"):
+                with self.subTest(category=slug, language=language):
+                    parser = CategoryPageParser()
+                    page_path = ROOT / language / "categories" / f"{slug}.html"
+                    parser.feed(page_path.read_text(encoding="utf-8"))
+                    self.assertEqual(
+                        parser.gallery_counts,
+                        expected,
+                        f"{slug}/{language}: rendered gallery totals must match active catalogue products",
+                    )
+                    expected_previews = {
+                        gallery_id: min(total, ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT)
+                        for gallery_id, total in expected.items()
+                    }
+                    self.assertEqual(
+                        parser.gallery_card_counts,
+                        expected_previews,
+                        f"{slug}/{language}: each gallery must render only the bounded card preview",
+                    )
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

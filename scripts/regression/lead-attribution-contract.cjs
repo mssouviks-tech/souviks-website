@@ -50,9 +50,14 @@ for (const [label, source, leadType] of [
   ["request part", requestPart, "request_part"],
   ["guest RFQ", standaloneSubmit, "rfq_guest"],
 ]) {
-  assert.ok(
-    source.includes('recordLead?.(payload.lead_id, "' + leadType + '", payload)') ||
-    source.includes('recordLead?.(reference, "' + leadType + '", payload)'),
+  const leadRecordPatterns = {
+    contact: /recordLead\?\.\(\s*(?:payload\.lead_id|reference)\s*,\s*["']contact["']\s*,\s*payload\s*\)/s,
+    request_part: /recordLead\?\.\(\s*(?:payload\.lead_id|reference)\s*,\s*["']request_part["']\s*,\s*payload\s*\)/s,
+    rfq_guest: /recordLead\?\.\(\s*(?:payload\.lead_id|reference)\s*,\s*["']rfq_guest["']\s*,\s*payload\s*\)/s,
+  };
+  assert.match(
+    source,
+    leadRecordPatterns[leadType],
     label + " must persist a sales lead using its correct type"
   );
 }
@@ -80,4 +85,60 @@ assert.ok(
 );
 assert.doesNotMatch(requestPart, /^\s*emailjs\.init\(/m, "Request-a-Part must not run an unguarded EmailJS initializer during page setup.");
 assert.ok(requestPartPage.includes("@emailjs/browser@4/dist/email.min.js"), "The Request-a-Part regression must validate against the loaded EmailJS Browser SDK major version.");
+// A GA4 lead is counted only when the first-party lead RPC confirms storage.
+assert.match(
+  contact,
+  /const leadResult = await window\.SouviksAttribution\?\.recordLead\?\.\(\s*payload\.lead_id,\s*"contact",\s*payload\s*\);/s
+);
+assert.match(
+  contact,
+  /if \(leadResult\?\.recorded === true\) \{[\s\S]*?trackLead\("contact"\);/
+);
+
+// Secure PDP handoffs already count a start on the PDP; do not double-count on arrival.
+assert.match(
+  requestPart,
+  /let requestPartStarted = false;[\s\S]*?if \(pdpHandoff\) requestPartStarted = true;/
+);
+assert.match(
+  requestPart,
+  /const markRequestPartStarted = event => \{[\s\S]*?target\?\.matches\?\.\("input:not\(#website\), textarea, select"\)[\s\S]*?trackEvent\?\.\("request_part_start"/
+);
+// Direct query-prefilled Request-a-Part submissions still get a start if no field was edited.
+assert.match(
+  requestPart,
+  /if \(!payload\.name \|\| !payload\.phone \|\| !payload\.requirement\) return;[\s\S]*?markRequestPartStarted\(\);/
+);
+
+// Request-a-Part keeps EmailJS delivery confirmation separate from persisted leads.
+assert.match(
+  requestPart,
+  /if \(emailSent\) \{\s*window\.souviksAnalytics\?\.trackEvent\?\.\("request_part_submit"/s
+);
+assert.match(
+  requestPart,
+  /if \(leadRecorded\) \{\s*window\.souviksAnalytics\?\.trackLead\?\.\("request_part"\)/s
+);
+
+// Authenticated RFQs are counted only after the atomic RPC has returned a valid RFQ.
+const atomicRfqIndex = standaloneSubmit.indexOf('const { data: rfq, error: rfqError } = await supabaseClient.rpc(');
+const authenticatedRfqLeadIndex = standaloneSubmit.indexOf('window.souviksAnalytics?.trackLead("rfq");');
+const authenticatedRfqEmailIndex = standaloneSubmit.indexOf('await emailjs.send(', atomicRfqIndex);
+assert.ok(
+  atomicRfqIndex >= 0 &&
+  authenticatedRfqLeadIndex > atomicRfqIndex &&
+  authenticatedRfqEmailIndex > authenticatedRfqLeadIndex,
+  "authenticated RFQ lead event must follow the persisted RFQ and precede EmailJS notification"
+);
+
+// Guest RFQs emit a lead event only when first-party storage confirms it.
+assert.match(
+  standaloneSubmit,
+  /const guestLeadResult = await window\.SouviksAttribution\?\.recordLead\?\.\(\s*reference,\s*"rfq_guest",\s*payload\s*\);/s
+);
+assert.match(
+  standaloneSubmit,
+  /if \(guestLeadResult\?\.recorded === true\) \{[\s\S]*?trackLead\("rfq_guest"\);/
+);
+
 console.log("[Lead attribution contract] PASS — persistent UTM/click/referrer capture, safe attribution RPC recording, and authenticated RFQ attribution.");
