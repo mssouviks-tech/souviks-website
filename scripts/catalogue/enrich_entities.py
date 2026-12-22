@@ -854,6 +854,19 @@ def localized_entity_description(kind, item, products, language):
                 "কিংপিন, টেপার রোলার, সেন্টার ও ক্লাচ রিলিজ বেয়ারিং। অর্ডারের আগে পার্ট নম্বর, "
                 "মাপ ও অ্যাসেম্বলি অবস্থান মিলিয়ে নিন।"
             )
+        if category_id == "clutch-parts":
+            if lang == "hi":
+                return (
+                    f"Souviks की Clutch Parts श्रेणी में {count} सक्रिय कमर्शियल-वाहन क्लच पार्ट्स सूचीबद्ध हैं: "
+                    "क्लच मास्टर सिलेंडर, क्लच रिलीज़ बेयरिंग, क्लच प्लेट, क्लच कवर, क्लच किट और क्लच असेंबली। "
+                    "ऑर्डर से पहले पार्ट नंबर और दर्ज वाहन/इंजन एप्लिकेशन मिलाएँ।"
+                )
+            return (
+                f"Souviks-এর Clutch Parts বিভাগে {count}টি সক্রিয় বাণিজ্যিক-যানের ক্লাচ পার্ট তালিকাভুক্ত: "
+                "ক্লাচ মাস্টার সিলিন্ডার, ক্লাচ রিলিজ বেয়ারিং, ক্লাচ প্লেট, ক্লাচ কভার, ক্লাচ কিট ও ক্লাচ অ্যাসেম্বলি। "
+                "অর্ডারের আগে পার্ট নম্বর ও নথিভুক্ত গাড়ি/ইঞ্জিনের প্রয়োগ মিলিয়ে নিন।"
+            )
+
         if lang == "hi":
             return (
                 f"Souviks की {name} श्रेणी में {count} सक्रिय वाणिज्यिक-वाहन स्पेयर पार्ट्स सूचीबद्ध हैं। "
@@ -1185,6 +1198,18 @@ CATEGORY_HERO_COPY = {
         "short_description": (
             "Commercial-vehicle bearings: {count} active parts across kingpin, taper roller, "
             "center and clutch release bearing groups."
+        ),
+    },
+    "clutch-parts": {
+        "verified_count": 83,
+        "description": (
+            "Souviks lists {count} active commercial-vehicle clutch parts, including clutch master cylinders, "
+            "clutch release bearings, clutch plates, covers, kits and assemblies. Confirm the part reference "
+            "and recorded vehicle/engine application before ordering."
+        ),
+        "short_description": (
+            "Commercial-vehicle clutch parts: {count} active listings across master cylinders, release bearings, "
+            "plates, covers, kits and assemblies."
         ),
     },
     "filters": {
