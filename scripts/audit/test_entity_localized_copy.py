@@ -50,7 +50,7 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         self.assertIn("Fuel Water Separator", bengali)
         self.assertNotEqual(bengali, "English fallback")
 
-    def test_brakes_and_bearings_hero_and_localized_intro_copy_use_verified_groups(self) -> None:
+    def test_brakes_bearings_and_clutch_hero_and_localized_intro_copy_use_verified_groups(self) -> None:
         cases = {
             "brakes": {
                 "count": 440,
@@ -83,6 +83,21 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
                 "hi_terms": ("161 सक्रिय", "किंगपिन", "टेपर रोलर", "क्लच रिलीज़ बेयरिंग", "आयाम"),
                 "bn_terms": ("161টি সক্রিয়", "কিংপিন", "টেপার রোলার", "ক্লাচ রিলিজ বেয়ারিং", "মাপ"),
             },
+            "clutch-parts": {
+                "count": 83,
+                "hero_terms": (
+                    "clutch master cylinders",
+                    "clutch release bearings",
+                    "clutch plates",
+                    "covers",
+                    "kits and assemblies",
+                    "part reference",
+                    "vehicle/engine application",
+                ),
+                "short_terms": ("master cylinders", "release bearings", "plates", "covers", "kits and assemblies"),
+                "hi_terms": ("83 सक्रिय", "क्लच मास्टर सिलेंडर", "क्लच रिलीज़ बेयरिंग", "दर्ज वाहन/इंजन एप्लिकेशन"),
+                "bn_terms": ("83টি সক্রিয়", "ক্লাচ মাস্টার সিলিন্ডার", "ক্লাচ রিলিজ বেয়ারিং", "নথিভুক্ত গাড়ি/ইঞ্জিনের প্রয়োগ"),
+            },
         }
         for category_id, case in cases.items():
             item = {"id": category_id, "name": category_id.title(), "description": "Generic fallback"}
@@ -102,6 +117,9 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
                     self.assertIn(term, bengali)
                 self.assertIn(str(case["count"]), hero)
                 self.assertNotEqual(hero, "Generic fallback")
+
+        self.assertEqual(category_hero_description("clutch-parts", 82, "Stale fallback"), "Stale fallback")
+        self.assertEqual(category_short_description("clutch-parts", 82, "Stale fallback"), "Stale fallback")
 
     def test_clutch_category_meta_description_covers_multiple_real_subcategories(self) -> None:
         subcategory_counts = (
