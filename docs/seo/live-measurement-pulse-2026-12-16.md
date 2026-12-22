@@ -366,7 +366,7 @@ A read-only aggregate query was run against the live Supabase project. No names,
 |---|---:|---|---|
 | `sales_leads` | 2 | 5 October 2026 | 2 RFQ / received |
 | `rfqs` | 2 | 5 October 2026 | 2 submitted |
-| `orders` | 8 | 21 October 2026 | 3 paid / processing; 5 failed / cancelled |
+| `orders` | 8 | 22 October 2026 (04:52 IST) | 3 paid / processing; 5 failed / cancelled |
 
 No new rows were recorded in `sales_leads`, `rfqs` or `orders` during either 9–16 December or 17–23 December 2026. The two lead records have not advanced beyond received in this aggregate view.
 
