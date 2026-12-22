@@ -447,6 +447,7 @@ class ProductSeoTests(unittest.TestCase):
                 self.assertGreaterEqual(len(snippet), 70)
                 self.assertLessEqual(len(snippet), 158)
                 if product.get("suppress_public_part_number"):
+                    self.assertEqual(product_part_number(product), "")
                     self.assertNotIn(product["part_number"], snippet)
                 else:
                     self.assertIn(product["part_number"], snippet)

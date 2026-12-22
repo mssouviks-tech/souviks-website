@@ -2371,8 +2371,8 @@ def reconcile_catalogue_projections():
             "id": text(p.get("id")),
             "slug": text(p.get("slug")),
             "part_number": part,
-            "manufacturer_part_number": text(p.get("manufacturer_part_number")),
-            "manufacturer_part_numbers": [text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else [],
+            "manufacturer_part_number": "" if p.get("suppress_public_part_number") else text(p.get("manufacturer_part_number")),
+            "manufacturer_part_numbers": [] if p.get("suppress_public_part_number") else ([text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else []),
             "manufacturer_part_number_is_composite": bool(p.get("manufacturer_part_number_is_composite")),
             "suppress_product_schema_identifiers": bool(p.get("suppress_product_schema_identifiers")),
             "suppress_public_part_number": bool(p.get("suppress_public_part_number")),
@@ -2497,8 +2497,8 @@ def reconcile_catalogue_projections():
             "applications": public_applications(p.get("applications")),
             "vehicles": vehicles,
             "part_number": part,
-            "manufacturer_part_number": text(p.get("manufacturer_part_number")),
-            "manufacturer_part_numbers": [text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else [],
+            "manufacturer_part_number": "" if p.get("suppress_public_part_number") else text(p.get("manufacturer_part_number")),
+            "manufacturer_part_numbers": [] if p.get("suppress_public_part_number") else ([text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else []),
             "manufacturer_part_number_is_composite": bool(p.get("manufacturer_part_number_is_composite")),
             "alternate_part_numbers": list(p.get("alternate_part_numbers") or []),
             "oem_numbers": list(p.get("oem_numbers") or []),
@@ -2816,8 +2816,8 @@ def reconcile_catalogue_projections():
             seeded["schema"] = {}
             seeded["created_at"] = text(product.get("created_at") or template_data.get("created_at"))
             seeded["updated_at"] = text(product.get("updated_at") or product.get("catalogue_updated_at"))
-            seeded["manufacturer_part_number"] = text(product.get("manufacturer_part_number"))
-            seeded["manufacturer_part_numbers"] = list(product.get("manufacturer_part_numbers") or ([seeded["manufacturer_part_number"]] if seeded["manufacturer_part_number"] else []))
+            seeded["manufacturer_part_number"] = "" if product.get("suppress_public_part_number") else text(product.get("manufacturer_part_number"))
+            seeded["manufacturer_part_numbers"] = [] if product.get("suppress_public_part_number") else list(product.get("manufacturer_part_numbers") or ([seeded["manufacturer_part_number"]] if seeded["manufacturer_part_number"] else []))
 
             # Bring visible PDP identity fields across with the embedded data.
             page = replace_row_value(page, ("Part Number", "भाग संख्या", "पार्ट नंबर", "পার্ট নম্বর", "পার্ট নং"), part or "Available on request")
@@ -3076,8 +3076,8 @@ def reconcile_catalogue_projections():
             data["category"] = data["category_name"]
             data["part_number"] = part
             data["partNumber"] = part
-            data["manufacturer_part_number"] = text(product.get("manufacturer_part_number"))
-            data["manufacturer_part_numbers"] = list(
+            data["manufacturer_part_number"] = "" if product.get("suppress_public_part_number") else text(product.get("manufacturer_part_number"))
+            data["manufacturer_part_numbers"] = [] if product.get("suppress_public_part_number") else list(
                 product.get("manufacturer_part_numbers")
                 or ([data["manufacturer_part_number"]] if data["manufacturer_part_number"] else [])
             )

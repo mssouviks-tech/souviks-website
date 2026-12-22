@@ -556,8 +556,9 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
         for family, (slug, expected_sku, expected_name) in pages.items():
             for language in ("en", "bn", "hi"):
                 with self.subTest(family=family, language=language):
+                    html_source = (ROOT / language / "products" / f"{slug}.html").read_text(encoding="utf-8")
                     parser = ProductMetadataParser()
-                    parser.feed((ROOT / language / "products" / f"{slug}.html").read_text(encoding="utf-8"))
+                    parser.feed(html_source)
                     product = _structured_product(parser)
                     title = "".join(parser.title_parts).strip()
                     description = parser.metadata.get("description", "")
@@ -569,6 +570,18 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                         self.assertNotIn("TXL 3 - 5SG + 5KG", description)
                         visible_text = " ".join(parser.visible_text_parts)
                         self.assertIn("Available on request", visible_text)
+                        product_data_match = re.search(r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});', html_source, flags=re.S)
+                        self.assertIsNotNone(product_data_match, "Missing embedded product data")
+                        product_data = json.loads(product_data_match.group(1))
+                        self.assertEqual(product_data.get("part_number"), "")
+                        self.assertEqual(product_data.get("manufacturer_part_number"), "")
+                        self.assertEqual(product_data.get("manufacturer_part_numbers"), [])
+                        purchase_button = re.search(r'<button\b(?=[^>]*\bpdp-add-to-purchase-cart\b)[^>]*>', html_source, flags=re.I | re.S)
+                        self.assertIsNotNone(purchase_button, "Missing purchase control")
+                        self.assertNotIn("TXL 3 - 5SG + 5KG", purchase_button.group(0))
+                        inquiry_input = re.search(r'<input\b(?=[^>]*\bid=["\']pdpInquiryPartNumber["\'])[^>]*>', html_source, flags=re.I | re.S)
+                        self.assertIsNotNone(inquiry_input, "Missing part-number inquiry control")
+                        self.assertNotIn("TXL 3 - 5SG + 5KG", inquiry_input.group(0))
                     if family == "superior":
                         self.assertEqual(product.get("mpn"), "TXL 3 - 5SG + 5KG")
                         self.assertIn("identifier", product)
