@@ -551,7 +551,18 @@ class MerchantReadinessTests(unittest.TestCase):
         }
         self.assertEqual(catalogue_mpn_value(product), "")
         self.assertEqual(
-            catalogue_mpn_value({"part_number": "UNVERIFIED", "suppress_public_part_number": True}),
+            catalogue_mpn_value({
+                "part_number": "",
+                "manufacturer_part_number": "212103035-0201",
+                "suppress_public_part_number": True,
+            }),
+            "212103035-0201",
+        )
+        self.assertEqual(
+            catalogue_mpn_value({
+                "part_number": "UNVERIFIED-SHARED-CODE",
+                "suppress_product_schema_identifiers": True,
+            }),
             "",
         )
         self.assertEqual(catalogue_mpn_value({"part_number": "MP  58"}), "MP 58")
@@ -582,6 +593,7 @@ class MerchantReadinessTests(unittest.TestCase):
             self.product,
             part_number="TXL 3 - 5SG + 5KG",
             suppress_public_part_number=True,
+            suppress_product_schema_identifiers=True,
         )
         offer = {
             "@type": "Offer",
