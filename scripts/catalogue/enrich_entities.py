@@ -1750,17 +1750,17 @@ def entity_meta_description(kind, item, products, language):
         if clean(item.get("id")) == "clutch-parts":
             if lang == "en":
                 return _bounded_meta_description(
-                    f"Commercial vehicle clutch parts at Souviks: {count} listings for "
-                    "assemblies, boosters, covers, discs and kits. Check part reference and vehicle fitment."
+                    f"Clutch parts at Souviks: {count} listings for master cylinders, release bearings, "
+                    "plates, covers, kits and assemblies. Check part reference and vehicle fitment."
                 )
             if lang == "hi":
                 return _bounded_meta_description(
-                    f"Souviks पर {count} व्यावसायिक-वाहन क्लच पार्ट्स देखें: "
-                    "असेंबली, बूस्टर, कवर, डिस्क और किट। ऑर्डर से पहले पार्ट नंबर और वाहन फिटमेंट जाँचें।"
+                    f"Souviks पर {count} कमर्शियल-वाहन क्लच पार्ट्स देखें: "
+                    "मास्टर सिलेंडर, रिलीज़ बेयरिंग, प्लेट, कवर, किट और असेंबली। पार्ट नंबर और फिटमेंट जाँचें।"
                 )
             return _bounded_meta_description(
                 f"Souviks-এ {count}টি বাণিজ্যিক-যানের ক্লাচ পার্ট দেখুন: "
-                "অ্যাসেম্বলি, বুস্টার, কভার, ডিস্ক ও কিট। অর্ডারের আগে পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
+                "মাস্টার সিলিন্ডার, রিলিজ বেয়ারিং, প্লেট, কভার, কিট ও অ্যাসেম্বলি। পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
             )
 
     if lang == "en":
