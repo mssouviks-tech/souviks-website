@@ -17,6 +17,7 @@ from merchant_readiness import (
     build_mpn_review_queue,
     catalogue_mpn_value,
     inspect_product_page,
+    load_catalogue,
     jsonld_nodes,
     money,
     types,
@@ -549,6 +550,10 @@ class MerchantReadinessTests(unittest.TestCase):
             "gtin13": "8901234567890",
         }
         self.assertEqual(catalogue_mpn_value(product), "")
+        self.assertEqual(
+            catalogue_mpn_value({"part_number": "UNVERIFIED", "suppress_public_part_number": True}),
+            "",
+        )
         self.assertEqual(catalogue_mpn_value({"part_number": "MP  58"}), "MP 58")
         self.assertEqual(
             catalogue_mpn_value({
@@ -558,6 +563,19 @@ class MerchantReadinessTests(unittest.TestCase):
             }),
             "BOLT-1 + NUT-2",
         )
+
+    def test_reviewed_product_schema_identity_suppression_is_applied_to_merchant_audit(self) -> None:
+        by_id, _ = load_catalogue()
+        premium = by_id["SVKS000770"]
+        superior = by_id["SVKS000556"]
+
+        self.assertTrue(premium.get("suppress_public_part_number"))
+        self.assertTrue(premium.get("suppress_product_schema_identifiers"))
+        self.assertEqual(premium.get("part_number"), "TXL 3 - 5SG + 5KG")
+        self.assertEqual(catalogue_mpn_value(premium), "")
+
+        self.assertFalse(superior.get("suppress_public_part_number", False))
+        self.assertEqual(catalogue_mpn_value(superior), "TXL 3 - 5SG + 5KG")
 
     def test_mpn_review_queue_records_evidence_without_inventing_candidates(self) -> None:
         products = [
