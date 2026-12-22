@@ -18,7 +18,7 @@ def require(condition: bool, message: str) -> None:
 def main() -> int:
     site_core = read("assets/js/site-core.js")
     product_page = read("assets/js/product/product-page.js")
-    product_renderer = read("assets/js/product/products.js")
+    pdp_markup = read("en/products/lf0902800-lf9028.html")
     request_part = read("assets/js/bundles/request-part.js")
 
     require(
@@ -73,7 +73,7 @@ def main() -> int:
 
     require(
         all(
-            field in product_renderer
+            field in pdp_markup
             for field in (
                 'id="pdpInquiryName"',
                 'id="pdpInquiryPhone"',
@@ -82,7 +82,7 @@ def main() -> int:
                 'id="pdpInquiryRequirement"',
             )
         ),
-        "the rendered inquiry form must expose the fields consumed by the handler",
+        "the rendered product-detail page must expose every inquiry field consumed by the handler",
     )
     require(
         'window.sessionStorage.getItem(PDP_INQUIRY_HANDOFF_KEY)' in request_part
