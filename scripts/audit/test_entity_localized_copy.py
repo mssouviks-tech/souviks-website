@@ -53,7 +53,7 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
     def test_brakes_and_bearings_hero_and_localized_intro_copy_use_verified_groups(self) -> None:
         cases = {
             "brakes": {
-                "count": 412,
+                "count": 440,
                 "hero_terms": (
                     "brake linings",
                     "brake valves",
@@ -66,8 +66,8 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
                     "actuators",
                 ),
                 "short_terms": ("brake linings", "brake valves", "chambers", "drums", "actuators"),
-                "hi_terms": ("412 सक्रिय", "ब्रेक लाइनिंग", "ब्रेक वाल्व", "ब्रेक चैंबर", "एक्सल"),
-                "bn_terms": ("412টি সক্রিয়", "ব্রেক লাইনিং", "ব্রেক ভালভ", "ব্রেক চেম্বার", "অ্যাক্সেল"),
+                "hi_terms": ("440 सक्रिय", "ब्रेक लाइनिंग", "ब्रेक वाल्व", "ब्रेक चैंबर", "एक्सल"),
+                "bn_terms": ("440টি সক্রিয়", "ব্রেক লাইনিং", "ব্রেক ভালভ", "ব্রেক চেম্বার", "অ্যাক্সেল"),
             },
             "bearings": {
                 "count": 161,
@@ -430,15 +430,15 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
 
     def test_suspension_steering_meta_prioritizes_verified_category_groups(self) -> None:
         item = {"id": "suspension-steering", "name": "Suspension & Steering"}
-        category_products = [{}] * 571
+        category_products = [{}] * 588
 
         meta = entity_meta_description("category", item, category_products, "en")
-        hero = category_hero_description("suspension-steering", 571, "")
-        short = category_short_description("suspension-steering", 571, "")
+        hero = category_hero_description("suspension-steering", 588, "")
+        short = category_short_description("suspension-steering", 588, "")
 
         self.assertEqual(
             meta,
-            "Souviks supplies 571 truck suspension and steering parts, including "
+            "Souviks supplies 588 truck suspension and steering parts, including "
             "leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment.",
         )
         self.assertLessEqual(len(meta), 158)
@@ -453,18 +453,18 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
     def test_brakes_and_bearings_meta_descriptions_are_localized_and_bounded(self) -> None:
         cases = {
             "brakes": {
-                "count": 412,
+                "count": 440,
                 "expected": {
                     "en": (
-                        "Browse 412 truck and bus brake parts at Souviks, including brake linings, "
+                        "Browse 440 truck and bus brake parts at Souviks, including brake linings, "
                         "valves, chambers, drums and actuators. Check part number and vehicle fitment."
                     ),
                     "hi": (
-                        "Souviks पर 412 कमर्शियल वाहन ब्रेक पार्ट्स देखें: ब्रेक लाइनिंग, वाल्व, "
+                        "Souviks पर 440 कमर्शियल वाहन ब्रेक पार्ट्स देखें: ब्रेक लाइनिंग, वाल्व, "
                         "चैंबर, ड्रम और एक्टुएटर। ऑर्डर से पहले पार्ट नंबर और वाहन फिटमेंट जाँचें।"
                     ),
                     "bn": (
-                        "Souviks-এ 412টি বাণিজ্যিক-যানের ব্রেক পার্ট দেখুন: ব্রেক লাইনিং, ভালভ, "
+                        "Souviks-এ 440টি বাণিজ্যিক-যানের ব্রেক পার্ট দেখুন: ব্রেক লাইনিং, ভালভ, "
                         "চেম্বার, ড্রাম ও অ্যাকচুয়েটর। অর্ডারের আগে পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
                     ),
                 },
