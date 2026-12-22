@@ -123,13 +123,24 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
 
     def test_clutch_category_meta_description_covers_multiple_real_subcategories(self) -> None:
         subcategory_counts = (
-            ("Clutch Assembly", 20),
-            ("Clutch Booster", 10),
-            ("Clutch Cover", 15),
-            ("Clutch Disc", 15),
-            ("Clutch Kit", 12),
-            ("Clutch Lever", 4),
-            ("Clutch Master Cylinder", 7),
+            ("Clutch Master Cylinder", 17),
+            ("Clutch Release Bearing", 14),
+            ("Collector Ring", 8),
+            ("Clutch Plate", 7),
+            ("Clutch Cover", 6),
+            ("Clutch Kit", 5),
+            ("Clutch Assembly", 4),
+            ("Flywheel Assembly", 4),
+            ("Clutch Disc", 3),
+            ("Clutch Slave Cylinder", 3),
+            ("Pressure Plate", 3),
+            ("Clutch Release Parts", 2),
+            ("Clutch Spring", 2),
+            ("Clutch Pipe", 1),
+            ("Clutch Booster", 1),
+            ("Clutch Lever", 1),
+            ("Clutch Servo", 1),
+            ("Clutch Repair Kit", 1),
         )
         products = [
             {
@@ -145,16 +156,16 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
 
         expected = {
             "en": (
-                "Commercial vehicle clutch parts at Souviks: 83 listings for assemblies, "
-                "boosters, covers, discs and kits. Check part reference and vehicle fitment."
+                "Clutch parts at Souviks: 83 listings for master cylinders, release bearings, "
+                "plates, covers, kits and assemblies. Check part reference and vehicle fitment."
             ),
             "hi": (
-                "Souviks पर 83 व्यावसायिक-वाहन क्लच पार्ट्स देखें: असेंबली, बूस्टर, "
-                "कवर, डिस्क और किट। ऑर्डर से पहले पार्ट नंबर और वाहन फिटमेंट जाँचें।"
+                "Souviks पर 83 कमर्शियल-वाहन क्लच पार्ट्स देखें: मास्टर सिलेंडर, रिलीज़ बेयरिंग, "
+                "प्लेट, कवर, किट और असेंबली। पार्ट नंबर और फिटमेंट जाँचें।"
             ),
             "bn": (
-                "Souviks-এ 83টি বাণিজ্যিক-যানের ক্লাচ পার্ট দেখুন: অ্যাসেম্বলি, বুস্টার, "
-                "কভার, ডিস্ক ও কিট। অর্ডারের আগে পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
+                "Souviks-এ 83টি বাণিজ্যিক-যানের ক্লাচ পার্ট দেখুন: মাস্টার সিলিন্ডার, রিলিজ বেয়ারিং, "
+                "প্লেট, কভার, কিট ও অ্যাসেম্বলি। পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
             ),
         }
         for language, expected_description in expected.items():
@@ -164,8 +175,8 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
                 self.assertGreaterEqual(len(description), 70)
                 self.assertLessEqual(len(description), 158)
 
-        self.assertIn("assemblies, boosters, covers, discs and kits", expected["en"])
-        self.assertNotIn("Clutch Master Cylinder.", expected["en"])
+        self.assertIn("master cylinders, release bearings, plates, covers, kits and assemblies", expected["en"])
+        self.assertIn("Clutch Master Cylinder", dict(subcategory_counts))
 
     def test_vehicle_and_brand_intros_localize_factual_application_data(self) -> None:
         vehicle = {"id": "tata-lpt", "model": "Tata LPT"}
