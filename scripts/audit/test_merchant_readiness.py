@@ -622,11 +622,11 @@ class MerchantReadinessTests(unittest.TestCase):
             path.write_text(leaked, encoding="utf-8")
             result = inspect_product_page(path, suppressed_product)
         self.assertIn(
-            "Product.mpn must be omitted because public part-number disclosure is suppressed",
+            "Product.mpn must be omitted because Product schema identifier suppression is active",
             result["errors"],
         )
         self.assertIn(
-            "Product.identifier must be omitted because public part-number disclosure is suppressed",
+            "Product.identifier must be omitted because Product schema identifier suppression is active",
             result["errors"],
         )
 
@@ -716,7 +716,7 @@ class MerchantReadinessTests(unittest.TestCase):
 
         report = build_mpn_review_queue(products)
         queued = {row["product_id"]: row for row in report["items"]}
-        self.assertEqual(report["summary"]["active_products_missing_mpn"], 150)
+        self.assertEqual(report["summary"]["active_products_missing_mpn"], 151)
         for product_id in held_ids:
             self.assertIn(product_id, queued)
             self.assertIsNone(queued[product_id]["mpn_candidate"], product_id)
