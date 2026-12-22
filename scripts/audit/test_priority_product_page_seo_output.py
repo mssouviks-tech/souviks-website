@@ -238,6 +238,7 @@ TARGETS = {
         "expected_schema_name": "Premium Grease 5KG Texspin",
         "required_title_terms": ("Premium Grease 5KG Texspin",),
         "part_required_in_meta": False,
+        "part_required_in_title": False,
         "expect_no_mpn": True,
         "required_description_terms": (
             "Premium Grease",
@@ -251,6 +252,7 @@ TARGETS = {
             "current pack label and supplier invoice",
             "equipment manufacturer's grease specification",
             "compatibility with the grease already in use",
+            "Available on request",
         ),
     },
     "29068117-clutch-master-cylinder": {
@@ -453,8 +455,13 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 self.assertLessEqual(len(description), 158, description)
                 if expected.get("part_required_in_meta", True):
                     self.assertIn(expected["part"], description)
+                elif "part_required_in_meta" in expected:
+                    self.assertNotIn(expected["part"], description)
                 self.assertIn(expected["brand"].casefold(), title.casefold())
-                self.assertIn(expected["part"], title)
+                if expected.get("part_required_in_title", True):
+                    self.assertIn(expected["part"], title)
+                elif "part_required_in_title" in expected:
+                    self.assertNotIn(expected["part"], title)
                 for term in expected["required_title_terms"]:
                     self.assertIn(term.casefold(), title.casefold())
                 self.assertFalse(
@@ -552,9 +559,16 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     parser = ProductMetadataParser()
                     parser.feed((ROOT / language / "products" / f"{slug}.html").read_text(encoding="utf-8"))
                     product = _structured_product(parser)
+                    title = "".join(parser.title_parts).strip()
+                    description = parser.metadata.get("description", "")
                     self.assertEqual(product.get("sku"), expected_sku)
                     self.assertEqual(product.get("name"), expected_name)
                     self.assertEqual(parser.canonical, f"{BASE}/{language}/products/{slug}")
+                    if family == "premium":
+                        self.assertNotIn("TXL 3 - 5SG + 5KG", title)
+                        self.assertNotIn("TXL 3 - 5SG + 5KG", description)
+                        visible_text = " ".join(parser.visible_text_parts)
+                        self.assertIn("Available on request", visible_text)
                     if family == "superior":
                         self.assertEqual(product.get("mpn"), "TXL 3 - 5SG + 5KG")
                         self.assertIn("identifier", product)

@@ -313,8 +313,14 @@ def _approved_product_meta_description_override(
         raise ValueError(f"{product_id}: meta-description override brand does not match the catalogue.")
 
     part_number = product_part_number(product)
+    source_part_number = clean_text(product.get("part_number") or product.get("partNumber") or product.get("manufacturer_part_number"))
     expected_part_number = clean_text(record.get("part_number"))
-    if product.get("suppress_public_part_number") is True or part_number != expected_part_number:
+    part_required_in_meta = record.get("part_required_in_meta", True) is not False
+    if source_part_number != expected_part_number:
+        raise ValueError(f"{product_id}: meta-description override part identity does not match the catalogue.")
+    if product.get("suppress_public_part_number") is True and part_required_in_meta:
+        raise ValueError(f"{product_id}: meta-description override requires a part number that is suppressed on the public page.")
+    if product.get("suppress_public_part_number") is not True and part_number != expected_part_number:
         raise ValueError(f"{product_id}: meta-description override part identity does not match the catalogue.")
 
     candidate = record.get(str(language or "en").lower())
@@ -326,8 +332,10 @@ def _approved_product_meta_description_override(
     candidate = SPACE_RE.sub(" ", candidate).strip()
     if not MIN_META_DESCRIPTION <= len(candidate) <= limit:
         raise ValueError(f"{product_id}: meta-description override must be between 70 and {limit} characters.")
-    if part_number and part_number.casefold() not in candidate.casefold():
+    if part_required_in_meta and part_number and part_number.casefold() not in candidate.casefold():
         raise ValueError(f"{product_id}: meta-description override must retain the complete public part number.")
+    if not part_required_in_meta and part_number and part_number.casefold() in candidate.casefold():
+        raise ValueError(f"{product_id}: meta-description override must not publish the suppressed part number.")
     return candidate
 
 

@@ -66,7 +66,8 @@
     "SVKS000770": {
       "brand": "Texspin",
       "part_number": "TXL 3 - 5SG + 5KG",
-      "en": "Texspin Premium Grease 5 kg pack. Confirm product code, grade and equipment specification against the current pack label before ordering."
+      "en": "Texspin Premium Grease 5 kg pack. Confirm product code, grade and equipment specification against the current pack label before ordering.",
+      "part_required_in_meta": false
     }
   },
   "note": " 22 December 2026: user confirms SKU SVKS000770 is the separate Premium Grease 5 kg product, and SVKS000556 is Superior Grease. Use Premium Grease in the snippet, but do not claim TXL1-5IP+ as the current code until the current pack label/invoice is checked. Keep both PDPs distinct and self-canonical."

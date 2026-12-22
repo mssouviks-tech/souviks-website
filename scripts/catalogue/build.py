@@ -96,6 +96,7 @@ def apply_product_schema_identifier_suppressions(catalogue_by_id: dict[str, dict
         ):
             raise SystemExit(f"Product schema identity suppression evidence no longer matches the catalogue for {product_id}")
         product["suppress_product_schema_identifiers"] = True
+        product["suppress_public_part_number"] = True
 
 
 def strip_pdp_inquiry_field_names(source: str) -> str:
@@ -155,6 +156,22 @@ def strip_pdp_inquiry_field_names(source: str) -> str:
 
     return aside_pattern.sub(clean_aside, source)
 
+
+def suppress_public_part_number_markup(source_html: str) -> str:
+    """Remove an unverified part reference from PDP purchase and inquiry controls."""
+    import re
+
+    def blank_attribute(match: re.Match[str]) -> str:
+        return match.group(1) + '""'
+
+    source_html = re.sub(
+        r'(<button\b(?=[^>]*\bpdp-add-to-purchase-cart\b)[^>]*\bdata-part=)(["\']).*?\2',
+        blank_attribute, source_html, flags=re.I | re.S,
+    )
+    return re.sub(
+        r'(<input\b(?=[^>]*\bid=["\']pdpInquiryPartNumber["\'])[^>]*\bvalue=)(["\']).*?\2',
+        blank_attribute, source_html, flags=re.I | re.S,
+    )
 
 def valid_product_image(path: pathlib.Path) -> bool:
     """Validate a local product image, including safe, well-formed SVG assets."""
@@ -2349,7 +2366,7 @@ def reconcile_catalogue_projections():
         return text(p.get("part_number") or p.get("partNumber"))
     
     def product_from_catalogue(p):
-        part = part_number(p)
+        part = "" if p.get("suppress_public_part_number") else part_number(p)
         return {
             "id": text(p.get("id")),
             "slug": text(p.get("slug")),
@@ -2358,6 +2375,7 @@ def reconcile_catalogue_projections():
             "manufacturer_part_numbers": [text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else [],
             "manufacturer_part_number_is_composite": bool(p.get("manufacturer_part_number_is_composite")),
             "suppress_product_schema_identifiers": bool(p.get("suppress_product_schema_identifiers")),
+            "suppress_public_part_number": bool(p.get("suppress_public_part_number")),
             "alternate_part_numbers": list(p.get("alternate_part_numbers") or []),
             "oem_numbers": list(p.get("oem_numbers") or []),
             "cross_references": list(p.get("cross_references") or []),
@@ -2462,7 +2480,7 @@ def reconcile_catalogue_projections():
         }
     
     def search_from_catalogue(p):
-        part = part_number(p)
+        part = "" if p.get("suppress_public_part_number") else part_number(p)
         name = text(p.get("product_name") or p.get("name"))
         brand = text(p.get("brand_name") or p.get("brand"))
         category = text(p.get("category_name") or p.get("category"))
@@ -2545,7 +2563,7 @@ def reconcile_catalogue_projections():
         projection_fields = (
             "slug", "part_number", "manufacturer_part_number",
             "manufacturer_part_numbers", "manufacturer_part_number_is_composite",
-            "suppress_product_schema_identifiers", "alternate_part_numbers",
+            "suppress_product_schema_identifiers", "suppress_public_part_number", "alternate_part_numbers",
             "oem_numbers", "cross_references", "mrp", "selling_price", "prior_price_30d",
             "price_history_1m", "price_history_3m", "price_history_6m",
             "price_history_all_time", "price_history_since", "approx_weight_g",
@@ -2762,7 +2780,7 @@ def reconcile_catalogue_projections():
             brand = text(product.get("brand_name") or product.get("brand"))
             category = text(product.get("category_name") or product.get("category"))
             subcategory = text(product.get("subcategory_name") or product.get("subcategory"))
-            part = part_number(product)
+            part = "" if product.get("suppress_public_part_number") else part_number(product)
             description = text(product.get("description"))
             applications = public_applications(product.get("applications"))
             vehicles = arr(product.get("vehicles"))
@@ -2803,6 +2821,8 @@ def reconcile_catalogue_projections():
 
             # Bring visible PDP identity fields across with the embedded data.
             page = replace_row_value(page, ("Part Number", "भाग संख्या", "पार्ट नंबर", "পার্ট নম্বর", "পার্ট নং"), part or "Available on request")
+            if product.get("suppress_public_part_number"):
+                page = suppress_public_part_number_markup(page)
             page = replace_row_value(page, ("Brand", "ब्रांड", "ব্র্যান্ড"), brand or "—")
             page = replace_row_value(page, ("Category", "श्रेणी", "विभाग", "বিভাগ", "ক্যাটাগরি"), category or "—")
             page = replace_row_value(page, ("Sub Category", "Subcategory", "उपश्रेणी", "उप-विभाग", "উপ-বিভাগ", "উপবিভাগ"), subcategory or "—")
@@ -3020,7 +3040,7 @@ def reconcile_catalogue_projections():
             canonical = f"https://www.souviks.co.in/{lang}/products/{slug}"
             brand = text(product.get("brand_name") or product.get("brand"))
             name = text(product.get("product_name") or product.get("name"))
-            part = part_number(product)
+            part = "" if product.get("suppress_public_part_number") else part_number(product)
             title = build_product_page_title(
                 brand,
                 part,
@@ -3063,6 +3083,7 @@ def reconcile_catalogue_projections():
             )
             data["manufacturer_part_number_is_composite"] = bool(product.get("manufacturer_part_number_is_composite"))
             data["suppress_product_schema_identifiers"] = bool(product.get("suppress_product_schema_identifiers"))
+            data["suppress_public_part_number"] = bool(product.get("suppress_public_part_number"))
             data["mrp"] = product.get("mrp")
             data["selling_price"] = product.get("selling_price")
             data["gst_rate_percent"] = product.get("gst_rate_percent")
@@ -3379,6 +3400,8 @@ def reconcile_catalogue_projections():
                 count=1,
                 flags=re.I | re.S,
             )
+            if product.get("suppress_public_part_number"):
+                html = suppress_public_part_number_markup(html)
 
             # Publish only high-confidence product HSN on the customer-facing PDP.
             # Provisional/review-required candidates remain in the catalogue and order
