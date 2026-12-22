@@ -577,6 +577,33 @@ class MerchantReadinessTests(unittest.TestCase):
         self.assertFalse(superior.get("suppress_public_part_number", False))
         self.assertEqual(catalogue_mpn_value(superior), "TXL 3 - 5SG + 5KG")
 
+    def test_product_schema_rejects_mpn_when_public_identity_is_suppressed(self) -> None:
+        suppressed_product = dict(
+            self.product,
+            part_number="TXL 3 - 5SG + 5KG",
+            suppress_public_part_number=True,
+        )
+        valid = self.page({"mpn": ""})
+        with tempfile.TemporaryDirectory(dir=ROOT) as directory:
+            path = Path(directory) / "premium-grease.html"
+            path.write_text(valid, encoding="utf-8")
+            result = inspect_product_page(path, suppressed_product)
+        self.assertEqual(result["errors"], [])
+
+        leaked = self.page({"mpn": "TXL 3 - 5SG + 5KG", "identifier": [{"value": "TXL 3 - 5SG + 5KG"}]})
+        with tempfile.TemporaryDirectory(dir=ROOT) as directory:
+            path = Path(directory) / "premium-grease-leaked.html"
+            path.write_text(leaked, encoding="utf-8")
+            result = inspect_product_page(path, suppressed_product)
+        self.assertIn(
+            "Product.mpn must be omitted because public part-number disclosure is suppressed",
+            result["errors"],
+        )
+        self.assertIn(
+            "Product.identifier must be omitted because public part-number disclosure is suppressed",
+            result["errors"],
+        )
+
     def test_mpn_review_queue_records_evidence_without_inventing_candidates(self) -> None:
         products = [
             {
