@@ -390,9 +390,13 @@ class MerchantReadinessTests(unittest.TestCase):
             self.assertEqual(product.get("part_number"), "")
             self.assertEqual(product.get("partNumber"), "")
             self.assertTrue(product.get("suppress_public_part_number"))
-            self.assertEqual(emitted.get("manufacturer_part_number"), values["mpn"])
-            self.assertEqual(emitted.get("manufacturer_part_numbers"), [values["mpn"]])
+            # Public products.json must not expose MPNs that the disclosure
+            # policy suppresses. The generated Product JSON-LD below retains
+            # the source-backed MPN for structured product identification.
+            self.assertEqual(emitted.get("manufacturer_part_number"), "")
+            self.assertEqual(emitted.get("manufacturer_part_numbers"), [])
             self.assertEqual(emitted.get("part_number"), "")
+            self.assertTrue(emitted.get("suppress_public_part_number"))
             self.assertFalse(emitted.get("manufacturer_part_number_is_composite", False))
 
             self.assertEqual(approval.get("source_type"), "sfl_standard_hex_bolt_grade_match")
