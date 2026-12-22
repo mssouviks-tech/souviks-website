@@ -172,7 +172,7 @@ class MerchantReadinessTests(unittest.TestCase):
             if not str(row.get("part_number") or row.get("partNumber") or row.get("manufacturer_part_number") or "").strip()
         ]
         self.assertEqual(len(active_products), 2280)
-        self.assertEqual(len(products_missing_mpn), 168)
+        self.assertEqual(len(products_missing_mpn), 150)
         evidence = json.loads(
             (ROOT / "assets" / "data" / "product-mpn-evidence-2026-12-19.json").read_text(encoding="utf-8")
         )
@@ -228,7 +228,7 @@ class MerchantReadinessTests(unittest.TestCase):
             if not str(row.get("part_number") or row.get("partNumber") or row.get("manufacturer_part_number") or "").strip()
         ]
         self.assertEqual(len(active_products), 2280)
-        self.assertEqual(len(missing_mpn), 168)
+        self.assertEqual(len(missing_mpn), 150)
 
         for product_id, (mpn, spec, catalogue_name) in expected.items():
             product = next(row for row in products if row.get("id") == product_id)
@@ -379,7 +379,7 @@ class MerchantReadinessTests(unittest.TestCase):
             if not str(row.get("part_number") or row.get("partNumber") or row.get("manufacturer_part_number") or "").strip()
         ]
         self.assertEqual(len(active), 2280)
-        self.assertEqual(len(missing), 168)
+        self.assertEqual(len(missing), 150)
 
         for product_id, values in expected.items():
             product = master[product_id]
