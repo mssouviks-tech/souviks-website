@@ -583,14 +583,28 @@ class MerchantReadinessTests(unittest.TestCase):
             part_number="TXL 3 - 5SG + 5KG",
             suppress_public_part_number=True,
         )
-        valid = self.page({}).replace('"mpn": "LF19662",', "", 1)
+        offer = {
+            "@type": "Offer",
+            "url": "https://www.souviks.co.in/en/products/example-product",
+            "priceCurrency": "INR",
+            "price": 1250.50,
+            "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+            "shippingDetails": {"@type": "OfferShippingDetails"},
+            "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy"},
+        }
+        valid = self.page({"offers": offer}).replace('"mpn": "LF19662", ', "", 1)
         with tempfile.TemporaryDirectory(dir=ROOT) as directory:
             path = Path(directory) / "premium-grease.html"
             path.write_text(valid, encoding="utf-8")
             result = inspect_product_page(path, suppressed_product)
         self.assertEqual(result["errors"], [])
 
-        leaked = self.page({"mpn": "TXL 3 - 5SG + 5KG", "identifier": [{"value": "TXL 3 - 5SG + 5KG"}]})
+        leaked = self.page({
+            "mpn": "TXL 3 - 5SG + 5KG",
+            "identifier": [{"value": "TXL 3 - 5SG + 5KG"}],
+            "offers": offer,
+        })
         with tempfile.TemporaryDirectory(dir=ROOT) as directory:
             path = Path(directory) / "premium-grease-leaked.html"
             path.write_text(leaked, encoding="utf-8")
