@@ -153,12 +153,12 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                 if slug == "filters":
                     self.assertEqual(
                         description,
-                        "Browse 113 truck filter parts in India at Souviks, including Fleetguard, Leyparts, Tata Genuine Parts, Bosch and Mahle. Confirm part and engine fitment.",
+                        "Browse 280 truck filter parts in India at Souviks, including Fleetguard, Leyparts, Tata Genuine Parts, Bosch and Mahle. Confirm part and engine fitment.",
                     )
                 elif slug == "suspension-steering":
                     self.assertEqual(
                         description,
-                        "Souviks supplies 571 truck suspension and steering parts, including leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment.",
+                        "Souviks supplies 588 truck suspension and steering parts, including leaf springs, spring pins, tie-rod ends and drag links. Confirm exact fitment.",
                     )
                 elif slug == "clutch-parts":
                     self.assertEqual(
@@ -178,12 +178,12 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
         expected = {
             "brakes": {
                 "en": (
-                    "Souviks lists 412 active commercial-vehicle brake parts, including brake linings, "
+                    "Souviks lists 440 active commercial-vehicle brake parts, including brake linings, "
                     "brake valves, brake chambers, brake hardware, brake assemblies, brake drums, "
                     "brake hoses, slack adjusters and actuators."
                 ),
-                "hi": "Souviks की Brakes श्रेणी में 412 सक्रिय कमर्शियल-वाहन ब्रेक पार्ट्स सूचीबद्ध हैं:",
-                "bn": "Souviks-এর Brakes বিভাগে 412টি সক্রিয় বাণিজ্যিক-যানের ব্রেক পার্ট তালিকাভুক্ত:",
+                "hi": "Souviks की Brakes श्रेणी में 440 सक्रिय कमर्शियल-वाहन ब्रेक पार्ट्स सूचीबद्ध हैं:",
+                "bn": "Souviks-এর Brakes বিভাগে 440টি সক্রিয় বাণিজ্যিক-যানের ব্রেক পার্ট তালিকাভুক্ত:",
             },
             "bearings": {
                 "en": (
@@ -205,15 +205,15 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
         expected = {
             "brakes": {
                 "en": (
-                    "Browse 412 truck and bus brake parts at Souviks, including brake linings, "
+                    "Browse 440 truck and bus brake parts at Souviks, including brake linings, "
                     "valves, chambers, drums and actuators. Check part number and vehicle fitment."
                 ),
                 "hi": (
-                    "Souviks पर 412 कमर्शियल वाहन ब्रेक पार्ट्स देखें: ब्रेक लाइनिंग, वाल्व, "
+                    "Souviks पर 440 कमर्शियल वाहन ब्रेक पार्ट्स देखें: ब्रेक लाइनिंग, वाल्व, "
                     "चैंबर, ड्रम और एक्टुएटर। ऑर्डर से पहले पार्ट नंबर और वाहन फिटमेंट जाँचें।"
                 ),
                 "bn": (
-                    "Souviks-এ 412টি বাণিজ্যিক-যানের ব্রেক পার্ট দেখুন: ব্রেক লাইনিং, ভালভ, "
+                    "Souviks-এ 440টি বাণিজ্যিক-যানের ব্রেক পার্ট দেখুন: ব্রেক লাইনিং, ভালভ, "
                     "চেম্বার, ড্রাম ও অ্যাকচুয়েটর। অর্ডারের আগে পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
                 ),
             },

@@ -273,34 +273,34 @@ class BrandPageTitleTests(unittest.TestCase):
 
 class CategoryPageTitleTests(unittest.TestCase):
     def test_priority_category_hero_and_meta_copy_use_verified_catalogue_groups(self) -> None:
-        filters = category_hero_description("filters", 113, "fallback")
-        suspension = category_hero_description("suspension-steering", 571, "fallback")
-        self.assertIn("113 active commercial-vehicle filter parts", filters)
+        filters = category_hero_description("filters", 280, "fallback")
+        suspension = category_hero_description("suspension-steering", 588, "fallback")
+        self.assertIn("280 active commercial-vehicle filter parts", filters)
         self.assertIn("fuel-water separators", filters)
-        self.assertIn("571 active truck suspension and steering parts", suspension)
+        self.assertIn("588 active truck suspension and steering parts", suspension)
         self.assertIn("tie-rod ends, drag links", suspension)
         self.assertIn("cross holders and half-yokes", suspension)
         self.assertNotIn("steering yokes", suspension)
-        brakes = category_hero_description("brakes", 412, "Existing copy")
+        brakes = category_hero_description("brakes", 440, "Existing copy")
         bearings = category_hero_description("bearings", 161, "Existing copy")
-        self.assertIn("412 active commercial-vehicle brake parts", brakes)
+        self.assertIn("440 active commercial-vehicle brake parts", brakes)
         self.assertIn("161 active commercial-vehicle bearing parts", bearings)
         self.assertEqual(category_hero_description("brakes", 42, "Existing copy"), "Existing copy")
         self.assertEqual(category_short_description("brakes", 42, "Existing copy"), "Existing copy")
 
         filters_meta = entity_meta_description(
-            "category", {"id": "filters", "name": "Filters"}, [{}] * 113, "en"
+            "category", {"id": "filters", "name": "Filters"}, [{}] * 280, "en"
         )
         suspension_meta = entity_meta_description(
-            "category", {"id": "suspension-steering", "name": "Suspension & Steering"}, [{}] * 571, "en"
+            "category", {"id": "suspension-steering", "name": "Suspension & Steering"}, [{}] * 588, "en"
         )
         for meta in (filters_meta, suspension_meta):
             self.assertGreaterEqual(len(meta), 70)
             self.assertLessEqual(len(meta), 158)
-        self.assertIn("Browse 113 truck filter parts in India at Souviks", filters_meta)
+        self.assertIn("Browse 280 truck filter parts in India at Souviks", filters_meta)
         self.assertIn("Fleetguard, Leyparts", filters_meta)
-        self.assertIn("113 truck filter parts", filters_meta)
-        self.assertIn("571 truck suspension and steering parts", suspension_meta)
+        self.assertIn("280 truck filter parts", filters_meta)
+        self.assertIn("588 truck suspension and steering parts", suspension_meta)
         self.assertIn("leaf springs, spring pins, tie-rod ends and drag links", suspension_meta)
         self.assertIn("Souviks supplies", suspension_meta)
         self.assertNotIn("manufacturer", suspension_meta.casefold())

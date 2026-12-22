@@ -1162,7 +1162,7 @@ def vehicle_hero_description(vehicle_id, product_count, category_count, fallback
 
 CATEGORY_HERO_COPY = {
     "brakes": {
-        "verified_count": 412,
+        "verified_count": 440,
         "description": (
             "Souviks lists {count} active commercial-vehicle brake parts, including brake linings, "
             "brake valves, brake chambers, brake hardware, brake assemblies, brake drums, "
@@ -1188,7 +1188,7 @@ CATEGORY_HERO_COPY = {
         ),
     },
     "filters": {
-        "verified_count": 113,
+        "verified_count": 280,
         "description": (
             "Souviks lists {count} active commercial-vehicle filter parts. Browse air, coolant, "
             "fuel, hydraulic and oil filters, filter elements, heads, housings and fuel-water "
@@ -1200,7 +1200,7 @@ CATEGORY_HERO_COPY = {
         ),
     },
     "suspension-steering": {
-        "verified_count": 571,
+        "verified_count": 588,
         "description": (
             "Souviks lists {count} active truck suspension and steering parts, including leaf "
             "springs, spring pins, tie-rod ends, drag links, king-pin kits, U-bolts, cross-joint "
