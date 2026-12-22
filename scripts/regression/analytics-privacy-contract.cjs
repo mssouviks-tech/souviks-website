@@ -148,7 +148,8 @@ assert.equal(localSearchEvent.detail.source, "product-catalogue");
 assert.equal(localSearchEvent.detail.hasQuery, true);
 assert.ok(!Object.prototype.hasOwnProperty.call(localSearchEvent.detail, "query"));
 
-const pdpModule = fs.readFileSync(path.join(ROOT, "assets/js/product/products.js"), "utf8");
+const pdpMarkup = fs.readFileSync(path.join(ROOT, "en/products/lf0902800-lf9028.html"), "utf8");
+const pdpBuilder = fs.readFileSync(path.join(ROOT, "scripts/catalogue/build.py"), "utf8");
 const productPage = fs.readFileSync(path.join(ROOT, "assets/js/product/product-page.js"), "utf8");
 const requestPartBundle = fs.readFileSync(path.join(ROOT, "assets/js/bundles/request-part.js"), "utf8");
 assert.doesNotMatch(siteCore, /PDP_INQUIRY_HANDOFF_KEY|bindPdpInquiryHandoff/,
@@ -181,13 +182,26 @@ assert.match(
   requestPartBundle,
   /if \(!payload\.name \|\| !payload\.phone \|\| !payload\.requirement\) return;[\s\S]*?markRequestPartStarted\(\);/
 );
-const pdpFormStart = pdpModule.indexOf('<form id="pdpInquiryForm"');
-const pdpFormEnd = pdpModule.indexOf("</form>", pdpFormStart);
-assert.ok(pdpFormStart >= 0 && pdpFormEnd > pdpFormStart, "dynamic PDP form must exist");
-const pdpFormMarkup = pdpModule.slice(pdpFormStart, pdpFormEnd);
-assert.match(pdpFormMarkup, /id="pdpInquiryName"/);
-assert.match(pdpFormMarkup, /id="pdpInquiryPhone"/);
-assert.doesNotMatch(pdpFormMarkup, /\\bname\\s*=/i, "dynamic PDP fields must not be natively serializable");
+const pdpAsideStart = pdpMarkup.indexOf('<aside class="pdp-inquiry">');
+const pdpAsideEnd = pdpMarkup.indexOf("</aside>", pdpAsideStart);
+assert.ok(pdpAsideStart >= 0 && pdpAsideEnd > pdpAsideStart, "server-rendered PDP inquiry form must exist");
+const pdpFormMarkup = pdpMarkup.slice(pdpAsideStart, pdpAsideEnd);
+for (const fieldId of [
+  "pdpInquiryName",
+  "pdpInquiryPhone",
+  "pdpInquiryVehicle",
+  "pdpInquiryPartNumber",
+  "pdpInquiryRequirement"
+]) {
+  assert.ok(pdpFormMarkup.includes('id="' + fieldId + '"'), "PDP inquiry field must exist: " + fieldId);
+}
+assert.ok(
+  pdpBuilder.includes("def strip_pdp_inquiry_field_names(source: str)") &&
+  pdpBuilder.includes("r'\\s+name\\s*=") &&
+  pdpBuilder.includes('method="post"') &&
+  pdpBuilder.includes("html = strip_pdp_inquiry_field_names(html)"),
+  "the canonical PDP builder must strip native form names and force POST before writing pages"
+);
 
 const transmitted = JSON.stringify({ calls, events: dispatched.map(event => ({ type: event.type, detail: event.detail })) });
 assert.doesNotMatch(transmitted, /customer@example\.com|0000000000|Test Customer|Test Truck|Test request|%40|\?q=|brand_id=/i,
