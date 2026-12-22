@@ -583,7 +583,7 @@ class MerchantReadinessTests(unittest.TestCase):
             part_number="TXL 3 - 5SG + 5KG",
             suppress_public_part_number=True,
         )
-        valid = self.page({"mpn": ""})
+        valid = self.page({}).replace('"mpn": "LF19662",', "", 1)
         with tempfile.TemporaryDirectory(dir=ROOT) as directory:
             path = Path(directory) / "premium-grease.html"
             path.write_text(valid, encoding="utf-8")
