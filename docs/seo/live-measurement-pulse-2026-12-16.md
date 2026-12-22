@@ -288,3 +288,101 @@ The two lead rows have `source_channel=unknown`. The first-party tables contain 
 - Still required: after the current production deployment is confirmed, perform an owner-approved controlled Request-a-Part test and confirm the Supabase row, EmailJS notification, `request_part_start` / `request_part_submit` / `generate_lead` in GA4 DebugView, and then reconcile them to the same lead reference. A paid sandbox purchase test must separately verify the server-confirmed `purchase` event; no payment test was run for this report.
 
 **Evidence limitation:** GA4 reporting queries are not DebugView. Zero rows in the selected report do not prove that the browser never dispatched an event; confirm the actual event stream in DebugView/Realtime before changing event definitions. The first-party aggregate counts are database evidence, but do not include offline leads recorded outside this database.
+
+
+---
+
+## 23 December 2026 — refreshed Search Console, GA4 and first-party measurement reconciliation
+
+**Retrieved:** 23 December 2026 (Asia/Kolkata).  
+**Purpose:** Refresh the live measurement baseline before the next PR #291 release decision. This is a reporting-only update; no analytics definitions, database records, or production settings were changed.
+
+### 1. Google Search Console — priority page pulse
+
+**Property:** `sc-domain:souviks.co.in`  
+**Search type:** Web  
+**Request:** `last_28_days`, Standard report, finalized data.  
+**Observed finalized daily coverage:** 24 November–20 December 2026 (27 returned daily rows). Google had not yet supplied a 28th finalized daily row at retrieval time. The page-filtered table below uses each exact URL as its own filter and the page-level totals returned by GSC; it is not reconstructed from the visible query rows.
+
+| Exact landing page | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| Filters | 3 | 827 | 0.36% | 12.23 |
+| Brakes | 4 | 440 | 0.91% | 13.11 |
+| Bearings | 2 | 156 | 1.28% | 20.90 |
+| Clutch Parts | 1 | 509 | 0.20% | 21.98 |
+| Suspension & Steering | 0 | 524 | 0.00% | 19.55 |
+| TVS Girling | 11 | 775 | 1.42% | 6.93 |
+| Tata Genuine Parts | 5 | 462 | 1.08% | 17.58 |
+| Tata Signa | 11 | 685 | 1.61% | 12.56 |
+| Tata LPT | 3 | 348 | 0.86% | 12.53 |
+| Tata Ace | 6 | 521 | 1.15% | 19.85 |
+
+**Interpretation and action order**
+
+- **Clutch Parts** is the weakest category by CTR in this sample (0.20%, 1 click from 509 impressions) and has average position 21.98. Improve discoverability of existing category and product groups; do not infer that a broad category-title change alone will solve the ranking gap.
+- **Filters** has 827 impressions but a 0.36% CTR and average position 12.23. The identifiable query `truck filters india aftermarket` has 30 impressions and no clicks (average position 15.07). `filter gasket kit` has 16 impressions and no clicks (position 35.44), but the current catalogue does not establish a filter-gasket product line. Keep copy tied to the actual recorded filter categories; do not promise filter-gasket stock.
+- **Suspension & Steering** has no clicks from 524 impressions and average position 19.55. Visible queries include `drag link manufacturer in india` (10 impressions, position 42.40), `steering yoke & teeth manufacturer` (13, position 35.00) and `steering yoke & teeth supplier` (12, position 30.50). This wording is search demand, not proof that Souviks manufactures parts or stocks a separate steering-yoke line. The catalogue's related yoke records are half-yokes/cross holders under Cross Joint; retain that distinction.
+- **TVS Girling** remains the strongest-ranked target in this group (average position 6.93; 1.42% CTR). The visible exact-reference query `29933457` earned 1 click from 10 impressions at position 4.00, but this reference is not present in the current catalogue's reference fields. Treat it as a discovery/reconciliation item only; do not publish it as stocked inventory or a fitment claim.
+- **Tata Genuine Parts** has 5 clicks from 462 impressions (1.08% CTR; position 17.58). The exact reference `885425092829` has 1 click from 11 impressions (position 7.00). Preserve the existing exact product identity and do not add an authorisation/official-dealer claim.
+- **Tata Signa** has 11 clicks from 685 impressions (1.61% CTR; position 12.56). Visible catalogue/price-list terms include `tata signa parts` (12 impressions), `tata signa parts catalogue` (9), and `tata signa spare parts price list` (11). These examples do not establish a downloadable PDF or complete static price list; retain the quotation route and exact model/variant checks.
+- **Tata Ace** has 6 clicks from 521 impressions (1.15% CTR; position 19.85). The visible query `885425092829` earned 1 click from 7 impressions; `tata ace body parts price list` earned 1 from 7; and `tata ace ht spare parts price list` earned 1 from 4. Preserve the existing Ace / Ace HT / Super Ace variant qualifications and product-level fitment evidence.
+- **Tata LPT** remains sparse in identifiable query rows (for example, `544597504003c7` has 2 impressions at position 4.50). Do not create a SKU or rewrite broad copy from this isolated, unmatched query string.
+- **Brakes and Bearings** have small identifiable query samples and modest page-level CTR. Keep the existing product evidence and avoid general claims inferred from ambiguous one- or two-impression searches.
+
+Query rows were filtered to each exact page. They are examples, not a complete query inventory; Google suppresses or aggregates some query data into `(unknown)` rows. The Filters query response was returned from the connector's recent stored result (the connector noted it could be up to one hour old); its unsegmented page-level total above was a separate exact-URL result. Do not sum query samples to reproduce page totals or calculate device CTR from unknown residuals.
+
+### 2. GA4 — event activity is not lead/order attribution
+
+**Property:** Souviks GA4 property `556058033`  
+**Request:** `last_30_days`, retrieved 23 December 2026, timezone Asia/Kolkata. Counts below are event counts, not unique users, leads or transactions.
+
+| Event | Count |
+|---|---:|
+| `page_view` | 8,621 |
+| `session_start` | 7,253 |
+| `first_visit` | 7,099 |
+| `view_item` | 2,378 |
+| `view_item_list` | 1,381 |
+| `search` | 383 |
+| `form_start` | 63 |
+| `add_to_cart` | 34 |
+| `begin_checkout` | 17 |
+| `whatsapp_click` | 14 |
+| `request_part_click` | 12 |
+| `form_submit` | 10 |
+| `phone_click` | 2 |
+| `view_cart` | 4 |
+| `remove_from_cart` | 1 |
+
+The report returned no `request_part_submit`, `generate_lead` or `purchase` event rows in this request. The transaction and purchase-revenue metrics were zero across the returned event rows. The `conversions` metric was null, so it is not evidence of a zero key-event total. No customer-level GA4 data was retrieved.
+
+**Do not treat** `whatsapp_click`, `request_part_click`, `form_start`, `form_submit`, `add_to_cart` or `begin_checkout` as a confirmed sales lead or completed sale. A click is not a successful enquiry, and a generic form-submit event does not identify a successfully persisted RFQ.
+
+### 3. First-party reconciliation — database records only
+
+A read-only aggregate query was run against the live Supabase project. No names, contact details, order identifiers or customer-level fields were selected.
+
+| First-party table | Total records | Latest record | Status breakdown |
+|---|---:|---|---|
+| `sales_leads` | 2 | 5 October 2026 | 2 RFQ / received |
+| `rfqs` | 2 | 5 October 2026 | 2 submitted |
+| `orders` | 8 | 21 October 2026 | 3 paid / processing; 5 failed / cancelled |
+
+No new rows were recorded in `sales_leads`, `rfqs` or `orders` during either 9–16 December or 17–23 December 2026. The two lead records have not advanced beyond received in this aggregate view.
+
+This is a first-party website-database result. It does not capture offline enquiries, phone conversations or WhatsApp messages that were not entered into the system, and it must not be reported as proof that the business had no sales or enquiries during those periods.
+
+### 4. Implementation review and release boundary
+
+The PR branch's existing regression contracts already assert that:
+
+- `request_part_start` is recorded only after a real form-field interaction and excludes the honeypot;
+- `request_part_submit` is emitted only after the RFQ persistence and email-delivery attempt path;
+- analytics event payloads exclude customer name, phone, email, vehicle details, part reference and requirement text;
+- the GA4 `purchase` event is emitted only after the Cashfree/payment state is server-verified as paid and is protected against duplicate returns.
+
+The latest GA4 reporting snapshot does not prove that the above browser/server event paths were exercised in production. It also does not justify marking click events as key events or changing the purchase trigger. Do not loosen the regression contracts to make the observed counts look complete.
+
+**Next verification required:** after the current production code is confirmed deployed, run an owner-approved controlled Request-a-Part test and verify (1) a single first-party RFQ/lead record, (2) the email notification result, and (3) `request_part_start`, `request_part_submit` and the agreed lead event in GA4 DebugView/Realtime without customer fields in the payload. Separately, use a controlled payment test and verify `purchase` only after the server-confirmed paid response, matching the first-party order. These production tests were not performed for this report.
+
+**Release boundary:** This measurement update is evidence for PR #291 only. It does not approve public content, production deployment, a paid-order test, or merging the Draft PR.
