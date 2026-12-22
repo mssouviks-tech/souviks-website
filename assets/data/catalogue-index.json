@@ -1029,7 +1029,7 @@
     "id": "SVKS000008",
     "slug": "10-x-15-x-35-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212103035-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -1152,13 +1152,14 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 15.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000009",
     "slug": "10-x-15-x-45-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212103045-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -1281,13 +1282,14 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 20.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000010",
     "slug": "10-x-15-x-50-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212103050-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -1436,13 +1438,14 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 20.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000011",
     "slug": "10-x-15-x-60-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212103060-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -1591,7 +1594,8 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 25.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000012",
@@ -3749,7 +3753,7 @@
     "id": "SVKS000027",
     "slug": "12-x-15-x-45-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212123045-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -3898,7 +3902,8 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 30.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000028",
@@ -4029,7 +4034,7 @@
     "id": "SVKS000029",
     "slug": "12-x-15-x-50-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212123050-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -4178,7 +4183,8 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 40.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000030",
@@ -4465,7 +4471,7 @@
     "id": "SVKS000032",
     "slug": "12-x-15-x-60-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212123060-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -4617,7 +4623,8 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 45.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000033",
@@ -6235,7 +6242,7 @@
     "id": "SVKS000044",
     "slug": "14-x-15-x-50-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212143050-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -6357,13 +6364,14 @@
     "hsn_stock_reference_source_files": [],
     "hsn_stock_reference_date": "",
     "price_history_all_time": 40.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000045",
     "slug": "14-x-15-x-60-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212143060-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -6485,13 +6493,14 @@
     "hsn_stock_reference_source_files": [],
     "hsn_stock_reference_date": "",
     "price_history_all_time": 50.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000046",
     "slug": "14-x-15-x-75-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212143075-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -6643,7 +6652,8 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 65.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000047",
@@ -8366,7 +8376,7 @@
     "id": "SVKS000059",
     "slug": "16-x-15-x-100-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212163100-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -8516,7 +8526,8 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 175.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000060",
@@ -9269,7 +9280,7 @@
     "id": "SVKS000066",
     "slug": "16-x-15-x-125-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212163125-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -9419,13 +9430,14 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 189.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000067",
     "slug": "16-x-15-x-143-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "M19560-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -9545,7 +9557,8 @@
     "hsn_stock_reference_source_files": [],
     "hsn_stock_reference_date": "",
     "price_history_all_time": 199.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000068",
@@ -9707,7 +9720,7 @@
     "id": "SVKS000069",
     "slug": "16-x-15-x-174-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "M19570-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -9857,13 +9870,14 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 249.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000070",
     "slug": "16-x-15-x-50-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212163050-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -9987,13 +10001,14 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 50.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000071",
     "slug": "16-x-15-x-60-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212163060-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -10143,13 +10158,14 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 65.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000072",
     "slug": "16-x-15-x-75-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212163075-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -10299,7 +10315,8 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 75.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000073",
@@ -20054,7 +20071,7 @@
   },
   {
     "id": "SVKS000142",
-    "slug": "45-mm-bell-crank-washer-6mm-thickness",
+    "slug": "50-mm-bell-crank-washer-6mm-thickness",
     "part_number": "",
     "manufacturer_part_number": "",
     "manufacturer_part_numbers": [],
@@ -67653,12 +67670,13 @@
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000482/1.webp",
     "vehicles": [
-      "Tata LPT"
+      "Tata 2515",
+      "Tata 3515"
     ],
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 29068117 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. Vehicle applications include Tata LPT.",
+    "description": "The TVS Girling 29068117 Clutch Master Cylinder is listed for Tata 2515 and Tata 3515 applications. Confirm the cylinder bore, port configuration and clutch actuation arrangement against the vehicle chassis before ordering.",
     "image_folder": "SVKS000482",
     "gallery": [
       "1.webp",
@@ -67946,13 +67964,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000484/1.webp",
-    "vehicles": [
-      "Tata LPT"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 29068161 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. Vehicle applications include Tata LPT.",
+    "description": "The TVS Girling 29068161 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. The supplier reference identifies a Tata TML LPO-series assembly but does not specify the exact chassis/model or clutch actuation configuration. Confirm the existing master-cylinder reference and the vehicle's LPO variant with the supplier before ordering.",
     "image_folder": "SVKS000484",
     "gallery": [
       "1.webp",
@@ -78649,7 +78665,7 @@
     "id": "SVKS000558",
     "slug": "tail-lamp-signa-24v",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "TL-67027AML",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -78780,7 +78796,8 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 550.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000559",
@@ -106573,7 +106590,7 @@
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "Texspin – Premium Grease 5KG Texspin. A replacement component for the commercial-vehicle lubrication and fluid-maintenance system. Fitment/specification context: Premium Grease 5KG Texspin. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering Listed fitment: Ashok Leyland 2516.",
+    "description": "Texspin Premium Grease is listed as a 5 kg pack. Confirm the exact product code and grease grade against the current pack label and supplier invoice before ordering. Before application, check the equipment manufacturer's grease specification, bearing requirements, operating conditions and compatibility with the grease already in use.",
     "image_folder": "SVKS000770",
     "gallery": [
       "1.webp",
@@ -106683,7 +106700,9 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 2489.0,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "suppress_product_schema_identifiers": true,
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000771",
@@ -112833,7 +112852,7 @@
     "id": "SVKS000811",
     "slug": "a02309020-0200-tata-m20-x-2-5-x-78-knurled-bolt-and-nut",
     "part_number": "A02309020-0200",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "M23090-0200 + M01510-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -112986,13 +113005,14 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 106.2,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "manufacturer_part_number_is_composite": true
   },
   {
     "id": "SVKS000812",
     "slug": "a15979020-0200-m22-x-2-5-x-115-bolt-w-m85900-nut",
     "part_number": "A15979020-0200",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "M15970-0200 + M85900-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -113141,13 +113161,14 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 191.7,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "manufacturer_part_number_is_composite": true
   },
   {
     "id": "SVKS000813",
     "slug": "a22479020-0200-m22-x-2-5-x-125-hub-bolt-w-nut-knurlbolt",
     "part_number": "A22479020-0200",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "M22470-0200 + M85900-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -113300,7 +113321,8 @@
     ],
     "hsn_stock_reference_date": "2026-11-10",
     "price_history_all_time": 195.3,
-    "price_history_since": "2026-12-15T20:01:24+05:30"
+    "price_history_since": "2026-12-15T20:01:24+05:30",
+    "manufacturer_part_number_is_composite": true
   },
   {
     "id": "SVKS000814",
@@ -114482,7 +114504,7 @@
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "Tata Genuine Parts 885418032516 – Set   of 3 filter (9902+9904+9916). A replacement component for the vehicle filtration system for air, fuel, oil, hydraulic or coolant service. Fitment/specification context: Set   of 3 filter (9902+9904+9916). Reference number(s): 885418032516. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering Listed fitment: Tata Ace.",
+    "description": "Tata Genuine Parts 885418032516 is a set of three filter items identified as 9902, 9904 and 9916. The Tata e-Dukaan Service Kit catalogue confirms these three references as the supplied set. Bosch's commercial-vehicle filter catalogue cross-references the OE number to Tata Ace Magic, Ace XL 0.7D, Ace 0.7D and Ace Gold. Verify the exact engine, model year, filter medium and housing arrangement against the original before ordering.",
     "image_folder": "SVKS000822",
     "gallery": [
       "1.webp",
@@ -121463,7 +121485,7 @@
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "WABCO 300003079 – Relay Valve Kit. A replacement component for the pneumatic brake, air-suspension and compressed-air line system. Fitment/specification context: Relay Valve Kit. Reference number(s): 300003079. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering.",
+    "description": "The supplier invoice lists WABCO 300003079 as a Relay Valve Kit. WABCO Customer Centre identifies the same material number as “Kit: Valve”, a repair kit for the Ashok Leyland twin-cylinder 704 cc flange-mounted compressor. Confirm the kit contents and compressor configuration against the original unit before ordering; the manufacturer listing does not specify an exact truck model.",
     "image_folder": "SVKS000871",
     "gallery": [
       "1.webp",
@@ -129452,7 +129474,7 @@
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "TVS Girling SIAS7705 – Air Spring for TATA HDT 16 Wheel. A replacement component for the commercial-vehicle braking system. Fitment/specification context: Air Spring for TATA HDT 16 Wheel. Reference number(s): SIAS7705. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering Listed fitment: Ashok Leyland U-Truck, Tata Signa, Tata Prima, Tata Ultra.",
+    "description": "TVS Girling SIAS7705 is an RLM48-30 main air spring. The TVS air-spring listing identifies the application as Tata Motors HDT (16 Wheel). An air spring is part of the air-suspension system. Before ordering, compare the original unit's mounting plate, axle position, bellows dimensions and fittings; verify the exact model and variant.",
     "image_folder": "SVKS000937",
     "gallery": [
       "1.webp",
@@ -135741,13 +135763,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000981/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "Tata Genuine Parts 886399000003 – Tata Genuine DEF 20L bucket. A replacement component for the commercial-vehicle lubrication and fluid-maintenance system. Fitment/specification context: Tata Genuine DEF 20L bucket. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering.",
+    "description": "Tata Genuine Diesel Exhaust Fluid (DEF) 20 L is a consumable for diesel vehicles equipped with Selective Catalytic Reduction (SCR) exhaust-aftertreatment systems. It is injected into the exhaust stream to support the reduction of nitrogen oxides (NOx) into nitrogen and water. Use only the DEF specification recommended by the vehicle manufacturer.",
     "image_folder": "SVKS000981",
     "gallery": [
       "1.webp",
@@ -135758,9 +135778,9 @@
     "gallery_dimensions": {},
     "card_image_url": "/assets/images/product-thumbnails/SVKS000981/1.webp",
     "applications": [
-      "Commercial-vehicle lubrication and fluid-maintenance system",
-      "fitment/specification: Tata Genuine DEF 20L bucket.",
-      "Fitment qualification (catalogue-only audit, 8 November 2026): the existing “Universal” vehicle label is not backed by a source-confirmed all-makes/all-models or chassis-specific OE reference in this record. The catalogue application scope is Commercial-vehicle lubrication and fluid-maintenance system; fitment/specification: Tata Genuine DEF 20L bucket.. Match the vehicle/OEM-specified fluid grade, viscosity, API/ACEA/BIS or brake-fluid specification and material compatibility against the installed assembly and physical part marking before supply; no vehicle-specific fitment is asserted by this note."
+      "Diesel Exhaust Fluid (DEF)",
+      "Selective Catalytic Reduction (SCR) exhaust-aftertreatment system",
+      "Fitment qualification (catalogue-only audit, 8 November 2026): the prior “Universal” vehicle label is not supported by vehicle-specific fitment evidence. Confirm the DEF specification against the vehicle manufacturer's requirements; no all-makes/all-models vehicle fitment is asserted."
     ],
     "updated_at": "2026-10-30T18:45:00+05:30",
     "hsn_code": "31021090",
