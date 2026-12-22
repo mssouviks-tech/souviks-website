@@ -9,6 +9,9 @@ on:
       - 'hi/**'
       - 'bn/**'
       - 'scripts/catalogue/**'
+      - 'scripts/deployment/**'
+      - 'package.json'
+      - '.node-version'
       - 'scripts/audit/test_product_checkout_actions.py'
       - 'scripts/audit/critical_build.py'
       - 'scripts/audit/performance_guard.py'
@@ -86,6 +89,9 @@ jobs:
         run: |
           python3 scripts/audit/build_hsn_verification_worklist.py
           python3 scripts/audit/test_hsn_verification_worklist.py
+
+      - name: Build and validate Cloudflare Pages deployment output
+        run: npm run build:pages
 
       - name: Start local static server
         run: |
