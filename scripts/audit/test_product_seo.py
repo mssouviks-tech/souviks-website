@@ -434,8 +434,9 @@ class ProductSeoTests(unittest.TestCase):
                     "brand_name": "Texspin",
                     "product_name": "Premium Grease 5KG Texspin",
                     "part_number": "TXL 3 - 5SG + 5KG",
+                    "suppress_public_part_number": True,
                 },
-                "Texspin TXL 3 - 5SG + 5KG TEXLUBE Premium Gel Grease, 5 kg. Lithium-complex grease for automotive bearings, off-road and industrial uses.",
+                "Texspin Premium Grease 5 kg pack. Confirm product code, grade and equipment specification against the current pack label before ordering.",
             ),
         ]
 
@@ -445,14 +446,20 @@ class ProductSeoTests(unittest.TestCase):
                 self.assertEqual(snippet, expected)
                 self.assertGreaterEqual(len(snippet), 70)
                 self.assertLessEqual(len(snippet), 158)
-                self.assertIn(product["part_number"], snippet)
+                if product.get("suppress_public_part_number"):
+                    self.assertNotIn(product["part_number"], snippet)
+                else:
+                    self.assertIn(product["part_number"], snippet)
                 self.assertNotIn("₹", snippet)
                 self.assertNotIn("in stock", snippet.casefold())
 
                 for language in ("hi", "bn"):
                     localized = build_product_meta_description(product, language=language)
                     self.assertNotEqual(localized, snippet)
-                    self.assertIn(product["part_number"], localized)
+                    if product.get("suppress_public_part_number"):
+                        self.assertNotIn(product["part_number"], localized)
+                    else:
+                        self.assertIn(product["part_number"], localized)
 
         wrong_part = dict(cases[0][0], part_number="WRONG-REFERENCE")
         with self.assertRaisesRegex(ValueError, "part identity does not match"):
