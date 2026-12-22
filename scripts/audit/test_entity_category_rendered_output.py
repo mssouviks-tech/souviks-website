@@ -163,7 +163,7 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                 elif slug == "clutch-parts":
                     self.assertEqual(
                         description,
-                        "Commercial vehicle clutch parts at Souviks: 83 listings for assemblies, boosters, covers, discs and kits. Check part reference and vehicle fitment.",
+                        "Clutch parts at Souviks: 83 listings for master cylinders, release bearings, plates, covers, kits and assemblies. Check part reference and vehicle fitment.",
                     )
                 self.assertEqual(parser.h1, expected["h1"])
                 self.assertEqual(
@@ -247,16 +247,16 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
     def test_clutch_description_and_social_metadata_are_localized_in_generated_html(self) -> None:
         expected_descriptions = {
             "en": (
-                "Commercial vehicle clutch parts at Souviks: 83 listings for assemblies, "
-                "boosters, covers, discs and kits. Check part reference and vehicle fitment."
+                "Clutch parts at Souviks: 83 listings for master cylinders, release bearings, "
+                "plates, covers, kits and assemblies. Check part reference and vehicle fitment."
             ),
             "hi": (
-                "Souviks पर 83 व्यावसायिक-वाहन क्लच पार्ट्स देखें: असेंबली, बूस्टर, "
-                "कवर, डिस्क और किट। ऑर्डर से पहले पार्ट नंबर और वाहन फिटमेंट जाँचें।"
+                "Souviks पर 83 कमर्शियल-वाहन क्लच पार्ट्स देखें: मास्टर सिलेंडर, रिलीज़ बेयरिंग, "
+                "प्लेट, कवर, किट और असेंबली। पार्ट नंबर और फिटमेंट जाँचें।"
             ),
             "bn": (
-                "Souviks-এ 83টি বাণিজ্যিক-যানের ক্লাচ পার্ট দেখুন: অ্যাসেম্বলি, বুস্টার, "
-                "কভার, ডিস্ক ও কিট। অর্ডারের আগে পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
+                "Souviks-এ 83টি বাণিজ্যিক-যানের ক্লাচ পার্ট দেখুন: মাস্টার সিলিন্ডার, রিলিজ বেয়ারিং, "
+                "প্লেট, কভার, কিট ও অ্যাসেম্বলি। পার্ট নম্বর ও ফিটমেন্ট যাচাই করুন।"
             ),
         }
         for language, expected in expected_descriptions.items():
