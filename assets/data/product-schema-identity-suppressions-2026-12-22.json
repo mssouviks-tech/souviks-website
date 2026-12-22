@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-22",
+  "scope": "suppress_unverified_conflicting_product_schema_identifiers",
+  "record_count": 1,
+  "records": [
+    {
+      "product_id": "SVKS000770",
+      "expected_brand": "Texspin",
+      "expected_product_name": "Premium Grease 5KG Texspin",
+      "expected_part_number": "TXL 3 - 5SG + 5KG",
+      "conflicting_product_id": "SVKS000556",
+      "conflicting_product_name": "Superior Grease",
+      "reason": "The user confirms these are different grease families. The catalogue currently assigns the same part reference to both SKUs. Historical distributor nomenclature suggests distinct codes, but the current Premium pack label and supplier invoice have not verified the code. Do not publish the colliding reference as a unique Product.mpn or Product.identifier until current evidence is received."
+    }
+  ]
+}

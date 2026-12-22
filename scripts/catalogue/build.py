@@ -45,6 +45,58 @@ from internal_redirects import compile_exact_redirect_rewriter
 
 BASE = "https://www.souviks.co.in"
 
+def apply_product_schema_identifier_suppressions(catalogue_by_id: dict[str, dict]) -> None:
+    """Omit unverified, colliding manufacturer identifiers from Product JSON-LD."""
+    import json
+
+    manifest_path = ROOT / "assets/data/product-schema-identity-suppressions-2026-12-22.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Invalid Product schema identity suppression manifest: {exc}")
+
+    records = manifest.get("records") if isinstance(manifest, dict) else None
+    if (
+        not isinstance(manifest, dict)
+        or manifest.get("schema_version") != 1
+        or manifest.get("reviewed_on") != "2026-12-22"
+        or manifest.get("scope") != "suppress_unverified_conflicting_product_schema_identifiers"
+        or not isinstance(records, list)
+        or len(records) != manifest.get("record_count")
+    ):
+        raise SystemExit("Product schema identity suppression manifest has an unsupported schema or record count")
+
+    seen = set()
+    for record in records:
+        if not isinstance(record, dict):
+            raise SystemExit("Every Product schema identity suppression record must be an object")
+        product_id = str(record.get("product_id") or "").strip()
+        conflicting_id = str(record.get("conflicting_product_id") or "").strip()
+        if not product_id or product_id in seen or not conflicting_id or product_id == conflicting_id:
+            raise SystemExit(f"Invalid or duplicate Product schema identity suppression record: {product_id!r}")
+        seen.add(product_id)
+        product = catalogue_by_id.get(product_id)
+        conflicting = catalogue_by_id.get(conflicting_id)
+        if product is None or conflicting is None:
+            raise SystemExit(f"Product schema identity suppression references unknown SKU: {product_id!r}/{conflicting_id!r}")
+        product_name = str(product.get("product_name") or product.get("name") or "").strip()
+        brand = str(product.get("brand_name") or product.get("brand") or "").strip()
+        part_number = str(product.get("part_number") or product.get("partNumber") or "").strip()
+        conflicting_name = str(conflicting.get("product_name") or conflicting.get("name") or "").strip()
+        conflicting_brand = str(conflicting.get("brand_name") or conflicting.get("brand") or "").strip()
+        conflicting_part = str(conflicting.get("part_number") or conflicting.get("partNumber") or "").strip()
+        if (
+            brand != str(record.get("expected_brand") or "").strip()
+            or product_name != str(record.get("expected_product_name") or "").strip()
+            or part_number != str(record.get("expected_part_number") or "").strip()
+            or conflicting_name != str(record.get("conflicting_product_name") or "").strip()
+            or conflicting_brand != brand
+            or conflicting_part != part_number
+            or not str(record.get("reason") or "").strip()
+        ):
+            raise SystemExit(f"Product schema identity suppression evidence no longer matches the catalogue for {product_id}")
+        product["suppress_product_schema_identifiers"] = True
+
 
 def strip_pdp_inquiry_field_names(source: str) -> str:
     """Prevent PDP enquiry fields from being serialized into native GET URLs.
@@ -304,6 +356,10 @@ def reconcile_catalogue_projections():
     SEARCH_PATH = ROOT / "assets/data/search.json"
     
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+    apply_product_schema_identifier_suppressions({
+        str(product.get("id")): product for product in catalogue
+        if isinstance(product, dict) and product.get("id")
+    })
 
     # Apply the user's dated, catalogue-wide stock and condition confirmation.
     # The exact record-count guard prevents newly added SKUs from inheriting
@@ -2301,6 +2357,7 @@ def reconcile_catalogue_projections():
             "manufacturer_part_number": text(p.get("manufacturer_part_number")),
             "manufacturer_part_numbers": [text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else [],
             "manufacturer_part_number_is_composite": bool(p.get("manufacturer_part_number_is_composite")),
+            "suppress_product_schema_identifiers": bool(p.get("suppress_product_schema_identifiers")),
             "alternate_part_numbers": list(p.get("alternate_part_numbers") or []),
             "oem_numbers": list(p.get("oem_numbers") or []),
             "cross_references": list(p.get("cross_references") or []),
@@ -2487,7 +2544,8 @@ def reconcile_catalogue_projections():
     
         projection_fields = (
             "slug", "part_number", "manufacturer_part_number",
-            "manufacturer_part_numbers", "manufacturer_part_number_is_composite", "alternate_part_numbers",
+            "manufacturer_part_numbers", "manufacturer_part_number_is_composite",
+            "suppress_product_schema_identifiers", "alternate_part_numbers",
             "oem_numbers", "cross_references", "mrp", "selling_price", "prior_price_30d",
             "price_history_1m", "price_history_3m", "price_history_6m",
             "price_history_all_time", "price_history_since", "approx_weight_g",
@@ -3004,6 +3062,7 @@ def reconcile_catalogue_projections():
                 or ([data["manufacturer_part_number"]] if data["manufacturer_part_number"] else [])
             )
             data["manufacturer_part_number_is_composite"] = bool(product.get("manufacturer_part_number_is_composite"))
+            data["suppress_product_schema_identifiers"] = bool(product.get("suppress_product_schema_identifiers"))
             data["mrp"] = product.get("mrp")
             data["selling_price"] = product.get("selling_price")
             data["gst_rate_percent"] = product.get("gst_rate_percent")
@@ -4330,6 +4389,7 @@ def sync_product_seo_and_schema():
         for item in json.loads((root / "assets/data/catalogue-index.json").read_text(encoding="utf-8"))
         if item.get("active") is not False and item.get("id")
     }
+    apply_product_schema_identifier_suppressions(catalogue)
     changed = []
     
     def text(value):
@@ -4477,14 +4537,15 @@ def sync_product_seo_and_schema():
                 images = image_urls(product)
     
                 identifiers = []
-                for value in (
-                    product.get("part_number"),
-                    product.get("manufacturer_part_number"),
-                    *(product.get("manufacturer_part_numbers") or []),
-                ):
-                    value = str(value or "").strip()
-                    if value and not any(item["value"] == value for item in identifiers):
-                        identifiers.append({"propertyID": "part_number", "value": value})
+                if not product.get("suppress_product_schema_identifiers"):
+                    for value in (
+                        product.get("part_number"),
+                        product.get("manufacturer_part_number"),
+                        *(product.get("manufacturer_part_numbers") or []),
+                    ):
+                        value = str(value or "").strip()
+                        if value and not any(item["value"] == value for item in identifiers):
+                            identifiers.append({"propertyID": "part_number", "value": value})
     
                 product_schema = {
                     "@context": "https://schema.org",
@@ -4533,12 +4594,14 @@ def sync_product_seo_and_schema():
                 # Product.mpn identifies the branded part. OEM /
                 # vehicle references stay in identifier and catalogue reference
                 # fields; they must not replace the component manufacturer's code.
-                if product.get("manufacturer_part_number_is_composite"):
-                    mpn = str(product.get("manufacturer_part_number") or "").strip()
-                else:
-                    mpn = str(product.get("part_number") or product.get("partNumber") or "").strip()
-                    if not mpn:
+                mpn = ""
+                if not product.get("suppress_product_schema_identifiers"):
+                    if product.get("manufacturer_part_number_is_composite"):
                         mpn = str(product.get("manufacturer_part_number") or "").strip()
+                    else:
+                        mpn = str(product.get("part_number") or product.get("partNumber") or "").strip()
+                        if not mpn:
+                            mpn = str(product.get("manufacturer_part_number") or "").strip()
                 if mpn:
                     product_schema["mpn"] = mpn
                 if identifiers:
@@ -4709,36 +4772,40 @@ def sync_product_seo_and_schema():
                     # Refresh identifiers on legacy Product nodes too. The old
                     # repair path updated other schema fields but left stale or
                     # blank MPNs untouched.
-                    if product.get("manufacturer_part_number_is_composite"):
-                        mpn = str(product.get("manufacturer_part_number") or "").strip()
-                    else:
-                        mpn = str(
-                            product.get("part_number")
-                            or product.get("partNumber")
-                            or product.get("manufacturer_part_number")
-                            or ""
-                        ).strip()
-                    if mpn:
-                        node["mpn"] = re.sub(r"\s+", " ", mpn)
-                    else:
+                    if product.get("suppress_product_schema_identifiers"):
                         node.pop("mpn", None)
-
-                    identifiers = []
-                    for value in (
-                        product.get("part_number"),
-                        product.get("manufacturer_part_number"),
-                        *(product.get("manufacturer_part_numbers") or []),
-                    ):
-                        value = re.sub(r"\s+", " ", str(value or "").strip())
-                        if value and value not in identifiers:
-                            identifiers.append(value)
-                    if identifiers:
-                        node["identifier"] = [
-                            {"propertyID": "part_number", "value": value}
-                            for value in identifiers
-                        ]
-                    else:
                         node.pop("identifier", None)
+                    else:
+                        if product.get("manufacturer_part_number_is_composite"):
+                            mpn = str(product.get("manufacturer_part_number") or "").strip()
+                        else:
+                            mpn = str(
+                                product.get("part_number")
+                                or product.get("partNumber")
+                                or product.get("manufacturer_part_number")
+                                or ""
+                            ).strip()
+                        if mpn:
+                            node["mpn"] = re.sub(r"\s+", " ", mpn)
+                        else:
+                            node.pop("mpn", None)
+
+                        identifiers = []
+                        for value in (
+                            product.get("part_number"),
+                            product.get("manufacturer_part_number"),
+                            *(product.get("manufacturer_part_numbers") or []),
+                        ):
+                            value = re.sub(r"\s+", " ", str(value or "").strip())
+                            if value and value not in identifiers:
+                                identifiers.append(value)
+                        if identifiers:
+                            node["identifier"] = [
+                                {"propertyID": "part_number", "value": value}
+                                for value in identifiers
+                            ]
+                        else:
+                            node.pop("identifier", None)
 
                     offers = node.get("offers") if isinstance(node.get("offers"), dict) else {}
                     offers["@type"] = "Offer"

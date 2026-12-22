@@ -42,7 +42,44 @@ def load_catalogue() -> dict[str, dict]:
     if not raw.strip():
         raise SystemExit(f"Empty catalogue file: {path}")
     rows = json.loads(raw)
-    return {str(row.get("id")).strip(): row for row in rows if row.get("id") and row.get("active") is not False}
+    catalogue = {str(row.get("id")).strip(): row for row in rows if row.get("id") and row.get("active") is not False}
+    suppression_path = ROOT / "assets/data/product-schema-identity-suppressions-2026-12-22.json"
+    try:
+        suppression = json.loads(suppression_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Invalid Product schema identity suppression manifest: {exc}")
+    records = suppression.get("records") if isinstance(suppression, dict) else None
+    if (
+        not isinstance(suppression, dict)
+        or suppression.get("schema_version") != 1
+        or suppression.get("reviewed_on") != "2026-12-22"
+        or suppression.get("scope") != "suppress_unverified_conflicting_product_schema_identifiers"
+        or not isinstance(records, list)
+        or len(records) != suppression.get("record_count")
+    ):
+        raise SystemExit("Product schema identity suppression manifest has an unsupported schema or record count")
+    seen = set()
+    for record in records:
+        if not isinstance(record, dict):
+            raise SystemExit("Every Product schema identity suppression record must be an object")
+        product_id = str(record.get("product_id") or "").strip()
+        conflicting_id = str(record.get("conflicting_product_id") or "").strip()
+        product = catalogue.get(product_id)
+        conflicting = catalogue.get(conflicting_id)
+        if (
+            not product_id or product_id in seen or not conflicting_id
+            or product is None or conflicting is None
+            or str(product.get("brand_name") or product.get("brand") or "").strip() != str(record.get("expected_brand") or "").strip()
+            or str(product.get("product_name") or product.get("name") or "").strip() != str(record.get("expected_product_name") or "").strip()
+            or str(product.get("part_number") or product.get("partNumber") or "").strip() != str(record.get("expected_part_number") or "").strip()
+            or str(conflicting.get("product_name") or conflicting.get("name") or "").strip() != str(record.get("conflicting_product_name") or "").strip()
+            or str(conflicting.get("brand_name") or conflicting.get("brand") or "").strip() != str(record.get("expected_brand") or "").strip()
+            or str(conflicting.get("part_number") or conflicting.get("partNumber") or "").strip() != str(record.get("expected_part_number") or "").strip()
+        ):
+            raise SystemExit(f"Product schema identity suppression evidence does not match catalogue for {product_id!r}")
+        seen.add(product_id)
+        product["suppress_product_schema_identifiers"] = True
+    return catalogue
 
 
 def schema_nodes(obj):
@@ -249,21 +286,27 @@ def validate_html(path: Path, catalogue: dict[str, dict], errors: list[str], ima
     elif expected_brand and str(brand.get("name") or "").strip() != expected_brand:
         errors.append(f"{path}: Product.brand.name {brand.get('name')!r} != catalogue brand {expected_brand!r}")
 
-    if expected_product.get("manufacturer_part_number_is_composite"):
-        expected_mpn = str(expected_product.get("manufacturer_part_number") or "").strip()
+    if expected_product.get("suppress_product_schema_identifiers"):
+        if "mpn" in product_node:
+            errors.append(f"{path}: Product.mpn must be omitted until the colliding catalogue reference is verified")
+        if "identifier" in product_node:
+            errors.append(f"{path}: Product.identifier must be omitted until the colliding catalogue reference is verified")
     else:
-        expected_mpn = str(
-            expected_product.get("part_number")
-            or expected_product.get("partNumber")
-            or expected_product.get("manufacturer_part_number")
-            or ""
-        ).strip()
-    schema_mpn = re.sub(r"\s+", " ", str(product_node.get("mpn") or "").strip())
-    expected_mpn_normalized = re.sub(r"\s+", " ", expected_mpn)
-    if expected_mpn_normalized and schema_mpn != expected_mpn_normalized:
-        errors.append(
-            f"{path}: Product.mpn {schema_mpn!r} != catalogue part number {expected_mpn_normalized!r}"
-        )
+        if expected_product.get("manufacturer_part_number_is_composite"):
+            expected_mpn = str(expected_product.get("manufacturer_part_number") or "").strip()
+        else:
+            expected_mpn = str(
+                expected_product.get("part_number")
+                or expected_product.get("partNumber")
+                or expected_product.get("manufacturer_part_number")
+                or ""
+            ).strip()
+        schema_mpn = re.sub(r"\s+", " ", str(product_node.get("mpn") or "").strip())
+        expected_mpn_normalized = re.sub(r"\s+", " ", expected_mpn)
+        if expected_mpn_normalized and schema_mpn != expected_mpn_normalized:
+            errors.append(
+                f"{path}: Product.mpn {schema_mpn!r} != catalogue part number {expected_mpn_normalized!r}"
+            )
 
     expected_offer_price = expected_product.get("selling_price")
     offers = product_node.get("offers")

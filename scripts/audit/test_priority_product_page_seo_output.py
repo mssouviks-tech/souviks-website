@@ -238,7 +238,7 @@ TARGETS = {
         "expected_schema_name": "Premium Grease 5KG Texspin",
         "required_title_terms": ("Premium Grease 5KG Texspin",),
         "part_required_in_meta": False,
-        "verify_mpn": False,
+        "expect_no_mpn": True,
         "required_description_terms": (
             "Premium Grease",
             "5 kg pack",
@@ -500,7 +500,10 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     self.assertEqual(product.get("name"), expected_schema_name)
                 if expected.get("expected_sku"):
                     self.assertEqual(product.get("sku"), expected["expected_sku"])
-                if expected.get("verify_mpn", True):
+                if expected.get("expect_no_mpn"):
+                    self.assertNotIn("mpn", product, "Unverified colliding reference must not be published as Product.mpn.")
+                    self.assertNotIn("identifier", product, "Unverified colliding reference must not be published as Product.identifier.")
+                else:
                     self.assertEqual(product.get("mpn"), expected["part"])
                 self.assertEqual(product.get("brand", {}).get("name"), expected["brand"])
                 self.assertTrue(product.get("sku"), "Missing catalogue SKU")
@@ -552,9 +555,13 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     self.assertEqual(product.get("sku"), expected_sku)
                     self.assertEqual(product.get("name"), expected_name)
                     self.assertEqual(parser.canonical, f"{BASE}/{language}/products/{slug}")
+                    if family == "superior":
+                        self.assertEqual(product.get("mpn"), "TXL 3 - 5SG + 5KG")
+                        self.assertIn("identifier", product)
+                    else:
+                        self.assertNotIn("mpn", product)
+                        self.assertNotIn("identifier", product)
 
-        # Do not assert the Premium MPN while its current catalogue code is under reconciliation.
-        # Separate SKUs, family names and self-canonicals are the identity guardrails meanwhile.
 
     def test_emission_variant_titles_and_mpn_are_consistent_across_locales(self) -> None:
         for slug, expected in TARGETS.items():
