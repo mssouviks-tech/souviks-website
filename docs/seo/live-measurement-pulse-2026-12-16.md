@@ -294,14 +294,14 @@ The two lead rows have `source_channel=unknown`. The first-party tables contain 
 
 ## 23 December 2026 — refreshed Search Console, GA4 and first-party measurement reconciliation
 
-**Retrieved:** 23 December 2026 (Asia/Kolkata).  
+**Retrieved:** 23 December 2026 (Asia/Kolkata).
 **Purpose:** Refresh the live measurement baseline before the next PR #291 release decision. This is a reporting-only update; no analytics definitions, database records, or production settings were changed.
 
 ### 1. Google Search Console — priority page pulse
 
-**Property:** `sc-domain:souviks.co.in`  
-**Search type:** Web  
-**Request:** `last_28_days`, Standard report, finalized data.  
+**Property:** `sc-domain:souviks.co.in`
+**Search type:** Web
+**Request:** `last_28_days`, Standard report, finalized data.
 **Observed finalized daily coverage:** 24 November–20 December 2026 (27 returned daily rows). Google had not yet supplied a 28th finalized daily row at retrieval time. The page-filtered table below uses each exact URL as its own filter and the page-level totals returned by GSC; it is not reconstructed from the visible query rows.
 
 | Exact landing page | Clicks | Impressions | CTR | Average position |
@@ -333,7 +333,7 @@ Query rows were filtered to each exact page. They are examples, not a complete q
 
 ### 2. GA4 — event activity is not lead/order attribution
 
-**Property:** Souviks GA4 property `556058033`  
+**Property:** Souviks GA4 property `556058033`
 **Request:** `last_30_days`, retrieved 23 December 2026, timezone Asia/Kolkata. Counts below are event counts, not unique users, leads or transactions.
 
 | Event | Count |
