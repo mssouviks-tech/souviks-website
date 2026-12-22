@@ -42,8 +42,10 @@ on:
 permissions:
   contents: read
 
+# Isolate reusable calls made by different parent workflows/candidates.
+# A newer run may supersede an older run only within the same caller and commit.
 concurrency:
-  group: souviks-final-regression-${{ github.event.pull_request.number || github.ref }}
+  group: souviks-final-regression-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ inputs.candidate_ref || github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: true
 
 jobs:
