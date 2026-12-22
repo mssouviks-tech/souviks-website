@@ -864,3 +864,16 @@ The SEO branch remains materially divergent from `main` (latest comparison befor
 - [ ] After reference confirmation, coordinate title, metadata, Product JSON-LD and Merchant Center/feed identifiers while keeping the Premium and Superior 5 kg pages separately indexable with self-canonicals.
 
 **Decision:** source review completed; physical-stock and supplier confirmation remain a release gate. Keep the two 5 kg records separate until that evidence is available.
+
+
+## Live measurement and category implementation refresh — 23 December 2026
+
+- [x] Refreshed Search Console Web performance for ten priority category, brand and vehicle URLs using exact page filters. The current 28-day request returned finalized daily coverage through 20 December. The weakest category CTRs in this set are Clutch Parts (0.20%; 1/509), Suspension & Steering (0.00%; 0/524) and Filters (0.36%; 3/827). Page totals, query samples and suppression/cache caveats are recorded in [the refreshed live measurement pulse](live-measurement-pulse-2026-12-16.md).
+- [x] Refreshed the production GA4 event pulse for the last 30 days. This records interactions and ecommerce funnel activity but no `purchase` rows or transaction/purchase-revenue values in the returned report. Clicks, form starts, submissions and cart activity are not treated as confirmed leads or sales.
+- [x] Ran privacy-minimised aggregate queries on the first-party sales funnel. The database currently contains two received RFQ/lead records (latest 5 October 2026) and eight orders (three paid/processing, five failed/cancelled; latest 22 October 2026 04:52 IST). No new rows were recorded in the two checked December windows. This is not evidence that there were no offline enquiries or sales.
+- [ ] First-party/GA4 event reconciliation is not closed: after the code is deployed, a controlled owner-approved RFQ test must verify successful persistence, email result and the agreed GA4 lead event. A controlled payment test must verify `purchase` only after server-confirmed paid status. No production test enquiry or payment was submitted for this refresh.
+- [x] Added catalogue-count-guarded Clutch Parts category hero copy in English, Hindi and Bengali (83 active listings) and updated all three meta descriptions to reflect the actual highest-count groups: master cylinders, release bearings, plates, covers, kits and assemblies. The regression fixture now matches the current 18-subcategory distribution rather than an outdated synthetic mix.
+- [ ] The updated Clutch Parts output and localized-copy tests are awaiting the current generated-candidate workflow. The code change is staged only; no production publication is claimed.
+- [ ] URL Inspection/Google-selected canonical evidence, complete mobile/desktop page-level CWV, Merchant Center account/item diagnostics and a full current referring-domain baseline remain open. See the measurement and audit registers rather than inferring completion from the fresh Search Console export.
+
+**Release boundary:** PR #291 remains Draft. The category update and refreshed measurement do not approve H1/public content changes, new Knowledge Centre routes, outreach/spend, Merchant Center activation, production deployment or merge.
