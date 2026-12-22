@@ -34,8 +34,10 @@ permissions:
   pull-requests: read
   issues: read
 
+# Reusable calls from different parent workflows must not cancel one another.
+# Keep cancellation scoped to a newer run of the same caller and candidate.
 concurrency:
-  group: souviks-preview-performance-${{ github.event.pull_request.number }}
+  group: souviks-preview-performance-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ inputs.candidate_ref || github.event.pull_request.head.sha || github.sha }}
   cancel-in-progress: true
 
 jobs:
