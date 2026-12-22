@@ -4,11 +4,19 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import unittest
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+CATALOGUE_SCRIPTS = str(ROOT / "scripts" / "catalogue")
+if CATALOGUE_SCRIPTS not in sys.path:
+    sys.path.insert(0, CATALOGUE_SCRIPTS)
+
+from product_seo import schema_availability_url, schema_item_condition_url
+
 BASE = "https://www.souviks.co.in"
 
 TARGETS = {
@@ -406,6 +414,103 @@ def _structured_product(parser: ProductMetadataParser) -> dict:
     return {}
 
 
+@lru_cache(maxsize=1)
+def _catalogue_products_by_slug() -> dict[str, dict]:
+    """Load canonical product facts used to validate visible PDP offer claims."""
+    payload = json.loads((ROOT / "assets" / "data" / "products.json").read_text(encoding="utf-8"))
+    records = payload if isinstance(payload, list) else payload.get("products", [])
+    return {
+        str(product.get("slug") or "").strip(): product
+        for product in records
+        if isinstance(product, dict) and str(product.get("slug") or "").strip()
+    }
+
+
+def _assert_offer_facts_match_catalogue(
+    test_case: unittest.TestCase,
+    parser: ProductMetadataParser,
+    source_html: str,
+    slug: str,
+    language: str,
+) -> None:
+    """Require visible stock/condition text and Offer JSON-LD to match explicit source facts."""
+    language = language if language in {"en", "bn", "hi"} else "en"
+    catalogue_product = _catalogue_products_by_slug().get(slug)
+    test_case.assertIsNotNone(catalogue_product, f"Missing canonical catalogue record for {slug}")
+
+    product_schema = _structured_product(parser)
+    offers = product_schema.get("offers")
+    offers = offers if isinstance(offers, dict) else {}
+
+    expected_availability = schema_availability_url(catalogue_product)
+    test_case.assertEqual(
+        offers.get("availability"),
+        expected_availability,
+        "Product Offer availability must match the explicitly recorded catalogue stock state.",
+    )
+    visible_text = " ".join(parser.visible_text_parts).casefold()
+    stock_labels = {
+        "en": "In Stock",
+        "bn": "স্টকে উপলভ্য",
+        "hi": "स्टॉक में उपलब्ध",
+    }
+    confirmation_labels = {
+        "en": "Availability subject to confirmation",
+        "bn": "উপলভ্যতা নিশ্চিতকরণ সাপেক্ষে",
+        "hi": "उपलब्धता की पुष्टि आवश्यक",
+    }
+    if expected_availability == "https://schema.org/InStock":
+        test_case.assertIn(stock_labels[language].casefold(), visible_text)
+    elif expected_availability is None:
+        test_case.assertIn(confirmation_labels[language].casefold(), visible_text)
+        test_case.assertNotIn(stock_labels[language].casefold(), visible_text)
+    else:
+        test_case.assertNotIn(stock_labels[language].casefold(), visible_text)
+
+    expected_condition = schema_item_condition_url(catalogue_product)
+    test_case.assertEqual(
+        offers.get("itemCondition"),
+        expected_condition,
+        "Product Offer condition must match the explicitly recorded catalogue condition.",
+    )
+    condition_values = {
+        "NewCondition": {
+            "en": ("Condition", "New"),
+            "bn": ("অবস্থা", "নতুন"),
+            "hi": ("स्थिति", "नया"),
+        },
+        "UsedCondition": {
+            "en": ("Condition", "Used"),
+            "bn": ("অবস্থা", "ব্যবহৃত"),
+            "hi": ("स्थिति", "पुराना"),
+        },
+        "RefurbishedCondition": {
+            "en": ("Condition", "Refurbished"),
+            "bn": ("অবস্থা", "পুনর্নবীকৃত"),
+            "hi": ("स्थिति", "नवीनीकृत"),
+        },
+        "DamagedCondition": {
+            "en": ("Condition", "Damaged"),
+            "bn": ("অবস্থা", "ক্ষতিগ্রস্ত"),
+            "hi": ("स्थिति", "क्षतिग्रस्त"),
+        },
+    }
+    condition_row_pattern = re.compile(
+        r"""<div\b(?=[^>]*class=["'][^"']*\bpdp-row\b[^"']*["'])[^>]*>\s*"""
+        r"""<strong>\s*(?:Condition|Product Condition|स्थिति|अवस्था|অবস্থা|পণ্যের অবস্থা)\s*</strong>""",
+        flags=re.I | re.S,
+    )
+    if expected_condition:
+        condition_enum = expected_condition.rsplit("/", 1)[-1]
+        label, value = condition_values[condition_enum][language]
+        test_case.assertIn(label.casefold(), visible_text)
+        test_case.assertIn(value.casefold(), visible_text)
+        test_case.assertRegex(source_html, condition_row_pattern)
+    else:
+        test_case.assertIsNone(offers.get("itemCondition"))
+        test_case.assertNotRegex(source_html, condition_row_pattern)
+
+
 class PriorityProductSeoOutputTests(unittest.TestCase):
     def test_generated_priority_pdp_enquiry_fields_are_not_form_serialized(self) -> None:
         for slug in TARGETS:
@@ -531,21 +636,7 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                         visible_text,
                         "OEM/reference values must retain a separate, accurate field label.",
                     )
-                offers = product.get("offers")
-                self.assertIn("In Stock", visible_text, "The confirmed stock state must be visible on the PDP.")
-                self.assertIn("Condition", visible_text, "The product condition must be visible on the PDP.")
-                self.assertIn("New", visible_text, "The confirmed new condition must be visible on the PDP.")
-                if isinstance(offers, dict):
-                    self.assertEqual(
-                        offers.get("availability"),
-                        "https://schema.org/InStock",
-                        "Offer availability must match the confirmed catalogue stock state.",
-                    )
-                    self.assertEqual(
-                        offers.get("itemCondition"),
-                        "https://schema.org/NewCondition",
-                        "Offer itemCondition must match the confirmed catalogue condition.",
-                    )
+                _assert_offer_facts_match_catalogue(self, parser, path.read_text(encoding="utf-8"), slug, "en")
 
 
     def test_texspin_premium_and_superior_5kg_pages_are_distinct_products(self) -> None:
@@ -608,18 +699,7 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     self.assertIn(expected["part"], parser.metadata.get("description", ""))
                     product = _structured_product(parser)
                     self.assertEqual(product.get("mpn"), expected["part"])
-                    localized_visible = " ".join(parser.visible_text_parts)
-                    self.assertIn(
-                        {"en": "In Stock", "bn": "স্টকে উপলব্ধ", "hi": "स्टॉक में उपलब्ध"}[language],
-                        localized_visible,
-                    )
-                    self.assertIn(
-                        {"en": "New", "bn": "নতুন", "hi": "नया"}[language],
-                        localized_visible,
-                    )
-                    if isinstance(product.get("offers"), dict):
-                        self.assertEqual(product["offers"].get("availability"), "https://schema.org/InStock")
-                        self.assertEqual(product["offers"].get("itemCondition"), "https://schema.org/NewCondition")
+                    _assert_offer_facts_match_catalogue(self, parser, source, slug, language)
                     for hreflang in ("en-IN", "bn-IN", "hi-IN", "x-default"):
                         self.assertIn(f'hreflang="{hreflang}"', source)
 
