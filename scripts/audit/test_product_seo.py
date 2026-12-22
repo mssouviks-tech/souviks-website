@@ -336,7 +336,7 @@ class ProductSeoTests(unittest.TestCase):
                     "product_name": "V Belt Mahindra Bolero",
                     "part_number": "4PK-986SPV",
                 },
-                "Fenner 4PK-986SPV V belt for Mahindra Bolero Pik-Up and Bolero MaXX Pik-Up. Check fitment and current price with Souviks.",
+                "Fenner 4PK-986SPV V belt for Mahindra Bolero Pik-Up and Mahindra Bolero MaXX Pik-Up. Check current price and fitment with Souviks.",
             ),
             (
                 {
