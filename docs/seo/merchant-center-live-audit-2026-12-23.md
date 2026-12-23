@@ -23,6 +23,24 @@ The Product report returned **2,053 product records across feed-label/language/a
 
 The same SKU can have conflicting statuses between records. Example: SVKS000002 is IN_STOCK for the English AUTOPARTS item and OUT_OF_STOCK for the Hindi IN item. The live English product page currently says **“Availability subject to confirmation”**, so it does not agree with the English Merchant Center IN_STOCK value.
 
+### Unique-SKU coverage reconciliation (23 December 2026)
+
+The 2,053 Merchant Center rows normalize to **1,370 unique SKU IDs** after case-normalizing the item IDs. Every one of those IDs matches an active website catalogue SKU. Conversely, **910 of the 2,280 active website SKUs do not appear in the Merchant Center product report**.
+
+Unique SKU availability combinations:
+
+| Status combination across feed records | Unique SKUs |
+|---|---:|
+| IN_STOCK only | 482 |
+| OUT_OF_STOCK only | 87 |
+| Availability missing only | 201 |
+| IN_STOCK + OUT_OF_STOCK | 133 |
+| Missing + OUT_OF_STOCK | 403 |
+| Missing + IN_STOCK | 64 |
+| **Total unique Merchant Center SKUs** | **1,370** |
+
+Thus **600 unique SKUs have inconsistent values across their Merchant Center entries**, while 201 have no availability on any returned entry. Feed rows are not unique products: language and feed-label records can differ for the same SKU. The 910 website SKUs absent from this report are a feed-coverage gap; changing website availability alone cannot create those missing Merchant Center items.
+
 ## Product diagnostics
 
 | Merchant Center issue | Product count reported | State / destination |
