@@ -38,7 +38,7 @@ Each country page must be independently researched and written. Do not duplicate
 
 ## Page 2 — Bangladesh
 
-**Proposed URL:** `/en/exports/bangladesh/`  
+**Proposed URL:** `/en/exports/bangladesh/` (illustrative first-wave candidate; publish only if its local page passes the global market gate)  
 **Primary buyer audience:** Bangladesh importers/wholesalers, commercial-vehicle parts retailers, workshops and fleet buyers.  
 **CTA:** Send a Bangladesh parts list for an itemised export quotation.
 
@@ -61,7 +61,7 @@ Each country page must be independently researched and written. Do not duplicate
 
 ## Page 3 — Sri Lanka
 
-**Proposed URL:** `/en/exports/sri-lanka/`  
+**Proposed URL:** `/en/exports/sri-lanka/` (illustrative first-wave candidate; publish only if its local page passes the global market gate)  
 **Primary buyer audience:** Sri Lankan importers/wholesalers, parts retailers, workshops and fleet buyers.  
 **CTA:** Submit a Sri Lanka commercial-vehicle parts requirement.
 
@@ -93,7 +93,7 @@ Each country page must be independently researched and written. Do not duplicate
 
 ## Publication blockers
 
-- CP-01 approved pilot SKU register.
+- CP-01 approved export-ready SKU register for the current test wave; this does not cap total international supply.
 - Approved export pricing, MOQ, quote validity, payment and Incoterms.
 - IEC, AD Code/bank/customs and GST route review.
 - Country-specific freight and importer-side clearance assumptions.
