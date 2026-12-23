@@ -824,7 +824,7 @@ async function main() {
         throw new Error("rate-limited lead intake must use an error visual state, not a success state");
       }
       const whatsappText = decodeURIComponent(state.whatsapp);
-      for (const phrase of ["Nairobi", "Kenya", "Fuel filter", state.reference, "export-regression@example.invalid"]) {
+      for (const phrase of ["Nairobi", "Kenya", "Parts preview: Fuel filter", state.reference, "export-regression@example.invalid"]) {
         if (!whatsappText.includes(phrase)) throw new Error("WhatsApp fallback omitted " + phrase);
       }
       return "rate limit blocks EmailJS; RFQ reference and complete WhatsApp fallback are visible";
