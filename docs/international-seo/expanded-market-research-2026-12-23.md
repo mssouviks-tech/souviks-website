@@ -1,10 +1,14 @@
-# Expanded Export Market Research — Kenya and Caribbean First Pass
+# Illustrative Market Research — Kenya and Selected Caribbean Markets
 
 **Research date:** 23 December 2026  
-**Scope update:** Kenya and Caribbean/West Indies added to Bangladesh and Sri Lanka.  
+**Scope:** Kenya and selected Caribbean countries are example markets within a worldwide sourcing programme. This report is a competitor-discovery sample, not a global market boundary.  
 **Evidence standard:** Public company pages and credible company directories; first-pass competitor discovery, not a complete Google SERP or demand-volume study.
 
-## Operating-market priority
+## How to use this research
+
+Do not treat the markets in this report as Souviks' only or highest-priority export countries. Kenya and selected Caribbean markets demonstrate that existing shipment examples can be researched locally; the global programme will score all regions using trade data, actual Souviks enquiries/shipments, product fitment and fulfilment economics.
+
+## Illustrative market observations
 
 The owner confirms Souviks is already sending parts to Kenya and West Indies destinations. This makes existing transaction destinations more important than a generic country list. However, exact Caribbean country/island names have not yet been supplied. “West Indies” is a regional description, not one country-level SEO, customs or freight market.
 
