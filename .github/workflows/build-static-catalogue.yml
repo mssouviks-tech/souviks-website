@@ -109,7 +109,9 @@ permissions:
 jobs:
   build:
     # Do not rebuild when the generated-catalogue PR itself is merged.
-    if: ${{ github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message || '', '[catalogue-publish-output]') }}
+    # Generated publication commits are identified by their subject or stable PR branch.
+    # Do not search the full merge message: GitHub appends the PR body, which may mention the marker.
+    if: ${{ github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message || '', '[catalogue-publish-output]') && !contains(github.event.head_commit.message || '', 'automation/catalogue-publication') }}
     runs-on: ubuntu-latest
     concurrency:
       group: souviks-main-publisher-latest
