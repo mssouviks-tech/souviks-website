@@ -66,4 +66,3 @@ See [the owner approval register](owner-approval-register-2026-12-23.md) for the
 ## 5. Release boundary
 
 Do not mark content/fitment approvals complete because generated output or automated tests pass. Keep PR #291 Draft. No public H1 expansion, Knowledge Centre route, supplier/manufacturer endorsement, product fitment change, outreach, spending or production publication is authorised by this pre-review.
-
