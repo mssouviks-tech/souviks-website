@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify generated HTML for the five approved English category SEO titles."""
+"""Verify generated category titles and localized SEO copy in rendered HTML."""
 from __future__ import annotations
 
 import json
@@ -269,6 +269,31 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                 self.assertEqual(parser.metadata.get("twitter:description"), expected)
                 self.assertGreaterEqual(len(expected), 70)
                 self.assertLessEqual(len(expected), 158)
+
+    def test_clutch_hero_copy_is_localized_in_generated_html(self) -> None:
+        expected = {
+            "en": (
+                "Souviks lists 83 active commercial-vehicle clutch parts, including clutch master "
+                "cylinders, clutch release bearings, clutch plates, covers, kits and assemblies. "
+                "Confirm the part reference and recorded vehicle/engine application before ordering."
+            ),
+            "hi": (
+                "Souviks की Clutch Parts श्रेणी में 83 सक्रिय कमर्शियल-वाहन क्लच पार्ट्स सूचीबद्ध हैं: "
+                "क्लच मास्टर सिलेंडर, क्लच रिलीज़ बेयरिंग, क्लच प्लेट, क्लच कवर, क्लच किट और क्लच "
+                "असेंबली। ऑर्डर से पहले पार्ट नंबर और दर्ज वाहन/इंजन एप्लिकेशन मिलाएँ।"
+            ),
+            "bn": (
+                "Souviks-এর Clutch Parts বিভাগে 83টি সক্রিয় বাণিজ্যিক-যানের ক্লাচ পার্ট তালিকাভুক্ত: "
+                "ক্লাচ মাস্টার সিলিন্ডার, ক্লাচ রিলিজ বেয়ারিং, ক্লাচ প্লেট, ক্লাচ কভার, ক্লাচ কিট ও "
+                "ক্লাচ অ্যাসেম্বলি। অর্ডারের আগে পার্ট নম্বর ও নথিভুক্ত গাড়ি/ইঞ্জিনের প্রয়োগ মিলিয়ে নিন।"
+            ),
+        }
+        for language, paragraph in expected.items():
+            with self.subTest(language=language):
+                page_path = ROOT / language / "categories" / "clutch-parts.html"
+                page = page_path.read_text(encoding="utf-8")
+                self.assertIn(f"<p>{paragraph}</p>", page)
+                self.assertIn("<div>Products: 83</div>", page)
 
     def test_priority_category_hreflang_is_region_targeted_and_reciprocal(self) -> None:
         for slug in APPROVED:
