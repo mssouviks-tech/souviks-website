@@ -77,6 +77,8 @@ See:
 - [Initial market research](market-research-initial.md)
 - [Keyword seed bank](keyword-seed-bank.csv)
 - [Global market prioritisation and worldwide export strategy](global-market-prioritisation-2026-12-23.md)
+- [Global country market ledger template](global-market-ledger-template-2026-12-23.csv)
+- [Worldwide keyword seed bank](global-keyword-seeds-2026-12-23.csv)
 - [Expanded Kenya and selected Caribbean competitor research](expanded-market-research-2026-12-23.md)
 - [Expanded keyword seed bank](expanded-keyword-seeds-2026-12-23.csv)
 - [Page content briefs](page-content-briefs.md)
