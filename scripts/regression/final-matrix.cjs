@@ -713,8 +713,11 @@ async function main() {
         const reference = (await page.locator("#exportSuccessReference").innerText()).trim();
         if (!/^RFQ-[0-9]{10,20}$/.test(reference)) throw new Error("export RFQ reference was missing or malformed");
         const firstStatus = await page.locator("#exportFormStatus").innerText();
-        if (!firstStatus.includes(reference) || !firstStatus.toLowerCase().includes("email notification failed")) {
+        if (!firstStatus.includes(reference)) {
           throw new Error("simulated email failure did not retain the recorded RFQ reference");
+        }
+        if (!(await page.locator("#exportFormStatus").getAttribute("class") || "").includes("error")) {
+          throw new Error("simulated email failure did not display an error status");
         }
         if (await page.locator("#exportName").isEnabled()) {
           throw new Error("form fields must remain locked while retrying a recorded RFQ");
