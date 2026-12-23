@@ -723,7 +723,9 @@ class MerchantReadinessTests(unittest.TestCase):
 
         report = build_mpn_review_queue(products)
         queued = {row["product_id"]: row for row in report["items"]}
-        self.assertEqual(report["summary"]["active_products_missing_mpn"], 151)
+        # SVKS000769 is also held now: its populated Premium 10 kg reference
+        # conflicts with the TXL3 Superior family in the historical supplier docket.
+        self.assertEqual(report["summary"]["active_products_missing_mpn"], 152)
         for product_id in held_ids:
             self.assertIn(product_id, queued)
             self.assertIsNone(queued[product_id]["mpn_candidate"], product_id)
