@@ -1,39 +1,38 @@
 # Owner Decisions Required — International Export SEO
 
-Please answer the questions below. “Unknown / needs checking” is acceptable; unresolved answers will remain explicit blockers rather than being guessed.
+## Confirmed by owner (23 December 2026)
 
-## 1. Export registration and compliance (P0)
+| Topic | Confirmed operating rule | Implementation treatment |
+|---|---|---|
+| Product source | Main catalogue is primary | Use canonical active catalogue as default source |
+| Additional supply | Engine and other parts in import source may be backordered up to 45 days | Keep separate from stocked catalogue; label as backorder / up to 45 days, subject to item confirmation |
+| IEC | Active | Record as confirmed; do not publish certificate number |
+| AD Code | In process | Export readiness remains conditional; do not state fully operational customs registration |
+| GST | IGST payment followed by refund | Reflect in internal quote/compliance workflow; have accountant/broker validate current transaction process |
+| Freight | Delhivery handles freight quotes | Courier, air and sea; broad port/city coverage, but validate each destination and service |
+| Quote currency | INR or USD | RFQ/quotation must support both |
+| MOQ | SKU-specific | Capture quantity and apply item-specific MOQ |
+| Payment | Advance | Show only approved advance-payment wording |
+| Quote validity | 15 days | Default quotation expiry: 15 days |
+| Incoterms | Buyer may select | Offer only terms Souviks can fulfil; require named place/port and validate freight/insurance/clearance responsibilities |
+| RFQ inbox | info@souviks.co.in | Route export enquiries here |
+| Fitment | Souviks internal team | Internal team is responsible for technical application verification |
+| Keywords | SEO workstream discretion | Research and prioritise by buyer intent, destination, demand evidence and competitive difficulty |
 
-1. **IEC:** Does Souviks currently hold an active Importer Exporter Code (IEC)? Answer: Yes / No / In process. Do not send the IEC number here.
-2. **AD Code / bank / customs registration:** Has the earlier AD Code/bank registration issue been resolved for the intended export port and customs process? Answer: Resolved / Not resolved / In process / Unknown.
-3. **GST export route:** For FY 2026–27, is the intended export route (a) export under LUT without payment of IGST, or (b) export on payment of IGST and refund? Has the GST adviser confirmed it? If undecided, say so.
-4. **Broker:** Is a customs broker/CHA or export adviser appointed to confirm SKU tariff lines, country restrictions, origin evidence and required certificates? If yes, provide the business/contact name or say “already arranged”.
+## Remaining decisions / evidence (P0)
 
-## 2. Fulfilment and commercial offer (P0)
+1. **West Indies destinations:** Which exact countries/islands have already received shipments? “West Indies” is a region, not a single customs destination. Please list the countries (for example, Jamaica, Trinidad and Tobago, Guyana, Barbados, etc.) or provide destination names from recent shipment records.
+2. **Kenya proof:** Confirm whether Kenya shipments have already been completed or are in progress, and whether the buyer is an importer/wholesaler, retailer, workshop or fleet.
+3. **Delhivery service verification:** For each target country, confirm the actual quoteable service/lane, export documentation requirements, pickup process and whether Delhivery handles customs clearance or only transport. No universal service promise should be published.
+4. **AD Code:** Confirm once bank/port registration is complete. This is a launch gate for operational export transactions.
+5. **Backorder source:** Identify the approved import-source workbook/catalogue and the internal process for confirming supplier availability, cost, lead time and cancellation risk per item.
+6. **Incoterms menu:** Approve the exact Incoterms 2020 options Souviks will offer (e.g. FCA, CPT, CIP, FOB, CFR, CIF, DAP, DPU, DDP only if genuinely supported) and the named place/port requirements. Buyer choice cannot create a service Souviks cannot deliver.
+7. **Quote approver:** Confirm who signs off the final export quotation and freight/tax assumptions. RFQ intake is assigned to info@souviks.co.in; final commercial approval is not yet named.
 
-5. **Freight coverage:** Do you have a forwarder able to quote both Bangladesh and Sri Lanka? If yes, which destination cities/ports can currently be quoted, and for which modes (courier/air/sea)?
-6. **Quotation ownership:** Who will own incoming export RFQs and issue/follow up quotations? Is `info@souviks.co.in` the correct receiving inbox? What human response SLA can be safely committed (for example, one or two business days)?
-7. **Commercial policy:** Confirm the intended quotation currency (USD / INR / other), MOQ approach (SKU-specific / order-level / none), payment methods, quotation validity and the Incoterms 2020 rules Souviks is willing to offer. Do not assume DDP.
+## Work proceeding without further answers
 
-## 3. Data and research inputs (P0/P1)
-
-8. **Catalogue source of truth:** The current repository `main` snapshot has 2,068 active records. Earlier catalogue work referenced a 2,758-item scope. Is the repository catalogue authoritative for this export pilot, or is there a newer approved stock/catalogue workbook to reconcile first?
-9. **Keyword Planner:** Can you provide a Keyword Planner export with Bangladesh and Sri Lanka selected separately? If not, I will continue SERP/intent research but leave search volumes, competition and CPC blank rather than estimate them.
-
-## 4. Product and publication approvals (P1)
-
-10. **Candidate pool:** A 30-row provisional pool has been created from the current repository catalogue. Confirm whether I should continue using it for evidence triage, or replace/reconcile it against another approved stock list. None of the 30 is labelled export-ready.
-11. **Named reviewers:** Who is the product/technical reviewer for fitment and specifications, and who is the export/compliance approver? Names or role titles are sufficient.
-12. **Public references:** Confirm the public-disclosure rule for overseas pages: do not publish internal stock IDs or restricted supplier/reference mappings; display only business-approved public references. Default recommendation: retain this restriction.
-
-## 5. Market execution (P1)
-
-13. **Market order:** The strategy names Bangladesh and Sri Lanka as both active pilots. For operational sequencing only, should Bangladesh be built/tested first, followed by Sri Lanka, or should both progress in parallel? The SEO scope remains both either way.
-14. **Language:** The strategy starts with English country pages and defers Bengali/Hindi localisation pending competent technical review. Confirm this remains acceptable.
-
-## Work that can continue without these answers
-
-- Country-specific keyword/SERP research and competitor evidence capture.
-- Export-page content briefs and technical specifications, using placeholders for unresolved commercial terms.
-- Export RFQ field/schema design, while leaving compliance terms and receiving-owner routing uncommitted.
-- Candidate SKU quality triage against repository evidence; no product will be labelled export-ready without owner/broker confirmation.
+- Expand market research to Kenya and the confirmed Caribbean destinations, retaining Bangladesh and Sri Lanka.
+- Use the main catalogue as primary product source and model backorder items as a separate supply class.
+- Build keyword clusters by country, buyer type, vehicle, product family and sourcing intent; use no fabricated search volumes.
+- Draft the RFQ around INR/USD, SKU-specific MOQ, advance payment, 15-day validity and conditional Incoterms.
+- Keep launch conditional on AD Code completion, SKU evidence and destination-level freight/compliance validation.
