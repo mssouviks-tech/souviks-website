@@ -233,7 +233,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (!submission.analyticsTracked) {
         try {
-            } catch (analyticsError) {
+          window.souviksAnalytics?.trackLead?.("export_rfq");
+        } catch (analyticsError) {
           window.SouviksErrors?.log?.("[Souviks Export RFQ] Lead analytics event failed:", analyticsError, "warn");
         }
         submission.analyticsTracked = true;
@@ -245,7 +246,6 @@ document.addEventListener("DOMContentLoaded", () => {
       window.emailjs.init({ publicKey: "HYXrRpK5XSEAGf5s2" });
       await window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload);
       submission.emailSent = true;
-      window.souviksAnalytics?.trackLead?.("export_rfq");
       showReference(submission, messages.successDescription, messages.successTitle);
       form.reset();
       form.hidden = true;
