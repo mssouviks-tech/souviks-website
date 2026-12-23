@@ -289,7 +289,7 @@ def apply_product_schema_identity_suppressions(catalogue_by_id: dict[str, dict[s
     if (
         not isinstance(manifest, dict)
         or manifest.get("schema_version") != 1
-        or manifest.get("reviewed_on") != "2026-12-22"
+        or manifest.get("reviewed_on") != "2026-12-23"
         or manifest.get("scope") != "suppress_unverified_conflicting_product_schema_identifiers"
         or not isinstance(records, list)
         or len(records) != manifest.get("record_count")
@@ -302,36 +302,46 @@ def apply_product_schema_identity_suppressions(catalogue_by_id: dict[str, dict[s
             raise ValueError("Every Product schema identity suppression record must be an object")
         product_id = str(record.get("product_id") or "").strip()
         conflicting_id = str(record.get("conflicting_product_id") or "").strip()
-        if not product_id or product_id in seen or not conflicting_id or product_id == conflicting_id:
+        if not product_id or product_id in seen or product_id == conflicting_id:
             raise ValueError(f"Invalid or duplicate Product schema identity suppression record: {product_id!r}")
         seen.add(product_id)
 
         product = catalogue_by_id.get(product_id)
-        conflicting = catalogue_by_id.get(conflicting_id)
-        if product is None or conflicting is None:
-            raise ValueError(f"Product schema identity suppression references unknown SKU: {product_id!r}/{conflicting_id!r}")
+        if product is None:
+            raise ValueError(f"Product schema identity suppression references unknown SKU: {product_id!r}")
 
         product_name = str(product.get("product_name") or product.get("name") or "").strip()
         brand = str(product.get("brand_name") or product.get("brand") or "").strip()
         part_number = str(product.get("part_number") or product.get("partNumber") or "").strip()
-        conflicting_name = str(conflicting.get("product_name") or conflicting.get("name") or "").strip()
-        conflicting_brand = str(conflicting.get("brand_name") or conflicting.get("brand") or "").strip()
-        conflicting_part = str(conflicting.get("part_number") or conflicting.get("partNumber") or "").strip()
         if (
             brand != str(record.get("expected_brand") or "").strip()
             or product_name != str(record.get("expected_product_name") or "").strip()
             or part_number != str(record.get("expected_part_number") or "").strip()
-            or conflicting_name != str(record.get("conflicting_product_name") or "").strip()
-            or conflicting_brand != brand
-            or conflicting_part != part_number
             or not str(record.get("reason") or "").strip()
         ):
-            raise ValueError(
-                f"Product schema identity suppression evidence no longer matches the catalogue for {product_id}"
-            )
+            raise ValueError(f"Product schema identity suppression evidence no longer matches the catalogue for {product_id}")
+
+        if conflicting_id:
+            conflicting = catalogue_by_id.get(conflicting_id)
+            if conflicting is None:
+                raise ValueError(f"Product schema identity suppression references unknown conflicting SKU: {conflicting_id!r}")
+            conflicting_name = str(conflicting.get("product_name") or conflicting.get("name") or "").strip()
+            conflicting_brand = str(conflicting.get("brand_name") or conflicting.get("brand") or "").strip()
+            conflicting_part = str(conflicting.get("part_number") or conflicting.get("partNumber") or "").strip()
+            if (
+                conflicting_name != str(record.get("conflicting_product_name") or "").strip()
+                or conflicting_brand != brand
+                or conflicting_part != part_number
+            ):
+                raise ValueError(
+                    f"Conflicting Product schema identity evidence no longer matches the catalogue for {product_id}"
+                )
+        elif record.get("conflicting_product_name"):
+            raise ValueError(f"Suppression record for {product_id} has a conflicting product name without a conflicting SKU")
 
         product["suppress_public_part_number"] = True
         product["suppress_product_schema_identifiers"] = True
+
 
 
 def inspect_product_page(path: Path, product: dict[str, Any]) -> dict[str, Any]:
