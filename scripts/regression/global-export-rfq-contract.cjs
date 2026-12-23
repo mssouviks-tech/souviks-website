@@ -34,8 +34,10 @@ for (const lang of langs) {
   assertOne(html, /<link\s+rel="canonical"[^>]*>/gi, lang + " must have exactly one canonical link");
   assert.ok(html.includes('href="' + base + route + '"'), lang + " canonical must point to its export URL");
   assert.equal(hrefForHreflang(html, "en"), base + "/en/exports");
-  assert.equal(hrefForHreflang(html, "hi"), base + "/hi/exports");
-  assert.equal(hrefForHreflang(html, "bn"), base + "/bn/exports");
+  assert.equal(hrefForHreflang(html, "hi-IN"), base + "/hi/exports");
+  assert.equal(hrefForHreflang(html, "bn-IN"), base + "/bn/exports");
+  assert.ok(!/hreflang="hi"/i.test(html), lang + " must not use an unqualified Hindi hreflang");
+  assert.ok(!/hreflang="bn"/i.test(html), lang + " must not use an unqualified Bengali hreflang");
   assert.equal(hrefForHreflang(html, "x-default"), base + "/en/exports");
   assert.ok(html.includes('name="robots"') && !html.includes('content="noindex,follow"'), lang + " export page must be indexable");
   assert.ok(html.includes('property="og:url"') && html.includes(base + route), lang + " Open Graph URL missing");
