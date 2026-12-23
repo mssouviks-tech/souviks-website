@@ -21,18 +21,18 @@
 
 ## Remaining decisions / evidence (P0)
 
-1. **West Indies destinations:** Which exact countries/islands have already received shipments? “West Indies” is a region, not a single customs destination. Please list the countries (for example, Jamaica, Trinidad and Tobago, Guyana, Barbados, etc.) or provide destination names from recent shipment records.
-2. **Kenya proof:** Confirm whether Kenya shipments have already been completed or are in progress, and whether the buyer is an importer/wholesaler, retailer, workshop or fleet.
-3. **Delhivery service verification:** For each target country, confirm the actual quoteable service/lane, export documentation requirements, pickup process and whether Delhivery handles customs clearance or only transport. No universal service promise should be published.
-4. **AD Code:** Confirm once bank/port registration is complete. This is a launch gate for operational export transactions.
-5. **Backorder source:** Identify the approved import-source workbook/catalogue and the internal process for confirming supplier availability, cost, lead time and cancellation risk per item.
-6. **Incoterms menu:** Approve the exact Incoterms 2020 options Souviks will offer (e.g. FCA, CPT, CIP, FOB, CFR, CIF, DAP, DPU, DDP only if genuinely supported) and the named place/port requirements. Buyer choice cannot create a service Souviks cannot deliver.
-7. **Quote approver:** Confirm who signs off the final export quotation and freight/tax assumptions. RFQ intake is assigned to info@souviks.co.in; final commercial approval is not yet named.
+1. **Global shipment history:** Add actual prior shipment and enquiry records by destination country, buyer type, product family, value and freight mode. These are stronger Souviks-specific market signals than using Kenya or the Caribbean as fixed priorities.
+2. **Delhivery service verification:** For every RFQ, confirm actual destination country/postcode, quoteable service, accepted product, mode, export documentation, pickup process, insurance and customs-clearance responsibilities. No universal delivery promise should be published.
+3. **AD Code:** Confirm once bank/port registration is complete. This remains a launch gate for commercial export transactions.
+4. **Backorder source:** Provide or identify the approved import-source workbook and the process for checking supplier stock, origin, cost, lead time and cancellation risk per item.
+5. **Incoterms menu:** Approve the exact Incoterms 2020 terms available in the buyer selector. The quote team must validate named place, carriage, insurance, export/import clearance and tax responsibilities before confirming it in the quote.
+6. **Quote approver:** Confirm who signs off final export quotations and freight/tax assumptions. RFQ intake is assigned to info@souviks.co.in; final commercial approval is not yet named.
+7. **Destination restrictions:** Export/compliance adviser and customs broker must maintain a country-by-country restriction and document matrix for relevant SKUs.
 
 ## Work proceeding without further answers
 
-- Expand market research to Kenya and the confirmed Caribbean destinations, retaining Bangladesh and Sri Lanka.
-- Use the main catalogue as primary product source and model backorder items as a separate supply class.
-- Build keyword clusters by country, buyer type, vehicle, product family and sourcing intent; use no fabricated search volumes.
-- Draft the RFQ around INR/USD, SKU-specific MOQ, advance payment, 15-day validity and conditional Incoterms.
-- Keep launch conditional on AD Code completion, SKU evidence and destination-level freight/compliance validation.
+- Build a worldwide export hub and allow RFQ enquiries from any destination country.
+- Use the main catalogue as primary product source; model qualified import-source products as a separate backorder supply class.
+- Build global country and keyword clusters by region, buyer type, vehicle, product family and sourcing intent; use no fabricated search volumes.
+- Prioritise markets using Souviks shipment/enquiry evidence, trade/import signals, vehicle-fitment potential, supplier availability, compliance, freight and contribution margin.
+- Keep fulfilment commitments conditional on AD Code completion, SKU evidence and destination-level freight/compliance validation.
