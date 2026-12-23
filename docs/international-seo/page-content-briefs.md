@@ -1,7 +1,7 @@
 # Export Page Content Briefs — Internal Draft
 
 **Status:** Content architecture only. Not approved for publication.  
-**Scope:** One export hub plus two country pages.  
+**Scope:** One global export hub, one shared export RFQ journey, and country pages for validated priority markets. Initial research set: Kenya, confirmed Caribbean/West Indies countries, Bangladesh and Sri Lanka.  
 **Positioning source:** International SEO Strategy, Section 4.1.
 
 ## Shared positioning
@@ -31,6 +31,10 @@ This is a proposed positioning statement, not permission to claim OEM authorisat
 ### Hub-specific content gate
 
 Do not publish a product catalogue block until the final pilot SKU list, product provenance, public-reference policy and availability language are approved.
+
+## Country-page template — use only for validated markets
+
+Each country page must be independently researched and written. Do not duplicate one template with country-name substitutions. At minimum capture country-specific buyer types, relevant vehicle fleet, product-family demand, competitor set, ports/cities, freight lane, importer responsibilities and keyword evidence.
 
 ## Page 2 — Bangladesh
 
@@ -95,3 +99,18 @@ Do not publish a product catalogue block until the final pilot SKU list, product
 - Country-specific freight and importer-side clearance assumptions.
 - Approved RFQ owner, mailbox, response SLA and privacy/upload route.
 - Business-owner approval of every public commercial and capability claim.
+
+
+## Additional country page briefs required
+
+### Kenya
+- Research importer/wholesaler, truck parts dealer, workshop and fleet buyer demand separately.
+- Validate exact vehicle makes/models and commercial-vehicle product categories against the main catalogue and actual enquiry history.
+- Capture destination city/port, Delhivery lane/mode and import-clearance responsibilities.
+- Do not claim guaranteed 45-day delivery for backorders: 45 days is the maximum stated sourcing lead time, not total transit or customs time.
+
+### Caribbean / West Indies
+- Treat each island/country as a separate market and customs destination.
+- Create a country page only after exact destinations from prior shipments are identified and freight/keyword evidence supports it.
+- Research local commercial-vehicle brands, fleets, ports, importers and competitor channels independently.
+- Do not publish a generic “West Indies shipping” guarantee or aggregate country-specific duties/taxes.
