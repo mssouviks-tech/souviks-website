@@ -16,7 +16,7 @@ LANGUAGES = ("en", "bn", "hi")
 ACCOUNT_BUNDLE = "account.js"
 KNOWN_BUNDLES = {
     "404.js", "about.js", "account.js", "brand.js", "brands.js", "categories.js", "category.js",
-    "contact.js", "forgot-password.js", "index.js", "login.js", "privacy-policy.js",
+    "contact.js", "exports.js", "forgot-password.js", "index.js", "login.js", "privacy-policy.js",
     "product.js", "products.js", "refund.js", "register.js", "request-part.js",
     "request-quote.js", "reset-password.js", "terms.js", "thank-you.js",
     "vehicle.js", "vehicles.js",
