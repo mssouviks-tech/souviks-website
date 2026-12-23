@@ -765,6 +765,68 @@ async function main() {
     });
   }
 
+
+  await check("en/exports rate-limited lead intake blocks email and exposes WhatsApp recovery", async () => {
+    const context = await contextFor("mobile");
+    try {
+      await context.route("**/@supabase/supabase-js@2", async route => {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/javascript",
+          body: "window.supabase={createClient:function(){return {rpc:async function(){return {data:{recorded:false,reason:'rate_limited'},error:null}}}}};"
+        });
+      });
+      await context.route("**/npm/@emailjs/browser@4/dist/email.min.js", async route => {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/javascript",
+          body: "window.emailjs={init:function(){},send:async function(){window.__exportEmailAttempts=(window.__exportEmailAttempts||0)+1;return {status:200,text:'OK'}}};"
+        });
+      });
+      const page = await context.newPage();
+      page.__view = "mobile";
+      await goto(page, BASE + "/en/exports");
+      await page.waitForFunction(
+        () => document.querySelectorAll("#exportCountryOptions option").length === 249,
+        null,
+        { timeout: 10000 }
+      );
+      await page.locator("#exportCountry").fill("Kenya");
+      await page.locator("#exportName").fill("Regression Export Buyer");
+      await page.locator("#exportCompany").fill("Regression Export Company");
+      await page.locator("#exportBuyer").selectOption("importer");
+      await page.locator("#exportEmail").fill("export-regression@example.invalid");
+      await page.locator("#exportPhone").fill("+254700000000");
+      await page.locator("#exportCity").fill("Nairobi");
+      await page.locator("#exportCurrency").selectOption("USD");
+      await page.locator("#exportFreight").selectOption("courier");
+      await page.locator("#exportIncoterm").selectOption("advise");
+      await page.locator("#exportParts").fill("Fuel filter — quantity 10");
+      await page.locator("#exportConsent").check();
+      await page.locator("#globalExportForm button[type=submit]").click();
+
+      await page.locator("#exportSuccess").waitFor({ state: "visible", timeout: 10000 });
+      const status = await page.locator("#exportFormStatus").innerText();
+      if (!status.includes("RFQ-") || !status.toLowerCase().includes("no email was sent")) {
+        throw new Error("rate-limited lead intake did not explain that no email was sent");
+      }
+      const state = await page.evaluate(() => ({
+        attempts: window.__exportEmailAttempts || 0,
+        whatsapp: document.getElementById("exportWhatsapp")?.href || "",
+        reference: document.getElementById("exportSuccessReference")?.textContent || ""
+      }));
+      if (state.attempts !== 0) throw new Error("EmailJS must not be invoked when lead intake is rate-limited");
+      if (!state.whatsapp || !state.reference) throw new Error("rate-limited RFQ did not expose a reference and WhatsApp recovery link");
+      const whatsappText = decodeURIComponent(state.whatsapp);
+      for (const phrase of ["Nairobi", "Kenya", "Fuel filter", state.reference, "export-regression@example.invalid"]) {
+        if (!whatsappText.includes(phrase)) throw new Error("WhatsApp fallback omitted " + phrase);
+      }
+      return "rate limit blocks EmailJS; RFQ reference and complete WhatsApp fallback are visible";
+    } finally {
+      await context.close();
+    }
+  });
+
   // Root homepage is the canonical English homepage.
   for (const view of Object.keys(VIEWS)) {
     const context = await contextFor(view);
