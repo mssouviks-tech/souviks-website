@@ -14,7 +14,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 from product_card import product_card_html
-from product_seo import schema_availability_url
 
 EXPECTED = {
     # Representative product used to catch stale embedded PDP JSON. Its MRP and
@@ -184,12 +183,6 @@ EXPECTED = {
 }
 
 EXPECTED_AVAILABILITY_LABELS = {
-    "en": "Availability subject to confirmation",
-    "hi": "उपलब्धता की पुष्टि आवश्यक",
-    "bn": "উপলভ্যতা নিশ্চিতকরণ সাপেক্ষে",
-}
-
-EXPECTED_IN_STOCK_LABELS = {
     "en": "In Stock",
     "hi": "स्टॉक में उपलब्ध",
     "bn": "স্টকে উপলভ্য",
@@ -207,6 +200,21 @@ products_by_id = {
     for product in catalogue
     if isinstance(product, dict) and product.get("id")
 }
+
+# The release gate must apply the owner-approved migration before running this
+# regression. Assert the actual requirement across every active catalogue row.
+active_products = [
+    product for product in catalogue
+    if isinstance(product, dict) and product.get("active") is not False
+]
+assert active_products, "No active products found for availability migration regression"
+for active_product in active_products:
+    product_id = str(active_product.get("id") or "(missing id)")
+    for field in ("availability", "availability_status", "stock_status"):
+        assert active_product.get(field) == "In Stock", (
+            f"{product_id}: expected {field}='In Stock' after migration, "
+            f"got {active_product.get(field)!r}"
+        )
 
 # The catalogue builder must persist the MRP-relative arithmetic on every
 # record with valid positive MRP and selling price. This remains an internal
@@ -358,13 +366,8 @@ for product_id, expected in EXPECTED.items():
             flags=re.I | re.S,
         )
         assert stock_match, f"{product_id}: {language} page missing stock/availability badge"
-        expected_availability_label = (
-            EXPECTED_IN_STOCK_LABELS[language]
-            if schema_availability_url(product) == "https://schema.org/InStock"
-            else EXPECTED_AVAILABILITY_LABELS[language]
-        )
-        assert expected_availability_label in stock_match.group(1), (
-            f"{product_id}: expected {expected_availability_label!r} in {language} availability badge, "
+        assert EXPECTED_AVAILABILITY_LABELS[language] in stock_match.group(1), (
+            f"{product_id}: expected localized In Stock badge in {language}, "
             f"got {stock_match.group(1)!r}"
         )
 
