@@ -30,12 +30,15 @@ It does not display a broad list of selectable Incoterms until Souviks confirms 
 ### Submission and lead handling
 
 1. Browser validation checks required fields and consent; a honeypot field provides basic bot filtering.
-2. The page generates an `RFQ-<timestamp>` reference and sends the notification through the existing EmailJS service/template to the Souviks enquiry mailbox.
-3. After successful EmailJS delivery, the page attempts to record the reference and acquisition attribution through the existing rate-limited `record_website_lead_details` RPC as lead type `rfq_guest`. The database path rate-limits public submissions and rejects duplicate references.
-4. The visitor receives a confirmation state with the reference and can share that reference and parts list through WhatsApp.
-5. Drawings, product photos and spreadsheet lists are not uploaded through this form. Buyers are instructed to email attachments separately and quote the RFQ reference.
+2. The page generates an `RFQ-<timestamp>` reference and attempts to persist the enquiry and acquisition attribution through the existing rate-limited `record_website_lead_details` RPC as lead type `rfq_guest`. The database path applies its public lead rate limit and rejects duplicate references.
+3. Only after the lead record is confirmed does the page send the notification through the existing EmailJS service/template to the Souviks enquiry mailbox. The RFQ details are therefore in the sales-lead register before an email notification is attempted.
+4. If lead persistence fails or the public rate limit is reached, the page does not invoke EmailJS; it asks the buyer to retry or email Souviks directly. If the lead record succeeds but EmailJS delivery fails, the RFQ reference remains visible, the original form values are locked, and the buyer can retry the notification using the same reference without creating a duplicate lead.
+5. After successful EmailJS delivery, the visitor sees a confirmation state with the reference and can share that reference and parts list through WhatsApp.
+6. Drawings, product photos and spreadsheet lists are not uploaded through this form. Buyers are instructed to email attachments separately and quote the RFQ reference.
 
 The GA4 conversion call uses the existing `generate_lead` event with lead type `export_rfq`; personal contact details, parts notes and destinations are not sent as analytics event parameters.
+
+The EmailJS browser integration still exposes a public client key by design. The lead-record-before-send sequence reduces normal form spam and ensures recorded enquiries precede notification attempts, but it does not constitute a server-only email API or a challenge-response CAPTCHA. A stronger server-side submission/anti-abuse endpoint remains a future security enhancement if provider-side domain restrictions and current rate limiting are insufficient.
 
 ## Commercial and fulfilment rules
 
