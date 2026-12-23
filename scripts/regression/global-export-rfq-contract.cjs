@@ -96,7 +96,7 @@ const sitemap = read("sitemaps/pages.xml");
 const finalMatrix = read("scripts/regression/final-matrix.cjs");
 
 assert.ok(formRuntime.includes('const leadId = "RFQ-" + Date.now()'), "export RFQ must generate a reference accepted by attribution");
-assert.ok(formRuntime.includes('window.emailjs.send("service_trsy6ll", "template_gpvlrc8", payload)'), "export RFQ must send through the existing Souviks EmailJS service/template");
+assert.ok(formRuntime.includes('window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload)'), "export RFQ must send through the existing Souviks EmailJS service/template");
 assert.ok(formRuntime.includes("message: requirement") && formRuntime.includes("rfq_items: fields.parts_list") && formRuntime.includes("location: [fields.destination_city, fields.destination_country"), "EmailJS export payload must populate the existing guest RFQ template fields");
 assert.ok(formRuntime.includes("const recordLead = window.SouviksAttribution?.recordLead") && formRuntime.includes('await recordLead(submission.leadId, "rfq_guest"'), "export RFQ must persist under the supported guest RFQ lead type before sending email");
 assert.ok(formRuntime.includes("export_rfq"), "export RFQ conversion event missing");
