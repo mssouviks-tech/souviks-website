@@ -609,6 +609,7 @@ async function main() {
         ["Vehicle detail", langPath(lang, `vehicles/${VEHICLE_SLUG}`)],
         ["Request a Part", langPath(lang, "request-part")],
         ["Contact", langPath(lang, "contact")],
+        ["International Exports", langPath(lang, "exports")],
         ["About", langPath(lang, "about")],
         ["Login", langPath(lang, "login")],
         ["Registration", langPath(lang, "register")],
@@ -657,6 +658,76 @@ async function main() {
 
       await context.close();
     }
+  }
+
+  // Export RFQ browser coverage: country suggestions, submission, and confirmation.
+  for (const lang of LANGS) {
+    await check(`${lang}/exports country suggestions and RFQ submission`, async () => {
+      const context = await contextFor("mobile");
+      try {
+        await context.route("**/npm/@emailjs/browser@4/dist/email.min.js", async route => {
+          await route.fulfill({
+            status: 200,
+            contentType: "application/javascript",
+            body: "window.emailjs={init:function(){},send:async function(service,template,payload){window.__exportEmailCall={service,template,payload};return {status:200,text:'OK'}}};"
+          });
+        });
+
+        const page = await context.newPage();
+        page.__view = "mobile";
+        await goto(page, BASE + langPath(lang, "exports"));
+        await page.waitForFunction(
+          () => document.querySelectorAll("#exportCountryOptions option").length === 249,
+          null,
+          { timeout: 10000 }
+        );
+
+        const countryOptions = await page.locator("#exportCountryOptions option").count();
+        if (countryOptions !== 249) throw new Error("expected 249 ISO country suggestions, got " + countryOptions);
+        const countryInput = page.locator("#exportCountry");
+        await countryInput.fill("Kenya");
+        if ((await countryInput.inputValue()) !== "Kenya") throw new Error("destination input did not retain a typed country");
+
+        await page.locator("#exportName").fill("Regression Export Buyer");
+        await page.locator("#exportCompany").fill("Regression Export Company");
+        await page.locator("#exportBuyer").selectOption("importer");
+        await page.locator("#exportEmail").fill("export-regression@example.invalid");
+        await page.locator("#exportPhone").fill("+254700000000");
+        await page.locator("#exportCity").fill("Nairobi");
+        await page.locator("#exportCurrency").selectOption("USD");
+        await page.locator("#exportFreight").selectOption("courier");
+        await page.locator("#exportIncoterm").selectOption("other_preference");
+        await page.locator("#exportParts").fill("Fuel filter — quantity 10\nOil filter — quantity 10");
+        await page.locator("#exportNotes").fill("Preferred term: DAP Nairobi; for review only.");
+        await page.locator("#exportConsent").check();
+        await page.locator("#globalExportForm button[type=submit]").click();
+
+        await page.locator("#exportSuccess").waitFor({ state: "visible", timeout: 10000 });
+        const reference = (await page.locator("#exportSuccessReference").innerText()).trim();
+        if (!/^RFQ-[0-9]{10,20}$/.test(reference)) throw new Error("export RFQ reference was missing or malformed");
+        const emailCall = await page.evaluate(() => window.__exportEmailCall || null);
+        if (!emailCall) throw new Error("mock EmailJS notification was not called");
+        if (emailCall.service !== "service_trsy6ll" || emailCall.template !== "template_gpvlrc8") {
+          throw new Error("export enquiry used an unexpected EmailJS service/template");
+        }
+        if (!String(emailCall.payload?.message || "").includes("Nairobi, Kenya")) {
+          throw new Error("export notification omitted its destination");
+        }
+        if (!String(emailCall.payload?.message || "").includes("Buyer has a preferred Incoterm")) {
+          throw new Error("export notification omitted the review-only Incoterm preference");
+        }
+        if (!String(emailCall.payload?.message || "").includes(reference)) {
+          throw new Error("export notification omitted its RFQ reference");
+        }
+        const whatsappHref = await page.locator("#exportWhatsapp").getAttribute("href");
+        if (!whatsappHref || !decodeURIComponent(whatsappHref).includes(reference)) {
+          throw new Error("WhatsApp follow-up link omitted the RFQ reference");
+        }
+        return "249 country suggestions; mocked email payload and RFQ/WhatsApp confirmation verified";
+      } finally {
+        await context.close();
+      }
+    });
   }
 
   // Root homepage is the canonical English homepage.
