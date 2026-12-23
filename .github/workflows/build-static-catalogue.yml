@@ -353,6 +353,7 @@ jobs:
             # Apply reviewed fitment/category corrections before build-time GST,
             # vehicle and sitemap validation reads the canonical catalogue.
             python3 scripts/catalogue/apply_sku_audit_overrides.py
+            python3 scripts/catalogue/apply_global_availability_once.py
             python3 scripts/catalogue/enrich_entities.py
             python3 scripts/catalogue/build.py
             python3 scripts/audit/build_hsn_verification_worklist.py
