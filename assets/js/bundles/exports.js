@@ -147,6 +147,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const fields = submission.fields;
       const payload = submission.payload;
       const partsLineCount = fields.parts_list.split(/\r?\n/).filter(line => line.trim()).length;
+      // Keep WhatsApp recovery compact while showing a useful sample of the requested parts.
+      // The complete, uncapped list and notes remain in the CRM under this RFQ reference.
+      const partsPreview = cleanText(fields.parts_list)
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(line => line.length > 120 ? line.slice(0, 117) + "..." : line)
+        .join(" | ") || "Not specified";
       const message = [
         "Souviks export RFQ: " + submission.leadId,
         "Buyer: " + payload.name,
@@ -163,6 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Vehicle / application: " + payload.vehicle,
         "Required-by date: " + (fields.need_by || "Not specified"),
         "Parts lines: " + partsLineCount,
+        "Parts preview: " + partsPreview,
         "Please email the complete parts list, notes and any drawings to info@souviks.co.in with this RFQ reference."
       ].join("\n");
       whatsapp.href = "https://wa.me/917908215701?text=" + encodeURIComponent(message);
