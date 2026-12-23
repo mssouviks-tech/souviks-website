@@ -1,14 +1,14 @@
 # Export Page Content Briefs — Internal Draft
 
 **Status:** Content architecture only. Not approved for publication.  
-**Scope:** One global export hub, one shared export RFQ journey, and country pages for validated priority markets. Initial research set: Kenya, confirmed Caribbean/West Indies countries, Bangladesh and Sri Lanka.  
+**Scope:** One worldwide export hub, one shared global RFQ journey, and selectively-created country/region pages where unique local value is proven. Kenya and Caribbean are illustrative examples, not geographic limits.  
 **Positioning source:** International SEO Strategy, Section 4.1.
 
 ## Shared positioning
 
 > Souviks is an independent Indian sourcing partner for multi-brand commercial-vehicle replacement components, helping international parts buyers identify relevant products, verify application details and request consolidated export quotations.
 
-This is a proposed positioning statement, not permission to claim OEM authorisation, factory-direct supply, universal fitment, current stock or worldwide delivery. Each supporting claim must have evidence and owner approval.
+This is a proposed positioning statement, not permission to claim OEM authorisation, factory-direct supply, universal fitment, immediate stock or guaranteed delivery to every country. The site may invite worldwide enquiries while clearly stating that fulfilment is confirmed per item and destination. Each supporting claim must have evidence and owner approval.
 
 ## Page 1 — Export hub
 
@@ -18,13 +18,13 @@ This is a proposed positioning statement, not permission to claim OEM authorisat
 
 ### Recommended structure
 
-1. **Hero:** Indian multi-brand commercial-vehicle sourcing partner; RFQ CTA; no “ships worldwide” claim.
+1. **Hero:** Indian multi-brand commercial-vehicle parts sourcing partner serving international buyers; invite RFQs from around the world. State that item and destination serviceability are confirmed before quotation.
 2. **Who we support:** Importers/wholesalers, independent parts retailers, commercial-vehicle workshops and fleet-maintenance buyers.
 3. **What we help identify:** Clutch/transmission, air-brake/braking, filtration, and bearings/selected suspension-steering. Show only product families for which export-ready SKUs have passed CP-01.
 4. **Part-identification process:** Vehicle make/model/variant, year, engine/axle/gearbox where applicable, approved public reference if available, product label/photo and quantity.
 5. **How export quotation works:** Buyer sends list → Souviks verifies identity/fitment/availability → broker/forwarder assumptions checked → itemised written quotation → buyer confirms.
 6. **What the quotation clarifies:** Product price, currency, MOQ, quote validity, freight/insurance treatment, named-place Incoterm, payment terms, dispatch estimate and exclusions.
-7. **Country coverage:** Link only to the Bangladesh and Sri Lanka pages while those are the active pilots.
+7. **Country coverage:** Global destination coverage statement and RFQ country selector. Link to a country page only when its content and fulfilment proposition are independently validated.
 8. **Trust and identity:** Business history since 1986, business identity, real contacts and only verifiable brand/product statements.
 9. **RFQ form:** Shared export RFQ flow, with country/destination capture and privacy consent.
 
@@ -114,3 +114,16 @@ Each country page must be independently researched and written. Do not duplicate
 - Create a country page only after exact destinations from prior shipments are identified and freight/keyword evidence supports it.
 - Research local commercial-vehicle brands, fleets, ports, importers and competitor channels independently.
 - Do not publish a generic “West Indies shipping” guarantee or aggregate country-specific duties/taxes.
+
+
+## Worldwide positioning and claim controls
+
+**Proposed global headline:** Commercial Vehicle Spare Parts Sourcing from India — International Enquiries Welcome.
+
+**Proposed supporting line:** Souviks helps international parts buyers source multi-brand commercial-vehicle replacement components from India. Share your part requirement and destination for an itemised quotation in INR or USD. Availability, freight mode, lead time, Incoterm and delivery feasibility are confirmed for each order.
+
+**Approved intent:** welcome genuine business enquiries from any country.
+
+**Not approved without evidence:** delivery to every country, all products in stock worldwide, guaranteed transit days, local inventory, local agents, authorised-distributor status, local tax/duty-inclusive pricing or universal Incoterm availability.
+
+The destination selector should support a global country list. It must not silently imply every destination is currently serviceable. Where a destination/mode is not quoteable, the team should explain the limitation and offer a viable alternative if one exists.
