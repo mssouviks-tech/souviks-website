@@ -104,4 +104,3 @@ Owner decision required:
 - confirm Merchant Center's return-policy text/settings match the public returns policy.
 
 **Proposed operational default:** do not activate a product in free listings unless both its offer price/availability and its India shipping coverage are truthful. Keep products with no positive selling price enquiry-only. Keep unusual/oversized products out of free listings until an accurate freight rule is documented. These are recommendations, not owner approvals.
-
