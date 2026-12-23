@@ -4,12 +4,12 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 
 | Checkpoint | Target window | Current status | Acceptance / exit gate |
 |---|---|---|---|
-| CP-00 Scope and baseline lock | 13–23 Dec 2026 | In Progress — expanded markets and operating rules recorded | Separate workstream; global hub; Kenya, confirmed Caribbean countries, Bangladesh and Sri Lanka; product/backorder and compliance rules documented |
+| CP-00 Scope and baseline lock | 13–23 Dec 2026 | In Progress — worldwide ambition confirmed | Separate workstream; global supply ambition and open worldwide enquiry intake; phased SEO investment; product/backorder and compliance rules documented |
 | CP-01 Product and export readiness | 14–27 Dec | In Progress — source rules confirmed; SKU evidence remains open | Main catalogue primary; import-source backorders separately evidenced up to 45 days; supplier, provenance, origin, fitment, HS line, packing, quote price and margin verified per item |
-| CP-02 Market and keyword validation | 28 Dec–10 Jan | In Progress — expanded scope | Country-specific research for Kenya, confirmed Caribbean destinations, Bangladesh and Sri Lanka; additional markets ranked by demand, current buyer evidence, freight feasibility and competitive difficulty |
-| CP-03 Architecture and RFQ | 11–24 Jan | In Progress — internal specification drafted | Global export hub, validated country pages and export RFQ in staging; required fields, validation, spam protection, info@souviks.co.in routing, consent, unique RFQ ID; domestic checkout regression passes |
+| CP-02 Global market and keyword validation | 28 Dec–10 Jan | In Progress — global candidate universe defined | Screen markets across all regions using Souviks shipment/enquiry evidence, India-origin trade data, vehicle/product fitment, import demand, freight feasibility, compliance and keyword/SERP evidence; no fixed country cap |
+| CP-03 Global export architecture and RFQ | 11–24 Jan | In Progress — internal specification drafted | Global export hub and worldwide destination RFQ in staging; destination-country selector, full address/postcode, product/quantity, mode/Incoterm preference, INR/USD, validation, spam protection, info@souviks.co.in routing, consent and unique RFQ ID; domestic checkout regression passes |
 | CP-04 Product/content rollout | 25 Jan–7 Feb | Not Started | Only approved SKU/product data published; two expert-reviewed technical guides; unique destination context; internal links; no unsupported technical or authorisation claims |
-| CP-05 Technical SEO QA | 8–21 Feb | Not Started | HTTP 200, indexable, self-canonical, correct sitemap, valid reciprocal hreflang only for genuinely equivalent country-targeted pages, accurate schema, mobile RFQ, privacy/security, analytics and performance evidence |
+| CP-05 Technical SEO QA | 8–21 Feb | Not Started | HTTP 200, indexable, self-canonical, correct sitemap, valid reciprocal hreflang only for genuinely equivalent language/region variants; avoid creating thin country clones, accurate schema, mobile RFQ, privacy/security, analytics and performance evidence |
 | CP-06 Launch readiness | Before 22 Feb | Blocked until all operational gates pass | Commercial, product, compliance, fulfilment, digital and claims gates approved |
 | CP-07 Controlled launch | 22 Feb–14 Mar | Not Started | Launch only after CP-06; baseline scorecard by market; end-to-end RFQ traceability |
 | CP-08 Observation | 15 Mar–13 May | Not Started | Hold scope steady for ~60 days; weekly technical/indexing/RFQ failure review; monthly country, lead-quality, quotation, order and margin review |
@@ -27,7 +27,7 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 
 ## CP-03 tasks opened
 
-- [x] Draft export hub, Bangladesh and Sri Lanka page content briefs.
+- [x] Draft global export hub and reusable country-page architecture; first country briefs remain test cases, not a country restriction.
 - [x] Specify export RFQ fields, workflow, analytics and acceptance tests.
 - [ ] Confirm RFQ owner, mailbox/CRM, response SLA, privacy/retention and upload constraints.
 - [ ] Implement the form and routes after required owner/compliance decisions.
@@ -39,9 +39,9 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Validate country-level keyword volumes and live Google SERPs; use actual Souviks enquiries/shipments to weight priorities.
 
 
-- [x] Expand programme scope beyond Bangladesh and Sri Lanka to include Kenya and Caribbean/West Indies destinations.
+- [x] Confirm worldwide supply as the company ambition; Kenya and Caribbean remain examples, not the geographic boundary.
 - [ ] Identify exact West Indies destination countries from shipment records.
-- [x] Complete initial company/competitor discovery for Kenya, Trinidad & Tobago, Guyana and Jamaica.\n- [ ] Confirm which Caribbean countries match actual Souviks shipments.\n- [ ] Research each confirmed country separately; do not use regional averages as country facts.
+- [x] Complete initial company/competitor discovery for Kenya, Trinidad & Tobago, Guyana and Jamaica.\n- [ ] Confirm which Caribbean countries match actual Souviks shipments.\n- [ ] Build a globally ranked country/market ledger; research each country separately and do not use regional averages as country facts.
 - [ ] Rank further markets using actual shipment/buyer evidence, freight viability and search demand.
 \n\n- [x] Build country-specific seed bank (36 phrases from the strategy; volumes not validated).\n- [x] Complete first-pass company-page discovery for both markets.\n- [ ] Complete reproducible country Google SERP capture and competitor validation.\n- [ ] Import country-specific Keyword Planner volumes/trends where available.\n\n## Owner confirmations received — 23 December 2026
 
@@ -50,7 +50,7 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [x] Delhivery intended freight provider for courier, air and sea quotes, subject to lane checks.
 - [x] INR/USD, SKU-specific MOQ, advance payment, 15-day validity, buyer-selectable feasible Incoterms.
 - [x] info@souviks.co.in receives enquiries; internal team verifies fitment.
-- [ ] Obtain exact West Indies country/island names and Kenya shipment details (completed/in progress, buyer type and products).
+- [ ] Add shipment-level data for every known international destination (country, date, SKU family, order value, buyer type, freight mode and outcome) to improve global market scoring.
 
 ## CP-01 tasks opened
 
@@ -64,3 +64,12 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 ## Global no-go rule
 
 No page copy, schema or sales response may claim product availability, origin, vehicle compatibility, authorisation, shipping coverage, delivery time, landed duty or DDP service unless the claim is supported by current evidence and approved. The live launch also depends on the compliance and fulfilment checks; a website being technically ready cannot override them.
+
+
+## Global scope rule
+
+- [x] No continent or country is excluded from initial export enquiry intake by default.
+- [x] Kenya and Caribbean are examples of international business, not a market cap.
+- [ ] Global country ranking and launch sequence must be evidence-led.
+- [ ] Never equate Delhivery's advertised country/territory reach with guaranteed availability for every product, mode or Incoterm.
+- [ ] Do not mass-generate country, vehicle or product pages. Each indexable country page requires unique local buyer context and a validated fulfilment proposition.
