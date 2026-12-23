@@ -94,6 +94,7 @@ const critical = read("scripts/audit/critical_build.py");
 const refactor = read("scripts/js/refactor.py");
 const sitemap = read("sitemaps/pages.xml");
 const finalMatrix = read("scripts/regression/final-matrix.cjs");
+const exportCss = read("assets/css/bundles/exports.css");
 
 assert.ok(formRuntime.includes('const leadId = "RFQ-" + Date.now()'), "export RFQ must generate a reference accepted by attribution");
 assert.ok(formRuntime.includes('window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload)'), "export RFQ must send through the existing Souviks EmailJS service/template");
@@ -132,6 +133,10 @@ assert.ok(finalMatrix.includes("exports country suggestions and RFQ submission")
 assert.ok(finalMatrix.includes("rate-limited lead intake blocks email and exposes WhatsApp recovery"), "final browser matrix must verify the rate-limit recovery path");
 assert.ok(finalMatrix.includes("state.attempts !== 0"), "rate-limited lead intake must block the EmailJS send");
 assert.ok(formRuntime.includes("messages.recordingFailedDescription(submission.leadId)"), "lead-recording failure must expose a recoverable RFQ reference");
+assert.ok(formRuntime.includes('successPanel.classList.add("is-error")') && formRuntime.includes('successPanel.classList.add("is-pending")'), "lead failure and notification-pending states must be visibly distinct");
+const exportCss = read("assets/css/bundles/exports.css");
+assert.ok(exportCss.includes(".global-sourcing-success.is-error") && exportCss.includes(".global-sourcing-success.is-pending"), "export RFQ failure and pending states must not use success styling");
+assert.ok(finalMatrix.includes('includes("is-error")') && finalMatrix.includes('includes("is-pending")'), "browser matrix must validate the two non-success RFQ states");
 assert.ok(formRuntime.includes('"Phone / WhatsApp: " + payload.phone'), "WhatsApp fallback must carry buyer contact details");
 assert.ok(formRuntime.includes('"Parts and quantities:"') && formRuntime.includes('fields.parts_list'), "WhatsApp fallback must include the full parts requirement");
 assert.ok(finalMatrix.includes('emailCall.service !== "service_trsy6ll"'), "browser matrix must verify the RFQ EmailJS handoff");
