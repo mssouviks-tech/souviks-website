@@ -62,7 +62,7 @@ def main() -> None:
         raise SystemExit("No active products found; refusing to apply an empty migration.")
 
     CATALOGUE_PATH.write_text(
-        json.dumps(products, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(products, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     MIGRATION_PATH.unlink()
