@@ -49,6 +49,10 @@ document.addEventListener("DOMContentLoaded", () => {
       en: {
         sending: "Recording your export enquiry and sending the notification…",
         recordingFailed: id => "We could not confirm the lead record for " + id + ". No email was sent. Retry using the same reference or email info@souviks.co.in with this reference and your full parts requirement.",
+        recordingFailedTitle: "We could not confirm the online enquiry record",
+        recordingFailedDescription: id => "RFQ " + id + " could not be confirmed in the enquiry register. No email notification was sent. Use the WhatsApp link below or email the full requirement to info@souviks.co.in.",
+        recordedTitle: "Your enquiry is recorded; email notification is pending",
+        successTitle: "Your export enquiry has been submitted",
         emailFailed: id => "Your enquiry is recorded as " + id + ", but the automatic email notification failed. Retry below or email info@souviks.co.in with this reference.",
         recordedDescription: "Your enquiry has been recorded. The automatic email notification still needs to be sent. Retry below or email info@souviks.co.in with this RFQ reference.",
         successDescription: "Your export enquiry has been recorded and its notification has been sent. Keep this reference when sending drawings or following up with our team.",
@@ -60,6 +64,10 @@ document.addEventListener("DOMContentLoaded", () => {
       hi: {
         sending: "आपकी निर्यात पूछताछ दर्ज की जा रही है और सूचना भेजी जा रही है…",
         recordingFailed: id => id + " का रिकॉर्ड दर्ज होने की पुष्टि नहीं हो सकी। ईमेल नहीं भेजा गया। इसी रेफरेंस के साथ फिर प्रयास करें या इस रेफरेंस और पूरी पार्ट्स आवश्यकता के साथ info@souviks.co.in पर ईमेल करें।",
+        recordingFailedTitle: "ऑनलाइन पूछताछ का रिकॉर्ड पुष्टि नहीं हो सका",
+        recordingFailedDescription: "RFQ " + id + " का रिकॉर्ड पूछताछ रजिस्टर में पुष्टि नहीं हो सका। ईमेल सूचना नहीं भेजी गई। नीचे WhatsApp लिंक का उपयोग करें या पूरी आवश्यकता info@souviks.co.in पर ईमेल करें।",
+        recordedTitle: "आपकी पूछताछ दर्ज है; ईमेल सूचना भेजना बाकी है",
+        successTitle: "आपकी निर्यात पूछताछ भेज दी गई है",
         emailFailed: id => "आपकी पूछताछ " + id + " के रूप में दर्ज है, लेकिन ईमेल सूचना नहीं भेजी जा सकी। नीचे फिर प्रयास करें या इस रेफरेंस के साथ info@souviks.co.in पर ईमेल करें।",
         recordedDescription: "आपकी पूछताछ दर्ज हो गई है। स्वचालित ईमेल सूचना अभी नहीं भेजी जा सकी। नीचे फिर प्रयास करें या इस RFQ रेफरेंस के साथ info@souviks.co.in पर ईमेल करें।",
         successDescription: "आपकी निर्यात पूछताछ दर्ज हो गई है और इसकी सूचना भेज दी गई है। ड्रॉइंग भेजते या हमारी टीम से संपर्क करते समय यह रेफरेंस रखें।",
@@ -71,6 +79,10 @@ document.addEventListener("DOMContentLoaded", () => {
       bn: {
         sending: "আপনার রপ্তানি অনুসন্ধান নথিভুক্ত করে বিজ্ঞপ্তি পাঠানো হচ্ছে…",
         recordingFailed: id => id + " রেফারেন্সের লিড রেকর্ড নিশ্চিত করা যায়নি। কোনো ইমেল পাঠানো হয়নি। একই রেফারেন্স ও সম্পূর্ণ পার্টসের বিবরণসহ info@souviks.co.in-এ ইমেল করুন অথবা আবার চেষ্টা করুন।",
+        recordingFailedTitle: "অনলাইন অনুসন্ধানের রেকর্ড নিশ্চিত করা যায়নি",
+        recordingFailedDescription: "RFQ " + id + " অনুসন্ধান রেজিস্টারে নিশ্চিত করা যায়নি। কোনো ইমেল বিজ্ঞপ্তি পাঠানো হয়নি। নিচের WhatsApp লিঙ্ক ব্যবহার করুন অথবা সম্পূর্ণ প্রয়োজন info@souviks.co.in-এ ইমেল করুন।",
+        recordedTitle: "আপনার অনুসন্ধান নথিভুক্ত হয়েছে; ইমেল বিজ্ঞপ্তি পাঠানো বাকি",
+        successTitle: "আপনার রপ্তানি অনুসন্ধান পাঠানো হয়েছে",
         emailFailed: id => "আপনার অনুসন্ধান " + id + " রেফারেন্সে নথিভুক্ত হয়েছে, কিন্তু স্বয়ংক্রিয় ইমেল বিজ্ঞপ্তি পাঠানো যায়নি। নিচে আবার চেষ্টা করুন অথবা এই রেফারেন্সসহ info@souviks.co.in-এ ইমেল করুন।",
         recordedDescription: "আপনার অনুসন্ধান নথিভুক্ত হয়েছে। স্বয়ংক্রিয় ইমেল বিজ্ঞপ্তি এখনও পাঠানো যায়নি। নিচে আবার চেষ্টা করুন অথবা এই RFQ রেফারেন্সসহ info@souviks.co.in-এ ইমেল করুন।",
         successDescription: "আপনার রপ্তানি অনুসন্ধান নথিভুক্ত হয়েছে এবং বিজ্ঞপ্তি পাঠানো হয়েছে। ড্রয়িং পাঠানো বা আমাদের দলের সঙ্গে যোগাযোগের সময় এই রেফারেন্সটি ব্যবহার করুন।",
@@ -98,17 +110,40 @@ document.addEventListener("DOMContentLoaded", () => {
       if (element !== honeypot) element.disabled = locked;
     });
   };
-  const showReference = (submission, description) => {
+  const showReference = (submission, description, title) => {
     if (successReference) successReference.textContent = submission.leadId;
     if (successPanel) {
+      const heading = successPanel.querySelector("h3");
       const paragraph = successPanel.querySelector("p");
+      if (heading && title) heading.textContent = title;
       if (paragraph) paragraph.textContent = description;
       successPanel.hidden = false;
     }
     if (whatsapp) {
-      const message = "Souviks export RFQ " + submission.leadId + "\nCompany: " + submission.payload.company +
-        "\nDestination: " + submission.fields.destination_city + ", " + submission.fields.destination_country +
-        "\nCurrency: " + submission.fields.currency + "\n\nParts:\n" + submission.fields.parts_list;
+      const fields = submission.fields;
+      const payload = submission.payload;
+      const message = [
+        "Souviks export RFQ: " + submission.leadId,
+        "Buyer: " + payload.name,
+        "Company: " + payload.company,
+        "Email: " + payload.email,
+        "Phone / WhatsApp: " + payload.phone,
+        "Buyer type: " + (buyerLabels[fields.buyer_type] || fields.buyer_type),
+        "Destination: " + fields.destination_city + ", " + fields.destination_country,
+        "Postal code / port: " + (fields.destination_postcode || "Not specified"),
+        "Quote currency: " + fields.currency,
+        "Freight preference: " + (fields.freight_mode || "Please advise"),
+        "Incoterm preference: " + (incotermLabels[fields.preferred_incoterm] || "Please advise") + " (subject to confirmation)",
+        "Supply preference: " + fields.supply_preference,
+        "Vehicle / application: " + payload.vehicle,
+        "Required-by date: " + (fields.need_by || "Not specified"),
+        "",
+        "Parts and quantities:",
+        fields.parts_list,
+        "",
+        "Additional notes:",
+        fields.notes || "None"
+      ].join("\n");
       whatsapp.href = "https://wa.me/917908215701?text=" + encodeURIComponent(message);
       whatsapp.hidden = false;
     }
@@ -204,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
       await window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload);
       submission.emailSent = true;
       window.souviksAnalytics?.trackLead?.("export_rfq");
-      showReference(submission, messages.successDescription);
+      showReference(submission, messages.successDescription, messages.successTitle);
       form.reset();
       form.hidden = true;
       successPanel?.focus?.({ preventScroll: true });
@@ -213,10 +248,11 @@ document.addEventListener("DOMContentLoaded", () => {
       window.SouviksErrors?.log?.("[Souviks Export RFQ] Submission failed:", error, "error");
       if (submission.leadRecorded) {
         // Keep the original values locked and reuse the same reference on retry.
-        showReference(submission, messages.recordedDescription);
+        showReference(submission, messages.recordedDescription, messages.recordedTitle);
         if (submit) submit.textContent = messages.retry;
         setStatus(messages.emailFailed(submission.leadId), "error");
       } else {
+        showReference(submission, messages.recordingFailedDescription(submission.leadId), messages.recordingFailedTitle);
         lockFields(true);
         if (submit) submit.textContent = messages.retry;
         setStatus(messages.recordingFailed(submission.leadId), "error");
