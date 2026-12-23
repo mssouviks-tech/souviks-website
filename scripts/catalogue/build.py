@@ -324,6 +324,13 @@ def reconcile_catalogue_projections():
 
     # Import the versioned Fleetguard additions manifest before projections are built.
     runpy.run_path(str(ROOT / "scripts/catalogue/apply_fleetguard_additions.py"), run_name="__main__")
+
+    # Apply the dated owner-approved availability declaration to the exact active SKU snapshot.
+    # This runs after Fleetguard additions so the 2,280-ID approval must match the full catalogue.
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_owner_approved_product_availability.py"),
+        run_name="__main__",
+    )
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
 
     def text(v):
