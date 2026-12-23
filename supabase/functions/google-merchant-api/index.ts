@@ -250,6 +250,272 @@ async function listProcessedProducts(
   };
 }
 
+const WEBSITE_PRODUCTS_URL = "https://www.souviks.co.in/assets/data/products.json";
+const MISSING_PRODUCTS_SOURCE_NAME = "Souviks Website Products - India English";
+const MISSING_PRODUCTS_FEED_LABEL = "IN";
+const MISSING_PRODUCTS_LANGUAGE = "en";
+const MISSING_PRODUCTS_CONFIRMATION = "SYNC_WEBSITE_MISSING_PRODUCTS_TO_MERCHANT_5847229759";
+
+function normal(value: unknown): string {
+  return String(value ?? "").trim().toLowerCase();
+}
+
+function cleanMerchantText(value: unknown, maxLength = 5000): string {
+  return String(value ?? "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/\\s+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
+function absoluteWebsiteUrl(value: unknown): string {
+  const raw = String(value ?? "").trim();
+  if (/^https:\/\//i.test(raw)) return raw;
+  if (raw.startsWith("/")) return "https://www.souviks.co.in" + raw;
+  return "";
+}
+
+function productReference(product: any): string {
+  const candidates = [
+    product.manufacturer_part_number,
+    ...(Array.isArray(product.manufacturer_part_numbers)
+      ? product.manufacturer_part_numbers
+      : []),
+    product.part_number,
+    product.partNumber,
+  ];
+  return String(candidates.find((value: unknown) => String(value ?? "").trim()) || "").trim();
+}
+
+async function fetchWebsiteProducts(): Promise<any[]> {
+  const response = await fetch(WEBSITE_PRODUCTS_URL, {
+    headers: { "Accept": "application/json" },
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!response.ok) {
+    throw Object.assign(new Error("website_catalogue_fetch_failed"), {
+      status: 502,
+      upstreamStatus: response.status,
+    });
+  }
+  const body = await response.json().catch(() => null);
+  if (!Array.isArray(body) || body.length === 0) {
+    throw new Error("website_catalogue_invalid");
+  }
+  const active = body.filter((product: any) =>
+    product && typeof product === "object" && product.active !== false && product.id
+  );
+  const notInStock = active.filter((product: any) =>
+    normal(product.availability) !== "in stock" ||
+    normal(product.availability_status) !== "in stock" ||
+    normal(product.stock_status) !== "in stock"
+  );
+  if (notInStock.length) {
+    throw Object.assign(new Error("website_catalogue_stock_policy_not_ready"), {
+      status: 409,
+      upstreamMessage: String(notInStock.length) +
+        " active website products do not yet carry all three In Stock fields.",
+    });
+  }
+  return active;
+}
+
+async function listAllMerchantProducts(token: string): Promise<any[]> {
+  const all: any[] = [];
+  let pageToken = "";
+  let pageCount = 0;
+  do {
+    const query = new URLSearchParams({ pageSize: "1000" });
+    if (pageToken) query.set("pageToken", pageToken);
+    const result = await merchantRequest(
+      token,
+      "/products/v1/accounts/" + encodeURIComponent(ACCOUNT_ID) + "/products?" + query,
+    );
+    const products = Array.isArray(result.products) ? result.products : [];
+    all.push(...products);
+    pageToken = String(result.nextPageToken || "");
+    pageCount++;
+    if (pageCount > 50) throw new Error("merchant_products_pagination_limit_exceeded");
+  } while (pageToken);
+  return all;
+}
+
+function merchantProductInput(product: any): any | null {
+  const offerId = String(product.id ?? "").trim();
+  const slug = String(product.slug ?? "").trim();
+  const brand = cleanMerchantText(product.brand_name || product.brand, 100);
+  const name = cleanMerchantText(product.product_name || product.name, 150);
+  const description = cleanMerchantText(product.description, 5000);
+  const imageLink = absoluteWebsiteUrl(product.image_url || product.primary_image || product.card_image_url);
+  const link = slug
+    ? "https://www.souviks.co.in/en/products/" + encodeURIComponent(slug)
+    : "";
+  const price = Number(product.selling_price);
+  if (
+    !offerId ||
+    !brand ||
+    !name ||
+    !description ||
+    !link ||
+    !imageLink ||
+    !/\.(webp|png|jpe?g)(?:[?#].*)?$/i.test(imageLink) ||
+    !Number.isFinite(price) ||
+    price <= 0
+  ) return null;
+
+  const reference = productReference(product);
+  const title = cleanMerchantText(
+    brand + " - " + name + (reference ? " (" + reference + ")" : ""),
+    70,
+  );
+  if (!title) return null;
+
+  const productAttributes: Record<string, unknown> = {
+    title,
+    description,
+    link,
+    canonicalLink: link,
+    imageLink,
+    availability: "IN_STOCK",
+    price: {
+      amountMicros: String(Math.round(Number(price.toFixed(2)) * 1_000_000)),
+      currencyCode: "INR",
+    },
+    brand,
+    identifierExists: Boolean(reference),
+  };
+  if (reference) productAttributes.mpn = reference;
+
+  const productType = [
+    cleanMerchantText(product.category_name || product.category, 100),
+    cleanMerchantText(product.subcategory_name || product.subcategory, 100),
+  ].filter(Boolean).join(" > ");
+  if (productType) productAttributes.productTypes = [productType];
+
+  return {
+    offerId,
+    contentLanguage: MISSING_PRODUCTS_LANGUAGE,
+    feedLabel: MISSING_PRODUCTS_FEED_LABEL,
+    productAttributes,
+  };
+}
+
+async function getOrCreateIndiaPrimarySource(token: string): Promise<any> {
+  const path = "/datasources/v1/accounts/" + encodeURIComponent(ACCOUNT_ID) +
+    "/dataSources?pageSize=100";
+  const listed = await merchantRequest(token, path);
+  const sources = Array.isArray(listed.dataSources) ? listed.dataSources : [];
+  const existing = sources.find((source: any) => {
+    const primary = source.primaryProductDataSource || {};
+    const countries = Array.isArray(primary.countries) ? primary.countries : [];
+    return source.input === "API" &&
+      normal(primary.feedLabel) === "in" &&
+      normal(primary.contentLanguage) === "en" &&
+      countries.includes("IN");
+  });
+  if (existing?.name) return { source: existing, created: false };
+
+  const supplementalName = "accounts/" + ACCOUNT_ID + "/dataSources/10806746732";
+  const created = await merchantRequest(
+    token,
+    "/datasources/v1/accounts/" + encodeURIComponent(ACCOUNT_ID) + "/dataSources",
+    {
+      method: "POST",
+      body: JSON.stringify({
+        displayName: MISSING_PRODUCTS_SOURCE_NAME,
+        primaryProductDataSource: {
+          feedLabel: MISSING_PRODUCTS_FEED_LABEL,
+          contentLanguage: MISSING_PRODUCTS_LANGUAGE,
+          countries: ["IN"],
+          defaultRule: {
+            takeFromDataSources: [
+              { supplementalDataSourceName: supplementalName },
+              { self: true },
+            ],
+          },
+        },
+      }),
+    },
+  );
+  if (!created?.name || created.input !== "API") {
+    throw new Error("merchant_primary_data_source_creation_unconfirmed");
+  }
+  return { source: created, created: true };
+}
+
+async function insertWebsiteProduct(
+  token: string,
+  dataSourceName: string,
+  input: any,
+): Promise<void> {
+  const query = new URLSearchParams({ dataSource: dataSourceName });
+  let lastError: any = null;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      await merchantRequest(
+        token,
+        "/products/v1/accounts/" + encodeURIComponent(ACCOUNT_ID) +
+          "/productInputs:insert?" + query,
+        {
+          method: "POST",
+          body: JSON.stringify(input),
+        },
+      );
+      return;
+    } catch (error) {
+      lastError = error;
+      const status = Number((error as any)?.upstreamStatus || (error as any)?.status || 0);
+      if (attempt >= 3 || (status !== 429 && status < 500)) break;
+      await new Promise((resolve) => setTimeout(resolve, 300 * (attempt + 1)));
+    }
+  }
+  throw lastError || new Error("merchant_product_insert_failed");
+}
+
+async function prepareMissingWebsiteProducts(token: string): Promise<any> {
+  const [websiteProducts, merchantProducts] = await Promise.all([
+    fetchWebsiteProducts(),
+    listAllMerchantProducts(token),
+  ]);
+  const existingIds = new Set(
+    merchantProducts.map((product: any) => normal(product.offerId)).filter(Boolean),
+  );
+  const missing = websiteProducts.filter((product: any) => !existingIds.has(normal(product.id)));
+  const unpriced = missing.filter((product: any) =>
+    !Number.isFinite(Number(product.selling_price)) || Number(product.selling_price) <= 0
+  );
+  const unsupportedImage = missing.filter((product: any) => {
+    const url = absoluteWebsiteUrl(product.image_url || product.primary_image || product.card_image_url);
+    return !url || !/\.(webp|png|jpe?g)(?:[?#].*)?$/i.test(url);
+  });
+  const incomplete = missing.filter((product: any) => {
+    const name = cleanMerchantText(product.product_name || product.name, 150);
+    const brand = cleanMerchantText(product.brand_name || product.brand, 100);
+    const description = cleanMerchantText(product.description, 5000);
+    const slug = String(product.slug || "").trim();
+    return !name || !brand || !description || !slug;
+  });
+  const ready = missing.map((product: any) => merchantProductInput(product)).filter(Boolean);
+  return {
+    website_product_count: websiteProducts.length,
+    merchant_processed_product_rows: merchantProducts.length,
+    merchant_unique_offer_ids: existingIds.size,
+    missing_product_count: missing.length,
+    ready_to_insert_count: ready.length,
+    excluded_unpriced_count: unpriced.length,
+    excluded_unsupported_image_count: unsupportedImage.length,
+    excluded_incomplete_product_data_count: incomplete.length,
+    ready_products: ready,
+    sample_ready_offer_ids: ready.slice(0, 12).map((input: any) => input.offerId),
+  };
+}
+
 async function readDataSources(token: string): Promise<any> {
   const query = new URLSearchParams({ pageSize: "100" });
   const result = await merchantRequest(
@@ -417,6 +683,105 @@ Deno.serve(async (req: Request) => {
         writes_enabled: false,
         next_step: "Reconcile offer_id + feed_label + content_language against the Souviks catalogue before creating availability overlays.",
       }, 200, headers);
+    }
+
+    if (action === "previewMissingProducts") {
+      const preview = await prepareMissingWebsiteProducts(token);
+      const { ready_products: _omitted, ...summary } = preview;
+      return json({
+        ok: true,
+        actor: actor.email,
+        google_cloud_project_id: account.project_id,
+        service_account_email: account.client_email,
+        ...summary,
+        feed_label: MISSING_PRODUCTS_FEED_LABEL,
+        content_language: MISSING_PRODUCTS_LANGUAGE,
+        target_country: "IN",
+        writes_enabled: false,
+        next_step: "Run syncMissingProducts only after reviewing the eligible count and exclusions.",
+      }, 200, headers);
+    }
+
+    if (action === "syncMissingProducts") {
+      if (String(actor.email || "").toLowerCase() !== "souviksadhu98@gmail.com" ||
+          body.confirm !== MISSING_PRODUCTS_CONFIRMATION) {
+        return json({
+          ok: false,
+          code: "explicit_sync_confirmation_required",
+          required_confirmation: MISSING_PRODUCTS_CONFIRMATION,
+          writes_enabled: false,
+        }, 403, headers);
+      }
+      const prepared = await prepareMissingWebsiteProducts(token);
+      if (prepared.ready_to_insert_count === 0) {
+        return json({
+          ok: true,
+          source_created: false,
+          inserted_count: 0,
+          failed_count: 0,
+          website_product_count: prepared.website_product_count,
+          merchant_unique_offer_ids: prepared.merchant_unique_offer_ids,
+          missing_product_count: prepared.missing_product_count,
+          excluded_unpriced_count: prepared.excluded_unpriced_count,
+          excluded_unsupported_image_count: prepared.excluded_unsupported_image_count,
+          excluded_incomplete_product_data_count: prepared.excluded_incomplete_product_data_count,
+          writes_enabled: false,
+          next_step: "No eligible missing products were found.",
+        }, 200, headers);
+      }
+
+      const primary = await getOrCreateIndiaPrimarySource(token);
+      const dataSourceName = String(primary.source.name);
+      let cursor = 0;
+      let inserted = 0;
+      const errors: Array<{ offer_id: string; message: string; upstream_status?: number }> = [];
+      const concurrency = 10;
+      const workers = Array.from(
+        { length: Math.min(concurrency, prepared.ready_products.length) },
+        async () => {
+          while (true) {
+            const index = cursor++;
+            if (index >= prepared.ready_products.length) return;
+            const input = prepared.ready_products[index];
+            try {
+              await insertWebsiteProduct(token, dataSourceName, input);
+              inserted++;
+            } catch (error) {
+              const err = error as Error & { upstreamStatus?: number };
+              errors.push({
+                offer_id: String(input.offerId),
+                message: String(err.message || "merchant_product_insert_failed").slice(0, 300),
+                ...(err.upstreamStatus ? { upstream_status: err.upstreamStatus } : {}),
+              });
+            }
+          }
+        },
+      );
+      await Promise.all(workers);
+
+      return json({
+        ok: errors.length === 0,
+        actor: actor.email,
+        primary_data_source: dataSourceName,
+        source_created: primary.created,
+        target_country: "IN",
+        feed_label: MISSING_PRODUCTS_FEED_LABEL,
+        content_language: MISSING_PRODUCTS_LANGUAGE,
+        website_product_count: prepared.website_product_count,
+        merchant_unique_offer_ids_before_sync: prepared.merchant_unique_offer_ids,
+        missing_product_count_before_sync: prepared.missing_product_count,
+        eligible_product_count: prepared.ready_to_insert_count,
+        inserted_count: inserted,
+        failed_count: errors.length,
+        failed_sample: errors.slice(0, 20),
+        excluded_unpriced_count: prepared.excluded_unpriced_count,
+        excluded_unsupported_image_count: prepared.excluded_unsupported_image_count,
+        excluded_incomplete_product_data_count: prepared.excluded_incomplete_product_data_count,
+        writes_enabled: true,
+        next_step: errors.length
+          ? "Review failed_sample. Rerunning is safe: productInputs.insert replaces the same offer/language/source entry."
+          : "Allow Google several minutes to process the new inputs, then run auditProducts to verify the new products.",
+      }, errors.length ? 207 : 200, headers);
     }
 
     if (action === "inspect") {
