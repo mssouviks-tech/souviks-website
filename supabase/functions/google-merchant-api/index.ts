@@ -584,22 +584,34 @@ async function prepareExistingAvailabilityOverlay(token: string): Promise<any> {
 
 async function insertAvailabilityOverlay(token: string, variant: any): Promise<void> {
   const query = new URLSearchParams({ dataSource: EXISTING_SUPPLEMENTAL_SOURCE });
-  await merchantRequest(
-    token,
-    "/products/v1/accounts/" + encodeURIComponent(ACCOUNT_ID) +
-      "/productInputs:insert?" + query,
-    {
-      method: "POST",
-      body: JSON.stringify({
-        offerId: variant.offerId,
-        contentLanguage: variant.contentLanguage,
-        feedLabel: variant.feedLabel,
-        productAttributes: {
-          availability: "IN_STOCK",
+  let lastError: any = null;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      await merchantRequest(
+        token,
+        "/products/v1/accounts/" + encodeURIComponent(ACCOUNT_ID) +
+          "/productInputs:insert?" + query,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            offerId: variant.offerId,
+            contentLanguage: variant.contentLanguage,
+            feedLabel: variant.feedLabel,
+            productAttributes: {
+              availability: "IN_STOCK",
+            },
+          }),
         },
-      }),
-    },
-  );
+      );
+      return;
+    } catch (error) {
+      lastError = error;
+      const status = Number((error as any)?.upstreamStatus || (error as any)?.status || 0);
+      if (attempt >= 3 || (status !== 429 && status < 500)) break;
+      await new Promise((resolve) => setTimeout(resolve, 300 * (attempt + 1)));
+    }
+  }
+  throw lastError || new Error("merchant_availability_overlay_failed");
 }
 
 async function readDataSources(token: string): Promise<any> {
