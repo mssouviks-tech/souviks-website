@@ -89,3 +89,18 @@ A dedicated export campaign needs owner approval of the target country/countries
 
 Do not mark any item above complete based on this register alone. Record the decision date, approver, exact scope, any conditions and supporting source. Technical claims additionally need the reviewer and source reference. No public content, outbound partnership contact, spending, Merchant Center activation or production release is authorised by creating this document.
 
+
+
+## 8. Merchant Center availability and India shipping approval
+
+The generated audit finds only 111 of the current 2,280 active products with an explicit recognised availability value. The historical 19 December 2026 confirmation applied to a smaller 2,083-record snapshot and is not silently extended to the present catalogue.
+
+Owner decision required:
+- approve a product-ID-level reconciliation of the previous availability confirmation against the current 2,280 active records;
+- confirm which records may be declared `InStock` and which must be enquiry-only/out of stock;
+- approve an India shipping-rate approach based on validated packed weight plus state/region or postal-code destinations;
+- approve postcode coverage/exclusions, oversized/freight shipping labels and any buffer where actual customer costs cannot be matched exactly;
+- approve handling/transit business days and the policy for products whose freight cannot be represented accurately;
+- confirm Merchant Center's return-policy text/settings match the public returns policy.
+
+**Proposed operational default:** do not activate a product in free listings unless both its offer price/availability and its India shipping coverage are truthful. Keep products with no positive selling price enquiry-only. Keep unusual/oversized products out of free listings until an accurate freight rule is documented. These are recommendations, not owner approvals.
