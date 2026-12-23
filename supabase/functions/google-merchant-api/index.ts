@@ -281,16 +281,20 @@ function absoluteWebsiteUrl(value: unknown): string {
   return "";
 }
 
-function productReference(product: any): string {
+function productMpn(product: any): string {
   const candidates = [
     product.manufacturer_part_number,
     ...(Array.isArray(product.manufacturer_part_numbers)
       ? product.manufacturer_part_numbers
       : []),
-    product.part_number,
-    product.partNumber,
+    ...(Array.isArray(product.oem_numbers) ? product.oem_numbers : []),
   ];
   return String(candidates.find((value: unknown) => String(value ?? "").trim()) || "").trim();
+}
+
+function productDisplayReference(product: any): string {
+  return productMpn(product) ||
+    String(product.part_number || product.partNumber || "").trim();
 }
 
 async function fetchWebsiteProducts(): Promise<any[]> {
@@ -369,7 +373,8 @@ function merchantProductInput(product: any): any | null {
     price <= 0
   ) return null;
 
-  const reference = productReference(product);
+  const mpn = productMpn(product);
+  const reference = productDisplayReference(product);
   const title = cleanMerchantText(
     brand + " - " + name + (reference ? " (" + reference + ")" : ""),
     70,
@@ -388,9 +393,9 @@ function merchantProductInput(product: any): any | null {
       currencyCode: "INR",
     },
     brand,
-    identifierExists: Boolean(reference),
+    identifierExists: Boolean(mpn),
   };
-  if (reference) productAttributes.mpn = reference;
+  if (mpn) productAttributes.mpn = mpn;
 
   const productType = [
     cleanMerchantText(product.category_name || product.category, 100),
