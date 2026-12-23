@@ -1,7 +1,7 @@
 # SEO 2027 — owner approval register
 
-**Updated:** 23 December 2026  
-**Working PR:** #291 — Draft  
+**Updated:** 23 December 2026
+**Working PR:** #291 — Draft
 **Purpose:** record decisions that require business-owner or qualified technical sign-off. A CI pass, generated preview or editorial draft is not an approval.
 
 ## 1. Technical reviewers
@@ -104,3 +104,4 @@ Owner decision required:
 - confirm Merchant Center's return-policy text/settings match the public returns policy.
 
 **Proposed operational default:** do not activate a product in free listings unless both its offer price/availability and its India shipping coverage are truthful. Keep products with no positive selling price enquiry-only. Keep unusual/oversized products out of free listings until an accurate freight rule is documented. These are recommendations, not owner approvals.
+
