@@ -1,6 +1,6 @@
 # Merchant Center and Product Rich-Result Readiness — SEO 2027
 
-**Status:** Repository-side review complete; connected Merchant Center account diagnostics and feed status not accessed in this phase.
+**Status:** Generated Product/Offer structured-data audit completed 23 December 2026; no dedicated Merchant Center feed exporter is present in this branch; live Merchant Center account/feed diagnostics remain unverified because the GMC connection is unauthenticated.
 **Scope:** Google Search product snippets, Merchant listings structured data and free listings.
 
 ## Google requirements that affect Souviks
@@ -27,20 +27,14 @@ Official documentation:
 
 These controls should be retained and extended, not replaced with duplicate schema generation.
 
-## Owner-confirmed stock and condition — 19 December 2026
+## Historical owner confirmation — 19 December 2026 (snapshot only)
 
-The owner has confirmed the following values for every record in the current catalogue snapshot:
+On 19 December the owner confirmed **In Stock** availability and **New** condition for a catalogue snapshot of 2,083 records (2,068 active and 15 inactive). That dated confirmation was scoped to that snapshot. The same snapshot had 41 records without a positive selling price.
 
-- **Availability:** In Stock (`availability=in_stock`)
-- **Condition:** New (`condition=new`)
-- **Catalogue scope at approval:** 2,083 records — 2,068 active and 15 inactive.
-- **Approval record:** `assets/data/product-offer-facts-approval-2026-12-19.json`.
+This must not be represented as proof that the same facts are currently populated or applied across the present catalogue. The 23 December generated-candidate audit found only 111 of 2,280 active products with an explicit recognised availability value and no explicit item condition on any active product. The approval manifest previously referenced as `assets/data/product-offer-facts-approval-2026-12-19.json` is not present in the current PR branch tree. The previous approval therefore is not implemented as a current machine-readable rule in this branch, and it must not be silently extended to the expanded 2,280-product snapshot.
 
-The catalogue build applies these values through the dated approval record and checks the exact catalogue-record count. A catalogue expansion therefore requires a refreshed approval rather than inheriting stock status silently. The public product projection carries the same fields. Product-page Offer JSON-LD uses `https://schema.org/InStock` and `https://schema.org/NewCondition`, and the rendered product page displays the stock badge and condition.
+**Action:** reconcile the old 2,083-record approval to the current product IDs, then obtain owner confirmation for any products added since that snapshot. Populate only those verified product records. Until then, do not infer availability or condition from an active flag, a positive price, or a cart button.
 
-At this snapshot, 41 catalogue records have no positive selling price. They remain enquiry-only: no zero/placeholder price or Product Offer is generated for them. The stock/condition confirmation does not establish a selling price or make an unpriced item eligible for a Merchant listing.
-
-This is an owner-confirmed catalogue data update, **not** confirmation that the connected Merchant Center account, feed, shipping services, return policy, or item-level listing diagnostics have passed. Those account-side checks and the freight configuration review below remain open.
 ## Shipping decision for the Merchant Center feed
 
 Souviks' freight calculation may depend on packed dimensions/weight, destination and carrier quote. The business has also instructed that final delivery fees may be shared after order confirmation once a suitable quotation is calculated.
@@ -67,3 +61,52 @@ The following can only be completed using the connected Merchant Center account 
 ## Release gate
 
 The five category pages remain CollectionPage/ItemList pages. Product JSON-LD changes, if required, must target the actual product pages and pass the existing validator. Merchant Center feed activation or price/shipping changes require verified business data and explicit owner approval.
+
+
+## Generated-candidate Merchant Center audit — 23 December 2026
+
+**Source:** GitHub Actions run `51251804120`, exact candidate `057982a72f7088a94cc3f0c43aa63b990e8be510`; generated SEO/merchant-readiness report produced after catalogue build. This audit inspects generated product HTML, Product/Offer JSON-LD and the canonical catalogue. It is **not** a Merchant Center account or uploaded-feed test.
+
+| Generated-candidate measure | Result |
+|---|---:|
+| Active catalogue products | 2,280 |
+| Localised generated product pages | 6,840 |
+| Pages matched to active catalogue products | 6,840 / 6,840 |
+| Indexable matched product pages | 6,840 / 6,840 |
+| Product JSON-LD pages | 6,840 |
+| Priced Offer pages | 6,417 |
+| Catalogue/Offer price parity | 6,417 / 6,417 |
+| Visible price parity | 6,417 / 6,417 |
+| Product primary-image parity | 6,840 / 6,840 |
+| Offer pages with explicit recognised availability | 333 |
+| Offer pages with item condition | 0 |
+| Product pages with a GTIN | 0 |
+| Product pages with an MPN | 6,387 |
+| Offer pages with shipping details markup | 0 |
+| Offer pages with return-policy markup | 0 |
+| Pages with audit errors | 0 |
+| Unmatched generated pages / duplicate-slug pages | 0 / 0 |
+
+**Unique-product gaps:** 141 products have no positive selling price; 2,169 lack explicit recognised availability; all 2,280 lack an explicit item condition; all 2,280 lack a recorded GTIN; 151 lack an explicit MPN; and no product has offer-level shipping or return-policy markup. Organization-level shipping and merchant return-policy markup are also absent.
+
+The MPN review queue contains 151 products. Of these, 125 have a supplier-invoice reconciliation match and a unique consistent stock-reference record, but none has a supported MPN candidate in this report. The remaining 26 are not supported by a unique consistent HSN stock-reference record. Such invoice/stock matches are audit provenance only; they are not manufacturer part-number evidence. In particular, `SVKS000770` is in the MPN review queue and must not receive an MPN derived from its internal SKU, HSN reference or invoice description.
+
+### Interpretation and corrective order
+
+1. **Keep the 141 unpriced products enquiry-only.** They must not receive a placeholder price or a priced Offer to increase feed coverage.
+2. **Resolve the availability/condition data mismatch.** The 19 December owner confirmation applies to the earlier 2,083-record snapshot; the current generated output does not encode it across the current catalogue. Reconcile product IDs and get the current owner-approved scope before writing `InStock` or `NewCondition`.
+3. **Complete identifier reconciliation per product.** The absence of GTIN alone is not proof that a product is ineligible: Google recognises manufacturer-assigned MPN plus brand as a product-identifier combination where a GTIN is unavailable. Use only a manufacturer-assigned MPN that is verified. Google warns that an incorrect MPN can cause disapproval. Use `identifier_exists=no` only where it is established that the product genuinely has no assigned unique product identifier; do not use it as a blanket workaround.
+4. **Confirm actual freight and return rules.** No shipping or return values are invented in markup. Account settings may represent shipping rules separately; confirm them against Souviks' actual weight/destination/carrier quotation and refund policy before enabling free listings.
+5. **Do not report feed approval.** The current repository tree has no dedicated Merchant Center feed exporter or feed file. The report validates Product/Offer page markup and catalogue parity only.
+
+### Live account/feed blocker
+
+The connected Supermetrics Google Merchant Center data source (`GMC`) returned `NOT_AUTHENTICATED` on 23 December 2026. Consequently, these items remain unverified: account health and website claim, data-source upload/fetch status, target country/language/feed label, diagnostics and policy issues, item-level approved/limited/disapproved states, shipping services, return policy settings, and Merchant listings / Organic Shopping performance. No Merchant Center setting was changed and no feed was uploaded.
+
+Official Google references:
+- Product data specification: https://support.google.com/merchants/answer/7052112
+- MPN requirements: https://support.google.com/merchants/answer/6324482
+- `identifier_exists`: https://support.google.com/merchants/answer/6324478
+- Merchant listing structured data, including shipping/returns markup: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+
+**Release decision:** repository-side price/image/route parity passed, but this is not Merchant Center readiness. Keep feed activation and public Merchant Center settings on hold until account diagnostics are refreshed, identifier gaps are resolved or correctly qualified, the current stock/condition scope is confirmed, and shipping/returns are approved.
