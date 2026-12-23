@@ -41,6 +41,8 @@ Unique SKU availability combinations:
 
 Thus **600 unique SKUs have inconsistent values across their Merchant Center entries**, while 201 have no availability on any returned entry. Feed rows are not unique products: language and feed-label records can differ for the same SKU. The 910 website SKUs absent from this report are a feed-coverage gap; changing website availability alone cannot create those missing Merchant Center items.
 
+The 910 absent SKUs are not all explained by missing website prices: **769 have a positive catalogue selling price and a product image**, while 141 are the catalogue's unpriced enquiry-only products. The feed report also returned 2,051 of 2,053 rows with INR prices and 2 without a price/currency. This points to an additional feed-coverage/sync gap for priced website products, not only a missing-price filter.
+
 ## Product diagnostics
 
 | Merchant Center issue | Product count reported | State / destination |
