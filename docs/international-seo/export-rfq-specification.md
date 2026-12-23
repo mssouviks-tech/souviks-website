@@ -13,7 +13,7 @@ Capture qualified B2B enquiries from Bangladesh and Sri Lanka without sending bu
 |---|---|---|
 | Buyer / company name | Required | Business identity and CRM record |
 | Business email | Required | Prefer business address; capture for reply and audit trail |
-| Destination country | Required | Select from the currently approved country list: Kenya, Bangladesh, Sri Lanka and individually confirmed Caribbean countries; do not treat West Indies as one country |
+| Destination country | Required | Select any destination country from a maintained global country list. Country availability is an enquiry intake setting, not a promise that every destination or product is serviceable |
 | Delivery city / port | Required | Route/freight and destination clearance |
 | Product name or Souviks product URL | Required | Tie enquiry to a known catalogue record |
 | Quantity | Required | Positive numeric value and unit |
@@ -95,3 +95,8 @@ Capture market page, source/medium, campaign, landing URL, product/category inte
 - Quote validity: 15 calendar days.
 - Incoterms: buyer may select only from Souviks-approved and operationally supportable options, with named place/port.
 - Freight: request quote from Delhivery for courier, air or sea; verify the lane and service before committing.
+
+
+## Global destination coverage
+
+The destination-country selector must accept country enquiries globally and must be maintained from an ISO 3166-1 country list. Do not hard-code only the initial SEO pilot countries. The form must also capture full city, postal code and optional port/terminal. Submission does not guarantee service availability; the export team validates the lane, product, shipment mode and destination import requirements before issuing a firm quotation.
