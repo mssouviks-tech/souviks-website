@@ -43,7 +43,7 @@ for (const lang of langs) {
   assert.ok(html.includes('name="robots"') && !html.includes('content="noindex,follow"'), lang + " export page must be indexable");
   assert.ok(html.includes('property="og:url"') && html.includes(base + route), lang + " Open Graph URL missing");
   assert.ok(html.includes('application/ld+json') && html.includes(route + "#webpage"), lang + " WebPage structured data missing");
-  assert.ok(html.includes('class="page-global-exports"'), lang + " export page body class missing");
+  assert.ok(/<body\b[^>]*\bclass="[^"]*\bpage-global-exports\b[^"]*"/i.test(html), lang + " export page body class missing");
   const checkoutFaq = {
     en: "Can I use the normal website checkout for an overseas order?",
     hi: "क्या वेबसाइट के सामान्य चेकआउट से विदेश में डिलीवरी का ऑर्डर दे सकता हूँ?",
