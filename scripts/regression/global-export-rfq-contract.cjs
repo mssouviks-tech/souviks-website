@@ -60,7 +60,7 @@ for (const lang of langs) {
   assert.ok(html.includes("global-sourcing.css"), lang + " shared base styling missing");
   assert.ok(html.includes("exports.css"), lang + " export styling missing");
   assert.ok(html.includes("/assets/js/bundles/exports.js"), lang + " export form runtime missing");
-  assert.ok(!html.includes("global-sourcing-catalogue.css"), lang + " must not load inbound sourcing catalogue browser");
+  assert.ok(!html.includes("global-sourcing-catalogue.css") && !html.includes("exports-catalogue.css"), lang + " must not load an inbound sourcing catalogue stylesheet");
   assert.ok(!html.includes("id=\"sourceProduct\""), lang + " must not reuse inbound import enquiry form");
   assert.ok(!html.includes("id=\"rfq-name\""), lang + " must not reuse domestic RFQ form");
 }
