@@ -7,7 +7,7 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 | CP-00 Scope and baseline lock | 13–23 Dec 2026 | In Progress — worldwide ambition confirmed | Separate workstream; global supply ambition and open worldwide enquiry intake; phased SEO investment; product/backorder and compliance rules documented |
 | CP-01 Product and export readiness | 14–27 Dec | In Progress — source rules confirmed; SKU evidence remains open | Main catalogue primary; import-source backorders separately evidenced up to 45 days; supplier, provenance, origin, fitment, HS line, packing, quote price and margin verified per item |
 | CP-02 Global market and keyword validation | 28 Dec–10 Jan | In Progress — global candidate universe defined | Screen markets across all regions using Souviks shipment/enquiry evidence, India-origin trade data, vehicle/product fitment, import demand, freight feasibility, compliance and keyword/SERP evidence; no fixed country cap |
-| CP-03 Global export architecture and RFQ | 11–24 Jan | In Progress — internal specification drafted | Global export hub and worldwide destination RFQ in staging; destination-country selector, full address/postcode, product/quantity, mode/Incoterm preference, INR/USD, validation, spam protection, info@souviks.co.in routing, consent and unique RFQ ID; domestic checkout regression passes |
+| CP-03 Global export architecture and RFQ | 11–24 Jan | In Progress — multilingual hub and staging RFQ implemented | English/Hindi/Bengali export pages; worldwide destination intake with ISO suggestions; restricted request-only Incoterm selector; EmailJS notification, timestamp RFQ reference and rate-limited lead-attribution RPC; responsive and end-to-end mailbox/lead-recording evidence still required |
 | CP-04 Product/content rollout | 25 Jan–7 Feb | Not Started | Only approved SKU/product data published; two expert-reviewed technical guides; unique destination context; internal links; no unsupported technical or authorisation claims |
 | CP-05 Technical SEO QA | 8–21 Feb | Not Started | HTTP 200, indexable, self-canonical, correct sitemap, valid reciprocal hreflang only for genuinely equivalent language/region variants; avoid creating thin country clones, accurate schema, mobile RFQ, privacy/security, analytics and performance evidence |
 | CP-06 Launch readiness | Before 22 Feb | Blocked until all operational gates pass | Commercial, product, compliance, fulfilment, digital and claims gates approved |
@@ -30,7 +30,10 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [x] Draft global export hub and reusable country-page architecture; first country briefs remain test cases, not a country restriction.
 - [x] Specify export RFQ fields, workflow, analytics and acceptance tests.
 - [ ] Confirm RFQ owner, mailbox/CRM, response SLA, privacy/retention and upload constraints.
-- [ ] Implement the form and routes after required owner/compliance decisions.
+- [x] Implement the multilingual export hub and separate worldwide RFQ form on PR #299; current implementation and limitations are recorded in `export-rfq-specification.md`.
+- [ ] Complete end-to-end email delivery and lead-recording tests for all language variants.
+- [ ] Complete mobile, keyboard and screen-reader review; approve mailbox ownership, response SLA and privacy/retention handling.
+- [ ] Keep export fulfilment blocked on AD Code, SKU evidence and destination-level freight/compliance checks.
 
 ## CP-02 tasks opened
 
