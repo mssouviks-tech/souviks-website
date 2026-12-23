@@ -821,8 +821,8 @@ def validate_hreflang(path: Path, language: str, errors: list[str]) -> None:
     if len(parts) == 2 and parts[0] in LANGUAGES and stem == "exports":
         expected = {
             "en": BASE + "/en/exports",
-            "bn-IN": BASE + "/bn/exports",
-            "hi-IN": BASE + "/hi/exports",
+            "bn-in": BASE + "/bn/exports",
+            "hi-in": BASE + "/hi/exports",
             "x-default": BASE + "/en/exports",
         }
     elif len(parts) == 2 and parts[0] in LANGUAGES and stem == "index":

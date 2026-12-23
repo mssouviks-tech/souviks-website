@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "audit"))
 
 import seo_contract  # noqa: E402
+import critical_build  # noqa: E402
 from seo_contract import (  # noqa: E402
     alternate_page_path,
     alternate_values,
@@ -463,6 +464,68 @@ class HreflangContractTests(unittest.TestCase):
         for relative in ("en/exports.html", "bn/exports.html", "hi/exports.html"):
             with self.subTest(path=relative):
                 self.assertEqual(expected_hreflang(ROOT / relative), expected)
+
+    def test_critical_build_accepts_global_export_hreflang_codes(self) -> None:
+        export_alternates = {
+            "en": "https://www.souviks.co.in/en/exports",
+            "bn-IN": "https://www.souviks.co.in/bn/exports",
+            "hi-IN": "https://www.souviks.co.in/hi/exports",
+            "x-default": "https://www.souviks.co.in/en/exports",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for language in ("en", "bn", "hi"):
+                page = root / language / "exports.html"
+                page.parent.mkdir(parents=True, exist_ok=True)
+                links = "\\n".join(
+                    f'<link rel="alternate" hreflang="{code}" href="{url}">'
+                    for code, url in export_alternates.items()
+                )
+                page.write_text(links, encoding="utf-8")
+
+            previous_root = critical_build.ROOT
+            critical_build.ROOT = root
+            errors: list[str] = []
+            try:
+                for language in ("en", "bn", "hi"):
+                    critical_build.validate_hreflang(
+                        root / language / "exports.html", language, errors
+                    )
+            finally:
+                critical_build.ROOT = previous_root
+
+        self.assertEqual(errors, [])
+
+    def test_critical_build_preserves_domestic_locale_hreflang_codes(self) -> None:
+        domestic_alternates = {
+            "en": "https://www.souviks.co.in/en/products",
+            "bn": "https://www.souviks.co.in/bn/products",
+            "hi": "https://www.souviks.co.in/hi/products",
+            "x-default": "https://www.souviks.co.in/en/products",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for language in ("en", "bn", "hi"):
+                page = root / language / "products.html"
+                page.parent.mkdir(parents=True, exist_ok=True)
+                links = "\\n".join(
+                    f'<link rel="alternate" hreflang="{code}" href="{url}">'
+                    for code, url in domestic_alternates.items()
+                )
+                page.write_text(links, encoding="utf-8")
+
+            previous_root = critical_build.ROOT
+            critical_build.ROOT = root
+            errors: list[str] = []
+            try:
+                for language in ("en", "bn", "hi"):
+                    critical_build.validate_hreflang(
+                        root / language / "products.html", language, errors
+                    )
+            finally:
+                critical_build.ROOT = previous_root
+
+        self.assertEqual(errors, [])
 
     def test_alternate_parser_ignores_canonical_and_stylesheet_links(self) -> None:
         raw = (
