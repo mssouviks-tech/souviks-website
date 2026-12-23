@@ -19,7 +19,7 @@ The form currently captures contact name, company, buyer type, business email, p
 
 The country field remains free text so buyers are not blocked by country-list coverage. It provides ISO 3166-1 alpha-2 country-name suggestions from browser `Intl.DisplayNames` data for all 249 assigned entries. A buyer can still type a destination name that is not in the suggestion list.
 
-Parts and quantities are captured as a multiline text list. This is not yet a structured line-item builder; the sales team must confirm each requested description, reference and quantity.
+Parts and quantities are captured as a multiline text list. This is not yet a structured line-item builder; the sales team must confirm each requested description, reference and quantity. The complete lead summary is capped at 3,800 characters before submission because the current shared sales-lead recorder stores up to 4,000 characters. An oversized submission is rejected before the lead or email call, with a prompt to shorten the summary and send the complete spreadsheet/drawings after a reference is created. This avoids silent truncation of the CRM record.
 
 The Incoterm control deliberately offers only:
 - **Please advise based on the shipment**, or
