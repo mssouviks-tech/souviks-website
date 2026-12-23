@@ -131,3 +131,17 @@ For **each** of `SVKS000556`, `SVKS000770` and `SVKS000769`, capture the current
 For `SVKS000770` and `SVKS000769`, also provide the matching supplier invoice line with the supplier's full description and manufacturer/supplier part code. If the printed pack code and invoice line disagree, obtain written Texspin/distributor confirmation before changing the catalogue. Do not infer one pack's code from another weight or family.
 
 **Current status:** product-family separation is owner-confirmed; current Premium manufacturer codes are still unresolved. This re-check found no evidence that justifies a part-number correction. Keep both Premium identifiers out of any Merchant Center MPN claim until resolved.
+
+
+### Current public references — 23 December 2026
+
+A current public crawl of Souviks' Lubricants page shows both **Superior Grease 5 kg** and **Premium Grease 5 kg** with the same displayed part reference, `TXL 3 - 5SG + 5KG`. The Premium 10 kg listing shows `TXL 3 - 10SG + 10KG` alongside the product name `Premium Grease 10KG TXL1-10LP`. These are the exact live-page mismatches that require pack/invoice resolution; their appearance on a public page is not manufacturer verification.
+
+Current source pages:
+- Souviks Lubricants category: https://www.souviks.co.in/en/categories/lubricants
+- Souviks Ashok Leyland 2516 listing: https://www.souviks.co.in/en/vehicles/ashok-leyland-2516
+- Texspin official Texlube page: https://www.texspin.com/texlube
+
+The official Texspin Texlube page describes the Premium Grease family and broad applications but does not publish the TXL1/TXL3 codes or the 5 kg / 10 kg part-number mapping. It therefore does not resolve the present reference collision. The dated distributor docket continues to support the historical TXL3 Superior naming pattern, but it is not current stock evidence and does not establish a Premium code.
+
+**Customer/feed risk:** the populated `SVKS000769` catalogue field must not be mistaken for a verified manufacturer MPN. The generated-page audit validates agreement between the catalogue and rendered markup; it does not independently validate the catalogue's source accuracy. Do not submit the current Premium 10 kg code as an MPN until the current pack and supplier invoice agree, and do not publish a Premium 5 kg MPN while the report identifies none.
