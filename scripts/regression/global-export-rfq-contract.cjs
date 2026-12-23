@@ -48,7 +48,9 @@ for (const lang of langs) {
   assert.ok(html.includes('id="globalExportForm"'), lang + " worldwide export form missing");
   assert.ok(html.includes('name="destination_country" type="text"'), lang + " destination must accept any country name");
   assert.ok(html.includes('list="exportCountryOptions"') && html.includes('<datalist id="exportCountryOptions"></datalist>'), lang + " destination must offer ISO country suggestions and retain free-text entry");
-  const incotermSelect = html.match(/<select id="exportIncoterm"[^>]*>[\\s\\S]*?<\\/select>/i)?.[0] || "";
+  const incotermStart = html.indexOf('<select id="exportIncoterm"');
+  const incotermEnd = html.indexOf("</select>", incotermStart);
+  const incotermSelect = incotermStart >= 0 && incotermEnd >= 0 ? html.slice(incotermStart, incotermEnd + 9) : "";
   assert.ok(incotermSelect.includes('value="advise"') && incotermSelect.includes('value="other_preference"'), lang + " must allow advise / unapproved preference only");
   assert.ok(!/value="(?:EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP_request)"/.test(incotermSelect), lang + " must not present unapproved Incoterms as selectable commitments");
   for (const field of [
@@ -87,9 +89,9 @@ assert.ok(formRuntime.includes("export_rfq"), "export RFQ conversion event missi
 assert.ok(formRuntime.includes("form.reportValidity()") && formRuntime.includes("exportWebsite"), "form validation and honeypot are required");
 assert.ok(formRuntime.includes("fields.destination_country") && formRuntime.includes("fields.preferred_incoterm"), "destination and commercial terms must be included in the RFQ email");
 assert.ok(formRuntime.includes('new Intl.DisplayNames([locale, "en"], { type: "region" })'), "export RFQ must derive localized country suggestions from browser locale data");
-const countryCodeMatch = formRuntime.match(/const countryCodes = (\\[[^\\]]+\\]);/);
-assert.ok(countryCodeMatch, "ISO 3166-1 country code list must exist");
-const countryCodes = JSON.parse(countryCodeMatch[1]);
+const countryCodeLine = formRuntime.split("\\n").find(line => line.trim().startsWith("const countryCodes = "));
+assert.ok(countryCodeLine, "ISO 3166-1 country code list must exist");
+const countryCodes = JSON.parse(countryCodeLine.slice(countryCodeLine.indexOf("[")).replace(/;\\s*$/, ""));
 assert.equal(countryCodes.length, 249, "ISO 3166-1 country suggestion list must cover 249 entries");
 assert.equal(new Set(countryCodes).size, 249, "ISO 3166-1 country codes must be unique");
 assert.ok(formRuntime.includes('other_preference: "Buyer has a preferred Incoterm; details are in the additional notes"'), "RFQ email must explain that a requested term needs further review");
