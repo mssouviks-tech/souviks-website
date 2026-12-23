@@ -59,6 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
         success: id => "Export enquiry submitted. Reference: " + id,
         retry: "Retry using the same RFQ reference",
         sendingButton: "Sending…",
+        requirementTooLong: "Please shorten the parts list and notes so the full RFQ summary stays within 3,800 characters. You can email a complete spreadsheet or drawing after you receive the RFQ reference.",
         emailUnavailable: "Email notification is temporarily unavailable."
       },
       hi: {
@@ -74,6 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
         success: id => "निर्यात पूछताछ भेज दी गई। रेफरेंस: " + id,
         retry: "इसी RFQ रेफरेंस से फिर प्रयास करें",
         sendingButton: "भेजा जा रहा है…",
+        requirementTooLong: "कृपया पार्ट्स सूची और नोट्स छोटा करें ताकि पूरी RFQ जानकारी 3,800 अक्षरों के भीतर रहे। RFQ रेफरेंस मिलने के बाद पूरी Excel/CSV सूची या ड्रॉइंग ईमेल कर सकते हैं।",
         emailUnavailable: "ईमेल सूचना सेवा अस्थायी रूप से उपलब्ध नहीं है।"
       },
       bn: {
@@ -89,6 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
         success: id => "রপ্তানি অনুসন্ধান পাঠানো হয়েছে। রেফারেন্স: " + id,
         retry: "একই RFQ রেফারেন্স দিয়ে আবার চেষ্টা করুন",
         sendingButton: "পাঠানো হচ্ছে…",
+        requirementTooLong: "পার্টসের তালিকা ও নোট সংক্ষিপ্ত করুন, যাতে সম্পূর্ণ RFQ সারাংশ ৩,৮০০ অক্ষরের মধ্যে থাকে। RFQ রেফারেন্স পাওয়ার পর সম্পূর্ণ Excel/CSV তালিকা বা ড্রয়িং ইমেল করতে পারবেন।",
         emailUnavailable: "ইমেল বিজ্ঞপ্তি পরিষেবা সাময়িকভাবে উপলব্ধ নয়।"
       }
     };
@@ -205,6 +208,10 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       if (!payload.name || !payload.company || !payload.phone || !payload.email ||
           !fields.destination_country || !fields.destination_city || !fields.parts_list) return;
+      if (requirement.length > 3800) {
+        setStatus(copy().requirementTooLong, "error");
+        return;
+      }
       pendingSubmission = { leadId, fields, requirement, payload, leadRecorded: false, analyticsTracked: false, emailSent: false };
     }
 
