@@ -14,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 from product_card import product_card_html
+from product_seo import schema_availability_url
 
 EXPECTED = {
     # Representative product used to catch stale embedded PDP JSON. Its MRP and
@@ -183,6 +184,12 @@ EXPECTED = {
 }
 
 EXPECTED_AVAILABILITY_LABELS = {
+    "en": "Availability subject to confirmation",
+    "hi": "उपलब्धता की पुष्टि आवश्यक",
+    "bn": "উপলভ্যতা নিশ্চিতকরণ সাপেক্ষে",
+}
+
+EXPECTED_IN_STOCK_LABELS = {
     "en": "In Stock",
     "hi": "स्टॉक में उपलब्ध",
     "bn": "স্টকে উপলভ্য",
@@ -351,8 +358,14 @@ for product_id, expected in EXPECTED.items():
             flags=re.I | re.S,
         )
         assert stock_match, f"{product_id}: {language} page missing stock/availability badge"
-        assert EXPECTED_AVAILABILITY_LABELS[language] in stock_match.group(1), (
-            f"{product_id}: stale or incorrect {language} availability badge: {stock_match.group(1)!r}"
+        expected_availability_label = (
+            EXPECTED_IN_STOCK_LABELS[language]
+            if schema_availability_url(product) == "https://schema.org/InStock"
+            else EXPECTED_AVAILABILITY_LABELS[language]
+        )
+        assert expected_availability_label in stock_match.group(1), (
+            f"{product_id}: expected {expected_availability_label!r} in {language} availability badge, "
+            f"got {stock_match.group(1)!r}"
         )
 
         if product_id == "SVKS000975":
