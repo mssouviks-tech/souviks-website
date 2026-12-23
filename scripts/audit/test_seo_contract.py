@@ -457,13 +457,27 @@ class HreflangContractTests(unittest.TestCase):
     def test_global_export_pages_use_global_english_and_regional_indian_language_targets(self) -> None:
         expected = {
             "en": "https://www.souviks.co.in/en/exports",
-            "bn-IN": "https://www.souviks.co.in/bn/exports",
-            "hi-IN": "https://www.souviks.co.in/hi/exports",
+            "bn-in": "https://www.souviks.co.in/bn/exports",
+            "hi-in": "https://www.souviks.co.in/hi/exports",
             "x-default": "https://www.souviks.co.in/en/exports",
         }
         for relative in ("en/exports.html", "bn/exports.html", "hi/exports.html"):
             with self.subTest(path=relative):
                 self.assertEqual(expected_hreflang(ROOT / relative), expected)
+
+    def test_export_hreflang_comparison_is_case_insensitive(self) -> None:
+        raw = (
+            '<link rel="alternate" hreflang="en" href="https://www.souviks.co.in/en/exports">'
+            '<link rel="alternate" hreflang="bn-IN" href="https://www.souviks.co.in/bn/exports">'
+            '<link rel="alternate" hreflang="hi-IN" href="https://www.souviks.co.in/hi/exports">'
+            '<link rel="alternate" hreflang="x-default" href="https://www.souviks.co.in/en/exports">'
+        )
+        parsed = alternate_values(raw)
+        expected = expected_hreflang(ROOT / "en" / "exports.html")
+        self.assertEqual(set(parsed), set(expected))
+        for code, expected_url in expected.items():
+            self.assertEqual(parsed[code], [expected_url], code)
+
 
     def test_critical_build_accepts_global_export_hreflang_codes(self) -> None:
         export_alternates = {
