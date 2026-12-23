@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const messages = {
       en: {
         sending: "Recording your export enquiry and sending the notification…",
-        recordingFailed: id => "We could not confirm the lead record for " + id + ". No email was sent. Retry using the same reference or email info@souviks.co.in.",
+        recordingFailed: id => "We could not confirm the lead record for " + id + ". No email was sent. Retry using the same reference or email info@souviks.co.in with this reference and your full parts requirement.",
         emailFailed: id => "Your enquiry is recorded as " + id + ", but the automatic email notification failed. Retry below or email info@souviks.co.in with this reference.",
         recordedDescription: "Your enquiry has been recorded. The automatic email notification still needs to be sent. Retry below or email info@souviks.co.in with this RFQ reference.",
         successDescription: "Your export enquiry has been recorded and its notification has been sent. Keep this reference when sending drawings or following up with our team.",
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       hi: {
         sending: "आपकी निर्यात पूछताछ दर्ज की जा रही है और सूचना भेजी जा रही है…",
-        recordingFailed: id => id + " का रिकॉर्ड दर्ज होने की पुष्टि नहीं हो सकी। ईमेल नहीं भेजा गया। इसी रेफरेंस के साथ फिर प्रयास करें या info@souviks.co.in पर ईमेल करें।",
+        recordingFailed: id => id + " का रिकॉर्ड दर्ज होने की पुष्टि नहीं हो सकी। ईमेल नहीं भेजा गया। इसी रेफरेंस के साथ फिर प्रयास करें या इस रेफरेंस और पूरी पार्ट्स आवश्यकता के साथ info@souviks.co.in पर ईमेल करें।",
         emailFailed: id => "आपकी पूछताछ " + id + " के रूप में दर्ज है, लेकिन ईमेल सूचना नहीं भेजी जा सकी। नीचे फिर प्रयास करें या इस रेफरेंस के साथ info@souviks.co.in पर ईमेल करें।",
         recordedDescription: "आपकी पूछताछ दर्ज हो गई है। स्वचालित ईमेल सूचना अभी नहीं भेजी जा सकी। नीचे फिर प्रयास करें या इस RFQ रेफरेंस के साथ info@souviks.co.in पर ईमेल करें।",
         successDescription: "आपकी निर्यात पूछताछ दर्ज हो गई है और इसकी सूचना भेज दी गई है। ड्रॉइंग भेजते या हमारी टीम से संपर्क करते समय यह रेफरेंस रखें।",
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       bn: {
         sending: "আপনার রপ্তানি অনুসন্ধান নথিভুক্ত করে বিজ্ঞপ্তি পাঠানো হচ্ছে…",
-        recordingFailed: id => id + " রেফারেন্সের লিড রেকর্ড নিশ্চিত করা যায়নি। কোনো ইমেল পাঠানো হয়নি। একই রেফারেন্স দিয়ে আবার চেষ্টা করুন অথবা info@souviks.co.in-এ ইমেল করুন।",
+        recordingFailed: id => id + " রেফারেন্সের লিড রেকর্ড নিশ্চিত করা যায়নি। কোনো ইমেল পাঠানো হয়নি। একই রেফারেন্স ও সম্পূর্ণ পার্টসের বিবরণসহ info@souviks.co.in-এ ইমেল করুন অথবা আবার চেষ্টা করুন।",
         emailFailed: id => "আপনার অনুসন্ধান " + id + " রেফারেন্সে নথিভুক্ত হয়েছে, কিন্তু স্বয়ংক্রিয় ইমেল বিজ্ঞপ্তি পাঠানো যায়নি। নিচে আবার চেষ্টা করুন অথবা এই রেফারেন্সসহ info@souviks.co.in-এ ইমেল করুন।",
         recordedDescription: "আপনার অনুসন্ধান নথিভুক্ত হয়েছে। স্বয়ংক্রিয় ইমেল বিজ্ঞপ্তি এখনও পাঠানো যায়নি। নিচে আবার চেষ্টা করুন অথবা এই RFQ রেফারেন্সসহ info@souviks.co.in-এ ইমেল করুন।",
         successDescription: "আপনার রপ্তানি অনুসন্ধান নথিভুক্ত হয়েছে এবং বিজ্ঞপ্তি পাঠানো হয়েছে। ড্রয়িং পাঠানো বা আমাদের দলের সঙ্গে যোগাযোগের সময় এই রেফারেন্সটি ব্যবহার করুন।",
