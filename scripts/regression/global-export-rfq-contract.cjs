@@ -80,6 +80,7 @@ const nav = read("scripts/catalogue/navigation.py");
 const critical = read("scripts/audit/critical_build.py");
 const refactor = read("scripts/js/refactor.py");
 const sitemap = read("sitemaps/pages.xml");
+const finalMatrix = read("scripts/regression/final-matrix.cjs");
 
 assert.ok(formRuntime.includes('const leadId = "RFQ-" + Date.now()'), "export RFQ must generate a reference accepted by attribution");
 assert.ok(formRuntime.includes('window.emailjs.send("service_trsy6ll", "template_gpvlrc8", payload)'), "export RFQ must send through the existing Souviks EmailJS service/template");
@@ -106,6 +107,9 @@ assert.ok(nav.includes('"exports"'), "exports route must be a known navigation r
 assert.ok(critical.includes('"global-sourcing", "exports", "contact"'), "exports must be included in the static sitemap contract");
 assert.ok(refactor.includes('"contact.js", "exports.js", "forgot-password.js"'), "exports page bundle must be registered in the JS refactor contract");
 assert.ok(formRuntime.startsWith("/* Shared core is loaded by the HTML page before this bundle. */"), "exports runtime must declare shared-core dependency");
+assert.ok(finalMatrix.includes('["International Exports", langPath(lang, "exports")]'), "final browser matrix must cover all localized export routes");
+assert.ok(finalMatrix.includes("exports country suggestions and RFQ submission"), "final browser matrix must exercise the export RFQ flow");
+assert.ok(finalMatrix.includes('emailCall.service !== "service_trsy6ll"'), "browser matrix must verify the RFQ EmailJS handoff");
 
 for (const lang of langs) {
   assert.ok(sitemap.includes(base + "/" + lang + "/exports"), "sitemap must include " + lang + " exports URL");
