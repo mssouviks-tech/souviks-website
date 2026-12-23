@@ -21,6 +21,7 @@ if CATALOGUE_SCRIPTS not in sys.path:
     sys.path.insert(0, CATALOGUE_SCRIPTS)
 
 from product_page_data import find_product_page_data, replace_product_page_data
+from product_identity_suppressions import apply_product_schema_identity_suppressions
 
 from application_display import public_applications
 
@@ -44,71 +45,6 @@ from price_history_markup import replace_pdp_pricing_block
 from internal_redirects import compile_exact_redirect_rewriter
 
 BASE = "https://www.souviks.co.in"
-
-
-def apply_product_schema_identifier_suppressions(catalogue_by_id: dict[str, dict]) -> None:
-    """Omit unverified public part references while retaining canonical stock data."""
-    import json
-
-    manifest_path = ROOT / "assets/data/product-schema-identity-suppressions-2026-12-22.json"
-    try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise SystemExit(f"Invalid Product schema identity suppression manifest: {exc}")
-
-    records = manifest.get("records") if isinstance(manifest, dict) else None
-    if (
-        not isinstance(manifest, dict)
-        or manifest.get("schema_version") != 1
-        or manifest.get("reviewed_on") != "2026-12-23"
-        or manifest.get("scope") != "suppress_unverified_conflicting_product_schema_identifiers"
-        or not isinstance(records, list)
-        or len(records) != manifest.get("record_count")
-    ):
-        raise SystemExit("Product schema identity suppression manifest has an unsupported schema or record count")
-
-    seen = set()
-    for record in records:
-        if not isinstance(record, dict):
-            raise SystemExit("Every Product schema identity suppression record must be an object")
-        product_id = str(record.get("product_id") or "").strip()
-        conflicting_id = str(record.get("conflicting_product_id") or "").strip()
-        if not product_id or product_id in seen or product_id == conflicting_id:
-            raise SystemExit(f"Invalid or duplicate Product schema identity suppression record: {product_id!r}")
-        seen.add(product_id)
-        product = catalogue_by_id.get(product_id)
-        if product is None:
-            raise SystemExit(f"Product schema identity suppression references unknown SKU: {product_id!r}")
-
-        product_name = str(product.get("product_name") or product.get("name") or "").strip()
-        brand = str(product.get("brand_name") or product.get("brand") or "").strip()
-        part_number = str(product.get("part_number") or product.get("partNumber") or "").strip()
-        if (
-            brand != str(record.get("expected_brand") or "").strip()
-            or product_name != str(record.get("expected_product_name") or "").strip()
-            or part_number != str(record.get("expected_part_number") or "").strip()
-            or not str(record.get("reason") or "").strip()
-        ):
-            raise SystemExit(f"Product schema identity suppression evidence no longer matches the catalogue for {product_id}")
-
-        if conflicting_id:
-            conflicting = catalogue_by_id.get(conflicting_id)
-            if conflicting is None:
-                raise SystemExit(f"Product schema identity suppression references unknown conflicting SKU: {conflicting_id!r}")
-            conflicting_name = str(conflicting.get("product_name") or conflicting.get("name") or "").strip()
-            conflicting_brand = str(conflicting.get("brand_name") or conflicting.get("brand") or "").strip()
-            conflicting_part = str(conflicting.get("part_number") or conflicting.get("partNumber") or "").strip()
-            if (
-                conflicting_name != str(record.get("conflicting_product_name") or "").strip()
-                or conflicting_brand != brand
-                or conflicting_part != part_number
-            ):
-                raise SystemExit(f"Conflicting Product schema identity evidence no longer matches the catalogue for {product_id}")
-        elif record.get("conflicting_product_name"):
-            raise SystemExit(f"Suppression record for {product_id} has a conflicting product name without a conflicting SKU")
-
-        product["suppress_product_schema_identifiers"] = True
-        product["suppress_public_part_number"] = True
 
 
 def strip_pdp_inquiry_field_names(source: str) -> str:
@@ -4452,7 +4388,7 @@ def sync_product_seo_and_schema():
         for item in json.loads((root / "assets/data/catalogue-index.json").read_text(encoding="utf-8"))
         if item.get("active") is not False and item.get("id")
     }
-    apply_product_schema_identifier_suppressions(catalogue)
+    apply_product_schema_identity_suppressions(catalogue)
     changed = []
     
     def text(value):
