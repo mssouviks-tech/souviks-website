@@ -10,6 +10,7 @@ const read = relative => fs.readFileSync(path.join(root, relative), "utf8");
 const langs = ["en", "hi", "bn"];
 const base = "https://www.souviks.co.in";
 const pages = Object.fromEntries(langs.map(lang => [lang, read(lang + "/exports.html")]));
+const privacyPages = Object.fromEntries(langs.map(lang => [lang, read(lang + "/privacy-policy.html")]));
 const htmlLang = { en: "en", hi: "hi", bn: "bn" };
 
 function assertOne(text, pattern, message) {
@@ -57,6 +58,16 @@ for (const lang of langs) {
   assert.ok(html.includes(documentsFaq[lang]), lang + " export page must explain shipment-specific document confirmation");
   assert.ok(html.includes('class="global-sourcing-catalogue-note"'), lang + " export page must explain that catalogue browsing is product identification, not an export quote");
   assert.ok(html.includes('href="/' + lang + '/privacy-policy"'), lang + " privacy-policy link missing");
+  const privacy = privacyPages[lang].toLowerCase();
+  const privacyFieldEvidence = {
+    en: ["destination country, city, postal code or port", "does not include the buyer's name, email address"],
+    hi: ["गंतव्य देश, शहर, पोस्टल कोड या पोर्ट", "इस event में खरीदार का नाम"],
+    bn: ["গন্তব্য দেশ, শহর, পোস্টাল কোড বা বন্দর", "এই event-এ ক্রেতার নাম"]
+  };
+  for (const phrase of privacyFieldEvidence[lang]) {
+    assert.ok(privacy.includes(phrase.toLowerCase()), lang + " privacy policy must disclose export RFQ collection and analytics minimisation");
+  }
+  assert.ok(privacy.includes("export_rfq") && privacy.includes("generate_lead"), lang + " privacy policy must explain the export lead analytics event");
 
   assert.ok(html.includes('id="globalExportForm"'), lang + " worldwide export form missing");
   assert.ok(html.includes('name="destination_country" type="text"'), lang + " destination must accept any country name");
