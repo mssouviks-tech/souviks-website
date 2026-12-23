@@ -57,6 +57,12 @@ for (const lang of langs) {
   assert.ok(html.includes(checkoutFaq[lang]), lang + " export page must distinguish domestic checkout from export RFQ");
   assert.ok(html.includes(documentsFaq[lang]), lang + " export page must explain shipment-specific document confirmation");
   assert.ok(html.includes('class="global-sourcing-catalogue-note"'), lang + " export page must explain that catalogue browsing is product identification, not an export quote");
+  const sizeHint = {
+    en: "Keep the complete RFQ summary within 3,800 characters.",
+    hi: "पूरी RFQ जानकारी 3,800 अक्षरों के भीतर रखें।",
+    bn: "সম্পূর্ণ RFQ সারাংশ ৩,৮০০ অক্ষরের মধ্যে রাখুন।"
+  };
+  assert.ok(html.includes(sizeHint[lang]), lang + " export page must disclose the lead-detail size limit");
   assert.ok(html.includes('href="/' + lang + '/privacy-policy"'), lang + " privacy-policy link missing");
   const privacy = privacyPages[lang].toLowerCase();
   const privacyFieldEvidence = {
@@ -114,6 +120,7 @@ assert.ok(formRuntime.includes("const recordLead = window.SouviksAttribution?.re
 assert.ok(formRuntime.includes("export_rfq"), "export RFQ conversion event missing");
 assert.ok(formRuntime.includes("form.reportValidity()") && formRuntime.includes("exportWebsite"), "form validation and honeypot are required");
 assert.ok(formRuntime.includes("fields.destination_country") && formRuntime.includes("fields.preferred_incoterm"), "destination and commercial terms must be included in the RFQ email");
+assert.ok(formRuntime.includes("requirement.length > 3800"), "RFQ must block summaries that would be truncated in the sales-lead record");
 const leadRecordOffset = formRuntime.indexOf('await recordLead(submission.leadId, "rfq_guest"');
 const emailSendOffset = formRuntime.indexOf('await window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload)');
 const analyticsTrackOffset = formRuntime.indexOf('window.souviksAnalytics?.trackLead?.("export_rfq")');
