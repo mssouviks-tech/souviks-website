@@ -21,7 +21,7 @@ POST JSON to `/functions/v1/google-merchant-api`:
 
 - `{"action":"health"}`: checks that the secret exists, validates the JSON structure, and performs a Google service-account OAuth token exchange. It never returns the token or private key.
 - `{"action":"inspect"}`: lists Merchant Center data sources and returns their type/configuration. It performs no writes.
-- `{"action":"register","developer_email":"<human technical contact email>"}`: one-time Google Merchant API developer registration for the configured Cloud project. The developer email must be a real human contact and the service account must already have Admin access in Merchant Center.
+- `{"action":"verifyRegistration"}`: reads the existing developer-registration resource for Merchant Center account `5847229759` and checks which Merchant Center account the calling Google Cloud project is registered to. Owner-confirmed technical contact email: `souviksadhu98@gmail.com`. Google’s verification response returns linked Cloud project numbers and does not expose the contact email itself.
 
 Use the current Supabase Auth access token in the `Authorization: Bearer <access-token>` header. Do not call this function from public storefront pages.
 
