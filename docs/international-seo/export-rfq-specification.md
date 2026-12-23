@@ -1,102 +1,81 @@
-# International Export RFQ — Workflow Specification
+# Worldwide Export RFQ — Implementation and Release Specification
 
-**Status:** Design specification only; no production form or submission route has been implemented.  
-**Basis:** International SEO Strategy, Section 9, plus owner confirmations received 23 December 2026.
+**Status:** Implemented in PR #299 staging branch; not yet production-approved.  
+**Scope:** Worldwide B2B export enquiries, separate from domestic cart/checkout and inbound Global Sourcing enquiries.
 
-## Purpose
+## Current staging implementation
 
-Capture qualified B2B enquiries from Bangladesh and Sri Lanka without sending buyers into the domestic INR checkout or the domestic Request a Part flow.
+The public export hub and enquiry form are available in the English, Hindi and Bengali page variants:
 
-## Required buyer fields
+- `/en/exports` — global English.
+- `/hi/exports` — Hindi.
+- `/bn/exports` — Bengali.
 
-| Field | Requirement | Validation / use |
-|---|---|---|
-| Buyer / company name | Required | Business identity and CRM record |
-| Business email | Required | Prefer business address; capture for reply and audit trail |
-| Destination country | Required | Select any destination country from a maintained global country list. Country availability is an enquiry intake setting, not a promise that every destination or product is serviceable |
-| Delivery city / port | Required | Route/freight and destination clearance |
-| Product name or Souviks product URL | Required | Tie enquiry to a known catalogue record |
-| Quantity | Required | Positive numeric value and unit |
-| Preferred brand | Required | Allow “no preference / identify for me” where applicable |
-| Vehicle make/model/year/engine/axle/gearbox | Required where fitment matters | Prevent broad or incorrect application quoting |
-| Preferred transport | Required | Courier / air / sea; confirm destination service availability before quoting |
-| Quotation currency | Required | INR or USD |
-| Requested Incoterm | Required | Buyer-selectable from Souviks-approved options only; require named place/port |
-| Privacy and enquiry consent | Required | Explicit acknowledgement before submission |
+All three variants use one shared export RFQ runtime and the same commercial and validation rules.
 
-## Optional / conditional fields
+### Buyer and destination fields
 
-- Part-label or product-photo upload: strongly encouraged for identification.
-- Approved public part reference: optional; do not expose restricted internal IDs or supplier-only mappings.
-- Destination port and special instructions: optional in the first contact where city is not enough.
-- Requested Incoterm: optional; allow buyer preference but do not promise DDP by default.
-- Target delivery date: optional; must not become a promise.
+The form currently captures contact name, company, buyer type, business email, phone/WhatsApp, destination country, city, postal code/port, quote currency, freight preference, Incoterm preference, supply preference, vehicle/application, optional required-by date, free-text parts/quantities, additional notes and privacy consent.
 
-## Submission and CRM workflow
+The country field remains free text so buyers are not blocked by country-list coverage. It provides ISO 3166-1 alpha-2 country-name suggestions from browser `Intl.DisplayNames` data for all 249 assigned entries. A buyer can still type a destination name that is not in the suggestion list.
 
-1. Validate required fields and consent server-side.
-2. Apply spam protection and file-upload safeguards.
-3. Create a unique, auditable RFQ ID at the server, not only in the browser.
-4. Store the RFQ and its attachments in a private, access-controlled location; route notifications to info@souviks.co.in.
-5. Send an acknowledgement to the buyer and route the record to the named Souviks export enquiry owner.
-6. Sales checks buyer identity, destination, product list, quantity, brand and urgency.
-7. Product reviewer confirms identity, fitment, brand/provenance, availability, origin and SKU-level HS classification.
-8. Export/compliance owner or broker checks restrictions, documentation and destination-side assumptions.
-9. Freight forwarder checks packed gross/volumetric weight, dimensions, mode, lane, insurance and chargeable-weight assumptions.
-10. Send an itemised quotation in INR or USD with SKU-specific MOQ, advance-payment terms, 15-day validity, product pricing, freight/insurance treatment, buyer-selected feasible Incoterms 2020 rule and named place/port, dispatch estimate and exclusions.
-11. Record outcomes: qualified / not qualified, quote issued, follow-up, won/lost and reason, order value and gross contribution.
+Parts and quantities are captured as a multiline text list. This is not yet a structured line-item builder; the sales team must confirm each requested description, reference and quantity.
 
-## Analytics events
+The Incoterm control deliberately offers only:
+- **Please advise based on the shipment**, or
+- **I have a preferred term — see additional notes**.
 
-- `export_rfq_start`
-- `export_rfq_submit`
-- `export_whatsapp_click`
-- `export_email_click`
-- `export_catalogue_download`
-- `export_quote_issued` (CRM/offline import where feasible)
-- `export_order_won`
+It does not display a broad list of selectable Incoterms until Souviks confirms which terms it can fulfil. If a buyer has a preference, they can state the requested rule and named place/port in additional notes. Any request, including DDP, remains subject to operational review and is not a commitment.
 
-Capture market page, source/medium, campaign, landing URL, product/category interest, buyer type and RFQ ID. **Do not send personal data in analytics event parameters.** Use GSC for search performance, GA4 for site interaction and the sales/quotation register for commercial outcomes.
+### Submission and lead handling
 
-## Acceptance tests
+1. Browser validation checks required fields and consent; a honeypot field provides basic bot filtering.
+2. The page generates an `RFQ-<timestamp>` reference and sends the notification through the existing EmailJS service/template to the Souviks enquiry mailbox.
+3. After successful EmailJS delivery, the page attempts to record the reference and acquisition attribution through the existing rate-limited `record_website_lead_details` RPC as lead type `rfq_guest`. The database path rate-limits public submissions and rejects duplicate references.
+4. The visitor receives a confirmation state with the reference and can share that reference and parts list through WhatsApp.
+5. Drawings, product photos and spreadsheet lists are not uploaded through this form. Buyers are instructed to email attachments separately and quote the RFQ reference.
 
-- Valid Bangladesh RFQ creates one RFQ ID and reaches the assigned sales owner.
-- Valid Sri Lanka RFQ creates one RFQ ID and reaches the assigned sales owner.
-- Missing required fields or consent block submission.
-- Invalid/oversized/disallowed uploads are rejected; attachments are not publicly accessible.
-- Duplicate submissions are prevented or clearly reconciled.
-- Acknowledgement does not promise price, stock, delivery time or customs outcome.
-- Mobile form is readable and can be completed.
-- Events are recorded without PII.
-- Domestic `/en/request-part`, cart and checkout behaviour remain unchanged.
+The GA4 conversion call uses the existing `generate_lead` event with lead type `export_rfq`; personal contact details, parts notes and destinations are not sent as analytics event parameters.
 
-## Decisions required before implementation
+## Commercial and fulfilment rules
 
-- Receiving mailbox / CRM or private storage system.
-- Named RFQ owner and human response SLA.
-- Approved enquiry acknowledgement wording.
-- Allowed upload formats and maximum file size.
-- Privacy wording, retention period and authorised internal access.
-- Export terms and quotation template.
-
-
-## Product supply status and lead-time handling
-
-- **Catalogue item:** use the main active catalogue as primary source. Do not infer current stock from catalogue presence; verify before quotation.
-- **Import-source backorder item:** may be offered only after supplier availability, cost and sourcing lead time are confirmed. Owner permits a lead time of up to 45 days for these engine and other parts.
-- Clearly distinguish the sourcing lead time from freight transit and customs clearance. Do not promise delivery within 45 days unless the full end-to-end lane is confirmed.
-- Quote availability, lead time, MOQ and cancellation conditions per SKU.
-
-## Commercial defaults
-
-- Currency: INR or USD, selected for the quotation.
+- The active main catalogue is the primary product source; presence in the catalogue is not a stock guarantee.
+- Selected imported-source engine and other products may be considered as backorders. The stated maximum of up to 45 days is a sourcing lead time for confirmed eligible items, not freight transit or customs clearance.
+- Quote currency: INR or USD.
 - MOQ: SKU-specific.
-- Payment: advance payment.
-- Quote validity: 15 calendar days.
-- Incoterms: buyer may select only from Souviks-approved and operationally supportable options, with named place/port.
-- Freight: request quote from Delhivery for courier, air or sea; verify the lane and service before committing.
+- Payment: advance payment; exact amount/instructions belong in the written quotation.
+- Quote validity: 15 days unless the written quotation says otherwise.
+- Courier, air and sea are preferences only. Serviceability, accepted goods, packed weight/dimensions, insurance, transit estimate and freight charge are checked per destination and shipment.
+- IEC is active. AD Code registration remains in process and is a commercial export dispatch gate.
+- GST/export tax treatment must be checked for the actual transaction; the current owner instruction is IGST payment followed by refund, subject to accountant/customs-broker verification.
+- No product origin, fitment, stock, country coverage, shipping time, landed duty or DDP capability may be promised without current SKU- and destination-specific evidence.
 
+## Launch gates still open
 
-## Global destination coverage
+- Run an end-to-end submission from each language variant and confirm delivery to `info@souviks.co.in`, correct template rendering, reference visibility and successful lead recording. A browser success state alone is not proof that the sales team received the message.
+- Confirm mailbox monitoring, named enquiry owner, response SLA and final quotation approver.
+- Complete mobile visual and keyboard/screen-reader review of all three page variants and the RFQ confirmation/error states.
+- Confirm privacy notice, retention period and staff access for contact details and RFQ notes.
+- Approve the operational Incoterm list and exact quotation template/required named-place fields before exposing any fixed terms as selectable choices.
+- Complete AD Code registration and validate export documentation for each shipment.
+- Verify SKU-level brand/provenance, country of origin, fitment, stock/backorder source, HS classification, packed dimensions/weight and commercial margin.
+- Obtain destination- and product-specific freight/compliance checks before accepting a commercial order.
 
-The destination-country selector must accept country enquiries globally and must be maintained from an ISO 3166-1 country list. Do not hard-code only the initial SEO pilot countries. The form must also capture full city, postal code and optional port/terminal. Submission does not guarantee service availability; the export team validates the lane, product, shipment mode and destination import requirements before issuing a firm quotation.
+## Future enhancements — not represented as complete
+
+- Structured multi-line product rows with per-line quantity, brand, reference and technical notes.
+- Private file upload with content-type/size validation, malware scanning, private storage and controlled access. Do not attach uploads to a public URL.
+- Buyer acknowledgement email and status tracking, once an approved acknowledgement workflow and owner are defined.
+- Server-generated RFQ identifiers or an idempotent server-side submission endpoint, if the current rate-limited lead reference/RPC pattern is replaced.
+- Staff-facing export enquiry queue, quotation status and export outcome reporting if the existing sales-lead workflow is insufficient.
+
+## Acceptance checks
+
+- English, Hindi and Bengali export pages load as indexable static pages with self-canonicals, reciprocal language alternates and sitemap entries.
+- Any destination can be typed; the country suggestion list contains 249 unique ISO 3166-1 alpha-2 entries.
+- Required fields and privacy consent block invalid submission.
+- Only the “advise” and “other preference” Incoterm choices are selectable until operational approval.
+- The email notification contains the destination, buyer, selected currency, requested freight/Incoterm preference, vehicle/application, parts list, notes and RFQ reference.
+- Duplicate lead references do not overwrite existing lead details; lead tracking is rate-limited.
+- The confirmation does not represent an enquiry as an order, stock reservation, freight booking or dispatch confirmation.
+- Domestic Request-a-Part, cart and checkout behaviour remains unchanged.
