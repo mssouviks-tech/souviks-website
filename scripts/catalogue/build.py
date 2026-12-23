@@ -2341,7 +2341,7 @@ def reconcile_catalogue_projections():
         print(f"[catalogue images] deactivated {len(images_quarantined)} products without a valid local photo.")
         print("[catalogue images] quarantined product IDs: " + ", ".join(sorted(images_quarantined)))
 
-    apply_product_schema_identifier_suppressions({
+    apply_product_schema_identity_suppressions({
         text(product.get("id")): product for product in catalogue
         if isinstance(product, dict) and text(product.get("id"))
     })
