@@ -4,9 +4,9 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 
 | Checkpoint | Target window | Current status | Acceptance / exit gate |
 |---|---|---|---|
-| CP-00 Scope and baseline lock | 13–14 Dec 2026 | In Progress | Separate workstream/branch; Bangladesh and Sri Lanka only; Nepal monitoring; GSC archive date limitation documented; existing import and domestic routes classified correctly |
-| CP-01 Product and export readiness | 14–27 Dec | Blocked by owner / operational evidence | Up to 30 candidates individually verified for saleability, supplier route, brand/provenance, identity, fitment, origin, HS line, weights/packed dimensions, export price, MOQ and margin |
-| CP-02 Market and keyword validation | 28 Dec–10 Jan | In Progress — initial web discovery only | 30–50 target phrases researched separately per country; Keyword Planner volumes/trends/competition/CPC where available; dated SERPs; verifiable competitors; keyword-to-URL map |
+| CP-00 Scope and baseline lock | 13–23 Dec 2026 | In Progress — expanded markets and operating rules recorded | Separate workstream; global hub; Kenya, confirmed Caribbean countries, Bangladesh and Sri Lanka; product/backorder and compliance rules documented |
+| CP-01 Product and export readiness | 14–27 Dec | In Progress — source rules confirmed; SKU evidence remains open | Main catalogue primary; import-source backorders separately evidenced up to 45 days; supplier, provenance, origin, fitment, HS line, packing, quote price and margin verified per item |
+| CP-02 Market and keyword validation | 28 Dec–10 Jan | In Progress — expanded scope | Country-specific research for Kenya, confirmed Caribbean destinations, Bangladesh and Sri Lanka; additional markets ranked by demand, current buyer evidence, freight feasibility and competitive difficulty |
 | CP-03 Architecture and RFQ | 11–24 Jan | In Progress — internal specification drafted | Export hub, two distinct country pages and export RFQ in staging; required fields, validation, spam protection, email/CRM routing, consent, unique RFQ ID; domestic checkout regression passes |
 | CP-04 Product/content rollout | 25 Jan–7 Feb | Not Started | Only approved SKU/product data published; two expert-reviewed technical guides; unique destination context; internal links; no unsupported technical or authorisation claims |
 | CP-05 Technical SEO QA | 8–21 Feb | Not Started | HTTP 200, indexable, self-canonical, correct sitemap, valid reciprocal en-BD/en-LK only for genuine equivalent pages, accurate schema, mobile RFQ, privacy/security, analytics and performance evidence |
@@ -32,7 +32,22 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Confirm RFQ owner, mailbox/CRM, response SLA, privacy/retention and upload constraints.
 - [ ] Implement the form and routes after required owner/compliance decisions.
 
-## CP-02 tasks opened\n\n- [x] Build country-specific seed bank (36 phrases from the strategy; volumes not validated).\n- [x] Complete first-pass company-page discovery for both markets.\n- [ ] Complete reproducible country Google SERP capture and competitor validation.\n- [ ] Import country-specific Keyword Planner volumes/trends where available.\n\n## CP-01 tasks opened
+## CP-02 tasks opened
+
+- [x] Expand programme scope beyond Bangladesh and Sri Lanka to include Kenya and Caribbean/West Indies destinations.
+- [ ] Identify exact West Indies destination countries from shipment records.
+- [ ] Research Kenya and each confirmed Caribbean country separately; do not use regional averages as country facts.
+- [ ] Rank further markets using actual shipment/buyer evidence, freight viability and search demand.
+\n\n- [x] Build country-specific seed bank (36 phrases from the strategy; volumes not validated).\n- [x] Complete first-pass company-page discovery for both markets.\n- [ ] Complete reproducible country Google SERP capture and competitor validation.\n- [ ] Import country-specific Keyword Planner volumes/trends where available.\n\n## Owner confirmations received — 23 December 2026
+
+- [x] Main catalogue primary; imported-source backorder items allowed up to 45 days.
+- [x] IEC active; AD Code in process; IGST payment followed by refund.
+- [x] Delhivery intended freight provider for courier, air and sea quotes, subject to lane checks.
+- [x] INR/USD, SKU-specific MOQ, advance payment, 15-day validity, buyer-selectable feasible Incoterms.
+- [x] info@souviks.co.in receives enquiries; internal team verifies fitment.
+- [ ] Obtain exact West Indies country/island names and verify Kenya shipment status.
+
+## CP-01 tasks opened
 
 - [x] Generate a 30-record *candidate* pool from active catalogue rows.
 - [ ] Check duplicate identifiers, fitment and technical source evidence.
