@@ -17,6 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 from product_card import product_card_html
+from product_identity_suppressions import apply_product_schema_identity_suppressions
 
 ROOT = Path(__file__).resolve().parents[2]
 LANGUAGES = ("en", "hi", "bn")
@@ -2622,6 +2623,12 @@ def enrich_about():
 def main():
     catalogue_path = ROOT / "assets/data/catalogue-index.json"
     catalogue = json.loads(catalogue_path.read_text(encoding="utf-8"))
+    catalogue_by_id = {
+        clean(product.get("id")): product
+        for product in catalogue
+        if isinstance(product, dict) and clean(product.get("id"))
+    }
+    apply_product_schema_identity_suppressions(catalogue_by_id)
     overrides_path = ROOT / "assets/data/vehicle-compatibility-overrides-2026-12-05.json"
     if overrides_path.is_file():
         manifest = json.loads(overrides_path.read_text(encoding="utf-8"))
