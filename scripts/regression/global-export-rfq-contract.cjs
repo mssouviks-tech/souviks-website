@@ -66,9 +66,9 @@ for (const lang of langs) {
   assert.ok(html.includes('href="/' + lang + '/privacy-policy"'), lang + " privacy-policy link missing");
   const privacy = privacyPages[lang].toLowerCase();
   const privacyFieldEvidence = {
-    en: ["destination country, city, postal code or port", "does not include the buyer's name, email address"],
-    hi: ["गंतव्य देश, शहर, पोस्टल कोड या पोर्ट", "इस event में खरीदार का नाम"],
-    bn: ["গন্তব্য দেশ, শহর, পোস্টাল কোড বা বন্দর", "এই event-এ ক্রেতার নাম"]
+    en: ["destination country or territory, city, postal code or port", "does not include the buyer's name, email address"],
+    hi: ["गंतव्य देश या क्षेत्र, शहर, पोस्टल कोड या पोर्ट", "इस event में खरीदार का नाम"],
+    bn: ["গন্তব্য দেশ বা অঞ্চল, শহর, পোস্টাল কোড বা বন্দর", "এই event-এ ক্রেতার নাম"]
   };
   for (const phrase of privacyFieldEvidence[lang]) {
     assert.ok(privacy.includes(phrase.toLowerCase()), lang + " privacy policy must disclose export RFQ collection and analytics minimisation");
@@ -77,6 +77,12 @@ for (const lang of langs) {
 
   assert.ok(html.includes('id="globalExportForm"'), lang + " worldwide export form missing");
   assert.ok(html.includes('name="destination_country" type="text"'), lang + " destination must accept any country name");
+  const destinationLabel = {
+    en: "Destination country / territory *",
+    hi: "गंतव्य देश / क्षेत्र *",
+    bn: "গন্তব্য দেশ / অঞ্চল *"
+  };
+  assert.ok(html.includes(destinationLabel[lang]), lang + " destination field must cover countries and territories");
   assert.ok(html.includes('list="exportCountryOptions"') && html.includes('<datalist id="exportCountryOptions"></datalist>'), lang + " destination must offer ISO country suggestions and retain free-text entry");
   const incotermStart = html.indexOf('<select id="exportIncoterm"');
   const incotermEnd = html.indexOf("</select>", incotermStart);
