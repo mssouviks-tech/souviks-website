@@ -169,6 +169,7 @@ assert.ok(exportCss.includes(".global-sourcing-success.is-error") && exportCss.i
 assert.ok(finalMatrix.includes('includes("is-error")') && finalMatrix.includes('includes("is-pending")'), "browser matrix must validate the two non-success RFQ states");
 assert.ok(formRuntime.includes('"Phone / WhatsApp: " + payload.phone'), "WhatsApp fallback must carry buyer contact details");
 assert.ok(formRuntime.includes('"Parts lines: " + partsLineCount') && formRuntime.includes('"Please email the complete parts list, notes and any drawings to info@souviks.co.in with this RFQ reference."'), "WhatsApp recovery must stay compact and direct the buyer to email the full requirement with its reference");
+assert.ok(formRuntime.includes('"Parts preview: " + partsPreview') && formRuntime.includes(".slice(0, 2)"), "WhatsApp recovery must include a compact preview of the requested parts without limiting the CRM requirement");
 assert.ok(finalMatrix.includes('emailCall.service !== "service_trsy6ll"'), "browser matrix must verify the RFQ EmailJS handoff");
 
 for (const lang of langs) {
