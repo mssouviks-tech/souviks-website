@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.resolve(__dirname, "../..");
+const read = relative => fs.readFileSync(path.join(root, relative), "utf8");
+const langs = ["en", "hi", "bn"];
+const base = "https://www.souviks.co.in";
+const pages = Object.fromEntries(langs.map(lang => [lang, read(lang + "/exports.html")]));
+const htmlLang = { en: "en", hi: "hi", bn: "bn" };
+
+function assertOne(text, pattern, message) {
+  const matches = text.match(pattern) || [];
+  assert.equal(matches.length, 1, message);
+}
+
+function hrefForHreflang(html, code) {
+  const tags = html.match(/<link\b[^>]*rel="alternate"[^>]*>/gi) || [];
+  const matching = tags.filter(tag => tag.includes('hreflang="' + code + '"'));
+  assert.equal(matching.length, 1, "expected exactly one hreflang=" + code);
+  const href = matching[0].match(/href="([^"]+)"/i);
+  assert.ok(href, "hreflang " + code + " must include href");
+  return href[1];
+}
+
+for (const lang of langs) {
+  const html = pages[lang];
+  const route = "/" + lang + "/exports";
+  assert.ok(html.startsWith("<!DOCTYPE html>"), lang + " export page must be a full HTML document");
+  assert.ok(html.includes('<html lang="' + htmlLang[lang] + '">'), lang + " html lang mismatch");
+  assertOne(html, /<link\s+rel="canonical"[^>]*>/gi, lang + " must have exactly one canonical link");
+  assert.ok(html.includes('href="' + base + route + '"'), lang + " canonical must point to its export URL");
+  assert.equal(hrefForHreflang(html, "en"), base + "/en/exports");
+  assert.equal(hrefForHreflang(html, "hi"), base + "/hi/exports");
+  assert.equal(hrefForHreflang(html, "bn"), base + "/bn/exports");
+  assert.equal(hrefForHreflang(html, "x-default"), base + "/en/exports");
+  assert.ok(html.includes('name="robots"') && !html.includes('content="noindex,follow"'), lang + " export page must be indexable");
+  assert.ok(html.includes('property="og:url"') && html.includes(base + route), lang + " Open Graph URL missing");
+  assert.ok(html.includes('application/ld+json') && html.includes(route + "#webpage"), lang + " WebPage structured data missing");
+  assert.ok(html.includes('class="page-global-exports"'), lang + " export page body class missing");
+  assert.ok(html.includes('href="/' + lang + '/privacy-policy"'), lang + " privacy-policy link missing");
+
+  assert.ok(html.includes('id="globalExportForm"'), lang + " worldwide export form missing");
+  assert.ok(html.includes('name="destination_country" type="text"'), lang + " destination must accept any country name");
+  for (const field of [
+    "exportName", "exportCompany", "exportBuyer", "exportEmail", "exportPhone",
+    "exportCountry", "exportCity", "exportPostcode", "exportCurrency",
+    "exportFreight", "exportIncoterm", "exportAvailability", "exportVehicleMake",
+    "exportVehicleModel", "exportEngine", "exportNeedBy", "exportParts", "exportNotes",
+    "exportConsent", "exportWebsite"
+  ]) assert.ok(html.includes('id="' + field + '"'), lang + " missing RFQ field " + field);
+
+  for (const phrase of ["45", "INR", "USD", "15"]) {
+    assert.ok(html.includes(phrase), lang + " missing confirmed commercial term " + phrase);
+  }
+  assert.ok(html.includes("info@souviks.co.in"), lang + " export contact inbox missing");
+  assert.ok(html.includes("global-sourcing.css"), lang + " shared base styling missing");
+  assert.ok(html.includes("exports.css"), lang + " export styling missing");
+  assert.ok(html.includes("/assets/js/bundles/exports.js"), lang + " export form runtime missing");
+  assert.ok(!html.includes("global-sourcing-catalogue.css"), lang + " must not load inbound sourcing catalogue browser");
+  assert.ok(!html.includes("id=\"sourceProduct\""), lang + " must not reuse inbound import enquiry form");
+  assert.ok(!html.includes("id=\"rfq-name\""), lang + " must not reuse domestic RFQ form");
+}
+
+const formRuntime = read("assets/js/bundles/exports.js");
+const attribution = read("assets/js/attribution.js");
+const originalImportPage = read("en/global-sourcing.html");
+const nav = read("scripts/catalogue/navigation.py");
+const critical = read("scripts/audit/critical_build.py");
+const refactor = read("scripts/js/refactor.py");
+const sitemap = read("sitemaps/pages.xml");
+
+assert.ok(formRuntime.includes('const leadId = "RFQ-" + Date.now()'), "export RFQ must generate a reference accepted by attribution");
+assert.ok(formRuntime.includes('window.emailjs.send("service_trsy6ll", "template_gpvlrc8", payload)'), "export RFQ must send through the existing Souviks EmailJS service/template");
+assert.ok(formRuntime.includes('recordLead?.(leadId, "rfq_guest"'), "export RFQ must be recorded under the supported guest RFQ lead type");
+assert.ok(formRuntime.includes("export_rfq"), "export RFQ conversion event missing");
+assert.ok(formRuntime.includes("form.reportValidity()") && formRuntime.includes("exportWebsite"), "form validation and honeypot are required");
+assert.ok(formRuntime.includes("fields.destination_country") && formRuntime.includes("fields.preferred_incoterm"), "destination and commercial terms must be included in the RFQ email");
+assert.ok(attribution.includes('"rfq_guest"'), "lead attribution must support the guest RFQ type");
+assert.ok(attribution.includes('^(ENQ|RFQ)-[0-9]{10,20}$'), "RFQ reference format must match attribution validation");
+
+assert.ok(nav.includes('("link", "exports", "International Exports", "exports")'), "English exports navigation item missing");
+assert.ok(nav.includes('("link", "exports", "अंतरराष्ट्रीय निर्यात", "exports")'), "Hindi exports navigation item missing");
+assert.ok(nav.includes('("link", "exports", "আন্তর্জাতিক রপ্তানি", "exports")'), "Bengali exports navigation item missing");
+assert.ok(nav.includes('"exports"'), "exports route must be a known navigation route");
+assert.ok(critical.includes('"global-sourcing", "exports", "contact"'), "exports must be included in the static sitemap contract");
+assert.ok(refactor.includes('"contact.js", "exports.js", "forgot-password.js"'), "exports page bundle must be registered in the JS refactor contract");
+assert.ok(formRuntime.startsWith("/* Shared core is loaded by the HTML page before this bundle. */"), "exports runtime must declare shared-core dependency");
+
+for (const lang of langs) {
+  assert.ok(sitemap.includes(base + "/" + lang + "/exports"), "sitemap must include " + lang + " exports URL");
+}
+assert.ok(originalImportPage.includes("INTERNATIONAL PROCUREMENT"), "existing inbound global-sourcing page must remain intact");
+assert.ok(originalImportPage.includes("eligible Indian businesses"), "inbound global-sourcing purpose must not be overwritten");
+
+console.log("[Global export RFQ contract] PASS — multilingual global export pages, worldwide destination intake, commercial terms, EmailJS notification and lead attribution.");
