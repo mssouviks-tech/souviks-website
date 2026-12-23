@@ -197,6 +197,16 @@ jobs:
           print("Python syntax OK")
           PY
 
+      - name: Require catalogue publication token
+        env:
+          CATALOGUE_PUBLISH_TOKEN: ${{ secrets.CATALOGUE_PUBLISH_TOKEN }}
+        run: |
+          if [[ -z "${CATALOGUE_PUBLISH_TOKEN}" ]]; then
+            echo "::error::Add the repository Actions secret CATALOGUE_PUBLISH_TOKEN before running the catalogue publisher."
+            echo "Use a fine-grained token scoped only to this repository with Contents: Read and write and Pull requests: Read and write."
+            exit 1
+          fi
+
       - name: Build and validate publication candidate
         shell: bash
         run: |
@@ -276,16 +286,6 @@ jobs:
           }
 
           prepare_candidate
-
-      - name: Require catalogue publication token
-        env:
-          CATALOGUE_PUBLISH_TOKEN: ${{ secrets.CATALOGUE_PUBLISH_TOKEN }}
-        run: |
-          if [[ -z "${CATALOGUE_PUBLISH_TOKEN}" ]]; then
-            echo "::error::Add the repository Actions secret CATALOGUE_PUBLISH_TOKEN before running the catalogue publisher."
-            echo "Use a fine-grained token scoped only to this repository with Contents: Read and write and Pull requests: Read and write."
-            exit 1
-          fi
 
       - name: Open or update generated catalogue pull request
         id: catalogue_pr
