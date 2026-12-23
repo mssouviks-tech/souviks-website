@@ -208,6 +208,48 @@ async function merchantRequest(
   return body;
 }
 
+async function listProcessedProducts(
+  token: string,
+  pageSizeValue: unknown,
+  pageTokenValue: unknown,
+): Promise<any> {
+  const pageSize = Math.max(1, Math.min(1000, Number(pageSizeValue) || 1000));
+  const query = new URLSearchParams({ pageSize: String(pageSize) });
+  if (typeof pageTokenValue === "string" && pageTokenValue.length > 0) {
+    query.set("pageToken", pageTokenValue);
+  }
+  const result = await merchantRequest(
+    token,
+    "/products/v1/accounts/" + encodeURIComponent(ACCOUNT_ID) + "/products?" + query,
+  );
+  const products = Array.isArray(result.products) ? result.products : [];
+  const availabilityCounts: Record<string, number> = {};
+  const productsOut = products.map((product: any) => {
+    const availability = String(product.productAttributes?.availability || "NOT_SET");
+    availabilityCounts[availability] = (availabilityCounts[availability] || 0) + 1;
+    return {
+      offer_id: product.offerId || null,
+      content_language: product.contentLanguage || null,
+      feed_label: product.feedLabel || null,
+      availability,
+      primary_data_source: product.dataSource || null,
+      archived: Boolean(product.archived),
+      item_level_issue_count: Array.isArray(product.productStatus?.itemLevelIssues)
+        ? product.productStatus.itemLevelIssues.length
+        : 0,
+    };
+  });
+  return {
+    account_id: ACCOUNT_ID,
+    page_size: pageSize,
+    page_product_count: productsOut.length,
+    next_page_available: Boolean(result.nextPageToken),
+    next_page_token: result.nextPageToken || null,
+    availability_counts: availabilityCounts,
+    products: productsOut,
+  };
+}
+
 async function readDataSources(token: string): Promise<any> {
   const query = new URLSearchParams({ pageSize: "100" });
   const result = await merchantRequest(
@@ -357,6 +399,23 @@ Deno.serve(async (req: Request) => {
         developer_registration: registration,
         next_step: "Wait at least 5 minutes, then run verifyRegistration and inspect again.",
         writes_enabled: false,
+      }, 200, headers);
+    }
+
+    if (action === "auditProducts") {
+      const productAudit = await listProcessedProducts(
+        token,
+        body.pageSize,
+        body.pageToken,
+      );
+      return json({
+        ok: true,
+        actor: actor.email,
+        google_cloud_project_id: account.project_id,
+        service_account_email: account.client_email,
+        ...productAudit,
+        writes_enabled: false,
+        next_step: "Reconcile offer_id + feed_label + content_language against the Souviks catalogue before creating availability overlays.",
       }, 200, headers);
     }
 
