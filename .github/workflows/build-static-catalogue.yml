@@ -104,10 +104,12 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   build:
-    if: ${{ github.actor != 'github-actions[bot]' }}
+    # Do not rebuild when the generated-catalogue PR itself is merged.
+    if: ${{ github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message || '', '[catalogue-publish-output]') }}
     runs-on: ubuntu-latest
     concurrency:
       group: souviks-main-publisher-latest
@@ -275,110 +277,34 @@ jobs:
 
           prepare_candidate
 
-      - name: Commit generated catalogue
-        shell: bash
+      - name: Require catalogue publication token
+        env:
+          CATALOGUE_PUBLISH_TOKEN: ${{ secrets.CATALOGUE_PUBLISH_TOKEN }}
         run: |
-          set -euo pipefail
+          if [[ -z "${CATALOGUE_PUBLISH_TOKEN}" ]]; then
+            echo "::error::Add the repository Actions secret CATALOGUE_PUBLISH_TOKEN before running the catalogue publisher."
+            echo "Use a fine-grained token scoped only to this repository with Contents: Read and write and Pull requests: Read and write."
+            exit 1
+          fi
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Open or update generated catalogue pull request
+        id: catalogue_pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.CATALOGUE_PUBLISH_TOKEN }}
+          commit-message: "[catalogue-publish-output] Publish generated static catalogue"
+          branch: automation/catalogue-publication
+          delete-branch: true
+          title: "[catalogue-publish-output] Publish generated static catalogue"
+          body: |
+            ## Generated catalogue publication
 
-          # This step runs in a separate shell from candidate validation.
-          # Re-declare the full gate so remote-main retry attempts are validated too.
-          run_candidate_checks() {
-            python3 scripts/catalogue/validate.py
-            python3 scripts/audit/test_catalogue_browse_index.py
-            python3 scripts/audit/test_product_weight_estimates.py
-            python3 scripts/audit/test_wabco_product_specs.py
-            python3 scripts/audit/test_pin_product_specs.py
-            python3 scripts/audit/critical_build.py
-            python3 scripts/audit/test_legacy_product_redirects.py
-            python3 scripts/audit/test_static_product_pricing.py
-            python3 scripts/audit/test_product_checkout_actions.py
-            python3 scripts/audit/test_navigation_dropdowns.py
-            python3 scripts/audit/structured_data.py
-            python3 scripts/audit/test_product_seo.py
-            python3 scripts/audit/test_product_title.py
-            python3 scripts/audit/test_seo_contract.py
-            python3 scripts/audit/test_product_breadcrumb_home.py
-            python3 scripts/audit/test_entity_titles.py
-            python3 scripts/audit/test_hsn_verification_worklist.py
-            python3 scripts/audit/test_application_public_display.py
-            node scripts/regression/hsn-candidate-overrides.cjs
-            node scripts/regression/gst-rate-candidate-contract.cjs
-            node scripts/regression/leykart-catalogue-import-contract.cjs
-            node scripts/regression/entity-directory-sync-contract.cjs
-            node scripts/regression/hsn-stock-reference-crosswalk.cjs
-            python3 scripts/audit/test_vehicle_page_layout.py
-            python3 scripts/audit/test_sku_audit_compatibility.py
-            python3 scripts/audit/seo_contract.py
-            python3 scripts/audit/site_quality.py
-            python3 scripts/js/validate.py
-            python3 scripts/audit/code_quality.py
-            python3 scripts/audit/performance_guard.py
-            npm run lint:js
-            npm run check:js
-            npm run format:check
-            git diff --check
-          }
+            This PR contains the static catalogue and product-page output produced by the validated main-branch publisher.
 
-          for attempt in 1 2 3 4 5 6 7 8; do
-            echo "Catalogue publish attempt ${attempt}"
+            - The canonical catalogue migration and derived product projections are included together.
+            - The candidate passed the full catalogue validation suite before this PR was opened.
+            - The repository's normal PR checks and branch-protection rules remain in force.
+            - No direct push to `main` is attempted by the publisher.
 
-            find scripts -type d -name "__pycache__" -prune -exec rm -rf {} +
-
-            git add -A
-            if git diff --cached --quiet; then
-              echo "Catalogue is already synchronized."
-              exit 0
-            fi
-
-            git commit -m "Build static catalogue"
-
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-
-            echo "Remote main advanced; rebuilding from the latest main before retry."
-            git fetch origin main
-            git reset --hard origin/main
-            git clean -fd
-
-            # Reinstall tooling after the retry reset so publication does not depend on cached dependencies.
-            npm install --no-package-lock --no-audit --no-fund
-
-            python3 scripts/catalogue/apply_product_workbook_import.py
-            python3 scripts/catalogue/apply_leykart_catalogue_import.py
-            python3 scripts/audit/optimize_static_images.py
-            # Apply reviewed fitment/category corrections before build-time GST,
-            # vehicle and sitemap validation reads the canonical catalogue.
-            python3 scripts/catalogue/apply_sku_audit_overrides.py
-            python3 scripts/catalogue/apply_global_availability_once.py
-            python3 scripts/catalogue/enrich_entities.py
-            python3 scripts/catalogue/build.py
-            python3 scripts/audit/build_hsn_verification_worklist.py
-            python3 scripts/catalogue/sync_checkout_pages.py
-            python3 scripts/audit/generate_product_thumbnails.py
-            python3 scripts/catalogue/sync_pdp_recommendation_cards.py
-            python3 scripts/catalogue/enrich_entities.py
-            python3 scripts/catalogue/generate_missing_brand_pages.py
-            python3 scripts/catalogue/sync_entity_directories.py
-            python3 scripts/catalogue/normalize_page_config.py
-            python3 scripts/catalogue/sync_rfq_module.py
-          python3 scripts/catalogue/sync_product_actions.py
-            python3 scripts/catalogue/sync_navigation.py
-            python3 scripts/catalogue/sync_product_cards.py
-            python3 scripts/catalogue/sync_checkout_module.py
-            python3 scripts/catalogue/sync_entity_sitemaps.py
-            python3 scripts/catalogue/build_browse_index.py
-            python3 scripts/js/refactor.py
-            npm run build:js
-            python3 scripts/audit/optimize_static_images.py
-            python3 scripts/audit/prepare_mobile_listing_lcp.py
-            python3 scripts/js/refresh_versions.py
-            python3 scripts/catalogue/sync_root_homepage.py
-            run_candidate_checks
-          done
-
-          echo "Unable to publish the generated catalogue after 8 attempts."
-          exit 1
+            Merge this PR only after all required checks pass.
+          draft: false
