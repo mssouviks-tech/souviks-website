@@ -183,9 +183,9 @@ EXPECTED = {
 }
 
 EXPECTED_AVAILABILITY_LABELS = {
-    "en": "Availability subject to confirmation",
-    "hi": "उपलब्धता की पुष्टि आवश्यक",
-    "bn": "উপলভ্যতা নিশ্চিতকরণ সাপেক্ষে",
+    "en": "In Stock",
+    "hi": "स्टॉक में उपलब्ध",
+    "bn": "স্টকে উপলভ্য",
 }
 
 def display_price(value: float | int) -> str:
