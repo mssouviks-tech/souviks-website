@@ -4,6 +4,31 @@
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("globalExportForm");
   if (!form) return;
+
+  // Offer normalized ISO 3166-1 country names without blocking free-text destinations.
+  const countryInput = document.getElementById("exportCountry");
+  const countryList = document.getElementById("exportCountryOptions");
+  if (countryInput && countryList && typeof Intl.DisplayNames === "function") {
+    try {
+      const locale = document.documentElement.lang || "en";
+      const regionNames = new Intl.DisplayNames([locale, "en"], { type: "region" });
+      const countryCodes = ["AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW"];
+      const countryNames = countryCodes
+        .map(code => ({ code, name: regionNames.of(code) }))
+        .filter(item => item.name && item.name !== item.code)
+        .sort((left, right) => left.name.localeCompare(right.name, locale));
+      const options = document.createDocumentFragment();
+      countryNames.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.name;
+        option.label = item.code;
+        options.appendChild(option);
+      });
+      countryList.replaceChildren(options);
+    } catch (error) {
+      window.SouviksErrors?.log?.("[Souviks Export RFQ] Country suggestions unavailable.", error, "warn");
+    }
+  }
   const status = document.getElementById("exportFormStatus");
   const submit = form.querySelector('button[type="submit"]');
   const honeypot = document.getElementById("exportWebsite");
@@ -23,6 +48,10 @@ document.addEventListener("DOMContentLoaded", () => {
     importer: "Importer", wholesaler_distributor: "Wholesaler / distributor",
     parts_retailer: "Parts retailer", workshop: "Workshop / service centre",
     fleet: "Fleet / maintenance operator", other: "Other business buyer"
+  };
+  const incotermLabels = {
+    advise: "Please advise based on the shipment",
+    other_preference: "Buyer has a preferred Incoterm; details are in the additional notes"
   };
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -50,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Postal code / port: " + (fields.destination_postcode || "Not specified"),
       "Quote currency: " + fields.currency,
       "Freight preference: " + (fields.freight_mode || "Advise"),
-      "Requested Incoterm: " + (fields.preferred_incoterm || "Advise; subject to confirmation"),
+      "Requested Incoterm: " + (incotermLabels[fields.preferred_incoterm] || "Please advise; subject to confirmation"),
       "Supply preference: " + fields.supply_preference,
       "Vehicle / application: " + vehicle,
       "Required-by date: " + (fields.need_by || "Not specified"),
