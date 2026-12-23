@@ -202,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       if (!payload.name || !payload.company || !payload.phone || !payload.email ||
           !fields.destination_country || !fields.destination_city || !fields.parts_list) return;
-      pendingSubmission = { leadId, fields, requirement, payload, leadRecorded: false, emailSent: false };
+      pendingSubmission = { leadId, fields, requirement, payload, leadRecorded: false, analyticsTracked: false, emailSent: false };
     }
 
     submitting = true;
@@ -230,6 +230,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         submission.leadRecorded = true;
         lockFields(true);
+      }
+      if (!submission.analyticsTracked) {
+        try {
+            } catch (analyticsError) {
+          window.SouviksErrors?.log?.("[Souviks Export RFQ] Lead analytics event failed:", analyticsError, "warn");
+        }
+        submission.analyticsTracked = true;
       }
 
       if (typeof window.emailjs === "undefined" || typeof window.emailjs.send !== "function") {
