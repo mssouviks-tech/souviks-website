@@ -26,6 +26,7 @@
 - [Organic search and conversion measurement map](organic-conversion-measurement-map.md) — production-host GA4 baseline plus 17 December Supabase lead, contact-intent and order reconciliation.
 - [Merchant Center readiness](merchant-center-readiness.md) — 23 December generated Product/Offer audit, current structured-data gaps and unauthenticated live account/feed state.
 - [Owner approval register — 23 December 2026](owner-approval-register-2026-12-23.md) — technical reviewer names, public-reference disclosure, five category approvals, four guide approvals, outreach budget and export priority.
+- [Content and fitment pre-review — 23 December 2026](content-and-fitment-pre-review-2026-12-23.md) — source-bounded review of the five priority category introductions and four internal Knowledge Centre drafts; technical/owner approvals remain open.
 - [Competitor response register](competitor-response-register.md) — PartsDeal, Trendy Automobile Components and CV Spares feature comparison and response actions.
 - [Competitor backlink benchmark — 20 December 2026](competitor-backlink-benchmark-2026-12-20.md) — same-provider backlink snapshot for Souviks and named competitors, link-quality limitations and the provider's summary/list count mismatch.
 - [Texspin grease identity audit — refreshed 23 December 2026](texspin-grease-identity-audit-2026-12-21.md) — confirms separate product identities, current evidence search results and the remaining pack-label/invoice requirements for TXL1/TXL3 references.
