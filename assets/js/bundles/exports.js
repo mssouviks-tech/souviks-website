@@ -62,8 +62,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const payload = {
       lead_id: leadId, name: cleanText(value("exportName"), 120),
       company: cleanText(value("exportCompany"), 160), phone: cleanText(value("exportPhone"), 40),
-      email: cleanText(value("exportEmail"), 254), vehicle, urgency: fields.need_by,
-      partnumber: "", requirement
+      email: cleanText(value("exportEmail"), 254),
+      gst: "",
+      location: [fields.destination_city, fields.destination_country, fields.destination_postcode]
+        .filter(Boolean).join(", "),
+      message: requirement,
+      rfq_items: fields.parts_list,
+      vehicle,
+      urgency: fields.need_by,
+      partnumber: "",
+      requirement
     };
     if (!payload.name || !payload.company || !payload.phone || !payload.email ||
         !fields.destination_country || !fields.destination_city || !fields.parts_list) return;
