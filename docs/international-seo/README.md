@@ -8,12 +8,28 @@
 
 ## Scope lock
 
-- Active pilot markets: Bangladesh and Sri Lanka.
-- Nepal: monitoring only; no country-page launch in this phase.
-- Website: one export hub, two differentiated country pages and one export RFQ route.
-- Product scope: no more than 30 export-ready SKUs across clutch/transmission, air-brake/braking, filtration, and bearings/selected suspension-steering.
-- Commercial model: RFQ and written quotation; do not assume domestic INR checkout is the export flow.
+- Export market scope: existing/active destinations Kenya and Caribbean/West Indies, plus Bangladesh and Sri Lanka; expand through evidence-based country prioritisation rather than limiting the programme to two countries.
+- Bangladesh and Sri Lanka remain priority research markets; Kenya and the confirmed Caribbean destinations must be included in the market architecture and keyword plan.
+- Do not treat “West Indies” as one customs/shipping country. Identify the exact destination countries/islands from Souviks' shipment records before country-specific claims or URLs.
+- Website: one global export hub, one RFQ route, and country pages only for markets with validated buyer intent and operational evidence.
+- Product scope: main active catalogue is primary source; imported-source engine and other parts may be offered on backorder with a maximum lead time of up to 45 days, subject to confirmation per item.
+- Commercial model: RFQ and written quotation in INR or USD; SKU-specific MOQ; advance payment; 15-day quote validity; buyer-selectable Incoterms subject to Souviks' ability to fulfil the selected term and a named place.
+- Freight: Delhivery is the intended freight provider for courier, air and sea quotes to most ports/cities; verify lane and service availability for every RFQ.
+- Export compliance: IEC active; AD Code registration in process; GST route is payment of IGST followed by refund. Do not imply AD Code readiness until registration is complete.
+- Fitment: Souviks internal team owns fitment verification.
+- RFQ receiving owner: info@souviks.co.in.
 - This workstream is separate from PR 291 (domestic SEO). Do not move export changes into PR 291.
+
+## Owner confirmations received (23 December 2026)
+
+- Main catalogue is the primary product source.
+- Imported-source engine and other parts may be backordered with a lead time up to 45 days; quote and page wording must clearly distinguish this from stocked items.
+- IEC active; AD Code in process.
+- GST export treatment: IGST payment followed by refund.
+- Delhivery handles freight quotes across courier, air and sea, with broad port/city coverage; verify each lane.
+- Quote currency INR/USD; SKU-specific MOQ; advance payment; 15-day validity; Incoterms selected by buyer from the terms Souviks can actually fulfil.
+- info@souviks.co.in receives enquiries; internal Souviks team verifies fitment.
+- Keyword prioritisation delegated to the SEO workstream.
 
 ## First audit findings (13 December 2026)
 
