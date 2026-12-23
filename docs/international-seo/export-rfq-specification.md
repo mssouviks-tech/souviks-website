@@ -17,7 +17,7 @@ All three variants use one shared export RFQ runtime and the same commercial and
 
 The form currently captures contact name, company, buyer type, business email, phone/WhatsApp, destination country, city, postal code/port, quote currency, freight preference, Incoterm preference, supply preference, vehicle/application, optional required-by date, free-text parts/quantities, additional notes and privacy consent.
 
-The country field remains free text so buyers are not blocked by country-list coverage. It provides ISO 3166-1 alpha-2 country-name suggestions from browser `Intl.DisplayNames` data for all 249 assigned entries. A buyer can still type a destination name that is not in the suggestion list.
+The country field remains free text so buyers are not blocked by country-list coverage. It provides ISO 3166-1 alpha-2 country/territory-name suggestions from browser `Intl.DisplayNames` data for all 249 assigned entries, including dependent territories where the code is assigned. A buyer can still type a destination name that is not in the suggestion list.
 
 Parts and quantities are captured as a multiline text list. This is not yet a structured line-item builder; the sales team must confirm each requested description, reference and quantity. The complete lead summary is capped at 3,800 characters before submission because the current shared sales-lead recorder stores up to 4,000 characters. An oversized submission is rejected before the lead or email call, with a prompt to shorten the summary and send the complete spreadsheet/drawings after a reference is created. This avoids silent truncation of the CRM record.
 
