@@ -165,7 +165,6 @@ def expected_hreflang(path: Path) -> dict[str, str]:
     else:
         return {}
 
-    language_codes = {"en": "en-IN", "bn": "bn-IN", "hi": "hi-IN"}
     if route == "/exports":
         language_codes = {"en": "en", "bn": "bn-IN", "hi": "hi-IN"}
     else:
