@@ -1,6 +1,6 @@
 # Merchant Center and Product Rich-Result Readiness — SEO 2027
 
-**Status:** Generated Product/Offer structured-data audit completed 23 December 2026; no dedicated Merchant Center feed exporter is present in this branch; live Merchant Center account/feed diagnostics remain unverified because the GMC connection is unauthenticated.
+**Status:** Generated Product/Offer structured-data audit completed 23 December 2026. The Souviks Merchant Center account is now authenticated through Supermetrics reporting; current product, diagnostics and performance findings are recorded in `docs/seo/merchant-center-live-audit-2026-12-23.md`. The connection is read-only for Merchant Center, and no dedicated Merchant Center feed exporter is present in this branch.
 **Scope:** Google Search product snippets, Merchant listings structured data and free listings.
 
 ## Google requirements that affect Souviks
@@ -49,13 +49,13 @@ Souviks' freight calculation may depend on packed dimensions/weight, destination
 
 ## Live account checks still required
 
-The following can only be completed using the connected Merchant Center account and owner-authorised access. The Search Console/Google connector permission was declined during the earlier audit, so these account diagnostics were not invoked here.
+The earlier unauthenticated-connection note is superseded. The Supermetrics GMC reporting connection is now authenticated and has returned product, diagnostics and performance data. It does not expose write access or account-configuration resources; the remaining checks below require Merchant Center account/feed management access. See `docs/seo/merchant-center-live-audit-2026-12-23.md` for the retrieved report.
 
 - [ ] Account health: website claim, business information, shipping services, return policies, policy warnings and free-listing programme state.
-- [ ] Feed/data-source health: upload or scheduled-fetch state, processing errors, country, language, feed label and destination state.
-- [ ] Item-level listing status: eligible, limited, pending or disapproved, with issue codes.
+- [x] Product feed snapshot: item IDs, country/feed labels, language, availability and price grouping retrieved. **Still open:** feed source identity, upload/scheduled-fetch history, processing log and destination setup are not exposed by the reporting connection.
+- [x] Issue diagnostics by code, servability, resolution and destination retrieved. **Still open:** a complete per-item eligibility export across all destinations is not available in the current report response.
 - [ ] Feed audit: title/description length, duplicate identifiers/titles/images/URLs, required attributes, page HTTP status, schema parity, price mismatch and missing feed images.
-- [ ] Merchant listings performance for Web Search and Organic Shopping performance for broader Merchant Center surfaces. These are different reporting surfaces and must not be combined.
+- [x] Merchant Center product-performance report retrieved for the last 30 days (25,018 impressions, 361 clicks, 0 conversions). Keep this distinct from Search Console and GA4; separate Organic Shopping surface reporting remains to be verified.
 - [ ] Resolve any account-level policy issue before treating a low merchant-listing count as a page-level SEO problem.
 
 ## Release gate
@@ -99,9 +99,11 @@ The MPN review queue contains 151 products. Of these, 125 have a supplier-invoic
 4. **Confirm actual freight and return rules.** India is among the countries where Google requires shipping costs for Shopping ads and free listings. These can be configured in Merchant Center shipping settings or provided through the product data `shipping` attribute. No shipping or return values are invented in markup. Confirm a weight/destination/carrier-based rule that reflects Souviks' real quotation before enabling free listings; do not substitute a fictitious flat freight value. Confirm the return policy separately.
 5. **Do not report feed approval.** The current repository tree has no dedicated Merchant Center feed exporter or feed file. The report validates Product/Offer page markup and catalogue parity only.
 
-### Live account/feed blocker
+### Live account/feed status — 23 December 2026
 
-The connected Supermetrics Google Merchant Center data source (`GMC`) returned `NOT_AUTHENTICATED` on 23 December 2026. Consequently, these items remain unverified: account health and website claim, data-source upload/fetch status, target country/language/feed label, diagnostics and policy issues, item-level approved/limited/disapproved states, shipping services, return policy settings, and Merchant listings / Organic Shopping performance. No Merchant Center setting was changed and no feed was uploaded.
+The Supermetrics Google Merchant Center source `GMC` for account **5847229759 (Souviks)** is now **AUTHENTICATED**. Product, diagnostics, pricing and Merchant performance reports were retrieved. The latest SKU reconciliation found 2,053 feed rows representing 1,370 unique SKUs; 910 of 2,280 active website SKUs were absent from the returned Merchant Center product report, and 600 of the 1,370 listed SKUs had conflicting availability across feed entries. Full breakdown: `docs/seo/merchant-center-live-audit-2026-12-23.md`.
+
+The authenticated connection is a reporting source only. It does not expose product/feed updates, manual feed refresh, account health, website-claim state, shipping-service settings, return-policy settings or feed schedule/upload management. **No Merchant Center item was edited and no feed was uploaded or refreshed.**
 
 Official Google references:
 - Product data specification: https://support.google.com/merchants/answer/7052112
@@ -109,7 +111,7 @@ Official Google references:
 - `identifier_exists`: https://support.google.com/merchants/answer/6324478
 - Merchant listing structured data, including shipping/returns markup: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
 
-**Release decision:** repository-side price/image/route parity passed, but this is not Merchant Center readiness. Keep feed activation and public Merchant Center settings on hold until account diagnostics are refreshed, identifier gaps are resolved or correctly qualified, the current stock/condition scope is confirmed, and shipping/returns are approved.
+**Release decision:** repository-side price/image/route parity and the live reporting audit are useful progress, but this is not end-to-end Merchant Center readiness. Keep feed activation on hold until the correct feed source is identified, the 910 missing website SKUs are reconciled, availability is consistent across each feed-language variant and the landing page, and India shipping/returns/account settings are verified. The current owner-approved In Stock declaration is being applied to the 2,280 active catalogue SKUs in PR #291; it has not yet been deployed or written to Merchant Center.
 
 
 **Google policy clarification (23 December 2026):** Google's current data specification says condition is optional for new products and required for used/refurbished products: https://support.google.com/merchants/answer/7052112. Google's free-listings guidance explicitly requires shipping settings or the `shipping` attribute in India: https://support.google.com/merchants/answer/13889434. The zero `itemCondition` structured-data count should not be described as a universal feed blocker; the missing India shipping configuration/data is the more material unresolved requirement.
