@@ -24,6 +24,7 @@ from application_display import public_applications
 from build import valid_product_image
 BASE = "https://www.souviks.co.in"
 LANGUAGES = ("en", "bn", "hi")
+HREFLANG_CODES = {"en": "en-IN", "bn": "bn-IN", "hi": "hi-IN"}
 ENTITY_KINDS = {
     "products": "products",
     "brands": "brands",
@@ -520,9 +521,9 @@ def validate_homepage_url_contract(errors: list[str]) -> None:
         "hi/index.html": BASE + "/hi/",
     }
     expected_hreflang = {
-        "en": BASE + "/",
-        "bn": BASE + "/bn/",
-        "hi": BASE + "/hi/",
+        "en-IN": BASE + "/",
+        "bn-IN": BASE + "/bn/",
+        "hi-IN": BASE + "/hi/",
         "x-default": BASE + "/",
     }
 
@@ -814,27 +815,31 @@ def hreflang_links(raw: str) -> dict[str, list[str]]:
 
 
 def validate_hreflang(path: Path, language: str, errors: list[str]) -> None:
-    """Require one exact alternate URL for every public language plus x-default."""
+    """Require exact reciprocal alternates for domestic and global export page clusters."""
     parts = path.relative_to(ROOT).parts
     stem = path.stem
 
-    # All language homepages alternate to the root English homepage and
-    # the language-prefixed Bengali/Hindi routes. /en/ is not the canonical
-    # English homepage; the root domain is.
-    if len(parts) == 2 and parts[0] in LANGUAGES and stem == "index":
+    if len(parts) == 2 and parts[0] in LANGUAGES and stem == "exports":
         expected = {
-            "en": BASE + "/",
-            "bn": BASE + "/bn/",
-            "hi": BASE + "/hi/",
+            "en": BASE + "/en/exports",
+            "bn-IN": BASE + "/bn/exports",
+            "hi-IN": BASE + "/hi/exports",
+            "x-default": BASE + "/en/exports",
+        }
+    elif len(parts) == 2 and parts[0] in LANGUAGES and stem == "index":
+        expected = {
+            "en-IN": BASE + "/",
+            "bn-IN": BASE + "/bn/",
+            "hi-IN": BASE + "/hi/",
             "x-default": BASE + "/",
         }
     elif len(parts) == 2 and parts[0] in LANGUAGES:
         suffix = "/" if stem == "index" else f"/{stem}"
-        expected = {lang: BASE + f"/{lang}{suffix}" for lang in LANGUAGES}
-        expected["x-default"] = expected["en"]
+        expected = {HREFLANG_CODES[lang]: BASE + f"/{lang}{suffix}" for lang in LANGUAGES}
+        expected["x-default"] = expected[HREFLANG_CODES["en"]]
     elif len(parts) == 3 and parts[0] in LANGUAGES:
         suffix = f"/{parts[1]}/{stem}"
-        expected = {lang: BASE + f"/{lang}{suffix}" for lang in LANGUAGES}
+        expected = {HREFLANG_CODES[lang]: BASE + f"/{lang}{suffix}" for lang in LANGUAGES}
         expected["x-default"] = BASE + f"/en{suffix}"
     else:
         return
