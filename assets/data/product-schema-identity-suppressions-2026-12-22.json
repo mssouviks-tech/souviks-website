@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "reviewed_on": "2026-12-22",
+  "reviewed_on": "2026-12-23",
   "scope": "suppress_unverified_conflicting_product_schema_identifiers",
-  "record_count": 1,
+  "record_count": 2,
   "records": [
     {
       "product_id": "SVKS000770",
@@ -12,6 +12,13 @@
       "conflicting_product_id": "SVKS000556",
       "conflicting_product_name": "Superior Grease",
       "reason": "The user confirms these are different grease families. The catalogue currently assigns the same part reference to both SKUs. Historical distributor nomenclature suggests distinct codes, but the current Premium pack label and supplier invoice have not verified the code. Keep the source reference in the internal catalogue for reconciliation, but suppress it from public part-number display, Product.mpn and Product.identifier until current evidence is received."
+    },
+    {
+      "product_id": "SVKS000769",
+      "expected_brand": "Texspin",
+      "expected_product_name": "Premium Grease 10KG TXL1-10LP",
+      "expected_part_number": "TXL 3 - 10SG + 10KG",
+      "reason": "The product name identifies Premium Grease 10KG TXL1-10LP, while the populated catalogue part reference is TXL 3 - 10SG + 10KG. Historical distributor nomenclature suggests TXL3-10SG+ is Superior Grease, but no current physical Premium 10 kg pack label or inbound supplier invoice has verified this Premium reference. Keep the internal reference in the canonical catalogue for reconciliation, but suppress public part-number display, Product.mpn and Product.identifier until current pack and invoice evidence agrees."
     }
   ]
 }
