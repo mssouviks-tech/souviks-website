@@ -30,3 +30,8 @@ verify_jwt = false
 # Origin checks, MIME/size checks and rate limiting are enforced by the handler.
 [functions.global-sourcing-media]
 verify_jwt = false
+
+# Google Merchant API: JWT is checked by the Supabase gateway; the handler additionally
+# restricts actions to users with server-controlled admin/owner app_metadata.
+[functions.google-merchant-api]
+verify_jwt = true
