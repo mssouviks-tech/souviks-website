@@ -1,8 +1,8 @@
 # SEO 2027 — content and fitment pre-review
 
-**Review date:** 23 December 2026  
-**Working PR:** #291 — Draft  
-**Scope:** Five priority category landing pages and four Knowledge Centre technical drafts.  
+**Review date:** 23 December 2026
+**Working PR:** #291 — Draft
+**Scope:** Five priority category landing pages and four Knowledge Centre technical drafts.
 **Status:** Internal editorial pre-review complete; technical and owner approvals remain open. No public content approval is implied.
 
 ## Executive result
@@ -66,3 +66,4 @@ See [the owner approval register](owner-approval-register-2026-12-23.md) for the
 ## 5. Release boundary
 
 Do not mark content/fitment approvals complete because generated output or automated tests pass. Keep PR #291 Draft. No public H1 expansion, Knowledge Centre route, supplier/manufacturer endorsement, product fitment change, outreach, spending or production publication is authorised by this pre-review.
+
