@@ -453,6 +453,17 @@ class HreflangContractTests(unittest.TestCase):
         self.assertEqual(listing["bn-IN"], "https://www.souviks.co.in/bn/products")
         self.assertEqual(listing["en-IN"], "https://www.souviks.co.in/en/products")
 
+    def test_global_export_pages_use_global_english_and_regional_indian_language_targets(self) -> None:
+        expected = {
+            "en": "https://www.souviks.co.in/en/exports",
+            "bn-IN": "https://www.souviks.co.in/bn/exports",
+            "hi-IN": "https://www.souviks.co.in/hi/exports",
+            "x-default": "https://www.souviks.co.in/en/exports",
+        }
+        for relative in ("en/exports.html", "bn/exports.html", "hi/exports.html"):
+            with self.subTest(path=relative):
+                self.assertEqual(expected_hreflang(ROOT / relative), expected)
+
     def test_alternate_parser_ignores_canonical_and_stylesheet_links(self) -> None:
         raw = (
             '<link rel="canonical" href="https://www.souviks.co.in/en/products">'
