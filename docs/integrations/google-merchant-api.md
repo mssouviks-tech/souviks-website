@@ -21,13 +21,14 @@ POST JSON to `/functions/v1/google-merchant-api`:
 
 - `{"action":"health"}`: checks that the secret exists, validates the JSON structure, and performs a Google service-account OAuth token exchange. It never returns the token or private key.
 - `{"action":"inspect"}`: lists Merchant Center data sources and returns their type/configuration. It performs no writes.
-- `{"action":"verifyRegistration"}`: reads the existing developer-registration resource for Merchant Center account `5847229759` and checks which Merchant Center account the calling Google Cloud project is registered to. Owner-confirmed technical contact email: `souviksadhu98@gmail.com`. Google’s verification response returns linked Cloud project numbers and does not expose the contact email itself.
+- `{"action":"registerGcp","confirm":"REGISTER_IMAGE_HUNTER_507413_WITH_5847229759"}`: explicitly registers the configured Google Cloud project `image-hunter-507413` with Merchant Center account `5847229759`, using the owner-confirmed technical contact `souviksadhu98@gmail.com`. This calls Google’s `registerGcp` method; it does not change product data. It is restricted to the confirmed owner account and exact project/account pair.
+- `{"action":"verifyRegistration"}`: reads the developer-registration resource and checks which Merchant Center account the calling Google Cloud project is registered to. Google’s verification response returns linked Cloud project numbers and does not expose the contact email itself.
 
 Use the current Supabase Auth access token in the `Authorization: Bearer <access-token>` header. Do not call this function from public storefront pages.
 
 ## Write controls
 
-Product writes are intentionally not implemented in this initial deployment. Merchant API product updates require an API-type source; Google does not permit `productInputs.patch` against file-upload sources. Before implementing availability writes, inspect the real source configuration, determine product ownership and exact `offerId` / `contentLanguage` / `feedLabel` combinations, and ensure feed rules will not overwrite the update.
+Product writes are intentionally not implemented in this deployment. Developer registration is a separate one-time account/project association and does not write product data. Merchant API product updates require an API-type source; Google does not permit `productInputs.patch` against file-upload sources. Before implementing availability writes, inspect the real source configuration, determine product ownership and exact `offerId` / `contentLanguage` / `feedLabel` combinations, and ensure feed rules will not overwrite the update.
 
 ## References
 
