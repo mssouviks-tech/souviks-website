@@ -833,6 +833,68 @@ async function main() {
     }
   });
 
+
+  await check("en/exports oversized RFQ is rejected before lead recording", async () => {
+    const context = await contextFor("mobile");
+    try {
+      await context.route("**/@supabase/supabase-js@2", async route => {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/javascript",
+          body: "window.supabase={createClient:function(){return {rpc:async function(){window.__exportLeadAttempts=(window.__exportLeadAttempts||0)+1;return {data:{recorded:true},error:null}}}}};"
+        });
+      });
+      await context.route("**/npm/@emailjs/browser@4/dist/email.min.js", async route => {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/javascript",
+          body: "window.emailjs={init:function(){},send:async function(){window.__exportEmailAttempts=(window.__exportEmailAttempts||0)+1;return {status:200,text:'OK'}}};"
+        });
+      });
+      const page = await context.newPage();
+      page.__view = "mobile";
+      await goto(page, BASE + "/en/exports");
+      await page.waitForFunction(
+        () => document.querySelectorAll("#exportCountryOptions option").length === 249,
+        null,
+        { timeout: 10000 }
+      );
+      await page.locator("#exportName").fill("Regression Export Buyer");
+      await page.locator("#exportCompany").fill("Regression Export Company");
+      await page.locator("#exportBuyer").selectOption("importer");
+      await page.locator("#exportEmail").fill("export-regression@example.invalid");
+      await page.locator("#exportPhone").fill("+254700000000");
+      await page.locator("#exportCountry").fill("Kenya");
+      await page.locator("#exportCity").fill("Nairobi");
+      await page.locator("#exportCurrency").selectOption("USD");
+      await page.locator("#exportParts").fill("P".repeat(5000));
+      await page.locator("#exportConsent").check();
+      await page.locator("#globalExportForm button[type=submit]").click();
+
+      await page.waitForFunction(
+        () => document.getElementById("exportFormStatus")?.textContent?.includes("3,800"),
+        null,
+        { timeout: 10000 }
+      );
+      const state = await page.evaluate(() => ({
+        status: document.getElementById("exportFormStatus")?.textContent || "",
+        leadAttempts: window.__exportLeadAttempts || 0,
+        emailAttempts: window.__exportEmailAttempts || 0,
+        partsEnabled: !document.getElementById("exportParts")?.disabled,
+        successVisible: !document.getElementById("exportSuccess")?.hidden
+      }));
+      if (state.leadAttempts !== 0 || state.emailAttempts !== 0) {
+        throw new Error("oversized RFQ must be rejected before lead or email submission");
+      }
+      if (!state.partsEnabled || state.successVisible || !state.status.includes("3,800")) {
+        throw new Error("oversized RFQ must remain editable and explain the summary length limit");
+      }
+      return "oversized RFQ rejected before recording; buyer can shorten the summary";
+    } finally {
+      await context.close();
+    }
+  });
+
   // Root homepage is the canonical English homepage.
   for (const view of Object.keys(VIEWS)) {
     const context = await contextFor(view);
