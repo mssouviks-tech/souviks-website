@@ -233,26 +233,36 @@ async function readDataSources(token: string): Promise<any> {
   };
 }
 
-async function registerProject(
+async function verifyProjectRegistration(
   token: string,
-  developerEmail: string,
 ): Promise<any> {
-  const email = developerEmail.trim().toLowerCase();
-  if (
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-    email.endsWith(".iam.gserviceaccount.com")
-  ) {
-    throw Object.assign(new Error("valid_human_developer_email_required"), { status: 400 });
-  }
-  return await merchantRequest(
-    token,
-    "/accounts/v1/accounts/" + encodeURIComponent(ACCOUNT_ID) +
-      "/developerRegistration:registerGcp",
-    {
-      method: "POST",
-      body: JSON.stringify({ developerEmail: email }),
-    },
+  const registrationPath = "/accounts/v1/accounts/" +
+    encodeURIComponent(ACCOUNT_ID) + "/developerRegistration";
+  const callerProjectPath =
+    "/accounts/v1/accounts:getAccountForGcpRegistration";
+  const [registration, callerProjectRegistration] = await Promise.all([
+    merchantRequest(token, registrationPath),
+    merchantRequest(token, callerProjectPath),
+  ]);
+  const linkedProjectIds = Array.isArray(registration.gcpIds)
+    ? registration.gcpIds.map((id: unknown) => String(id))
+    : [];
+  const accountReference = String(
+    callerProjectRegistration.name ||
+    (callerProjectRegistration.account && callerProjectRegistration.account.name) ||
+    "",
   );
+  const callerProjectMatchesAccount =
+    accountReference === "accounts/" + ACCOUNT_ID ||
+    String(callerProjectRegistration.accountId || "") === ACCOUNT_ID;
+  return {
+    merchant_center_account_id: ACCOUNT_ID,
+    developer_registration: registration,
+    linked_google_cloud_project_numbers: linkedProjectIds,
+    calling_project_account: callerProjectRegistration,
+    calling_project_registered_to_target_account: callerProjectMatchesAccount,
+    registration_exists: linkedProjectIds.length > 0,
+  };
 }
 
 Deno.serve(async (req: Request) => {
@@ -313,14 +323,16 @@ Deno.serve(async (req: Request) => {
       }, 200, headers);
     }
 
-    if (action === "register") {
-      const registration = await registerProject(token, String(body.developer_email || ""));
+    if (action === "verifyRegistration") {
+      const registration = await verifyProjectRegistration(token);
       return json({
         ok: true,
         actor: actor.email,
-        merchant_center_account_id: ACCOUNT_ID,
-        registration,
-        note: "Google's developer registration may take up to five minutes to become effective.",
+        google_cloud_project_id: account.project_id,
+        service_account_email: account.client_email,
+        ...registration,
+        developer_contact_email_on_file: "souviksadhu98@gmail.com",
+        contact_email_note: "This is the owner-provided contact email. Google’s lookup response confirms project registration, not the email address stored as a contact.",
         writes_enabled: false,
       }, 200, headers);
     }
