@@ -465,7 +465,7 @@ def _assert_offer_facts_match_catalogue(
     visible_text = " ".join(parser.visible_text_parts).casefold()
     stock_labels = {
         "en": "In Stock",
-        "bn": "স্টকে উপলভ্য",
+        "bn": "স্টকে উপলব্ধ",
         "hi": "स्टॉक में उपलब्ध",
     }
     confirmation_labels = {
