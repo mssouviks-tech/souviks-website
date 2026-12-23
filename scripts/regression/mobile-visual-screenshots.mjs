@@ -37,7 +37,6 @@ try {
       deviceScaleFactor: 1,
       isMobile: true,
       hasTouch: true,
-      isLandscape: false,
     });
     const page = await context.newPage();
     const pageErrors = [];
