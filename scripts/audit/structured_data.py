@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date
 import json
 import re
 import sys
@@ -49,10 +50,15 @@ def load_catalogue() -> dict[str, dict]:
     except (OSError, json.JSONDecodeError) as exc:
         raise SystemExit(f"Invalid Product schema identity suppression manifest: {exc}")
     records = suppression.get("records") if isinstance(suppression, dict) else None
+    reviewed_on = suppression.get("reviewed_on") if isinstance(suppression, dict) else None
+    try:
+        valid_reviewed_on = isinstance(reviewed_on, str) and date.fromisoformat(reviewed_on).isoformat() == reviewed_on
+    except ValueError:
+        valid_reviewed_on = False
     if (
         not isinstance(suppression, dict)
         or suppression.get("schema_version") != 1
-        or suppression.get("reviewed_on") != "2026-12-22"
+        or not valid_reviewed_on
         or suppression.get("scope") != "suppress_unverified_conflicting_product_schema_identifiers"
         or not isinstance(records, list)
         or len(records) != suppression.get("record_count")
