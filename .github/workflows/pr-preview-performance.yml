@@ -686,6 +686,18 @@ jobs:
             "PR=http://127.0.0.1:4174/en/brands/tata-genuine-parts.html" \
             "PR-no-font-files=http://127.0.0.1:4174/en/brands/tata-genuine-parts.html"
 
+      - name: Capture full-page mobile visuals for all priority categories
+        run: node scripts/regression/mobile-visual-screenshots.mjs http://127.0.0.1:4174
+
+      - name: Upload priority-category mobile visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: priority-category-mobile-visual-${{ github.run_id }}
+          path: mobile-visual/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Upload Tata Genuine Parts layout-shift evidence
         if: always()
         uses: actions/upload-artifact@v4
