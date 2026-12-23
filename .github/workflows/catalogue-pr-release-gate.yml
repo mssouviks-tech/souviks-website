@@ -228,6 +228,7 @@ jobs:
           node scripts/regression/gst-invoice-generator-contract.cjs
           node scripts/regression/minified-source-contract.cjs
           node scripts/regression/analytics-ecommerce-contract.cjs
+          node scripts/regression/global-export-rfq-contract.cjs
           npm run format:check
 
           echo "Catalogue release gate passed."
