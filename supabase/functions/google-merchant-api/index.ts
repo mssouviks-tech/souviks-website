@@ -2,6 +2,9 @@ const MERCHANT_SCOPE = "https://www.googleapis.com/auth/content";
 const MERCHANT_API_BASE = "https://merchantapi.googleapis.com";
 const ACCOUNT_ID = Deno.env.get("GOOGLE_MERCHANT_ACCOUNT_ID") || "5847229759";
 const MAX_BODY_BYTES = 16_384;
+const CONFIRMED_DEVELOPER_EMAIL = "souviksadhu98@gmail.com";
+const EXPECTED_GOOGLE_CLOUD_PROJECT_ID = "image-hunter-507413";
+const REGISTRATION_CONFIRMATION = "REGISTER_IMAGE_HUNTER_507413_WITH_5847229759";
 const ALLOWED_ORIGINS = new Set([
   "https://www.souviks.co.in",
   "https://souviks.co.in",
@@ -233,6 +236,15 @@ async function readDataSources(token: string): Promise<any> {
   };
 }
 
+async function registerCurrentProject(token: string): Promise<any> {
+  const path = "/accounts/v1/accounts/" + encodeURIComponent(ACCOUNT_ID) +
+    "/developerRegistration:registerGcp";
+  return await merchantRequest(token, path, {
+    method: "POST",
+    body: JSON.stringify({ developerEmail: CONFIRMED_DEVELOPER_EMAIL }),
+  });
+}
+
 async function verifyProjectRegistration(
   token: string,
 ): Promise<any> {
@@ -309,6 +321,44 @@ Deno.serve(async (req: Request) => {
 
     const account = serviceAccount();
     const token = await accessToken(account);
+
+    if (action === "registerGcp") {
+      if (body.confirm !== REGISTRATION_CONFIRMATION) {
+        return json({
+          ok: false,
+          code: "registration_confirmation_required",
+          required_confirmation: REGISTRATION_CONFIRMATION,
+          writes_enabled: false,
+        }, 400, headers);
+      }
+      if (account.project_id !== EXPECTED_GOOGLE_CLOUD_PROJECT_ID ||
+          ACCOUNT_ID !== "5847229759") {
+        return json({
+          ok: false,
+          code: "registration_target_mismatch",
+          expected_project_id: EXPECTED_GOOGLE_CLOUD_PROJECT_ID,
+          actual_project_id: account.project_id,
+          expected_merchant_center_account_id: "5847229759",
+          actual_merchant_center_account_id: ACCOUNT_ID,
+          writes_enabled: false,
+        }, 409, headers);
+      }
+      if (String(actor.email || "").toLowerCase() !== CONFIRMED_DEVELOPER_EMAIL) {
+        throw Object.assign(new Error("owner_access_required"), { status: 403 });
+      }
+      const registration = await registerCurrentProject(token);
+      return json({
+        ok: true,
+        registration_submitted: true,
+        actor: actor.email,
+        developer_contact_email: CONFIRMED_DEVELOPER_EMAIL,
+        google_cloud_project_id: account.project_id,
+        merchant_center_account_id: ACCOUNT_ID,
+        developer_registration: registration,
+        next_step: "Wait at least 5 minutes, then run verifyRegistration and inspect again.",
+        writes_enabled: false,
+      }, 200, headers);
+    }
 
     if (action === "inspect") {
       const dataSources = await readDataSources(token);
