@@ -386,3 +386,73 @@ The latest GA4 reporting snapshot does not prove that the above browser/server e
 **Next verification required:** after the current production code is confirmed deployed, run an owner-approved controlled Request-a-Part test and verify (1) a single first-party RFQ/lead record, (2) the email notification result, and (3) `request_part_start`, `request_part_submit` and the agreed lead event in GA4 DebugView/Realtime without customer fields in the payload. Separately, use a controlled payment test and verify `purchase` only after the server-confirmed paid response, matching the first-party order. These production tests were not performed for this report.
 
 **Release boundary:** This measurement update is evidence for PR #291 only. It does not approve public content, production deployment, a paid-order test, or merging the Draft PR.
+
+
+## Fresh measurement refresh — 24 December 2026
+
+This section supersedes the earlier 23 December pulse for the periods below. It is a separate 28-day GSC window and a separate seven-day GA4 window; do not compare overlapping windows as sequential growth.
+
+### Google Search Console — page-level Web performance
+
+**Property:** sc-domain:souviks.co.in  
+**Window:** 26 November–23 December 2026, inclusive (28 days)  
+**Retrieved:** 24 December 2026; uncached page-filtered queries; finalized daily data; PAGE_LEVEL discrepancy correction.
+
+| Priority page | Clicks | Impressions | CTR | Average position |
+|---|---:|---:|---:|---:|
+| Filters | 3 | 823 | 0.36% | 12.54 |
+| Brakes | 4 | 453 | 0.88% | 13.29 |
+| Bearings | 1 | 146 | 0.68% | 20.18 |
+| Clutch Parts | 1 | 520 | 0.19% | 22.07 |
+| Suspension & Steering | 0 | 515 | 0.00% | 19.67 |
+| Tata Genuine Parts | 4 | 452 | 0.88% | 17.65 |
+| TVS Girling | 11 | 802 | 1.37% | 7.00 |
+| Tata Signa | 11 | 689 | 1.60% | 12.67 |
+| Tata LPT | 4 | 355 | 1.13% | 12.43 |
+| Tata Ace | 5 | 522 | 0.96% | 19.63 |
+| 4PK 986SPV V Belt — Mahindra Bolero | 2 | 302 | 0.66% | 9.00 |
+
+**Interpretation:** the highest-priority CTR opportunities remain Clutch Parts, Suspension & Steering and Filters. Bearings and Tata Ace have weak CTR with average positions around 20, so the snippet alone may not explain the visibility gap. Tata Signa and TVS Girling have the strongest click-through rates in this selected set. These are page-level aggregates, not proof that any one visible query caused the page result.
+
+### Current visible query samples
+
+GSC anonymises a substantial share of query impressions as (unknown); the following named terms are a partial sample, not a complete query inventory.
+
+| Page | Named query evidence | Guardrail / next action |
+|---|---|---|
+| Filters | filter gasket kit: 15 impressions, average position 35.20 | The catalogue does not establish a separate filter-gasket product line. Do not add that claim to page copy. |
+| Suspension & Steering | steering yoke & teeth manufacturer: 11 impressions, position 34.73; supplier: 11 impressions, position 30.73; drag link manufacturer in India: 9 impressions, position 42.00 | The catalogue does not support a manufacturing claim or a distinct steering-yoke line. Retain factual supplier language and existing Cross Joint / half-yoke classification. |
+| Tata Ace | tata ace accessories online: 23 impressions, position 42.91; KF5110: 30 impressions, position 6.17; tata ace body parts price list: 8 impressions / 1 click | Make verified product groups and exact-reference lookup easier to reach; do not imply unsupported accessories fitment or a downloadable complete price list. |
+| Tata Genuine Parts | 885425092829: 11 impressions / 1 click, position 7.00; tata genuine parts: 9 impressions, position 68.22 | Preserve exact reference mapping and avoid unsupported manufacturer-authorisation claims. |
+| TVS Girling | 29933457: 10 impressions / 1 click, position 4.00; 29067792: 9 impressions, position 5.22 | Exact part-number discovery remains the stronger intent signal. Retain canonical product identity and card routing. |
+
+### Google Analytics 4 — current production-host event pulse
+
+**Property:** 556058033 / stream 15850488562 / Measurement ID G-FDLYP5QB8V  
+**Scope:** hostName equals www.souviks.co.in  
+**Window:** 17–23 December 2026, inclusive  
+**Snapshot:** cached response produced 24 December 2026 at 00:38 IST.
+
+| Event | Event count |
+|---|---:|
+| page_view | 823 |
+| session_start | 521 |
+| first_visit | 473 |
+| user_engagement | 402 |
+| view_item | 343 |
+| search | 107 |
+| view_item_list | 106 |
+| scroll | 77 |
+| select_item | 60 |
+| form_start | 34 |
+| add_to_cart | 9 |
+| view_search_results | 9 |
+| request_part_click | 6 |
+| click | 5 |
+| form_submit | 5 |
+| whatsapp_click | 4 |
+| phone_click | 2 |
+
+No rows were returned for request_part_submit, generate_lead or purchase. The same query returned zero transactions and zero purchase revenue. A generic form_submit and CTA clicks do not prove a successfully delivered enquiry or an order; this is not evidence that offline enquiries or sales were zero. After deployment, a controlled owner-approved RFQ test must verify database persistence, email delivery and the intended GA4 lead event. Purchase must fire only after server-confirmed paid status.
+
+**Device attribution, URL Inspection, Google-selected canonical checks and full first-party/GA4 lead and order reconciliation remain open.**
