@@ -577,16 +577,23 @@ class MerchantReadinessTests(unittest.TestCase):
 
     def test_reviewed_product_schema_identity_suppression_is_applied_to_merchant_audit(self) -> None:
         by_id, _ = load_catalogue()
-        premium = by_id["SVKS000770"]
-        superior = by_id["SVKS000556"]
+        premium_5kg = by_id["SVKS000770"]
+        superior_5kg = by_id["SVKS000556"]
+        premium_10kg = by_id["SVKS000769"]
 
-        self.assertTrue(premium.get("suppress_public_part_number"))
-        self.assertTrue(premium.get("suppress_product_schema_identifiers"))
-        self.assertEqual(premium.get("part_number"), "TXL 3 - 5SG + 5KG")
-        self.assertEqual(catalogue_mpn_value(premium), "")
+        self.assertTrue(premium_5kg.get("suppress_public_part_number"))
+        self.assertTrue(premium_5kg.get("suppress_product_schema_identifiers"))
+        self.assertEqual(premium_5kg.get("part_number"), "TXL 3 - 5SG + 5KG")
+        self.assertEqual(catalogue_mpn_value(premium_5kg), "")
 
-        self.assertFalse(superior.get("suppress_public_part_number", False))
-        self.assertEqual(catalogue_mpn_value(superior), "TXL 3 - 5SG + 5KG")
+        self.assertFalse(superior_5kg.get("suppress_public_part_number", False))
+        self.assertEqual(catalogue_mpn_value(superior_5kg), "TXL 3 - 5SG + 5KG")
+
+        self.assertTrue(premium_10kg.get("suppress_public_part_number"))
+        self.assertTrue(premium_10kg.get("suppress_product_schema_identifiers"))
+        self.assertEqual(premium_10kg.get("product_name"), "Premium Grease 10KG TXL1-10LP")
+        self.assertEqual(premium_10kg.get("part_number"), "TXL 3 - 10SG + 10KG")
+        self.assertEqual(catalogue_mpn_value(premium_10kg), "")
 
     def test_product_schema_rejects_mpn_when_public_identity_is_suppressed(self) -> None:
         suppressed_product = dict(
