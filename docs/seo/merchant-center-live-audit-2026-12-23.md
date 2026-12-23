@@ -89,3 +89,50 @@ This is an owner-declared availability state, not a quantity-on-hand reconciliat
 - Mismatched availability: https://support.google.com/merchants/answer/12470049
 - Landing-page requirements: https://support.google.com/merchants/answer/4752265
 - Shipping settings and advanced cost tables: https://support.google.com/merchants/answer/12577710
+
+
+## Refreshed read-only feed and diagnostics snapshot — 24 December 2026
+
+**Source:** authenticated Supermetrics Google Merchant Center reporting connection, account 5847229759. The product and diagnostics responses were cached at 24 December 2026, 00:39 IST. The reporting connection exposes data only; it does not edit products, refresh feeds or change shipping, returns or account settings.
+
+### Product rows by feed label and language
+
+The report returned 2,053 item records. These are language/feed-label rows, not unique catalogue SKUs.
+
+| Feed label | Language | Availability | Item records |
+|---|---|---|---:|
+| IN | en | Missing | 722 |
+| IN | en | IN_STOCK | 3 |
+| IN | en | OUT_OF_STOCK | 1 |
+| AUTOPARTS | en | IN_STOCK | 537 |
+| IN | hi | IN_STOCK | 159 |
+| IN | hi | OUT_OF_STOCK | 631 |
+| **Total** |  |  | **2,053** |
+
+Across the 2,053 feed rows, 699 say IN_STOCK, 632 say OUT_OF_STOCK and 722 have no availability value. The English IN feed accounts for 722 missing values; the Hindi IN feed still has 631 OUT_OF_STOCK rows. The separate AUTOPARTS English label has 537 IN_STOCK rows. The owner-approved website catalogue availability state does not automatically propagate to these Merchant Center feed records, and language/feed-label variants for the same SKU can disagree.
+
+The previous 23 December 12:31 IST snapshot had the same total row count but a different availability distribution. The new snapshot does not recompute unique-SKU coverage or prove that any individual catalogue SKU now has a consistent feed state. Keep the 1,370 unique-SKU and 910 missing-feed-SKU reconciliation as the earlier dated reconciliation until it is rerun against item IDs.
+
+### Product diagnostics
+
+| Issue | Reported products per affected destination | Destinations / state |
+|---|---:|---|
+| Missing required availability | 3,575 | Demand Gen, Discover, Free listings, Shopping ads and Video ads; disapproved |
+| Landing page pending crawl | 235 | Demand Gen, Discover, Free listings, Shopping ads and Video ads; disapproved pending processing |
+| Image too small for high-resolution enforcement | 2,340 | Shopping ads and Video ads; not currently impacted |
+| Price updated | 60 | Five destinations; not currently impacted |
+| Image pending review | 55 | Demand Gen and Discover; disapproved pending review |
+| Discovery ads image-policy violation | 20 | Demand Gen and Discover; disapproved |
+| Image-link internal error fallback | 10 | Five destinations; not currently impacted |
+| Low image quality | 10 | Five destinations; not currently impacted |
+
+These diagnostics are destination-specific issue counts, not additive unique-product totals. For example, the 3,575 missing-availability count repeats across five destinations; it must not be reported as 17,875 unique products.
+
+### Actions still required
+
+1. Identify the source/feed owners for the IN and AUTOPARTS labels and refresh the feed through the actual Merchant Center feed/API mechanism. This Supermetrics connection is read-only.
+2. Reconcile each feed item ID against the owner-approved website catalogue state, including EN/HI variants, before changing availability. In-stock must mean the seller accepts the order and can fulfil it; backorder and availability dates must be used where that is the real offer.
+3. Resolve missing availability and pending-crawl disapprovals first. Then improve image source dimensions and quality, and recheck price parity against rendered product pages.
+4. Confirm shipping services, returns policy and account health directly in Merchant Center. Do not invent a flat freight rate or promise dispatch timing that the weight/destination carrier calculation cannot support.
+
+**No Merchant Center product, feed or account setting was changed by this refresh.**
