@@ -35,7 +35,7 @@ The canonical website catalogue is the source for product identity, price, descr
 
 The only Merchant API write action in this integration is `syncMissingProducts`. It writes eligible missing products to a dedicated API primary data source restricted to `feedLabel=IN`, `contentLanguage=en`, and country `IN`. It does not modify the existing file-based or website-autofeed product inputs. Products without a positive price, or with unsupported image formats, remain excluded until their website source records are fixed. Existing website-autofeed products should refresh their availability from the regenerated product pages; the existing file feed already supplies `IN_STOCK` for its current records.
 
-Google requires a primary API data source to add new products; supplemental sources cannot create products. The existing API supplemental source remains linked first on the two current primary sources. The new primary source also references that supplemental source for future overlays. Do not insert missing products into the file-based data source. Do not blanket-mark the catalogue in stock.
+Google requires a primary API data source to add new products; supplemental sources cannot create products. The existing API supplemental source remains linked first on the two current primary sources. The new primary source also references that supplemental source for future overlays. Do not insert missing products into the file-based data source.
 
 ## References
 
