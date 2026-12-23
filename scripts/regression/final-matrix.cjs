@@ -834,21 +834,21 @@ async function main() {
   });
 
 
-  await check("en/exports oversized RFQ is rejected before lead recording", async () => {
+  await check("en/exports long RFQ details are retained without fixed character caps", async () => {
     const context = await contextFor("mobile");
     try {
       await context.route("**/@supabase/supabase-js@2", async route => {
         await route.fulfill({
           status: 200,
           contentType: "application/javascript",
-          body: "window.supabase={createClient:function(){return {rpc:async function(){window.__exportLeadAttempts=(window.__exportLeadAttempts||0)+1;return {data:{recorded:true},error:null}}}}};"
+          body: "window.supabase={createClient:function(){return {rpc:async function(name,args){window.__exportLeadAttempts=(window.__exportLeadAttempts||0)+1;window.__exportLeadCall={name,args};return {data:{recorded:true},error:null}}}}};"
         });
       });
       await context.route("**/npm/@emailjs/browser@4/dist/email.min.js", async route => {
         await route.fulfill({
           status: 200,
           contentType: "application/javascript",
-          body: "window.emailjs={init:function(){},send:async function(){window.__exportEmailAttempts=(window.__exportEmailAttempts||0)+1;return {status:200,text:'OK'}}};"
+          body: "window.emailjs={init:function(){},send:async function(service,template,payload){window.__exportEmailAttempts=(window.__exportEmailAttempts||0)+1;window.__exportEmailCall={service,template,payload};return {status:200,text:'OK'}}};"
         });
       });
       const page = await context.newPage();
@@ -859,6 +859,7 @@ async function main() {
         null,
         { timeout: 10000 }
       );
+
       await page.locator("#exportName").fill("Regression Export Buyer");
       await page.locator("#exportCompany").fill("Regression Export Company");
       await page.locator("#exportBuyer").selectOption("importer");
@@ -867,29 +868,60 @@ async function main() {
       await page.locator("#exportCountry").fill("Kenya");
       await page.locator("#exportCity").fill("Nairobi");
       await page.locator("#exportCurrency").selectOption("USD");
-      await page.locator("#exportParts").fill("P".repeat(5000));
+      const longParts = Array.from({ length: 100 }, (_, index) =>
+        "SVKS-" + String(index + 1).padStart(4, "0") + " — heavy vehicle spare part, quantity 10; " + "technical specification ".repeat(3)
+      ).join("\n");
+      const longNotes = "Technical notes: " + "confirm OEM cross-reference, dimensions, packing and country of origin. ".repeat(30);
+      await page.locator("#exportParts").fill(longParts);
+      await page.locator("#exportNotes").fill(longNotes);
       await page.locator("#exportConsent").check();
-      await page.locator("#globalExportForm button[type=submit]").click();
 
+      const inputState = await page.evaluate(() => ({
+        partsMaxLength: document.getElementById("exportParts")?.maxLength,
+        notesMaxLength: document.getElementById("exportNotes")?.maxLength,
+        counter: document.getElementById("exportRequirementCount")?.textContent || ""
+      }));
+      if (inputState.partsMaxLength !== -1 || inputState.notesMaxLength !== -1) {
+        throw new Error("parts and notes inputs still impose a browser maxlength");
+      }
+      const expectedLength = longParts.length + longNotes.length;
+      if (!inputState.counter.includes(expectedLength.toLocaleString("en"))) {
+        throw new Error("live requirement character counter does not reflect the full input");
+      }
+
+      await page.locator("#globalExportForm button[type=submit]").click();
       await page.waitForFunction(
-        () => document.getElementById("exportFormStatus")?.textContent?.includes("3,800"),
+        () => document.getElementById("globalExportForm")?.hidden === true,
         null,
         { timeout: 10000 }
       );
       const state = await page.evaluate(() => ({
-        status: document.getElementById("exportFormStatus")?.textContent || "",
         leadAttempts: window.__exportLeadAttempts || 0,
         emailAttempts: window.__exportEmailAttempts || 0,
-        partsEnabled: !document.getElementById("exportParts")?.disabled,
-        successVisible: !document.getElementById("exportSuccess")?.hidden
+        lead: window.__exportLeadCall || null,
+        email: window.__exportEmailCall || null
       }));
-      if (state.leadAttempts !== 0 || state.emailAttempts !== 0) {
-        throw new Error("oversized RFQ must be rejected before lead or email submission");
+      if (state.leadAttempts !== 1 || state.emailAttempts !== 1) {
+        throw new Error("long RFQ must record once before sending one notification");
       }
-      if (!state.partsEnabled || state.successVisible || !state.status.includes("3,800")) {
-        throw new Error("oversized RFQ must remain editable and explain the summary length limit");
+      if (!state.lead || state.lead.name !== "record_website_lead_details") {
+        throw new Error("long RFQ was not saved using the lead-detail RPC");
       }
-      return "oversized RFQ rejected before recording; buyer can shorten the summary";
+      const storedDetails = state.lead.args?.p_details?.lead_details || "";
+      if (storedDetails.length <= 4000 || !storedDetails.includes(longParts.slice(-80)) || !storedDetails.includes(longNotes.slice(-80))) {
+        throw new Error("CRM lead payload clipped the long parts list or additional notes");
+      }
+      if (!state.email || state.email.service !== "service_trsy6ll" || state.email.template !== "template_gpvlrc8") {
+        throw new Error("compact RFQ notification did not use the configured EmailJS integration");
+      }
+      const emailMessage = String(state.email.payload?.message || "");
+      if (emailMessage.length >= 2000 || emailMessage.includes(longParts.slice(0, 80))) {
+        throw new Error("EmailJS notification should reference the CRM record, not duplicate the full RFQ body");
+      }
+      if (!emailMessage.includes("Nairobi, Kenya") || !emailMessage.includes("Parts lines: 100")) {
+        throw new Error("compact notification omitted the destination or dynamic parts line count");
+      }
+      return "long parts list and notes retained in CRM payload; live count updated; compact email sent after lead record";
     } finally {
       await context.close();
     }
