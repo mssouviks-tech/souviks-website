@@ -36,7 +36,7 @@ It does not display a broad list of selectable Incoterms until Souviks confirms 
 5. After successful EmailJS delivery, the visitor sees a confirmation state with the reference and can share that reference and parts list through WhatsApp.
 6. Drawings, product photos and spreadsheet lists are not uploaded through this form. Buyers are instructed to email attachments separately and quote the RFQ reference.
 
-The GA4 conversion call uses the existing `generate_lead` event with lead type `export_rfq`; personal contact details, parts notes and destinations are not sent as analytics event parameters.
+The GA4 conversion call uses the existing `generate_lead` event with lead type `export_rfq` immediately after the lead record is confirmed, whether or not the separate EmailJS notification succeeds. It is guarded to run once per pending RFQ reference, including notification retries. Personal contact details, parts notes and destinations are not sent as analytics event parameters.
 
 The EmailJS browser integration still exposes a public client key by design. The lead-record-before-send sequence reduces normal form spam and ensures recorded enquiries precede notification attempts, but it does not constitute a server-only email API or a challenge-response CAPTCHA. A stronger server-side submission/anti-abuse endpoint remains a future security enhancement if provider-side domain restrictions and current rate limiting are insufficient.
 
