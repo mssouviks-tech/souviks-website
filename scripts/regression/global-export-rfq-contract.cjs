@@ -89,6 +89,11 @@ assert.ok(formRuntime.includes('recordLead?.(leadId, "rfq_guest"'), "export RFQ 
 assert.ok(formRuntime.includes("export_rfq"), "export RFQ conversion event missing");
 assert.ok(formRuntime.includes("form.reportValidity()") && formRuntime.includes("exportWebsite"), "form validation and honeypot are required");
 assert.ok(formRuntime.includes("fields.destination_country") && formRuntime.includes("fields.preferred_incoterm"), "destination and commercial terms must be included in the RFQ email");
+const leadRecordOffset = formRuntime.indexOf("await recordLead(submission.leadId, \\"rfq_guest\\"");
+const emailSendOffset = formRuntime.indexOf('await window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload)');
+assert.ok(leadRecordOffset >= 0 && emailSendOffset > leadRecordOffset, "rate-limited lead persistence must succeed before the EmailJS notification is sent");
+assert.ok(formRuntime.includes('recorded?.recorded !== true && recorded?.duplicate !== true'), "a failed/limited lead preflight must block notification sending");
+assert.ok(finalMatrix.includes("window.__exportCallOrder.push('lead')") && finalMatrix.includes("window.__exportCallOrder.push('email')"), "browser regression must verify the lead-before-email order");
 assert.ok(formRuntime.includes('new Intl.DisplayNames([locale, "en"], { type: "region" })'), "export RFQ must derive localized country suggestions from browser locale data");
 const countryCodeLine = formRuntime.split(String.fromCharCode(10)).find(line => line.trim().startsWith("const countryCodes = "));
 assert.ok(countryCodeLine, "ISO 3166-1 country code list must exist");
