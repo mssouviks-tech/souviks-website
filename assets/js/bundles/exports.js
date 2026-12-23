@@ -110,11 +110,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (element !== honeypot) element.disabled = locked;
     });
   };
-  const showReference = (submission, description, title) => {
+  const showReference = (submission, description, title, state = "success") => {
     if (successReference) successReference.textContent = submission.leadId;
     if (successPanel) {
       const heading = successPanel.querySelector("h3");
       const paragraph = successPanel.querySelector("p");
+      successPanel.classList.remove("is-error", "is-pending");
+      if (state === "error") successPanel.classList.add("is-error");
+      else if (state === "pending") successPanel.classList.add("is-pending");
       if (heading && title) heading.textContent = title;
       if (paragraph) paragraph.textContent = description;
       successPanel.hidden = false;
@@ -255,11 +258,11 @@ document.addEventListener("DOMContentLoaded", () => {
       window.SouviksErrors?.log?.("[Souviks Export RFQ] Submission failed:", error, "error");
       if (submission.leadRecorded) {
         // Keep the original values locked and reuse the same reference on retry.
-        showReference(submission, messages.recordedDescription, messages.recordedTitle);
+        showReference(submission, messages.recordedDescription, messages.recordedTitle, "pending");
         if (submit) submit.textContent = messages.retry;
         setStatus(messages.emailFailed(submission.leadId), "error");
       } else {
-        showReference(submission, messages.recordingFailedDescription(submission.leadId), messages.recordingFailedTitle);
+        showReference(submission, messages.recordingFailedDescription(submission.leadId), messages.recordingFailedTitle, "error");
         lockFields(true);
         if (submit) submit.textContent = messages.retry;
         setStatus(messages.recordingFailed(submission.leadId), "error");
