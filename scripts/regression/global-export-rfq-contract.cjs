@@ -127,6 +127,11 @@ assert.ok(refactor.includes('"contact.js", "exports.js", "forgot-password.js"'),
 assert.ok(formRuntime.startsWith("/* Shared core is loaded by the HTML page before this bundle. */"), "exports runtime must declare shared-core dependency");
 assert.ok(finalMatrix.includes('["International Exports", langPath(lang, "exports")]'), "final browser matrix must cover all localized export routes");
 assert.ok(finalMatrix.includes("exports country suggestions and RFQ submission"), "final browser matrix must exercise the export RFQ flow");
+assert.ok(finalMatrix.includes("rate-limited lead intake blocks email and exposes WhatsApp recovery"), "final browser matrix must verify the rate-limit recovery path");
+assert.ok(finalMatrix.includes("state.attempts !== 0"), "rate-limited lead intake must block the EmailJS send");
+assert.ok(formRuntime.includes("messages.recordingFailedDescription(submission.leadId)"), "lead-recording failure must expose a recoverable RFQ reference");
+assert.ok(formRuntime.includes('"Phone / WhatsApp: " + payload.phone'), "WhatsApp fallback must carry buyer contact details");
+assert.ok(formRuntime.includes('"Parts and quantities:"') && formRuntime.includes('fields.parts_list'), "WhatsApp fallback must include the full parts requirement");
 assert.ok(finalMatrix.includes('emailCall.service !== "service_trsy6ll"'), "browser matrix must verify the RFQ EmailJS handoff");
 
 for (const lang of langs) {
