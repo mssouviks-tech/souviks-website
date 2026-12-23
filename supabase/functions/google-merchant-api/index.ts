@@ -521,6 +521,87 @@ async function prepareMissingWebsiteProducts(token: string): Promise<any> {
   };
 }
 
+const EXISTING_AVAILABILITY_CONFIRMATION = "MARK_ALL_EXISTING_MERCHANT_PRODUCTS_IN_STOCK_5847229759";
+const EXISTING_SUPPLEMENTAL_SOURCE =
+  "accounts/5847229759/dataSources/10806746732";
+
+async function prepareExistingAvailabilityOverlay(token: string): Promise<any> {
+  const [products, sources] = await Promise.all([
+    listAllMerchantProducts(token),
+    readDataSources(token),
+  ]);
+  const supplemental = (sources.data_sources || []).find((source: any) =>
+    String(source.name || "") === EXISTING_SUPPLEMENTAL_SOURCE &&
+    source.input === "API" &&
+    source.supplemental_product_data_source
+  );
+  if (!supplemental) {
+    throw Object.assign(new Error("existing_availability_supplemental_source_unavailable"), {
+      status: 409,
+    });
+  }
+
+  const unique = new Map<string, any>();
+  for (const product of products) {
+    const offerId = String(product.offerId || "").trim();
+    const contentLanguage = String(product.contentLanguage || "").trim();
+    const feedLabel = String(product.feedLabel || "").trim();
+    if (!offerId || !contentLanguage || !feedLabel) continue;
+    const key = JSON.stringify([offerId, contentLanguage, feedLabel]);
+    if (!unique.has(key)) unique.set(key, product);
+  }
+
+  const variants = [...unique.values()];
+  const active = variants.filter((product: any) => product.archived !== true);
+  const archived = variants.filter((product: any) => product.archived === true);
+  const statusCounts: Record<string, number> = {};
+  for (const product of active) {
+    const status = String(product.productAttributes?.availability || "NOT_SET");
+    statusCounts[status] = (statusCounts[status] || 0) + 1;
+  }
+  const byFeedLanguage: Record<string, number> = {};
+  for (const product of active) {
+    const key = String(product.feedLabel) + "|" + String(product.contentLanguage);
+    byFeedLanguage[key] = (byFeedLanguage[key] || 0) + 1;
+  }
+
+  return {
+    products,
+    variants: active.map((product: any) => ({
+      offerId: String(product.offerId),
+      contentLanguage: String(product.contentLanguage),
+      feedLabel: String(product.feedLabel),
+    })),
+    supplemental_source: EXISTING_SUPPLEMENTAL_SOURCE,
+    processed_product_rows: products.length,
+    unique_feed_language_offer_variants: variants.length,
+    active_variant_count: active.length,
+    archived_variant_count: archived.length,
+    current_availability_counts: statusCounts,
+    variants_by_feed_language: byFeedLanguage,
+  };
+}
+
+async function insertAvailabilityOverlay(token: string, variant: any): Promise<void> {
+  const query = new URLSearchParams({ dataSource: EXISTING_SUPPLEMENTAL_SOURCE });
+  await merchantRequest(
+    token,
+    "/products/v1/accounts/" + encodeURIComponent(ACCOUNT_ID) +
+      "/productInputs:insert?" + query,
+    {
+      method: "POST",
+      body: JSON.stringify({
+        offerId: variant.offerId,
+        contentLanguage: variant.contentLanguage,
+        feedLabel: variant.feedLabel,
+        productAttributes: {
+          availability: "IN_STOCK",
+        },
+      }),
+    },
+  );
+}
+
 async function readDataSources(token: string): Promise<any> {
   const query = new URLSearchParams({ pageSize: "100" });
   const result = await merchantRequest(
@@ -688,6 +769,79 @@ Deno.serve(async (req: Request) => {
         writes_enabled: false,
         next_step: "Reconcile offer_id + feed_label + content_language against the Souviks catalogue before creating availability overlays.",
       }, 200, headers);
+    }
+
+    if (action === "previewExistingAvailability") {
+      const plan = await prepareExistingAvailabilityOverlay(token);
+      const { products: _products, variants: _variants, ...summary } = plan;
+      return json({
+        ok: true,
+        actor: actor.email,
+        google_cloud_project_id: account.project_id,
+        service_account_email: account.client_email,
+        ...summary,
+        target_availability: "IN_STOCK",
+        writes_enabled: false,
+        next_step: "Review the active variant count and feed/language breakdown before running syncExistingAvailability.",
+      }, 200, headers);
+    }
+
+    if (action === "syncExistingAvailability") {
+      if (String(actor.email || "").toLowerCase() !== "souviksadhu98@gmail.com" ||
+          body.confirm !== EXISTING_AVAILABILITY_CONFIRMATION) {
+        return json({
+          ok: false,
+          code: "explicit_availability_sync_confirmation_required",
+          required_confirmation: EXISTING_AVAILABILITY_CONFIRMATION,
+          writes_enabled: false,
+        }, 403, headers);
+      }
+      const plan = await prepareExistingAvailabilityOverlay(token);
+      let cursor = 0;
+      let inserted = 0;
+      const errors: Array<{ offer_id: string; content_language: string; feed_label: string; message: string; upstream_status?: number }> = [];
+      const concurrency = 10;
+      const workers = Array.from(
+        { length: Math.min(concurrency, plan.variants.length) },
+        async () => {
+          while (true) {
+            const index = cursor++;
+            if (index >= plan.variants.length) return;
+            const variant = plan.variants[index];
+            try {
+              await insertAvailabilityOverlay(token, variant);
+              inserted++;
+            } catch (error) {
+              const err = error as Error & { upstreamStatus?: number };
+              errors.push({
+                offer_id: variant.offerId,
+                content_language: variant.contentLanguage,
+                feed_label: variant.feedLabel,
+                message: String(err.message || "merchant_availability_overlay_failed").slice(0, 300),
+                ...(err.upstreamStatus ? { upstream_status: err.upstreamStatus } : {}),
+              });
+            }
+          }
+        },
+      );
+      await Promise.all(workers);
+      return json({
+        ok: errors.length === 0,
+        actor: actor.email,
+        supplemental_source: EXISTING_SUPPLEMENTAL_SOURCE,
+        target_availability: "IN_STOCK",
+        processed_product_rows: plan.processed_product_rows,
+        unique_feed_language_offer_variants: plan.unique_feed_language_offer_variants,
+        active_variant_count: plan.active_variant_count,
+        archived_variant_count: plan.archived_variant_count,
+        inserted_count: inserted,
+        failed_count: errors.length,
+        failed_sample: errors.slice(0, 20),
+        writes_enabled: true,
+        next_step: errors.length
+          ? "Review failed_sample and rerun; inserts replace only this variant's supplemental input."
+          : "Allow Google several minutes to process the supplemental availability inputs, then run auditProducts to verify availability.",
+      }, errors.length ? 207 : 200, headers);
     }
 
     if (action === "previewMissingProducts") {
