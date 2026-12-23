@@ -327,6 +327,7 @@ def reconcile_catalogue_projections():
 
     # Apply the dated owner-approved availability declaration to the exact active SKU snapshot.
     # This runs after Fleetguard additions so the 2,280-ID approval must match the full catalogue.
+    # Keep this before product projection and page rendering to align GMC feed facts, Product JSON-LD and visible PDP status.
     runpy.run_path(
         str(ROOT / "scripts/catalogue/apply_owner_approved_product_availability.py"),
         run_name="__main__",
