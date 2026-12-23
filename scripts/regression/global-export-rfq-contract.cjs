@@ -104,7 +104,9 @@ assert.ok(formRuntime.includes("form.reportValidity()") && formRuntime.includes(
 assert.ok(formRuntime.includes("fields.destination_country") && formRuntime.includes("fields.preferred_incoterm"), "destination and commercial terms must be included in the RFQ email");
 const leadRecordOffset = formRuntime.indexOf('await recordLead(submission.leadId, "rfq_guest"');
 const emailSendOffset = formRuntime.indexOf('await window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload)');
-assert.ok(leadRecordOffset >= 0 && emailSendOffset > leadRecordOffset, "rate-limited lead persistence must succeed before the EmailJS notification is sent");
+const analyticsTrackOffset = formRuntime.indexOf('window.souviksAnalytics?.trackLead?.("export_rfq")');
+assert.ok(leadRecordOffset >= 0 && analyticsTrackOffset > leadRecordOffset && emailSendOffset > analyticsTrackOffset, "lead persistence and the export conversion event must precede the EmailJS notification");
+assert.ok(formRuntime.includes("submission.analyticsTracked = true"), "email retries must not record the same export lead conversion twice");
 assert.ok(formRuntime.includes('recorded?.recorded !== true && recorded?.duplicate !== true'), "a failed/limited lead preflight must block notification sending");
 assert.ok(finalMatrix.includes("window.__exportCallOrder.push('lead')") && finalMatrix.includes("window.__exportCallOrder.push('email')"), "browser regression must verify the lead-before-email order");
 assert.ok(formRuntime.includes('new Intl.DisplayNames([locale, "en"], { type: "region" })'), "export RFQ must derive localized country suggestions from browser locale data");
