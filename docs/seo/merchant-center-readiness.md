@@ -113,3 +113,26 @@ Official Google references:
 
 
 **Google policy clarification (23 December 2026):** Google's current data specification says condition is optional for new products and required for used/refurbished products: https://support.google.com/merchants/answer/7052112. Google's free-listings guidance explicitly requires shipping settings or the `shipping` attribute in India: https://support.google.com/merchants/answer/13889434. The zero `itemCondition` structured-data count should not be described as a universal feed blocker; the missing India shipping configuration/data is the more material unresolved requirement.
+
+
+## Proposed India shipping configuration — 23 December 2026
+
+Google's current account-level shipping documentation provides a potentially suitable model for Souviks' existing packed-weight and destination-based freight process:
+
+- Use account-level shipping services as the baseline.
+- Provide each feed item's `shipping_weight` using the validated packed/billable weight (not an estimated bare-part weight).
+- Build rate tables using **weight + destination**. Google supports Indian state/region and postal-code destination rates, and its advanced cost table supports two dimensions such as weight and destination.
+- Use internal `shipping_label` groups for products that need a different rate treatment (for example, oversized, heavy or special freight), provided the relevant product group and rate are backed by carrier quotations and packaging evidence.
+- Keep shipping speed/handling time consistent with the actual dispatch and carrier service; use business-day attributes where appropriate.
+
+Google's carrier-calculated common-carrier rates are listed only for Australia, Germany, the United Kingdom and the United States, not India. Do not assume the Souviks Delhivery API or other carrier accounts can be connected as a carrier-calculated Merchant Center service for India.
+
+**Proposed approach, not yet approved or configured:** create standard India rate bands by packed weight and destination zone/postcode using current carrier quote data. Define separate labels/rates for exceptional loads. Any product for which a realistic cost and delivery promise cannot be represented should remain out of the feed/free-listing destination until a truthful rule is available. Do not invent a flat charge or promise freight will be confirmed later while omitting the required India shipping cost.
+
+Google references:
+- Account shipping settings, advanced cost tables, weight/destination and region coverage: https://support.google.com/merchants/answer/12577710
+- Shipping weight attribute: https://support.google.com/merchants/answer/6324503
+- Shipping labels: https://support.google.com/merchants/answer/6324504
+- Carrier/shipping scope and required cost rules: https://support.google.com/merchants/answer/6324484
+
+**Owner approval required:** approve the rate-table approach, destination coverage, any postcode exclusions, oversize/freight grouping, quote buffer policy and published delivery speeds after current carrier rates and packed weights/dimensions are reconciled. No Merchant Center settings or website shipping prices were changed.
