@@ -665,11 +665,18 @@ async function main() {
     await check(`${lang}/exports country suggestions and RFQ submission`, async () => {
       const context = await contextFor("mobile");
       try {
+        await context.route("**/@supabase/supabase-js@2", async route => {
+          await route.fulfill({
+            status: 200,
+            contentType: "application/javascript",
+            body: "window.supabase={createClient:function(){return {rpc:async function(name,args){window.__exportCallOrder=window.__exportCallOrder||[];window.__exportCallOrder.push('lead');window.__exportLeadRpc={name,args};return {data:{recorded:true},error:null}}}}};"
+          });
+        });
         await context.route("**/npm/@emailjs/browser@4/dist/email.min.js", async route => {
           await route.fulfill({
             status: 200,
             contentType: "application/javascript",
-            body: "window.emailjs={init:function(){},send:async function(service,template,payload){window.__exportEmailCall={service,template,payload};return {status:200,text:'OK'}}};"
+            body: "window.emailjs={init:function(){},send:async function(service,template,payload){window.__exportCallOrder=window.__exportCallOrder||[];window.__exportCallOrder.push('email');window.__exportEmailCall={service,template,payload};return {status:200,text:'OK'}}};"
           });
         });
 
@@ -706,6 +713,16 @@ async function main() {
         const reference = (await page.locator("#exportSuccessReference").innerText()).trim();
         if (!/^RFQ-[0-9]{10,20}$/.test(reference)) throw new Error("export RFQ reference was missing or malformed");
         const emailCall = await page.evaluate(() => window.__exportEmailCall || null);
+        const preflight = await page.evaluate(() => ({
+          callOrder: window.__exportCallOrder || [],
+          lead: window.__exportLeadRpc || null
+        }));
+        if (!preflight.lead || preflight.lead.name !== "record_website_lead_details") {
+          throw new Error("rate-limited lead record was not created before the email notification");
+        }
+        if (preflight.callOrder.join(",") !== "lead,email") {
+          throw new Error("lead persistence must occur before the EmailJS notification");
+        }
         if (!emailCall) throw new Error("mock EmailJS notification was not called");
         if (emailCall.service !== "service_trsy6ll" || emailCall.template !== "template_gpvlrc8") {
           throw new Error("export enquiry used an unexpected EmailJS service/template");
