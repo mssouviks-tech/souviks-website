@@ -100,3 +100,34 @@ The earlier neutral copy for `SVKS000770` treated the product family as unknown.
 The staged Premium description now says only what is established: Texspin Premium Grease, 5 kg pack. It does not assert TXL1/TXL3 chemistry, NLGI grade, performance interval, application or vehicle-specific fitment. The buyer is asked to verify the current product code and grade against the pack label and supplier invoice.
 
 The product title/part reference, stock IDs, prices, vehicle field and HSN/GST are not changed by this SEO copy update. The duplicate-code report is treated as a reference collision, not a duplicate-product instruction.
+
+
+## Evidence re-check — 23 December 2026
+
+A fresh search of the currently connected Gmail messages and the accessible Library was performed for `SVKS000770`, `SVKS000769`, `TXL1-5IP+`, `TXL1-10LP`, `TXL3-5SG+`, Texspin and Narayan Motors.
+
+**No current supplier invoice line or physical pack-label photograph for the Premium 5 kg or Premium 10 kg stock was found in the searchable sources.** The matching Gmail results were Souviks-issued customer invoices, not inbound Texspin/Narayan supplier invoices. The available HSN reconciliation workbook records a supplier-invoice product-name match for `SVKS000770` (`Premium Grease 5KG Texspin`) and a consistent stock-reference record, but it provides no manufacturer MPN candidate. That is not enough to verify the printed manufacturer code.
+
+The only relevant Library image found was `TEXLUBE Grease Pail Product Views.png`, a four-view product graphic. Its front panel visibly reads `TXL3-10SG+`, `SUPERIOR GREASE`, `10 kg`. It is not a dated physical-stock photograph, has no readable batch/lot evidence, and does not show either of the Premium packs requiring reconciliation. It cannot establish the current Premium 5 kg or Premium 10 kg reference.
+
+### New Merchant Center consequence
+
+The 23 December generated-candidate Merchant Center MPN review reports:
+
+- `SVKS000770` (Premium Grease 5 kg) is among the 151 active products with no explicit MPN. The report records a supplier-invoice name match and a consistent HSN stock-reference trail, but no MPN candidate. Do not promote `SVKS000770`, `TXL 3 - 5SG + 5KG`, an HSN code or an internal SKU as its manufacturer MPN.
+- `SVKS000769` (Premium Grease 10 kg) is not in the missing-MPN queue because the catalogue's part-number field is populated. That is **not** validation: its current catalogue reference is `TXL 3 - 10SG + 10KG` while its product name says `Premium Grease 10KG TXL1-10LP`. Treat the existing populated reference as unresolved and do not use it as a verified MPN in a Merchant Center feed until supported by current manufacturer/pack evidence.
+- `SVKS000556` remains the separate Superior Grease 5 kg product confirmed by the owner. Keep the product and URL separate from `SVKS000770`; do not merge or redirect.
+
+No product reference, MPN, HSN/GST, price, inventory quantity, vehicle field or URL was changed by this re-check.
+
+### Exact evidence still required
+
+For **each** of `SVKS000556`, `SVKS000770` and `SVKS000769`, capture the current sealed pack label clearly enough to read:
+- Texspin/TEXLUBE branding and full product-family name;
+- the complete printed code (including suffix/punctuation);
+- net content (5 kg or 10 kg);
+- batch/lot number and manufacturing/packing date, if printed.
+
+For `SVKS000770` and `SVKS000769`, also provide the matching supplier invoice line with the supplier's full description and manufacturer/supplier part code. If the printed pack code and invoice line disagree, obtain written Texspin/distributor confirmation before changing the catalogue. Do not infer one pack's code from another weight or family.
+
+**Current status:** product-family separation is owner-confirmed; current Premium manufacturer codes are still unresolved. This re-check found no evidence that justifies a part-number correction. Keep both Premium identifiers out of any Merchant Center MPN claim until resolved.
