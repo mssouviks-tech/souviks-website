@@ -43,6 +43,19 @@ for (const lang of langs) {
   assert.ok(html.includes('property="og:url"') && html.includes(base + route), lang + " Open Graph URL missing");
   assert.ok(html.includes('application/ld+json') && html.includes(route + "#webpage"), lang + " WebPage structured data missing");
   assert.ok(html.includes('class="page-global-exports"'), lang + " export page body class missing");
+  const checkoutFaq = {
+    en: "Can I use the normal website checkout for an overseas order?",
+    hi: "क्या वेबसाइट के सामान्य चेकआउट से विदेश में डिलीवरी का ऑर्डर दे सकता हूँ?",
+    bn: "ওয়েবসাইটের সাধারণ checkout দিয়ে কি বিদেশে ডেলিভারির অর্ডার করা যায়?"
+  };
+  const documentsFaq = {
+    en: "Which export documents will be supplied?",
+    hi: "निर्यात के लिए कौन से दस्तावेज़ दिए जाएँगे?",
+    bn: "রপ্তানির জন্য কোন নথি দেওয়া হবে?"
+  };
+  assert.ok(html.includes(checkoutFaq[lang]), lang + " export page must distinguish domestic checkout from export RFQ");
+  assert.ok(html.includes(documentsFaq[lang]), lang + " export page must explain shipment-specific document confirmation");
+  assert.ok(html.includes('class="global-sourcing-catalogue-note"'), lang + " export page must explain that catalogue browsing is product identification, not an export quote");
   assert.ok(html.includes('href="/' + lang + '/privacy-policy"'), lang + " privacy-policy link missing");
 
   assert.ok(html.includes('id="globalExportForm"'), lang + " worldwide export form missing");
