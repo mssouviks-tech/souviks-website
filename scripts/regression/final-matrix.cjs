@@ -676,7 +676,7 @@ async function main() {
           await route.fulfill({
             status: 200,
             contentType: "application/javascript",
-            body: "window.emailjs={init:function(){},send:async function(service,template,payload){window.__exportCallOrder=window.__exportCallOrder||[];window.__exportCallOrder.push('email');window.__exportEmailCall={service,template,payload};return {status:200,text:'OK'}}};"
+            body: "window.emailjs={init:function(){},send:async function(service,template,payload){window.__exportCallOrder=window.__exportCallOrder||[];window.__exportCallOrder.push('email');window.__exportEmailAttempts=(window.__exportEmailAttempts||0)+1;window.__exportEmailCall={service,template,payload};if(window.__exportEmailAttempts===1)throw new Error('regression_email_failure');return {status:200,text:'OK'}}};"
           });
         });
 
@@ -712,16 +712,31 @@ async function main() {
         await page.locator("#exportSuccess").waitFor({ state: "visible", timeout: 10000 });
         const reference = (await page.locator("#exportSuccessReference").innerText()).trim();
         if (!/^RFQ-[0-9]{10,20}$/.test(reference)) throw new Error("export RFQ reference was missing or malformed");
-        const emailCall = await page.evaluate(() => window.__exportEmailCall || null);
-        const preflight = await page.evaluate(() => ({
+        const firstStatus = await page.locator("#exportFormStatus").innerText();
+        if (!firstStatus.includes(reference) || !firstStatus.toLowerCase().includes("email notification failed")) {
+          throw new Error("simulated email failure did not retain the recorded RFQ reference");
+        }
+        if (await page.locator("#exportName").isEnabled()) {
+          throw new Error("form fields must remain locked while retrying a recorded RFQ");
+        }
+        const firstPreflight = await page.evaluate(() => ({
           callOrder: window.__exportCallOrder || [],
-          lead: window.__exportLeadRpc || null
+          lead: window.__exportLeadRpc || null,
+          attempts: window.__exportEmailAttempts || 0
         }));
-        if (!preflight.lead || preflight.lead.name !== "record_website_lead_details") {
+        if (!firstPreflight.lead || firstPreflight.lead.name !== "record_website_lead_details") {
           throw new Error("rate-limited lead record was not created before the email notification");
         }
-        if (preflight.callOrder.join(",") !== "lead,email") {
-          throw new Error("lead persistence must occur before the EmailJS notification");
+        if (firstPreflight.callOrder.join(",") !== "lead,email" || firstPreflight.attempts !== 1) {
+          throw new Error("the first attempt must record the lead before one failed email notification");
+        }
+
+        await page.locator("#globalExportForm button[type=submit]").click();
+        await page.waitForFunction(() => document.getElementById("globalExportForm")?.hidden === true, null, { timeout: 10000 });
+        const emailCall = await page.evaluate(() => window.__exportEmailCall || null);
+        const finalOrder = await page.evaluate(() => window.__exportCallOrder || []);
+        if (finalOrder.join(",") !== "lead,email,email") {
+          throw new Error("email retry must reuse the persisted lead without creating a second one");
         }
         if (!emailCall) throw new Error("mock EmailJS notification was not called");
         if (emailCall.service !== "service_trsy6ll" || emailCall.template !== "template_gpvlrc8") {
@@ -740,7 +755,7 @@ async function main() {
         if (!whatsappHref || !decodeURIComponent(whatsappHref).includes(reference)) {
           throw new Error("WhatsApp follow-up link omitted the RFQ reference");
         }
-        return "249 country suggestions; mocked email payload and RFQ/WhatsApp confirmation verified";
+        return "249 country suggestions; lead-first submission; same-reference retry; mocked EmailJS and WhatsApp confirmation verified";
       } finally {
         await context.close();
       }
