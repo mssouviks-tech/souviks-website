@@ -1,3 +1,5 @@
+/* Shared core is loaded by the HTML page before this bundle. */
+
 /* Global export RFQ: separate from domestic cart and inbound global-sourcing enquiries. */
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("globalExportForm");
