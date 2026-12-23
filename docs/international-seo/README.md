@@ -31,6 +31,10 @@
 - info@souviks.co.in receives enquiries; internal Souviks team verifies fitment.
 - Keyword prioritisation delegated to the SEO workstream.
 
+## Expanded market discovery (23 December 2026)
+
+Initial public-company research has been completed for Kenya and selected Caribbean markets. Evidence includes Kenya's Ashok Leyland-authorised channels and local multi-brand parts suppliers, plus heavy-duty parts businesses in Trinidad & Tobago, Guyana and Jamaica. These are competitor-discovery findings, not proof that these are all Souviks shipment destinations. Exact Caribbean countries must be matched to the user's shipment records before country pages are chosen. See `expanded-market-research-2026-12-23.md`.
+
 ## First audit findings (13 December 2026)
 
 1. The proposed `/en/exports/`, `/en/exports/bangladesh/` and `/en/exports/sri-lanka/` paths return HTTP 404 in the live-site crawler. They are not published today.
@@ -71,5 +75,7 @@ See:
 - [SKU candidate pool](sku-candidate-pool.csv)
 - [Initial market research](market-research-initial.md)
 - [Keyword seed bank](keyword-seed-bank.csv)
+- [Expanded Kenya and Caribbean market research](expanded-market-research-2026-12-23.md)
+- [Expanded keyword seed bank](expanded-keyword-seeds-2026-12-23.csv)
 - [Page content briefs](page-content-briefs.md)
 - [Export RFQ specification](export-rfq-specification.md)
