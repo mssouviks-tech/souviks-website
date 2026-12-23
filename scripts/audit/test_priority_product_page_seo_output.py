@@ -695,6 +695,31 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                         self.assertNotIn("identifier", product)
 
 
+    def test_texspin_premium_grease_part_numbers_are_suppressed_in_lubricants_cards(self) -> None:
+        def card_for_sku(source: str, sku: str) -> str:
+            token = f'data-id="{sku}"'
+            position = source.find(token)
+            self.assertGreaterEqual(position, 0, f"Missing {sku} from generated Lubricants cards")
+            start = source.rfind('<article class="product-card"', 0, position)
+            end = source.find("</article>", position)
+            self.assertGreaterEqual(start, 0, f"Missing product-card wrapper for {sku}")
+            self.assertGreaterEqual(end, 0, f"Unclosed product-card wrapper for {sku}")
+            return source[start:end + len("</article>")]
+
+        for language in ("en", "bn", "hi"):
+            with self.subTest(language=language):
+                source = (ROOT / language / "categories" / "lubricants.html").read_text(encoding="utf-8")
+                for sku in ("SVKS000770", "SVKS000769"):
+                    with self.subTest(sku=sku):
+                        card = card_for_sku(source, sku)
+                        self.assertIn('data-part=""', card)
+                        self.assertIn("product-part-number-empty", card)
+                        self.assertNotIn("TXL 3 - 5SG + 5KG", card)
+                        self.assertNotIn("TXL 3 - 10SG + 10KG", card)
+                superior = card_for_sku(source, "SVKS000556")
+                self.assertIn('data-part="TXL 3 - 5SG + 5KG"', superior)
+                self.assertIn("TXL 3 - 5SG + 5KG", superior)
+
     def test_texspin_premium_10kg_unverified_reference_is_suppressed_across_locales(self) -> None:
         slug = "premium-grease-10kg-txl1-10lp"
         expected_name = "Premium Grease 10KG TXL1-10LP"
