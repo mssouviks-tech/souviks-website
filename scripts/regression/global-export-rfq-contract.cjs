@@ -89,9 +89,10 @@ assert.ok(formRuntime.includes("export_rfq"), "export RFQ conversion event missi
 assert.ok(formRuntime.includes("form.reportValidity()") && formRuntime.includes("exportWebsite"), "form validation and honeypot are required");
 assert.ok(formRuntime.includes("fields.destination_country") && formRuntime.includes("fields.preferred_incoterm"), "destination and commercial terms must be included in the RFQ email");
 assert.ok(formRuntime.includes('new Intl.DisplayNames([locale, "en"], { type: "region" })'), "export RFQ must derive localized country suggestions from browser locale data");
-const countryCodeLine = formRuntime.split("\\n").find(line => line.trim().startsWith("const countryCodes = "));
+const countryCodeLine = formRuntime.split(String.fromCharCode(10)).find(line => line.trim().startsWith("const countryCodes = "));
 assert.ok(countryCodeLine, "ISO 3166-1 country code list must exist");
-const countryCodes = JSON.parse(countryCodeLine.slice(countryCodeLine.indexOf("[")).replace(/;\\s*$/, ""));
+const countryCodeJson = countryCodeLine.slice(countryCodeLine.indexOf("[")).trim();
+const countryCodes = JSON.parse(countryCodeJson.endsWith(";") ? countryCodeJson.slice(0, -1) : countryCodeJson);
 assert.equal(countryCodes.length, 249, "ISO 3166-1 country suggestion list must cover 249 entries");
 assert.equal(new Set(countryCodes).size, 249, "ISO 3166-1 country codes must be unique");
 assert.ok(formRuntime.includes('other_preference: "Buyer has a preferred Incoterm; details are in the additional notes"'), "RFQ email must explain that a requested term needs further review");
