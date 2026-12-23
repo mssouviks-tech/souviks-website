@@ -263,6 +263,20 @@ TARGETS = {
             "Available on request",
         ),
     },
+    "premium-grease-10kg-txl1-10lp": {
+        "part": "TXL 3 - 10SG + 10KG",
+        "brand": "Texspin",
+        "expected_sku": "SVKS000769",
+        "expected_schema_name": "Premium Grease 10KG TXL1-10LP",
+        "required_title_terms": ("Premium Grease 10KG TXL1-10LP",),
+        "part_required_in_meta": False,
+        "part_required_in_title": False,
+        "expect_no_mpn": True,
+        "forbidden_meta_part_numbers": ("TXL 3 - 10SG + 10KG",),
+        "required_description_terms": ("Premium Grease 10KG TXL1-10LP",),
+        "required_visible_terms": ("Available on request",),
+        "forbidden_visible_terms": ("TXL 3 - 10SG + 10KG",),
+    },
     "29068117-clutch-master-cylinder": {
         "part": "29068117",
         "brand": "TVS Girling",
@@ -680,6 +694,59 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                         self.assertNotIn("mpn", product)
                         self.assertNotIn("identifier", product)
 
+
+    def test_texspin_premium_10kg_unverified_reference_is_suppressed_across_locales(self) -> None:
+        slug = "premium-grease-10kg-txl1-10lp"
+        expected_name = "Premium Grease 10KG TXL1-10LP"
+        for language in ("en", "bn", "hi"):
+            with self.subTest(language=language):
+                html_source = (ROOT / language / "products" / f"{slug}.html").read_text(encoding="utf-8")
+                parser = ProductMetadataParser()
+                parser.feed(html_source)
+                product = _structured_product(parser)
+                title = "".join(parser.title_parts).strip()
+                description = parser.metadata.get("description", "")
+                visible_text = " ".join(parser.visible_text_parts)
+
+                self.assertEqual(product.get("sku"), "SVKS000769")
+                self.assertEqual(product.get("name"), expected_name)
+                self.assertEqual(parser.canonical, f"{BASE}/{language}/products/{slug}")
+                self.assertIn(expected_name.casefold(), title.casefold())
+                self.assertNotIn("TXL 3 - 10SG + 10KG", title)
+                self.assertNotIn("TXL 3 - 10SG + 10KG", description)
+                self.assertNotIn("TXL 3 - 10SG + 10KG", visible_text)
+                self.assertIn("Available on request", visible_text)
+                self.assertNotIn("mpn", product)
+                self.assertNotIn("identifier", product)
+
+                product_data_match = re.search(
+                    r'window\\.SOUVIKS_PRODUCT_PAGE_DATA\\s*=\\s*(\\{.*?\\});',
+                    html_source,
+                    flags=re.S,
+                )
+                self.assertIsNotNone(product_data_match, "Missing embedded product data")
+                product_data = json.loads(product_data_match.group(1))
+                self.assertEqual(product_data.get("id"), "SVKS000769")
+                self.assertEqual(product_data.get("product_name"), expected_name)
+                self.assertEqual(product_data.get("part_number"), "")
+                self.assertEqual(product_data.get("manufacturer_part_number"), "")
+                self.assertEqual(product_data.get("manufacturer_part_numbers"), [])
+
+                purchase_button = re.search(
+                    r'<button\\b(?=[^>]*\\bpdp-add-to-purchase-cart\\b)[^>]*>',
+                    html_source,
+                    flags=re.I | re.S,
+                )
+                self.assertIsNotNone(purchase_button, "Missing purchase control")
+                self.assertIn('data-id="SVKS000769"', purchase_button.group(0))
+                self.assertIn('data-part=""', purchase_button.group(0))
+                inquiry_input = re.search(
+                    r'<input\\b(?=[^>]*\\bid=["\\']pdpInquiryPartNumber["\\'])[^>]*>',
+                    html_source,
+                    flags=re.I | re.S,
+                )
+                self.assertIsNotNone(inquiry_input, "Missing part-number inquiry control")
+                self.assertIn('value=""', inquiry_input.group(0))
 
     def test_emission_variant_titles_and_mpn_are_consistent_across_locales(self) -> None:
         for slug, expected in TARGETS.items():
