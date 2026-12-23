@@ -36,11 +36,51 @@ document.addEventListener("DOMContentLoaded", () => {
   const successReference = document.getElementById("exportSuccessReference");
   const whatsapp = document.getElementById("exportWhatsapp");
   let submitting = false;
+  let pendingSubmission = null;
   const value = id => document.getElementById(id)?.value?.trim() || "";
   const setStatus = (message, type = "") => {
     if (!status) return;
     status.textContent = message;
     status.className = "form-status" + (type ? " " + type : "");
+  };
+  const copy = () => {
+    const lang = (document.documentElement.lang || "en").toLowerCase();
+    const messages = {
+      en: {
+        sending: "Recording your export enquiry and sending the notification…",
+        recordingFailed: "Your enquiry could not be securely recorded, so no notification was sent. Please retry or email info@souviks.co.in.",
+        emailFailed: id => "Your enquiry is recorded as " + id + ", but the automatic email notification failed. Retry below or email info@souviks.co.in with this reference.",
+        recordedDescription: "Your enquiry has been recorded. The automatic email notification still needs to be sent. Retry below or email info@souviks.co.in with this RFQ reference.",
+        successDescription: "Your export enquiry has been recorded and its notification has been sent. Keep this reference when sending drawings or following up with our team.",
+        success: id => "Export enquiry submitted. Reference: " + id,
+        retry: "Retry email notification",
+        sendingButton: "Sending…",
+        emailUnavailable: "Email notification is temporarily unavailable."
+      },
+      hi: {
+        sending: "आपकी निर्यात पूछताछ दर्ज की जा रही है और सूचना भेजी जा रही है…",
+        recordingFailed: "आपकी पूछताछ सुरक्षित रूप से दर्ज नहीं हो सकी, इसलिए कोई सूचना नहीं भेजी गई। फिर प्रयास करें या info@souviks.co.in पर ईमेल करें।",
+        emailFailed: id => "आपकी पूछताछ " + id + " के रूप में दर्ज है, लेकिन ईमेल सूचना नहीं भेजी जा सकी। नीचे फिर प्रयास करें या इस रेफरेंस के साथ info@souviks.co.in पर ईमेल करें।",
+        recordedDescription: "आपकी पूछताछ दर्ज हो गई है। स्वचालित ईमेल सूचना अभी नहीं भेजी जा सकी। नीचे फिर प्रयास करें या इस RFQ रेफरेंस के साथ info@souviks.co.in पर ईमेल करें।",
+        successDescription: "आपकी निर्यात पूछताछ दर्ज हो गई है और इसकी सूचना भेज दी गई है। ड्रॉइंग भेजते या हमारी टीम से संपर्क करते समय यह रेफरेंस रखें।",
+        success: id => "निर्यात पूछताछ भेज दी गई। रेफरेंस: " + id,
+        retry: "ईमेल सूचना फिर भेजें",
+        sendingButton: "भेजा जा रहा है…",
+        emailUnavailable: "ईमेल सूचना सेवा अस्थायी रूप से उपलब्ध नहीं है।"
+      },
+      bn: {
+        sending: "আপনার রপ্তানি অনুসন্ধান নথিভুক্ত করে বিজ্ঞপ্তি পাঠানো হচ্ছে…",
+        recordingFailed: "আপনার অনুসন্ধান নিরাপদে নথিভুক্ত করা যায়নি, তাই কোনো বিজ্ঞপ্তি পাঠানো হয়নি। আবার চেষ্টা করুন অথবা info@souviks.co.in-এ ইমেল করুন।",
+        emailFailed: id => "আপনার অনুসন্ধান " + id + " রেফারেন্সে নথিভুক্ত হয়েছে, কিন্তু স্বয়ংক্রিয় ইমেল বিজ্ঞপ্তি পাঠানো যায়নি। নিচে আবার চেষ্টা করুন অথবা এই রেফারেন্সসহ info@souviks.co.in-এ ইমেল করুন।",
+        recordedDescription: "আপনার অনুসন্ধান নথিভুক্ত হয়েছে। স্বয়ংক্রিয় ইমেল বিজ্ঞপ্তি এখনও পাঠানো যায়নি। নিচে আবার চেষ্টা করুন অথবা এই RFQ রেফারেন্সসহ info@souviks.co.in-এ ইমেল করুন।",
+        successDescription: "আপনার রপ্তানি অনুসন্ধান নথিভুক্ত হয়েছে এবং বিজ্ঞপ্তি পাঠানো হয়েছে। ড্রয়িং পাঠানো বা আমাদের দলের সঙ্গে যোগাযোগের সময় এই রেফারেন্সটি ব্যবহার করুন।",
+        success: id => "রপ্তানি অনুসন্ধান পাঠানো হয়েছে। রেফারেন্স: " + id,
+        retry: "ইমেল বিজ্ঞপ্তি আবার পাঠান",
+        sendingButton: "পাঠানো হচ্ছে…",
+        emailUnavailable: "ইমেল বিজ্ঞপ্তি পরিষেবা সাময়িকভাবে উপলব্ধ নয়।"
+      }
+    };
+    return messages[lang] || messages.en;
   };
   const cleanText = (value, max = 4000) =>
     String(value ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, " ").trim().slice(0, max);
@@ -53,107 +93,140 @@ document.addEventListener("DOMContentLoaded", () => {
     advise: "Please advise based on the shipment",
     other_preference: "Buyer has a preferred Incoterm; details are in the additional notes"
   };
+  const lockFields = locked => {
+    form.querySelectorAll("input, select, textarea").forEach(element => {
+      if (element !== honeypot) element.disabled = locked;
+    });
+  };
+  const showReference = (submission, description) => {
+    if (successReference) successReference.textContent = submission.leadId;
+    if (successPanel) {
+      const paragraph = successPanel.querySelector("p");
+      if (paragraph) paragraph.textContent = description;
+      successPanel.hidden = false;
+    }
+    if (whatsapp) {
+      const message = "Souviks export RFQ " + submission.leadId + "\nCompany: " + submission.payload.company +
+        "\nDestination: " + submission.fields.destination_city + ", " + submission.fields.destination_country +
+        "\nCurrency: " + submission.fields.currency + "\n\nParts:\n" + submission.fields.parts_list;
+      whatsapp.href = "https://wa.me/917908215701?text=" + encodeURIComponent(message);
+      whatsapp.hidden = false;
+    }
+  };
+
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (submitting || !form.reportValidity()) return;
-    if (honeypot?.value.trim()) return;
-    const leadId = "RFQ-" + Date.now();
-    const buyerType = value("exportBuyer");
-    const vehicle = [
-      ["Make", value("exportVehicleMake")], ["Model", value("exportVehicleModel")],
-      ["Engine / year / application", value("exportEngine")]
-    ].filter(([, field]) => field).map(([label, field]) => label + ": " + field).join(" | ") || "Not specified";
-    const fields = {
-      destination_country: value("exportCountry"), destination_city: value("exportCity"),
-      destination_postcode: value("exportPostcode"), buyer_type: buyerType,
-      currency: value("exportCurrency"), freight_mode: value("exportFreight"),
-      preferred_incoterm: value("exportIncoterm"), supply_preference: value("exportAvailability"),
-      need_by: value("exportNeedBy"), parts_list: cleanText(value("exportParts"), 12000),
-      notes: cleanText(value("exportNotes"), 4000)
-    };
-    const requirement = [
-      "SOUVIKS — INTERNATIONAL EXPORT RFQ", "RFQ reference: " + leadId,
-      "Company: " + cleanText(value("exportCompany"), 160),
-      "Buyer type: " + (buyerLabels[buyerType] || buyerType),
-      "Destination: " + fields.destination_city + ", " + fields.destination_country,
-      "Postal code / port: " + (fields.destination_postcode || "Not specified"),
-      "Quote currency: " + fields.currency,
-      "Freight preference: " + (fields.freight_mode || "Advise"),
-      "Requested Incoterm: " + (incotermLabels[fields.preferred_incoterm] || "Please advise; subject to confirmation"),
-      "Supply preference: " + fields.supply_preference,
-      "Vehicle / application: " + vehicle,
-      "Required-by date: " + (fields.need_by || "Not specified"),
-      "", "PARTS AND QUANTITIES", fields.parts_list, "", "ADDITIONAL NOTES",
-      fields.notes || "None", "",
-      "Commercial defaults: INR or USD; SKU-specific MOQ; advance payment; quotation validity 15 days.",
-      "Incoterm, freight, duties, delivery feasibility and product availability require order-specific confirmation."
-    ].join("\n");
-    const payload = {
-      lead_id: leadId, name: cleanText(value("exportName"), 120),
-      company: cleanText(value("exportCompany"), 160), phone: cleanText(value("exportPhone"), 40),
-      email: cleanText(value("exportEmail"), 254),
-      gst: "",
-      location: [fields.destination_city, fields.destination_country, fields.destination_postcode]
-        .filter(Boolean).join(", "),
-      message: requirement,
-      rfq_items: fields.parts_list,
-      vehicle,
-      urgency: fields.need_by,
-      partnumber: "",
-      requirement
-    };
-    if (!payload.name || !payload.company || !payload.phone || !payload.email ||
-        !fields.destination_country || !fields.destination_city || !fields.parts_list) return;
-    submitting = true;
-    if (submit) {
-      submit.dataset.defaultText = submit.textContent.trim();
-      submit.disabled = true; submit.setAttribute("aria-busy", "true");
-      submit.textContent = document.documentElement.lang === "hi" ? "भेजा जा रहा है…" :
-        document.documentElement.lang === "bn" ? "পাঠানো হচ্ছে…" : "Sending…";
+    if (submitting || honeypot?.value.trim()) return;
+    if (!pendingSubmission && !form.reportValidity()) return;
+
+    if (!pendingSubmission) {
+      const leadId = "RFQ-" + Date.now();
+      const buyerType = value("exportBuyer");
+      const vehicle = [
+        ["Make", value("exportVehicleMake")], ["Model", value("exportVehicleModel")],
+        ["Engine / year / application", value("exportEngine")]
+      ].filter(([, field]) => field).map(([label, field]) => label + ": " + field).join(" | ") || "Not specified";
+      const fields = {
+        destination_country: value("exportCountry"), destination_city: value("exportCity"),
+        destination_postcode: value("exportPostcode"), buyer_type: buyerType,
+        currency: value("exportCurrency"), freight_mode: value("exportFreight"),
+        preferred_incoterm: value("exportIncoterm"), supply_preference: value("exportAvailability"),
+        need_by: value("exportNeedBy"), parts_list: cleanText(value("exportParts"), 12000),
+        notes: cleanText(value("exportNotes"), 4000)
+      };
+      const requirement = [
+        "SOUVIKS — INTERNATIONAL EXPORT RFQ", "RFQ reference: " + leadId,
+        "Company: " + cleanText(value("exportCompany"), 160),
+        "Buyer type: " + (buyerLabels[buyerType] || buyerType),
+        "Destination: " + fields.destination_city + ", " + fields.destination_country,
+        "Postal code / port: " + (fields.destination_postcode || "Not specified"),
+        "Quote currency: " + fields.currency,
+        "Freight preference: " + (fields.freight_mode || "Advise"),
+        "Requested Incoterm: " + (incotermLabels[fields.preferred_incoterm] || "Please advise; subject to confirmation"),
+        "Supply preference: " + fields.supply_preference,
+        "Vehicle / application: " + vehicle,
+        "Required-by date: " + (fields.need_by || "Not specified"),
+        "", "PARTS AND QUANTITIES", fields.parts_list, "", "ADDITIONAL NOTES",
+        fields.notes || "None", "",
+        "Commercial defaults: INR or USD; SKU-specific MOQ; advance payment; quotation validity 15 days.",
+        "Incoterm, freight, duties, delivery feasibility and product availability require order-specific confirmation."
+      ].join("\n");
+      const payload = {
+        lead_id: leadId, name: cleanText(value("exportName"), 120),
+        company: cleanText(value("exportCompany"), 160), phone: cleanText(value("exportPhone"), 40),
+        email: cleanText(value("exportEmail"), 254),
+        gst: "",
+        location: [fields.destination_city, fields.destination_country, fields.destination_postcode]
+          .filter(Boolean).join(", "),
+        message: requirement,
+        rfq_items: fields.parts_list,
+        vehicle,
+        urgency: fields.need_by,
+        partnumber: "",
+        requirement
+      };
+      if (!payload.name || !payload.company || !payload.phone || !payload.email ||
+          !fields.destination_country || !fields.destination_city || !fields.parts_list) return;
+      pendingSubmission = { leadId, fields, requirement, payload, leadRecorded: false, emailSent: false };
     }
-    setStatus(document.documentElement.lang === "hi" ? "आपकी निर्यात पूछताछ भेजी जा रही है…" :
-      document.documentElement.lang === "bn" ? "আপনার রপ্তানি অনুসন্ধান পাঠানো হচ্ছে…" : "Sending your export enquiry…");
+
+    submitting = true;
+    const submission = pendingSubmission;
+    const messages = copy();
+    if (submit) {
+      submit.dataset.defaultText ||= submit.textContent.trim();
+      submit.disabled = true;
+      submit.setAttribute("aria-busy", "true");
+      submit.textContent = messages.sendingButton;
+    }
+    setStatus(messages.sending);
     try {
+      // Persist through the existing IP-rate-limited RPC before sending EmailJS.
+      // This prevents the normal browser flow from sending email when lead intake
+      // is unavailable or the public lead rate limit has been reached.
+      if (!submission.leadRecorded) {
+        const recordLead = window.SouviksAttribution?.recordLead;
+        if (typeof recordLead !== "function") throw new Error("lead_recording_unavailable");
+        const recorded = await recordLead(submission.leadId, "rfq_guest", {
+          ...submission.payload, lead_details: submission.requirement
+        });
+        if (recorded?.recorded !== true && recorded?.duplicate !== true) {
+          throw new Error("lead_recording_failed:" + String(recorded?.reason || "not_recorded"));
+        }
+        submission.leadRecorded = true;
+        lockFields(true);
+      }
+
       if (typeof window.emailjs === "undefined" || typeof window.emailjs.send !== "function") {
-        throw new Error("Email service unavailable.");
+        throw new Error("email_service_unavailable");
       }
       window.emailjs.init({ publicKey: "HYXrRpK5XSEAGf5s2" });
-      await window.emailjs.send("service_trsy6ll", "template_gpvlrc8", payload);
-      try {
-        const recorded = await window.SouviksAttribution?.recordLead?.(leadId, "rfq_guest", {
-          ...payload, lead_details: requirement
-        });
-        if (recorded?.recorded !== true) {
-          window.SouviksErrors?.log?.("[Souviks Export RFQ] Lead attribution record was not confirmed.", recorded, "warn");
-        }
-        window.souviksAnalytics?.trackLead?.("export_rfq");
-      } catch (analyticsError) {
-        window.SouviksErrors?.log?.("[Souviks Export RFQ] Lead recording failed after email delivery.", analyticsError, "warn");
-      }
-      if (successReference) successReference.textContent = leadId;
-      if (successPanel) successPanel.hidden = false;
-      if (whatsapp) {
-        const message = "Souviks export RFQ " + leadId + "\nCompany: " + payload.company +
-          "\nDestination: " + fields.destination_city + ", " + fields.destination_country +
-          "\nCurrency: " + fields.currency + "\n\nParts:\n" + fields.parts_list;
-        whatsapp.href = "https://wa.me/917908215701?text=" + encodeURIComponent(message);
-        whatsapp.hidden = false;
-      }
-      form.reset(); form.hidden = true;
+      await window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload);
+      submission.emailSent = true;
+      window.souviksAnalytics?.trackLead?.("export_rfq");
+      showReference(submission, messages.successDescription);
+      form.reset();
+      form.hidden = true;
       successPanel?.focus?.({ preventScroll: true });
-      setStatus(document.documentElement.lang === "hi" ? "निर्यात पूछताछ भेज दी गई। रेफरेंस: " + leadId :
-        document.documentElement.lang === "bn" ? "রপ্তানি অনুসন্ধান পাঠানো হয়েছে। রেফারেন্স: " + leadId :
-        "Export enquiry submitted. Reference: " + leadId, "success");
+      setStatus(messages.success(submission.leadId), "success");
     } catch (error) {
       window.SouviksErrors?.log?.("[Souviks Export RFQ] Submission failed:", error, "error");
-      setStatus(document.documentElement.lang === "hi" ? "पूछताछ भेजी नहीं जा सकी। फिर प्रयास करें या info@souviks.co.in पर ईमेल करें।" :
-        document.documentElement.lang === "bn" ? "অনুসন্ধান পাঠানো যায়নি। আবার চেষ্টা করুন অথবা info@souviks.co.in-এ ইমেল করুন।" :
-        "Unable to submit the enquiry. Please try again or email info@souviks.co.in.", "error");
+      if (submission.leadRecorded) {
+        // Keep the original values locked and reuse the same reference on retry.
+        showReference(submission, messages.recordedDescription);
+        if (submit) submit.textContent = messages.retry;
+        setStatus(messages.emailFailed(submission.leadId), "error");
+      } else {
+        pendingSubmission = null;
+        setStatus(messages.recordingFailed, "error");
+      }
     } finally {
       submitting = false;
       if (submit) {
-        submit.disabled = false; submit.removeAttribute("aria-busy");
-        submit.textContent = submit.dataset.defaultText || "Submit Export RFQ";
+        submit.disabled = false;
+        submit.removeAttribute("aria-busy");
+        if (!submission.leadRecorded) submit.textContent = submit.dataset.defaultText || "Submit Export RFQ";
+        else if (!submission.emailSent) submit.textContent = messages.retry;
       }
     }
   });
