@@ -16,3 +16,9 @@
 @media(max-width:760px){.site-page.page-global-exports .global-sourcing-capability-grid,.site-page.page-global-exports .global-sourcing-cost-grid,.site-page.page-global-exports .global-sourcing-form-grid{grid-template-columns:minmax(0,1fr)}}
 
 .site-page.page-global-exports .global-sourcing-catalogue-note{margin:10px 0 0;max-width:640px;color:var(--text-secondary,#5b6472);font-size:.88rem;line-height:1.55}
+.site-page.page-global-exports .global-sourcing-success.is-error{border-color:color-mix(in srgb,var(--color-danger) 35%,var(--border-color));border-left-color:var(--color-danger)}
+.site-page.page-global-exports .global-sourcing-success.is-error .global-sourcing-success-kicker{color:var(--color-danger)}
+.site-page.page-global-exports .global-sourcing-success.is-error .global-sourcing-success-reference{border-color:color-mix(in srgb,var(--color-danger) 50%,var(--border-color))}
+.site-page.page-global-exports .global-sourcing-success.is-pending{border-color:color-mix(in srgb,var(--color-warning) 40%,var(--border-color));border-left-color:var(--color-warning)}
+.site-page.page-global-exports .global-sourcing-success.is-pending .global-sourcing-success-kicker{color:var(--color-warning)}
+.site-page.page-global-exports .global-sourcing-success.is-pending .global-sourcing-success-reference{border-color:color-mix(in srgb,var(--color-warning) 55%,var(--border-color))}
