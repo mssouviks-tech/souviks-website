@@ -35,6 +35,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const successPanel = document.getElementById("exportSuccess");
   const successReference = document.getElementById("exportSuccessReference");
   const whatsapp = document.getElementById("exportWhatsapp");
+  const requirementCounter = document.getElementById("exportRequirementCount");
+  const partsInput = document.getElementById("exportParts");
+  const notesInput = document.getElementById("exportNotes");
+  const counterMessages = {
+    en: count => "Total entered: " + count + " characters",
+    hi: count => "कुल दर्ज: " + count + " अक्षर",
+    bn: count => "মোট লেখা: " + count + " অক্ষর"
+  };
+  const updateRequirementCounter = () => {
+    if (!requirementCounter) return;
+    const total = (partsInput?.value || "").length + (notesInput?.value || "").length;
+    const locale = document.documentElement.lang || "en";
+    const formatted = new Intl.NumberFormat(locale).format(total);
+    requirementCounter.textContent = (counterMessages[locale] || counterMessages.en)(formatted);
+  };
+  [partsInput, notesInput].filter(Boolean).forEach(element => {
+    element.addEventListener("input", updateRequirementCounter);
+  });
+  updateRequirementCounter();
   let submitting = false;
   let pendingSubmission = null;
   const value = id => document.getElementById(id)?.value?.trim() || "";
@@ -59,7 +78,6 @@ document.addEventListener("DOMContentLoaded", () => {
         success: id => "Export enquiry submitted. Reference: " + id,
         retry: "Retry using the same RFQ reference",
         sendingButton: "Sending…",
-        requirementTooLong: "Please shorten the parts list and notes so the full RFQ summary stays within 3,800 characters. You can email a complete spreadsheet or drawing after you receive the RFQ reference.",
         emailUnavailable: "Email notification is temporarily unavailable."
       },
       hi: {
@@ -75,7 +93,6 @@ document.addEventListener("DOMContentLoaded", () => {
         success: id => "निर्यात पूछताछ भेज दी गई। रेफरेंस: " + id,
         retry: "इसी RFQ रेफरेंस से फिर प्रयास करें",
         sendingButton: "भेजा जा रहा है…",
-        requirementTooLong: "कृपया पार्ट्स सूची और नोट्स छोटा करें ताकि पूरी RFQ जानकारी 3,800 अक्षरों के भीतर रहे। RFQ रेफरेंस मिलने के बाद पूरी Excel/CSV सूची या ड्रॉइंग ईमेल कर सकते हैं।",
         emailUnavailable: "ईमेल सूचना सेवा अस्थायी रूप से उपलब्ध नहीं है।"
       },
       bn: {
@@ -91,14 +108,15 @@ document.addEventListener("DOMContentLoaded", () => {
         success: id => "রপ্তানি অনুসন্ধান পাঠানো হয়েছে। রেফারেন্স: " + id,
         retry: "একই RFQ রেফারেন্স দিয়ে আবার চেষ্টা করুন",
         sendingButton: "পাঠানো হচ্ছে…",
-        requirementTooLong: "পার্টসের তালিকা ও নোট সংক্ষিপ্ত করুন, যাতে সম্পূর্ণ RFQ সারাংশ ৩,৮০০ অক্ষরের মধ্যে থাকে। RFQ রেফারেন্স পাওয়ার পর সম্পূর্ণ Excel/CSV তালিকা বা ড্রয়িং ইমেল করতে পারবেন।",
         emailUnavailable: "ইমেল বিজ্ঞপ্তি পরিষেবা সাময়িকভাবে উপলব্ধ নয়।"
       }
     };
     return messages[lang] || messages.en;
   };
-  const cleanText = (value, max = 4000) =>
-    String(value ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, " ").trim().slice(0, max);
+  const cleanText = (value, max) => {
+    const cleaned = String(value ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, " ").trim();
+    return Number.isFinite(max) ? cleaned.slice(0, max) : cleaned;
+  };
   const buyerLabels = {
     importer: "Importer", wholesaler_distributor: "Wholesaler / distributor",
     parts_retailer: "Parts retailer", workshop: "Workshop / service centre",
@@ -128,6 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (whatsapp) {
       const fields = submission.fields;
       const payload = submission.payload;
+      const partsLineCount = fields.parts_list.split(/\r?\n/).filter(line => line.trim()).length;
       const message = [
         "Souviks export RFQ: " + submission.leadId,
         "Buyer: " + payload.name,
@@ -143,12 +162,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "Supply preference: " + fields.supply_preference,
         "Vehicle / application: " + payload.vehicle,
         "Required-by date: " + (fields.need_by || "Not specified"),
-        "",
-        "Parts and quantities:",
-        fields.parts_list,
-        "",
-        "Additional notes:",
-        fields.notes || "None"
+        "Parts lines: " + partsLineCount,
+        "Please email the complete parts list, notes and any drawings to info@souviks.co.in with this RFQ reference."
       ].join("\n");
       whatsapp.href = "https://wa.me/917908215701?text=" + encodeURIComponent(message);
       whatsapp.hidden = false;
@@ -172,8 +187,8 @@ document.addEventListener("DOMContentLoaded", () => {
         destination_postcode: value("exportPostcode"), buyer_type: buyerType,
         currency: value("exportCurrency"), freight_mode: value("exportFreight"),
         preferred_incoterm: value("exportIncoterm"), supply_preference: value("exportAvailability"),
-        need_by: value("exportNeedBy"), parts_list: cleanText(value("exportParts"), 12000),
-        notes: cleanText(value("exportNotes"), 4000)
+        need_by: value("exportNeedBy"), parts_list: cleanText(value("exportParts")),
+        notes: cleanText(value("exportNotes"))
       };
       const requirement = [
         "SOUVIKS — INTERNATIONAL EXPORT RFQ", "RFQ reference: " + leadId,
@@ -192,6 +207,26 @@ document.addEventListener("DOMContentLoaded", () => {
         "Commercial defaults: INR or USD; SKU-specific MOQ; advance payment; quotation validity 15 days.",
         "Incoterm, freight, duties, delivery feasibility and product availability require order-specific confirmation."
       ].join("\n");
+      const partsLineCount = fields.parts_list.split(/\r?\n/).filter(line => line.trim()).length;
+      const notificationMessage = [
+        "NEW INTERNATIONAL EXPORT RFQ",
+        "RFQ reference: " + leadId,
+        "Buyer: " + cleanText(value("exportName"), 120),
+        "Company: " + cleanText(value("exportCompany"), 160),
+        "Phone / WhatsApp: " + cleanText(value("exportPhone"), 40),
+        "Email: " + cleanText(value("exportEmail"), 254),
+        "Buyer type: " + (buyerLabels[buyerType] || buyerType),
+        "Destination: " + fields.destination_city + ", " + fields.destination_country,
+        "Postal code / port: " + (fields.destination_postcode || "Not specified"),
+        "Quote currency: " + fields.currency,
+        "Freight preference: " + (fields.freight_mode || "Advise"),
+        "Requested Incoterm: " + (incotermLabels[fields.preferred_incoterm] || "Please advise; subject to confirmation"),
+        "Supply preference: " + fields.supply_preference,
+        "Vehicle / application: " + vehicle,
+        "Required-by date: " + (fields.need_by || "Not specified"),
+        "Parts lines: " + partsLineCount,
+        "Full parts list and additional notes are stored in the sales CRM under this reference."
+      ].join("\n");
       const payload = {
         lead_id: leadId, name: cleanText(value("exportName"), 120),
         company: cleanText(value("exportCompany"), 160), phone: cleanText(value("exportPhone"), 40),
@@ -199,19 +234,15 @@ document.addEventListener("DOMContentLoaded", () => {
         gst: "",
         location: [fields.destination_city, fields.destination_country, fields.destination_postcode]
           .filter(Boolean).join(", "),
-        message: requirement,
-        rfq_items: fields.parts_list,
+        message: notificationMessage,
+        rfq_items: "Full parts list and notes are stored in CRM under reference " + leadId + ".",
         vehicle,
         urgency: fields.need_by,
         partnumber: "",
-        requirement
+        requirement: notificationMessage
       };
       if (!payload.name || !payload.company || !payload.phone || !payload.email ||
           !fields.destination_country || !fields.destination_city || !fields.parts_list) return;
-      if (requirement.length > 3800) {
-        setStatus(copy().requirementTooLong, "error");
-        return;
-      }
       pendingSubmission = { leadId, fields, requirement, payload, leadRecorded: false, analyticsTracked: false, emailSent: false };
     }
 

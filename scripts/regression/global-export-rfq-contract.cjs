@@ -57,12 +57,11 @@ for (const lang of langs) {
   assert.ok(html.includes(checkoutFaq[lang]), lang + " export page must distinguish domestic checkout from export RFQ");
   assert.ok(html.includes(documentsFaq[lang]), lang + " export page must explain shipment-specific document confirmation");
   assert.ok(html.includes('class="global-sourcing-catalogue-note"'), lang + " export page must explain that catalogue browsing is product identification, not an export quote");
-  const sizeHint = {
-    en: "Keep the complete RFQ summary within 3,800 characters.",
-    hi: "पूरी RFQ जानकारी 3,800 अक्षरों के भीतर रखें।",
-    bn: "সম্পূর্ণ RFQ সারাংশ ৩,৮০০ অক্ষরের মধ্যে রাখুন।"
-  };
-  assert.ok(html.includes(sizeHint[lang]), lang + " export page must disclose the lead-detail size limit");
+  assert.ok(html.includes('id="exportRequirementCount"') && html.includes('aria-live="polite"'), lang + " export page must expose a live requirement character counter");
+  const partsField = html.match(/<textarea\\b[^>]*\\bid="exportParts"[^>]*>/i)?.[0] || "";
+  const notesField = html.match(/<textarea\\b[^>]*\\bid="exportNotes"[^>]*>/i)?.[0] || "";
+  assert.ok(partsField && !/\\bmaxlength=/i.test(partsField), lang + " parts list must not have a fixed character cap");
+  assert.ok(notesField && !/\\bmaxlength=/i.test(notesField), lang + " additional notes must not have a fixed character cap");
   assert.ok(html.includes('href="/' + lang + '/privacy-policy"'), lang + " privacy-policy link missing");
   const privacy = privacyPages[lang].toLowerCase();
   const privacyFieldEvidence = {
@@ -118,15 +117,23 @@ const refactor = read("scripts/js/refactor.py");
 const sitemap = read("sitemaps/pages.xml");
 const finalMatrix = read("scripts/regression/final-matrix.cjs");
 const exportCss = read("assets/css/bundles/exports.css");
+const leadDetailsMigration = read("supabase/migrations/20261223150000_export_rfq_unbounded_details.sql");
 
 assert.ok(formRuntime.includes('const leadId = "RFQ-" + Date.now()'), "export RFQ must generate a reference accepted by attribution");
 assert.ok(formRuntime.includes('window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload)'), "export RFQ must send through the existing Souviks EmailJS service/template");
-assert.ok(formRuntime.includes("message: requirement") && formRuntime.includes("rfq_items: fields.parts_list") && formRuntime.includes("location: [fields.destination_city, fields.destination_country"), "EmailJS export payload must populate the existing guest RFQ template fields");
+assert.ok(formRuntime.includes("message: notificationMessage") && formRuntime.includes("rfq_items: \"Full parts list and notes are stored in CRM under reference \"") && formRuntime.includes("location: [fields.destination_city, fields.destination_country"), "EmailJS export payload must send a compact CRM-reference notification using the existing guest RFQ template fields");
 assert.ok(formRuntime.includes("const recordLead = window.SouviksAttribution?.recordLead") && formRuntime.includes('await recordLead(submission.leadId, "rfq_guest"'), "export RFQ must persist under the supported guest RFQ lead type before sending email");
 assert.ok(formRuntime.includes("export_rfq"), "export RFQ conversion event missing");
 assert.ok(formRuntime.includes("form.reportValidity()") && formRuntime.includes("exportWebsite"), "form validation and honeypot are required");
 assert.ok(formRuntime.includes("fields.destination_country") && formRuntime.includes("fields.preferred_incoterm"), "destination and commercial terms must be included in the RFQ email");
-assert.ok(formRuntime.includes("requirement.length > 3800"), "RFQ must block summaries that would be truncated in the sales-lead record");
+assert.ok(!formRuntime.includes("requirement.length >") && !formRuntime.includes("3800"), "export RFQ must not block long parts lists or notes using a fixed summary cap");
+assert.ok(formRuntime.includes('parts_list: cleanText(value("exportParts"))') && formRuntime.includes('notes: cleanText(value("exportNotes"))'), "export RFQ parts and notes must pass through without fixed client-side truncation");
+assert.ok(formRuntime.includes("const updateRequirementCounter") && formRuntime.includes("new Intl.NumberFormat(locale).format(total)"), "export RFQ must update a localized live character count as the buyer types");
+assert.ok(formRuntime.includes("lead_details: submission.requirement"), "the complete RFQ requirement must be persisted to the CRM lead record");
+assert.ok(attribution.includes("const fullPlain=value=>") && attribution.includes("fullPlain(sourceDetails.lead_details)"), "lead attribution must preserve the complete export lead detail text");
+assert.match(leadDetailsMigration, /lead_details = NULLIF\\(pg_catalog\\.btrim\\(coalesce\\(p_details ->> 'lead_details', ''\\)\\), ''\\)/, "latest export lead migration must store full lead_details text");
+assert.doesNotMatch(leadDetailsMigration, /lead_details\\s*=\\s*NULLIF\\(pg_catalog\\.left/i, "latest export lead migration must not truncate lead_details");
+assert.ok(formRuntime.includes("Full parts list and additional notes are stored in the sales CRM under this reference."), "email notification must direct staff to the complete CRM lead record rather than duplicating long text");
 const leadRecordOffset = formRuntime.indexOf('await recordLead(submission.leadId, "rfq_guest"');
 const emailSendOffset = formRuntime.indexOf('await window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload)');
 const analyticsTrackOffset = formRuntime.indexOf('window.souviksAnalytics?.trackLead?.("export_rfq")');
@@ -161,7 +168,7 @@ assert.ok(formRuntime.includes('successPanel.classList.add("is-error")') && form
 assert.ok(exportCss.includes(".global-sourcing-success.is-error") && exportCss.includes(".global-sourcing-success.is-pending"), "export RFQ failure and pending states must not use success styling");
 assert.ok(finalMatrix.includes('includes("is-error")') && finalMatrix.includes('includes("is-pending")'), "browser matrix must validate the two non-success RFQ states");
 assert.ok(formRuntime.includes('"Phone / WhatsApp: " + payload.phone'), "WhatsApp fallback must carry buyer contact details");
-assert.ok(formRuntime.includes('"Parts and quantities:"') && formRuntime.includes('fields.parts_list'), "WhatsApp fallback must include the full parts requirement");
+assert.ok(formRuntime.includes('"Parts lines: " + partsLineCount') && formRuntime.includes('"Please email the complete parts list, notes and any drawings to info@souviks.co.in with this RFQ reference."'), "WhatsApp recovery must stay compact and direct the buyer to email the full requirement with its reference");
 assert.ok(finalMatrix.includes('emailCall.service !== "service_trsy6ll"'), "browser matrix must verify the RFQ EmailJS handoff");
 
 for (const lang of langs) {
