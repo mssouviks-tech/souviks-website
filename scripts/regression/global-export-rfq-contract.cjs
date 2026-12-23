@@ -58,10 +58,10 @@ for (const lang of langs) {
   assert.ok(html.includes(documentsFaq[lang]), lang + " export page must explain shipment-specific document confirmation");
   assert.ok(html.includes('class="global-sourcing-catalogue-note"'), lang + " export page must explain that catalogue browsing is product identification, not an export quote");
   assert.ok(html.includes('id="exportRequirementCount"') && html.includes('aria-live="polite"'), lang + " export page must expose a live requirement character counter");
-  const partsField = html.match(/<textarea\\b[^>]*\\bid="exportParts"[^>]*>/i)?.[0] || "";
-  const notesField = html.match(/<textarea\\b[^>]*\\bid="exportNotes"[^>]*>/i)?.[0] || "";
-  assert.ok(partsField && !/\\bmaxlength=/i.test(partsField), lang + " parts list must not have a fixed character cap");
-  assert.ok(notesField && !/\\bmaxlength=/i.test(notesField), lang + " additional notes must not have a fixed character cap");
+  const partsField = html.match(/<textarea\b[^>]*\bid="exportParts"[^>]*>/i)?.[0] || "";
+  const notesField = html.match(/<textarea\b[^>]*\bid="exportNotes"[^>]*>/i)?.[0] || "";
+  assert.ok(partsField && !/\bmaxlength=/i.test(partsField), lang + " parts list must not have a fixed character cap");
+  assert.ok(notesField && !/\bmaxlength=/i.test(notesField), lang + " additional notes must not have a fixed character cap");
   assert.ok(html.includes('href="/' + lang + '/privacy-policy"'), lang + " privacy-policy link missing");
   const privacy = privacyPages[lang].toLowerCase();
   const privacyFieldEvidence = {
@@ -131,8 +131,8 @@ assert.ok(formRuntime.includes('parts_list: cleanText(value("exportParts"))') &&
 assert.ok(formRuntime.includes("const updateRequirementCounter") && formRuntime.includes("new Intl.NumberFormat(locale).format(total)"), "export RFQ must update a localized live character count as the buyer types");
 assert.ok(formRuntime.includes("lead_details: submission.requirement"), "the complete RFQ requirement must be persisted to the CRM lead record");
 assert.ok(attribution.includes("const fullPlain=value=>") && attribution.includes("fullPlain(sourceDetails.lead_details)"), "lead attribution must preserve the complete export lead detail text");
-assert.match(leadDetailsMigration, /lead_details = NULLIF\\(pg_catalog\\.btrim\\(coalesce\\(p_details ->> 'lead_details', ''\\)\\), ''\\)/, "latest export lead migration must store full lead_details text");
-assert.doesNotMatch(leadDetailsMigration, /lead_details\\s*=\\s*NULLIF\\(pg_catalog\\.left/i, "latest export lead migration must not truncate lead_details");
+assert.match(leadDetailsMigration, /lead_details = NULLIF\(pg_catalog\.btrim\(coalesce\(p_details ->> 'lead_details', ''\)\), ''\)/, "latest export lead migration must store full lead_details text");
+assert.doesNotMatch(leadDetailsMigration, /lead_details\s*=\s*NULLIF\(pg_catalog\.left/i, "latest export lead migration must not truncate lead_details");
 assert.ok(formRuntime.includes("Full parts list and additional notes are stored in the sales CRM under this reference."), "email notification must direct staff to the complete CRM lead record rather than duplicating long text");
 const leadRecordOffset = formRuntime.indexOf('await recordLead(submission.leadId, "rfq_guest"');
 const emailSendOffset = formRuntime.indexOf('await window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload)');
