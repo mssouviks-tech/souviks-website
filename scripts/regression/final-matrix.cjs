@@ -719,6 +719,9 @@ async function main() {
         if (!(await page.locator("#exportFormStatus").getAttribute("class") || "").includes("error")) {
           throw new Error("simulated email failure did not display an error status");
         }
+        if (!(await page.locator("#exportSuccess").getAttribute("class") || "").includes("is-pending")) {
+          throw new Error("recorded lead with failed email must use the pending-notification visual state");
+        }
         if (await page.locator("#exportName").isEnabled()) {
           throw new Error("form fields must remain locked while retrying a recorded RFQ");
         }
@@ -817,6 +820,9 @@ async function main() {
       }));
       if (state.attempts !== 0) throw new Error("EmailJS must not be invoked when lead intake is rate-limited");
       if (!state.whatsapp || !state.reference) throw new Error("rate-limited RFQ did not expose a reference and WhatsApp recovery link");
+      if (!(await page.locator("#exportSuccess").getAttribute("class") || "").includes("is-error")) {
+        throw new Error("rate-limited lead intake must use an error visual state, not a success state");
+      }
       const whatsappText = decodeURIComponent(state.whatsapp);
       for (const phrase of ["Nairobi", "Kenya", "Fuel filter", state.reference, "export-regression@example.invalid"]) {
         if (!whatsappText.includes(phrase)) throw new Error("WhatsApp fallback omitted " + phrase);
