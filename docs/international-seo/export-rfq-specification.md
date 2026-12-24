@@ -38,6 +38,15 @@ It does not display a broad list of selectable Incoterms until Souviks confirms 
 
 The GA4 conversion call uses the existing `generate_lead` event with lead type `export_rfq` immediately after the lead record is confirmed, whether or not the separate EmailJS notification succeeds. It is guarded to run once per pending RFQ reference, including notification retries. Personal contact details, parts notes and destinations are not sent as analytics event parameters.
 
+### Enquiry ownership, acknowledgement and access
+
+- **Monitoring owner:** Souvik monitors export quotation enquiries and owns follow-up.
+- **Initial acknowledgement:** Every new enquiry receives an initial acknowledgement within 2 hours. This is an acknowledgement commitment, not a quotation-delivery promise.
+- **Quotation timing:** Preparing the quotation may take longer depending on the requested items, technical/fitment checks, supplier availability, backorder sourcing and shipment-specific freight/compliance review. No fixed end-to-end quotation turnaround is promised.
+- **Authorised access only:** The live Supabase project was checked on 24 December 2026. `public.sales_leads` has RLS enabled; direct SELECT is not granted to `anon` or `authenticated`; anonymous callers cannot execute the staff lead-list RPC. Authenticated callers can reach that RPC, but it checks the trusted `app_metadata` role/roles claims and accepts only `admin`, `sales` or `owner`. Do not use user-editable `user_metadata` for authorisation.
+- **Privacy:** Contact details, destinations and parts requirements must be accessed and handled strictly under the current Souviks Privacy Policy. Access is limited to authorised staff; do not introduce a separate or conflicting retention promise.
+- **Deployment dependency:** The production migration list does not yet include `20261223150000_export_rfq_unbounded_details`. Apply and verify that migration through the release process before relying on uncapped long-RFQ storage in production. The PR branch contains the migration; the production RPC still has the earlier 4,000-character limit until it is applied.
+
 The EmailJS browser integration still exposes a public client key by design. The lead-record-before-send sequence reduces normal form spam and ensures recorded enquiries precede notification attempts, but it does not constitute a server-only email API or a challenge-response CAPTCHA. A stronger server-side submission/anti-abuse endpoint remains a future security enhancement if provider-side domain restrictions and current rate limiting are insufficient.
 
 ## Commercial and fulfilment rules
@@ -56,9 +65,9 @@ The EmailJS browser integration still exposes a public client key by design. The
 ## Launch gates still open
 
 - Run an end-to-end submission from each language variant and confirm delivery to `info@souviks.co.in`, correct template rendering, reference visibility and successful lead recording. A browser success state alone is not proof that the sales team received the message.
-- Confirm mailbox monitoring, named enquiry owner, response SLA and final quotation approver.
-- Complete mobile visual and keyboard/screen-reader review of all three page variants and the RFQ confirmation/error states.
-- Confirm privacy notice, retention period and staff access for contact details and RFQ notes.
+- Run real end-to-end RFQs in all three locales and verify Souvik receives the email notification and can find the full lead record. The two-hour initial acknowledgement is an owner-confirmed manual operating SLA; no automatic SLA timer or escalation alert is implemented.
+- Complete manual assistive-technology review (at least one desktop and one mobile screen-reader pass) of all three page variants and the RFQ confirmation/error/retry states after the automated axe and keyboard checks pass.
+- Re-verify the production staff roles and least-privilege CRM access at release; continue to apply the published Souviks Privacy Policy to enquiry data and retention.
 - Approve the operational Incoterm list and exact quotation template/required named-place fields before exposing any fixed terms as selectable choices.
 - Complete AD Code registration and validate export documentation for each shipment.
 - Verify SKU-level brand/provenance, country of origin, fitment, stock/backorder source, HS classification, packed dimensions/weight and commercial margin.
