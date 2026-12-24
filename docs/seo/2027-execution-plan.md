@@ -893,3 +893,15 @@ The SEO branch remains materially divergent from `main` (latest comparison befor
 **PR #291 branch integrity — 24 December:** the last exact compare against main, taken immediately before this ledger update, reported 513 commits ahead and 37 behind, with a 9,229-file PR diff (1,335,250 additions and 97,346 deletions). These are dated snapshot figures, not a live counter; subsequent ledger commits add further commits to the head. GitHub reports the PR as not mergeable. This is broader than the SEO-only work and contains catalogue/generated output; keep the PR Draft and do not merge or broadly rebase until a controlled branch reconciliation preserves newer main/catalogue state. The latest validator fix does not resolve this divergence.
 
 **Release boundary:** PR #291 remains Draft and unmerged. The measurement refresh and audit repair do not authorize publication, external outreach, paid activity, Merchant Center changes or production deployment.
+
+## Validation follow-up — 24 December 2026
+
+- [x] Corrected a second false failure in `scripts/audit/structured_data.py`: a suppression record may legitimately have no identified conflicting SKU when the reference is unverified rather than proven duplicated. A conflicting SKU remains mandatory evidence when the manifest supplies one; its catalogue identity, name, brand and part reference are validated. Both Texspin suppression records were checked against the branch catalogue.
+- [x] Removed all five trailing-whitespace lines identified by the exact-head `git diff --check` failure in `docs/seo/live-measurement-pulse-2026-12-16.md`.
+- [x] Rechecked both corrections in the committed source and manifest. Code commit: `c77ded1e12a15b1f11fe84836810595dede91b67`; whitespace cleanup commit: `8e0671c5fbbeec1d9f49d39fe181d1810e9ceab8`.
+- [ ] Run the exact-head generated-candidate validation, structured-data/Product/BreadcrumbList audit, full regression and preview checks. The latest scheduled validator on 24 December skipped its downstream jobs because the prior aggregate result for an older PR head was already completed; it is not a pass for these fixes.
+- [ ] Diagnose the separate preview-performance failure recorded on the earlier candidate: its diff-validation job failed on trailing whitespace in the measurement report, while the generated-candidate job failed at Product/BreadcrumbList structured-data validation. The first failure is corrected above; the preview must be rerun to confirm the second correction resolves the schema issue.
+
+**Branch safety:** no rebase, force-push or merge has been performed. The last exact comparison against `main`, before this ledger update, showed the SEO branch 517 commits ahead and 37 behind, with 9,229 files in the PR diff. This broad generated/catalogue divergence remains a release blocker; refresh must preserve current `main` catalogue, checkout, price-history and workflow changes.
+
+**Current release state:** PR #291 remains Draft, unmerged and not mergeable. A green result from another SHA or a scheduled run that skips its validation jobs must not be treated as completion.
