@@ -340,6 +340,28 @@ async function goto(page, url) {
   }
   return response;
 }
+async function runExportAxeAudit(page) {
+  if (!(await page.evaluate(() => Boolean(window.axe)))) {
+    await page.addScriptTag({ path: require.resolve("axe-core") });
+  }
+  return page.evaluate(async () => {
+    const result = await window.axe.run(document.querySelector("main"), {
+      runOnly: {
+        type: "tag",
+        values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+      },
+    });
+    return result.violations.map(violation => ({
+      id: violation.id,
+      impact: violation.impact,
+      description: violation.description,
+      nodes: violation.nodes.slice(0, 4).map(node => ({
+        target: node.target,
+        summary: node.failureSummary,
+      })),
+    }));
+  });
+}
 
 async function waitForProductListingReady(page) {
   // Listing cards ship in static HTML first; facet options and pagination are
@@ -722,6 +744,14 @@ async function main() {
         if (!(await page.locator("#exportSuccess").getAttribute("class") || "").includes("is-pending")) {
           throw new Error("recorded lead with failed email must use the pending-notification visual state");
         }
+        const pendingFocus = await page.evaluate(() => document.activeElement?.id || "");
+        if (pendingFocus !== "exportSuccess") {
+          throw new Error("pending notification state must move keyboard focus to the RFQ result panel");
+        }
+        const pendingAxe = await runExportAxeAudit(page);
+        if (pendingAxe.length) {
+          throw new Error("pending RFQ state axe violations: " + JSON.stringify(pendingAxe).slice(0, 2400));
+        }
         if (await page.locator("#exportName").isEnabled()) {
           throw new Error("form fields must remain locked while retrying a recorded RFQ");
         }
@@ -769,6 +799,67 @@ async function main() {
   }
 
 
+  await check("exports WCAG 2.1 AA axe audit across English, Hindi and Bengali", async () => {
+    for (const lang of LANGS) {
+      const context = await contextFor("desktop");
+      try {
+        const page = await context.newPage();
+        page.__view = "desktop";
+        await goto(page, BASE + langPath(lang, "exports"));
+        const violations = await runExportAxeAudit(page);
+        if (violations.length) {
+          throw new Error(lang + " axe violations: " + JSON.stringify(violations).slice(0, 3200));
+        }
+      } finally {
+        await context.close();
+      }
+    }
+    return "zero WCAG 2.1 A/AA and WCAG 2.2 AA axe violations on all three localized export pages";
+  });
+
+  await check("en/exports keyboard form order, focus visibility and native validation", async () => {
+    const context = await contextFor("desktop");
+    try {
+      const page = await context.newPage();
+      page.__view = "desktop";
+      await goto(page, BASE + "/en/exports");
+      const order = [
+        "exportCompany", "exportBuyer", "exportEmail", "exportPhone", "exportCountry",
+        "exportCity", "exportPostcode", "exportCurrency", "exportFreight", "exportIncoterm",
+        "exportAvailability", "exportVehicleMake", "exportVehicleModel", "exportEngine",
+        "exportNeedBy", "exportParts", "exportNotes", "exportConsent",
+      ];
+      await page.locator("#exportName").focus();
+      for (const expectedId of order) {
+        await page.keyboard.press("Tab");
+        const actualId = await page.evaluate(() => document.activeElement?.id || "");
+        if (actualId !== expectedId) {
+          throw new Error("Tab order expected " + expectedId + " but focused " + actualId);
+        }
+      }
+      await page.keyboard.press("Tab");
+      const submit = await page.evaluate(() => ({
+        id: document.activeElement?.className || "",
+        text: document.activeElement?.textContent?.trim() || "",
+        outlineWidth: getComputedStyle(document.activeElement).outlineWidth,
+        outlineStyle: getComputedStyle(document.activeElement).outlineStyle,
+      }));
+      if (!/Submit Export RFQ/i.test(submit.text)) {
+        throw new Error("keyboard focus did not advance from consent to the submit action");
+      }
+      if (parseFloat(submit.outlineWidth) < 2 || submit.outlineStyle === "none") {
+        throw new Error("submit action is missing its visible keyboard focus indicator");
+      }
+      await page.keyboard.press("Enter");
+      const firstInvalid = await page.evaluate(() => document.activeElement?.id || "");
+      if (firstInvalid !== "exportName") {
+        throw new Error("empty RFQ submission should focus the first required field; focused " + firstInvalid);
+      }
+      return "all RFQ controls follow DOM order; submit focus is visible; empty submit focuses the first required field";
+    } finally {
+      await context.close();
+    }
+  });
   await check("en/exports rate-limited lead intake blocks email and exposes WhatsApp recovery", async () => {
     const context = await contextFor("mobile");
     try {
