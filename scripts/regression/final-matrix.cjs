@@ -830,12 +830,26 @@ async function main() {
         "exportNeedBy", "exportParts", "exportNotes", "exportConsent",
       ];
       await page.locator("#exportName").focus();
+      let previousId = "exportName";
       for (const expectedId of order) {
-        await page.keyboard.press("Tab");
-        const actualId = await page.evaluate(() => document.activeElement?.id || "");
+        let actualId = "";
+        let nativeDateSegmentTabs = 0;
+        do {
+          await page.keyboard.press("Tab");
+          actualId = await page.evaluate(() => document.activeElement?.id || "");
+          // Chromium can expose the native date input's internal segments as separate
+          // Tab stops while document.activeElement remains the date input itself.
+          // Traverse those internal stops, but require the next form control to follow.
+          if (previousId === "exportNeedBy" && actualId === previousId) {
+            nativeDateSegmentTabs += 1;
+          } else {
+            break;
+          }
+        } while (nativeDateSegmentTabs < 4);
         if (actualId !== expectedId) {
           throw new Error("Tab order expected " + expectedId + " but focused " + actualId);
         }
+        previousId = expectedId;
       }
       await page.keyboard.press("Tab");
       const privacyLink = await page.evaluate(() => ({
