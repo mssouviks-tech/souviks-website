@@ -70,19 +70,35 @@ def load_catalogue() -> dict[str, dict]:
             raise SystemExit("Every Product schema identity suppression record must be an object")
         product_id = str(record.get("product_id") or "").strip()
         conflicting_id = str(record.get("conflicting_product_id") or "").strip()
+        expected_brand = str(record.get("expected_brand") or "").strip()
+        expected_name = str(record.get("expected_product_name") or "").strip()
+        expected_part_number = str(record.get("expected_part_number") or "").strip()
         product = catalogue.get(product_id)
-        conflicting = catalogue.get(conflicting_id)
         if (
-            not product_id or product_id in seen or not conflicting_id
-            or product is None or conflicting is None
-            or str(product.get("brand_name") or product.get("brand") or "").strip() != str(record.get("expected_brand") or "").strip()
-            or str(product.get("product_name") or product.get("name") or "").strip() != str(record.get("expected_product_name") or "").strip()
-            or str(product.get("part_number") or product.get("partNumber") or "").strip() != str(record.get("expected_part_number") or "").strip()
-            or str(conflicting.get("product_name") or conflicting.get("name") or "").strip() != str(record.get("conflicting_product_name") or "").strip()
-            or str(conflicting.get("brand_name") or conflicting.get("brand") or "").strip() != str(record.get("expected_brand") or "").strip()
-            or str(conflicting.get("part_number") or conflicting.get("partNumber") or "").strip() != str(record.get("expected_part_number") or "").strip()
+            not product_id or product_id in seen or product is None
+            or not expected_brand or not expected_name or not expected_part_number
+            or str(product.get("brand_name") or product.get("brand") or "").strip() != expected_brand
+            or str(product.get("product_name") or product.get("name") or "").strip() != expected_name
+            or str(product.get("part_number") or product.get("partNumber") or "").strip() != expected_part_number
         ):
             raise SystemExit(f"Product schema identity suppression evidence does not match catalogue for {product_id!r}")
+
+        # A conflicting SKU is optional: some references are unverified without
+        # a confirmed duplicate/collision record. When one is supplied, validate
+        # its exact identity and reference before suppressing the public identifier.
+        if conflicting_id:
+            conflicting = catalogue.get(conflicting_id)
+            conflicting_name = str(record.get("conflicting_product_name") or "").strip()
+            if (
+                conflicting is None or not conflicting_name
+                or str(conflicting.get("product_name") or conflicting.get("name") or "").strip() != conflicting_name
+                or str(conflicting.get("brand_name") or conflicting.get("brand") or "").strip() != expected_brand
+                or str(conflicting.get("part_number") or conflicting.get("partNumber") or "").strip() != expected_part_number
+            ):
+                raise SystemExit(f"Product schema identity conflict evidence does not match catalogue for {product_id!r}")
+        elif str(record.get("conflicting_product_name") or "").strip():
+            raise SystemExit(f"Product schema identity suppression for {product_id!r} names a conflicting product without its ID")
+
         seen.add(product_id)
         product["suppress_product_schema_identifiers"] = True
     return catalogue
