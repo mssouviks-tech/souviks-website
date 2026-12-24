@@ -145,7 +145,7 @@ assert.ok(/border-color:#6b7280/i.test(css) && /::placeholder[^}]*color:#6b7280/
   "RFQ control boundaries and placeholder text must not rely on low-contrast defaults");
 assert.ok(/global-sourcing-success\.is-pending\s+\.global-sourcing-success-kicker\{color:#92400e\}/i.test(css),
   "pending-state text must use an accessible dark amber, not the low-contrast warning tint");
-assert.ok(css.includes(".export-consent input[type=\\"checkbox\\"]") &&
+assert.ok(css.includes('.export-consent input[type="checkbox"]') &&
   /export-consent input\[type="checkbox"\][^}]*width:18px!important[^}]*min-height:18px!important/i.test(css),
   "privacy checkbox must be compact and must not inherit full-width text-input dimensions");
 assert.ok(css.includes(".export-consent label span") && css.includes(".export-incoterm-group"),
