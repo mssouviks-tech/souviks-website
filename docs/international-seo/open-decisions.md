@@ -16,6 +16,10 @@
 | Quote validity | 15 days | Default quotation expiry: 15 days |
 | Incoterms | Buyer may select | Offer only terms Souviks can fulfil; require named place/port and validate freight/insurance/clearance responsibilities |
 | RFQ inbox | info@souviks.co.in | Route export enquiries here |
+| Enquiry monitoring | Souvik | Souvik monitors export quotation enquiries and owns follow-up |
+| Initial acknowledgement | Within 2 hours | Acknowledge every new enquiry within 2 hours; no fixed quotation-preparation SLA because timing depends on requested items and checks |
+| Enquiry access | Authorised staff only | Production sales-lead table has RLS enabled; direct anon/authenticated reads are revoked; staff list RPC checks trusted admin/sales/owner app_metadata claims |
+| Privacy | Current Souviks Privacy Policy | Handle enquiry data strictly under the published policy; do not create a conflicting retention rule |
 | Fitment | Souviks internal team | Internal team is responsible for technical application verification |
 | Keywords | SEO workstream discretion | Research and prioritise by buyer intent, destination, demand evidence and competitive difficulty |
 
@@ -26,7 +30,7 @@
 3. **AD Code:** Confirm once bank/port registration is complete. This remains a launch gate for commercial export transactions.
 4. **Backorder source:** Provide or identify the approved import-source workbook and the process for checking supplier stock, origin, cost, lead time and cancellation risk per item.
 5. **Incoterms menu:** Approve the exact Incoterms 2020 terms available in the buyer selector. The quote team must validate named place, carriage, insurance, export/import clearance and tax responsibilities before confirming it in the quote.
-6. **Quote approver:** Confirm who signs off final export quotations and freight/tax assumptions. RFQ intake is assigned to info@souviks.co.in; final commercial approval is not yet named.
+6. **Final commercial sign-off:** Souvik monitors export quotation enquiries and owns follow-up. The two-hour commitment applies to the initial acknowledgement, not quotation delivery. Any additional approval rule for high-value, unusual or compliance-sensitive quotations should be documented before issuance.
 7. **Destination restrictions:** Export/compliance adviser and customs broker must maintain a country-by-country restriction and document matrix for relevant SKUs.
 
 ## Work proceeding without further answers
