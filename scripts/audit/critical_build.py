@@ -814,14 +814,18 @@ def hreflang_links(raw: str) -> dict[str, list[str]]:
 
 
 def validate_hreflang(path: Path, language: str, errors: list[str]) -> None:
-    """Require one exact alternate URL for every public language plus x-default."""
+    """Require exact alternate URLs for each localized page, including global export intent."""
     parts = path.relative_to(ROOT).parts
     stem = path.stem
 
-    # All language homepages alternate to the root English homepage and
-    # the language-prefixed Bengali/Hindi routes. /en/ is not the canonical
-    # English homepage; the root domain is.
-    if len(parts) == 2 and parts[0] in LANGUAGES and stem == "index":
+    if len(parts) == 2 and parts[0] in LANGUAGES and stem == "exports":
+        expected = {
+            "en": BASE + "/en/exports",
+            "bn-in": BASE + "/bn/exports",
+            "hi-in": BASE + "/hi/exports",
+            "x-default": BASE + "/en/exports",
+        }
+    elif len(parts) == 2 and parts[0] in LANGUAGES and stem == "index":
         expected = {
             "en": BASE + "/",
             "bn": BASE + "/bn/",
@@ -1551,7 +1555,7 @@ def validate_robots_and_sitemap_index(errors: list[str]) -> None:
 def validate_sitemaps(records_by_kind, errors: list[str]) -> None:
     static_names = {
         "index", "products", "brands", "categories", "vehicles",
-        "about", "business-buyers", "global-sourcing", "contact", "privacy-policy", "terms", "refund", "shipping",
+        "about", "business-buyers", "global-sourcing", "exports", "contact", "privacy-policy", "terms", "refund", "shipping",
     }
     expected = {
         "pages.xml": {

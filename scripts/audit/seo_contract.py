@@ -165,8 +165,14 @@ def expected_hreflang(path: Path) -> dict[str, str]:
     else:
         return {}
 
+    if route == "/exports":
+        # alternate_values() canonicalizes BCP 47 tags to lowercase before comparison.
+        language_codes = {"en": "en", "bn": "bn-in", "hi": "hi-in"}
+    else:
+        language_codes = {"en": "en", "bn": "bn", "hi": "hi"}
+
     alternates = {
-        language: (
+        language_codes[language]: (
             BASE + "/"
             if route == "/" and language == "en"
             else BASE + "/" + language + "/"
@@ -175,7 +181,7 @@ def expected_hreflang(path: Path) -> dict[str, str]:
         )
         for language in ("en", "bn", "hi")
     }
-    alternates["x-default"] = alternates["en"]
+    alternates["x-default"] = alternates[language_codes["en"]]
     return alternates
 
 

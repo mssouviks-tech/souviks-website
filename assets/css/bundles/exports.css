@@ -1,0 +1,52 @@
+/* Worldwide export landing page and RFQ additions. */
+.site-page.page-global-exports .global-sourcing-hero{--hero-image:url("/assets/images/hero/business-hero.webp?v=8ec1bb5cc442")}
+.site-page.page-global-exports .global-sourcing-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.site-page.page-global-exports .global-sourcing-capability-card,.site-page.page-global-exports .global-sourcing-cost-card{min-width:0}
+.site-page.page-global-exports .global-sourcing-cost-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.site-page.page-global-exports .global-sourcing-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.site-page.page-global-exports .global-sourcing-form-grid .form-group{min-width:0}
+.site-page.page-global-exports .global-sourcing-form input:not([type="checkbox"]),.site-page.page-global-exports .global-sourcing-form select,.site-page.page-global-exports .global-sourcing-form textarea{width:100%;max-width:100%;box-sizing:border-box}
+.site-page.page-global-exports .global-sourcing-form textarea{resize:vertical}
+.site-page.page-global-exports .global-sourcing-form .export-consent label{display:flex;align-items:flex-start;gap:10px}
+.site-page.page-global-exports .global-sourcing-form .export-consent input{flex:0 0 auto;margin-top:5px}
+.site-page.page-global-exports .export-fallback{margin:14px 0 0;color:var(--text-secondary,#5b6472);font-size:.9rem}
+.site-page.page-global-exports .global-sourcing-success{margin-bottom:18px}
+.site-page.page-global-exports .global-sourcing-success[hidden],.site-page.page-global-exports #globalExportForm[hidden]{display:none}
+.site-page.page-global-exports .global-sourcing-form-note{line-height:1.6}
+@media(max-width:760px){.site-page.page-global-exports .global-sourcing-capability-grid,.site-page.page-global-exports .global-sourcing-cost-grid,.site-page.page-global-exports .global-sourcing-form-grid{grid-template-columns:minmax(0,1fr)}}
+
+.site-page.page-global-exports .global-sourcing-catalogue-note{margin:10px 0 0;max-width:640px;color:var(--text-secondary,#5b6472);font-size:.88rem;line-height:1.55}
+.site-page.page-global-exports .global-sourcing-success.is-error{border-color:color-mix(in srgb,var(--color-danger) 35%,var(--border-color));border-left-color:var(--color-danger)}
+.site-page.page-global-exports .global-sourcing-success.is-error .global-sourcing-success-kicker{color:var(--color-danger)}
+.site-page.page-global-exports .global-sourcing-success.is-error .global-sourcing-success-reference{border-color:color-mix(in srgb,var(--color-danger) 50%,var(--border-color))}
+.site-page.page-global-exports .global-sourcing-success.is-pending{border-color:color-mix(in srgb,var(--color-warning) 40%,var(--border-color));border-left-color:var(--color-warning)}
+.site-page.page-global-exports .global-sourcing-success.is-pending .global-sourcing-success-kicker{color:var(--color-warning)}
+.site-page.page-global-exports .global-sourcing-success.is-pending .global-sourcing-success-reference{border-color:color-mix(in srgb,var(--color-warning) 55%,var(--border-color))}
+
+/* Export RFQ accessibility refinements. */
+.site-page.page-global-exports .global-sourcing-form input:not([type="checkbox"]),
+.site-page.page-global-exports .global-sourcing-form select,
+.site-page.page-global-exports .global-sourcing-form textarea{border-color:#6b7280}
+.site-page.page-global-exports .global-sourcing-form input::placeholder,
+.site-page.page-global-exports .global-sourcing-form textarea::placeholder{color:#6b7280;opacity:1}
+.site-page.page-global-exports .global-sourcing-form input:focus,
+.site-page.page-global-exports .global-sourcing-form select:focus,
+.site-page.page-global-exports .global-sourcing-form textarea:focus{outline:3px solid var(--color-primary,#d62828);outline-offset:2px;border-color:var(--color-primary,#d62828)}
+.site-page.page-global-exports .global-sourcing-form input[type="checkbox"]{accent-color:var(--color-primary,#d62828)}
+.site-page.page-global-exports .global-sourcing-form .export-consent a{text-decoration:underline;text-underline-offset:.14em}
+.site-page.page-global-exports .global-sourcing-success.is-pending .global-sourcing-success-kicker{color:#92400e}
+.site-page.page-global-exports .export-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+.site-page.page-global-exports .global-sourcing-form button:focus-visible,
+.site-page.page-global-exports .global-sourcing-form a:focus-visible,
+.site-page.page-global-exports .global-sourcing-form input[type="checkbox"]:focus-visible{outline:3px solid var(--color-primary,#d62828);outline-offset:3px}
+
+/* Export-page WCAG AA contrast corrections for inherited Global Sourcing components. */
+.site-page.page-global-exports .global-sourcing-capabilities .section-heading p{color:#5b6472}
+.site-page.page-global-exports .global-sourcing-capabilities .global-sourcing-capability-icon,
+.site-page.page-global-exports .global-sourcing-process .global-sourcing-step-number{color:#a61b1b}
+
+/* Export RFQ pending/success states: inherited muted text must meet WCAG AA. */
+.site-page.page-global-exports .global-sourcing-faq-note,
+.site-page.page-global-exports .global-sourcing-enquiry-copy > p,
+.site-page.page-global-exports .global-sourcing-success-reference > span{color:#5b6472}
