@@ -50,3 +50,12 @@
 .site-page.page-global-exports .global-sourcing-faq-note,
 .site-page.page-global-exports .global-sourcing-enquiry-copy > p,
 .site-page.page-global-exports .global-sourcing-success-reference > span{color:#5b6472}
+
+/* Keep the Incoterms selector and privacy consent usable at every viewport width. */
+.site-page.page-global-exports .global-sourcing-form .export-incoterm-group,
+.site-page.page-global-exports .global-sourcing-form .export-consent{grid-column:1 / -1;min-width:0}
+.site-page.page-global-exports .global-sourcing-form .export-incoterm-group select{width:100%;min-width:0;max-width:100%;font-size:.88rem}
+.site-page.page-global-exports .global-sourcing-form .export-incoterm-group .global-sourcing-form-note{display:block;margin:8px 0 0;line-height:1.5}
+.site-page.page-global-exports .global-sourcing-form .export-consent label{display:flex;align-items:flex-start;gap:11px;width:100%;margin:0;padding:12px 14px;border:1px solid #d1d5db;border-radius:9px;background:#f9fafb}
+.site-page.page-global-exports .global-sourcing-form .export-consent input[type="checkbox"]{display:block;flex:0 0 18px;width:18px!important;min-width:18px;max-width:18px;height:18px;min-height:18px!important;margin:3px 0 0!important;padding:0!important;box-sizing:border-box;accent-color:var(--color-primary,#d62828)}
+.site-page.page-global-exports .global-sourcing-form .export-consent label span{display:block;flex:1 1 auto;min-width:0;margin:0;line-height:1.55}
