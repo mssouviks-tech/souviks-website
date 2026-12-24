@@ -36,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const successReference = document.getElementById("exportSuccessReference");
   const whatsapp = document.getElementById("exportWhatsapp");
   const requirementCounter = document.getElementById("exportRequirementCount");
+  const requirementAnnouncement = document.getElementById("exportRequirementAnnouncement");
   const partsInput = document.getElementById("exportParts");
   const notesInput = document.getElementById("exportNotes");
   const counterMessages = {
@@ -43,15 +44,26 @@ document.addEventListener("DOMContentLoaded", () => {
     hi: count => "कुल दर्ज: " + count + " अक्षर",
     bn: count => "মোট লেখা: " + count + " অক্ষর"
   };
-  const updateRequirementCounter = () => {
+  let requirementAnnouncementTimer = null;
+  const updateRequirementCounter = (announce = false) => {
     if (!requirementCounter) return;
     const total = (partsInput?.value || "").length + (notesInput?.value || "").length;
     const locale = document.documentElement.lang || "en";
     const formatted = new Intl.NumberFormat(locale).format(total);
-    requirementCounter.textContent = (counterMessages[locale] || counterMessages.en)(formatted);
+    const message = (counterMessages[locale] || counterMessages.en)(formatted);
+    requirementCounter.textContent = message;
+
+    // Keep the visible count current without speaking on every keystroke.
+    // A polite screen-reader update is sent only after typing pauses.
+    if (announce && requirementAnnouncement) {
+      window.clearTimeout(requirementAnnouncementTimer);
+      requirementAnnouncementTimer = window.setTimeout(() => {
+        requirementAnnouncement.textContent = message;
+      }, 900);
+    }
   };
   [partsInput, notesInput].filter(Boolean).forEach(element => {
-    element.addEventListener("input", updateRequirementCounter);
+    element.addEventListener("input", () => updateRequirementCounter(true));
   });
   updateRequirementCounter();
   let submitting = false;
@@ -266,6 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
       submit.textContent = messages.sendingButton;
     }
     setStatus(messages.sending);
+    form.setAttribute("aria-busy", "true");
     try {
       // Persist through the existing IP-rate-limited RPC before sending EmailJS.
       // This prevents the normal browser flow from sending email when lead intake
@@ -307,15 +320,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (submission.leadRecorded) {
         // Keep the original values locked and reuse the same reference on retry.
         showReference(submission, messages.recordedDescription, messages.recordedTitle, "pending");
+        successPanel?.focus?.({ preventScroll: true });
         if (submit) submit.textContent = messages.retry;
         setStatus(messages.emailFailed(submission.leadId), "error");
       } else {
         showReference(submission, messages.recordingFailedDescription(submission.leadId), messages.recordingFailedTitle, "error");
+        successPanel?.focus?.({ preventScroll: true });
         lockFields(true);
         if (submit) submit.textContent = messages.retry;
         setStatus(messages.recordingFailed(submission.leadId), "error");
       }
     } finally {
+      form.removeAttribute("aria-busy");
       submitting = false;
       if (submit) {
         submit.disabled = false;
