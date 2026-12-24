@@ -45,3 +45,8 @@
 .site-page.page-global-exports .global-sourcing-capabilities .section-heading p{color:#5b6472}
 .site-page.page-global-exports .global-sourcing-capabilities .global-sourcing-capability-icon,
 .site-page.page-global-exports .global-sourcing-process .global-sourcing-step-number{color:#a61b1b}
+
+/* Export RFQ pending/success states: inherited muted text must meet WCAG AA. */
+.site-page.page-global-exports .global-sourcing-faq-note,
+.site-page.page-global-exports .global-sourcing-enquiry-copy > p,
+.site-page.page-global-exports .global-sourcing-success-reference > span{color:#5b6472}
