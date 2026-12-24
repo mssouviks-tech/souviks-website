@@ -394,8 +394,8 @@ This section supersedes the earlier 23 December pulse for the periods below. It 
 
 ### Google Search Console — page-level Web performance
 
-**Property:** sc-domain:souviks.co.in  
-**Window:** 26 November–23 December 2026, inclusive (28 days)  
+**Property:** sc-domain:souviks.co.in
+**Window:** 26 November–23 December 2026, inclusive (28 days)
 **Retrieved:** 24 December 2026; uncached page-filtered queries; finalized daily data; PAGE_LEVEL discrepancy correction.
 
 | Priority page | Clicks | Impressions | CTR | Average position |
@@ -428,9 +428,9 @@ GSC anonymises a substantial share of query impressions as (unknown); the follow
 
 ### Google Analytics 4 — current production-host event pulse
 
-**Property:** 556058033 / stream 15850488562 / Measurement ID G-FDLYP5QB8V  
-**Scope:** hostName equals www.souviks.co.in  
-**Window:** 17–23 December 2026, inclusive  
+**Property:** 556058033 / stream 15850488562 / Measurement ID G-FDLYP5QB8V
+**Scope:** hostName equals www.souviks.co.in
+**Window:** 17–23 December 2026, inclusive
 **Snapshot:** cached response produced 24 December 2026 at 00:38 IST.
 
 | Event | Event count |
