@@ -11,6 +11,7 @@ const langs = ["en", "hi", "bn"];
 const base = "https://www.souviks.co.in";
 const pages = Object.fromEntries(langs.map(lang => [lang, read(lang + "/exports.html")]));
 const homePages = Object.fromEntries(langs.map(lang => [lang, read(lang + "/index.html")]));
+const rootHome = read("index.html");
 const privacyPages = Object.fromEntries(langs.map(lang => [lang, read(lang + "/privacy-policy.html")]));
 const htmlLang = { en: "en", hi: "hi", bn: "bn" };
 const incotermCodes = ["EXW", "FCA", "CPT", "CIP", "DAP", "DPU", "DDP", "FAS", "FOB", "CFR", "CIF"];
@@ -188,6 +189,7 @@ assert.ok(finalMatrix.includes('emailCall.service !== "service_trsy6ll"'), "brow
 for (const lang of langs) {
   assert.ok(sitemap.includes(base + "/" + lang + "/exports"), "sitemap must include " + lang + " exports URL");
 }
+assert.ok(rootHome.includes('href="/en/exports"'), "canonical root homepage must expose the International Exports route");
 assert.ok(originalImportPage.includes("INTERNATIONAL PROCUREMENT"), "existing inbound global-sourcing page must remain intact");
 assert.ok(originalImportPage.includes("eligible Indian businesses"), "inbound global-sourcing purpose must not be overwritten");
 
