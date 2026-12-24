@@ -838,6 +838,14 @@ async function main() {
         }
       }
       await page.keyboard.press("Tab");
+      const privacyLink = await page.evaluate(() => ({
+        href: document.activeElement?.getAttribute("href") || "",
+        text: document.activeElement?.textContent?.trim() || "",
+      }));
+      if (!/privacy-policy/.test(privacyLink.href) || !/Privacy Policy/i.test(privacyLink.text)) {
+        throw new Error("keyboard focus should reach the Privacy Policy link after the consent checkbox");
+      }
+      await page.keyboard.press("Tab");
       const submit = await page.evaluate(() => ({
         id: document.activeElement?.className || "",
         text: document.activeElement?.textContent?.trim() || "",
@@ -845,7 +853,7 @@ async function main() {
         outlineStyle: getComputedStyle(document.activeElement).outlineStyle,
       }));
       if (!/Submit Export RFQ/i.test(submit.text)) {
-        throw new Error("keyboard focus did not advance from consent to the submit action");
+        throw new Error("keyboard focus did not advance from the Privacy Policy link to the submit action");
       }
       if (parseFloat(submit.outlineWidth) < 2 || submit.outlineStyle === "none") {
         throw new Error("submit action is missing its visible keyboard focus indicator");
