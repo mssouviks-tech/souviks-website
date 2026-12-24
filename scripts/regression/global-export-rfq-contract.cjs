@@ -10,8 +10,10 @@ const read = relative => fs.readFileSync(path.join(root, relative), "utf8");
 const langs = ["en", "hi", "bn"];
 const base = "https://www.souviks.co.in";
 const pages = Object.fromEntries(langs.map(lang => [lang, read(lang + "/exports.html")]));
+const homePages = Object.fromEntries(langs.map(lang => [lang, read(lang + "/index.html")]));
 const privacyPages = Object.fromEntries(langs.map(lang => [lang, read(lang + "/privacy-policy.html")]));
 const htmlLang = { en: "en", hi: "hi", bn: "bn" };
+const incotermCodes = ["EXW", "FCA", "CPT", "CIP", "DAP", "DPU", "DDP", "FAS", "FOB", "CFR", "CIF"];
 
 function assertOne(text, pattern, message) {
   const matches = text.match(pattern) || [];
@@ -86,8 +88,15 @@ for (const lang of langs) {
   const incotermStart = html.indexOf('<select id="exportIncoterm"');
   const incotermEnd = html.indexOf("</select>", incotermStart);
   const incotermSelect = incotermStart >= 0 && incotermEnd >= 0 ? html.slice(incotermStart, incotermEnd + 9) : "";
-  assert.ok(incotermSelect.includes('value="advise"') && incotermSelect.includes('value="other_preference"'), lang + " must allow advise / unapproved preference only");
-  assert.ok(!/value="(?:EXW|FCA|FAS|FOB|CFR|CIF|CPT|CIP|DAP|DPU|DDP_request)"/.test(incotermSelect), lang + " must not present unapproved Incoterms as selectable commitments");
+  assert.ok(incotermSelect.includes('value="advise"'), lang + " must allow the buyer to request advice");
+  const selectableIncoterms = [...incotermSelect.matchAll(/<option value="([A-Z]{3})"/g)].map(match => match[1]);
+  assert.deepEqual(selectableIncoterms, incotermCodes, lang + " must offer all 11 Incoterms 2020 rules in transport-mode groups");
+  assert.ok(incotermSelect.includes("Rules for any mode of transport") || incotermSelect.includes("किसी भी परिवहन माध्यम") || incotermSelect.includes("যেকোনো পরিবহন মাধ্যম"), lang + " must group the all-mode Incoterms");
+  assert.ok(incotermSelect.includes("Rules for sea and inland waterway transport") || incotermSelect.includes("समुद्री और अंतर्देशीय जलमार्ग") || incotermSelect.includes("সমুদ্র ও অভ্যন্তরীণ জলপথ"), lang + " must group the sea / inland-waterway Incoterms");
+  assert.ok(html.includes('class="form-group export-incoterm-group"') && html.includes('aria-describedby="exportIncotermHelp"'), lang + " Incoterm selector must be full-width and have associated guidance");
+  assert.ok(!incotermSelect.includes('value="other_preference"'), lang + " must not retain the obsolete notes-only Incoterm option");
+  const home = homePages[lang];
+  assert.ok(home.includes('href="/' + lang + '/exports"'), lang + " homepage must expose the International Exports route");
   for (const field of [
     "exportName", "exportCompany", "exportBuyer", "exportEmail", "exportPhone",
     "exportCountry", "exportCity", "exportPostcode", "exportCurrency",
@@ -148,7 +157,11 @@ const countryCodeJson = countryCodeLine.slice(countryCodeLine.indexOf("[")).trim
 const countryCodes = JSON.parse(countryCodeJson.endsWith(";") ? countryCodeJson.slice(0, -1) : countryCodeJson);
 assert.equal(countryCodes.length, 249, "ISO 3166-1 country suggestion list must cover 249 entries");
 assert.equal(new Set(countryCodes).size, 249, "ISO 3166-1 country codes must be unique");
-assert.ok(formRuntime.includes('other_preference: "Buyer has a preferred Incoterm; details are in the additional notes"'), "RFQ email must explain that a requested term needs further review");
+for (const code of incotermCodes) {
+  assert.ok(formRuntime.includes(code + ': "' + code + " — "), "RFQ email and WhatsApp recovery must include the readable " + code + " Incoterm label");
+}
+assert.ok(formRuntime.includes('advise: "Please advise based on the shipment"'), "RFQ email must retain the advice option");
+
 assert.ok(attribution.includes('"rfq_guest"'), "lead attribution must support the guest RFQ type");
 assert.ok(attribution.includes('^(ENQ|RFQ)-[0-9]{10,20}$'), "RFQ reference format must match attribution validation");
 
