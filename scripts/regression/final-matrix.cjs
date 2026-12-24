@@ -722,12 +722,13 @@ async function main() {
         await page.locator("#exportBuyer").selectOption("importer");
         await page.locator("#exportEmail").fill("export-regression@example.invalid");
         await page.locator("#exportPhone").fill("+254700000000");
-        await page.locator("#exportCity").fill("Nairobi");
+        await page.locator("#exportCity").fill("Mombasa");
+        await page.locator("#exportPostcode").fill("Mombasa Port");
         await page.locator("#exportCurrency").selectOption("USD");
-        await page.locator("#exportFreight").selectOption("courier");
-        await page.locator("#exportIncoterm").selectOption("other_preference");
+        await page.locator("#exportFreight").selectOption("sea");
+        await page.locator("#exportIncoterm").selectOption("CIF");
         await page.locator("#exportParts").fill("Fuel filter — quantity 10\nOil filter — quantity 10");
-        await page.locator("#exportNotes").fill("Preferred term: DAP Nairobi; for review only.");
+        await page.locator("#exportNotes").fill("Requested term: CIF Mombasa; for review only.");
         await page.locator("#exportConsent").check();
         await page.locator("#globalExportForm button[type=submit]").click();
 
@@ -778,11 +779,11 @@ async function main() {
         if (emailCall.service !== "service_trsy6ll" || emailCall.template !== "template_gpvlrc8") {
           throw new Error("export enquiry used an unexpected EmailJS service/template");
         }
-        if (!String(emailCall.payload?.message || "").includes("Nairobi, Kenya")) {
+        if (!String(emailCall.payload?.message || "").includes("Mombasa, Kenya")) {
           throw new Error("export notification omitted its destination");
         }
-        if (!String(emailCall.payload?.message || "").includes("Buyer has a preferred Incoterm")) {
-          throw new Error("export notification omitted the review-only Incoterm preference");
+        if (!String(emailCall.payload?.message || "").includes("CIF — Cost Insurance and Freight")) {
+          throw new Error("export notification omitted the selected Incoterm and its full rule name");
         }
         if (!String(emailCall.payload?.message || "").includes(reference)) {
           throw new Error("export notification omitted its RFQ reference");
