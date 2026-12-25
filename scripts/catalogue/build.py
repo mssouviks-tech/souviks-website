@@ -3084,6 +3084,7 @@ def reconcile_catalogue_projections():
             data["product_name"] = name
             data["name"] = name
             data["applications"] = public_applications(product.get("applications"))
+            data["vehicles"] = arr(product.get("vehicles"))
     
             data["subcategory_id"] = text(product.get("subcategory_id"))
             data["subcategory_name"] = text(product.get("subcategory_name") or product.get("subcategory"))
