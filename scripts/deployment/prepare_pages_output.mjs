@@ -32,6 +32,7 @@ const REQUIRED_FUNCTION_FILES = [
 ];
 
 const FILTERED_FILENAMES = new Set([".DS_Store", "Thumbs.db"]);
+const IN_PLACE = process.argv.includes("--in-place");
 
 async function assertType(path, type) {
   const absolute = resolve(ROOT, path);
@@ -142,15 +143,59 @@ async function main() {
     );
   }
 
-  console.log(
-    `Cloudflare Pages output ready: ${files.toLocaleString("en-US")} files, ${(bytes / (1024 ** 2)).toFixed(1)} MiB in dist/ (limit: ${configuredLimit.toLocaleString("en-US")}).`,
-  );
-  console.log(
-    "Only public site content, locale pages, assets, sitemap/discovery files and Pages routing metadata are included.",
-  );
-  console.log(
-    "The root ./functions directory remains outside dist/ and is compiled separately by Cloudflare Pages.",
-  );
+  if (IN_PLACE) {
+    // Cloudflare's Git integration uploads the configured output directory.
+    // The project currently uses the repository root, so replace that build
+    // workspace with the exact allowlisted payload rather than exposing
+    // repository-only docs, tooling, dependency trees or configuration files.
+    for (const directory of PUBLIC_DIRECTORIES) {
+      const destination = resolve(ROOT, directory);
+      await rm(destination, { recursive: true, force: true });
+      await cp(resolve(OUTPUT, directory), destination, { recursive: true, force: true });
+    }
+
+    for (const file of PUBLIC_FILES) {
+      await copyFile(resolve(OUTPUT, file), resolve(ROOT, file));
+    }
+
+    await rm(OUTPUT, { recursive: true, force: true });
+
+    // Pages Functions are discovered from the root /functions directory,
+    // separately from the static assets; preserve them for Worker compilation.
+    const keepDirectories = new Set([...PUBLIC_DIRECTORIES, "functions"]);
+    const keepFiles = new Set(PUBLIC_FILES);
+    for (const entry of await readdir(ROOT, { withFileTypes: true })) {
+      if (keepDirectories.has(entry.name) || keepFiles.has(entry.name)) continue;
+      await rm(resolve(ROOT, entry.name), { recursive: true, force: true });
+    }
+
+    const rootOutput = await countFiles(ROOT);
+    if (rootOutput.files > configuredLimit) {
+      throw new Error(
+        `Sanitized Cloudflare Pages root contains ${rootOutput.files.toLocaleString("en-US")} files, exceeding the configured ${configuredLimit.toLocaleString("en-US")} file limit.`,
+      );
+    }
+
+    console.log(
+      `Cloudflare Pages root prepared: ${rootOutput.files.toLocaleString("en-US")} files, ${(rootOutput.bytes / (1024 ** 2)).toFixed(1)} MiB (limit: ${configuredLimit.toLocaleString("en-US")}).`,
+    );
+    console.log(
+      "Only allowlisted public pages, assets, locale bundles, sitemap/discovery files and routing metadata remain.",
+    );
+    console.log(
+      "The root ./functions directory is preserved separately for Cloudflare Pages Functions compilation.",
+    );
+  } else {
+    console.log(
+      `Cloudflare Pages output ready: ${files.toLocaleString("en-US")} files, ${(bytes / (1024 ** 2)).toFixed(1)} MiB in dist/ (limit: ${configuredLimit.toLocaleString("en-US")}).`,
+    );
+    console.log(
+      "Only public site content, locale pages, assets, sitemap/discovery files and Pages routing metadata are included.",
+    );
+    console.log(
+      "The root ./functions directory remains outside dist/ and is compiled separately by Cloudflare Pages.",
+    );
+  }
 }
 
 async function assertOutputFile(relativePath) {

@@ -915,3 +915,16 @@ The SEO branch remains materially divergent from `main` (latest comparison befor
 - [ ] If the new preview still fails, inspect the Cloudflare build log; GitHub's check summary does not include the failure reason.
 
 **Deployment boundary:** This update targets the PR branch only. No merge, rebase, force-push, production deployment or Cloudflare dashboard setting change was made.
+
+
+## Cloudflare Pages file-limit remediation — 25 December 2026
+
+- [x] Read the Cloudflare deployment log for `f041d73`: no Build command was configured, so Pages skipped the build and attempted to upload the repository root.
+- [x] Reconciled the repository file tree against the Pages Free-plan 20,000-file cap. PR #291 has 21,274 tracked files; after the 1,252 `node_modules` files Cloudflare excludes, the root still has 20,022 files. Current `main` has 21,217 tracked files and 19,965 after the same exclusion, which explains why main deploys while the PR preview exceeds the cap by 22 files.
+- [x] Changed the PR `build:pages` command to run the JavaScript build and then stage the allowlisted public payload. Its `--in-place` mode restores only public site files/directories in the configured root output workspace, removes repository-only files (docs, scripts, dependencies and config), and preserves `/functions` for separate Pages Functions compilation. It also verifies the final root file count against the Pages limit.
+- [ ] Cloudflare project setting still requires a Build command: set **Build command** to `npm run build:pages`. Keep the existing repository-root build output directory and root directory unchanged; this implementation sanitizes that root during the build and does not require a dashboard output-path change.
+- [ ] Retry the latest preview after the Cloudflare Build command is saved. Confirm the log shows the build command executing and the sanitized file count below 20,000, then verify the generated preview and Functions.
+
+**Production safety:** no Cloudflare dashboard setting was changed from this session. Setting the project-level Build command applies to production and preview builds: current `main` already exposes `build:pages` as the JavaScript build, and its root file count is below 20,000. After PR #291 is eventually integrated, the in-place allowlist staging logic becomes available on main as well. No production deploy, merge or branch reconciliation was performed.
+
+Cloudflare references: [Pages build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/) and [Pages limits](https://developers.cloudflare.com/pages/platform/limits/).
