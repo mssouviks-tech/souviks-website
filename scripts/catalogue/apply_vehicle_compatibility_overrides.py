@@ -87,7 +87,30 @@ def main() -> int:
     if len(by_id) != len(records):
         raise SystemExit("Canonical catalogue contains duplicate or blank product IDs.")
 
-    changes = 0
+    products_path = ROOT / "assets" / "data" / "products.json"
+    search_path = ROOT / "assets" / "data" / "search.json"
+    products = read_json(products_path)
+    search = read_json(search_path)
+    if not isinstance(products, list) or not isinstance(search, list):
+        raise SystemExit("Public product and search projections must be JSON arrays.")
+
+    products_by_id: dict[str, list[dict[str, Any]]] = {}
+    for record in products:
+        if isinstance(record, dict):
+            identifier = str(record.get("id") or "").strip()
+            if identifier:
+                products_by_id.setdefault(identifier, []).append(record)
+
+    search_by_id: dict[str, list[dict[str, Any]]] = {}
+    for record in search:
+        if isinstance(record, dict) and record.get("type") == "product":
+            identifier = str(record.get("id") or "").strip()
+            if identifier:
+                search_by_id.setdefault(identifier, []).append(record)
+
+    canonical_changes = 0
+    product_projection_changes = 0
+    search_projection_changes = 0
     for product_id, expected in EXPECTED.items():
         product = by_id.get(product_id)
         if product is None or product.get("active") is False:
@@ -110,25 +133,69 @@ def main() -> int:
 
         current = product.get("vehicles")
         if not isinstance(current, list):
-            raise SystemExit(f"{product_id} vehicle mapping must be a list.")
+            raise SystemExit(f"{product_id} canonical vehicle mapping must be a list.")
         current = [str(value).strip() for value in current if str(value or "").strip()]
-        if current == expected["after"]:
-            continue
-        if current != expected["before"]:
+        if current not in (expected["before"], expected["after"]):
             raise SystemExit(
-                f"Refusing to overwrite unexpected vehicle mappings for {product_id}: {current!r}"
+                f"Refusing to overwrite unexpected canonical vehicle mappings for {product_id}: {current!r}"
             )
-        product["vehicles"] = list(expected["after"])
-        changes += 1
+        if current != expected["after"]:
+            product["vehicles"] = list(expected["after"])
+            canonical_changes += 1
 
-    if changes:
-        write_json(CATALOGUE_PATH, catalogue)
+        public_records = products_by_id.get(product_id, [])
+        if len(public_records) != 1 or public_records[0].get("active") is False:
+            raise SystemExit(
+                f"{product_id} must have exactly one active public products.json projection."
+            )
+        public_record = public_records[0]
+        public_vehicles = public_record.get("vehicles")
+        if not isinstance(public_vehicles, list):
+            raise SystemExit(f"{product_id} public products.json vehicle mapping must be a list.")
+        public_vehicles = [str(value).strip() for value in public_vehicles if str(value or "").strip()]
+        if public_vehicles not in (expected["before"], expected["after"]):
+            raise SystemExit(
+                f"Refusing to overwrite unexpected products.json vehicle mappings for {product_id}: {public_vehicles!r}"
+            )
+        if public_vehicles != expected["after"]:
+            public_record["vehicles"] = list(expected["after"])
+            product_projection_changes += 1
+
+        search_records = search_by_id.get(product_id, [])
+        if len(search_records) != 1:
+            raise SystemExit(
+                f"{product_id} must have exactly one product-search projection."
+            )
+        search_record = search_records[0]
+        search_vehicles = search_record.get("vehicles")
+        if not isinstance(search_vehicles, list):
+            raise SystemExit(f"{product_id} product-search vehicle mapping must be a list.")
+        search_vehicles = [str(value).strip() for value in search_vehicles if str(value or "").strip()]
+        if search_vehicles not in (expected["before"], expected["after"]):
+            raise SystemExit(
+                f"Refusing to overwrite unexpected search.json vehicle mappings for {product_id}: {search_vehicles!r}"
+            )
+        if search_vehicles != expected["after"]:
+            search_record["vehicles"] = list(expected["after"])
+            search_projection_changes += 1
+        keywords = search_record.get("keywords")
+        if not isinstance(keywords, list):
+            keywords = []
+        if "Tata LPT" not in [str(value).strip() for value in keywords]:
+            search_record["keywords"] = [*keywords, "Tata LPT"]
+
+    # Persist only after all canonical and public projection records pass their
+    # identity and before/after guards. This keeps the approved mapping atomic.
+    write_json(CATALOGUE_PATH, catalogue)
+    write_json(products_path, products)
+    write_json(search_path, search)
 
     print(
         "Tata LPT family application overlay passed: "
         f"{len(EXPECTED)} product identities retained; "
-        f"{changes} canonical vehicle mappings updated; approved descriptions verified; existing Tata 2515/3515 mappings preserved; "
-        "exact LPT variant confirmation remains required."
+        f"{canonical_changes} canonical, {product_projection_changes} public product and "
+        f"{search_projection_changes} search vehicle mappings updated; "
+        "existing Tata 2515/3515 applications preserved; exact LPT variant confirmation remains required."
     )
     return 0
 
