@@ -71,9 +71,9 @@ A live HTML check was run against the Cloudflare PR preview (not the production 
 | Tata LPT | Tata LPT Spare Parts | Tata LPT | 11 |
 | Tata Ace | Tata Ace Spare Parts | Tata Ace | 10 |
 
-The preview therefore verifies that descriptive title metadata and the product-group sections are generated for this sample. The H1s remain unchanged; the category H1 overrides are intentionally disabled until content approval. This is a template/output check, not a Google URL Inspection, a full visual mobile QA, proof of query-to-page relevance, or a production deployment. The Open Graph URL metadata points to each production URL. This check did not independently establish the HTML `rel=canonical` target or Google's selected canonical; no routing or canonical change is proposed here.
+Historical 13 December preview verification: descriptive title metadata and product-group sections were generated, while H1 overrides were then intentionally disabled pending approval. On 25 December, the owner approved and enabled the five English category H1 rewrites; the new generated output is subject to current-head CI verification. This is a template/output check, not a Google URL Inspection, a full visual mobile QA, proof of query-to-page relevance, or a production deployment. The Open Graph URL metadata points to each production URL. This check did not independently establish the HTML `rel=canonical` target or Google's selected canonical; no routing or canonical change is proposed here.
 
-**Next gate:** page-filtered query evidence is now available. Query-informed English first-screen copy is staged for Filters and Suspension & Steering, and a clearer Tata Genuine Parts title is staged. Verify all generated outputs, inspect visual mobile rendering, and review every fitment/product-group claim before release; H1 changes remain approval-gated.
+**Next gate:** page-filtered query evidence is now available. Query-informed English first-screen copy is staged for Filters and Suspension & Steering, and a clearer Tata Genuine Parts title is staged. Verify all generated outputs, inspect visual mobile rendering, and review every fitment/product-group claim before release; the H1 approval gate was subsequently closed on 25 December and output generation remains to be verified.
 ---
 
 ## 1. Filters category
@@ -92,7 +92,7 @@ Recorded brands include Bosch, Delphi-TVS, Fleetguard, Leyparts, Mahle, Tata Aut
 
 ### Recommended page treatment
 - Retain the existing category URL and catalogue-generated product galleries.
-- Use a more specific H1 such as “Commercial Vehicle Filters” only if the five-category H1 update is approved in the final content review.
+- Apply the owner-approved English H1 “Commercial Vehicle Filters”; the canonical category record enables this override. Verify generated English HTML in the current candidate.
 - The generator now replaces the generic first-screen vehicle list with a factual filter-range introduction covering the catalogue's actual air, coolant, fuel, hydraulic and oil filters, filter elements, heads, housings and fuel-water separators.
 - Put a short part-identification prompt near the top: use the existing filter/manufacturer reference, engine model and vehicle variant; confirm the exact application before ordering.
 - Expose actual brand and subcategory navigation as crawlable links, not only JavaScript filter controls.
