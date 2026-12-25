@@ -232,7 +232,7 @@ def main():
 
     if inserted or updated:
         CATALOGUE_PATH.write_text(
-        json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(catalogue, ensure_ascii=False, indent=2) + chr(10),
             encoding="utf-8",
         )
     # Rebuild category and Fleetguard-brand membership projections from the
