@@ -127,7 +127,7 @@ const refactor = read("scripts/js/refactor.py");
 const sitemap = read("sitemaps/pages.xml");
 const finalMatrix = read("scripts/regression/final-matrix.cjs");
 const exportCss = read("assets/css/bundles/exports.css");
-const leadDetailsMigration = read("supabase/migrations/20261223150000_export_rfq_unbounded_details.sql");
+const leadDetailsMigration = read("supabase/migrations/20261225172118_export_rfq_unbounded_details.sql");
 
 assert.ok(formRuntime.includes('const leadId = "RFQ-" + Date.now()'), "export RFQ must generate a reference accepted by attribution");
 assert.ok(formRuntime.includes('window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload)'), "export RFQ must send through the existing Souviks EmailJS service/template");
