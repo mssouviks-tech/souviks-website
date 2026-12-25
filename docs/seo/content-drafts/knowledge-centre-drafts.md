@@ -29,7 +29,7 @@ A useful way to understand the system is to group components by their role:
 - **Mechanical linkage:** on relevant drum-brake arrangements, an automatic or manual slack-adjuster assembly forms part of the mechanical linkage. The exact design and application must be confirmed from the axle/brake specification.
 - **Foundation brake and electronic systems:** drum or disc brake hardware and any ABS/EBS equipment must be treated as a matched vehicle system, not as generic interchangeable parts.
 
-ZF's commercial-vehicle technical library lists dedicated references for truck/tractor air systems, air-brake actuators, brake chambers, automatic slack adjusters, air compressors and air-dryer cartridges. These references are the starting point for a reviewer to verify component names and system boundaries. They are not a substitute for the vehicle's own service information.
+ZF's public commercial-vehicle material confirms several of these component roles: its engine-driven compressors generate pressurised air for braking and air-suspension systems; its System Saver air dryers remove moisture and fine oil aerosols from the compressed-air supply; its brake-chamber range includes service and spring-brake variants for air-disc and drum-brake applications; and its automatic slack adjusters maintain running clearance between brake lining and drum while transmitting force from the brake chamber. These pages establish general component terminology, not compatibility between individual references. The exact vehicle and component manufacturer's service information remains the authority for an application.
 
 ### Identifying the right part
 
@@ -54,10 +54,11 @@ Link to the Air System category and WABCO/TVS Girling brand pages where the prod
 
 ### Source register
 
-- ZF Commercial Vehicle Solutions, **Air Dryers** — public product overview of air-dryer configurations, cartridges, purge valves and air-system protection: https://www.zf.com/products/en/cv/products_64542.html
-- ZF Commercial Vehicle Solutions, **Brake Chambers** — public overview of service and spring brake chambers, including air-disc and drum-brake product variants: https://www.zf.com/products/en/cv/products_64635.html
-- ZF, **System Saver Twin Cartridge Air Dryers (TP971)** — public technical sheet with a labelled compressed-air-system schematic. Use it only to check component naming and system relationships; do not reproduce the diagram without permission: https://www.zf.com/products/media/automotive/cv/literature_downloads_wna/truck_solutions/air_processing_technical_publications/TP971.pdf
-- ZF Commercial Vehicle Solutions literature/download centre — source for current truck/tractor air-system, actuator, brake-chamber, slack-adjuster and compressor publications. Check the applicable document revision and vehicle scope before relying on a publication: https://www.zf.com/products/en/cv/footer/downloads/downloads.html
+- ZF Commercial Vehicle Solutions, **Engine Driven Compressors** — public description stating that the compressors generate pressurised air used in braking systems, air suspension and other air-based applications: https://www.zf.com/products/en/cv/products_66249.html
+- ZF Commercial Vehicle Solutions, **Air Dryers** — public product overview of air-dryer configurations, cartridges, purge valves and removal of humidity/fine oil aerosols from the air supply: https://www.zf.com/products/en/cv/products_64542.html
+- ZF Commercial Vehicle Solutions, **Brake Chambers** — public overview of service and spring-brake chamber variants for air-disc and drum-brake applications: https://www.zf.com/products/en/cv/products_64635.html
+- ZF Commercial Vehicle Solutions, **Automatic Slack Adjusters** — public overview of running-clearance control and force transmission between brake chamber and drum brake on commercial vehicles: https://www.zf.com/products/en/cv/products_64733.html
+- ZF Commercial Vehicle Solutions literature/download centre — use only to locate the exact current truck/tractor publication required for a vehicle-specific question; confirm its revision and application scope before relying on it: https://www.zf.com/products/en/cv/footer/downloads/downloads.html
 
 **Assigned reviewer:** Souvik Sadhu, Procurement Head.
 **Reviewer tasks:** Check each component statement against the cited ZF material and note the document/revision supporting it; retain the warning that part similarity does not prove interchangeability; omit repair, installation or adjustment instructions not directly supported by the exact applicable manufacturer document. Do not reuse ZF diagrams, photos or tables without permission.
@@ -78,15 +79,11 @@ Filters perform different jobs in different parts of a commercial-vehicle system
 
 ### Fuel filtration and water separation
 
-A primary fuel filter/water separator is commonly used to separate water and capture larger contamination before fuel reaches downstream fuel-system components. A secondary fuel filter provides finer contaminant control. The location, media, efficiency, micron rating and service requirements depend on the engine and filtration design.
-
-Donaldson's technical explanation distinguishes primary fuel filtration/water separation from secondary fuel filtration. It describes the primary stage as protecting the transfer-pump side and the secondary stage as providing finer filtration for sensitive downstream components. The numerical efficiency or micron examples in any manufacturer's literature must not be reused as universal specifications.
+A primary fuel filter/water separator is used to manage water in the fuel supply and protect upstream fuel-system components. In Donaldson's published explanation, the primary stage is described as separating water and protecting the transfer pump, while a secondary filter provides finer particulate protection for sensitive downstream fuel-injection components. The arrangement and filtration specification depend on the exact engine and fuel-system design. Do not convert any manufacturer's micron or efficiency figures into universal specifications.
 
 ### Air filtration
 
-The correct air filter is not identified by outer appearance alone. Donaldson's heavy-duty air-intake guidance warns against substituting a filter with a different model number unless the manufacturer explicitly recommends the replacement as an upgrade. A small dimensional or sealing difference can affect the fit and filtration system.
-
-Donaldson also explains that air-filter service-life assessment should use the engine or equipment manufacturer's restriction limits and suitable restriction-measurement equipment. A filter's visual dirtiness alone is not a reliable service-life indicator. Souviks should not publish a universal replacement interval.
+The correct air filter should be selected using the exact engine/equipment application and the manufacturer's filter reference or approved cross-reference. Similar appearance is not evidence of a correct seal, media specification or fit. Donaldson explains that engine-air filtration performance is assessed using air-filtration test methods rather than simply assigning a liquid-filter-style micron rating. It also recommends monitoring intake restriction and following the engine manufacturer's maximum restriction specification instead of judging service life from appearance alone. Souviks should not publish a universal replacement interval or air-filter micron value.
 
 ### Oil filtration
 
@@ -111,9 +108,10 @@ Link to Filters and its relevant subcategories (Air Filter, Fuel Filter, Fuel Wa
 
 ### Source register
 
-- Cummins, **Fleetguard** — manufacturer overview of Fleetguard filtration families, including air, fuel, lube and hydraulic filtration and the relationship to Cummins engines: https://www.cummins.com/en-in/eu/parts/fleetguard
-- Donaldson, **The Evolution of Fuel Filtration** — public technical article covering particulate and water-contamination control in heavy-duty fuel systems. Any numeric filtration targets in this article are source-specific and must not be presented as universal requirements: https://www.donaldson.com/en/resources/technical-articles/fuel-filtration-evolution/
-- Donaldson, **Air Intake Systems Product Guide** — public catalogue covering heavy-duty engine air cleaners, configurations and application examples. Use only the product family and operating context actually described in the guide: https://www.donaldson.com/content/dam/donaldson/engine-hydraulics-bulk/catalogs/air-intake/north-america/F110027-ENG/Air-Intake-Systems-Product-Guide.pdf
+- Cummins, **Fleetguard** — manufacturer overview of Fleetguard filtration families, including air, fuel, lube and hydraulic filters: https://www.cummins.com/en-in/eu/parts/fleetguard
+- Donaldson, **What Do Filters in Your Fuel System Do?** — public technical explanation of water separation by primary fuel filters/water separators and finer particulate filtration by secondary fuel filters: https://www.donaldson.com/en/resources/technical-articles/what-filters-do-fuel-system/
+- Donaldson, **Air Filter Efficiency Explained** — public article explaining air-filter efficiency testing and why liquid-filter micron sizing should not be transferred uncritically to engine-air filtration: https://www.donaldson.com/en/resources/technical-articles/air-filter-efficiency-explained/
+- Donaldson, **When to Change Your Air Filter** — public explanation of intake-restriction measurement and the need to follow the engine manufacturer's maximum restriction specification: https://www.donaldson.com/en/resources/technical-articles/servicing-by-restriction/
 - Existing Souviks catalogue records and verified supplier/manufacturer references may be used to identify stocked product groups, but must not be substituted for an exact engine/filter application source.
 
 **Assigned reviewer:** Souvik Sadhu, Procurement Head.
@@ -133,24 +131,23 @@ Link to Filters and its relevant subcategories (Air Filter, Fuel Filter, Fuel Wa
 
 A clutch assembly contains several components that perform different jobs. A clutch plate/disc transmits torque when engaged; the pressure plate applies clamping force; and the release mechanism allows the clutch to disengage. A vehicle's exact clutch design and replacement requirements depend on the engine, gearbox, vehicle variant and clutch actuation arrangement.
 
-### Mechanical and hydraulic actuation
+### Commercial-vehicle release arrangements
 
-In a hydraulic clutch actuation system, driver pedal input is transmitted through a master cylinder and hydraulic line to a release cylinder or concentric slave cylinder. Valeo's technical information distinguishes a semi-hydraulic arrangement using a clutch master cylinder and separate clutch release cylinder from a full-hydraulic arrangement using a concentric slave cylinder with an integrated release bearing.
+Commercial-vehicle clutch release arrangements vary. ZF Aftermarket's SACHS material describes a conventional release-fork arrangement in which the fork transmits release force from the clutch booster to the release bearing. It also documents the SACHS ConAct pneumatic actuation system for trucks and buses: a concentric release cylinder around the transmission input shaft replaces the conventional clutch-booster, fork and release-bearing arrangement. These are examples of distinct commercial-vehicle designs, not a universal description of every truck or bus. Do not infer a hydraulic master-cylinder, release-cylinder or concentric-slave-cylinder fitment unless the exact vehicle/component catalogue confirms it.
 
-That is a general component explanation, not a claim that the same layout applies to every commercial vehicle. The source material includes different vehicle designations; its diagrams and application details must be checked before applying them to a particular truck or bus.
+### Common commercial-vehicle component names
 
-### Common component names
+The public Valeo and ZF commercial-vehicle sources identify the following component families:
 
-- Clutch plate/disc.
+- Clutch drive plate/disc.
 - Pressure plate or clutch cover assembly.
-- Release bearing.
-- Clutch master cylinder.
-- Clutch release cylinder.
-- Concentric slave cylinder (CSC).
-- Clutch booster and associated hydraulic/pneumatic components where fitted.
+- Clutch release bearing.
+- Clutch release fork and associated clutch-booster interface on applicable arrangements.
+- Pneumatic clutch release cylinder in the SACHS ConAct system.
+- Flywheel, including dual-mass flywheel where the vehicle design uses one.
 - Clutch kit or matched assembly.
 
-The product name alone may not specify the complete assembly. A clutch kit can include a different combination of components depending on the manufacturer and application.
+Other components, including hydraulic master/release cylinders or concentric slave cylinders, should be described only where an exact commercial-vehicle application source supports the particular product.
 
 ### Identifying a replacement
 
@@ -179,10 +176,9 @@ Link to the Clutch Parts category, the exact vehicle page and only the product p
 
 ### Source register
 
-- Valeo Service India, **Commercial Vehicles and Truck Clutch Kits** — public commercial-vehicle overview describing clutch kits and common components such as cover assemblies, drive plates and release bearings: https://www.valeoservice.in/en-in/truck/transmission-systems-and-equipment-trucks/commercial-vehicles-and-truck-clutch-kits
-- ZF Aftermarket, **Clutch Systems for Trucks, Trailers & Buses** — public SACHS commercial-vehicle clutch component overview: https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/clutches/
-- Valeo Service, **Types of Clutch Actuation Systems** — public technical-assistance material for actuation terminology. Use only if the linked page remains accessible and the exact content is relevant to the statement: https://www.valeoservice.com/en-com/techassist/technical-library/technical-documents/types-clutch-actuation-systems
-- Valeo Service, **Replacement of Clutch Hydraulic Components** — technical-assistance reference for general hydraulic-component identification; do not reproduce procedure content or extend it to a different vehicle system: https://www.valeoservice.com/en-com/techassist/technical-library/technical-documents/replacement-clutch-hydraulic-components
+- Valeo Service India, **Commercial Vehicles and Truck Clutch Kits** — public commercial-vehicle range overview identifying cover assemblies, drive plates and release bearings for medium/heavy trucks, buses and coaches: https://www.valeoservice.in/en-in/truck/transmission-systems-and-equipment-trucks/commercial-vehicles-and-truck-clutch-kits
+- ZF Aftermarket, **Clutch Systems for Trucks, Trailers & Buses** — public SACHS material covering commercial-vehicle release forks, clutch booster/release-bearing relationships, clutch disks, pressure plates, flywheels and the ConAct pneumatic release system: https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/clutches/
+- Scope note: Valeo's public **Types of Clutch Actuation Systems** page is labelled for passenger cars, not commercial vehicles, and is therefore not used as evidence for this truck/bus guide. Hydraulic cylinder/CSC descriptions are not stated as a general commercial-vehicle fitment here.
 
 **Assigned reviewer:** Souvik Sadhu, Procurement Head.
 **Reviewer tasks:** Check clutch-component terminology against the public Valeo/ZF sources and Souviks catalogue; distinguish clutch kits from individual parts and avoid implying identical kit contents across manufacturers or vehicles. Verify any linked product/vehicle relationship against the exact public application catalogue. Do not copy proprietary diagrams or fitting instructions without permission.
@@ -228,9 +224,7 @@ Use the manufacturer's catalogue to determine the relevant dimensions and approv
 
 ### Inspection and safety
 
-ZF's truck chassis guidance recommends regular checks of steering and suspension components and notes that some defects cannot be confirmed by visual inspection alone. Its guidance discusses checking track-rod threads, adjustment sleeves, clamps and joint sealing boots. The specific test method and acceptance criteria must come from the vehicle and component manufacturer's current service material.
-
-Steering and suspension systems are safety-critical. Inspection, measurement, alignment and repair must be carried out by qualified personnel using vehicle-specific procedures. This article is a component-identification guide, not a diagnostic or repair instruction.
+Public ZF Aftermarket material describes commercial-vehicle steering and chassis component families including drag links, tie rods, angle/ball joints, torque rods, V-links and stabilizer rods. Those product descriptions support general component terminology, not a vehicle-specific inspection procedure or Souviks product fitment. Steering and suspension systems are safety-critical. Inspection, measurement, alignment and repair must follow the exact vehicle and component manufacturer's current service information and be carried out by appropriately qualified personnel. This article is a component-identification guide, not a diagnostic or repair instruction.
 
 ### Editorial link plan
 
@@ -238,9 +232,7 @@ Link to the Suspension & Steering category and relevant existing vehicle pages. 
 
 ### Source register
 
-- ZF Aftermarket, **Steering and Chassis Parts for Trucks, Trailers & Buses** — public component-family overview covering commercial-vehicle linkage and suspension groups, including tie rods and tie-rod ends: https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/steering-chassis-parts/
-- ZF, **Installing steering and chassis parts** — public service information. Refer readers to the manufacturer/workshop source; do not reproduce its instructions or treat it as a substitute for exact vehicle service documentation: https://aftermarket.zf.com/app/controller/ti/download/Binary/2b983736-d037-11ec-a2e7-00505690da53.pdf
-- ZF, **Regular Chassis Checks on Trucks Prevent Expensive Repairs** — public manufacturer article for broad chassis-maintenance context only; it does not establish the fitment of a Souviks product: https://press.zf.com/press/en/releases/release_13507.html
+- ZF Aftermarket, **Steering and Chassis Parts for Trucks, Trailers & Buses** — public component overview defining drag links, tie rods and angle/ball joints, and listing commercial-vehicle chassis groups such as torque rods, V-links and stabilizer rods: https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/steering-chassis-parts/
 
 **Assigned reviewer:** Souvik Sadhu, Procurement Head.
 **Reviewer tasks:** Check the component names and catalogue links against the public ZF material and Souviks records; preserve axle/variant/position caveats; remove generic diagnosis, adjustment, torque, alignment and fitment statements that are not explicitly supported by the applicable vehicle/component documentation. Do not reuse ZF diagrams or photos without permission.
