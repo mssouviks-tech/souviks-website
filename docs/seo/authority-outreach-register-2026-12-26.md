@@ -5,7 +5,7 @@
 **Research refresh:** 26 December 2026  
 **Business approval:** non-paid initial outreach approved on 25 December 2026  
 **Cash budget:** ₹0  
-**Operational status:** ten initial no-cost enquiries sent on 26 December; internal editorial draft prepared; no listing edit, article submission, membership application, event registration or paid commitment has been made.
+**Operational status:** ten organisation-level no-cost enquiries attempted on 26 December; eleven email messages sent including one Knorr-Bremse reroute after a 550 5.4.1 rejection; internal editorial draft prepared; no listing edit, article submission, membership application, event registration or paid commitment has been made.
 
 ## 1. Workstream objective
 
@@ -131,7 +131,7 @@ Four enquiries were sent on 26 December 2026 to official brand contact routes. T
 |---|---|---|---|---|
 | ZF Aftermarket — Commercial Vehicle Parts Sales, East | ZF Aftermarket India names Satya Prakash Gautam as East regional Parts Sales contact. | satyaprakash.gautam@zf.com | Request the correct aftermarket channel path for eastern India, public catalogues and any no-cost buyer-education collaboration route. | Sent 26 Dec 2026; awaiting response. |
 | Fleetguard Filters | Fleetguard Filters Private Limited publishes marketing@fleetguard-filtrum.com on its official contact page. | marketing@fleetguard-filtrum.com | Request routing to the eastern-India channel/distributor team and current public filtration identification resources. | Sent 26 Dec 2026; awaiting response. |
-| Knorr-Bremse India — Commercial Vehicle Systems | Official India location page publishes mdoffice.pun@knorr-bremse.com. | mdoffice.pun@knorr-bremse.com | Request the appropriate commercial-vehicle aftermarket contact for eastern India and approved public air-brake identification material. | Sent 26 Dec 2026; awaiting response. |
+| Knorr-Bremse India — Commercial Vehicle Systems | Official India location page publishes mdoffice.pun@knorr-bremse.com; its official global contact page publishes info@knorr-bremse.com for general enquiries. | First sent to mdoffice.pun@knorr-bremse.com; rerouted to info@knorr-bremse.com after a delivery failure. | Request the appropriate commercial-vehicle aftermarket contact for eastern India and approved public air-brake identification material. | Pune mailbox returned 550 5.4.1 Access denied on 26 Dec; general official enquiry sent 26 Dec requesting forwarding; awaiting response. |
 | SKF India / SKF Direct | Official SKF India marketplace identifies itself as the official Indian SKF website, states products are supplied through authorised distributors and publishes enquiry.onlineindia@skf.com. | enquiry.onlineindia@skf.com | Ask about distributor/channel verification, prospect qualification and public commercial-vehicle bearing resources. | Sent 26 Dec 2026; awaiting response. |
 
 ### Additional brand route not yet contacted
@@ -144,7 +144,7 @@ Do not describe Souviks as authorised, appointed or exclusive unless the brand c
 
 ## 10. Outreach dispatch and follow-up log
 
-**26 December 2026 — ten initial enquiries sent:**
+**26 December 2026 — ten organisation-level enquiries attempted (eleven messages including one reroute):**
 1. Bengal Chamber MSME Business Directory — eligibility and listing terms enquiry.
 2. Durgapur Chamber of Commerce & Industry — proprietorship participation enquiry.
 3. Mobility HyperDrive — unpaid editorial-route enquiry; no article submitted.
@@ -152,11 +152,11 @@ Do not describe Souviks as authorised, appointed or exclusive unless the brand c
 5. Truck Bus India — unpaid editorial-route enquiry; no article submitted.
 6. ZF Aftermarket — East India channel and public resource enquiry.
 7. Fleetguard Filters — official channel contact and filtration resource enquiry.
-8. Knorr-Bremse India — commercial-vehicle aftermarket contact and public resource enquiry.
+8. Knorr-Bremse India — the published Pune office mailbox returned 550 5.4.1 Access denied; a separate enquiry was sent to the official general contact email requesting forwarding to the India Commercial Vehicle Systems team.
 9. SKF India — official channel and resource enquiry.
 10. Government ITI Durgapur — recipient-confirmation and no-cost educational collaboration enquiry.
 
-The initial mailbox check on 26 December 2026 found no inbound replies from the first nine recipients. The Government ITI Durgapur enquiry was sent later the same day; its inbox has not yet been checked for a response. Recheck after at least five business days. Record each reply, next action and fee/permission condition before responding. Follow up only after a reasonable working-day interval; do not send repeated reminders.
+The initial mailbox check on 26 December 2026 found no inbound replies from the first nine recipients. The Knorr-Bremse Pune mailbox produced a delivery-failure notice (550 5.4.1 Recipient address rejected: Access denied); the reroute to the official general contact address has been sent, but no reply has yet been recorded. The Government ITI Durgapur enquiry was sent later the same day; its inbox has not yet been checked for a response. Recheck after at least five business days. Record each reply, next action and fee/permission condition before responding. Follow up only after a reasonable working-day interval; do not send repeated reminders.
 
 An internal buyer-facing editorial draft is prepared at `content-drafts/commercial-vehicle-parts-enquiry-editorial.md`; it remains on HOLD pending source/owner review and confirmed no-fee publisher terms. No article has been submitted, directory registration submitted, listing corrected, membership/event application made, paid commitment accepted or public content published. DSIA remains office-phone verification first. A no-cost recipient-confirmation enquiry was sent to the PBSSD-listed Government ITI Durgapur address on 26 Dec; its response will determine whether a relevant institution/IMC collaboration route exists. Bosch remains a form-only route not yet submitted.
 
