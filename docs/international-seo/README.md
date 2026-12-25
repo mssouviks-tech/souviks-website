@@ -44,6 +44,8 @@ The first export-facing release is now live; the historical 13 December baseline
 - Live country-level desktop and mobile SERP samples were captured for Bangladesh, Sri Lanka and Kenya, plus an initial Trinidad & Tobago sample. The research is a discovery sample, not a full first-two-page competitor audit or search-volume study. See [Live technical and market audit — 25 December 2026](live-technical-and-market-audit-2026-12-25.md).
 - Current GSC and GA4 are authenticated through Supermetrics. The correct GA4 property is 556058033, measurement ID G-FDLYP5QB8V (the ID configured in the site runtime). The GSC country totals and production-host GA4 findings are all-site signals, not export page performance. Export URLs have no measurable landing-page rows in the last 28 days; no generate_lead event has yet been observed in the production-host event list.
 - Production RFQ persistence was fixed on 25 December: Supabase migration 20261225172118_export_rfq_unbounded_details removes the stale 4,000-character truncation. A 5,001-character test payload was stored and verified, then removed. The repository migration filename/specification are synchronized in PR #309.
+- The current 25 December main catalogue snapshot contains 2,295 records (2,280 active). HSN/GST coverage exists, but source verification, origin, fitment approval, packing, export price and freight fields remain incomplete. See [SKU export-readiness baseline — 25 December 2026](sku-export-readiness-baseline-2026-12-25.md).
+- PR #310 adds localized internal links from the export product-family cards to the existing category pages in English, Hindi and Bengali; all 15 destination URLs were verified indexable/self-canonical before linking. The PR is open and its export contracts have passed; remaining release checks are in progress.
 - Kenya and Caribbean remain the first markets for deeper validation because Souviks' prior shipments have been owner-confirmed; the exact Caribbean country/island names are not yet in the research record. Bangladesh and Sri Lanka remain the controlled pilot markets.
 - This is not final market validation. Mobile SERP samples exist, but full competitor reviews and country search volumes remain open. Exact shipment history, destination serviceability, approved SKU evidence, Google URL Inspection, live RFQ/email and GA4 event testing, and manual accessibility review also remain open.
 - PR #291 is domestic SEO and is not part of this international workstream.
@@ -82,7 +84,7 @@ The first export-facing release is now live; the historical 13 December baseline
 - Current production technical checks: English, Hindi and Bengali page status, indexing directives, canonicals, hreflang, localized schema and sitemap inclusion verified on 25 December.
 - Current reporting: GSC and GA4 accessed through Supermetrics. Export page landing-page data has not yet appeared in GSC/GA4; GSC has small international query/country samples, recorded in the audit.
 - Production RFQ long-text persistence: fixed and tested. Remaining analytics gate is an approved end-to-end RFQ whose GA4 generate_lead event appears in the correct production property.
-- Initial 30-SKU candidate pool: still screening-only; supplier/stock route, provenance/origin, packed weights/dimensions and export economics require validation.
+- Initial 30-SKU candidate pool: still screening-only. The newer catalogue-wide baseline quantifies weight, dimensions, fitment and source-evidence coverage, but supplier/stock route, provenance/origin, packed weights/dimensions and export economics require validation.
 - No country page or public product/export-readiness claim is approved by this documentation update.
 - No external outreach or spend has been started.
 
@@ -91,6 +93,7 @@ See:
 - [Evidence baseline](evidence-baseline-2026-12-13.md)
 - [Live technical and market audit — 25 December 2026](live-technical-and-market-audit-2026-12-25.md)
 - [Analytics and product query addendum — 25 December 2026](analytics-and-product-query-addendum-2026-12-25.md)
+- [SKU export-readiness baseline — 25 December 2026](sku-export-readiness-baseline-2026-12-25.md)
 - [Open decisions](open-decisions.md)
 - [SKU candidate pool](sku-candidate-pool.csv)
 - [Initial market research](market-research-initial.md)
