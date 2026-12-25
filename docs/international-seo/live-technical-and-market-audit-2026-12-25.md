@@ -3,14 +3,14 @@
 **Audit date:** 25 December 2026  
 **Scope:** International export SEO only. Domestic SEO work in PR #291 is explicitly excluded.  
 **Production domain:** https://www.souviks.co.in  
-**Evidence types:** Live production page inspection, sitemap/robots inspection, country-level desktop Google SERP samples, and 2025 UN Comtrade/WITS HS 8708 trade data.  
+**Evidence types:** Live production page inspection, sitemap/robots inspection, desktop and mobile country-level Google SERP samples, Supermetrics-connected Google Search Console and GA4 reports, production Supabase migration/function verification, and 2025 UN Comtrade/WITS HS 8708 trade data.  
 **Important:** This is a dated evidence snapshot, not a claim that Google has indexed every URL or that every destination is serviceable.
 
 ## Executive assessment
 
 The international export foundation is live and its first-pass technical SEO signals are in place. The English, Hindi and Bengali export hubs return HTTP 200, are indexable, self-canonical, expose reciprocal language alternatives, carry WebPage and BreadcrumbList structured data, and appear in the live pages sitemap.
 
-Country-level desktop SERP research now exists for Bangladesh, Sri Lanka and Kenya, with an initial Trinidad & Tobago sample. Search results show established OEM-aligned and independent parts channels in the first three markets. The exact “West Indies” countries in Souviks' shipment history are still unknown, and two Trinidad-specific SERP queries did not return usable result sets.
+Country-level desktop and mobile SERP samples now exist for Bangladesh, Sri Lanka and Kenya, with a more limited Trinidad & Tobago sample. Search results show established OEM-aligned and independent parts channels in the first three markets. The exact “West Indies” countries in Souviks' shipment history are still unknown, and two Trinidad-specific SERP queries did not return usable result sets. Current GSC and GA4 are accessible through Supermetrics; the OpenSEO project's own Google integrations are not connected.
 
 This does **not** justify publishing country pages yet. Search demand, the exact shipment destinations, SKU-level export readiness, destination freight/compliance and contribution margin must be reconciled first. No search-volume figures are asserted in this audit.
 
@@ -53,7 +53,7 @@ Google's localized-versions guidance requires every version to identify itself a
 ## 2. Country-level Google SERP discovery
 
 **Capture date:** 25 December 2026  
-**Search device:** Desktop  
+**Search device:** Desktop for the 12-query discovery set; mobile for four additional queries  
 **Language:** English  
 **Method:** Country-specific live Google organic/local result samples via the connected SEO research project. The samples are discovery evidence, not a complete two-page SERP audit. Some results were returned as Google redirect URLs; where available, the domain is recorded as the stable identifier.
 
