@@ -20,23 +20,23 @@ from enrich_entities import (  # noqa: E402
 APPROVED = {
     "filters": {
         "title": "Truck Filters for Commercial Vehicles in India | Souviks",
-        "h1": "Filters",
+        "h1": "Commercial Vehicle Filters",
     },
     "brakes": {
         "title": "Truck & Bus Brake Components | Souviks",
-        "h1": "Brakes",
+        "h1": "Truck & Bus Brake Components",
     },
     "bearings": {
         "title": "Commercial Vehicle Bearings | Souviks",
-        "h1": "Bearings",
+        "h1": "Commercial Vehicle Bearings",
     },
     "clutch-parts": {
         "title": "Truck Clutch Parts & Components | Souviks",
-        "h1": "Clutch Parts",
+        "h1": "Truck Clutch Parts & Components",
     },
     "suspension-steering": {
         "title": "Truck Suspension & Steering Parts | Souviks",
-        "h1": "Suspension & Steering",
+        "h1": "Truck Suspension & Steering Parts",
     },
 }
 
@@ -471,6 +471,18 @@ class EntityProductGalleryOrderingTests(unittest.TestCase):
                 "vehicle-tata-signa-brakes",
             ],
         )
+
+
+class TataLptOwnerApprovedApplicationTests(unittest.TestCase):
+    def test_owner_approved_tata_lpt_application_preserves_existing_model_mappings(self) -> None:
+        manifest_path = ROOT / "assets" / "data" / "vehicle-compatibility-overrides-2026-12-05.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        overrides = manifest["product_vehicle_overrides"]
+        self.assertEqual(overrides["SVKS000482"], ["Tata 2515", "Tata 3515", "Tata LPT"])
+        self.assertEqual(overrides["SVKS000484"], ["Tata LPT"])
+        owner_decision = manifest["owner_decision"]
+        self.assertEqual(owner_decision["approved_on"], "2026-12-25")
+        self.assertIn("family-level", owner_decision["limitation"])
 
 
 if __name__ == "__main__":
