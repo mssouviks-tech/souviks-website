@@ -1,7 +1,7 @@
 # Priority landing-page pulse — 25 December 2026
 
-**Working PR:** #291 — Draft  
-**Source:** Authenticated Google Search Console Search Analytics via Supermetrics; property `sc-domain:souviks.co.in`.  
+**Working PR:** #291 — Draft
+**Source:** Authenticated Google Search Console Search Analytics via Supermetrics; property `sc-domain:souviks.co.in`.
 **Scope:** Web search, exact-URL page filters, finalized data, 30 daily rows from 24 November to 23 December 2026, PAGE_LEVEL discrepancy correction.
 
 This is a measurement snapshot and implementation brief. It is not evidence that unreleased PR changes have improved rankings or CTR.
