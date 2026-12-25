@@ -106,3 +106,23 @@ A second exact-URL Search Console pull used the `page,device` dimensions with th
 The returned unknown row also contains many of the clicks: Filters 3, Tata Genuine Parts 4, TVS Girling 10, Tata Signa 13, Tata LPT 4, Tata Ace 3 and Suspension & Steering 0. The identifiable device rows add 1 mobile click for Tata Genuine Parts, 1 mobile click for TVS Girling and 3 mobile clicks for Tata Ace.
 
 **Interpretation:** the device report does not account for 66.7%–99.0% of page impressions at identifiable page/device level. Do not calculate complete mobile-versus-desktop CTR, device share or device ranking from these partial rows. The page-level totals in section 1 remain the reporting baseline; URL Inspection and Google's selected canonical remain separate open technical checks.
+
+## 6. Production metadata versus PR candidate
+
+A 25 December Supermetrics GSC page-tag query (cached connector result at 14:35 UTC) returned the following production title tags. These are source-reported production metadata values, not a substitute for a browser crawl or Google's selected-canonical verdict.
+
+| Page | Production title tag reported | PR candidate title |
+|---|---|---|
+| Filters | Filters | Souviks | Truck Filters for Commercial Vehicles in India | Souviks |
+| Suspension & Steering | Suspension & Steering | Souviks | Truck Suspension & Steering Parts | Souviks |
+| TVS Girling | TVS Girling Commercial Vehicle Parts | Souviks | TVS Girling Parts Catalogue | Souviks |
+| Tata Genuine Parts | Tata Genuine Parts Commercial Vehicle Parts | Souviks | Tata Genuine Parts for Commercial Vehicles | Souviks |
+| Tata Signa | Tata Signa Spare Parts | Souviks | Tata Signa Spare Parts Catalogue | Souviks |
+| Tata LPT | Tata LPT Spare Parts | Souviks | Tata LPT Spare Parts | Souviks |
+| Tata Ace | Tata Ace Spare Parts | Souviks | Tata Ace Spare Parts Catalogue | Souviks |
+
+The reported production H1s are unchanged from the PR candidate: Filters; Suspension & Steering; TVS Girling; Tata Genuine Parts; Tata Signa; Tata LPT; Tata Ace. Candidate H1s are not being expanded in this workstream because the owner approval register keeps H1 changes separate from the approved title-metadata scope.
+
+The PR candidate also replaces generic category/brand descriptions with query-informed catalogue copy and keeps vehicle descriptions aligned to active catalogue coverage, visible price status and variant/fitment caveats. Tata LPT candidate metadata uses 260 listings; see the explicit two-record evidence note in section 2 and the 25 December count decision in the landing-page brief.
+
+**Release comparison:** the candidate title and description fields are code/branch output only. They have not been deployed to production. Do not infer a live CTR improvement from the draft title changes.
