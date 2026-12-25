@@ -88,8 +88,17 @@ def main() -> None:
         fail("the 29068161 SKU must remain in both the canonical catalogue and public product projection.")
     if str(product.get("part_number") or "") != PART_NUMBER or str(product.get("brand") or "") != "TVS Girling":
         fail("29068161 brand and exact catalogue part number must remain unchanged.")
-    if product.get("description") != expected_description or public_product.get("description") != expected_description:
-        fail("the reviewed 29068161 description must be present in both catalogue and public projection.")
+    description_mismatches = []
+    if product.get("description") != expected_description:
+        description_mismatches.append(f"catalogue={product.get('description')!r}")
+    if public_product.get("description") != expected_description:
+        description_mismatches.append(f"products.json={public_product.get('description')!r}")
+    if description_mismatches:
+        fail(
+            "the reviewed 29068161 description must be present in both catalogue and public projection; "
+            + "; ".join(description_mismatches)
+            + f"; expected={expected_description!r}"
+        )
     if product.get("vehicles") != ["Tata LPT"] or public_product.get("vehicles") != ["Tata LPT"]:
         fail("29068161 must expose the owner-approved Tata LPT family application in catalogue and public projection.")
     if not {"Brake Hydraulic System", "Clutch Hydraulic System"}.issubset(set(product.get("applications") or [])):
