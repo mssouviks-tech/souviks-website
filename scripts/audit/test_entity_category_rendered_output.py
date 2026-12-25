@@ -351,6 +351,7 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                     )
 
 
+class EntityProductGalleryOrderingTests(unittest.TestCase):
     def test_gallery_order_matches_query_priorities_and_catalogue_coverage(self) -> None:
         def group_rows(group_id: str, group_name: str, count: int, field: str) -> list[dict]:
             return [
