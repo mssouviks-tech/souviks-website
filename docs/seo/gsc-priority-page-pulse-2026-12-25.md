@@ -113,13 +113,13 @@ A 25 December Supermetrics GSC page-tag query (cached connector result at 14:35 
 
 | Page | Production title tag reported | PR candidate title |
 |---|---|---|
-| Filters | Filters | Souviks | Truck Filters for Commercial Vehicles in India | Souviks |
-| Suspension & Steering | Suspension & Steering | Souviks | Truck Suspension & Steering Parts | Souviks |
-| TVS Girling | TVS Girling Commercial Vehicle Parts | Souviks | TVS Girling Parts Catalogue | Souviks |
-| Tata Genuine Parts | Tata Genuine Parts Commercial Vehicle Parts | Souviks | Tata Genuine Parts for Commercial Vehicles | Souviks |
-| Tata Signa | Tata Signa Spare Parts | Souviks | Tata Signa Spare Parts Catalogue | Souviks |
-| Tata LPT | Tata LPT Spare Parts | Souviks | Tata LPT Spare Parts | Souviks |
-| Tata Ace | Tata Ace Spare Parts | Souviks | Tata Ace Spare Parts Catalogue | Souviks |
+| Filters | Filters \| Souviks | Truck Filters for Commercial Vehicles in India \| Souviks |
+| Suspension & Steering | Suspension & Steering \| Souviks | Truck Suspension & Steering Parts \| Souviks |
+| TVS Girling | TVS Girling Commercial Vehicle Parts \| Souviks | TVS Girling Parts Catalogue \| Souviks |
+| Tata Genuine Parts | Tata Genuine Parts Commercial Vehicle Parts \| Souviks | Tata Genuine Parts for Commercial Vehicles \| Souviks |
+| Tata Signa | Tata Signa Spare Parts \| Souviks | Tata Signa Spare Parts Catalogue \| Souviks |
+| Tata LPT | Tata LPT Spare Parts \| Souviks | Tata LPT Spare Parts \| Souviks |
+| Tata Ace | Tata Ace Spare Parts \| Souviks | Tata Ace Spare Parts Catalogue \| Souviks |
 
 The reported production H1s are unchanged from the PR candidate: Filters; Suspension & Steering; TVS Girling; Tata Genuine Parts; Tata Signa; Tata LPT; Tata Ace. Candidate H1s are not being expanded in this workstream because the owner approval register keeps H1 changes separate from the approved title-metadata scope.
 
