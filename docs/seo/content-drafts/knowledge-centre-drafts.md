@@ -1,10 +1,10 @@
 # Knowledge Centre — Technical Content Drafts for Review
 
 **Programme:** Souviks SEO Growth Strategy 2027
-**Status:** Business-owner approved on 25 December 2026; independent technical review and publication QA remain open
-**Required before publication:** Named technical reviewer, source verification against the relevant vehicle/manufacturer documentation, asset permissions, internal-link review, analytics QA, fitment/safety review and final publication QA. The owner has approved the four guide drafts, keyword-to-URL strategy and public use of verified part numbers.
-
-These drafts are deliberately written as buyer/technician education. They do not provide repair procedures, universal service intervals, pressure settings, torque values, fitment substitutions or safety-critical maintenance instructions. Those must come from the exact vehicle and component manufacturer documentation.
+**Status:** Business-owner approved on 25 December 2026; Souvik Sadhu, Procurement Head, assigned as the named Souviks source and content reviewer. Claim-by-claim review and publication QA remain pending.
+**Assigned reviewer:** Souvik Sadhu, Procurement Head.
+**Review scope:** Check public-source traceability and currency, component terminology, part-number/identifier labels, procurement and buyer-identification guidance, and relevance of internal catalogue links. This assignment does not claim engineering, workshop, manufacturer or independent certification credentials.
+**Publication standard:** Use publicly accessible manufacturer documentation first, then recognised public technical material where manufacturer information is unavailable. Attribute technical statements to the exact source. Do not copy substantial text or reproduce third-party diagrams, photographs or tables without permission. Omit or qualify claims that cannot be supported. These guides remain non-procedural buyer education: no repair instructions, pressure/torque values, adjustment procedures, diagnostic thresholds, universal service intervals or unsupported vehicle fitment/interchangeability claims. Exact applications must be supported by the exact vehicle/component source; refer readers to a qualified service provider for work requiring professional judgement.
 
 ---
 
@@ -14,7 +14,7 @@ These drafts are deliberately written as buyer/technician education. They do not
 **Proposed URL:** `/en/knowledge/air-brake-systems`
 **Primary intent:** Understand component roles and identify the correct replacement part.
 **Relevant existing destinations:** [Air System category](/en/categories/air-system), [WABCO brand](/en/brands/wabco), [TVS Girling brand](/en/brands/tvs-girling).
-**Review status:** Technical reviewer not yet named.
+**Review status:** Assigned to Souvik Sadhu, Procurement Head — public-source and claim review pending; not an engineering certification.
 
 ### Working draft
 
@@ -54,10 +54,13 @@ Link to the Air System category and WABCO/TVS Girling brand pages where the prod
 
 ### Source register
 
-- ZF Commercial Vehicle Solutions downloads — Truck/Tractor Air Systems Guide (TP0987), Air Brake Actuators Maintenance Manual (MM2213), Brake Chamber Installation Instructions (TP2202), EasyFit Automatic Slack Adjuster Aftermarket Brochure (SP18059), System Saver air compressors and air-dryer cartridge literature: https://www.zf.com/products/en/cv/footer/downloads/downloads.html
-- ZF Air Brake Actuators and Slack Adjuster technical library listing: https://www.zf.com/products/en/cv/footer/downloads/downloads.html
+- ZF Commercial Vehicle Solutions, **Air Dryers** — public product overview of air-dryer configurations, cartridges, purge valves and air-system protection: https://www.zf.com/products/en/cv/products_64542.html
+- ZF Commercial Vehicle Solutions, **Brake Chambers** — public overview of service and spring brake chambers, including air-disc and drum-brake product variants: https://www.zf.com/products/en/cv/products_64635.html
+- ZF, **System Saver Twin Cartridge Air Dryers (TP971)** — public technical sheet with a labelled compressed-air-system schematic. Use it only to check component naming and system relationships; do not reproduce the diagram without permission: https://www.zf.com/products/media/automotive/cv/literature_downloads_wna/truck_solutions/air_processing_technical_publications/TP971.pdf
+- ZF Commercial Vehicle Solutions literature/download centre — source for current truck/tractor air-system, actuator, brake-chamber, slack-adjuster and compressor publications. Check the applicable document revision and vehicle scope before relying on a publication: https://www.zf.com/products/en/cv/footer/downloads/downloads.html
 
-**Reviewer tasks:** Verify the component taxonomy against current heavy-commercial-vehicle documentation; confirm which diagrams may be reproduced; remove any detail not supported by the selected manufacturer's document.
+**Assigned reviewer:** Souvik Sadhu, Procurement Head.
+**Reviewer tasks:** Check each component statement against the cited ZF material and note the document/revision supporting it; retain the warning that part similarity does not prove interchangeability; omit repair, installation or adjustment instructions not directly supported by the exact applicable manufacturer document. Do not reuse ZF diagrams, photos or tables without permission.
 
 ---
 
@@ -108,12 +111,13 @@ Link to Filters and its relevant subcategories (Air Filter, Fuel Filter, Fuel Wa
 
 ### Source register
 
-- Donaldson, “What Do Filters in Your Fuel System Do?”: https://www.donaldson.com/en/resources/technical-articles/what-filters-do-fuel-system/
-- Donaldson Air Intake Systems Product Guide — service and substitution guidance: https://www.donaldson.com/content/dam/donaldson/engine-hydraulics-bulk/catalogs/air-intake/north-america/F110027-ENG/Air-Intake-Systems-Product-Guide.pdf
-- ZF Commercial Vehicle Solutions downloads — WABCO air-dryer cartridge and compressor literature: https://www.zf.com/products/en/cv/footer/downloads/downloads.html
-- Cummins/Fleetguard manufacturer-authenticity references must be scoped to the exact product family covered by the document; do not generalise one engine-family authentication method to every Fleetguard product.
+- Cummins, **Fleetguard** — manufacturer overview of Fleetguard filtration families, including air, fuel, lube and hydraulic filtration and the relationship to Cummins engines: https://www.cummins.com/en-in/eu/parts/fleetguard
+- Donaldson, **The Evolution of Fuel Filtration** — public technical article covering particulate and water-contamination control in heavy-duty fuel systems. Any numeric filtration targets in this article are source-specific and must not be presented as universal requirements: https://www.donaldson.com/en/resources/technical-articles/fuel-filtration-evolution/
+- Donaldson, **Air Intake Systems Product Guide** — public catalogue covering heavy-duty engine air cleaners, configurations and application examples. Use only the product family and operating context actually described in the guide: https://www.donaldson.com/content/dam/donaldson/engine-hydraulics-bulk/catalogs/air-intake/north-america/F110027-ENG/Air-Intake-Systems-Product-Guide.pdf
+- Existing Souviks catalogue records and verified supplier/manufacturer references may be used to identify stocked product groups, but must not be substituted for an exact engine/filter application source.
 
-**Reviewer tasks:** Confirm the distinctions against selected heavy-duty engine/filter source material; review any vehicle fitment examples; ensure no universal micron, efficiency or maintenance interval claim is included without an applicable source.
+**Assigned reviewer:** Souvik Sadhu, Procurement Head.
+**Reviewer tasks:** Check filter-family names and distinctions against these public manufacturer sources; keep all micron, efficiency, capacity and service-life figures out unless the selected source explicitly supports the exact product and application; remove unsupported replacement-interval and fitment claims. Do not imply every Fleetguard product is for every Cummins or other engine.
 
 ---
 
@@ -175,11 +179,13 @@ Link to the Clutch Parts category, the exact vehicle page and only the product p
 
 ### Source register
 
-- Valeo Service, “Types of Clutch Actuation Systems”: https://www.valeoservice.com/en-com/techassist/technical-library/technical-documents/types-clutch-actuation-systems
-- Valeo Service, “Replacement of Clutch Hydraulic Components”: https://www.valeoservice.com/en-com/techassist/technical-library/technical-documents/replacement-clutch-hydraulic-components
-- Valeo Service, technical information is useful for general component nomenclature, but heavy-commercial-vehicle application claims must be checked against the appropriate vehicle/component manufacturer's catalogue.
+- Valeo Service India, **Commercial Vehicles and Truck Clutch Kits** — public commercial-vehicle overview describing clutch kits and common components such as cover assemblies, drive plates and release bearings: https://www.valeoservice.in/en-in/truck/transmission-systems-and-equipment-trucks/commercial-vehicles-and-truck-clutch-kits
+- ZF Aftermarket, **Clutch Systems for Trucks, Trailers & Buses** — public SACHS commercial-vehicle clutch component overview: https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/clutches/
+- Valeo Service, **Types of Clutch Actuation Systems** — public technical-assistance material for actuation terminology. Use only if the linked page remains accessible and the exact content is relevant to the statement: https://www.valeoservice.com/en-com/techassist/technical-library/technical-documents/types-clutch-actuation-systems
+- Valeo Service, **Replacement of Clutch Hydraulic Components** — technical-assistance reference for general hydraulic-component identification; do not reproduce procedure content or extend it to a different vehicle system: https://www.valeoservice.com/en-com/techassist/technical-library/technical-documents/replacement-clutch-hydraulic-components
 
-**Reviewer tasks:** Confirm that clutch terms correspond to Souviks' actual catalogue products; source heavy-commercial-vehicle component illustrations; verify each linked vehicle/product pair.
+**Assigned reviewer:** Souvik Sadhu, Procurement Head.
+**Reviewer tasks:** Check clutch-component terminology against the public Valeo/ZF sources and Souviks catalogue; distinguish clutch kits from individual parts and avoid implying identical kit contents across manufacturers or vehicles. Verify any linked product/vehicle relationship against the exact public application catalogue. Do not copy proprietary diagrams or fitting instructions without permission.
 
 ---
 
@@ -232,17 +238,20 @@ Link to the Suspension & Steering category and relevant existing vehicle pages. 
 
 ### Source register
 
-- ZF Aftermarket, Commercial Vehicle Steering and Chassis Parts: https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/steering-chassis-parts/
-- ZF, “Regular Chassis Checks on Trucks Prevent Expensive Repairs”: https://press.zf.com/press/en/releases/release_13507.html
-- ZF, “Installing steering and chassis parts” service information: https://aftermarket.zf.com/app/controller/ti/download/Binary/2b983736-d037-11ec-a2e7-00505690da53.pdf
+- ZF Aftermarket, **Steering and Chassis Parts for Trucks, Trailers & Buses** — public component-family overview covering commercial-vehicle linkage and suspension groups, including tie rods and tie-rod ends: https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/steering-chassis-parts/
+- ZF, **Installing steering and chassis parts** — public service information. Refer readers to the manufacturer/workshop source; do not reproduce its instructions or treat it as a substitute for exact vehicle service documentation: https://aftermarket.zf.com/app/controller/ti/download/Binary/2b983736-d037-11ec-a2e7-00505690da53.pdf
+- ZF, **Regular Chassis Checks on Trucks Prevent Expensive Repairs** — public manufacturer article for broad chassis-maintenance context only; it does not establish the fitment of a Souviks product: https://press.zf.com/press/en/releases/release_13507.html
 
-**Reviewer tasks:** Review for heavy-commercial-vehicle scope and terminology; verify component references and vehicle links; remove any diagnostic language not supported by a manufacturer source.
+**Assigned reviewer:** Souvik Sadhu, Procurement Head.
+**Reviewer tasks:** Check the component names and catalogue links against the public ZF material and Souviks records; preserve axle/variant/position caveats; remove generic diagnosis, adjustment, torque, alignment and fitment statements that are not explicitly supported by the applicable vehicle/component documentation. Do not reuse ZF diagrams or photos without permission.
 
 ---
 
 ## Cross-article publication checklist
 
-- [ ] Named technical reviewer for each topic.
+- [ ] Souvik Sadhu, Procurement Head, completes and records the assigned public-source/claim review for each of the four guides.
+- [ ] Each factual component statement has a current, accessible public source; manufacturer documentation takes precedence.
+- [ ] Any vehicle/engine/axle/position-specific application is supported by an exact applicable source, or is explicitly qualified/omitted.
 - [ ] All manufacturer documents checked for model, market, revision and vehicle-type applicability.
 - [ ] No generic advice presented as vehicle-specific fitment.
 - [ ] No universal pressure, torque, micron rating, service interval or wear threshold without direct source support.
