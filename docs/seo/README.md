@@ -27,8 +27,8 @@
 - [Organic search and conversion measurement map](organic-conversion-measurement-map.md) — production-host GA4 baseline plus 17 December Supabase lead, contact-intent and order reconciliation.
 - [Merchant Center live audit — refreshed 24 December 2026](merchant-center-live-audit-2026-12-23.md) — latest product/feed status distribution, destination-specific diagnostics and read-only connection limits.
 - [Merchant Center readiness](merchant-center-readiness.md) — 24 December generated Product/Offer audit, current structured-data gaps and authenticated reporting-only live account/feed state.
-- [Owner approval register — 23 December 2026](owner-approval-register-2026-12-23.md) — technical reviewer names, public-reference disclosure, five category approvals, four guide approvals, outreach budget and export priority.
-- [Content and fitment pre-review — 23 December 2026](content-and-fitment-pre-review-2026-12-23.md) — source-bounded review of the five priority category introductions and four internal Knowledge Centre drafts; technical/owner approvals remain open.
+- [Owner approval register — 23 December 2026](owner-approval-register-2026-12-23.md) — 25 December owner decisions, Souvik Sadhu as named internal source/procurement reviewer, public-reference disclosure, H1s, four guide approvals, ₹0 cash budget and global export horizon.
+- [Content and fitment pre-review — updated 25 December 2026](content-and-fitment-pre-review-2026-12-23.md) — source-bounded review of the priority category introductions and four internal Knowledge Centre drafts; owner decisions recorded, Souvik Sadhu assigned for public-source claim review, fitment evidence and publication QA remain open.
 - [Competitor response register](competitor-response-register.md) — PartsDeal, Trendy Automobile Components and CV Spares feature comparison and response actions.
 - [Competitor backlink benchmark — 20 December 2026](competitor-backlink-benchmark-2026-12-20.md) — same-provider backlink snapshot for Souviks and named competitors, link-quality limitations and the provider's summary/list count mismatch.
 - [Texspin grease identity audit — refreshed 23 December 2026](texspin-grease-identity-audit-2026-12-21.md) — confirms separate product identities, current evidence search results and the remaining pack-label/invoice requirements for TXL1/TXL3 references.
@@ -46,7 +46,7 @@
 - [Parts Identification Centre](content-drafts/parts-identification-centre.md) — proposed central part-identification resource; no route created.
 - [Vehicle Fitment Reference Centre](content-drafts/vehicle-fitment-reference-centre.md) — proposed index into existing vehicle/product records; no route created.
 - [Tata Signa Parts Identification & RFQ Checklist](content-drafts/tata-signa-parts-identification-checklist.md) — GSC-informed internal draft for workshops/fleets; not published and requires technical/owner approval.
-- [Knowledge Centre drafts](content-drafts/knowledge-centre-drafts.md) — air brakes, filtration, clutch systems, suspension/steering; technical reviewers still required.
+- [Knowledge Centre drafts](content-drafts/knowledge-centre-drafts.md) — air brakes, filtration, clutch systems, suspension/steering; public manufacturer sources listed and Souvik Sadhu, Procurement Head, assigned for internal source/claim review. Guides remain unpublished pending review and QA.
 - [Insights Report research design](insights-report-research-design.md) — research questions, sample, survey and consent controls; no interviews or survey conducted.
 
 ## Authority and business profile
@@ -58,8 +58,8 @@
 
 1. This is an internal working pack, not evidence that all tasks are complete.
 2. Proposed routes are not created until the keyword map, content brief and owner approval are complete.
-3. Technical/fitment claims require source evidence and named review.
+3. Technical/fitment claims require public source evidence and a recorded review by Souvik Sadhu, Procurement Head, within the assigned procurement/source-verification scope. Do not describe that review as engineering certification; exact vehicle fitment and safety-critical procedures must be supported by exact manufacturer documentation or a suitably qualified specialist.
 4. Do not publish partner names/logos/testimonials without written permission.
-5. No paid memberships, sponsorships, link placements or external outreach without approval.
+5. Non-paid partnership/outreach conversations are owner-approved. The current cash budget is ₹0: do not incur membership, sponsorship, placement, travel, design, research, software or other costs without a new explicit budget approval.
 6. Do not invent stock, prices, delivery, author credentials, reviews or manufacturer authorisation.
 7. Keep PR #291 Draft until the final consolidated release and approvals are ready.
