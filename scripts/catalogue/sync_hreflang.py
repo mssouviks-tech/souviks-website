@@ -32,7 +32,10 @@ def update_hreflang_codes(
 
         current = code.group(1).strip().casefold()
         # The worldwide export landing page is intentionally global in English.
-        # Keep its English alternate as "en" while regionalizing Hindi and Bengali.
+        # Preserve an existing "en" value and repair any previously regionalized
+        # English alternate back to "en"; Hindi and Bengali remain region-targeted.
+        if preserve_global_english and current == "en":
+            return tag
         if preserve_global_english and current == "en-in":
             target = "en"
         else:
