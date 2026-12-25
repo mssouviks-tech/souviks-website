@@ -46,7 +46,7 @@ Google's localized-versions guidance requires every version to identify itself a
 - https://www.souviks.co.in/robots.txt returns HTTP 200, allows general crawling and references the sitemap index. Temporary assets and drafts remain disallowed.
 - Each export page includes a localized title, description, H1, Open Graph metadata, a WebPage entity with the matching inLanguage, and a BreadcrumbList.
 - The English page describes the worldwide B2B export offer, product families, two supply routes, quotation process, freight review and export RFQ. It makes clear that catalogue prices and domestic checkout are not an international quotation.
-- The live language variants include localized page copy and the export RFQ. The RFQ and selected Incoterm are enquiry inputs; selecting an Incoterm does not itself commit Souviks to fulfil it.
+- The live language variants include localized page copy and the export RFQ. The selector offers all 11 Incoterms® 2020 rules grouped by transport mode, plus “Please advise”; the control is explicitly request-only. The selected full term is carried into CRM/email/WhatsApp summaries, but selection does not commit Souviks to fulfil it. The named place/port and responsibilities must be validated in the written quotation.
 
 **Technical result:** the live export-page crawlability, canonical, hreflang, sitemap and page-schema checks passed in this inspection. This does not establish Google's current index verdict or Google-selected canonical. Those still need Google Search Console URL Inspection evidence.
 
