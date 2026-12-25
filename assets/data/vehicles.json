@@ -287,8 +287,8 @@
     "cutout": "/assets/images/vehicles/TATA_LPT/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_LPT/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 260 active spare parts mapped to Tata LPT across 11 catalogue categories. The largest groups are Suspension & Steering (156), Bearings (19), Filters (19), Electricals (15), Engine Components (15). Check each listing's part reference and recorded application. Before ordering, share the exact LPT series or model, vehicle year, engine and axle or mounting position so fitment can be confirmed.",
-    "short_description": "Tata LPT: 260 active parts mapped across Suspension & Steering, Filters, Bearings, Electricals and more.",
+    "description": "Souviks lists 262 active spare parts mapped to Tata LPT across 11 catalogue categories. The largest groups are Suspension & Steering (156), Bearings (19), Filters (19), Clutch Parts (16), Electricals (15). Check each listing's part reference and recorded application. Before ordering, share the exact LPT series or model, vehicle year, engine and axle or mounting position so fitment can be confirmed.",
+    "short_description": "Tata LPT: 262 active parts mapped across Suspension & Steering, Filters, Bearings, Clutch Parts and more.",
     "categories": [
       {
         "id": "air-system",
@@ -552,6 +552,8 @@
       "SVKS000470",
       "SVKS000472",
       "SVKS000474",
+      "SVKS000482",
+      "SVKS000484",
       "SVKS000485",
       "SVKS000490",
       "SVKS000493",
@@ -744,12 +746,12 @@
       "SVKS001164",
       "SVKS001165"
     ],
-    "product_count": 260,
+    "product_count": 262,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Tata LPT Parts | Souviks",
-      "description": "Souviks lists 260 active spare parts mapped to Tata LPT across 11 catalogue categories. The largest groups are Suspension & Steering (156), Bearings (19), Filters (19), Electricals (15), Engine Components (15). Check each listing's part reference and recorded application. Before ordering, share the exact LPT series or model, vehicle year, engine and axle or mounting position so fitment can be confirmed.",
+      "description": "Souviks lists 262 active spare parts mapped to Tata LPT across 11 catalogue categories. The largest groups are Suspension & Steering (156), Bearings (19), Filters (19), Clutch Parts (16), Electricals (15). Check each listing's part reference and recorded application. Before ordering, share the exact LPT series or model, vehicle year, engine and axle or mounting position so fitment can be confirmed.",
       "keywords": [
         "Tata LPT",
         "commercial vehicle spare parts",

@@ -13150,11 +13150,11 @@
       "TVS Girling",
       "Brakes",
       "Air Spring",
-      "TVS Girling SIAS7705 is an RLM48-30 main air spring. The TVS air-spring listing identifies the application as Tata Motors HDT (16 Wheel). An air spring is part of the air-suspension system. Before ordering, compare the original unit's mounting plate, axle position, bellows dimensions and fittings; verify the exact model and variant.",
       "Ashok Leyland U-Truck",
       "Tata Signa",
       "Tata Prima",
-      "Tata Ultra"
+      "Tata Ultra",
+      "TVS Girling SIAS7705 is an RLM48-30 main air spring. The TVS air-spring listing identifies the application as Tata Motors HDT (16 Wheel). An air spring is part of the air-suspension system. Before ordering, compare the original unit's mounting plate, axle position, bellows dimensions and fittings; verify the exact model and variant."
     ],
     "description": "TVS Girling SIAS7705 is an RLM48-30 main air spring. The TVS air-spring listing identifies the application as Tata Motors HDT (16 Wheel). An air spring is part of the air-suspension system. Before ordering, compare the original unit's mounting plate, axle position, bellows dimensions and fittings; verify the exact model and variant.",
     "applications": [
@@ -23946,17 +23946,19 @@
       "TVS Girling",
       "Clutch Parts",
       "Clutch Master Cylinder",
-      "The TVS Girling 29068117 Clutch Master Cylinder is listed for Tata 2515 and Tata 3515 applications. Confirm the cylinder bore, port configuration and clutch actuation arrangement against the vehicle chassis before ordering.",
       "Tata 2515",
-      "Tata 3515"
+      "Tata 3515",
+      "Tata LPT",
+      "The TVS Girling 29068117 Clutch Master Cylinder is listed for Tata 2515 and Tata 3515, with Tata LPT included as an additional family-level catalogue application. Confirm the exact LPT series, cylinder bore, port configuration and clutch actuation arrangement against the vehicle chassis before ordering."
     ],
-    "description": "The TVS Girling 29068117 Clutch Master Cylinder is listed for Tata 2515 and Tata 3515 applications. Confirm the cylinder bore, port configuration and clutch actuation arrangement against the vehicle chassis before ordering.",
+    "description": "The TVS Girling 29068117 Clutch Master Cylinder is listed for Tata 2515 and Tata 3515, with Tata LPT included as an additional family-level catalogue application. Confirm the exact LPT series, cylinder bore, port configuration and clutch actuation arrangement against the vehicle chassis before ordering.",
     "applications": [
       "Clutch Hydraulic System"
     ],
     "vehicles": [
       "Tata 2515",
-      "Tata 3515"
+      "Tata 3515",
+      "Tata LPT"
     ],
     "part_number": "29068117",
     "manufacturer_part_number": "278229100111",
@@ -24075,14 +24077,17 @@
       "TVS Girling",
       "Clutch Parts",
       "Clutch Master Cylinder",
-      "The TVS Girling 29068161 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. The supplier reference identifies a Tata TML LPO-series assembly but does not specify the exact chassis/model or clutch actuation configuration. Confirm the existing master-cylinder reference and the vehicle's LPO variant with the supplier before ordering."
+      "Tata LPT",
+      "The TVS Girling 29068161 Clutch Master Cylinder is listed against the Tata LPT family as an additional family-level catalogue application. The supplier reference identifies a Tata TML LPO-series assembly but does not specify the exact chassis/model or clutch actuation configuration. Confirm the exact LPT series, existing master-cylinder reference and clutch actuation arrangement with the supplier before ordering."
     ],
-    "description": "The TVS Girling 29068161 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. The supplier reference identifies a Tata TML LPO-series assembly but does not specify the exact chassis/model or clutch actuation configuration. Confirm the existing master-cylinder reference and the vehicle's LPO variant with the supplier before ordering.",
+    "description": "The TVS Girling 29068161 Clutch Master Cylinder is listed against the Tata LPT family as an additional family-level catalogue application. The supplier reference identifies a Tata TML LPO-series assembly but does not specify the exact chassis/model or clutch actuation configuration. Confirm the exact LPT series, existing master-cylinder reference and clutch actuation arrangement with the supplier before ordering.",
     "applications": [
       "Brake Hydraulic System",
       "Clutch Hydraulic System"
     ],
-    "vehicles": [],
+    "vehicles": [
+      "Tata LPT"
+    ],
     "part_number": "29068161",
     "manufacturer_part_number": "",
     "manufacturer_part_numbers": [],
@@ -48476,8 +48481,8 @@
       "Texspin",
       "Lubricants",
       "Grease",
-      "Texspin Premium Grease is listed as a 5 kg pack. Confirm the exact product code and grease grade against the current pack label and supplier invoice before ordering. Before application, check the equipment manufacturer's grease specification, bearing requirements, operating conditions and compatibility with the grease already in use.",
-      "Ashok Leyland 2516"
+      "Ashok Leyland 2516",
+      "Texspin Premium Grease is listed as a 5 kg pack. Confirm the exact product code and grease grade against the current pack label and supplier invoice before ordering. Before application, check the equipment manufacturer's grease specification, bearing requirements, operating conditions and compatibility with the grease already in use."
     ],
     "description": "Texspin Premium Grease is listed as a 5 kg pack. Confirm the exact product code and grease grade against the current pack label and supplier invoice before ordering. Before application, check the equipment manufacturer's grease specification, bearing requirements, operating conditions and compatibility with the grease already in use.",
     "applications": [
@@ -52762,8 +52767,8 @@
       "Tata Genuine Parts",
       "Filters",
       "Filter Element",
-      "Tata Genuine Parts 885418032516 is a set of three filter items identified as 9902, 9904 and 9916. The Tata e-Dukaan Service Kit catalogue confirms these three references as the supplied set. Bosch's commercial-vehicle filter catalogue cross-references the OE number to Tata Ace Magic, Ace XL 0.7D, Ace 0.7D and Ace Gold. Verify the exact engine, model year, filter medium and housing arrangement against the original before ordering.",
-      "Tata Ace"
+      "Tata Ace",
+      "Tata Genuine Parts 885418032516 is a set of three filter items identified as 9902, 9904 and 9916. The Tata e-Dukaan Service Kit catalogue confirms these three references as the supplied set. Bosch's commercial-vehicle filter catalogue cross-references the OE number to Tata Ace Magic, Ace XL 0.7D, Ace 0.7D and Ace Gold. Verify the exact engine, model year, filter medium and housing arrangement against the original before ordering."
     ],
     "description": "Tata Genuine Parts 885418032516 is a set of three filter items identified as 9902, 9904 and 9916. The Tata e-Dukaan Service Kit catalogue confirms these three references as the supplied set. Bosch's commercial-vehicle filter catalogue cross-references the OE number to Tata Ace Magic, Ace XL 0.7D, Ace 0.7D and Ace Gold. Verify the exact engine, model year, filter medium and housing arrangement against the original before ordering.",
     "applications": [

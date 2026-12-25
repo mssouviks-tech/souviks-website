@@ -80590,14 +80590,15 @@
       "4.webp"
     ],
     "gallery_dimensions": {},
-    "description": "The TVS Girling 29068117 Clutch Master Cylinder is listed for Tata 2515 and Tata 3515 applications. Confirm the cylinder bore, port configuration and clutch actuation arrangement against the vehicle chassis before ordering.",
+    "description": "The TVS Girling 29068117 Clutch Master Cylinder is listed for Tata 2515 and Tata 3515, with Tata LPT included as an additional family-level catalogue application. Confirm the exact LPT series, cylinder bore, port configuration and clutch actuation arrangement against the vehicle chassis before ordering.",
     "image_folder": "SVKS000482",
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000482/1.webp",
     "vehicles": [
       "Tata 2515",
-      "Tata 3515"
+      "Tata 3515",
+      "Tata LPT"
     ],
     "applications": [
       "Clutch Hydraulic System"
@@ -80939,12 +80940,14 @@
       "4.webp"
     ],
     "gallery_dimensions": {},
-    "description": "The TVS Girling 29068161 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. The supplier reference identifies a Tata TML LPO-series assembly but does not specify the exact chassis/model or clutch actuation configuration. Confirm the existing master-cylinder reference and the vehicle's LPO variant with the supplier before ordering.",
+    "description": "The TVS Girling 29068161 Clutch Master Cylinder is listed against the Tata LPT family as an additional family-level catalogue application. The supplier reference identifies a Tata TML LPO-series assembly but does not specify the exact chassis/model or clutch actuation configuration. Confirm the exact LPT series, existing master-cylinder reference and clutch actuation arrangement with the supplier before ordering.",
     "image_folder": "SVKS000484",
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000484/1.webp",
-    "vehicles": [],
+    "vehicles": [
+      "Tata LPT"
+    ],
     "applications": [
       "Brake Hydraulic System",
       "Clutch Hydraulic System"
