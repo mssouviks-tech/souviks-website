@@ -140,7 +140,8 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                 seo = record.get("seo", {})
                 self.assertTrue(seo.get("apply_title_to_page"))
                 self.assertEqual(seo.get("title"), expected["title"])
-                self.assertFalse(seo.get("apply_h1_to_page", False))
+                self.assertTrue(seo.get("apply_h1_to_page"))
+                self.assertEqual(seo.get("h1"), expected["h1"])
 
                 page_path = ROOT / "en" / "categories" / f"{slug}.html"
                 parser = CategoryPageParser()
