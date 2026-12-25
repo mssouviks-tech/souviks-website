@@ -122,6 +122,6 @@ Do not count Souviks-controlled preview domains, its own social profile, unverif
 - Truck Bus India overview: https://www.truckbusindia.com/about-us/
 - PBSSD training institute directory: https://pbssd.gov.in/
 - BharatiBiz Souviks listing: https://www.bharatibiz.com/en/souviks-094342-16018
-- Current Souviks public identity/contact policy: https://www.souviks.co.in/privacy-policy.html
+- Current Souviks public identity/contact policy: https://www.souviks.co.in/en/privacy-policy
 
 **Execution state:** research refresh and prioritisation complete. No outbound communication, listing correction, public content publication, membership application, paid commitment or production website change has been made.
