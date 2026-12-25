@@ -228,19 +228,27 @@ def main() -> None:
             fail(f"{language} 29068161 full vehicle section is missing Tata LPT.")
         if "Vehicle-system qualification" in html.unescape(lpt_pdp):
             fail(f"{language} 29068161 PDP still exposes an internal fitment-qualification note.")
-        if language == "en" and expected_description not in html.unescape(lpt_pdp):
+        if language == "en":
             embedded_description = str(embedded_product_record(lpt_pdp, language).get("description") or "")
-            visible_description_match = re.search(
-                r"""<div\\s+class=["']pdp-description-card["']>\\s*<h3>\\s*Description\\s*</h3>\\s*<p>(.*?)</p>""",
-                lpt_pdp,
-                flags=re.I | re.S,
-            )
-            visible_description = html.unescape(visible_description_match.group(1)) if visible_description_match else "<description card not found>"
-            fail(
-                "the English 29068161 PDP must display its source-bounded TML LPO-series description; "
-                f"embedded={embedded_description!r}; visible={visible_description!r}; "
-                f"expected={expected_description!r}"
-            )
+            description_marker = "<h3>Description</h3><p>"
+            description_start = lpt_pdp.find(description_marker)
+            if description_start >= 0:
+                description_start += len(description_marker)
+                description_end = lpt_pdp.find("</p>", description_start)
+                visible_description = (
+                    html.unescape(lpt_pdp[description_start:description_end])
+                    if description_end >= 0
+                    else "<description paragraph is not closed>"
+                )
+            else:
+                visible_description = "<description card not found>"
+            if expected_description not in embedded_description or expected_description not in visible_description:
+                fail(
+                    "the English 29068161 PDP must display the exact owner-approved, source-bounded description "
+                    "in both embedded data and the visible Description card; "
+                    f"embedded={embedded_description!r}; visible={visible_description!r}; "
+                    f"expected={expected_description!r}"
+                )
 
         value_29068117 = compatible_vehicle_value(related_pdp, vehicle_label, language)
         if not all(name in value_29068117 for name in ("Tata 2515", "Tata 3515", "Tata LPT")):
