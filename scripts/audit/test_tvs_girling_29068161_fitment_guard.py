@@ -56,7 +56,7 @@ def vehicle_section(page: str, language: str) -> str:
 
 def embedded_vehicle_values(page: str, language: str) -> list[str]:
     match = re.search(
-        r"window\\.SOUVIKS_PRODUCT_PAGE_DATA\\s*=\\s*(\\{.*?\\});",
+        r"window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});",
         page,
         flags=re.S,
     )
