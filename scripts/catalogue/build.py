@@ -2137,7 +2137,21 @@ def reconcile_catalogue_projections():
             current["catalogue_updated_at"] = text(override.get("updated_at")) or text(current.get("catalogue_updated_at"))
     
         CATALOGUE_PATH.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    
+
+    # Re-apply approved SEO identity and application overlays after the legacy
+    # stock-sheet/catalogue overrides above. Those source rows may carry older
+    # descriptive copy or vehicle arrays; the dated owner-approved manifests
+    # are the final public-content authority for these narrowly scoped fields.
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_product_description_overrides.py"),
+        run_name="__main__",
+    )
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_vehicle_compatibility_overrides.py"),
+        run_name="__main__",
+    )
+    catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+
     # Store the arithmetic difference between MRP and the current selling price
     # on every canonical record. This field is descriptive catalogue data only;
     # it is not a historical prior price and must never drive a public discount claim.
