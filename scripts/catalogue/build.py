@@ -334,6 +334,13 @@ def reconcile_catalogue_projections():
         run_name="__main__",
     )
 
+    # Keep corrected factual descriptions synchronized across the canonical,
+    # public product and search projections before any pages are regenerated.
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_product_description_overrides.py"),
+        run_name="__main__",
+    )
+
     # Apply the explicit owner-approved Tata LPT family-level mappings before
     # regenerating product pages/search projections. The overlay validates the
     # source-bound descriptions and preserves all existing model applications.
