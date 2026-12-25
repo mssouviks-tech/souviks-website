@@ -5,7 +5,7 @@
 **Research refresh:** 26 December 2026  
 **Business approval:** non-paid initial outreach approved on 25 December 2026  
 **Cash budget:** ₹0  
-**Operational status:** nine initial no-cost enquiries sent on 26 December; internal editorial draft prepared; no listing edit, article submission, membership application, event registration or paid commitment has been made.
+**Operational status:** ten initial no-cost enquiries sent on 26 December; internal editorial draft prepared; no listing edit, article submission, membership application, event registration or paid commitment has been made.
 
 ## 1. Workstream objective
 
@@ -144,7 +144,7 @@ Do not describe Souviks as authorised, appointed or exclusive unless the brand c
 
 ## 10. Outreach dispatch and follow-up log
 
-**26 December 2026 — nine initial enquiries sent:**
+**26 December 2026 — ten initial enquiries sent:**
 1. Bengal Chamber MSME Business Directory — eligibility and listing terms enquiry.
 2. Durgapur Chamber of Commerce & Industry — proprietorship participation enquiry.
 3. Mobility HyperDrive — unpaid editorial-route enquiry; no article submitted.
@@ -154,8 +154,9 @@ Do not describe Souviks as authorised, appointed or exclusive unless the brand c
 7. Fleetguard Filters — official channel contact and filtration resource enquiry.
 8. Knorr-Bremse India — commercial-vehicle aftermarket contact and public resource enquiry.
 9. SKF India — official channel and resource enquiry.
+10. Government ITI Durgapur — recipient-confirmation and no-cost educational collaboration enquiry.
 
-The initial mailbox check on 26 December 2026 found no inbound replies from the nine recipients. Recheck after at least five business days. Record each reply, next action and fee/permission condition before responding. Follow up only after a reasonable working-day interval; do not send repeated reminders.
+The initial mailbox check on 26 December 2026 found no inbound replies from the first nine recipients. The Government ITI Durgapur enquiry was sent later the same day; its inbox has not yet been checked for a response. Recheck after at least five business days. Record each reply, next action and fee/permission condition before responding. Follow up only after a reasonable working-day interval; do not send repeated reminders.
 
 An internal buyer-facing editorial draft is prepared at `content-drafts/commercial-vehicle-parts-enquiry-editorial.md`; it remains on HOLD pending source/owner review and confirmed no-fee publisher terms. No article has been submitted, directory registration submitted, listing corrected, membership/event application made, paid commitment accepted or public content published. DSIA remains office-phone verification first. A no-cost recipient-confirmation enquiry was sent to the PBSSD-listed Government ITI Durgapur address on 26 Dec; its response will determine whether a relevant institution/IMC collaboration route exists. Bosch remains a form-only route not yet submitted.
 
@@ -188,4 +189,4 @@ An internal buyer-facing editorial draft is prepared at `content-drafts/commerci
 - ZF Aftermarket Service Data Management: https://aftermarket.zf.com/en/aftermarket-portal/our-catalog/sdm/
 - Cummins Parts / Fleetguard catalogue: https://parts.cummins.com/ and https://www.cummins.com/en-na/eu/parts/fleetguard
 
-**Execution state:** research refresh and prioritisation complete. Nine initial no-cost enquiries were sent on 26 December 2026. No listing correction, public content publication, membership application, paid commitment or production website change has been made.
+**Execution state:** research refresh and prioritisation complete. Ten initial no-cost enquiries were sent on 26 December 2026. No listing correction, public content publication, membership application, paid commitment or production website change has been made.
