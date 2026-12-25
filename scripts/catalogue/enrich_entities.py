@@ -18,6 +18,7 @@ from pathlib import Path
 
 from product_card import product_card_html
 from product_identity_suppressions import apply_product_schema_identity_suppressions
+from product_page_data import find_product_page_data, replace_product_page_data
 
 ROOT = Path(__file__).resolve().parents[2]
 LANGUAGES = ("en", "hi", "bn")
@@ -378,7 +379,20 @@ def render_vehicle_compatibility_buttons(values, language, indexable_vehicles):
 
 
 def sync_product_compatibility_buttons(catalogue, vehicles):
-    """Replace PDP vehicle cards with compact compatibility chips and valid model links."""
+    """Sync PDP vehicle labels and owner-reviewed descriptions from canonical records."""
+    description_manifest_path = ROOT / "assets" / "data" / "product-description-overrides-2026-12-19.json"
+    vehicle_manifest_path = ROOT / "assets" / "data" / "vehicle-compatibility-overrides-2026-12-05.json"
+    try:
+        description_manifest = json.loads(description_manifest_path.read_text(encoding="utf-8"))
+        vehicle_manifest = json.loads(vehicle_manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Cannot read owner-approved PDP overrides: {exc}") from exc
+    description_overrides = description_manifest.get("product_description_overrides")
+    vehicle_overrides = vehicle_manifest.get("product_vehicle_overrides")
+    if not isinstance(description_overrides, dict) or not isinstance(vehicle_overrides, dict):
+        raise SystemExit("Owner-approved PDP override manifests are missing their override maps.")
+
+    description_labels = {"en": "Description", "hi": "विवरण", "bn": "বিবরণ"}
     indexable_vehicles = {}
     for record in vehicles:
         if not is_indexable_vehicle_model(record):
@@ -405,25 +419,56 @@ def sync_product_compatibility_buttons(catalogue, vehicles):
             continue
         for path in directory.glob("*.html"):
             page = path.read_text(encoding="utf-8")
-            data_match = re.search(
-                r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
-                page,
-                flags=re.S,
-            )
+            data_match = find_product_page_data(page)
             if not data_match:
                 continue
             try:
                 embedded = json.loads(data_match.group(1))
-            except json.JSONDecodeError:
-                continue
+            except json.JSONDecodeError as exc:
+                raise SystemExit(f"Invalid embedded product data in {path.relative_to(ROOT)}: {exc}") from exc
             product = products_by_id.get(clean(embedded.get("id")))
             if product is None:
                 continue
+            product_id = clean(product.get("id"))
             vehicle_values = [
                 clean(value)
                 for value in (product.get("vehicles") or [])
                 if clean(value)
             ]
+            embedded_changed = False
+            reviewed_description = description_overrides.get(product_id)
+            if reviewed_description is not None:
+                reviewed_description = clean(reviewed_description)
+                if not reviewed_description or clean(product.get("description")) != reviewed_description:
+                    raise SystemExit(
+                        f"Canonical description does not match the reviewed override for {product_id}."
+                    )
+                if embedded.get("description") != reviewed_description:
+                    embedded["description"] = reviewed_description
+                    embedded_changed = True
+                description_label = description_labels.get(language, "Description")
+                description_card = re.compile(
+                    r'(<div\b[^>]*class=["\'][^"\']*\bpdp-description-card\b[^"\']*["\'][^>]*>\s*'
+                    r'<h3>\s*' + re.escape(description_label) + r'\s*</h3>\s*<p>)(.*?)(</p>)',
+                    flags=re.I | re.S,
+                )
+                updated_description, description_replacements = description_card.subn(
+                    lambda match: match.group(1) + html.escape(reviewed_description, quote=False) + match.group(3),
+                    page,
+                    count=1,
+                )
+                if description_replacements != 1:
+                    raise SystemExit(
+                        f"Reviewed Description card not found exactly once in {language} PDP {product_id}."
+                    )
+            else:
+                updated_description = page
+
+            if product_id in vehicle_overrides:
+                if embedded.get("vehicles") != vehicle_values:
+                    embedded["vehicles"] = vehicle_values
+                    embedded_changed = True
+
             markup = render_vehicle_compatibility_buttons(
                 vehicle_values,
                 language,
@@ -431,7 +476,7 @@ def sync_product_compatibility_buttons(catalogue, vehicles):
             )
             updated, replacements = grid_pattern.subn(
                 lambda match: match.group(1) + markup + match.group(2),
-                page,
+                updated_description,
                 count=1,
             )
 
@@ -455,7 +500,9 @@ def sync_product_compatibility_buttons(catalogue, vehicles):
                 updated,
                 count=1,
             )
-            if updated != page and (replacements or row_replacements):
+            if embedded_changed:
+                updated = replace_product_page_data(updated, embedded)
+            if updated != page:
                 path.write_text(updated, encoding="utf-8")
                 changed += 1
     print(f"Rendered compatibility buttons in {changed} product pages.")
