@@ -29,6 +29,7 @@
 - [Merchant Center readiness](merchant-center-readiness.md) — 24 December generated Product/Offer audit, current structured-data gaps and authenticated reporting-only live account/feed state.
 - [Owner approval register — 23 December 2026](owner-approval-register-2026-12-23.md) — 25 December owner decisions, Souvik Sadhu as named internal source/procurement reviewer, public-reference disclosure, H1s, four guide approvals, ₹0 cash budget and global export horizon.
 - [Content and fitment pre-review — updated 25 December 2026](content-and-fitment-pre-review-2026-12-23.md) — source-bounded review of the priority category introductions and four internal Knowledge Centre drafts; owner decisions recorded, Souvik Sadhu assigned for public-source claim review, fitment evidence and publication QA remain open.
+- [Knowledge Centre public-source desk review — 25 December 2026](public-source-review-2026-12-25.md) — claim-by-claim source checks and drafting corrections using public ZF, Cummins/Fleetguard, Donaldson and Valeo material; Souvik Sadhu's recorded review and publication QA remain pending.
 - [Competitor response register](competitor-response-register.md) — PartsDeal, Trendy Automobile Components and CV Spares feature comparison and response actions.
 - [Competitor backlink benchmark — 20 December 2026](competitor-backlink-benchmark-2026-12-20.md) — same-provider backlink snapshot for Souviks and named competitors, link-quality limitations and the provider's summary/list count mismatch.
 - [Texspin grease identity audit — refreshed 23 December 2026](texspin-grease-identity-audit-2026-12-21.md) — confirms separate product identities, current evidence search results and the remaining pack-label/invoice requirements for TXL1/TXL3 references.
@@ -46,7 +47,7 @@
 - [Parts Identification Centre](content-drafts/parts-identification-centre.md) — proposed central part-identification resource; no route created.
 - [Vehicle Fitment Reference Centre](content-drafts/vehicle-fitment-reference-centre.md) — proposed index into existing vehicle/product records; no route created.
 - [Tata Signa Parts Identification & RFQ Checklist](content-drafts/tata-signa-parts-identification-checklist.md) — GSC-informed internal draft for workshops/fleets; not published and requires technical/owner approval.
-- [Knowledge Centre drafts](content-drafts/knowledge-centre-drafts.md) — air brakes, filtration, clutch systems, suspension/steering; public manufacturer sources listed and Souvik Sadhu, Procurement Head, assigned for internal source/claim review. Guides remain unpublished pending review and QA.
+- [Knowledge Centre drafts](content-drafts/knowledge-centre-drafts.md) — air brakes, filtration, clutch systems, suspension/steering; public manufacturer sources incorporated and Souvik Sadhu, Procurement Head, assigned for internal source/claim review. Guides remain unpublished pending review and QA.
 - [Insights Report research design](insights-report-research-design.md) — research questions, sample, survey and consent controls; no interviews or survey conducted.
 
 ## Authority and business profile
