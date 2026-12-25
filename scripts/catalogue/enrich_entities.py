@@ -447,8 +447,7 @@ def sync_product_compatibility_buttons(catalogue, vehicles):
             }.get(language, "Confirm vehicle application")
             summary = ", ".join(vehicle_values) if vehicle_values else summary_fallback
             compatible_vehicle_row = re.compile(
-                r'(<div\\b[^>]*class=["\\'][^"\\']*\\bpdp-row\\b[^"\\']*["\\'][^>]*>\\s*'
-                r'<strong>\\s*(?:Compatible Vehicles|संगत वाहन|उपयुक्त वाहन|সামঞ্জস্যপূর্ণ যানবাহন|সামঞ্জস্যপূর্ণ গাড়ি|উপযুক্ত যানবাহন|উপযুক্ত গাড়ি)\\s*</strong>\\s*<span>)(.*?)(</span>)',
+                r"""(<div\b[^>]*class=["'][^"']*\bpdp-row\b[^"']*["'][^>]*>\s*<strong>\s*(?:Compatible Vehicles|संगत वाहन|उपयुक्त वाहन|সামঞ্জস্যপূর্ণ যানবাহন|সামঞ্জস্যপূর্ণ গাড়ি|উপযুক্ত যানবাহন|উপयुक्त গাড়ি)\s*</strong>\s*<span>)(.*?)(</span>)""",
                 flags=re.I | re.S,
             )
             updated, row_replacements = compatible_vehicle_row.subn(
