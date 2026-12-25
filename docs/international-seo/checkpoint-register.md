@@ -8,7 +8,7 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 | CP-01 Product and export readiness | 14–27 Dec | In Progress — 25 Dec catalogue baseline quantified (2,295 total / 2,280 active); supplier, origin, fitment, packing and export economics remain open | Main catalogue primary; import-source backorders separately evidenced up to 45 days; supplier, provenance, origin, fitment, HS line, packing, quote price and margin verified per item |
 | CP-02 Global market and keyword validation | 28 Dec–10 Jan | In Progress — 12 desktop and 4 mobile country queries tested on 25 Dec; full competitor and search-volume evidence incomplete | Screen markets across all regions using Souviks shipment/enquiry evidence, India-origin trade data, vehicle/product fitment, import demand, freight feasibility, compliance and keyword/SERP evidence; no fixed country cap |
 | CP-03 Global export architecture and RFQ | 11–24 Jan | In Progress — multilingual hub deployed; production long-RFQ persistence fixed on 25 Dec; internal category links proposed in PR #310; end-to-end email/analytics and manual accessibility tests remain | English/Hindi/Bengali export pages; worldwide destination intake with 249 ISO suggestions; request-only Incoterm preference; rate-limited lead record before EmailJS; same-reference retry; 3,800-character lead-summary guard; translated privacy disclosures and explicit error/pending UI states; responsive, mailbox-delivery and staff privacy/accessibility evidence |
-| CP-04 Product/content rollout | 25 Jan–7 Feb | Not Started | Only approved SKU/product data published; two expert-reviewed technical guides; unique destination context; internal links; no unsupported technical or authorisation claims |
+| CP-04 Product/content rollout | 25 Jan–7 Feb | In Progress — two internal buyer-guide drafts prepared; internal technical review and publication approval pending | Only approved SKU/product data published; two expert-reviewed technical guides; unique destination context; internal links; no unsupported technical or authorisation claims |
 | CP-05 Technical SEO QA | 8–21 Feb | In Progress — live export-page crawl/metadata/sitemap checks passed; Google index and manual device/assistive QA still open | HTTP 200, indexable, self-canonical, correct sitemap, valid reciprocal hreflang only for genuinely equivalent language/region variants; avoid creating thin country clones, accurate schema, mobile RFQ, privacy/security, analytics and performance evidence |
 | CP-06 Launch readiness | Before 22 Feb | Blocked until all operational gates pass | Commercial, product, compliance, fulfilment, digital and claims gates approved |
 | CP-07 Controlled launch | 22 Feb–14 Mar | Not Started | Launch only after CP-06; baseline scorecard by market; end-to-end RFQ traceability |
@@ -73,6 +73,14 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Reconfirm HS classification at SKU level with the customs adviser/broker.
 - [ ] Populate packed weight, dimensions, packaging and export quote economics.
 - [ ] Business owner and product reviewer approve the final maximum-30 pilot.
+
+## CP-04 tasks
+
+- [x] Draft a buyer guide for clutch master-cylinder part identification and export RFQs; technical review pending.
+- [x] Draft a buyer guide for air-brake/pneumatic part identification and export RFQs; technical review pending.
+- [ ] Obtain internal fitment reviewer sign-off on terminology, evidence requirements, safety wording and examples.
+- [ ] Obtain business-owner content approval before publishing either guide.
+- [ ] Convert approved content into locale-specific pages only after technical/SEO review; do not publish thin country clones.
 - [ ] Add a SKU-level origin, supplier route, packing, export price/MOQ, freight and margin register; the current catalogue has no country-of-origin field and only 32 verified manufacturer-weight records.
 
 ## Global no-go rule
