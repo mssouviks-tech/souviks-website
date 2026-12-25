@@ -4,6 +4,7 @@
 **GSC evidence:** Supermetrics Google Search Console, property `sc-domain:souviks.co.in`, 21 September–19 December 2026.\
 **Primary page:** Existing `/en/vehicles/tata-signa` page.\
 **Primary audience:** Workshops, fleet-maintenance teams, parts retailers and commercial-vehicle buyers.
+**Named Souviks reviewer / contact:** Souvik Sadhu, Procurement Head. Assigned scope: public-source traceability, part-number and reference labelling, procurement/buyer-identification guidance, and catalogue-link consistency. This is not an engineering certification or a claim of manufacturer affiliation. Use publicly accessible manufacturer information first; qualify or omit any fitment claim that is not supported by the exact source.
 
 ## 1. Why this resource is being prepared
 
