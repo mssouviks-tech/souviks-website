@@ -436,5 +436,42 @@ class EntityProductGalleryOrderingTests(unittest.TestCase):
         )
 
 
+    def test_gallery_order_uses_stable_name_and_id_tie_breaks(self) -> None:
+        def product(group_id: str, group_name: str, suffix: str) -> dict:
+            return {
+                "id": f"{group_id}-{suffix}",
+                "slug": f"{group_id}-{suffix}",
+                "product_name": f"{group_name} sample {suffix}",
+                "brand_name": "Test Brand",
+                "active": True,
+                "category_id": group_id,
+                "category_name": group_name,
+            }
+
+        products = [
+            product("z-bearings", "Bearings", "1"),
+            product("z-bearings", "Bearings", "2"),
+            product("brakes", "Brakes", "1"),
+            product("brakes", "Brakes", "2"),
+            product("a-bearings", "Bearings", "1"),
+            product("a-bearings", "Bearings", "2"),
+        ]
+        markup = entity_product_galleries(
+            "vehicle", {"id": "tata-signa"}, products, "en"
+        )
+        gallery_ids = re.findall(
+            r'<section class="entity-product-gallery" id="([^"]+)"',
+            markup,
+        )
+        self.assertEqual(
+            gallery_ids,
+            [
+                "vehicle-tata-signa-a-bearings",
+                "vehicle-tata-signa-z-bearings",
+                "vehicle-tata-signa-brakes",
+            ],
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
