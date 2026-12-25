@@ -255,3 +255,29 @@ The business owner has accepted all partnership avenues and the prospects listed
 **Cash budget remains ₹0.** Proceed only with no-cost conversations, editorial enquiries and collaboration discussions. Do not submit paid memberships, register for fee-based events, buy placements/tools, commit to sponsorship, pay travel/design/research expenses or accept any fee-bearing offer without a separate budget approval. Where a prospect has a paid option, request written terms and pause before payment.
 
 All normal safeguards remain: no purchased ranking links, no implied endorsement or authorisation, no guaranteed backlinks, and no use of names/logos/photos/quotes/technical material without the relevant party's permission. The owner approval is permission to pursue discussions, not proof that any third party has agreed to a partnership.
+
+
+## 16. Current prospect refresh — 26 December 2026
+
+A source-checked first-wave register is maintained separately in [Authority outreach register — 26 December 2026](authority-outreach-register-2026-12-26.md). It refreshes the public contact routes for DCCI, DSIA, BCC&I, Mobility HyperDrive, Coach Builders India, Truck Bus India and Government ITI Durgapur.
+
+### First-wave order
+
+1. **Bengal Chamber MSME Business Directory:** ask the named directory coordinator whether a Durgapur proprietorship qualifies and obtain written details of listing fields, eligibility, verification and any fee before submitting the registration form. Directory listing is separate from membership and Expert Committee eligibility.
+2. **DCCI and DSIA:** use the current official office routes to ask about relevant MSME/industrial activity, the right proprietor membership category and whether any no-cost educational participation is available. DSIA's public contact page shows questionable placeholder-looking individual contact values; verify the correct recipient through its office number before using a personal email or phone.
+3. **Mobility HyperDrive, Coach Builders India and Truck Bus India:** send only a short editorial-fit/no-fee enquiry first. Do not prepare or submit a full article until editorial terms, disclosure rules and any fee are clear. Avoid overt promotion and any request for a guaranteed backlink.
+4. **Government ITI Durgapur:** confirm the right Muchipara office contact because two PBSSD listings show different contact details. Explore only a no-cost, appropriately reviewed educational session.
+5. **ICC and additional supplier/workshop/fleet contacts:** retain as later prospects until their current contacts, eligibility and no-cost value are verified.
+
+### Citation correction
+
+The BharatiBiz Souviks page currently displays an old email, phone, daily hours and no website URL, which differs from the owner-confirmed official Souviks public identity record. Confirm Souviks account ownership/control before requesting an edit. The correct action is a controlled NAP/website correction, not an attempt to acquire a backlink. Do not propagate the stale listing values into new directory submissions.
+
+### Status and guardrails
+
+- Research refresh completed 26 December 2026; none of the newly listed organisations has been contacted.
+- No directory application, listing edit, event registration, membership application, editorial submission or cash commitment has been made.
+- The approved cash budget remains ₹0. Any fee, travel, event, sponsorship, paid placement, paid tool or design/research cost must be paused for a separate owner decision.
+- No guaranteed links, paid dofollow placements, reciprocal ranking-link arrangements, mass directory submissions or unsupported partner/authorisation claims.
+- Souvik Sadhu, Procurement Head, remains the named Souviks point of contact for procurement/identification discussions. This role is not represented as engineering certification.
+- The proposed 12–20 relevant new referring-domain target remains provisional until the full GSC Links export and a current third-party referring-domain inventory are available.
