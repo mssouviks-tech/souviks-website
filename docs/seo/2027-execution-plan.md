@@ -928,3 +928,15 @@ The SEO branch remains materially divergent from `main` (latest comparison befor
 **Production safety:** no Cloudflare dashboard setting was changed from this session. Setting the project-level Build command applies to production and preview builds: current `main` already exposes `build:pages` as the JavaScript build, and its root file count is below 20,000. After PR #291 is eventually integrated, the in-place allowlist staging logic becomes available on main as well. No production deploy, merge or branch reconciliation was performed.
 
 Cloudflare references: [Pages build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/) and [Pages limits](https://developers.cloudflare.com/pages/platform/limits/).
+
+
+## Cloudflare Pages output-directory correction — 25 December 2026
+
+- [x] Rechecked the repeated Cloudflare log for `8d503f4`: Pages still reports `No build command specified. Skipping build step.`; the repository script was never executed. The 20,000-file error is still the unfiltered repository-root upload.
+- [x] Corrected the deployment design to use the standard staged output instead of modifying the build workspace in place. `build:pages` now runs `npm run build:js && node scripts/deployment/prepare_pages_output.mjs`, which creates `dist/` containing only the explicitly allowlisted public site payload and checks its file count. The original repository files remain intact during the build.
+- [ ] Cloudflare Pages project settings must be saved as **Build command** = `npm run build:pages` and **Build output directory** = `dist`. Keep **Root directory** at the repository root. Both project-level fields apply to preview and production builds.
+- [ ] Retry the branch deployment and confirm the log shows the build command, the staged file count below 20,000, and separate Functions compilation. Review the preview before any release decision.
+
+**Correction to the previous in-place approach:** do not use the `--in-place` mode or leave the output directory set to repository root. The script has been restored to its non-destructive staging behaviour; the Pages output directory must point to `dist`.
+
+No Cloudflare dashboard settings were changed in this session; the connected repository tools do not provide Pages project build-settings write access. No production deploy, merge, rebase or force-push was performed.
