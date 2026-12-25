@@ -336,6 +336,35 @@ def main():
                 "accountant_approval_status": "approved",
             },
         })
+
+    # Persist the accountant-approved GST candidate to the canonical catalogue
+    # as well as the approval manifest. Otherwise a later catalogue import can
+    # restore a pending candidate on the master while products.json is approved.
+    if len(approved_records) != len(records):
+        raise SystemExit("Fleetguard accountant GST approval coverage differs from the import record set.")
+    for approved in approved_records:
+        product_id = str(approved.get("id") or "").strip()
+        product = catalogue_by_id.get(product_id)
+        candidate = approved.get("gst_rate_candidate")
+        if (
+            product is None
+            or str(product.get("brand_id") or "").strip().casefold() != "fleetguard"
+            or not isinstance(candidate, dict)
+            or str(product.get("hsn_code") or "").strip() != str(approved.get("hsn_code") or "").strip()
+        ):
+            raise SystemExit(f"Fleetguard approved GST record does not match canonical SKU {product_id!r}.")
+        product["gst_rate_candidate"] = dict(candidate)
+        product["gst_rate_effective_from"] = candidate["effective_from"]
+        product["gst_rate_source_reference"] = "; ".join(candidate["source_references"])
+        product["gst_rate_basis"] = (
+            "Catalogue-wide standard GST rate per Souviks' explicit instruction: "
+            "18% total; 9% CGST + 9% SGST for intra-State supply, or 18% IGST for inter-State supply."
+        )
+
+    CATALOGUE_PATH.write_text(
+        json.dumps(catalogue, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
     approved_gst_path = ROOT / "assets/data/fleetguard-accountant-approved-gst-2026-12-21.json"
     approved_gst_path.write_text(
         json.dumps({
