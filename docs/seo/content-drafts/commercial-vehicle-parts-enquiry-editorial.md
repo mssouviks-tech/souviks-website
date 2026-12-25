@@ -5,6 +5,7 @@
 **Intended readers:** Commercial-vehicle workshops, parts retailers, fleet-maintenance teams and transport operators  
 **Potential outlets:** Mobility HyperDrive, Coach Builders India, Truck Bus India (subject to editorial fit and no-fee terms)  
 **Proposed contributor:** Souvik Sadhu, Procurement Head, Souviks  
+**Editorial body length:** approximately 1,232 words, excluding source notes and internal review checklist (within the stated 800–1,500-word Coach Builders India guideline).  
 **Review gate:** Public-source and terminology review by Souvik Sadhu; owner approval and publisher terms required before submission
 
 ---
