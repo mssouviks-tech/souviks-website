@@ -2,6 +2,7 @@
 
 **Status:** Internal one-page profile copy for review. Not sent externally or approved for public distribution.
 **Intended audiences:** Chambers of commerce, suppliers, workshops, fleet and transport businesses, technical institutes and trade publications.
+**Named Souviks contact:** Souvik Sadhu, Procurement Head. Use this name and role as the business point of contact for non-paid partnership, procurement and parts-identification discussions. Do not imply formal manufacturer authorisation, technical certification or an existing partnership.
 
 ## Souviks
 
