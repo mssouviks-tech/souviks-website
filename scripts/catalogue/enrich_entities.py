@@ -459,7 +459,22 @@ def entity_product_galleries(kind, item, products, lang):
     labels = {"en": "View All", "hi": "सभी देखें", "bn": "সব দেখুন"}
     sections = []
     item_id = clean(item.get("id"))
-    for group_id, group_data in sorted(product_groups.items(), key=lambda x: x[1]["name"].casefold()):
+    priority_order = {
+        group_id: index
+        for index, group_id in enumerate(ENTITY_GROUP_NAV_PRIORITIES.get((kind, item_id), ()))
+    }
+    # Align gallery order with the existing query-informed quick navigation.
+    # After explicit priorities, surface the largest catalogue groups first.
+    for group_id, group_data in sorted(
+        product_groups.items(),
+        key=lambda entry: (
+            0 if entry[0] in priority_order else 1,
+            priority_order.get(entry[0], 0),
+            -len(entry[1]["products"]),
+            entry[1]["name"].casefold(),
+            entry[0],
+        ),
+    ):
         group_name = group_data["name"]
         group_products = group_data["products"]
         if not group_products:
