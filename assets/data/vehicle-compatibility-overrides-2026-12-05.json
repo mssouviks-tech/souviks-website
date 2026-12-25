@@ -2,7 +2,7 @@
   "schema_version": 1,
   "approved_on": "2026-12-05",
   "source": "ASK standard brake-lining technical-details workbook and current catalogue fitment audit",
-  "note": "Apply exact-source vehicle compatibility corrections. Bosch Rotating Machines, Starters and Alternators Auto Electrical Spares Manual V6.0 (2023) supports the additional model applications for SKUs SVKS000257, SVKS000259 and SVKS000260; Universal and Tractors remain compatibility-application buckets, not vehicle models. Corrected 8 December 2026: removed unsupported inherited model tags and replaced them only with the exact vehicle applications named by the cited supplier/manufacturer references; model-neutral or unresolved items retain no vehicle mapping. 19 December 2026: SKU SVKS000484 (TVS Girling 29068161) is deliberately unmapped to a vehicle. The supplier invoice identifies a Tata TML clutch master-cylinder assembly; the TVS part-number index narrows it to the TML LPO series but does not specify the chassis/model or clutch actuation configuration. Keep system-level applications only until an exact LPO variant is source-verified. 19 December 2026: SKU SVKS000482 (TVS Girling 29068117) is mapped to Tata 2515 and Tata 3515, consistent with the exact TVS part-number index entry and the supplier references. Do not retain a generic Tata LPT tag. The separate active SKU SVKS000119 carries the same brand part number and OE reference; these separate stock records are not merged because their catalogue pricing differs and stock-record identity needs separate review.",
+  "note": "Apply exact-source vehicle compatibility corrections. Bosch Rotating Machines, Starters and Alternators Auto Electrical Spares Manual V6.0 (2023) supports the additional model applications for SKUs SVKS000257, SVKS000259 and SVKS000260; Universal and Tractors remain compatibility-application buckets, not vehicle models. Corrected 8 December 2026: removed unsupported inherited model tags and replaced them only with the exact vehicle applications named by the cited supplier/manufacturer references; model-neutral or unresolved items retain no vehicle mapping. 19 December 2026: supplier evidence for SKU SVKS000484 (TVS Girling 29068161) identifies a Tata TML/LPO-series clutch master-cylinder assembly without a specific chassis/model or actuation configuration; the product record retains its clutch/brake hydraulic-system applications. Supplier evidence for SKU SVKS000482 (TVS Girling 29068117) identifies Tata 2515/3515. On 25 December 2026, the Souviks business owner approved adding the broader Tata LPT family label to both records while retaining their existing product identities and other model applications. This is an owner-approved family-level catalogue mapping, not a claim of fitment to every Tata LPT variant; confirm the exact series/model/year/engine and installation position before supply. The separate active SKU SVKS000119 carries the same brand part number and OE reference; these separate stock records are not merged because their catalogue pricing differs and stock-record identity needs separate review.",
   "product_vehicle_overrides": {
     "SVKS002676": [
       "Tata 1618",
@@ -112,10 +112,19 @@
       "Tata LPK 2518"
     ],
     "SVKS001107": [],
-    "SVKS000484": [],
+    "SVKS000484": [
+      "Tata LPT"
+    ],
     "SVKS000482": [
       "Tata 2515",
-      "Tata 3515"
+      "Tata 3515",
+      "Tata LPT"
     ]
+  },
+  "owner_decision": {
+    "approved_on": "2026-12-25",
+    "approver": "Souviks business owner",
+    "scope": "For SVKS000482 (TVS Girling 29068117) and SVKS000484 (TVS Girling 29068161), retain each product record and add Tata LPT as an additional family-level catalogue application. Preserve SVKS000482's Tata 2515 and Tata 3515 applications.",
+    "limitation": "This owner-approved family-level catalogue mapping does not establish fitment to every Tata LPT series, chassis or variant. Confirm exact LPT model/series, year, engine and installation position against the vehicle and component before supply."
   }
 }
