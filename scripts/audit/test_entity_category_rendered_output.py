@@ -12,7 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
-from enrich_entities import ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT  # noqa: E402
+from enrich_entities import (  # noqa: E402
+    ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT,
+    entity_product_galleries,
+)
 
 APPROVED = {
     "filters": {
@@ -346,6 +349,90 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                         expected_previews,
                         f"{slug}/{language}: each gallery must render only the bounded card preview",
                     )
+
+
+    def test_gallery_order_matches_query_priorities_and_catalogue_coverage(self) -> None:
+        def group_rows(group_id: str, group_name: str, count: int, field: str) -> list[dict]:
+            return [
+                {
+                    "id": f"{group_id}-{index}",
+                    "slug": f"{group_id}-{index}",
+                    "product_name": f"{group_name} sample {index}",
+                    "brand_name": "Test Brand",
+                    "active": True,
+                    f"{field}_id": group_id,
+                    f"{field}_name": group_name,
+                }
+                for index in range(count)
+            ]
+
+        def gallery_ids(markup: str) -> list[str]:
+            return re.findall(
+                r'<section class="entity-product-gallery" id="([^"]+)"',
+                markup,
+            )
+
+        tvs_products = (
+            group_rows("bearings", "Bearings", 15, "category")
+            + group_rows("brakes", "Brakes", 9, "category")
+            + group_rows("air-system", "Air System", 8, "category")
+            + group_rows("clutch-parts", "Clutch Parts", 1, "category")
+        )
+        tvs_markup = entity_product_galleries(
+            "brand", {"id": "tvs-girling"}, tvs_products, "en"
+        )
+        self.assertEqual(
+            gallery_ids(tvs_markup)[:4],
+            [
+                "brand-tvs-girling-clutch-parts",
+                "brand-tvs-girling-air-system",
+                "brand-tvs-girling-brakes",
+                "brand-tvs-girling-bearings",
+            ],
+        )
+
+        suspension_products = (
+            group_rows("leaf-spring", "Leaf Spring", 24, "subcategory")
+            + group_rows("drag-link", "Drag Link", 5, "subcategory")
+            + group_rows("cross-joint", "Cross Joint", 4, "subcategory")
+            + group_rows("slip-yoke", "Slip Yoke", 2, "subcategory")
+        )
+        suspension_markup = entity_product_galleries(
+            "category",
+            {"id": "suspension-steering"},
+            suspension_products,
+            "en",
+        )
+        self.assertEqual(
+            gallery_ids(suspension_markup)[:4],
+            [
+                "category-suspension-steering-slip-yoke",
+                "category-suspension-steering-cross-joint",
+                "category-suspension-steering-drag-link",
+                "category-suspension-steering-leaf-spring",
+            ],
+        )
+
+        ace_products = (
+            group_rows("bearings", "Bearings", 2, "category")
+            + group_rows("brakes", "Brakes", 9, "category")
+            + group_rows("filters", "Filters", 12, "category")
+            + group_rows("engine-components", "Engine Components", 15, "category")
+            + group_rows("suspension-steering", "Suspension & Steering", 21, "category")
+        )
+        ace_markup = entity_product_galleries(
+            "vehicle", {"id": "tata-ace"}, ace_products, "en"
+        )
+        self.assertEqual(
+            gallery_ids(ace_markup),
+            [
+                "vehicle-tata-ace-suspension-steering",
+                "vehicle-tata-ace-engine-components",
+                "vehicle-tata-ace-filters",
+                "vehicle-tata-ace-brakes",
+                "vehicle-tata-ace-bearings",
+            ],
+        )
 
 
 if __name__ == "__main__":
