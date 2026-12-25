@@ -45,6 +45,7 @@ on:
       - "assets/data/product-description-overrides-2026-12-19.json"
       - "assets/data/product-meta-description-overrides-2026-12-21.json"
       - "scripts/catalogue/apply_product_description_overrides.py"
+      - "scripts/catalogue/apply_vehicle_compatibility_overrides.py"
       - "scripts/audit/test_tvs_girling_29068161_fitment_guard.py"
       - "scripts/catalogue/enrich_entities.py"
       - "scripts/catalogue/generate_missing_brand_pages.py"
