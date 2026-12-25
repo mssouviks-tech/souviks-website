@@ -123,7 +123,7 @@ Track:
 
 Do not count Souviks-controlled preview domains, its own social profile, unverified directories, duplicate source pages or nofollow link rows as earned editorial endorsements. Do not set link-count targets from the partial 20 December baseline.
 
-## 9. Supplier / brand channel enquiries — second wave
+## 8. Supplier / brand channel enquiries — second wave
 
 Four enquiries were sent on 26 December 2026 to official brand contact routes. The purpose is to identify the correct eastern-India channel contact, obtain approved public reference material and ask whether any no-cost educational collaboration is appropriate. These messages do not claim Souviks is an authorised distributor, stockist or partner.
 
