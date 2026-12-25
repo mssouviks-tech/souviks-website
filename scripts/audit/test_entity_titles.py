@@ -325,8 +325,15 @@ class CategoryPageTitleTests(unittest.TestCase):
                 self.assertEqual(category_page_title(item, "en"), title)
                 self.assertEqual(category_page_title(item, "hi"), "")
                 self.assertEqual(category_page_title(item, "bn"), "")
-                self.assertEqual(category_page_h1(item, "en"), "")
-                self.assertFalse(item.get("seo", {}).get("apply_h1_to_page", False))
+                expected_h1 = {
+                    "filters": "Commercial Vehicle Filters",
+                    "brakes": "Truck & Bus Brake Components",
+                    "bearings": "Commercial Vehicle Bearings",
+                    "clutch-parts": "Truck Clutch Parts & Components",
+                    "suspension-steering": "Truck Suspension & Steering Parts",
+                }[category_id]
+                self.assertEqual(category_page_h1(item, "en"), expected_h1)
+                self.assertTrue(item.get("seo", {}).get("apply_h1_to_page", False))
 
     def test_filters_title_matches_truck_filter_search_intent(self) -> None:
         categories = json.loads(
