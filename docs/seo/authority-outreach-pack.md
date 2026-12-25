@@ -275,8 +275,10 @@ The BharatiBiz Souviks page currently displays an old email, phone, daily hours 
 
 ### Status and guardrails
 
-- Research refresh completed 26 December 2026; none of the newly listed organisations has been contacted.
-- No directory application, listing edit, event registration, membership application, editorial submission or cash commitment has been made.
+- On 26 December 2026, nine initial information/editorial-route enquiries were sent: Bengal Chamber MSME Directory, DCCI, Mobility HyperDrive, Coach Builders India, Truck Bus India, ZF Aftermarket East, Fleetguard Filters, Knorr-Bremse India and SKF India.
+- These were routing/eligibility/no-cost enquiries only. No article or editorial submission has been sent, and no directory application, listing edit, event registration, membership application or cash commitment has been made.
+- DSIA and Government ITI Durgapur remain verification-first prospects; Bosch Mobility Aftermarket India is a contact-form-only route and no form has been submitted.
+- The dated prospect/source and dispatch register is `authority-outreach-register-2026-12-26.md`; sent messages and replies should be reconciled there before follow-up.
 - The approved cash budget remains ₹0. Any fee, travel, event, sponsorship, paid placement, paid tool or design/research cost must be paused for a separate owner decision.
 - No guaranteed links, paid dofollow placements, reciprocal ranking-link arrangements, mass directory submissions or unsupported partner/authorisation claims.
 - Souvik Sadhu, Procurement Head, remains the named Souviks point of contact for procurement/identification discussions. This role is not represented as engineering certification.
