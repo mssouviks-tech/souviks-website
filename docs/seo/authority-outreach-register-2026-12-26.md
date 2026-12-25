@@ -53,6 +53,21 @@ Those fields do not match the current owner-confirmed Souviks public identity/co
 
 Sunaam, Facebook and Justdial remain separate verification tasks. The existing GSC sample does not establish their complete destination URL, live link attribute, or ownership status. Justdial's previously observed unrelated product/category association must be checked in the owner-controlled account before a correction is requested.
 
+### Canonical Souviks details — reconcile before directory editing
+
+The live official website currently publishes the following contact information:
+- Website: https://www.souviks.co.in/en/
+- Public contact email: info@souviks.co.in
+- Telephone: +91 94343 31896
+- WhatsApp / mobile: +91 79082 15701
+- Full postal address in Privacy Policy / structured business identity: CN-119(2), Souviks Building, Beside NH-2, Andal More, Andal, West Bengal 713321, India.
+
+**Hours discrepancy requiring website-side reconciliation:** the homepage/contact route shows Sunday 08:00–19:00, while the separate contact.html/about.html output shows Sunday 08:30–19:00. Monday–Saturday is shown as 07:00–19:30. Do not choose either Sunday value for BharatiBiz or another external directory until the canonical source is corrected and all locale pages/schema agree.
+
+The Terms page identifies Souviks as the trade name of a proprietorship owned by Chandrani Sadhu. Any directory field asking for the legal proprietor/entity should be completed from the current business registration record, not inferred from the Procurement Head's outreach signature.
+
+**Correction sequence:** first reconcile the website's canonical contact/hours/address values; then confirm BharatiBiz account ownership; then edit only the owner-controlled listing and verify the public result. No external directory edit is authorised or performed by this register.
+
 ## 4. Outreach propositions and message rules
 
 ### Chamber / industry-body enquiry
