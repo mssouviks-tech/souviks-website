@@ -1,0 +1,127 @@
+# Workstream C — Authority, Partnerships and Digital PR Register
+
+**Programme:** Souviks SEO Growth Strategy 2027  
+**PR:** #291 — Draft; consolidated merge only  
+**Research refresh:** 26 December 2026  
+**Business approval:** non-paid initial outreach approved on 25 December 2026  
+**Cash budget:** ₹0  
+**Operational status:** prospect research refreshed; no external contact, listing edit, submission, membership application or event registration has been made.
+
+## 1. Workstream objective
+
+Build relevant industry relationships, correct existing business citations and earn useful independent mentions through genuine editorial or educational contributions. The objective is qualified industry visibility, referral visits and assisted enquiries—not a raw backlink count.
+
+Do not set the proposed 12–20 new referring-domain target as a commitment until the full Google Search Console Links export and a usable current third-party referring-domain inventory have been obtained. The 20 December baseline remains partial: it does not establish a complete referring-domain count or prove that Souviks has no backlinks.
+
+## 2. First-wave prospect register
+
+The order below reflects relevance and the ability to begin with a no-cost enquiry. It is not a recommendation to buy membership, directory placement or editorial coverage.
+
+| Priority | Prospect | Verified public route | Proposed Souviks proposition | Qualification before proceeding | Current status |
+|---|---|---|---|---|---|
+| P1 | The Bengal Chamber of Commerce & Industry — MSME Business Directory | Directory coordinator: Shaswata Mukherjee, shaswata@bengalchamber.com, 9330679490. Public registration form is linked from the directory page. | Ask whether a Durgapur commercial-vehicle parts proprietorship qualifies for a verified MSME directory profile, and what factual fields and evidence are required. | Confirm eligibility, any listing/admission/renewal fee, whether a website field is included, editorial verification, listing visibility, correction process and whether any optional service is paid. Do not submit the form until the terms are known. | Public directory and contact verified 26 Dec; fee and eligibility unknown; no contact made. |
+| P1 | Durgapur Chamber of Commerce & Industry (DCCI) | info@dcci.org.in; +91-343-258-2342; official contact page. | Ask about relevant MSME/industrial or transport-sector knowledge activities, proprietor eligibility and any no-cost member-introduction or directory route. | Obtain current membership categories, fees, listing rules and event charges in writing. Do not join solely to obtain a link. | Contact details verified 26 Dec; no contact made. |
+| P1 | Durgapur Small Industries Association (DSIA) | Official contact page lists +91-343-255-2015 and registered office at Dr Zakir Hussain Ave, Industrial Area, Durgapur 713206. | Use the official office number to ask for the appropriate membership/industry-relations contact and whether a no-cost introductory discussion or educational contribution is possible. | The public page displays placeholder-looking personal phone values and personal Gmail addresses for office bearers. Do not use those individual details until confirmed by the office. Confirm membership fees and eligibility before any application. | Association and office contact verified 26 Dec; email/contact-person data requires confirmation; no contact made. |
+| P1 | Mobility HyperDrive | Editorial submissions: editorials@mobilityhyperdrive.in; subject line “Content Submission”. | Pitch a practical, non-promotional article: “The information a workshop should provide to identify a commercial-vehicle replacement part correctly.” | Ask whether they consider unpaid editorial submissions, whether a company-affiliated procurement contributor is eligible, whether any fee/sponsored package is involved, and what disclosure/byline terms apply. No guaranteed link or placement. | Current public contributor guidelines verified 26 Dec; no pitch sent. |
+| P1 | Coach Builders India | coachbuildersindia@gmail.com; subject line “Submission”. | Pitch a bus/fleet-focused buyer checklist on identifying a replacement component from the vehicle variant, installed reference and clear component photographs. | Guidelines request original 800–1,500-word copy, a short bio/headshot and rights-cleared images. Confirm there is no submission or publication fee and agree any use of Souviks/company links before preparing a full article. | Public guidelines verified 26 Dec; no pitch sent. |
+| P2 | Truck Bus India | media@truckbusindia.com; general contact info@truckbusindia.com; +91-877-006-8416. | Ask whether the editorial desk accepts non-paid, source-led explainers or procurement-side commentary for truck and bus readers. | No detailed contributor policy or fee terms were confirmed. Ask about editorial standards, commercial disclosure, link policy and any fee before submitting material. | Public contact verified 26 Dec; no enquiry sent. |
+| P2 | Government ITI Durgapur, Muchipara | PBSSD directory lists itidgp@rediffmail.com and 0343-2557371. | Ask whether a short educational session or buyer-identification resource for relevant automotive/commercial-vehicle trainees would be useful. | A separate PBSSD course listing shows different contact details (9434538468 / itidgp1959@gmail.com). Phone the official directory contact first and confirm the correct office/recipient. Confirm any event cost and technical reviewer; proceed only at no cost. | Institution and one official directory route verified 26 Dec; contact discrepancy open; no contact made. |
+| P2 | Bengal Chamber Expert Committees | bencham@bengalchamber.com. Membership information contacts: subhodip@bengalchamber.com, angana@bengalchamber.com, sambit@bengalchamber.com, tapan@bengalchamber.com. | Ask about MSME National Committee, Manufacturing, Shipping & Logistics, International Trade and Durgapur-Asansol Focus Committee relevance. | Expert Committee participation is for member organisations and has a separate eligibility process. Do not assume ordinary membership guarantees committee access. Confirm fees and eligibility before any application. | 2026–27 committee list and eligibility rule verified 26 Dec; no enquiry sent. |
+| P3 | Indian Chamber of Commerce (ICC) | Official membership page and membership contact route; use the current official membership contact listed on its website. | Later-stage comparison only for MSME, logistics and external-trade activity. | Confirm local/regional relevance, proprietor eligibility, written fees and measurable non-link benefits. Do not progress while any spend remains unapproved. | Retain as a later prospect; no contact made in this refresh. |
+
+### Contact verification caveats
+
+- DCCI's current official contact page lists info@dcci.org.in and +91-343-258-2342.
+- DSIA's official contact page lists its office phone and address, but the individual contact values displayed on that page do not look reliable. Use the office number to verify the correct contact rather than copying those personal details into outreach.
+- The Bengal Chamber directory page names Shaswata Mukherjee as the directory contact and exposes a registration form. The page does not publish a tariff; no assumption is made that listing is free.
+- The Bengal Chamber's 2026–27 committee page says committee participation is for member organisations and subject to eligibility. Directory listing, membership and committee participation are separate decisions.
+- Mobility HyperDrive accepts original articles, opinion, interviews, explainers and industry insights. It discourages overt promotion unless a sponsored/branded format has been agreed. Contributors retain copyright; publication and timing remain at editorial discretion.
+- Coach Builders India states an 800–1,500-word original-content requirement and asks for a short author bio, headshot and rights-cleared images. The public page does not settle fee terms.
+- Truck Bus India's public contact provides a media desk but no complete open contributor policy was established in this refresh. Ask before preparing a submission.
+
+## 3. Existing citation correction — BharatiBiz
+
+A current public BharatiBiz result for Souviks displays:
+- Phone: 094342 16018
+- Email: mssouvik@gmail.com
+- Hours: 06:00–21:00, all seven days
+- No website URL listed
+
+Those fields do not match the current owner-confirmed Souviks public identity/contact record on the official website, which uses info@souviks.co.in and the currently approved Souviks contact numbers and full business address.
+
+**Action:** verify whether Souviks controls or can claim this listing. Once ownership is established, correct the website URL, email, telephone, business hours, legal/trading identity and category to the exact approved website values. Do not copy the directory's old details into other profiles. Do not edit the listing or claim control from this register.
+
+Sunaam, Facebook and Justdial remain separate verification tasks. The existing GSC sample does not establish their complete destination URL, live link attribute, or ownership status. Justdial's previously observed unrelated product/category association must be checked in the owner-controlled account before a correction is requested.
+
+## 4. Outreach propositions and message rules
+
+### Chamber / industry-body enquiry
+
+Ask for the right route for a Durgapur proprietorship to participate in MSME, logistics, manufacturing or commercial-vehicle related industry activity. Explain that Souviks is interested in practical, non-promotional parts-identification education and evidence-led buyer resources. Request written eligibility and cost details. Do not mention a backlink objective.
+
+### Editorial enquiry
+
+Offer one specific buyer-education angle, not a generic guest-post request:
+
+**Proposed angle:** “A better commercial-vehicle parts enquiry: vehicle variant, installed reference, component position and photographs.”
+
+The piece should explain the information a buyer can provide to reduce identification errors; distinguish catalogue application from confirmed exact-variant fitment; avoid repair instructions; cite public manufacturer sources; and link only to genuinely useful existing Souviks catalogue resources where editorially appropriate. The named Procurement Head is a procurement/source reviewer, not an engineer or workshop-certifier. The current Knowledge Centre guides remain internal until the assigned claim review and publication QA are completed.
+
+### Supplier / workshop / fleet / institute collaboration
+
+Offer an educational checklist or narrowly scoped knowledge session. Do not claim an existing partnership, manufacturer authorisation, stockist status, endorsement, universal fitment or guaranteed product availability. No third-party name, logo, quote, photo, diagram or case study may be used without permission.
+
+## 5. No-cost decision gate
+
+The owner-approved ₹0 budget permits initial non-paid conversations only.
+
+Before progressing any prospect:
+1. Record the current public source URL and date checked.
+2. Confirm the correct recipient and the recipient's role.
+3. Ask whether the proposed introduction, directory listing, session or article is genuinely free.
+4. If a fee, membership, sponsorship, travel, event, design, research, placement or paid tool is required, stop and request a separate budget decision.
+5. Do not accept a promise of a followed backlink, guaranteed coverage or partner endorsement as a condition of the work.
+6. Obtain permission for use of all third-party identity and creative assets.
+7. Record the outcome, next step and any resulting public URL.
+
+## 6. First execution sequence
+
+| Sequence | Action | Exit condition |
+|---|---|---|
+| 1 | Prepare and review a BharatiBiz correction checklist using the approved Souviks identity record. | Listing ownership/control confirmed; exact fields reconciled before any edit. |
+| 2 | Prepare the Bengal Chamber MSME Directory enquiry. | Eligibility, required evidence, cost and profile/link fields confirmed in writing. |
+| 3 | Prepare DCCI and DSIA introductions. | Correct contact and no-cost participation path confirmed; all paid options paused. |
+| 4 | Prepare short editorial enquiries for Mobility HyperDrive, Coach Builders India and Truck Bus India. | No-fee route, editorial fit and disclosure rules confirmed before any full draft is submitted. |
+| 5 | Verify the Government ITI contact by phone; ask about a no-cost educational collaboration. | Correct department/contact and learner relevance confirmed. |
+| 6 | Revisit ICC and named supplier/workshop/fleet prospects after the first-wave responses. | Prospect relevance, permission, no-cost route and measurable benefit documented. |
+
+## 7. Measurement and reporting
+
+Track:
+- qualified conversations opened and responses received;
+- verified no-cost collaboration opportunities;
+- accurate business citations corrected under owner-controlled accounts;
+- accepted editorial contributions, with published URL and editorial disclosure;
+- relevant referral sessions and assisted enquiries;
+- new/lost referring domains only when the source and live link are independently verified;
+- permissions for names, logos, quotations, imagery and case-study claims.
+
+Do not count Souviks-controlled preview domains, its own social profile, unverified directories, duplicate source pages or nofollow link rows as earned editorial endorsements. Do not set link-count targets from the partial 20 December baseline.
+
+## 8. Sources checked on 26 December 2026
+
+- DCCI contact: https://www.dcci.org.in/contact
+- DSIA contact: https://dsia.in/contact
+- DSIA overview: https://dsia.in/
+- Bengal Chamber MSME directory: https://msme.bengalchamber.com/index.html
+- Bengal Chamber membership: https://bengalchamber.com/memberships.html
+- Bengal Chamber expert committees: https://bengalchamber.com/expert-committees.html
+- Mobility HyperDrive editorial guidelines: https://www.mobilityhyperdrive.in/editorial-guidelines
+- Coach Builders India submission guidelines: https://coachbuildersindia.com/write-for-us/
+- Truck Bus India contact: https://www.truckbusindia.com/contact-us/
+- Truck Bus India overview: https://www.truckbusindia.com/about-us/
+- PBSSD training institute directory: https://pbssd.gov.in/
+- BharatiBiz Souviks listing: https://www.bharatibiz.com/en/souviks-094342-16018
+- Current Souviks public identity/contact policy: https://www.souviks.co.in/privacy-policy.html
+
+**Execution state:** research refresh and prioritisation complete. No outbound communication, listing correction, public content publication, membership application, paid commitment or production website change has been made.
