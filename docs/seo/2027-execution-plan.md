@@ -940,3 +940,11 @@ Cloudflare references: [Pages build configuration](https://developers.cloudflare
 **Correction to the previous in-place approach:** do not use the `--in-place` mode or leave the output directory set to repository root. The script has been restored to its non-destructive staging behaviour; the Pages output directory must point to `dist`.
 
 No Cloudflare dashboard settings were changed in this session; the connected repository tools do not provide Pages project build-settings write access. No production deploy, merge, rebase or force-push was performed.
+
+## Owner approvals recorded — 25 December 2026
+
+The business owner has approved the seven priority landing-page content changes, the five English category H1 rewrites, the keyword-to-URL strategy, all four technical guide drafts, public use of verified manufacturer/OEM/alternate/cross-reference part numbers without a count cap, global export-market priority, all proposed no-cost partnership outreach, and the accuracy of Souviks' public business identity.
+
+The owner has also instructed that TVS Girling SKUs SVKS000482 (29068117) and SVKS000484 (29068161) remain separate products and receive Tata LPT as an additional family-level application. SVKS000482 retains Tata 2515 and Tata 3515. The override manifest records the decision and requires exact variant confirmation before supply.
+
+Cash budget remains ₹0. Do not incur membership, event, sponsorship, paid placement, tool, design, research or travel costs without new approval. Owner approval does not replace named technical review, source/asset permissions, final generated-output checks, mobile visual QA or the complete Catalogue PR Release Gate.
