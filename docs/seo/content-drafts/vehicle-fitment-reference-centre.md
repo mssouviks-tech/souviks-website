@@ -3,6 +3,7 @@
 **Status:** Internal draft. Not published, indexed or assigned a final public URL.
 **Source:** Souviks Consolidated SEO Growth Strategy, pages 8–10 and 13.
 **Purpose:** Make existing evidence-backed vehicle applications easier to explore without creating unsupported fitment claims or thin vehicle × category pages.
+**Named Souviks reviewer / contact:** Souvik Sadhu, Procurement Head. Assigned scope: public-source traceability, part-number and reference labelling, procurement/buyer-identification guidance, and catalogue-link consistency. This is not an engineering certification or a claim of manufacturer affiliation. Use publicly accessible manufacturer information first; qualify or omit any fitment claim that is not supported by the exact source.
 
 ## Proposed role
 
