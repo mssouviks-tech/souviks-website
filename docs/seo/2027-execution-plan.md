@@ -905,3 +905,13 @@ The SEO branch remains materially divergent from `main` (latest comparison befor
 **Branch safety:** no rebase, force-push or merge has been performed. The last exact comparison against `main`, before this ledger update, showed the SEO branch 517 commits ahead and 37 behind, with 9,229 files in the PR diff. This broad generated/catalogue divergence remains a release blocker; refresh must preserve current `main` catalogue, checkout, price-history and workflow changes.
 
 **Current release state:** PR #291 remains Draft, unmerged and not mergeable. A green result from another SHA or a scheduled run that skips its validation jobs must not be treated as completion.
+
+## Cloudflare Pages build parity — 25 December 2026
+
+- [x] Compared the failed PR branch deployment for `5711d98` (24 December 08:22 UTC) with the current deployment configuration on `main`. Main contains the 23 December fix `5442826`: it adds `.nvmrc` pinned to Node 24 and changes the `build:pages` script to `npm run build:js`. PR #291 still lacked `.nvmrc` and invoked the older `scripts/deployment/prepare_pages_output.mjs` staging script.
+- [x] Applied the same Node/runtime and build-command settings to the PR branch. The existing `.node-version` pin (24.22.1) and older staging script are retained; the package no longer invokes the staging script.
+- [x] Confirmed Cloudflare Pages deployed current `main` head `ce79c01` successfully on 25 December 2026 at 06:43 UTC. The previous failed PR branch check is therefore not evidence of a current Cloudflare-wide outage.
+- [ ] Confirm the new PR branch deployment on this updated head. The old `5711d98` failure predates this branch's configuration parity and is not the result of this fix.
+- [ ] If the new preview still fails, inspect the Cloudflare build log; GitHub's check summary does not include the failure reason.
+
+**Deployment boundary:** This update targets the PR branch only. No merge, rebase, force-push, production deployment or Cloudflare dashboard setting change was made.
