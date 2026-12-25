@@ -2,7 +2,7 @@
 
 **Source:** Souviks Consolidated SEO Growth Strategy, pages 8–10.
 **Purpose:** Translate the 60 strategic targets into one intended destination per search intent.
-**Status:** Working proposal for review; not a verified search-volume forecast or final publication approval.
+**Status:** Owner-approved 25 December 2026. The proposed keyword-to-URL assignments and four Knowledge Centre guide clusters are approved as the working SEO target map. This is not a verified search-volume forecast; technical/source review and final URL QA remain required.
 
 The PDF explicitly says these are strategic targets, not verified monthly search-volume estimates. Search Console query rows are incomplete. Before content is written or a new indexable page is created, validate the query/URL pair with a page-filtered export and current India SERP review.
 
@@ -102,7 +102,7 @@ The four Knowledge Centre cluster routes and the proposed comparison/selection p
 
 - Keep exact part-number intent on the matching product page.
 - Use existing vehicle/brand/category pages for commercial intent; do not create new URLs for minor query variations.
-- Proposed Knowledge Centre routes are placeholders until the final keyword-to-URL map and content briefs are approved.
+- Proposed Knowledge Centre routes are owner-approved in principle for build planning; create and index them only after each guide's named technical review, source/asset permissions and page QA.
 - Do not create every possible vehicle × category or brand × category combination.
 - Technical reviewers, source citations and internal links are mandatory before publication.
-- Review the map against current India SERPs and page-filtered Search Console exports before committing to page titles, H1s or new URLs.
+- The business owner approved this map on 25 December 2026. Retain page-filtered Search Console/SERP evidence as an optimisation input; do not reinterpret proposed targets as measured search volume.
