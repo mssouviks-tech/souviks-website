@@ -47,3 +47,15 @@ That path should only be adopted when the project is intentionally managed with 
 ## Current repository limitation
 
 A repository workflow cannot prove that the Cloudflare dashboard currently has the recommended branch controls enabled. That is a platform-side verification item, not a missing repository test.
+
+## Cloudflare Pages build output
+
+The repository is a root-level static site with a separate root `functions/` directory for Pages Functions. The Git-integrated Pages project uses:
+
+- Build command: `npm run build:pages`
+- Build output directory: `dist`
+- Root directory: repository root
+
+The `build:pages` command refreshes JavaScript/CSS cache versions and then creates `dist/` from an explicit public-file allowlist. It copies the three locale trees, assets, root route/headers/redirect files, sitemaps, machine-readable catalogue documentation and the root HTML entry points. It intentionally excludes development files, documentation, scripts, Supabase migrations and dependencies. Cloudflare Pages Functions remain in the repository-root `functions/` directory and are discovered/uploaded separately by the Pages build.
+
+The output builder fails closed if a required public path is missing, or if a repository-only path appears in `dist/`. The generated `dist/` directory is ignored by Git and must not be committed.
