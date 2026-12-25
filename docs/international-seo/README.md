@@ -41,9 +41,11 @@ The first export-facing release is now live; the historical 13 December baseline
 - PR #305 added homepage discovery for all three languages, corrected RFQ privacy-checkbox sizing and supplied the complete Incoterms® 2020 selector with request-only guidance.
 - Live production checks on 25 December confirm all three export pages return HTTP 200, are indexable, self-canonical, use reciprocal hreflang alternates, have localized WebPage/BreadcrumbList schema and appear in the live pages sitemap.
 - The current hreflang mapping is intentional: global English (en and x-default), Indian Hindi (hi-IN) and Indian Bengali (bn-IN). Do not change this to bn-BD or en-IN without a genuinely localized regional page and an approved architecture decision.
-- A live country-level desktop SERP sample was captured for Bangladesh, Sri Lanka and Kenya, plus an initial Trinidad & Tobago sample. Search results and the limits of the research are in [Live technical and market audit — 25 December 2026](live-technical-and-market-audit-2026-12-25.md).
+- Live country-level desktop and mobile SERP samples were captured for Bangladesh, Sri Lanka and Kenya, plus an initial Trinidad & Tobago sample. The research is a discovery sample, not a full first-two-page competitor audit or search-volume study. See [Live technical and market audit — 25 December 2026](live-technical-and-market-audit-2026-12-25.md).
+- Current GSC and GA4 are authenticated through Supermetrics. The correct GA4 property is 556058033, measurement ID G-FDLYP5QB8V (the ID configured in the site runtime). The GSC country totals and production-host GA4 findings are all-site signals, not export page performance. Export URLs have no measurable landing-page rows in the last 28 days; no generate_lead event has yet been observed in the production-host event list.
+- Production RFQ persistence was fixed on 25 December: Supabase migration 20261225172118_export_rfq_unbounded_details removes the stale 4,000-character truncation. A 5,001-character test payload was stored and verified, then removed. The repository migration filename/specification are synchronized in PR #309.
 - Kenya and Caribbean remain the first markets for deeper validation because Souviks' prior shipments have been owner-confirmed; the exact Caribbean country/island names are not yet in the research record. Bangladesh and Sri Lanka remain the controlled pilot markets.
-- This is not final market validation. Country search volumes, mobile SERPs, exact shipment history, destination serviceability, approved SKU evidence, Google URL Inspection, current GSC/GA4 data, live RFQ delivery testing and manual accessibility review remain open.
+- This is not final market validation. Mobile SERP samples exist, but full competitor reviews and country search volumes remain open. Exact shipment history, destination serviceability, approved SKU evidence, Google URL Inspection, live RFQ/email and GA4 event testing, and manual accessibility review also remain open.
 - PR #291 is domestic SEO and is not part of this international workstream.
 - No country-specific landing pages have been published. No external outreach, paid placement or new market promise has been initiated.
 
@@ -59,8 +61,8 @@ The first export-facing release is now live; the historical 13 December baseline
 
 ## Tooling and evidence sources
 
-- Use the archived GSC workbook for the baseline until the owner provides a current export or approves Search Console access. Do not assume a GSC wizard exists.
-- Use the connected website crawler (Firecrawl) for sitemap/URL inventory, live HTTP/status/robots/meta checks, content capture and page-by-page verification.
+- Use the authenticated GSC property through Supermetrics for current organic performance; the archived 13 December workbook remains the historical baseline. The OpenSEO project's native GSC connection is not connected, but the Supermetrics reporting connection is authenticated.
+- Use the connected website crawler (Firecrawl) for sitemap/URL inventory, live HTTP/status/robots/meta checks, content capture and page-by-page verification. Use the GA4 property that matches the website's configured measurement ID and filter to the production hostname; the property also receives local and Cloudflare preview traffic.
 - Use the canonical repository catalogue for internal product selection. Public pages must not expose internal stock IDs or restricted supplier/reference mappings.
 - Use country-specific keyword/SERP research across a global candidate-market universe. Do not represent keyword seeds or national trade statistics as confirmed demand for Souviks.
 
@@ -78,6 +80,8 @@ The first export-facing release is now live; the historical 13 December baseline
 - Export hub and worldwide RFQ: implemented in PR #299 and live.
 - Homepage export discovery and the complete Incoterms selector: implemented in PR #305 and live.
 - Current production technical checks: English, Hindi and Bengali page status, indexing directives, canonicals, hreflang, localized schema and sitemap inclusion verified on 25 December.
+- Current reporting: GSC and GA4 accessed through Supermetrics. Export page landing-page data has not yet appeared in GSC/GA4; GSC has small international query/country samples, recorded in the audit.
+- Production RFQ long-text persistence: fixed and tested. Remaining analytics gate is an approved end-to-end RFQ whose GA4 generate_lead event appears in the correct production property.
 - Initial 30-SKU candidate pool: still screening-only; supplier/stock route, provenance/origin, packed weights/dimensions and export economics require validation.
 - No country page or public product/export-readiness claim is approved by this documentation update.
 - No external outreach or spend has been started.
