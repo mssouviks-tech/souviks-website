@@ -54,6 +54,24 @@ def vehicle_section(page: str, language: str) -> str:
     return html.unescape(match.group(1))
 
 
+def embedded_vehicle_values(page: str, language: str) -> list[str]:
+    match = re.search(
+        r"window\\.SOUVIKS_PRODUCT_PAGE_DATA\\s*=\\s*(\\{.*?\\});",
+        page,
+        flags=re.S,
+    )
+    if not match:
+        fail(f"{language} PDP is missing its embedded product data.")
+    try:
+        data = json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        fail(f"{language} PDP has invalid embedded product data: {exc}.")
+    values = data.get("vehicles") if isinstance(data, dict) else None
+    if not isinstance(values, list):
+        fail(f"{language} PDP embedded vehicle applications must be a list.")
+    return [str(value).strip() for value in values if str(value or "").strip()]
+
+
 def main() -> None:
     compatibility = load("vehicle-compatibility-overrides-2026-12-05.json")
     overrides = compatibility.get("product_vehicle_overrides", {})
@@ -184,6 +202,8 @@ def main() -> None:
         value_29068161 = compatible_vehicle_value(lpt_pdp, vehicle_label, language)
         if "tata lpt" not in value_29068161.casefold():
             fail(f"{language} 29068161 PDP is missing the owner-approved Tata LPT family application.")
+        if embedded_vehicle_values(lpt_pdp, language) != ["Tata LPT"]:
+            fail(f"{language} 29068161 embedded PDP data must contain only the owner-approved Tata LPT family application.")
         if "Vehicle applications include Tata LPT" in html.unescape(lpt_pdp):
             fail(f"{language} 29068161 PDP still contains the superseded Tata LPT description.")
         lpt_section = vehicle_section(lpt_pdp, language)
@@ -197,6 +217,8 @@ def main() -> None:
         value_29068117 = compatible_vehicle_value(related_pdp, vehicle_label, language)
         if not all(name in value_29068117 for name in ("Tata 2515", "Tata 3515", "Tata LPT")):
             fail(f"{language} 29068117 PDP must show Tata 2515, Tata 3515 and Tata LPT.")
+        if embedded_vehicle_values(related_pdp, language) != ["Tata 2515", "Tata 3515", "Tata LPT"]:
+            fail(f"{language} 29068117 embedded PDP data must preserve Tata 2515/3515 and add Tata LPT.")
         related_section = vehicle_section(related_pdp, language)
         section_names = set(re.findall(r"data-vehicle-name=[\"']([^\"']+)[\"']", related_section, flags=re.I))
         if section_names != {"Tata 2515", "Tata 3515", "Tata LPT"}:
