@@ -3,6 +3,7 @@
 **Status:** Internal editorial draft. Not published, indexed or assigned a final URL.
 **Source:** Souviks Consolidated SEO Growth Strategy, pages 8–10 and 13–15.
 **Primary audience:** Workshops, parts retailers, fleet maintenance teams and commercial-vehicle buyers.
+**Named Souviks reviewer / contact:** Souvik Sadhu, Procurement Head. Assigned scope: public-source traceability, part-number and reference labelling, procurement/buyer-identification guidance, and catalogue-link consistency. This is not an engineering certification or a claim of manufacturer affiliation. Use publicly accessible manufacturer information first; qualify or omit any fitment claim that is not supported by the exact source.
 **Purpose:** Help a buyer move from the information they have to a correct catalogue match or a well-formed Request a Part enquiry.
 
 ## Proposed page role
