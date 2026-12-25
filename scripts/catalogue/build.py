@@ -333,6 +333,14 @@ def reconcile_catalogue_projections():
         str(ROOT / "scripts/catalogue/apply_owner_approved_product_availability.py"),
         run_name="__main__",
     )
+
+    # Apply the explicit owner-approved Tata LPT family-level mappings before
+    # regenerating product pages/search projections. The overlay validates the
+    # source-bound descriptions and preserves all existing model applications.
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_vehicle_compatibility_overrides.py"),
+        run_name="__main__",
+    )
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
 
     def text(v):
