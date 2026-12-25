@@ -164,6 +164,9 @@ jobs:
       - name: Apply reviewed product description accuracy overrides
         run: python3 scripts/catalogue/apply_product_description_overrides.py
 
+      - name: Apply owner-approved Tata LPT family applications
+        run: python3 scripts/catalogue/apply_vehicle_compatibility_overrides.py
+
       - name: Generate entity pages from canonical catalogue data
         run: python3 scripts/catalogue/enrich_entities.py
 
