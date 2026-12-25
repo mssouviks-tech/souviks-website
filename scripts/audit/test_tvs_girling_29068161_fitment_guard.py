@@ -79,13 +79,20 @@ def main() -> None:
 
     catalogue = load("catalogue-index.json")
     projection = load("products.json")
+    search = load("search.json")
     by_id = {str(item.get("id") or ""): item for item in catalogue if isinstance(item, dict)}
     projected = {str(item.get("id") or ""): item for item in projection if isinstance(item, dict)}
+    searched = {
+        str(item.get("id") or ""): item
+        for item in search
+        if isinstance(item, dict) and item.get("type") == "product"
+    }
 
     product = by_id.get(SKU)
     public_product = projected.get(SKU)
-    if product is None or public_product is None:
-        fail("the 29068161 SKU must remain in both the canonical catalogue and public product projection.")
+    search_product = searched.get(SKU)
+    if product is None or public_product is None or search_product is None:
+        fail("the 29068161 SKU must remain in canonical, public product and product-search projections.")
     if str(product.get("part_number") or "") != PART_NUMBER or str(product.get("brand") or "") != "TVS Girling":
         fail("29068161 brand and exact catalogue part number must remain unchanged.")
     description_mismatches = []
@@ -93,9 +100,11 @@ def main() -> None:
         description_mismatches.append(f"catalogue={product.get('description')!r}")
     if public_product.get("description") != expected_description:
         description_mismatches.append(f"products.json={public_product.get('description')!r}")
+    if search_product.get("description") != expected_description:
+        description_mismatches.append(f"search.json={search_product.get('description')!r}")
     if description_mismatches:
         fail(
-            "the reviewed 29068161 description must be present in both catalogue and public projection; "
+            "the reviewed 29068161 description must be present in canonical, public product and product-search projections; "
             + "; ".join(description_mismatches)
             + f"; expected={expected_description!r}"
         )
@@ -107,16 +116,21 @@ def main() -> None:
     related = by_id.get(RELATED_SKU)
     related_public = projected.get(RELATED_SKU)
     established = by_id.get("SVKS000119")
-    if related is None or related_public is None or established is None:
-        fail("both active 29068117 catalogue records must remain available.")
+    related_search = searched.get(RELATED_SKU)
+    if related is None or related_public is None or related_search is None or established is None:
+        fail("both active 29068117 catalogue records must remain in canonical, public product and search projections.")
     if (
         str(related.get("part_number") or "") != RELATED_PART_NUMBER
         or str(related.get("manufacturer_part_number") or "") != RELATED_OE_REFERENCE
         or str(related.get("brand") or "") != "TVS Girling"
     ):
         fail("the 29068117 branded reference, OE reference and brand must remain unchanged.")
-    if related.get("description") != expected_related_description or related_public.get("description") != expected_related_description:
-        fail("the reviewed 29068117 description must reach the public projection.")
+    if (
+        related.get("description") != expected_related_description
+        or related_public.get("description") != expected_related_description
+        or related_search.get("description") != expected_related_description
+    ):
+        fail("the reviewed 29068117 description must reach canonical, public product and product-search projections.")
     expected_related_vehicles = ["Tata 2515", "Tata 3515", "Tata LPT"]
     if related.get("vehicles") != expected_related_vehicles or related_public.get("vehicles") != expected_related_vehicles:
         fail("the 29068117 public mapping must preserve Tata 2515/3515 and add Tata LPT.")
