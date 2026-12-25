@@ -88,6 +88,7 @@ Recorded brands include Bosch, Delphi-TVS, Fleetguard, Leyparts, Mahle, Tata Aut
 
 **Approved title in PR:** Commercial Vehicle Filters in India | Souviks
 **Existing H1:** Filters
+**Owner-approved English H1 (25 December 2026):** Commercial Vehicle Filters
 
 ### Recommended page treatment
 - Retain the existing category URL and catalogue-generated product galleries.
@@ -112,6 +113,7 @@ Recorded brands include Alok, BIR, Everest, GS, Harish, JAI, JMP, KFL, Leyparts,
 
 **Approved title in PR:** Truck Suspension & Steering Parts | Souviks
 **Existing H1:** Suspension & Steering
+**Owner-approved English H1 (25 December 2026):** Truck Suspension & Steering Parts
 
 ### Recommended page treatment
 - Retain the category URL and existing grouped product cards.
@@ -410,8 +412,8 @@ The canonical gallery renderer in PR #291 now keeps the existing query-priority 
 - Suspension & Steering: Slip Yoke, Cross Joint, Drag Link.
 - Tata Signa, Tata LPT and Tata Ace: largest catalogue groups first.
 
-**Tata LPT count decision:** historical production/main data recorded 262 LPT product mappings. The PR candidate now records 260 because it excludes two disputed TVS Girling applications (SVKS000482 / 29068117 and SVKS000484 / 29068161) pending exact source-backed fitment confirmation. This is an evidence-bounded candidate count, not a data-generation failure. The historical 262 count and its associated category/pricing breakdown above must be read as the earlier production snapshot; the 260 candidate count must remain provisional until a qualified reviewer accepts the two product-application decisions. Do not silently restore the two fitments or describe all LPT-series vehicles as interchangeable.
+**Tata LPT application decision — owner-approved 25 December 2026:** keep SVKS000482 (TVS Girling 29068117) and SVKS000484 (TVS Girling 29068161) as separate records and add Tata LPT as an additional family-level page application for both. Retain SVKS000482's existing Tata 2515 and Tata 3515 applications. The catalogue candidate should now return to 262 products if both additions are reflected by the canonical generator; verify the exact regenerated count. Do not describe all LPT-series vehicles as interchangeable: request the exact LPT series/model, year, engine and installation position before supply.
 
 Device attribution was queried separately at `page,device` granularity. GSC returned an unclassified page/device residual representing 66.7%–99.0% of impressions across these pages. Complete mobile-versus-desktop CTR or ranking comparisons cannot be calculated from the identifiable rows.
 
-**Release boundary:** descriptive titles, metadata, first-screen copy and gallery ordering remain candidate changes until the final generated-candidate Actions, multilingual visual QA, page-copy approval and relevant fitment reviews complete. Category H1 overrides remain disabled pending explicit approval. No CTR gain is claimed before an equivalent post-release measurement window.
+**Release boundary:** descriptive titles, metadata, first-screen copy and gallery ordering remain candidate changes until the final generated-candidate Actions, multilingual visual QA, generated-candidate checks and relevant technical fitment reviews complete. The five English category H1 rewrites are owner-approved and enabled in the canonical category records; regenerated output still needs CI verification. No CTR gain is claimed before an equivalent post-release measurement window.
