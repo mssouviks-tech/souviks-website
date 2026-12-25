@@ -957,8 +957,10 @@ Cash budget remains ₹0. Do not incur membership, event, sponsorship, paid plac
 
 ## Exact-head generated validation and preview performance closeout — 25 December 2026
 
-**Validated candidate:** `d1ad734f768b8ad8fb06b73d6ea16d80993ec9f8`  
-**PR:** [#291](https://github.com/mssouviks-tech/souviks-website/pull/291) — remains Draft/open  
+**Validated candidate:** `d1ad734f768b8ad8fb06b73d6ea16d80993ec9f8`
+
+**PR:** [#291](https://github.com/mssouviks-tech/souviks-website/pull/291) — remains Draft/open
+
 **Generated preview:** https://d3528fa7.souviks-website.pages.dev
 
 ### Catalogue, fitment and SEO generation
