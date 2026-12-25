@@ -950,6 +950,61 @@ The business owner has approved the seven priority landing-page content changes,
 
 The owner has also instructed that TVS Girling SKUs SVKS000482 (29068117) and SVKS000484 (29068161) remain separate products and receive Tata LPT as an additional family-level application. SVKS000482 retains Tata 2515 and Tata 3515. The compatibility manifest and build overlay record the decision and require exact variant confirmation before supply.
 
-Implementation added to PR #291: scripts/catalogue/apply_vehicle_compatibility_overrides.py validates the dated owner decision, product identities, source-bounded product descriptions and existing vehicle mappings before adding Tata LPT to the two records. scripts/catalogue/build.py invokes the idempotent overlay before product projections; both the Draft SEO preview and normal Build Static Catalogue workflow explicitly apply the description and compatibility manifests before entity generation. The main catalogue publisher now runs scripts/audit/test_tvs_girling_29068161_fitment_guard.py against canonical data, products.json and English/Hindi/Bengali product and vehicle pages. The expected Tata LPT count is 262; the generated preview and exact-head tests have not yet confirmed it.
+Implementation added to PR #291: scripts/catalogue/apply_vehicle_compatibility_overrides.py validates the dated owner decision, product identities, source-bounded product descriptions and existing vehicle mappings before adding Tata LPT to the two records. scripts/catalogue/build.py invokes the idempotent overlay before product projections; both the Draft SEO preview and normal Build Static Catalogue workflow explicitly apply the description and compatibility manifests before entity generation. The main catalogue publisher now runs scripts/audit/test_tvs_girling_29068161_fitment_guard.py against canonical data, products.json and English/Hindi/Bengali product and vehicle pages. The expected Tata LPT count of 262 was confirmed in the generated preview and exact-head tests on 25 December 2026 (candidate head `d1ad734f768b8ad8fb06b73d6ea16d80993ec9f8`).
 
 Cash budget remains ₹0. Do not incur membership, event, sponsorship, paid placement, tool, design, research or travel costs without new approval. Owner approval does not replace named technical review, source/asset permissions, final generated-output checks, mobile visual QA or the complete Catalogue PR Release Gate.
+
+
+## Exact-head generated validation and preview performance closeout — 25 December 2026
+
+**Validated candidate:** `d1ad734f768b8ad8fb06b73d6ea16d80993ec9f8`  
+**PR:** [#291](https://github.com/mssouviks-tech/souviks-website/pull/291) — remains Draft/open  
+**Generated preview:** https://d3528fa7.souviks-website.pages.dev
+
+### Catalogue, fitment and SEO generation
+
+- [x] Confirmed 2,295 canonical catalogue records and 2,280 active public product projections after the build; the generated Tata LPT family page contains **262 active products**.
+- [x] Confirmed SVKS000482 / TVS Girling 29068117 retains Tata 2515 and Tata 3515 and adds Tata LPT as an additional family-level catalogue application; SVKS000484 / 29068161 remains a separate product with the owner-approved Tata LPT family label. No universal LPT-variant fitment is claimed.
+- [x] Verified both records in canonical catalogue data, `products.json`, `search.json`, and English/Hindi/Bengali PDP embedded data and customer-visible compatibility areas. The 29068161 English Description card and embedded record carry the source-bounded TML/LPO description and exact-variant confirmation caveat.
+- [x] Generated the seven priority English landing pages and their 14 Hindi/Bengali counterparts. The category H1, title/description, page-route, gallery-order, vehicle-page SEO and localized-copy assertions passed.
+- [x] Product SEO helper tests, Product/BreadcrumbList structured-data audit, Merchant Center readiness audit, product slug/redirect/sitemap checks and generated-diff checks passed.
+- [x] The Fleetguard accountant-approved GST/HSN preparation step and GST invoice-readiness regression now run in the correct order. The full regression matrix passed without weakening its approved GST assertions.
+
+### Exact-head automated validation
+
+- [x] SEO Draft Category Preview Build run [51828804104](https://github.com/mssouviks-tech/souviks-website/actions/runs/51828804104) completed successfully, including all generated-candidate checks and its nested final regression matrix.
+- [x] Aggregate PR validation run [51828804055](https://github.com/mssouviks-tech/souviks-website/actions/runs/51828804055) completed successfully. Final Regression Matrix, full-history secret scan, JavaScript architecture, business/accessibility, export/RFQ contract, cache-control and Cashfree sandbox preflight all passed.
+- [x] Mobile layout diagnostics captured screenshots for the five priority category pages in English, Hindi and Bengali. Manual review of the supplied captures found no obvious clipping or horizontal overflow in the tested layouts. The Tata Genuine Parts synthetic layout-shift trace showed CLS 0 across three PR repeats versus 0.002821 on `main`; that trace did not record FCP/LCP entries and is not field Core Web Vitals.
+- [x] Cloudflare Pages deployed the branch preview successfully at the URL above. This is a preview deployment only; no production deployment or Cloudflare production setting change was made.
+- [ ] Lighthouse remains skipped by the GitHub release workflow while PR #291 is Draft. Do not interpret a skipped job as a pass.
+
+### PageSpeed measurements — 25 December 2026
+
+PageSpeed Insights was run on all seven exact priority URLs on both the deployed preview and current production pages.
+
+**Generated PR preview (lab data):**
+- Mobile Performance scores: 96–100; LCP 1.1–1.2 s; CLS 0–0.004.
+- Desktop Performance scores: 93–100; LCP 0.3 s; CLS 0.
+- Preview SEO scores of 61–69 are expected because the preview hostname is intentionally blocked from indexing. The preview's `is-crawlable` warnings are not production SEO defects and must not be “fixed” by making the preview indexable.
+- The preview has no CrUX field data. These are synthetic lab results.
+
+**Current production baseline (not the unreleased PR):**
+- Mobile Performance scores: 89–97; LCP 1.1–1.5 s. Mobile field classification was Overall Average, LCP Fast, CLS Fast and FCP Average; INP was unavailable.
+- Desktop Performance scores: 88–100; LCP 0.3–0.4 s. Desktop field data was unavailable.
+- The largest observed opportunities remain image delivery and payload reduction on Tata LPT and Signa, along with main-thread/unused JavaScript, cache lifetime, contrast, label-name and touch-target findings. These are recorded as follow-up site-wide performance/accessibility opportunities, not all introduced by this SEO PR.
+- All tested PageSpeed results were warnings rather than critical failures. A warning is not a release blocker by itself; triage each finding against scope and user impact.
+
+### Release and programme status
+
+- [x] Business direction approved on 25 December: seven priority-page content changes, five English category H1 rewrites, the four technical-guide drafts, the keyword-to-URL strategy, public use of verified manufacturer/OEM/alternate/cross-reference identifiers, global export-market horizon and qualified no-cost initial outreach.
+- [x] Cash budget remains ₹0; no paid membership, sponsorship, promotion, tools, design, research, travel or other cash commitment is authorised without new approval.
+- [ ] Souvik Sadhu's claim-by-claim review of the four Knowledge Centre drafts and exact application references remains pending. The public-source desk review is documented in `docs/seo/public-source-review-2026-12-25.md`; it is not engineering certification and does not grant third-party asset reuse rights.
+- [ ] Fresh Google URL Inspection/current Google-selected canonicals and index verdicts remain pending. The existing OpenSEO Souviks project reports Google Search Console and Google Analytics as disconnected; connect the appropriate properties before using those project-level checks.
+- [ ] Reconcile live GA4 DebugView/Realtime events and successful Request-a-Part submissions/paid orders with first-party enquiry and order records. Contract tests are green, but they do not prove live event receipt or business-event reconciliation.
+- [ ] Complete a current referring-domain/backlink baseline, including source quality and relevant links; prior GSC/Ahrefs/DataForSEO evidence is partial.
+- [ ] Desktop CrUX field LCP/INP/CLS remains unavailable. The current live PageSpeed snapshot does not replace the six-month field-CWV baseline in the strategy.
+- [ ] Complete Merchant Center account/feed diagnostics and a controlled production eligibility review; the preview readiness audit is not proof of an approved live product feed.
+- [ ] Conduct a live Request-a-Part journey and a controlled low-value sandbox checkout as required by the operational release checklist. The Cashfree sandbox preflight contract passed, but this is not proof of an end-to-end user order.
+- [ ] Asset permissions, guide publication QA, partner confirmations, permission-based interviews/survey responses, case studies and the original India Commercial Vehicle Parts Insights Report remain future or human-dependent work. They cannot be marked complete by repository CI.
+
+**Final boundary:** PR #291 is technically validated on the exact head above and its Cloudflare branch preview is deployed. It remains Draft/open, has no requested reviewers or submitted PR reviews, and is not merged or deployed to production. The consolidated strategy runs January–June 2027; technical closeout of this PR does not mean the six-month programme is complete.
