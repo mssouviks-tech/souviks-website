@@ -3,6 +3,8 @@
 **Purpose:** Provide a consistent evidence trail for every product-to-vehicle application used in product data, SEO copy, downloadable assets or customer-facing guidance.
 **Status:** Internal QA template. It is not a public fitment claim.
 
+**Assigned internal source reviewer:** Souvik Sadhu, Procurement Head. Review scope: source traceability, exact identifier semantics, catalogue record alignment and whether the cited public evidence supports the proposed wording. This assignment is not engineering certification. Use the exact vehicle/component manufacturer's public catalogue or technical document where available; where the evidence does not identify the exact variant, engine, axle, position or revision, record the application as qualified/unverified rather than infer fitment.
+
 ## Product identity
 
 | Field | Value |
@@ -56,8 +58,8 @@ Select one internal outcome:
 | Field | Value |
 |---|---|
 | Outcome | |
-| Reviewer name / role | |
-| Review date | |
+| Reviewer name / role | Souvik Sadhu — Procurement Head (assigned internal source/part-identity reviewer) |
+| Review date | Pending; fill only after the specific record has actually been checked |
 | Follow-up action | |
 | Public wording approved | Yes / No |
 | Public part-number disclosure approved | Yes / No |
@@ -70,5 +72,5 @@ Select one internal outcome:
 3. Preserve distinct primary, alternate and cross-reference fields.
 4. Keep model/variant/engine/axle qualifiers whenever the source specifies them.
 5. Do not infer all variants fit from one matching model-family name.
-6. For brake, steering and suspension components, require reviewer approval appropriate to the safety-critical system.
+6. Souvik Sadhu's review confirms source traceability and identifier handling only. It must not be represented as engineering certification. For brake, steering and suspension claims involving repair, adjustment, diagnostics or safety-performance judgement, require a suitably qualified specialist and exact manufacturer service documentation; otherwise keep wording descriptive and qualify/omit the claim.
 7. Re-review records when the product reference, catalogue source or vehicle range changes.
