@@ -3,6 +3,8 @@
 **Source:** Search Console workbooks through 13 December 2026 (latest daily data through 11 December); repository catalogue/entity records on the draft branch; Consolidated SEO Growth Strategy 2027.
 **Status:** Evidence-based briefs for implementation. The archived Query and Pages exports remain separate/capped; the 14 December live GSC report now establishes exact query-to-page relationships for these seven individually filtered URLs.
 
+**Latest refresh:** See [the 25 December 2026 exact-page GSC pulse](gsc-priority-page-pulse-2026-12-25.md) for finalized 24 November–23 December page totals, query examples, device-attribution limits and current implementation decisions. It supersedes older performance snapshots for current prioritisation; historical tables below remain as dated baselines.
+
 ## Current live GSC page-query refresh — 14 December 2026
 
 Search Console is now authenticated for `sc-domain:souviks.co.in`. Individual Web-search query exports were retrieved for each of the seven exact priority URLs.
@@ -395,3 +397,21 @@ A fresh active-catalogue join confirms **101 Tata Genuine Parts products across 
 The existing title `Tata Genuine Parts for Commercial Vehicles | Souviks`, H1, URL, canonical and hreflang are retained. Product identifiers, catalogue fitment, pricing, stock, manufacturer authorisation and brand status are not changed. No “authorised” or “official stockist” wording is added.
 
 Regression coverage now checks the category priority, exact gallery anchor targets, active/indexed vehicle destinations, locale labels, alias-aware count semantics, catalogue-derived hero copy and bounded metadata. The changes remain in Draft PR #291 until the latest generated-preview and regression checks complete. This is an on-page discovery improvement, not evidence of a CTR lift; compare an equivalent post-release Search Console window only after the consolidated release is approved.
+
+## 25 December 2026 — latest priority-page review
+
+The latest finalized exact-URL Search Console baseline (24 November–23 December) is recorded in [the dated pulse](gsc-priority-page-pulse-2026-12-25.md). The most urgent low-CTR opportunities are Filters (3/896; 0.33%) and Suspension & Steering (0/562; 0.00%). Tata Ace remains weak on broad discovery (6/579; 1.04%; average position 19.69), while Tata Genuine Parts is at 5/485 (1.03%; position 17.24). TVS Girling and Tata Signa show the strongest page-level CTRs in this set at 1.27% and 1.75% respectively.
+
+The generated English, Hindi and Bengali pages were checked against the active PR candidate. The seven English entity pages have page-level gallery totals that reconcile to their candidate catalogue counts: Filters 280, Suspension & Steering 588, TVS Girling 129, Tata Genuine Parts 101, Tata Signa 96, Tata LPT 260 and Tata Ace 74. The 14 Hindi/Bengali counterparts were checked for generated localized introductions, expected page routes, self-canonicals and gallery presence. The candidate's English metadata titles/descriptions and canonical URLs were checked for all seven pages.
+
+The canonical gallery renderer in PR #291 now keeps the existing query-priority groups first and sorts remaining groups by descending catalogue coverage. Generated first-gallery order was checked on the English pages:
+- TVS Girling: Clutch Parts, Air System, Brakes.
+- Tata Genuine Parts: Clutch Parts, Engine Components, Filters, Brakes.
+- Suspension & Steering: Slip Yoke, Cross Joint, Drag Link.
+- Tata Signa, Tata LPT and Tata Ace: largest catalogue groups first.
+
+**Tata LPT count decision:** historical production/main data recorded 262 LPT product mappings. The PR candidate now records 260 because it excludes two disputed TVS Girling applications (SVKS000482 / 29068117 and SVKS000484 / 29068161) pending exact source-backed fitment confirmation. This is an evidence-bounded candidate count, not a data-generation failure. The historical 262 count and its associated category/pricing breakdown above must be read as the earlier production snapshot; the 260 candidate count must remain provisional until a qualified reviewer accepts the two product-application decisions. Do not silently restore the two fitments or describe all LPT-series vehicles as interchangeable.
+
+Device attribution was queried separately at `page,device` granularity. GSC returned an unclassified page/device residual representing 66.7%–99.0% of impressions across these pages. Complete mobile-versus-desktop CTR or ranking comparisons cannot be calculated from the identifiable rows.
+
+**Release boundary:** descriptive titles, metadata, first-screen copy and gallery ordering remain candidate changes until the final generated-candidate Actions, multilingual visual QA, page-copy approval and relevant fitment reviews complete. Category H1 overrides remain disabled pending explicit approval. No CTR gain is claimed before an equivalent post-release measurement window.
