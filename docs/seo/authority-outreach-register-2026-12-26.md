@@ -108,6 +108,42 @@ Track:
 
 Do not count Souviks-controlled preview domains, its own social profile, unverified directories, duplicate source pages or nofollow link rows as earned editorial endorsements. Do not set link-count targets from the partial 20 December baseline.
 
+## 9. Supplier / brand channel enquiries — second wave
+
+Four enquiries were sent on 26 December 2026 to official brand contact routes. The purpose is to identify the correct eastern-India channel contact, obtain approved public reference material and ask whether any no-cost educational collaboration is appropriate. These messages do not claim Souviks is an authorised distributor, stockist or partner.
+
+| Brand / organisation | Official route verified | Enquiry sent to | Purpose | Status |
+|---|---|---|---|---|
+| ZF Aftermarket — Commercial Vehicle Parts Sales, East | ZF Aftermarket India names Satya Prakash Gautam as East regional Parts Sales contact. | satyaprakash.gautam@zf.com | Request the correct aftermarket channel path for eastern India, public catalogues and any no-cost buyer-education collaboration route. | Sent 26 Dec 2026; awaiting response. |
+| Fleetguard Filters | Fleetguard Filters Private Limited publishes marketing@fleetguard-filtrum.com on its official contact page. | marketing@fleetguard-filtrum.com | Request routing to the eastern-India channel/distributor team and current public filtration identification resources. | Sent 26 Dec 2026; awaiting response. |
+| Knorr-Bremse India — Commercial Vehicle Systems | Official India location page publishes mdoffice.pun@knorr-bremse.com. | mdoffice.pun@knorr-bremse.com | Request the appropriate commercial-vehicle aftermarket contact for eastern India and approved public air-brake identification material. | Sent 26 Dec 2026; awaiting response. |
+| SKF India / SKF Direct | Official SKF India marketplace identifies itself as the official Indian SKF website, states products are supplied through authorised distributors and publishes enquiry.onlineindia@skf.com. | enquiry.onlineindia@skf.com | Ask about distributor/channel verification, prospect qualification and public commercial-vehicle bearing resources. | Sent 26 Dec 2026; awaiting response. |
+
+### Additional brand route not yet contacted
+
+**Bosch Mobility Aftermarket India:** the official contact route is an online form with area-of-interest and company/contact fields; a public email address for this enquiry was not exposed on the checked page. No form was submitted.
+
+### Supplier-channel safeguards
+
+Do not describe Souviks as authorised, appointed or exclusive unless the brand confirms that status in writing. Do not use logos, brand marks, product images or manufacturer documents in public assets without permission or an applicable licence. If a brand offers a paid listing, training, event, sponsorship, software or channel package, stop for a separate owner budget decision; the current cash budget remains ₹0. A reply or provision of public catalogue material is not an endorsement or partnership unless expressly agreed.
+
+## 10. Outreach dispatch and follow-up log
+
+**26 December 2026 — nine initial enquiries sent:**
+1. Bengal Chamber MSME Business Directory — eligibility and listing terms enquiry.
+2. Durgapur Chamber of Commerce & Industry — proprietorship participation enquiry.
+3. Mobility HyperDrive — unpaid editorial-route enquiry; no article submitted.
+4. Coach Builders India — unpaid editorial-route enquiry; no article submitted.
+5. Truck Bus India — unpaid editorial-route enquiry; no article submitted.
+6. ZF Aftermarket — East India channel and public resource enquiry.
+7. Fleetguard Filters — official channel contact and filtration resource enquiry.
+8. Knorr-Bremse India — commercial-vehicle aftermarket contact and public resource enquiry.
+9. SKF India — official channel and resource enquiry.
+
+The initial mailbox check on 26 December 2026 found no inbound replies from the nine recipients. Recheck after at least five business days. Record each reply, next action and fee/permission condition before responding. Follow up only after a reasonable working-day interval; do not send repeated reminders.
+
+No article has been submitted, directory registration submitted, listing corrected, membership/event application made, paid commitment accepted or public content published. DSIA and Government ITI Durgapur remain verification-first prospects; Bosch remains a form-only route not yet submitted.
+
 ## 8. Sources checked on 26 December 2026
 
 - DCCI contact: https://www.dcci.org.in/contact
