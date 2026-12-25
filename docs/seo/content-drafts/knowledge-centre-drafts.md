@@ -70,7 +70,7 @@ Link to the Air System category and WABCO/TVS Girling brand pages where the prod
 **Proposed URL:** `/en/knowledge/filtration`
 **Primary intent:** Understand filter types and identify a correct application/reference.
 **Relevant existing destinations:** [Filters category](/en/categories/filters), [Fleetguard brand](/en/brands/fleetguard), [Tata Genuine Parts brand](/en/brands/tata-genuine-parts).
-**Review status:** Technical reviewer not yet named.
+**Review status:** Assigned to Souvik Sadhu, Procurement Head — public-source and claim review pending; not an engineering certification.
 
 ### Working draft
 
@@ -127,7 +127,7 @@ Link to Filters and its relevant subcategories (Air Filter, Fuel Filter, Fuel Wa
 **Proposed URL:** `/en/knowledge/clutch-systems`
 **Primary intent:** Understand clutch component names and identify the correct product before requesting a replacement.
 **Relevant existing destinations:** [Clutch Parts category](/en/categories/clutch-parts), relevant vehicle pages and verified clutch product pages.
-**Review status:** Technical reviewer not yet named.
+**Review status:** Assigned to Souvik Sadhu, Procurement Head — public-source and claim review pending; not an engineering certification.
 
 ### Working draft
 
@@ -195,7 +195,7 @@ Link to the Clutch Parts category, the exact vehicle page and only the product p
 **Proposed URL:** `/en/knowledge/suspension-and-steering`
 **Primary intent:** Understand common steering/suspension components and identify a correctly matched replacement.
 **Relevant existing destinations:** [Suspension & Steering category](/en/categories/suspension-steering), verified vehicle pages and related brand pages.
-**Review status:** Technical reviewer not yet named.
+**Review status:** Assigned to Souvik Sadhu, Procurement Head — public-source and claim review pending; not an engineering certification.
 
 ### Working draft
 
