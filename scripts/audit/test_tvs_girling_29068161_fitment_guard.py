@@ -57,22 +57,25 @@ def vehicle_section(page: str, language: str) -> str:
 def main() -> None:
     compatibility = load("vehicle-compatibility-overrides-2026-12-05.json")
     overrides = compatibility.get("product_vehicle_overrides", {})
-    if overrides.get(SKU) != []:
-        fail("29068161 must be explicitly unmapped while its exact TML LPO variant remains unresolved.")
-    if overrides.get(RELATED_SKU) != ["Tata 2515", "Tata 3515"]:
-        fail("29068117 must use the evidenced Tata 2515/3515 applications, not generic Tata LPT.")
+    if overrides.get(SKU) != ["Tata LPT"]:
+        fail("29068161 must retain the owner-approved additional Tata LPT family application.")
+    if overrides.get(RELATED_SKU) != ["Tata 2515", "Tata 3515", "Tata LPT"]:
+        fail("29068117 must retain Tata 2515/3515 and add the owner-approved Tata LPT family application.")
 
     description_manifest = load("product-description-overrides-2026-12-19.json")
     expected_description = description_manifest.get("product_description_overrides", {}).get(SKU)
-    if not isinstance(expected_description, str) or "TML LPO-series" not in expected_description:
-        fail("the reviewed 29068161 description must preserve the bounded TML LPO-series qualification.")
+    if (not isinstance(expected_description, str) or "TML LPO-series" not in expected_description
+            or "Tata LPT family" not in expected_description or "exact LPT series" not in expected_description):
+        fail("the reviewed 29068161 description must preserve the TML LPO-series evidence and exact-variant qualification.")
     expected_related_description = description_manifest.get("product_description_overrides", {}).get(RELATED_SKU)
     if (
         not isinstance(expected_related_description, str)
         or "Tata 2515" not in expected_related_description
         or "Tata 3515" not in expected_related_description
+        or "Tata LPT" not in expected_related_description
+        or "family-level" not in expected_related_description
     ):
-        fail("the reviewed 29068117 description must name the supported Tata 2515/3515 applications.")
+        fail("the reviewed 29068117 description must preserve 2515/3515 and the owner-approved Tata LPT family application.")
 
     catalogue = load("catalogue-index.json")
     projection = load("products.json")
@@ -87,8 +90,8 @@ def main() -> None:
         fail("29068161 brand and exact catalogue part number must remain unchanged.")
     if product.get("description") != expected_description or public_product.get("description") != expected_description:
         fail("the reviewed 29068161 description must be present in both catalogue and public projection.")
-    if product.get("vehicles") or public_product.get("vehicles"):
-        fail("Tata LPT must not remain as an unverified 29068161 vehicle mapping.")
+    if product.get("vehicles") != ["Tata LPT"] or public_product.get("vehicles") != ["Tata LPT"]:
+        fail("29068161 must expose the owner-approved Tata LPT family application in catalogue and public projection.")
     if not {"Brake Hydraulic System", "Clutch Hydraulic System"}.issubset(set(product.get("applications") or [])):
         fail("29068161 system-level brake/clutch hydraulic applications must be retained.")
 
@@ -105,8 +108,9 @@ def main() -> None:
         fail("the 29068117 branded reference, OE reference and brand must remain unchanged.")
     if related.get("description") != expected_related_description or related_public.get("description") != expected_related_description:
         fail("the reviewed 29068117 description must reach the public projection.")
-    if related.get("vehicles") != ["Tata 2515", "Tata 3515"] or related_public.get("vehicles") != ["Tata 2515", "Tata 3515"]:
-        fail("the 29068117 public product mapping must be exactly Tata 2515 and Tata 3515.")
+    expected_related_vehicles = ["Tata 2515", "Tata 3515", "Tata LPT"]
+    if related.get("vehicles") != expected_related_vehicles or related_public.get("vehicles") != expected_related_vehicles:
+        fail("the 29068117 public mapping must preserve Tata 2515/3515 and add Tata LPT.")
     if established.get("part_number") != RELATED_PART_NUMBER or established.get("manufacturer_part_number") != RELATED_OE_REFERENCE:
         fail("the original 29068117 reference record must preserve the same manufacturer/OE identity.")
 
@@ -117,8 +121,8 @@ def main() -> None:
     if lpt is None:
         fail("the Tata LPT vehicle entity is missing.")
     lpt_products = {str(value) for value in (lpt.get("products") or [])}
-    if SKU in lpt_products or RELATED_SKU in lpt_products:
-        fail("the Tata LPT vehicle entity must not list either corrected SKU.")
+    if not {SKU, RELATED_SKU}.issubset(lpt_products):
+        fail("the Tata LPT vehicle entity must list both owner-approved additional family applications.")
     if (
         tata_2515 is None or tata_3515 is None
         or RELATED_SKU not in {str(value) for value in (tata_2515.get("products") or [])}
@@ -137,34 +141,32 @@ def main() -> None:
         lpt_vehicle_page = lpt_vehicle_path.read_text(encoding="utf-8")
 
         value_29068161 = compatible_vehicle_value(lpt_pdp, vehicle_label, language)
-        if "tata lpt" in value_29068161.casefold():
-            fail(f"{language} 29068161 PDP still exposes Tata LPT as a confirmed compatible vehicle.")
+        if "tata lpt" not in value_29068161.casefold():
+            fail(f"{language} 29068161 PDP is missing the owner-approved Tata LPT family application.")
         if "Vehicle applications include Tata LPT" in html.unescape(lpt_pdp):
             fail(f"{language} 29068161 PDP still contains the superseded Tata LPT description.")
         lpt_section = vehicle_section(lpt_pdp, language)
-        if re.search(r"data-vehicle-name=[\"']Tata LPT[\"']", lpt_section, flags=re.I):
-            fail(f"{language} 29068161 full vehicle section still shows Tata LPT.")
+        if not re.search(r"data-vehicle-name=[\"']Tata LPT[\"']", lpt_section, flags=re.I):
+            fail(f"{language} 29068161 full vehicle section is missing Tata LPT.")
         if "Vehicle-system qualification" in html.unescape(lpt_pdp):
             fail(f"{language} 29068161 PDP still exposes an internal fitment-qualification note.")
         if language == "en" and expected_description not in html.unescape(lpt_pdp):
             fail("the English 29068161 PDP must display its source-bounded TML LPO-series description.")
 
         value_29068117 = compatible_vehicle_value(related_pdp, vehicle_label, language)
-        if "Tata 2515" not in value_29068117 or "Tata 3515" not in value_29068117:
-            fail(f"{language} 29068117 PDP must show Tata 2515 and Tata 3515.")
-        if "tata lpt" in value_29068117.casefold() or "Vehicle applications include Tata LPT" in html.unescape(related_pdp):
-            fail(f"{language} 29068117 PDP still shows the broad Tata LPT fitment claim.")
+        if not all(name in value_29068117 for name in ("Tata 2515", "Tata 3515", "Tata LPT")):
+            fail(f"{language} 29068117 PDP must show Tata 2515, Tata 3515 and Tata LPT.")
         related_section = vehicle_section(related_pdp, language)
         section_names = set(re.findall(r"data-vehicle-name=[\"']([^\"']+)[\"']", related_section, flags=re.I))
-        if section_names != {"Tata 2515", "Tata 3515"}:
-            fail(f"{language} 29068117 full vehicle section must show only Tata 2515 and Tata 3515.")
+        if section_names != {"Tata 2515", "Tata 3515", "Tata LPT"}:
+            fail(f"{language} 29068117 full vehicle section must show Tata 2515, Tata 3515 and Tata LPT.")
         if "Vehicle fitment evidence" in html.unescape(related_pdp):
             fail(f"{language} 29068117 PDP still exposes an internal fitment-evidence note.")
         if language == "en" and expected_related_description not in html.unescape(related_pdp):
             fail("the English 29068117 PDP must display its corrected Tata 2515/3515 description.")
 
-        if SKU in lpt_vehicle_page or RELATED_SKU in lpt_vehicle_page:
-            fail(f"{language} Tata LPT page still includes one of the corrected SKUs.")
+        if SKU not in lpt_vehicle_page or RELATED_SKU not in lpt_vehicle_page:
+            fail(f"{language} Tata LPT page must include both owner-approved family applications.")
 
     print("TVS Girling 29068161/29068117 fitment guard passed across source data and en/hi/bn pages.")
 
