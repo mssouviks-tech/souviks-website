@@ -108,8 +108,17 @@ def main() -> None:
             + "; ".join(description_mismatches)
             + f"; expected={expected_description!r}"
         )
-    if product.get("vehicles") != ["Tata LPT"] or public_product.get("vehicles") != ["Tata LPT"]:
-        fail("29068161 must expose the owner-approved Tata LPT family application in catalogue and public projection.")
+    if (
+        product.get("vehicles") != ["Tata LPT"]
+        or public_product.get("vehicles") != ["Tata LPT"]
+        or search_product.get("vehicles") != ["Tata LPT"]
+    ):
+        fail(
+            "29068161 must expose the owner-approved Tata LPT family application in "
+            f"catalogue, products.json and search.json; got "
+            f"{product.get('vehicles')!r}, {public_product.get('vehicles')!r}, "
+            f"{search_product.get('vehicles')!r}."
+        )
     if not {"Brake Hydraulic System", "Clutch Hydraulic System"}.issubset(set(product.get("applications") or [])):
         fail("29068161 system-level brake/clutch hydraulic applications must be retained.")
 
@@ -132,8 +141,17 @@ def main() -> None:
     ):
         fail("the reviewed 29068117 description must reach canonical, public product and product-search projections.")
     expected_related_vehicles = ["Tata 2515", "Tata 3515", "Tata LPT"]
-    if related.get("vehicles") != expected_related_vehicles or related_public.get("vehicles") != expected_related_vehicles:
-        fail("the 29068117 public mapping must preserve Tata 2515/3515 and add Tata LPT.")
+    if (
+        related.get("vehicles") != expected_related_vehicles
+        or related_public.get("vehicles") != expected_related_vehicles
+        or related_search.get("vehicles") != expected_related_vehicles
+    ):
+        fail(
+            "the 29068117 mapping must preserve Tata 2515/3515 and add Tata LPT in "
+            f"catalogue, products.json and search.json; got "
+            f"{related.get('vehicles')!r}, {related_public.get('vehicles')!r}, "
+            f"{related_search.get('vehicles')!r}."
+        )
     if established.get("part_number") != RELATED_PART_NUMBER or established.get("manufacturer_part_number") != RELATED_OE_REFERENCE:
         fail("the original 29068117 reference record must preserve the same manufacturer/OE identity.")
 
