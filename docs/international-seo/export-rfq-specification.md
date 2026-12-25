@@ -22,11 +22,12 @@ The country field remains free text so buyers are not blocked by country-list co
 
 Parts and quantities are captured as a multiline text list. This is not yet a structured line-item builder; the sales team must confirm each requested description, reference and quantity. The full parts list and notes are stored in the sales-lead `TEXT` field. A live character counter helps buyers track the submitted text. EmailJS sends a compact notification containing the RFQ reference and directs staff to the full CRM record, avoiding provider payload duplication while retaining the buyer's complete requirement.
 
-The Incoterm control deliberately offers only:
-- **Please advise based on the shipment**, or
-- **I have a preferred term — see additional notes**.
+The Incoterms® 2020 selector offers **Please advise based on the shipment** plus all 11 rules, grouped by transport mode:
 
-It does not display a broad list of selectable Incoterms as a fulfilment commitment. If a buyer has a preference, they can state the requested rule and named place/port in additional notes. Any request, including DDP, remains subject to operational review and is not a commitment.
+- Any mode of transport: EXW, FCA, CPT, CIP, DAP, DPU and DDP.
+- Sea and inland waterway transport: FAS, FOB, CFR and CIF.
+
+The control is explicitly labelled **preference (request only)**. The chosen rule's full name is carried into the CRM lead details and EmailJS/WhatsApp notification summary, followed by a subject-to-confirmation qualifier. This preserves the buyer's request for quotation review; it does not mean Souviks has accepted the term or can fulfil it. The export team must validate the requested term, named place/port, carriage, insurance, export/import clearance and tax responsibilities before confirming the applicable Incoterm in the written quotation. In particular, selecting DDP does not promise DDP service.
 
 ## Submission and lead handling
 
