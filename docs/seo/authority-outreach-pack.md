@@ -13,7 +13,7 @@
 | Technical Resource Library | Illustrated air-brake, filter, clutch, suspension/steering and maintenance resources. | Training providers, trade bodies, automotive publishers, suppliers. | Four internal draft guides created in this PR; reviewer pending. |
 | India Commercial Vehicle Parts Insights Report | Original research on sourcing friction, parts identification and fitment-verification challenges. | Trade media, chambers, automotive/business communities. | Research design required; no survey/interviews yet. |
 
-Editorial rule: assets must provide original value to a real buyer or technician. Use first-hand experience, original diagrams/photos, manufacturer references, named reviewers and an update method. Never fabricate research, authors, qualifications, testimonials or partner case studies.
+Editorial rule: assets must provide original value to a real buyer or technician. Use public manufacturer references, original writing, permissioned/original diagrams and photos, and a visible update method. Souvik Sadhu, Procurement Head, is the named internal source/procurement reviewer for Souviks' technical identification content. Never fabricate first-hand experience, engineering qualifications, testimonials or partner case studies.
 
 ## 2. Current organisation prospects — public-page verification
 
@@ -172,7 +172,7 @@ The complete referring-domain baseline remains open. The four-row GSC Links samp
 1. Correct existing business/profile data first: Sunaam, Facebook, BharatiBiz and Justdial. Confirm ownership, canonical website URL and NAP; do not treat social profiles or inaccurate product-listing associations as earned editorial links.
 2. Qualify the Bengal Chamber MSME Business Directory: confirm proprietorship eligibility, fee, public profile fields, website-link policy and whether a listing is indexable. The published directory is a prospect, not a guaranteed backlink.
 3. Keep DCCI and ICC as later membership prospects. Verify current listing terms and actual member benefit before any spend; do not join solely for a link.
-4. Approach suppliers, workshops, fleets, ITIs or trade publications only where a genuine documented business/technical relationship exists and a useful resource has a named reviewer.
+4. Non-paid initial conversations with the listed suppliers, workshops, fleets, ITIs and trade publications are owner-approved. Use Souvik Sadhu, Procurement Head, as the named Souviks point of contact and internal source reviewer where technical identification content is discussed. Do not imply an existing commercial relationship, endorsement or authorisation; qualify each prospect and obtain permission for any partner name, logo, quote, image or case study.
 
 **New evidence gate:** do not set the 12–20 referring-domain target as a performance commitment until a complete Top linking sites/Top linked pages export and a current third-party referring-domain inventory are available. Ahrefs endpoints are plan-restricted on both connected accounts; no upgrade, paid tool or membership is approved.
 
@@ -187,14 +187,14 @@ The live authenticated Supermetrics GSC pull for 21 September–19 December 2026
 
 A secondary TVS Girling master-cylinder identification note may be prepared from the 29068161 page-filtered query signal, but any vehicle application must remain within the current supplier evidence.
 
-The draft resource should be reviewed by a named technical owner before publication. No publication or outreach has been initiated. See [Supermetrics GSC capability check — 20 December 2026](supermetrics-gsc-capability-check-2026-12-20.md).
+The draft resource is assigned to Souvik Sadhu, Procurement Head, for public-source traceability, part-identity terminology and procurement/identification review before publication. This is not engineering certification. Exact product applications must be supported by the exact source; do not add repair or safety-critical instructions without a suitably qualified specialist. No publication or outreach has been initiated. See [Supermetrics GSC capability check — 20 December 2026](supermetrics-gsc-capability-check-2026-12-20.md).
 
 
 ## 13. Tata Signa identification resource — draft created 20 December 2026
 
 A GSC-informed draft, [Tata Signa Parts Identification & RFQ Checklist](content-drafts/tata-signa-parts-identification-checklist.md), is now prepared for workshop, fleet and retailer audiences. It uses the existing Tata Signa page as its proposed destination and does not create a new route or duplicate catalogue. The draft explains the vehicle, chassis, engine/emission, axle, component-position, reference and photo details buyers should supply; includes quotation guidance; and preserves fitment/safety caveats.
 
-**Status:** internal draft only. It has not been added to the live page, published as a PDF, or sent to any external party. A qualified technical reviewer and owner approval are required before publication or outreach. It intentionally omits private/internal SKU values and static prices.
+**Status:** internal draft only. It has not been added to the live page, published as a PDF, or sent to any external party. Souvik Sadhu, Procurement Head, is assigned for public-source/part-identification review; owner approval of the programme and public-reference policy is recorded. Complete the specific source, fitment and publication QA before use. This is not engineering certification. It intentionally omits private/internal SKU values and static prices.
 
 ## 14. Prospect qualification refresh — 20 December 2026
 
@@ -234,7 +234,7 @@ Members page (visibly dated 2015–16): https://dcci.org.in/members
 
 ### P2 — MotorIndia technical/editorial contribution
 
-MotorIndia's current About page confirms that its editorial scope covers commercial vehicles, component suppliers, dealers, fleets and aftermarket. This makes a technically reviewed Souviks explainer potentially relevant. The Advertise page is a paid advertising route and must not be mistaken for editorial submission. The next appropriate step, after the Tata Signa checklist has a named technical reviewer and owner sign-off, is to ask the publisher for its editorial contribution and speaker-opportunity process; do not buy advertorials or links.
+MotorIndia's current About page confirms that its editorial scope covers commercial vehicles, component suppliers, dealers, fleets and aftermarket. This makes a technically reviewed Souviks explainer potentially relevant. The Advertise page is a paid advertising route and must not be mistaken for editorial submission. The next appropriate step, after Souvik Sadhu's source/claim review of the Tata Signa checklist and final publication QA, is to ask the publisher for its editorial contribution and speaker-opportunity process; do not buy advertorials or links.
 
 About: https://www.motorindiaonline.in/about-us/
 Advertising contact page (paid placement route only): https://www.motorindiaonline.in/advertise/
@@ -246,7 +246,7 @@ Published advertising contact: bala@motorindiaonline.in / +91 9840597082
 - BharatiBiz: current page displays phone 094342 16018, email mssouvik@gmail.com and 06:00–21:00 daily, and says no website is listed. This differs from Souviks' official contact page. Confirm canonical public phone, email, hours and address before editing; do not propagate the directory's values into new citations.
 - Sunaam and Facebook: both remain first-party GSC sample sources, but Sunaam was not directly readable and Facebook link target/rel values are not exposed by the CSV. Verify through owner-controlled profiles.
 
-**Execution boundary:** no emails, phone calls, contact forms, membership applications, directory updates, event registrations, paid placements or cash commitments have been made. Drafting and qualification are complete; external action requires verified owner account access and explicit business-owner approval.
+**Execution boundary:** no emails, phone calls, contact forms, membership applications, directory updates, event registrations, paid placements or cash commitments have been made. The business owner has approved non-paid initial outreach in principle and the current cash budget is ₹0. Souvik Sadhu, Procurement Head, is the named Souviks point of contact for this work. Any fee, travel, paid placement or other cash requirement must be declined or paused for a separate budget approval.
 
 ## 15. Owner approval — 25 December 2026
 
