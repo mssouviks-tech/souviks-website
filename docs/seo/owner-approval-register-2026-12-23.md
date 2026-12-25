@@ -68,6 +68,8 @@ The five category H1 overrides are enabled through `assets/data/categories.json`
 
 **Tata LPT decision — 25 December 2026:** Keep SVKS000482 (TVS Girling 29068117) and SVKS000484 (TVS Girling 29068161) as separate products and add Tata LPT as an additional family-level catalogue application for both. Preserve SVKS000482's existing Tata 2515 and Tata 3515 applications. This owner-approved page mapping is not a blanket fitment statement for every LPT series or variant; exact series/model, year, engine and installation position must still be checked before supply.
 
+**Implementation in PR #291:** The canonical overlay script now validates the approval manifest, exact SKU/brand/part-number identity and source-bounded descriptions before applying the two family-level labels. It is invoked by the product builder and by both the Draft preview and main catalogue publication workflows. The main publisher also runs the three-locale TVS Girling 29068161/29068117 fitment guard and approved category rendered-output regression. The expected Tata LPT candidate count is **262**, compared with the pre-overlay count of **260**. This implementation is committed; generated-output validation on the latest head remains pending.
+
 ## 4. Knowledge Centre technical content
 
 **Owner decision — approved 25 December 2026:** The four technical guide drafts are approved by the business owner for continued publication preparation:
