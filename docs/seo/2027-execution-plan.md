@@ -16,7 +16,7 @@ This file converts the strategy into a controlled delivery backlog. It is not a 
 | Category landing pages | Five approved English category title overrides and query-informed Filters/Suspension & Steering hero/snippet copy plus a clearer Tata Genuine Parts title are generated and verified in the branch preview. | Complete fitment/content approval, visual mobile QA and post-release CTR measurement. |
 | Product snippets | Product query mapping for 16 high-impression PDPs added; exact word-boundary title truncation fix and regressions staged; priority PDP generated-output audit extended to Crown Wheel & Pinion and Tata water pump. | Verify the latest generated PDP titles in preview/CI; reconcile duplicate part identities, then audit price, stock, image, schema and feed eligibility. |
 | Part identification | Acceptance specification and exact-reference regression contract added to the draft gate. | Live behaviour/zero-result measurement and decision whether a guided finder is needed. |
-| Knowledge Centre | Four sourced internal draft guides prepared. | Named technical reviewers, permissioned illustrations, editorial approval and publication QA. |
+| Knowledge Centre | Four owner-approved guides use publicly accessible manufacturer sources; Souvik Sadhu, Procurement Head, is assigned as the named internal source/procurement reviewer. | Complete his claim-by-claim source review, verify exact applications where stated, obtain rights for any third-party assets, and finish publication QA. |
 | Authority | Chamber/industry prospect research and an outreach pack prepared. | Budget, eligibility confirmation and business approval before contact or spend. |
 | Technical SEO | Repository audit register created; production robots.txt and five sitemap groups fetched on 12 December; staged hreflang synchronizer and contracts added. | Google URL Inspection, index coverage, reciprocal hreflang generated-output verification, mobile field CWV and full release validation. |
 
@@ -97,7 +97,7 @@ The initial audit lacked a connected Search Console reporting permission. The ow
 - [x] Draft the Commercial Vehicle Parts Identification Centre for internal review; it reuses existing catalogue search and Request a Part rather than creating a second search index.
 - [x] Draft the Vehicle Fitment Reference Centre as an index into existing vehicle/product pages; it explicitly avoids unsupported variant-wide fitment claims and new duplicate routes.
 - [x] Add docs/seo/fitment-evidence-template.md so product-to-vehicle claims can be tied to a source, exact variant, limitations, reviewer and public-disclosure approval.
-- [ ] Both Centre drafts remain internal pending keyword/URL approval, named reviewer, asset permissions and public part-number disclosure decision.
+- [ ] Both Centre drafts remain internal pending source/claim review by Souvik Sadhu, asset permissions and publication QA. The keyword-to-URL strategy and public use of verified part numbers were approved on 25 December 2026.
 
 ## P0 evidence audit from the archive — 13 December 2026
 
@@ -214,7 +214,7 @@ Initial clusters from the strategy have internal draft articles and source regis
 - [x] Clutch systems — internal draft prepared; reviewer and publication approval pending.
 - [x] Suspension and steering — internal draft prepared; reviewer and publication approval pending.
 
-Each resource needs a genuine user need, source references, named technical reviewer, approved target URL, appropriate internal links and a visible review/update method. Prepare original diagrams/photos where possible. The strategy's safety note applies to brake and steering content: source manufacturer documentation and do not replace qualified inspection advice.
+Each resource needs a genuine user need, current public source references, source/claim review recorded by Souvik Sadhu (Procurement Head), approved target URL, appropriate internal links and a visible review/update method. Prefer original text and licensed/permissioned assets; public access does not grant reuse rights. The safety note applies to brake and steering content: cite manufacturer documentation and do not provide repair/adjustment advice or replace qualified inspection.
 
 ### P2 — Link-worthy assets
 - [ ] Commercial Vehicle Parts Identification Centre.
@@ -277,16 +277,16 @@ Memberships, event costs, design, software and backlink-tool expenditure require
 
 ## Approval gates still open
 
-- [ ] Confirm cash budget for memberships, design, research, events and backlink tooling.
-- [ ] Name technical reviewers for air-brake, filtration, clutch and steering resources.
-- [ ] Confirm which part numbers/references may appear in each public format.
-- [ ] Decide whether export-market SEO is secondary or should receive a dedicated campaign after fulfilment/support readiness is confirmed.
-- [ ] Approve the first five commercial landing pages and first four technical guides.
-- [ ] Approve each qualified partnership/outreach action before it is initiated.
+- [x] Cash budget set at ₹0 until the business gains traction; obtain a new explicit approval before any cash commitment.
+- [x] Named internal public-source/procurement reviewer assigned: Souvik Sadhu, Procurement Head. Claim-by-claim review remains pending; this is not engineering certification.
+- [x] Public use of verified manufacturer/OEM/alternate/cross-reference part numbers approved without a numerical cap, subject to correct identifier labels and evidence.
+- [x] Global export-market SEO horizon approved; country sequencing remains subject to operational readiness and market evidence.
+- [x] Five priority category H1 rewrites, seven priority landing-page content and four Knowledge Centre drafts approved by the owner on 25 December 2026.
+- [x] Non-paid initial partnership/outreach conversations approved for qualified prospects; no fee, travel or other cash spend is authorised.
 
 ## Final consolidated merge gate
 
-PR #291 remains draft until the workstreams above have been addressed to an agreed completion state, all user approval gates are respected, the generated website is validated end-to-end, and the final full release/regression/performance checks pass. External activity that requires business approval must be clearly recorded as awaiting approval—not falsely marked complete.
+PR #291 remains Draft until source/claim review, exact fitment evidence where applicable, any required asset permissions, generated website validation, and the final full release/regression/performance checks pass. The 25 December owner decisions close the business-direction gates listed above; they do not constitute technical sign-off or production approval. Non-paid outreach may proceed under the authority outreach pack; any cash cost requires a new owner approval.
 
 
 ## Production content crawl — 13 December 2026
@@ -888,7 +888,9 @@ The SEO branch remains materially divergent from `main` (latest comparison befor
 - [ ] Run and pass the generated Product/BreadcrumbList audit and the complete exact-head preview/automated validation after that fix. Passing checks on an earlier SHA are not evidence for the new head.
 - [ ] Finish the feed-side availability reconciliation and feed refresh through the actual Merchant Center source; confirm shipping/returns/account health directly in Merchant Center.
 - [ ] Finish URL Inspection and Google-selected canonical checks, post-deployment GA4 RFQ/email verification and server-confirmed purchase instrumentation, complete backlink inventory, and mobile/desktop field Core Web Vitals.
-- [ ] Obtain the outstanding owner approvals and qualified technical reviewers recorded in the approval register. Public content, fitment claims, reference disclosure, outreach/spend and export-market prioritisation remain gated.
+- [x] Record the 25 December owner decisions: priority content and H1s, keyword-to-URL strategy, four guide drafts, unrestricted use of verified public part references, global export horizon, non-paid partnership outreach, ₹0 cash budget and confirmed business identity.
+- [ ] Complete Souvik Sadhu's assigned source/claim review for the four guides and remaining source-led assets; verify exact fitment evidence and asset rights. This procurement/source review is not engineering certification.
+- [ ] Keep all paid activity on hold until a separate cash budget is approved.
 
 **PR #291 branch integrity — 24 December:** the last exact compare against main, taken immediately before this ledger update, reported 513 commits ahead and 37 behind, with a 9,229-file PR diff (1,335,250 additions and 97,346 deletions). These are dated snapshot figures, not a live counter; subsequent ledger commits add further commits to the head. GitHub reports the PR as not mergeable. This is broader than the SEO-only work and contains catalogue/generated output; keep the PR Draft and do not merge or broadly rebase until a controlled branch reconciliation preserves newer main/catalogue state. The latest validator fix does not resolve this divergence.
 
