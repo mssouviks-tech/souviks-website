@@ -40,3 +40,13 @@
 - Build global country and keyword clusters by region, buyer type, vehicle, product family and sourcing intent; use no fabricated search volumes.
 - Prioritise markets using Souviks shipment/enquiry evidence, trade/import signals, vehicle-fitment potential, supplier availability, compliance, freight and contribution margin.
 - Keep fulfilment commitments conditional on AD Code completion, SKU evidence and destination-level freight/compliance validation.
+
+
+## Owner approval — 25 December 2026
+
+**Global export-market priority approved.** Souviks' SEO and partnership horizon is worldwide. No country, continent or region is excluded from market research or qualified export enquiry intake by default. Kenya and Caribbean/West Indies remain illustrative examples only; Bangladesh and Sri Lanka are research cases, not exclusive target markets.
+
+- Continue the global market-universe and weighted prioritisation method. Do not treat the approval as a ranking of countries or as proof of demand; retain evidence-led sequencing by actual enquiries/orders, vehicle parc, product compatibility, import demand, freight, compliance and contribution margin.
+- The existing initial Bangladesh/Sri Lanka pilot constraint remains a historical controlled phase, not the company's long-term geographic boundary.
+- Non-paid partnership conversations are owner-approved across the prospects and categories in the outreach pack. Cash budget remains ₹0; no membership, paid event, paid placement, travel, tools or other cash commitment without further approval.
+- This approval does not promise serviceability, transit time, duty/tax terms or fitment for every product/destination. Confirm each SKU, country, import requirements, freight lane, payment and commercial terms before quotation.
