@@ -136,7 +136,17 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const incotermLabels = {
     advise: "Please advise based on the shipment",
-    other_preference: "Buyer has a preferred Incoterm; details are in the additional notes"
+    EXW: "EXW — Ex Works",
+    FCA: "FCA — Free Carrier",
+    CPT: "CPT — Carriage Paid To",
+    CIP: "CIP — Carriage and Insurance Paid To",
+    DAP: "DAP — Delivered at Place",
+    DPU: "DPU — Delivered at Place Unloaded",
+    DDP: "DDP — Delivered Duty Paid",
+    FAS: "FAS — Free Alongside Ship",
+    FOB: "FOB — Free On Board",
+    CFR: "CFR — Cost and Freight",
+    CIF: "CIF — Cost Insurance and Freight"
   };
   const lockFields = locked => {
     form.querySelectorAll("input, select, textarea").forEach(element => {

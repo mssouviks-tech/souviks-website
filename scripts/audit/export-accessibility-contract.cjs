@@ -85,6 +85,7 @@ for (const lang of langs) {
 
   for (const [id, reference] of [
     ["exportCountry", "exportCountryHelp"],
+    ["exportIncoterm", "exportIncotermHelp"],
     ["exportParts", "exportPartsHelp"],
     ["exportNotes", "exportNotesHelp"]
   ]) {
@@ -144,6 +145,11 @@ assert.ok(/border-color:#6b7280/i.test(css) && /::placeholder[^}]*color:#6b7280/
   "RFQ control boundaries and placeholder text must not rely on low-contrast defaults");
 assert.ok(/global-sourcing-success\.is-pending\s+\.global-sourcing-success-kicker\{color:#92400e\}/i.test(css),
   "pending-state text must use an accessible dark amber, not the low-contrast warning tint");
+assert.ok(css.includes('.export-consent input[type="checkbox"]') &&
+  /export-consent input\[type="checkbox"\][^}]*width:18px!important[^}]*min-height:18px!important/i.test(css),
+  "privacy checkbox must be compact and must not inherit full-width text-input dimensions");
+assert.ok(css.includes(".export-consent label span") && css.includes(".export-incoterm-group"),
+  "privacy consent and Incoterms guidance must have dedicated responsive layout rules");
 assert.ok(contrastRatio("#D62828", "#FFFFFF") >= 3,
   "primary focus indicator must meet the 3:1 non-text contrast minimum");
 assert.ok(contrastRatio("#92400E", "#FFFFFF") >= 4.5,
