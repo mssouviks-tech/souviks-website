@@ -4,18 +4,22 @@
 **Working PR:** #291 — Draft
 **Purpose:** record decisions that require business-owner or qualified technical sign-off. The owner decisions dated 25 December 2026 below supersede earlier `Awaiting owner approval` statuses; separate technical-evidence, named-reviewer and automated release gates remain.
 
-## 1. Technical reviewers
+## 1. Named reviewer and public-source standard
 
-No named subject-matter reviewers are recorded yet. A reviewer must be qualified in the subject being checked, review the cited source material and sign off the exact claims and diagrams before publication.
+**Owner instruction — 25 December 2026:** Use publicly available manufacturer and recognised technical-source information for the four Knowledge Centre guides and the remaining source-led content reviews. The named Souviks reviewer for these resources is **Souvik Sadhu, Procurement Head**.
 
-| Resource | Required reviewer expertise | Current status |
-|---|---|---|
-| Commercial-vehicle air-brake systems | Heavy commercial-vehicle pneumatic braking / brake-system technician or engineer | Awaiting name and sign-off |
-| Truck and bus filtration | Commercial-vehicle engine / filtration specialist able to validate filter family, media and exact application evidence | Awaiting name and sign-off |
-| Clutch systems | Heavy-vehicle clutch / driveline technician or engineer | Awaiting name and sign-off |
-| Suspension and steering | Commercial-vehicle chassis, steering and suspension specialist | Awaiting name and sign-off |
+**Assigned review scope:** source traceability and currency; accurate use of publicly documented component terminology; part-number and identifier labels; procurement/buyer identification steps; and relevance of links to Souviks catalogue records. Each factual technical statement must be traceable to a cited public source or be removed/qualified.
 
-The same person may cover more than one resource only where their experience genuinely covers it. Do not invent reviewer credentials or publish reviewer names without permission.
+This is an internal procurement and evidence review assignment. It does **not** represent Souvik Sadhu as a mechanical engineer, workshop technician, manufacturer representative or independent engineering certifier. The current guides are limited to high-level component education and buyer part-identification guidance. They must not include repair instructions, torque/pressure settings, adjustment procedures, diagnostic thresholds or a vehicle-specific fitment conclusion unless the exact vehicle/component manufacturer's public documentation explicitly supports it. Where that evidence is not publicly available, state the limitation and direct the reader to the relevant manufacturer or qualified service provider.
+
+| Resource | Named Souviks reviewer | Public-source basis | Current status |
+|---|---|---|---|
+| Commercial-vehicle air-brake systems | Souvik Sadhu, Procurement Head | ZF Commercial Vehicle Solutions air-dryer and brake-chamber product literature; ZF CV literature/download centre | Assigned; claim-by-claim source review pending |
+| Truck and bus filtration | Souvik Sadhu, Procurement Head | Cummins/Fleetguard product-family information; Donaldson public filtration technical material | Assigned; claim-by-claim source review pending |
+| Clutch systems | Souvik Sadhu, Procurement Head | Valeo commercial-vehicle clutch literature; ZF Aftermarket truck clutch portfolio | Assigned; claim-by-claim source review pending |
+| Suspension and steering | Souvik Sadhu, Procurement Head | ZF Aftermarket commercial-vehicle steering and chassis portfolio and public service information | Assigned; claim-by-claim source review pending |
+
+Public availability does not grant permission to reproduce manufacturer diagrams, photographs, tables or substantial text. Link to the source and write an original summary; use third-party assets only with explicit permission or an appropriate licence. If a future draft expands into safety-critical repair or installation procedures, obtain a suitably qualified specialist review before publication.
 
 ## 2. Public part-number and reference disclosure
 
@@ -73,7 +77,7 @@ The five category H1 overrides are enabled through `assets/data/categories.json`
 - Commercial Vehicle Clutch Systems: Components and Part Identification
 - Commercial Vehicle Suspension and Steering: Components and Fitment
 
-The approval is not a substitute for independent technical review. Each guide still requires a named qualified reviewer, manufacturer/source verification, rights/permission for diagrams and assets, application/fitment checks, internal-link and publication QA. Do not publish technical claims or index the guides until those checks are complete.
+The named internal reviewer is Souvik Sadhu, Procurement Head. The guides must be based on publicly accessible manufacturer/recognised technical sources, with each factual claim checked against the cited material. The review scope is procurement/source traceability, terminology, identifier handling, buyer guidance and catalogue-link relevance; it is not engineering certification. Keep the guides educational and non-procedural. Exact vehicle fitment, repair, installation, adjustment or safety-performance claims must be supported by the exact manufacturer documentation and, where the claim requires professional judgement, a suitably qualified specialist. Do not reproduce third-party diagrams or photos without permission. Source review and publication QA remain pending; the owner approval itself does not mean those reviews have been completed.
 
 ## 5. Outreach and external spend
 
@@ -98,11 +102,12 @@ Market sequencing and public content must continue to reflect actual product com
 The owner approvals recorded on 25 December 2026 close the owner-decision gates for priority page content, English category H1s, the keyword-to-URL strategy, four guide drafts, public part-number disclosure, export-market priority, no-cost partnership outreach and public business identity.
 
 Still open:
-- Named qualified technical reviewers for the four guides and safety/fitment claims.
-- Exact source verification and product-level fitment checks where required.
-- Rights/permissions for diagrams, photos and partner assets.
+- Souvik Sadhu's assigned public-source and claim-by-claim review of the four guides and remaining source-led content.
+- Exact manufacturer/supplier evidence for product-level fitment wherever a customer-facing application is stated; do not infer missing applications.
+- A suitably qualified specialist review only if content expands beyond non-procedural buyer education into technical repair, installation, adjustment or safety-performance advice.
+- Rights/permissions for third-party diagrams, photos and partner assets; public access alone is not reuse permission.
 - All applicable catalogue generation, regression, accessibility, security, performance, preview and release-gate checks.
-- Any paid activity, which requires a new budget approval.
+- Any paid activity, which remains unauthorised under the current ₹0 cash budget and requires a new budget approval.
 
 Do not mark technical or CI gates complete based only on owner approval. No production release, merge, payment or external commitment is authorised by this register alone.
 
