@@ -148,6 +148,9 @@ jobs:
         run: node scripts/regression/hsn-stock-reference-crosswalk.cjs
       - name: Validate product-level HSN candidate schema and evidence parity
         run: node scripts/regression/hsn-candidate-overrides.cjs
+      - name: Apply approved Fleetguard canonical GST and HSN records
+        run: python3 scripts/catalogue/apply_fleetguard_additions.py
+
       - name: Validate GST rate candidates and invoice-safety controls
         run: node scripts/regression/gst-rate-candidate-contract.cjs
 
