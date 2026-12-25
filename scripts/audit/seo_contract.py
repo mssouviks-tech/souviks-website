@@ -151,7 +151,7 @@ def expected_canonical(path: Path) -> str:
 
 
 def expected_hreflang(path: Path) -> dict[str, str]:
-    """Return the four expected alternate URLs for a localized static page."""
+    """Return the reciprocal hreflang cluster for domestic and global export pages."""
     relative = path.relative_to(ROOT).as_posix()
     parts = Path(relative).parts
     if relative == "index.html" or relative == "en/index.html":
@@ -164,9 +164,10 @@ def expected_hreflang(path: Path) -> dict[str, str]:
         route = "/" + "/".join(route_parts)
     else:
         return {}
-
-    language_codes = {"en": "en-IN", "bn": "bn-IN", "hi": "hi-IN"}
-
+    if route == "/exports":
+        language_codes = {"en": "en", "bn": "bn-in", "hi": "hi-in"}
+    else:
+        language_codes = {"en": "en-in", "bn": "bn-in", "hi": "hi-in"}
     alternates = {
         language_codes[language]: (
             BASE + "/"

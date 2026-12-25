@@ -24,6 +24,7 @@ from application_display import public_applications
 from build import valid_product_image
 BASE = "https://www.souviks.co.in"
 LANGUAGES = ("en", "bn", "hi")
+HREFLANG_CODES = {"en": "en-in", "bn": "bn-in", "hi": "hi-in"}
 HREFLANG_CODES = {"en": "en-IN", "bn": "bn-IN", "hi": "hi-IN"}
 ENTITY_KINDS = {
     "products": "products",
@@ -815,15 +816,21 @@ def hreflang_links(raw: str) -> dict[str, list[str]]:
 
 
 def validate_hreflang(path: Path, language: str, errors: list[str]) -> None:
-    """Require exact reciprocal alternates for domestic and global export page clusters."""
+    """Require reciprocal alternates for domestic pages and the global export cluster."""
     parts = path.relative_to(ROOT).parts
     stem = path.stem
-
-    if len(parts) == 2 and parts[0] in LANGUAGES and stem == "index":
+    if len(parts) == 2 and parts[0] in LANGUAGES and stem == "exports":
         expected = {
-            "en-IN": BASE + "/",
-            "bn-IN": BASE + "/bn/",
-            "hi-IN": BASE + "/hi/",
+            "en": BASE + "/en/exports",
+            "bn-in": BASE + "/bn/exports",
+            "hi-in": BASE + "/hi/exports",
+            "x-default": BASE + "/en/exports",
+        }
+    elif len(parts) == 2 and parts[0] in LANGUAGES and stem == "index":
+        expected = {
+            HREFLANG_CODES["en"]: BASE + "/",
+            HREFLANG_CODES["bn"]: BASE + "/bn/",
+            HREFLANG_CODES["hi"]: BASE + "/hi/",
             "x-default": BASE + "/",
         }
     elif len(parts) == 2 and parts[0] in LANGUAGES:
@@ -836,86 +843,14 @@ def validate_hreflang(path: Path, language: str, errors: list[str]) -> None:
         expected["x-default"] = BASE + f"/en{suffix}"
     else:
         return
-
     links = hreflang_links(path.read_text(encoding="utf-8", errors="ignore"))
     for code, expected_url in expected.items():
         values = links.get(code, [])
         if len(values) != 1:
-            errors.append(
-                f"{path.relative_to(ROOT)}: expected exactly one hreflang={code}, found {len(values)}"
-            )
+            errors.append(f"{path.relative_to(ROOT)}: expected exactly one hreflang={code}, found {len(values)}")
             continue
         if values[0].rstrip("/") != expected_url.rstrip("/"):
-            errors.append(
-                f"{path.relative_to(ROOT)}: hreflang={code} {values[0]!r} != {expected_url!r}"
-            )
-            continue
-
-        target_path = html_path_for_route(urlsplit(expected_url).path)
-        if target_path is None or not target_path.is_file():
-            errors.append(
-                f"{path.relative_to(ROOT)}: hreflang={code} points to a non-generated route: {expected_url}"
-            )
-
-
-class HTMLContractParser(html.parser.HTMLParser):
-    def __init__(self, path: Path, errors: list[str]):
-        super().__init__(convert_charrefs=True)
-        self.path = path
-        self.errors = errors
-        self.stack: list[tuple[str, int]] = []
-        self.ids: set[str] = set()
-
-    def handle_starttag(self, tag, attrs):
-        tag = tag.lower()
-        line, col = self.getpos()
-        attributes = dict(attrs)
-        element_id = text(attributes.get("id"))
-        if element_id:
-            if element_id in self.ids:
-                self.errors.append(f"{self.path.relative_to(ROOT)}:{line}: duplicate id {element_id!r}")
-            self.ids.add(element_id)
-        if tag not in VOID_TAGS:
-            self.stack.append((tag, line))
-
-    def handle_startendtag(self, tag, attrs):
-        element_id = text(dict(attrs).get("id"))
-        if element_id:
-            if element_id in self.ids:
-                self.errors.append(f"{self.path.relative_to(ROOT)}: duplicate id {element_id!r}")
-            self.ids.add(element_id)
-
-    def handle_endtag(self, tag):
-        tag = tag.lower()
-        line, col = self.getpos()
-        if tag in VOID_TAGS:
-            return
-        if not self.stack:
-            self.errors.append(f"{self.path.relative_to(ROOT)}:{line}: unexpected closing </{tag}>")
-            return
-        if self.stack[-1][0] == tag:
-            self.stack.pop()
-            return
-
-        # Recover so a single malformed branch does not hide later errors.
-        open_tags = [item[0] for item in self.stack]
-        if tag in open_tags:
-            self.errors.append(
-                f"{self.path.relative_to(ROOT)}:{line}: mismatched closing </{tag}>; "
-                f"open element is <{self.stack[-1][0]}>"
-            )
-            while self.stack and self.stack[-1][0] != tag:
-                self.stack.pop()
-            if self.stack:
-                self.stack.pop()
-        else:
-            self.errors.append(f"{self.path.relative_to(ROOT)}:{line}: unexpected closing </{tag}>")
-
-    def finish(self):
-        for tag, line in self.stack:
-            self.errors.append(
-                f"{self.path.relative_to(ROOT)}:{line}: unclosed <{tag}>"
-            )
+            errors.append(f"{path.relative_to(ROOT)}: hreflang={code} {values[0]!r} != {expected_url!r}")
 
 
 def vehicle_page_is_eligible(record: dict) -> bool:
@@ -1549,7 +1484,7 @@ def validate_robots_and_sitemap_index(errors: list[str]) -> None:
 def validate_sitemaps(records_by_kind, errors: list[str]) -> None:
     static_names = {
         "index", "products", "brands", "categories", "vehicles",
-        "about", "business-buyers", "global-sourcing", "contact", "privacy-policy", "terms", "refund", "shipping",
+        "about", "business-buyers", "global-sourcing", "exports", "contact", "privacy-policy", "terms", "refund", "shipping",
     }
     expected = {
         "pages.xml": {

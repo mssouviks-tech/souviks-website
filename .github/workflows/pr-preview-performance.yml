@@ -8,6 +8,7 @@ on:
       - "assets/css/**"
       - "**/*.html"
       - ".github/workflows/pr-preview-performance.yml"
+      - ".github/workflows/build-static-catalogue.yml"
       - ".github/workflows/performance-monitor.yml"
       - ".lighthouserc.json"
       - "assets/images/hero/**"
@@ -186,7 +187,7 @@ jobs:
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@latest
           npx playwright install chromium
 
-      - name: Start local main and PR preview servers
+      - name: Build main baseline with its own catalogue pipeline
         shell: bash
         run: |
           set -euo pipefail
@@ -195,6 +196,48 @@ jobs:
           echo "Baseline main revision: $(git -C /tmp/souviks-baseline rev-parse HEAD)"
           echo "Candidate PR revision: $(git rev-parse HEAD)"
 
+          python3 -m pip install --user --break-system-packages Pillow pillow-avif-plugin
+          pushd /tmp/souviks-baseline
+          npm install --no-package-lock --no-audit --no-fund
+
+          # Mirror the release-gate generation sequence. Build main from main's own
+          # scripts and source data; do not compare a generated PR catalogue with
+          # an unbuilt main checkout.
+          export PYTHONUNBUFFERED=1
+          python3 scripts/catalogue/apply_product_workbook_import.py
+          python3 scripts/catalogue/apply_leykart_catalogue_import.py
+          python3 scripts/catalogue/apply_sku_audit_overrides.py
+          python3 scripts/catalogue/apply_global_availability_once.py
+          python3 scripts/catalogue/enrich_entities.py
+          python3 scripts/catalogue/build.py
+          python3 scripts/catalogue/sync_checkout_pages.py
+          python3 scripts/audit/generate_product_thumbnails.py
+          python3 scripts/catalogue/sync_pdp_recommendation_cards.py
+          python3 scripts/catalogue/sync_navigation.py
+          python3 scripts/catalogue/sync_product_cards.py
+          python3 scripts/catalogue/enrich_entities.py
+          python3 scripts/catalogue/generate_missing_brand_pages.py
+          python3 scripts/catalogue/sync_entity_directories.py
+          python3 scripts/catalogue/build_browse_index.py
+          python3 scripts/catalogue/normalize_page_config.py
+          python3 scripts/catalogue/sync_rfq_module.py
+          python3 scripts/catalogue/sync_product_actions.py
+          python3 scripts/catalogue/sync_checkout_module.py
+          python3 scripts/catalogue/sync_delhivery_module.py
+          python3 scripts/catalogue/sync_entity_sitemaps.py
+          python3 scripts/js/refactor.py
+          npm run build:js
+          python3 scripts/audit/optimize_static_images.py
+          python3 scripts/audit/prepare_mobile_listing_lcp.py
+          python3 scripts/audit/apply_product_image_watermarks.py
+          python3 scripts/js/refresh_versions.py
+          python3 scripts/catalogue/sync_root_homepage.py
+          popd
+
+      - name: Start local main and PR preview servers
+        shell: bash
+        run: |
+          set -euo pipefail
           python3 -m http.server 4173 --directory /tmp/souviks-baseline >/tmp/souviks-baseline-http.log 2>&1 &
           echo $! >/tmp/souviks-baseline-http.pid
           python3 -m http.server 4174 --directory "$GITHUB_WORKSPACE" >/tmp/souviks-candidate-http.log 2>&1 &
@@ -207,7 +250,7 @@ jobs:
               && curl -fsS http://127.0.0.1:4174/ >/dev/null \
               && curl -fsS http://127.0.0.1:4174/en/products.html >/dev/null \
               && curl -fsS http://127.0.0.1:4174/en/products/10-x-15-nut.html >/dev/null; then
-              echo "Baseline and candidate static routes are ready."
+              echo "Built main baseline and generated PR candidate static routes are ready."
               exit 0
             fi
             sleep 1

@@ -342,7 +342,7 @@
 .home-hero-description { max-width: 640px; margin: 0; font-size: .98rem; line-height: 1.55; color: var(--text-secondary); }
 .home-hero-search { max-width: 700px; margin-top: 24px; }
 .home-hero-search .catalogue-search .container { padding-inline: 0; }
-.home-quick-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.home-quick-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 .home-quick-action {
     display: flex; align-items: center; gap: 10px; min-height: 70px; padding: 11px 13px; border: 1px solid var(--border-color); border-radius: 11px; background: var(--overlay-white-94); color: inherit; text-decoration: none; box-shadow: 0 8px 22px var(--overlay-black-08); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }

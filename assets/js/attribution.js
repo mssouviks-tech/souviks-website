@@ -88,6 +88,7 @@ const getPayload=()=>{
  };
 };
 const plain=(value,max=4000)=>String(value??"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g," ").replace(/[<>]/g,"").trim().slice(0,max);
+const fullPlain=value=>String(value??"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g," ").replace(/[<>]/g,"").trim();
 const recordLead=async(reference,leadType,details={})=>{
  const ref=clean(reference,60),type=clean(leadType,40);
  if(!/^(ENQ|RFQ)-[0-9]{10,20}$/.test(ref)||!["contact","request_part","rfq_guest"].includes(type))return {recorded:false,reason:"invalid_reference_or_type"};
@@ -95,7 +96,7 @@ const recordLead=async(reference,leadType,details={})=>{
   if(typeof supabaseClient==="undefined"||!supabaseClient?.rpc)return {recorded:false,reason:"analytics_unavailable"};
   const sourceDetails=details&&typeof details==="object"?details:{};
   const itemLabels=[["Vehicle",sourceDetails.vehicle],["Urgency",sourceDetails.urgency],["Part number",sourceDetails.partnumber||sourceDetails.part_number],["Requirement",sourceDetails.requirement],["Message",sourceDetails.message],["Location",sourceDetails.location],["Requested items",sourceDetails.rfq_items]];
-  const leadDetails=plain(sourceDetails.lead_details||itemLabels.filter(([label,value])=>value).map(([label,value])=>label+": "+String(value)).join("\n"),4000);
+  const leadDetails=sourceDetails.lead_details?fullPlain(sourceDetails.lead_details):plain(itemLabels.filter(([label,value])=>value).map(([label,value])=>label+": "+String(value)).join("\n"),4000);
   const p_details={
    customer_name:plain(sourceDetails.name||sourceDetails.customer_name,120),
    customer_phone:plain(sourceDetails.phone||sourceDetails.customer_phone,40),

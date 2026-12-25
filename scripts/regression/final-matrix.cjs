@@ -340,6 +340,28 @@ async function goto(page, url) {
   }
   return response;
 }
+async function runExportAxeAudit(page) {
+  if (!(await page.evaluate(() => Boolean(window.axe)))) {
+    await page.addScriptTag({ path: require.resolve("axe-core") });
+  }
+  return page.evaluate(async () => {
+    const result = await window.axe.run(document.querySelector("main"), {
+      runOnly: {
+        type: "tag",
+        values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+      },
+    });
+    return result.violations.map(violation => ({
+      id: violation.id,
+      impact: violation.impact,
+      description: violation.description,
+      nodes: violation.nodes.slice(0, 4).map(node => ({
+        target: node.target,
+        summary: node.failureSummary,
+      })),
+    }));
+  });
+}
 
 async function waitForProductListingReady(page) {
   // Listing cards ship in static HTML first; facet options and pagination are
@@ -609,6 +631,7 @@ async function main() {
         ["Vehicle detail", langPath(lang, `vehicles/${VEHICLE_SLUG}`)],
         ["Request a Part", langPath(lang, "request-part")],
         ["Contact", langPath(lang, "contact")],
+        ["International Exports", langPath(lang, "exports")],
         ["About", langPath(lang, "about")],
         ["Login", langPath(lang, "login")],
         ["Registration", langPath(lang, "register")],
@@ -658,6 +681,365 @@ async function main() {
       await context.close();
     }
   }
+
+  // Export RFQ browser coverage: country suggestions, submission, and confirmation.
+  for (const lang of LANGS) {
+    await check(`${lang}/exports country suggestions and RFQ submission`, async () => {
+      const context = await contextFor("mobile");
+      try {
+        await context.route("**/@supabase/supabase-js@2", async route => {
+          await route.fulfill({
+            status: 200,
+            contentType: "application/javascript",
+            body: "window.supabase={createClient:function(){return {rpc:async function(name,args){window.__exportCallOrder=window.__exportCallOrder||[];window.__exportCallOrder.push('lead');window.__exportLeadRpc={name,args};return {data:{recorded:true},error:null}}}}};"
+          });
+        });
+        await context.route("**/npm/@emailjs/browser@4/dist/email.min.js", async route => {
+          await route.fulfill({
+            status: 200,
+            contentType: "application/javascript",
+            body: "window.emailjs={init:function(){},send:async function(service,template,payload){window.__exportCallOrder=window.__exportCallOrder||[];window.__exportCallOrder.push('email');window.__exportEmailAttempts=(window.__exportEmailAttempts||0)+1;window.__exportEmailCall={service,template,payload};if(window.__exportEmailAttempts===1)throw new Error('regression_email_failure');return {status:200,text:'OK'}}};"
+          });
+        });
+
+        const page = await context.newPage();
+        page.__view = "mobile";
+        await goto(page, BASE + langPath(lang, "exports"));
+        await page.waitForFunction(
+          () => document.querySelectorAll("#exportCountryOptions option").length === 249,
+          null,
+          { timeout: 10000 }
+        );
+
+        const countryOptions = await page.locator("#exportCountryOptions option").count();
+        if (countryOptions !== 249) throw new Error("expected 249 ISO country suggestions, got " + countryOptions);
+        const countryInput = page.locator("#exportCountry");
+        await countryInput.fill("Kenya");
+        if ((await countryInput.inputValue()) !== "Kenya") throw new Error("destination input did not retain a typed country");
+
+        await page.locator("#exportName").fill("Regression Export Buyer");
+        await page.locator("#exportCompany").fill("Regression Export Company");
+        await page.locator("#exportBuyer").selectOption("importer");
+        await page.locator("#exportEmail").fill("export-regression@example.invalid");
+        await page.locator("#exportPhone").fill("+254700000000");
+        await page.locator("#exportCity").fill("Mombasa");
+        await page.locator("#exportPostcode").fill("Mombasa Port");
+        await page.locator("#exportCurrency").selectOption("USD");
+        await page.locator("#exportFreight").selectOption("sea");
+        await page.locator("#exportIncoterm").selectOption("CIF");
+        await page.locator("#exportParts").fill("Fuel filter — quantity 10\nOil filter — quantity 10");
+        await page.locator("#exportNotes").fill("Requested term: CIF Mombasa; for review only.");
+        await page.locator("#exportConsent").check();
+        await page.locator("#globalExportForm button[type=submit]").click();
+
+        await page.locator("#exportSuccess").waitFor({ state: "visible", timeout: 10000 });
+        const reference = (await page.locator("#exportSuccessReference").innerText()).trim();
+        if (!/^RFQ-[0-9]{10,20}$/.test(reference)) throw new Error("export RFQ reference was missing or malformed");
+        const firstStatus = await page.locator("#exportFormStatus").innerText();
+        if (!firstStatus.includes(reference)) {
+          throw new Error("simulated email failure did not retain the recorded RFQ reference");
+        }
+        if (!(await page.locator("#exportFormStatus").getAttribute("class") || "").includes("error")) {
+          throw new Error("simulated email failure did not display an error status");
+        }
+        if (!(await page.locator("#exportSuccess").getAttribute("class") || "").includes("is-pending")) {
+          throw new Error("recorded lead with failed email must use the pending-notification visual state");
+        }
+        const pendingFocus = await page.evaluate(() => document.activeElement?.id || "");
+        if (pendingFocus !== "exportSuccess") {
+          throw new Error("pending notification state must move keyboard focus to the RFQ result panel");
+        }
+        const pendingAxe = await runExportAxeAudit(page);
+        if (pendingAxe.length) {
+          throw new Error("pending RFQ state axe violations: " + JSON.stringify(pendingAxe).slice(0, 2400));
+        }
+        if (await page.locator("#exportName").isEnabled()) {
+          throw new Error("form fields must remain locked while retrying a recorded RFQ");
+        }
+        const firstPreflight = await page.evaluate(() => ({
+          callOrder: window.__exportCallOrder || [],
+          lead: window.__exportLeadRpc || null,
+          attempts: window.__exportEmailAttempts || 0
+        }));
+        if (!firstPreflight.lead || firstPreflight.lead.name !== "record_website_lead_details") {
+          throw new Error("rate-limited lead record was not created before the email notification");
+        }
+        if (firstPreflight.callOrder.join(",") !== "lead,email" || firstPreflight.attempts !== 1) {
+          throw new Error("the first attempt must record the lead before one failed email notification");
+        }
+
+        await page.locator("#globalExportForm button[type=submit]").click();
+        await page.waitForFunction(() => document.getElementById("globalExportForm")?.hidden === true, null, { timeout: 10000 });
+        const emailCall = await page.evaluate(() => window.__exportEmailCall || null);
+        const finalOrder = await page.evaluate(() => window.__exportCallOrder || []);
+        if (finalOrder.join(",") !== "lead,email,email") {
+          throw new Error("email retry must reuse the persisted lead without creating a second one");
+        }
+        if (!emailCall) throw new Error("mock EmailJS notification was not called");
+        if (emailCall.service !== "service_trsy6ll" || emailCall.template !== "template_gpvlrc8") {
+          throw new Error("export enquiry used an unexpected EmailJS service/template");
+        }
+        if (!String(emailCall.payload?.message || "").includes("Mombasa, Kenya")) {
+          throw new Error("export notification omitted its destination");
+        }
+        if (!String(emailCall.payload?.message || "").includes("CIF — Cost Insurance and Freight")) {
+          throw new Error("export notification omitted the selected Incoterm and its full rule name");
+        }
+        if (!String(emailCall.payload?.message || "").includes(reference)) {
+          throw new Error("export notification omitted its RFQ reference");
+        }
+        const whatsappHref = await page.locator("#exportWhatsapp").getAttribute("href");
+        if (!whatsappHref || !decodeURIComponent(whatsappHref).includes(reference)) {
+          throw new Error("WhatsApp follow-up link omitted the RFQ reference");
+        }
+        return "249 country suggestions; lead-first submission; same-reference retry; mocked EmailJS and WhatsApp confirmation verified";
+      } finally {
+        await context.close();
+      }
+    });
+  }
+
+
+  await check("exports WCAG 2.1 AA axe audit across English, Hindi and Bengali", async () => {
+    for (const lang of LANGS) {
+      const context = await contextFor("desktop");
+      try {
+        const page = await context.newPage();
+        page.__view = "desktop";
+        await goto(page, BASE + langPath(lang, "exports"));
+        const violations = await runExportAxeAudit(page);
+        if (violations.length) {
+          throw new Error(lang + " axe violations: " + JSON.stringify(violations).slice(0, 3200));
+        }
+      } finally {
+        await context.close();
+      }
+    }
+    return "zero WCAG 2.1 A/AA and WCAG 2.2 AA axe violations on all three localized export pages";
+  });
+
+  await check("en/exports keyboard form order, focus visibility and native validation", async () => {
+    const context = await contextFor("desktop");
+    try {
+      const page = await context.newPage();
+      page.__view = "desktop";
+      await goto(page, BASE + "/en/exports");
+      const order = [
+        "exportCompany", "exportBuyer", "exportEmail", "exportPhone", "exportCountry",
+        "exportCity", "exportPostcode", "exportCurrency", "exportFreight", "exportIncoterm",
+        "exportAvailability", "exportVehicleMake", "exportVehicleModel", "exportEngine",
+        "exportNeedBy", "exportParts", "exportNotes", "exportConsent",
+      ];
+      await page.locator("#exportName").focus();
+      let previousId = "exportName";
+      for (const expectedId of order) {
+        let actualId = "";
+        let nativeDateSegmentTabs = 0;
+        do {
+          await page.keyboard.press("Tab");
+          actualId = await page.evaluate(() => document.activeElement?.id || "");
+          // Chromium can expose the native date input's internal segments as separate
+          // Tab stops while document.activeElement remains the date input itself.
+          // Traverse those internal stops, but require the next form control to follow.
+          if (previousId === "exportNeedBy" && actualId === previousId) {
+            nativeDateSegmentTabs += 1;
+          } else {
+            break;
+          }
+        } while (nativeDateSegmentTabs < 4);
+        if (actualId !== expectedId) {
+          throw new Error("Tab order expected " + expectedId + " but focused " + actualId);
+        }
+        previousId = expectedId;
+      }
+      await page.keyboard.press("Tab");
+      const privacyLink = await page.evaluate(() => ({
+        href: document.activeElement?.getAttribute("href") || "",
+        text: document.activeElement?.textContent?.trim() || "",
+      }));
+      if (!/privacy-policy/.test(privacyLink.href) || !/Privacy Policy/i.test(privacyLink.text)) {
+        throw new Error("keyboard focus should reach the Privacy Policy link after the consent checkbox");
+      }
+      await page.keyboard.press("Tab");
+      const submit = await page.evaluate(() => ({
+        id: document.activeElement?.className || "",
+        text: document.activeElement?.textContent?.trim() || "",
+        outlineWidth: getComputedStyle(document.activeElement).outlineWidth,
+        outlineStyle: getComputedStyle(document.activeElement).outlineStyle,
+      }));
+      if (!/Submit Export RFQ/i.test(submit.text)) {
+        throw new Error("keyboard focus did not advance from the Privacy Policy link to the submit action");
+      }
+      if (parseFloat(submit.outlineWidth) < 2 || submit.outlineStyle === "none") {
+        throw new Error("submit action is missing its visible keyboard focus indicator");
+      }
+      await page.keyboard.press("Enter");
+      const firstInvalid = await page.evaluate(() => document.activeElement?.id || "");
+      if (firstInvalid !== "exportName") {
+        throw new Error("empty RFQ submission should focus the first required field; focused " + firstInvalid);
+      }
+      return "all RFQ controls follow DOM order; submit focus is visible; empty submit focuses the first required field";
+    } finally {
+      await context.close();
+    }
+  });
+  await check("en/exports rate-limited lead intake blocks email and exposes WhatsApp recovery", async () => {
+    const context = await contextFor("mobile");
+    try {
+      await context.route("**/@supabase/supabase-js@2", async route => {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/javascript",
+          body: "window.supabase={createClient:function(){return {rpc:async function(){return {data:{recorded:false,reason:'rate_limited'},error:null}}}}};"
+        });
+      });
+      await context.route("**/npm/@emailjs/browser@4/dist/email.min.js", async route => {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/javascript",
+          body: "window.emailjs={init:function(){},send:async function(){window.__exportEmailAttempts=(window.__exportEmailAttempts||0)+1;return {status:200,text:'OK'}}};"
+        });
+      });
+      const page = await context.newPage();
+      page.__view = "mobile";
+      await goto(page, BASE + "/en/exports");
+      await page.waitForFunction(
+        () => document.querySelectorAll("#exportCountryOptions option").length === 249,
+        null,
+        { timeout: 10000 }
+      );
+      await page.locator("#exportCountry").fill("Kenya");
+      await page.locator("#exportName").fill("Regression Export Buyer");
+      await page.locator("#exportCompany").fill("Regression Export Company");
+      await page.locator("#exportBuyer").selectOption("importer");
+      await page.locator("#exportEmail").fill("export-regression@example.invalid");
+      await page.locator("#exportPhone").fill("+254700000000");
+      await page.locator("#exportCity").fill("Nairobi");
+      await page.locator("#exportCurrency").selectOption("USD");
+      await page.locator("#exportFreight").selectOption("courier");
+      await page.locator("#exportIncoterm").selectOption("advise");
+      await page.locator("#exportParts").fill("Fuel filter — quantity 10");
+      await page.locator("#exportConsent").check();
+      await page.locator("#globalExportForm button[type=submit]").click();
+
+      await page.locator("#exportSuccess").waitFor({ state: "visible", timeout: 10000 });
+      const status = await page.locator("#exportFormStatus").innerText();
+      if (!status.includes("RFQ-") || !status.toLowerCase().includes("no email was sent")) {
+        throw new Error("rate-limited lead intake did not explain that no email was sent");
+      }
+      const state = await page.evaluate(() => ({
+        attempts: window.__exportEmailAttempts || 0,
+        whatsapp: document.getElementById("exportWhatsapp")?.href || "",
+        reference: document.getElementById("exportSuccessReference")?.textContent || ""
+      }));
+      if (state.attempts !== 0) throw new Error("EmailJS must not be invoked when lead intake is rate-limited");
+      if (!state.whatsapp || !state.reference) throw new Error("rate-limited RFQ did not expose a reference and WhatsApp recovery link");
+      if (!(await page.locator("#exportSuccess").getAttribute("class") || "").includes("is-error")) {
+        throw new Error("rate-limited lead intake must use an error visual state, not a success state");
+      }
+      const whatsappText = decodeURIComponent(state.whatsapp);
+      for (const phrase of ["Nairobi", "Kenya", "Parts preview: Fuel filter", state.reference, "export-regression@example.invalid"]) {
+        if (!whatsappText.includes(phrase)) throw new Error("WhatsApp fallback omitted " + phrase);
+      }
+      return "rate limit blocks EmailJS; RFQ reference and complete WhatsApp fallback are visible";
+    } finally {
+      await context.close();
+    }
+  });
+
+
+  await check("en/exports long RFQ details are retained without fixed character caps", async () => {
+    const context = await contextFor("mobile");
+    try {
+      await context.route("**/@supabase/supabase-js@2", async route => {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/javascript",
+          body: "window.supabase={createClient:function(){return {rpc:async function(name,args){window.__exportLeadAttempts=(window.__exportLeadAttempts||0)+1;window.__exportLeadCall={name,args};return {data:{recorded:true},error:null}}}}};"
+        });
+      });
+      await context.route("**/npm/@emailjs/browser@4/dist/email.min.js", async route => {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/javascript",
+          body: "window.emailjs={init:function(){},send:async function(service,template,payload){window.__exportEmailAttempts=(window.__exportEmailAttempts||0)+1;window.__exportEmailCall={service,template,payload};return {status:200,text:'OK'}}};"
+        });
+      });
+      const page = await context.newPage();
+      page.__view = "mobile";
+      await goto(page, BASE + "/en/exports");
+      await page.waitForFunction(
+        () => document.querySelectorAll("#exportCountryOptions option").length === 249,
+        null,
+        { timeout: 10000 }
+      );
+
+      await page.locator("#exportName").fill("Regression Export Buyer");
+      await page.locator("#exportCompany").fill("Regression Export Company");
+      await page.locator("#exportBuyer").selectOption("importer");
+      await page.locator("#exportEmail").fill("export-regression@example.invalid");
+      await page.locator("#exportPhone").fill("+254700000000");
+      await page.locator("#exportCountry").fill("Kenya");
+      await page.locator("#exportCity").fill("Nairobi");
+      await page.locator("#exportCurrency").selectOption("USD");
+      const longParts = Array.from({ length: 100 }, (_, index) =>
+        "SVKS-" + String(index + 1).padStart(4, "0") + " — heavy vehicle spare part, quantity 10; " + "technical specification ".repeat(3)
+      ).join("\n");
+      const longNotes = "Technical notes: " + "confirm OEM cross-reference, dimensions, packing and country of origin. ".repeat(30);
+      await page.locator("#exportParts").fill(longParts);
+      await page.locator("#exportNotes").fill(longNotes);
+      await page.locator("#exportConsent").check();
+
+      const inputState = await page.evaluate(() => ({
+        partsMaxLength: document.getElementById("exportParts")?.maxLength,
+        notesMaxLength: document.getElementById("exportNotes")?.maxLength,
+        counter: document.getElementById("exportRequirementCount")?.textContent || ""
+      }));
+      if (inputState.partsMaxLength !== -1 || inputState.notesMaxLength !== -1) {
+        throw new Error("parts and notes inputs still impose a browser maxlength");
+      }
+      const expectedLength = longParts.length + longNotes.length;
+      if (!inputState.counter.includes(expectedLength.toLocaleString("en"))) {
+        throw new Error("live requirement character counter does not reflect the full input");
+      }
+
+      await page.locator("#globalExportForm button[type=submit]").click();
+      await page.waitForFunction(
+        () => document.getElementById("globalExportForm")?.hidden === true,
+        null,
+        { timeout: 10000 }
+      );
+      const state = await page.evaluate(() => ({
+        leadAttempts: window.__exportLeadAttempts || 0,
+        emailAttempts: window.__exportEmailAttempts || 0,
+        lead: window.__exportLeadCall || null,
+        email: window.__exportEmailCall || null
+      }));
+      if (state.leadAttempts !== 1 || state.emailAttempts !== 1) {
+        throw new Error("long RFQ must record once before sending one notification");
+      }
+      if (!state.lead || state.lead.name !== "record_website_lead_details") {
+        throw new Error("long RFQ was not saved using the lead-detail RPC");
+      }
+      const storedDetails = state.lead.args?.p_details?.lead_details || "";
+      if (storedDetails.length <= 4000 || !storedDetails.includes(longParts.slice(-80)) || !storedDetails.includes(longNotes.slice(-80))) {
+        throw new Error("CRM lead payload clipped the long parts list or additional notes");
+      }
+      if (!state.email || state.email.service !== "service_trsy6ll" || state.email.template !== "template_gpvlrc8") {
+        throw new Error("compact RFQ notification did not use the configured EmailJS integration");
+      }
+      const emailMessage = String(state.email.payload?.message || "");
+      if (emailMessage.length >= 2000 || emailMessage.includes(longParts.slice(0, 80))) {
+        throw new Error("EmailJS notification should reference the CRM record, not duplicate the full RFQ body");
+      }
+      if (!emailMessage.includes("Nairobi, Kenya") || !emailMessage.includes("Parts lines: 100")) {
+        throw new Error("compact notification omitted the destination or dynamic parts line count");
+      }
+      return "long parts list and notes retained in CRM payload; live count updated; compact email sent after lead record";
+    } finally {
+      await context.close();
+    }
+  });
 
   // Root homepage is the canonical English homepage.
   for (const view of Object.keys(VIEWS)) {

@@ -68,7 +68,7 @@ jobs:
 
       - name: Install browser regression dependencies
         run: |
-          npm install --no-save --no-package-lock --no-audit --no-fund playwright@latest
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@latest axe-core@4.10.3
           npx playwright install chromium
 
       - name: Compile catalogue builders
@@ -78,6 +78,7 @@ jobs:
           for path in (
               "scripts/catalogue/build.py",
               "scripts/catalogue/apply_sku_audit_overrides.py",
+              "scripts/catalogue/apply_global_availability_once.py",
               "scripts/catalogue/build_browse_index.py",
           "scripts/catalogue/internal_redirects.py",
               "scripts/catalogue/apply_product_workbook_import.py",
@@ -167,6 +168,7 @@ jobs:
           python3 scripts/catalogue/apply_product_workbook_import.py
           python3 scripts/catalogue/apply_leykart_catalogue_import.py
           python3 scripts/catalogue/apply_sku_audit_overrides.py
+          python3 scripts/catalogue/apply_global_availability_once.py
           python3 scripts/audit/test_product_page_json_extraction.py
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/build.py
@@ -251,6 +253,7 @@ jobs:
           node scripts/regression/gst-invoice-generator-contract.cjs
           node scripts/regression/minified-source-contract.cjs
           node scripts/regression/analytics-ecommerce-contract.cjs
+          node scripts/regression/global-export-rfq-contract.cjs
           npm run format:check
 
           echo "Catalogue release gate passed."

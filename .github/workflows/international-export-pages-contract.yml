@@ -1,0 +1,50 @@
+name: International Export Pages Contract
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "en/exports.html"
+      - "hi/exports.html"
+      - "bn/exports.html"
+      - "en/privacy-policy.html"
+      - "hi/privacy-policy.html"
+      - "bn/privacy-policy.html"
+      - "assets/js/bundles/exports.js"
+      - "assets/css/bundles/exports.css"
+      - "scripts/regression/global-export-rfq-contract.cjs"
+      - "scripts/audit/export-accessibility-contract.cjs"
+      - "scripts/regression/final-matrix.cjs"
+      - "scripts/audit/critical_build.py"
+      - "scripts/audit/seo_contract.py"
+      - "sitemaps/pages.xml"
+      - ".github/workflows/international-export-pages-contract.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  export-pages-contract:
+    name: Export pages and RFQ static contract
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check export JavaScript and regression syntax
+        run: |
+          set -euo pipefail
+          node --check assets/js/bundles/exports.js
+          node --check scripts/regression/global-export-rfq-contract.cjs
+          node --check scripts/regression/final-matrix.cjs
+          node --check scripts/audit/export-accessibility-contract.cjs
+
+      - name: Run multilingual export and RFQ contract
+        run: |
+          node scripts/regression/global-export-rfq-contract.cjs
+          node scripts/audit/export-accessibility-contract.cjs
