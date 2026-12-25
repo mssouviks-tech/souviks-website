@@ -239,6 +239,37 @@ class HreflangSynchronizationTests(unittest.TestCase):
                 self.assertIn('hreflang="hi-IN"', updated)
                 self.assertIn('hreflang="x-default"', updated)
 
+
+    def test_global_export_pages_keep_unqualified_english_and_india_targeted_other_locales(self) -> None:
+        alternate_markup = (
+            '<link rel="alternate" hreflang="en-IN" href="https://www.souviks.co.in/en/exports">'
+            '<link rel="alternate" hreflang="hi-IN" href="https://www.souviks.co.in/hi/exports">'
+            '<link rel="alternate" hreflang="bn-IN" href="https://www.souviks.co.in/bn/exports">'
+            '<link rel="alternate" hreflang="x-default" href="https://www.souviks.co.in/en/exports">'
+        )
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            export_paths = []
+            for language in ("en", "hi", "bn"):
+                path = root / language / "exports.html"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(alternate_markup, encoding="utf-8")
+                export_paths.append(path)
+
+            changed_pages, changed_tags = sync_hreflang(root)
+            self.assertEqual(changed_pages, 3)
+            self.assertEqual(changed_tags, 3)
+
+            for path in export_paths:
+                updated = path.read_text(encoding="utf-8")
+                self.assertIn(
+                    'hreflang="en" href="https://www.souviks.co.in/en/exports"',
+                    updated,
+                )
+                self.assertIn('hreflang="hi-IN"', updated)
+                self.assertIn('hreflang="bn-IN"', updated)
+                self.assertIn('hreflang="x-default"', updated)
+
     def test_sync_discovers_nested_localized_pages(self) -> None:
         alternate_markup = (
             '<link rel="alternate" hreflang="en" href="https://www.souviks.co.in/en/a">'

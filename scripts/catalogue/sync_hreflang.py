@@ -16,8 +16,10 @@ LOCALIZED_DIRECTORIES = ("en", "hi", "bn")
 ALTERNATE_TAG = re.compile(r"<link\b[^>]*>", re.I)
 
 
-def update_hreflang_codes(page: str) -> tuple[str, int]:
-    """Change language-only alternate codes to India-targeted codes, preserving URLs."""
+def update_hreflang_codes(
+    page: str, *, preserve_global_english: bool = False
+) -> tuple[str, int]:
+    """Regionalize localized alternates, preserving URLs and global English where required."""
     replacements = 0
 
     def update_tag(match: re.Match[str]) -> str:
@@ -29,7 +31,12 @@ def update_hreflang_codes(page: str) -> tuple[str, int]:
             return tag
 
         current = code.group(1).strip().casefold()
-        target = LANGUAGE_REGION_CODES.get(current)
+        # The worldwide export landing page is intentionally global in English.
+        # Keep its English alternate as "en" while regionalizing Hindi and Bengali.
+        if preserve_global_english and current == "en-in":
+            target = "en"
+        else:
+            target = LANGUAGE_REGION_CODES.get(current)
         if not target:
             return tag
 
@@ -62,7 +69,10 @@ def sync_hreflang(root: Path = ROOT) -> tuple[int, int]:
     changed_tags = 0
     for path in iter_localized_html(root):
         original = path.read_text(encoding="utf-8")
-        updated, replacements = update_hreflang_codes(original)
+        is_global_export_page = path.parent.name in LOCALIZED_DIRECTORIES and path.name == "exports.html"
+        updated, replacements = update_hreflang_codes(
+            original, preserve_global_english=is_global_export_page
+        )
         if replacements:
             path.write_text(updated, encoding="utf-8")
             changed_pages += 1
