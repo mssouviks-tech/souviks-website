@@ -1,8 +1,8 @@
 # Knowledge Centre — Technical Content Drafts for Review
 
 **Programme:** Souviks SEO Growth Strategy 2027
-**Status:** Internal editorial drafts only — not approved for public publication
-**Required before publication:** Named technical reviewer, source verification against the relevant vehicle/manufacturer documentation, final keyword-to-URL approval, internal-link review, analytics QA and public part-number disclosure review.
+**Status:** Business-owner approved on 25 December 2026; independent technical review and publication QA remain open
+**Required before publication:** Named technical reviewer, source verification against the relevant vehicle/manufacturer documentation, asset permissions, internal-link review, analytics QA, fitment/safety review and final publication QA. The owner has approved the four guide drafts, keyword-to-URL strategy and public use of verified part numbers.
 
 These drafts are deliberately written as buyer/technician education. They do not provide repair procedures, universal service intervals, pressure settings, torque values, fitment substitutions or safety-critical maintenance instructions. Those must come from the exact vehicle and component manufacturer documentation.
 
