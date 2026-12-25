@@ -2,7 +2,7 @@
 
 **Updated:** 25 December 2026
 **Working PR:** #291 — Draft
-**Purpose:** record decisions that require business-owner or qualified technical sign-off. The owner decisions dated 25 December 2026 below supersede earlier `Awaiting owner approval` statuses; separate technical-evidence, named-reviewer and automated release gates remain.
+**Purpose:** record business-owner decisions, named internal source-review responsibility and technical/release evidence gates. The owner decisions dated 25 December 2026 supersede earlier `Awaiting owner approval` statuses; Souvik Sadhu's assigned claim-by-claim source review and the automated release gates remain outstanding.
 
 ## 1. Named reviewer and public-source standard
 
