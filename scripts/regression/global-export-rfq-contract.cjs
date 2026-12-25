@@ -106,7 +106,12 @@ for (const lang of langs) {
     "exportConsent", "exportWebsite"
   ]) assert.ok(html.includes('id="' + field + '"'), lang + " missing RFQ field " + field);
 
-  for (const phrase of ["45", "INR", "USD", "15"]) {
+  const localizedCommercialTerms = {
+    en: ["45", "INR", "USD", "15"],
+    hi: ["45", "INR", "USD", "15"],
+    bn: ["৪৫", "INR", "USD", "১৫"]
+  };
+  for (const phrase of localizedCommercialTerms[lang]) {
     assert.ok(html.includes(phrase), lang + " missing confirmed commercial term " + phrase);
   }
   assert.ok(html.includes("info@souviks.co.in"), lang + " export contact inbox missing");
