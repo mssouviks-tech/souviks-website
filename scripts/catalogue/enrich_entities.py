@@ -419,8 +419,13 @@ def sync_product_compatibility_buttons(catalogue, vehicles):
             product = products_by_id.get(clean(embedded.get("id")))
             if product is None:
                 continue
+            vehicle_values = [
+                clean(value)
+                for value in (product.get("vehicles") or [])
+                if clean(value)
+            ]
             markup = render_vehicle_compatibility_buttons(
-                product.get("vehicles") or [],
+                vehicle_values,
                 language,
                 indexable_vehicles,
             )
@@ -429,7 +434,29 @@ def sync_product_compatibility_buttons(catalogue, vehicles):
                 page,
                 count=1,
             )
-            if replacements and updated != page:
+
+            # The product-page compatibility chips and metadata summary are
+            # separate customer-facing surfaces. Refresh both from the same
+            # canonical application list so a new family-level catalogue
+            # mapping cannot be present in the vehicle page while remaining
+            # absent from the PDP's visible "Compatible Vehicles" row.
+            summary_fallback = {
+                "en": "Confirm vehicle application",
+                "hi": "वाहन अनुप्रयोग की पुष्टि करें",
+                "bn": "গাড়ির প্রয়োগ নিশ্চিত করুন",
+            }.get(language, "Confirm vehicle application")
+            summary = ", ".join(vehicle_values) if vehicle_values else summary_fallback
+            compatible_vehicle_row = re.compile(
+                r'(<div\\b[^>]*class=["\\'][^"\\']*\\bpdp-row\\b[^"\\']*["\\'][^>]*>\\s*'
+                r'<strong>\\s*(?:Compatible Vehicles|संगत वाहन|उपयुक्त वाहन|সামঞ্জস্যপূর্ণ যানবাহন|সামঞ্জস্যপূর্ণ গাড়ি|উপযুক্ত যানবাহন|উপযুক্ত গাড়ি)\\s*</strong>\\s*<span>)(.*?)(</span>)',
+                flags=re.I | re.S,
+            )
+            updated, row_replacements = compatible_vehicle_row.subn(
+                lambda match: match.group(1) + html.escape(summary, quote=False) + match.group(3),
+                updated,
+                count=1,
+            )
+            if updated != page and (replacements or row_replacements):
                 path.write_text(updated, encoding="utf-8")
                 changed += 1
     print(f"Rendered compatibility buttons in {changed} product pages.")
