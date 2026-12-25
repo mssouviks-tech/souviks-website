@@ -174,6 +174,9 @@ No article has been submitted, directory registration submitted, listing correct
 - PBSSD training institute directory: https://pbssd.gov.in/
 - BharatiBiz Souviks listing: https://www.bharatibiz.com/en/souviks-094342-16018
 - Current Souviks public identity/contact policy: https://www.souviks.co.in/en/privacy-policy
+- Souviks official contact page: https://www.souviks.co.in/en/contact
+- Souviks homepage contact/footer: https://www.souviks.co.in/en/
+- Souviks about page: https://www.souviks.co.in/en/about.html
 - ZF Aftermarket India contact and regional Parts Sales: https://media-aftermarket.zf.com/in/aftermarket-portal/about-us/about-us/
 - Fleetguard Filters Private Limited contact: https://www.fleetguard-filtrum.com/contact
 - Knorr-Bremse Commercial Vehicle Systems India: https://truck.knorr-bremse.com/en/in/about-us/knorr-bremse-india/
