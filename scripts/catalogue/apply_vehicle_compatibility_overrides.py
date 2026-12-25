@@ -103,10 +103,14 @@ def main() -> int:
             phrase in description for phrase in expected["required_description"]
         ):
             raise SystemExit(f"Source-bounded description/variant caveat is missing for {product_id}.")
-        if product.get("description") != description:
-            raise SystemExit(
-                f"{product_id} must receive its reviewed source-bounded description before vehicle mapping."
-            )
+        # The canonical publisher does not otherwise consume this dated
+        # description overlay. Apply the approved, source-bounded description
+        # here as well as the vehicle label so preview and production builders
+        # produce the same product-page content.
+        description_changed = product.get("description") != description
+        if description_changed:
+            product["description"] = description
+            changes += 1
 
         current = product.get("vehicles")
         if not isinstance(current, list):
@@ -127,7 +131,7 @@ def main() -> int:
     print(
         "Tata LPT family application overlay passed: "
         f"{len(EXPECTED)} product identities retained; "
-        f"{changes} canonical vehicle mappings updated; existing Tata 2515/3515 mappings preserved; "
+        f"{changes} approved description/vehicle fields reconciled; existing Tata 2515/3515 mappings preserved; "
         "exact LPT variant confirmation remains required."
     )
     return 0
