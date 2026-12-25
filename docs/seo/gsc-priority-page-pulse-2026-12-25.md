@@ -88,3 +88,21 @@ This changes presentation order only. It does not alter URLs, product IDs, vehic
 - After approved deployment, record a new Search Console baseline and compare equivalent finalized periods. Do not claim uplift from draft-only work.
 
 **Interpretation limits:** average position is query-mix dependent. Query samples are incomplete because Google suppresses some query data. These metrics are the dated reporting baseline, not proof that unreleased copy changes caused a ranking or CTR improvement.
+
+## 5. Device-attribution check — 25 December 2026
+
+A second exact-URL Search Console pull used the `page,device` dimensions with the same 24 November–23 December finalized Web-search window and PAGE_LEVEL discrepancy correction.
+
+| Landing page | Unknown page/device impressions | Share of page impressions | Identifiable device impressions |
+|---|---:|---:|---|
+| Filters | 811 / 896 | 90.5% | Desktop 38; Mobile 47 |
+| Tata Genuine Parts | 391 / 485 | 80.6% | Mobile 37; Desktop 56; Tablet 1 |
+| TVS Girling | 661 / 866 | 76.3% | Mobile 152; Desktop 53 |
+| Tata Signa | 687 / 742 | 92.6% | Desktop 3; Mobile 52 |
+| Tata LPT | 381 / 385 | 99.0% | Desktop 3; Mobile 1 |
+| Tata Ace | 386 / 579 | 66.7% | Mobile 123; Desktop 59; Tablet 11 |
+| Suspension & Steering | 501 / 562 | 89.1% | Desktop 44; Mobile 17 |
+
+The returned unknown row also contains many of the clicks: Filters 3, Tata Genuine Parts 4, TVS Girling 10, Tata Signa 13, Tata LPT 4, Tata Ace 3 and Suspension & Steering 0. The identifiable device rows add 1 mobile click for Tata Genuine Parts, 1 mobile click for TVS Girling and 3 mobile clicks for Tata Ace.
+
+**Interpretation:** the device report does not account for 66.7%–99.0% of page impressions at identifiable page/device level. Do not calculate complete mobile-versus-desktop CTR, device share or device ranking from these partial rows. The page-level totals in section 1 remain the reporting baseline; URL Inspection and Google's selected canonical remain separate open technical checks.
