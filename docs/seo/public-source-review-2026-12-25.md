@@ -1,0 +1,73 @@
+# Knowledge Centre — public manufacturer-source desk review
+
+**Programme:** Souviks SEO Growth Strategy 2027  
+**Working PR:** #291 — Draft  
+**Review date:** 25 December 2026  
+**Named Souviks reviewer:** Souvik Sadhu, Procurement Head  
+**Review status:** Public-source desk check and draft corrections completed. Souvik Sadhu's acknowledgement/claim-by-claim internal review remains pending. This document is not an engineering certification or a statement that Souvik has already signed off.
+
+## Purpose and review method
+
+The four approved Knowledge Centre guides were checked against publicly accessible manufacturer and recognised technical material. Where a source was for passenger cars, was inaccessible, or did not support the stated commercial-vehicle detail, the claim or source was removed or narrowed.
+
+The named Souviks reviewer's scope is public-source traceability, component terminology, part-number and identifier labels, procurement/buyer guidance, and consistency with Souviks catalogue entries. This does not claim mechanical-engineering, workshop-technician, manufacturer or independent-certification credentials.
+
+The guides remain buyer-education resources. They must not be expanded into repair, installation, adjustment, pressure/torque, diagnostic or safety-performance instructions without the exact vehicle/component manufacturer source and, where professional judgement is required, a suitably qualified specialist.
+
+## 1. Commercial Vehicle Air-Brake Systems
+
+| Draft claim | Public source checked | Finding and drafting control |
+|---|---|---|
+| Engine-driven compressors generate pressurised air for braking and air-suspension systems. | [ZF — Engine Driven Compressors](https://www.zf.com/products/en/cv/products_66249.html) | Supported as a general component role. Do not infer which compressor fits a specific engine. |
+| Air dryers manage moisture and fine oil aerosols in the compressed-air supply. | [ZF — Air Dryers](https://www.zf.com/products/en/cv/products_64542.html) | Supported for ZF System Saver products. Product-specific performance figures and service intervals are not universalised. |
+| Brake chambers have service and spring-brake variants for air-disc and drum-brake applications. | [ZF — Brake Chambers](https://www.zf.com/products/en/cv/products_64635.html) | Supported. The source distinguishes service-brake and spring-brake functions; do not infer interchangeability between variants. |
+| Automatic slack adjusters control running clearance and transmit force between the brake chamber and drum brake. | [ZF — Automatic Slack Adjusters](https://www.zf.com/products/en/cv/products_64733.html) | Supported for the ZF commercial-vehicle product description. Do not turn this into a universal adjustment/installation instruction. |
+| Air distribution/control devices and ABS/EBS remain matched to the vehicle's braking architecture. | Manufacturer-specific system documentation required for any particular vehicle. | Retained only as a high-level caution. No specific valve, ABS or EBS fitment is claimed. |
+
+**Desk-review outcome:** General component descriptions are traceable to ZF public material. Exact truck/tractor model, brake layout, chamber type, axle position, compressor specification and valve reference still require the applicable vehicle/component catalogue.
+
+## 2. Truck and Bus Filtration
+
+| Draft claim | Public source checked | Finding and drafting control |
+|---|---|---|
+| Fleetguard provides air, fuel, lube and hydraulic filtration families. | [Cummins — Fleetguard](https://www.cummins.com/en-in/eu/parts/fleetguard) | Supported as a product-family statement. The page directs users to Cummins Parts for exact filter/application identification. |
+| Primary fuel filtration/water separators manage water and protect upstream fuel-system components; secondary filtration provides finer particulate protection for downstream fuel-injection components. | [Donaldson — What Do Filters in Your Fuel System Do?](https://www.donaldson.com/en/resources/technical-articles/what-filters-do-fuel-system/) | Supported as Donaldson's description of its fuel-system filtration approach. Do not present a single layout as universal for every engine. |
+| Air-filter performance and service should not be assessed by appearance or by assigning an unqualified liquid-filter micron rating. | [Donaldson — Air Filter Efficiency Explained](https://www.donaldson.com/en/resources/technical-articles/air-filter-efficiency-explained/) | Supported. The guide avoids publishing generic micron or efficiency values for engine-air filters. |
+| Air-filter service should follow monitored intake restriction and the engine manufacturer's maximum restriction specification. | [Donaldson — When to Change Your Air Filter](https://www.donaldson.com/en/resources/technical-articles/servicing-by-restriction/) | Supported as Donaldson's service guidance. This is not a Souviks service interval or a substitute for the exact engine maker's specification. |
+
+**Desk-review outcome:** The guide differentiates filter functions and rejects size/appearance-only substitution. Exact oil, fuel, hydraulic, air and coolant filter references, media, capacity, efficiency, micron rating and maintenance requirements remain product/engine-specific. No universal specification or replacement interval is approved.
+
+## 3. Commercial Vehicle Clutch Systems
+
+| Draft claim | Public source checked | Finding and drafting control |
+|---|---|---|
+| Commercial-vehicle clutch kits can include cover assemblies, drive plates and release bearings. | [Valeo Service India — Commercial Vehicles and Truck Clutch Kits](https://www.valeoservice.in/en-in/truck/transmission-systems-and-equipment-trucks/commercial-vehicles-and-truck-clutch-kits) | Supported for Valeo's published commercial-vehicle range, including medium/heavy trucks, buses and coaches. This does not establish the contents of every supplier's kit. |
+| A clutch release fork can transmit release force from a clutch booster to a release bearing. | [ZF Aftermarket — Clutch Systems for Trucks, Trailers & Buses](https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/clutches/) | Supported by the SACHS commercial-vehicle release-fork description. Keep it as a component-role explanation, not a fitment or repair instruction. |
+| SACHS ConAct is a pneumatic clutch actuation system used for truck/bus applications; its concentric release cylinder replaces the conventional booster/fork/release-bearing arrangement described by ZF. | [ZF Aftermarket — Clutch Systems for Trucks, Trailers & Buses](https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/clutches/) | Supported as a named SACHS design, not as a universal commercial-vehicle clutch layout. |
+| Hydraulic master/release cylinders and concentric slave cylinders are present on every commercial vehicle. | No exact commercial-vehicle support found in the checked source set. The referenced Valeo actuation page is classified as passenger-car material. | This general claim was removed. Mention hydraulic cylinder/CSC fitment only when the exact commercial-vehicle catalogue confirms it. |
+
+**Desk-review outcome:** The guide now uses truck/bus-specific Valeo and ZF/SACHS sources for its central terminology. A Valeo page explicitly classified as passenger-car material was removed as evidence for commercial-vehicle clutch actuation. Product diameter, spline, hub profile, release system, kit contents and vehicle fitment remain exact-reference checks.
+
+## 4. Commercial Vehicle Suspension and Steering
+
+| Draft claim | Public source checked | Finding and drafting control |
+|---|---|---|
+| Drag links transmit steering movement from the steering gear to steerable wheels; tie rods transfer steering movement laterally; ball/angle joints connect linkage components while allowing movement. | [ZF Aftermarket — Steering and Chassis Parts for Trucks, Trailers & Buses](https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/steering-chassis-parts/) | Supported by ZF's commercial-vehicle component descriptions. Do not infer a particular part-to-vehicle application. |
+| Commercial-vehicle chassis product families include torque rods, V-links and stabilizer rods. | [ZF Aftermarket — Steering and Chassis Parts for Trucks, Trailers & Buses](https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/steering-chassis-parts/) | Supported as catalogue terminology. It does not independently support the fitment of Souviks listings. |
+| Souviks category records include leaf springs, spring pins, spring hangers, shackle plates, bushes, U-bolts and related parts. | Souviks' own current catalogue/category data. | This is a catalogue-range statement, not an external ZF confirmation or a vehicle-fitment claim. Keep this distinction visible. |
+| ZF published inspection statements for track-rod threads, sleeves, clamps and sealing boots. | The prior source could not be verified in the current public-source check; a linked ZF service PDF was not used for this review. | These specific inspection claims were removed. No inspection method, tolerance, alignment or repair procedure is given. |
+
+**Desk-review outcome:** General component names are now linked to ZF's public truck/bus portfolio. Vehicle-specific axle position, load rating, thread/taper, length, mounting, steering/suspension geometry and product compatibility must be checked against the exact manufacturer's catalogue. Steering and suspension remain safety-critical; the article directs readers to qualified service personnel for inspection and repair.
+
+## Review actions for Souvik Sadhu, Procurement Head
+
+- [ ] Confirm that each listed public source is accessible and appropriate for the wording in the draft.
+- [ ] Confirm that the guide's component names correspond to the relevant Souviks catalogue categories and product records.
+- [ ] Check each manufacturer/OEM/alternate/cross-reference label before any specific part number is published.
+- [ ] Check any product-to-vehicle link against an exact public manufacturer catalogue or identifiable supplier source; record source type and exact variant.
+- [ ] Record the review date and any limitations for each guide in the publication record.
+- [ ] Confirm that no third-party diagram, photograph, table or substantial text has been copied without permission.
+
+## Publication boundary
+
+No guide should be published or indexed merely because this desk review or a CI test passes. Publication remains gated by Souvik Sadhu's recorded source/claim review, exact application evidence for any fitment statement, asset permissions, final editorial/internal-link review, analytics QA and accessibility/mobile/performance checks. The four drafts intentionally contain no repair or adjustment procedures.
