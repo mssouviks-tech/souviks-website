@@ -1,8 +1,8 @@
 # SEO 2027 — owner approval register
 
-**Updated:** 23 December 2026
+**Updated:** 25 December 2026
 **Working PR:** #291 — Draft
-**Purpose:** record decisions that require business-owner or qualified technical sign-off. A CI pass, generated preview or editorial draft is not an approval.
+**Purpose:** record decisions that require business-owner or qualified technical sign-off. The owner decisions dated 25 December 2026 below supersede earlier `Awaiting owner approval` statuses; separate technical-evidence, named-reviewer and automated release gates remain.
 
 ## 1. Technical reviewers
 
@@ -19,77 +19,92 @@ The same person may cover more than one resource only where their experience gen
 
 ## 2. Public part-number and reference disclosure
 
-**Proposed conservative default — not yet approved:**
+**Owner decision — approved 25 December 2026:** Any verified customer-facing part number may be used in public Souviks content, with no numerical cap on how many references appear. This includes manufacturer part numbers, OEM references, alternate references and cross-references across product pages, search metadata, catalogues and technical guides.
 
-- Keep Souviks internal stock codes (the `SVKS...` identifiers) out of visible website copy, downloadable catalogues, product flyers and social graphics unless the owner approves a specific use.
-- Show a manufacturer part number or OEM reference only when the exact value is supported by a current manufacturer catalogue, supplier product master, physical label or invoice and the owner approves that public format.
-- Do not label an alternate/cross-reference as an MPN or OE number unless the source establishes that relationship.
-- Treat the feed's private item `id` separately from customer-visible part-number copy; never populate `mpn` with an internal SKU or an unverified cross-reference.
+Accuracy controls remain mandatory:
+- Use the correct label for each identifier. Do not present an OEM/alternate/cross-reference as the manufacturer MPN unless the source establishes that relationship.
+- Verify the exact identifier against a current manufacturer catalogue, supplier product master, physical label or invoice.
+- Keep internal Souviks stock IDs distinct from manufacturer part numbers; never place an internal SKU in Product JSON-LD `mpn`.
+- Existing format-specific design instructions remain in force where they deliberately omit part numbers (for example, the currently approved product-flyer layout).
 
-Owner decision required for each format:
-
-| Format | Proposed treatment | Decision |
-|---|---|---|
-| Website product detail pages | Verified manufacturer/OEM reference only; no internal SVKS stock code in visible copy | Awaiting approval |
-| Search snippets / social metadata | Do not add a part reference unless it is verified and the owner wants it indexed | Awaiting approval |
-| Downloadable product catalogues / PDFs | Suppress internal SKUs; show verified manufacturer references only if explicitly approved | Awaiting approval |
-| Product flyers / social graphics | Suppress internal SKUs and part references by default; make exceptions product-by-product | Awaiting approval |
-| Technical guides | Use references only where required for explanation, sourced and approved for disclosure | Awaiting approval |
+| Format | Owner decision |
+|---|---|
+| Website product detail pages | Approved: use verified relevant part numbers and references without a count cap. |
+| Search snippets / social metadata | Approved: use verified relevant references where they improve identification and intent. |
+| Downloadable product catalogues / PDFs | Approved: use verified relevant part numbers and cross-references without a count cap. |
+| Product flyers / social graphics | General disclosure is approved; retain the existing approved flyer format's no-part-number design unless the flyer format is separately changed. |
+| Technical guides | Approved: use verified relevant references where useful; retain source and identity labels. |
 
 ## 3. Priority commercial landing-page content
 
-The first five category landing pages in the current SEO programme are:
+**Owner decision — approved 25 December 2026:** The proposed page content for the seven priority landing pages is approved. The five priority category H1 rewrites are also approved for the English pages.
 
-1. Filters
-2. Brakes
-3. Bearings
-4. Clutch Parts
-5. Suspension & Steering
+| Category page | Approved English H1 |
+|---|---|
+| Filters | Commercial Vehicle Filters |
+| Brakes | Truck & Bus Brake Components |
+| Bearings | Commercial Vehicle Bearings |
+| Clutch Parts | Truck Clutch Parts & Components |
+| Suspension & Steering | Truck Suspension & Steering Parts |
 
-The staged work includes category-specific introductions, descriptions, metadata and gallery navigation. English/Hindi/Bengali output is generated, but generated content and passing regression tests do not equal business approval. Owner approval is required for the visible first-screen wording and the fitment/application caveats on each page. English title overrides remain limited to the previously approved scope; do not expand H1 changes without approval.
+The five category H1 overrides are enabled through `assets/data/categories.json`; Hindi and Bengali H1s remain unchanged. The title/meta/first-screen content approvals cover Filters, Suspension & Steering, TVS Girling, Tata Genuine Parts, Tata Signa, Tata LPT and Tata Ace.
 
-| Page | Content approval | Fitment/application review |
+| Page | Owner content approval | Remaining technical review |
 |---|---|---|
-| Filters | Awaiting owner approval | Awaiting technical review of filter-type and application wording |
-| Brakes | Awaiting owner approval | Awaiting technical review; safety-related claims require exact source |
-| Bearings | Awaiting owner approval | Awaiting technical review of component groups and applications |
-| Clutch Parts | Awaiting owner approval | Awaiting technical review of component groups and applications |
-| Suspension & Steering | Awaiting owner approval | Awaiting technical review; do not imply Souviks manufactures parts or stocks a separate steering-yoke line |
+| Filters | Approved | Verify only source-specific filter-type/application claims. |
+| Brakes | Approved | Safety-related claims require exact source and qualified review. |
+| Bearings | Approved | Verify component groups and application claims. |
+| Clutch Parts | Approved | Verify component groups and application claims. |
+| Suspension & Steering | Approved | Safety-related fitment claims require exact source and qualified review; no unsupported manufacturing/yoke claims. |
+| TVS Girling | Approved | Verify product-level application claims. |
+| Tata Genuine Parts | Approved | Preserve exact product identity; no unsupported authorisation wording. |
+| Tata Signa | Approved | Retain variant/year/engine/axle confirmation. |
+| Tata LPT | Approved | Owner-approved family-level additions for SVKS000482 and SVKS000484; exact variant confirmation remains required. |
+| Tata Ace | Approved | Preserve exact model/variant-level application caveats. |
+
+**Tata LPT decision — 25 December 2026:** Keep SVKS000482 (TVS Girling 29068117) and SVKS000484 (TVS Girling 29068161) as separate products and add Tata LPT as an additional family-level catalogue application for both. Preserve SVKS000482's existing Tata 2515 and Tata 3515 applications. This owner-approved page mapping is not a blanket fitment statement for every LPT series or variant; exact series/model, year, engine and installation position must still be checked before supply.
 
 ## 4. Knowledge Centre technical content
 
-Four internal editorial drafts are prepared but not approved for publication:
+**Owner decision — approved 25 December 2026:** The four technical guide drafts are approved by the business owner for continued publication preparation:
 
 - Commercial Vehicle Air-Brake Systems: Components and Part Identification
 - Truck and Bus Filters: Air, Fuel, Oil and Water Separation
 - Commercial Vehicle Clutch Systems: Components and Part Identification
-- Commercial Vehicle Suspension and Steering: Components and Part Identification
+- Commercial Vehicle Suspension and Steering: Components and Fitment
 
-Each guide requires its named technical reviewer, source/diagram permissions, fact and fitment review, part-number disclosure decision, internal-link review and final owner publication approval. Keep all four drafts internal until the relevant sign-offs are recorded.
+The approval is not a substitute for independent technical review. Each guide still requires a named qualified reviewer, manufacturer/source verification, rights/permission for diagrams and assets, application/fitment checks, internal-link and publication QA. Do not publish technical claims or index the guides until those checks are complete.
 
 ## 5. Outreach and external spend
 
-**Current committed budget: ₹0.** No membership, event, sponsored placement, backlink tool, external research, design supplier or paid partnership spend is authorised by this register.
+**Current committed cash budget: ₹0.** The owner has accepted all partnership avenues and the prospects in the existing outreach pack in principle and approved non-paid initial outreach.
 
-Owner approval required:
-- One-time and monthly cap (INR), separately;
-- permitted cost categories (memberships, events, research/backlink tools, design, sponsorship/partner co-marketing);
-- any excluded channels or vendors;
-- whether the cap includes taxes and foreign-currency charges.
-
-No paid links, PBNs, bulk-link schemes or payment-for-followed-link arrangements are proposed. Prospect contact and spend remain approval-gated.
+- Non-paid conversations, editorial submissions, technical collaborations and no-cost directory/partner enquiries may be pursued with all qualified prospects in the outreach pack.
+- No membership fee, event fee, sponsorship, paid placement, paid tool, travel, design supplier, research spend or other cash commitment is authorised.
+- If a prospect requires payment, pause and obtain a separate budget decision before proceeding.
+- Do not promise or imply a followed backlink, endorsement, stockist status or formal manufacturer authorisation. Counterparty consent is required before using its name, logo, diagrams, quotes, photos or testimonials.
+- No purchased ranking links, PBNs, bulk link schemes or pay-for-followed-link activity.
 
 ## 6. Export-market SEO priority
 
-**Proposed default — keep export SEO secondary** until country-specific fulfilment, freight quotations, customs/duties, payment collection, returns, warranty/support, language and product-compatibility workflows are ready.
+**Owner decision — approved 25 December 2026:** The proposed export-market priority is approved with a global horizon. Do not restrict the SEO or partnership programme to Kenya, the Caribbean or any other example market; those are examples, not an exhaustive country list.
 
-A dedicated export campaign needs owner approval of the target country/countries and confirmation that Souviks can quote and fulfil them consistently. A historical overseas enquiry by itself is not proof of market readiness.
+Market sequencing and public content must continue to reflect actual product compatibility, export quotation capability, freight, customs/duties, payment collection, returns, warranty and support readiness. This SEO approval does not create an export-service promise or bypass operational controls.
 
-## 7. Decision close-out rule
+## 7. Business identity and decision close-out
 
-Do not mark any item above complete based on this register alone. Record the decision date, approver, exact scope, any conditions and supporting source. Technical claims additionally need the reviewer and source reference. No public content, outbound partnership contact, spending, Merchant Center activation or production release is authorised by creating this document.
+**Business identity — owner confirmed correct on 25 December 2026:** Current public business identity details, including address, contact information and opening hours, are confirmed as accurate. This is owner confirmation; it does not represent a Google Business Profile edit.
 
+The owner approvals recorded on 25 December 2026 close the owner-decision gates for priority page content, English category H1s, the keyword-to-URL strategy, four guide drafts, public part-number disclosure, export-market priority, no-cost partnership outreach and public business identity.
 
+Still open:
+- Named qualified technical reviewers for the four guides and safety/fitment claims.
+- Exact source verification and product-level fitment checks where required.
+- Rights/permissions for diagrams, photos and partner assets.
+- All applicable catalogue generation, regression, accessibility, security, performance, preview and release-gate checks.
+- Any paid activity, which requires a new budget approval.
+
+Do not mark technical or CI gates complete based only on owner approval. No production release, merge, payment or external commitment is authorised by this register alone.
 
 ## 8. Merchant Center availability and India shipping approval
 
