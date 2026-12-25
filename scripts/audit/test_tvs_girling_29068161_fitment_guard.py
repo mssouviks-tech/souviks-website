@@ -56,7 +56,7 @@ def vehicle_section(page: str, language: str) -> str:
 
 def embedded_product_record(page: str, language: str) -> dict:
     match = re.search(
-        r"window\\.SOUVIKS_PRODUCT_PAGE_DATA\\s*=\\s*(\\{.*?\\});",
+        r"window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});",
         page,
         flags=re.S,
     )
@@ -231,7 +231,7 @@ def main() -> None:
         if language == "en" and expected_description not in html.unescape(lpt_pdp):
             embedded_description = str(embedded_product_record(lpt_pdp, language).get("description") or "")
             visible_description_match = re.search(
-                r"<div\\s+class=[\\\"']pdp-description-card[\\\"']>\\s*<h3>\\s*Description\\s*</h3>\\s*<p>(.*?)</p>",
+                r"""<div\\s+class=["']pdp-description-card["']>\\s*<h3>\\s*Description\\s*</h3>\\s*<p>(.*?)</p>""",
                 lpt_pdp,
                 flags=re.I | re.S,
             )
