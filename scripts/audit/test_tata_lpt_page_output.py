@@ -118,11 +118,12 @@ def main() -> None:
             "Tata LPT vehicle master differs from active product fitment tags: "
             f"missing={missing_from_vehicle[:10]}, stale={stale_in_vehicle[:10]}"
         )
-    unresolved_tvs = {"SVKS000484", "SVKS000482"} & vehicle_product_ids
-    if unresolved_tvs:
+    owner_approved_tvs = {"SVKS000484", "SVKS000482"}
+    if not owner_approved_tvs.issubset(vehicle_product_ids):
+        missing = sorted(owner_approved_tvs - vehicle_product_ids)
         raise SystemExit(
-            "Tata LPT must not include corrected TVS Girling fitment SKUs: "
-            + ", ".join(sorted(unresolved_tvs))
+            "Tata LPT must include both owner-approved additional family applications: "
+            + ", ".join(missing)
         )
     if not products:
         raise SystemExit("Tata LPT must retain at least one active catalogue product.")
