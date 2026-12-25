@@ -90,6 +90,7 @@ See:
 - [Checkpoint register](checkpoint-register.md)
 - [Evidence baseline](evidence-baseline-2026-12-13.md)
 - [Live technical and market audit — 25 December 2026](live-technical-and-market-audit-2026-12-25.md)
+- [Analytics and product query addendum — 25 December 2026](analytics-and-product-query-addendum-2026-12-25.md)
 - [Open decisions](open-decisions.md)
 - [SKU candidate pool](sku-candidate-pool.csv)
 - [Initial market research](market-research-initial.md)
