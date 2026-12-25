@@ -9,3 +9,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Cloudflare Pages static build output
+dist/
