@@ -6,7 +6,7 @@
 
 The PDF explicitly says these are strategic targets, not verified monthly search-volume estimates. Search Console query rows are incomplete. Before content is written or a new indexable page is created, validate the query/URL pair with a page-filtered export and current India SERP review.
 
-**URL rules:** Existing URLs are canonical destinations. Any route labelled *proposed* does not exist yet and must not be created until the keyword-to-URL assignment and content brief are approved. Where several URLs appear, one is the primary page and the other is a supporting internal-link destination, not a duplicate target.
+**URL rules:** Existing URLs are canonical destinations. Any route labelled *proposed* does not exist yet. Owner approval of the keyword-to-URL strategy is recorded (25 December 2026); build and index proposed routes only after technical/source review, asset permissions, content QA and final URL validation. Where several URLs appear, one is the primary page and the other is a supporting internal-link destination, not a duplicate target.
 
 ## High-intent commercial targets
 
@@ -96,7 +96,7 @@ The following are the existing destination families verified:
 - Filters, Air System, Clutch Parts and Bearings categories.
 - The mapped exact-reference PDPs for FF5551, LF9028, WABCO DDU, the two Tata Ace clutch sets, concentric slave cylinder, TMGO oil, Tata Genuine DEF 20L, Tata 2518 water pump and Fenner 4PK-986SPV.
 
-The four Knowledge Centre cluster routes and the proposed comparison/selection pages remain placeholders and were deliberately not created or added to the sitemap. They require approved content briefs and reviewer/source clearance.
+The four Knowledge Centre cluster routes remain placeholders and have owner-approved keyword/content direction as of 25 December 2026. They were not created or added to the sitemap in this PR; named technical review, source/asset permissions, page implementation and URL QA remain before publication. The additional proposed comparison/selection pages still require their own evidence-backed briefs and review.
 
 ## Non-duplication and approval controls
 
