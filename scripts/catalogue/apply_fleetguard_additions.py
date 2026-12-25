@@ -362,7 +362,7 @@ def main():
         )
 
     CATALOGUE_PATH.write_text(
-        json.dumps(catalogue, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(catalogue, ensure_ascii=False, indent=2) + chr(10),
         encoding="utf-8",
     )
     approved_gst_path = ROOT / "assets/data/fleetguard-accountant-approved-gst-2026-12-21.json"
