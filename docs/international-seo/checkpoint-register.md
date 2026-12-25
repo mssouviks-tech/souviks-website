@@ -5,9 +5,9 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 | Checkpoint | Target window | Current status | Acceptance / exit gate |
 |---|---|---|---|
 | CP-00 Scope and baseline lock | 13–23 Dec 2026 | In Progress — worldwide scope and separate workstream confirmed; shipment-level baseline still incomplete | Global supply ambition and open worldwide enquiry intake; phased SEO investment; product/backorder and compliance rules documented; actual country shipment baseline captured |
-| CP-01 Product and export readiness | 14–27 Dec | In Progress — source rules confirmed; SKU evidence remains open | Main catalogue primary; import-source backorders separately evidenced up to 45 days; supplier, provenance, origin, fitment, HS line, packing, quote price and margin verified per item |
+| CP-01 Product and export readiness | 14–27 Dec | In Progress — 25 Dec catalogue baseline quantified (2,295 total / 2,280 active); supplier, origin, fitment, packing and export economics remain open | Main catalogue primary; import-source backorders separately evidenced up to 45 days; supplier, provenance, origin, fitment, HS line, packing, quote price and margin verified per item |
 | CP-02 Global market and keyword validation | 28 Dec–10 Jan | In Progress — 12 desktop and 4 mobile country queries tested on 25 Dec; full competitor and search-volume evidence incomplete | Screen markets across all regions using Souviks shipment/enquiry evidence, India-origin trade data, vehicle/product fitment, import demand, freight feasibility, compliance and keyword/SERP evidence; no fixed country cap |
-| CP-03 Global export architecture and RFQ | 11–24 Jan | In Progress — multilingual hub deployed; production long-RFQ persistence fixed on 25 Dec; end-to-end email/analytics and manual accessibility tests remain | English/Hindi/Bengali export pages; worldwide destination intake with 249 ISO suggestions; request-only Incoterm preference; rate-limited lead record before EmailJS; same-reference retry; 3,800-character lead-summary guard; translated privacy disclosures and explicit error/pending UI states; responsive, mailbox-delivery and staff privacy/accessibility evidence |
+| CP-03 Global export architecture and RFQ | 11–24 Jan | In Progress — multilingual hub deployed; production long-RFQ persistence fixed on 25 Dec; internal category links proposed in PR #310; end-to-end email/analytics and manual accessibility tests remain | English/Hindi/Bengali export pages; worldwide destination intake with 249 ISO suggestions; request-only Incoterm preference; rate-limited lead record before EmailJS; same-reference retry; 3,800-character lead-summary guard; translated privacy disclosures and explicit error/pending UI states; responsive, mailbox-delivery and staff privacy/accessibility evidence |
 | CP-04 Product/content rollout | 25 Jan–7 Feb | Not Started | Only approved SKU/product data published; two expert-reviewed technical guides; unique destination context; internal links; no unsupported technical or authorisation claims |
 | CP-05 Technical SEO QA | 8–21 Feb | In Progress — live export-page crawl/metadata/sitemap checks passed; Google index and manual device/assistive QA still open | HTTP 200, indexable, self-canonical, correct sitemap, valid reciprocal hreflang only for genuinely equivalent language/region variants; avoid creating thin country clones, accurate schema, mobile RFQ, privacy/security, analytics and performance evidence |
 | CP-06 Launch readiness | Before 22 Feb | Blocked until all operational gates pass | Commercial, product, compliance, fulfilment, digital and claims gates approved |
@@ -24,7 +24,6 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [x] Identify canonical catalogue source and quantify missing export-readiness fields.
 - [x] Capture initial Bangladesh/Sri Lanka competitor discovery and record evidence limits.
 - [x] Confirm global scope, export commercial defaults and the separation from domestic PR #291.
-- [ ] Reconcile shipment/enquiry history by exact country, buyer type, product family, order value, freight mode and outcome.
 - [x] Use authenticated Google Search Console and GA4 through Supermetrics for current reporting.
 - [ ] Connect the same GSC/GA4 sources to OpenSEO only if its native SEO workflows are required.
 - [ ] Reconcile shipment/enquiry history by exact country, buyer type, product family, order value, freight mode and outcome.
@@ -49,6 +48,7 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [x] Complete first-pass competitor discovery for Kenya and selected Caribbean markets; the Caribbean examples are not confirmed Souviks shipment countries.
 - [x] Capture 12 desktop Google SERP queries on 25 December across Bangladesh, Sri Lanka, Kenya and Trinidad & Tobago; record failed Trinidad queries and result limitations in live-technical-and-market-audit-2026-12-25.md.
 - [x] Capture four mobile SERP samples across Bangladesh, Sri Lanka and Kenya; full reproducible first-two-page competitor reviews remain open.
+- [x] Query GSC for country-specific product/vehicle search examples and record the low-volume query/page samples; do not misstate them as search volumes.
 - [ ] Identify exact Caribbean destination countries/islands from Souviks shipment records.
 - [ ] Complete full reproducible first-two-page SERP/competitor reviews for validated priority markets.
 - [ ] Obtain country-specific keyword search volumes, trends, CPC and difficulty where available; no volume figures are claimed from the 25 December SERP samples.
@@ -67,11 +67,13 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 ## CP-01 tasks
 
 - [x] Generate a 30-record candidate pool from active catalogue rows.
+- [x] Quantify the main-branch catalogue export-readiness baseline (2,295 records; weights, dimensions, fitment, source provenance, HSN status and pricing coverage).
 - [ ] Check duplicate identifiers, fitment and technical source evidence.
 - [ ] Verify supplier/stock availability, brand provenance and country of origin.
 - [ ] Reconfirm HS classification at SKU level with the customs adviser/broker.
 - [ ] Populate packed weight, dimensions, packaging and export quote economics.
 - [ ] Business owner and product reviewer approve the final maximum-30 pilot.
+- [ ] Add a SKU-level origin, supplier route, packing, export price/MOQ, freight and margin register; the current catalogue has no country-of-origin field and only 32 verified manufacturer-weight records.
 
 ## Global no-go rule
 
