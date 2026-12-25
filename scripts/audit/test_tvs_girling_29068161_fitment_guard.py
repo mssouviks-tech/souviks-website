@@ -54,6 +54,23 @@ def vehicle_section(page: str, language: str) -> str:
     return html.unescape(match.group(1))
 
 
+def embedded_product_record(page: str, language: str) -> dict:
+    match = re.search(
+        r"window\\.SOUVIKS_PRODUCT_PAGE_DATA\\s*=\\s*(\\{.*?\\});",
+        page,
+        flags=re.S,
+    )
+    if not match:
+        fail(f"{language} PDP is missing its embedded product data.")
+    try:
+        data = json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        fail(f"{language} PDP has invalid embedded product data: {exc}.")
+    if not isinstance(data, dict):
+        fail(f"{language} PDP embedded product data must be an object.")
+    return data
+
+
 def embedded_vehicle_values(page: str, language: str) -> list[str]:
     match = re.search(
         r"window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});",
@@ -212,7 +229,18 @@ def main() -> None:
         if "Vehicle-system qualification" in html.unescape(lpt_pdp):
             fail(f"{language} 29068161 PDP still exposes an internal fitment-qualification note.")
         if language == "en" and expected_description not in html.unescape(lpt_pdp):
-            fail("the English 29068161 PDP must display its source-bounded TML LPO-series description.")
+            embedded_description = str(embedded_product_record(lpt_pdp, language).get("description") or "")
+            visible_description_match = re.search(
+                r"<div\\s+class=[\\\"']pdp-description-card[\\\"']>\\s*<h3>\\s*Description\\s*</h3>\\s*<p>(.*?)</p>",
+                lpt_pdp,
+                flags=re.I | re.S,
+            )
+            visible_description = html.unescape(visible_description_match.group(1)) if visible_description_match else "<description card not found>"
+            fail(
+                "the English 29068161 PDP must display its source-bounded TML LPO-series description; "
+                f"embedded={embedded_description!r}; visible={visible_description!r}; "
+                f"expected={expected_description!r}"
+            )
 
         value_29068117 = compatible_vehicle_value(related_pdp, vehicle_label, language)
         if not all(name in value_29068117 for name in ("Tata 2515", "Tata 3515", "Tata LPT")):
