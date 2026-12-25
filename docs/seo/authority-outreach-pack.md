@@ -247,3 +247,11 @@ Published advertising contact: bala@motorindiaonline.in / +91 9840597082
 - Sunaam and Facebook: both remain first-party GSC sample sources, but Sunaam was not directly readable and Facebook link target/rel values are not exposed by the CSV. Verify through owner-controlled profiles.
 
 **Execution boundary:** no emails, phone calls, contact forms, membership applications, directory updates, event registrations, paid placements or cash commitments have been made. Drafting and qualification are complete; external action requires verified owner account access and explicit business-owner approval.
+
+## 15. Owner approval — 25 December 2026
+
+The business owner has accepted all partnership avenues and the prospects listed in this pack in principle and approved non-paid initial outreach. This includes the identified chambers, industry bodies, supplier/brand partners, workshops, fleets, ITIs, trade publications and local business directories where the collaboration is relevant and the public contact route is verified.
+
+**Cash budget remains ₹0.** Proceed only with no-cost conversations, editorial enquiries and collaboration discussions. Do not submit paid memberships, register for fee-based events, buy placements/tools, commit to sponsorship, pay travel/design/research expenses or accept any fee-bearing offer without a separate budget approval. Where a prospect has a paid option, request written terms and pause before payment.
+
+All normal safeguards remain: no purchased ranking links, no implied endorsement or authorisation, no guaranteed backlinks, and no use of names/logos/photos/quotes/technical material without the relevant party's permission. The owner approval is permission to pursue discussions, not proof that any third party has agreed to a partnership.
