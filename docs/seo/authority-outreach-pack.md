@@ -19,8 +19,8 @@ Editorial rule: assets must provide original value to a real buyer or technician
 
 | Prospect | Publicly verified opportunity | Qualification still required | Status |
 |---|---|---|---|
-| The Bengal Chamber of Commerce & Industry (BCC&I) | Its published 2026–27 Expert Committees page lists both the **Durgapur Asansol Focus Committee** and **MSME National Committee**, as well as Manufacturing, Shipping & Logistics and International Trade committees. It says Expert Committee participation is for member organisations and has an eligibility process. Public contact listed: `bencham@bengalchamber.com`. | Confirm membership eligibility, relevant committee access, fee schedule, directory/profile option and whether a proprietor business qualifies. Do not assume that committee participation is included with membership. | Research verified; no contact made. |
-| Durgapur Chamber of Commerce & Industry (DCCI) | Official site publishes contact details: `info@dcci.org.in`, `+91-343-258-2342`, Nachan Road, Benachity, Durgapur-13, West Bengal. A members page is publicly available. | Confirm current membership categories, fee, listing/profile policy, events and current member benefits; verify the best commercial/industrial committee or activity. | Research verified; no contact made. |
+| The Bengal Chamber of Commerce & Industry (BCC&I) | Its published 2026–27 Expert Committees page lists both the **Durgapur Asansol Focus Committee** and **MSME National Committee**, as well as Manufacturing, Shipping & Logistics and International Trade committees. It says Expert Committee participation is for member organisations and has an eligibility process. Public contact listed: `bencham@bengalchamber.com`. | Confirm membership eligibility, relevant committee access, fee schedule, directory/profile option and whether a proprietor business qualifies. Do not assume that committee participation is included with membership. | Directory eligibility/terms enquiry and separate Expert Committee/industry-route enquiry sent 26 Dec 2026; awaiting response. |
+| Durgapur Chamber of Commerce & Industry (DCCI) | Official site publishes contact details: `info@dcci.org.in`, `+91-343-258-2342`, Nachan Road, Benachity, Durgapur-13, West Bengal. A members page is publicly available. | Confirm current membership categories, fee, listing/profile policy, events and current member benefits; verify the best commercial/industrial committee or activity. | Initial proprietorship participation enquiry sent 26 Dec 2026; awaiting response. |
 | Indian Chamber of Commerce (ICC) | Published membership page describes Corporate, Standard, Associate and Affiliation membership forms and sector focus including MSME, logistics and external trade. Kolkata head office is listed at 4 India Exchange Place, Kolkata-700001. | Confirm eligibility, service matrix, fee and whether any local/regional participation is valuable relative to cost. | Research verified; no contact made. |
 
 Public source links:
@@ -31,9 +31,9 @@ Public source links:
 
 These are prospecting leads, not recommendations to purchase memberships. Public pages may change; re-check membership terms, contact information and eligibility before any approach.
 
-## 3. Current public prospect routes — rechecked 13 December 2026
+## 3. Current public prospect routes — refreshed 26 December 2026
 
-These routes are for qualification and owner-approved enquiries only. No membership application, contact or outreach has been made.
+These routes remain subject to qualification and owner-approved no-cost discussion only. Initial enquiries have been sent to Bengal Chamber, DCCI and selected trade/brand contacts; see the dated [authority outreach register](authority-outreach-register-2026-12-26.md) for recipients, message counts, delivery exceptions and pending responses. No membership application or paid activity has been undertaken.
 
 | Prospect | Public route/contact | What to ask | Qualification / cost boundary |
 |---|---|---|---|
@@ -43,7 +43,7 @@ These routes are for qualification and owner-approved enquiries only. No members
 | **Government ITI Durgapur, Muchipara** | Public PBSSD contact listing: `9434538468`, `itidgp1959@gmail.com`; government ITI directory also lists `0343-2557371`, `itidgp@rediffmail.com`. | Whether an educational session for automotive/commercial-vehicle trainees is appropriate, who reviews technical content, and the permission process for training materials. | The public directories list differing contact routes; verify the current preferred contact before any approach. No course or institutional relationship is implied. |
 | **MotorIndia — Aftermarket & Service / trade publication** | [Official advertising/contact route](https://www.motorindiaonline.in/advertise/); N. Balasubramanian, `bala@motorindiaonline.in`, `+91 9840597082`. | Ask for the editorial submissions/contact route and technical contribution guidelines for a sourced parts-identification or aftermarket explainer. | This is an advertising enquiry route, not confirmed editorial acceptance. Do not buy advertorials or links as an SEO tactic. Any paid placement must be qualified and separately approved. |
 
-**Verification boundary:** public pages and contact routes were checked on 13 December 2026. Reconfirm details before use. Public contact information is not a relationship, endorsement or agreement to publish a link.
+**Verification boundary:** the routes in this section were refreshed on 26 December 2026 where stated; older entries retain their own source dates. Reconfirm details before any later approach. Public contact information is not a relationship, endorsement or agreement to publish a link.
 
 ## 4. Other prospect categories
 
@@ -176,7 +176,7 @@ The complete referring-domain baseline remains open. The four-row GSC Links samp
 
 **New evidence gate:** do not set the 12–20 referring-domain target as a performance commitment until a complete Top linking sites/Top linked pages export and a current third-party referring-domain inventory are available. Ahrefs endpoints are plan-restricted on both connected accounts; no upgrade, paid tool or membership is approved.
 
-No outreach, listing submission, membership application, sponsorship or paid placement has been initiated.
+The approved initial no-cost outreach pass was sent on 26 December 2026 and is recorded in the dated authority register. No listing submission/edit, membership application, sponsorship, paid placement, event registration or cash commitment has been made.
 
 
 ## 12. GSC-informed link-worthy asset priority — 20 December 2026
