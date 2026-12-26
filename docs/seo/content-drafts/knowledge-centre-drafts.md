@@ -1,7 +1,7 @@
 # Knowledge Centre — Technical Content Drafts for Review
 
 **Programme:** Souviks SEO Growth Strategy 2027
-**Status:** Business-owner approved on 25 December 2026; Souvik Sadhu, Procurement Head, assigned as the named Souviks source and content reviewer. Claim-by-claim review and publication QA remain pending.
+**Status:** Business-owner approved on 25 December 2026 and approval reconfirmed on 26 December 2026; Souvik Sadhu, Procurement Head, assigned as the named Souviks source and content reviewer. Claim-by-claim review and publication QA remain pending.
 **Assigned reviewer:** Souvik Sadhu, Procurement Head.
 **Review scope:** Check public-source traceability and currency, component terminology, part-number/identifier labels, procurement and buyer-identification guidance, and relevance of internal catalogue links. This assignment does not claim engineering, workshop, manufacturer or independent certification credentials.
 **Publication standard:** Use publicly accessible manufacturer documentation first, then recognised public technical material where manufacturer information is unavailable. Attribute technical statements to the exact source. Do not copy substantial text or reproduce third-party diagrams, photographs or tables without permission. Omit or qualify claims that cannot be supported. These guides remain non-procedural buyer education: no repair instructions, pressure/torque values, adjustment procedures, diagnostic thresholds, universal service intervals or unsupported vehicle fitment/interchangeability claims. Exact applications must be supported by the exact vehicle/component source; refer readers to a qualified service provider for work requiring professional judgement.
@@ -255,4 +255,4 @@ Link to the Suspension & Steering category and relevant existing vehicle pages. 
 - [ ] Page passes keyboard/mobile UX, performance and analytics-event QA.
 - [ ] Review date, reviewer and source-update method are displayed.
 
-These are editorial drafts for expert review. They are not ready to be published or indexed.
+These four article drafts are business-owner approved (25 December; reconfirmed 26 December 2026), but are not yet ready to be published or indexed. The separate claim-by-claim source review, exact-application evidence, asset permissions and publication QA checklist above remain mandatory.
