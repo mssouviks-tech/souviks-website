@@ -3,7 +3,7 @@
 **Review date:** Updated 25 December 2026
 **Working PR:** #291 — Draft
 **Scope:** Five priority category landing pages, four Knowledge Centre technical drafts and fitment/source controls.
-**Status:** Business-owner content decisions are recorded. Souvik Sadhu, Procurement Head, is assigned as the named internal public-source and procurement-content reviewer; claim-by-claim review and publication QA remain pending.
+**Status:** Business-owner approval of the article drafts and associated content direction is recorded (reconfirmed 26 December 2026). Souvik Sadhu, Procurement Head, is assigned as the named internal public-source and procurement-content reviewer; claim-by-claim review and publication QA remain pending.
 
 ## Executive result
 
@@ -56,7 +56,8 @@ Use [the fitment evidence template](fitment-evidence-template.md) for every prod
 |---|---|
 | Named air-brake / filtration / clutch / suspension-steering reviewer | Assigned: Souvik Sadhu, Procurement Head; public-source claim review pending |
 | Five priority category visible copy and English H1 rewrites | Approved by owner on 25 December 2026; exact product applications remain evidence-controlled |
-| Four Knowledge Centre drafts | Approved by owner on 25 December 2026; Souvik's source review and publication QA pending |
+| Four Knowledge Centre drafts | Approved by owner on 25 December 2026; approval reconfirmed 26 December 2026. Souvik's source review and publication QA pending |
+| Workstream C commercial-vehicle parts-enquiry editorial | Approved by owner on 26 December 2026; source/terminology review, byline confirmation and written no-fee publisher terms pending |
 | Third-party diagram/photo permissions | Do not use without applicable permission or licence |
 | Public part-reference disclosure | Approved by owner on 25 December 2026: verified customer-facing references may be used without a numerical cap |
 | Keyword-to-URL strategy | Approved by owner on 25 December 2026 |
@@ -65,4 +66,4 @@ See [the owner approval register](owner-approval-register-2026-12-23.md) for the
 
 ## 5. Release boundary
 
-Do not mark source/fitment review or publication QA complete because the owner has approved the direction or automated tests pass. The five English category H1 rewrites and keyword-to-URL strategy are owner-approved, but Knowledge Centre articles remain internal until Souvik's source review, exact fitment evidence where applicable, asset permissions and publication QA are complete. No supplier/manufacturer endorsement or paid activity is implied. Keep PR #291 Draft until the consolidated technical release gate passes.
+Do not mark source/fitment review or publication QA complete because the owner has approved the direction or automated tests pass. The five English category H1 rewrites and keyword-to-URL strategy are owner-approved, but the four Knowledge Centre articles and the Workstream C commercial-vehicle enquiry editorial remain internal until Souvik's source/claim review, exact fitment evidence where applicable, final byline confirmation, asset permissions and publication QA are complete. No supplier/manufacturer endorsement or paid activity is implied. Keep PR #291 Draft until the consolidated technical release gate passes.
