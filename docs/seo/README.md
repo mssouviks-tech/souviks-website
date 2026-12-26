@@ -27,6 +27,7 @@
 - [Priority landing-page GSC pulse — 26 December 2026](gsc-priority-page-pulse-2026-12-26.md) — refreshed exact-URL totals for all seven priority pages, complete date window and interpretation limits.
 - [GA4 live measurement pulse — 26 December 2026](ga4-live-measurement-pulse-2026-12-26.md) — current production-host event sample and explicit unverified lead/purchase state.
 - [Merchant Center live audit — 26 December 2026](merchant-center-live-audit-2026-12-26.md) — current item rows by feed/language/availability plus destination-specific cached diagnostics.
+- [Live crawl, first-party reconciliation and blocker analysis — 26 December 2026](live-crawl-and-blocker-analysis-2026-12-26.md) — 50-page technical audit, localized category-title defect, production hours mismatch, Supabase order/lead reconciliation and the authenticated Merchant API route.
 - [Organic search and conversion measurement map](organic-conversion-measurement-map.md) — production-host GA4 baseline plus 17 December Supabase lead, contact-intent and order reconciliation.
 - [Merchant Center live audit — refreshed 24 December 2026](merchant-center-live-audit-2026-12-23.md) — latest product/feed status distribution, destination-specific diagnostics and read-only connection limits.
 - [Merchant Center readiness](merchant-center-readiness.md) — 24 December generated Product/Offer audit, current structured-data gaps and authenticated reporting-only live account/feed state.
