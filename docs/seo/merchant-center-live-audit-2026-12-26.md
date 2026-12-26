@@ -7,7 +7,7 @@
 
 ## Product rows by language, feed label and availability
 
-The rolling 30-day product report returned 2,101 item records across these groups:
+The product-status report retrieved on 26 December returned 2,101 item records across these groups. Product-status counts are treated as a snapshot; the date-range selector does not turn these inventory rows into time-series measurements:
 
 | Language | Feed label | Availability | Item records |
 |---|---|---|---:|
