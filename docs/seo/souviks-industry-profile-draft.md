@@ -1,6 +1,6 @@
 # Souviks — Industry Profile Draft
 
-**Status:** Internal one-page profile copy for review. Not sent externally or approved for public distribution.
+**Status:** Internal one-page profile copy refreshed against Souviks' public Contact, About and Privacy pages on 26 December 2026. Ready for owner review; not sent externally or approved for public distribution.
 **Intended audiences:** Chambers of commerce, suppliers, workshops, fleet and transport businesses, technical institutes and trade publications.
 **Named Souviks contact:** Souvik Sadhu, Procurement Head. Use this name and role as the business point of contact for non-paid partnership, procurement and parts-identification discussions. Do not imply formal manufacturer authorisation, technical certification or an existing partnership.
 
@@ -8,9 +8,9 @@
 
 **Commercial-vehicle spare parts identification and sourcing**
 
-Souviks is a commercial-vehicle spare-parts business based in Andal, West Bengal, serving buyers who need to identify and source replacement components for trucks, buses and other commercial vehicles. The business has operated since 1986.
+Souviks is a commercial-vehicle spare-parts proprietorship based in Andal More, Andal, West Bengal, India. It serves workshops, retailers, fleet operators and distributors across India, helping buyers identify and source replacement components for trucks and buses. The business has operated since 1986.
 
-The catalogue brings together multiple component brands and product groups, including brakes, filters, bearings, clutch components, suspension and steering, air-system parts and related replacement items.
+The public catalogue covers multiple brands and product groups, including filters, bearings, clutch parts, brake components, lubricants, electricals and engine parts. Product availability and application must be confirmed against the specific requirement before dispatch.
 
 ## What Souviks does
 
@@ -43,14 +43,23 @@ Potential formats include technical knowledge sessions, reviewed identification 
 
 ## Business details for pre-send verification
 
-- Trading name: Souviks.
-- Location shown in current website structured data: Andal More, Andal, West Bengal, India.
+- Trading name: Souviks (proprietorship; use the formal registered name only where a form specifically asks for the legal proprietor/entity).
+- Postal address published in the current Privacy Policy: CN-119(2), Souviks Building, Beside NH-2, Andal More, West Bengal 713321, India.
+- Public location shown on the Contact page: Andal More, Andal, West Bengal, India.
 - Website: https://www.souviks.co.in
-- Public contact: info@souviks.co.in
-- Telephone: confirm current public number(s) before each external distribution.
+- Public email: info@souviks.co.in
+- Telephone: +91 94343 31896.
+- WhatsApp / mobile: +91 79082 15701.
 - Founding year currently shown on the website: 1986.
+- Service coverage currently described by Souviks as across India; fulfilment timing, freight and availability depend on the specific order and destination.
 
-Before sending, confirm that the address, telephone, legal business name, business category, founding statement and public service description match current business records and the recipient's requirements.
+Before external distribution, the owner must approve the exact profile and confirm the intended byline/contact person. Do not include opening hours until the updated seven-day schedule in PR #291 is merged, deployed and checked on the production Contact page; the live page still shows the older Sunday schedule as at 26 December 2026.
+
+## First-party source notes — checked 26 December 2026
+
+- Contact details and public service area: https://www.souviks.co.in/en/contact
+- Product-category description, founding year and customer segments: https://www.souviks.co.in/en/about
+- Postal address, proprietorship identity and public privacy contact: https://www.souviks.co.in/en/privacy-policy
 
 ## Claims deliberately excluded
 
