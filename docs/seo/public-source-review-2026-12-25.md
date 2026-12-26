@@ -71,3 +71,25 @@ The guides remain buyer-education resources. They must not be expanded into repa
 ## Publication boundary
 
 No guide should be published or indexed merely because this desk review or a CI test passes. Publication remains gated by Souvik Sadhu's recorded source/claim review, exact application evidence for any fitment statement, asset permissions, final editorial/internal-link review, analytics QA and accessibility/mobile/performance checks. The four drafts intentionally contain no repair or adjustment procedures.
+
+## Supplemental public-source and publisher-policy check — 26 December 2026
+
+### Additional manufacturer material reviewed
+
+| Guide | Official source | Supported scope and limits |
+|---|---|---|
+| Air brakes | [Knorr-Bremse — Air Supply](https://truck.knorr-bremse.com/en/gb/products/air-supply/) | Knorr-Bremse describes compressed air as the energy source for commercial-vehicle pneumatic systems and states that air is compressed, treated, stored and then delivered/controlled. Listed uses include braking, air suspension, lift-axle control, bus doors, clutch/transmission actuators and exhaust valves. This supports a high-level system-flow explanation, not a universal circuit diagram or pressure specification. |
+| Air brakes | [ZF Aftermarket — Air Management Systems](https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/air-management/) | ZF/WABCO lists air reservoirs, drain valves, compressors, air processing, filtration products and pressure-limiting units. Use only as component-family terminology; do not infer exact sequence or vehicle-specific part selection. |
+| Air brakes | [ZF — Brake Chambers](https://www.zf.com/products/en/cv/products_64635.html) and [ZF — mBSP XBS](https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products-and-spare-parts/mbsp/) | Sources distinguish service/spring brake chamber functions and describe brake control, axle pressure, trailer control, wheel-speed sensors and electro-pneumatic parking brake elements in a named modular platform. Do not apply mBSP component architecture to vehicles not identified as using it. |
+| Suspension/steering | [ZF Aftermarket — Steering and Chassis Parts](https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/steering-chassis-parts/) | Supports commercial-vehicle component terminology including steering columns/gears/pumps, pitman arms, tie rods/ends, V-links, radius rods and steering/suspension linkage. It reinforces that these are safety-relevant systems; it does not establish Souviks product fitment. |
+| Suspension | [ZF Aftermarket — Shock Absorbers, Dampers & Suspension](https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/shock-absorbers-dampers/) | Supports the existence of truck/trailer/bus dampers and suspension struts. No model-specific application, service interval or installation procedure is inferred. |
+
+**Supplemental desk-review conclusion:** The existing guides may retain these general, cited explanations where they match the actual wording. Do not insert OEM performance promises, repair procedures, pressure/torque values, or fitment claims from a broad portfolio page. Product-specific claims still require the exact catalogue/reference/revision and a suitably qualified reviewer for safety-critical judgement.
+
+### Editorial outlet rules and no-fee gate
+
+- [Coach Builders India — Write For Us](https://coachbuildersindia.com/write-for-us/) currently specifies original material of 800–1,500 words, Word/Google Doc format, image rights, a 2–3 sentence author bio, headshot and relevant links; its page says the editorial team aims to respond within two weeks. It does not state that contributed placement is free or define link/placement terms.
+- [Mobility HyperDrive — Editorial Guidelines](https://www.mobilityhyperdrive.in/editorial-guidelines) accepts articles, opinion pieces, interviews, case studies, explainers and industry insights; it requires original, accurate, relevant material and contributor responsibility for third-party permissions. Contributors retain copyright ownership; acknowledgements/bylines/company references remain subject to editorial discretion. Its published policy does not confirm a zero-fee placement or a guaranteed company link. Its official contact page directs editorial submissions to `editorials@mobilityhyperdrive.in`.
+- No publicly verified contributor/guest-submission fee policy was established for Truck Bus India in this check.
+
+**Decision:** Do not submit the full article, author portrait or third-party assets until the intended outlet confirms in writing: (1) no submission, editing, publication, link or mandatory promotion fee; (2) byline and company attribution; (3) whether a relevant Souviks link is allowed and its editorial treatment; (4) image/asset requirements and reuse rights; and (5) any exclusivity or republication terms. An absence of a published fee statement is not evidence that the placement costs nothing. Cash budget remains ₹0.
