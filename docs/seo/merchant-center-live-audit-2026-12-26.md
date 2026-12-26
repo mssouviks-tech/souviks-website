@@ -88,6 +88,23 @@ The current product-status connection is read-only. The Supabase Edge Function h
 
 The generated candidate covers 2,280 active products and 6,840 EN/HI/BN product pages. It has 2,139 products with positive prices and explicit offer availability; 141 without positive prices/explicit offer availability; 152 products without MPN (126 have invoice and unique HSN stock-reference evidence, not manufacturer MPNs); zero GTINs; zero explicit item-condition values; and zero shipping-details or return-policy markup. The audit found zero hard structured-data errors. These are eligibility/coverage gaps, not Google disapprovals. Do not infer GTIN, item condition, MPN, freight rates or return-policy terms.
 
+
+### Demand Gen image disapprovals — 26 December follow-up
+
+The refreshed item-level diagnostic contained four `Inappropriate image` disapprovals, all on **Demand Gen** (none on Free listings):
+- `SVKS000830` — Tata Genuine Parts 886733000041 Oil Seal Frt Hub BS3/4/6 (EN).
+- `SVKS001325` — Leyparts X7826200 Current Sensor (EN).
+- `SVKS002098` — Leyparts FMA03200 Load Sensing Valve for 10x4 (EN and HI).
+
+The live PDPs load their product galleries from:
+- `/assets/images/products/SVKS000830/1.webp` through `4.webp`;
+- `/assets/images/products/SVKS001325/1.webp` through `3.webp`;
+- `/assets/images/products/SVKS002098/1.webp` through `4.webp`.
+
+The page crawl confirms the gallery paths are present, but this research session could not retrieve the actual image binaries for visual inspection or inspect Google's image-specific policy feedback. Therefore, it is not yet possible to distinguish a disallowed overlay/mark, a mismatched image, a generated/illustrative asset issue or a false-positive classification. Do not replace all galleries or remove valid product assets based only on the generic issue code. These 11 actual WebP files remain a manual Merchant Center asset-review queue; inspect each image and Google's issue detail before changing them.
+
+The Hindi item `SVKS000910` still shows `landing_page_pending_crawl` / “Pending online store check” in Free listings. Firecrawl could retrieve its public Hindi product page successfully, but that does not prove Google completed its review. Recheck after Google's next crawl; do not duplicate the product or change its availability to clear this status.
+
 ## Required corrective work
 
 1. Identify the actual owners and update paths for the English IN, Hindi IN and AUTOPARTS feeds. Reconcile by Merchant Center item ID against the website source of truth before changing availability.
