@@ -17,6 +17,7 @@ from enrich_entities import (  # noqa: E402
     category_hero_description,
     category_short_description,
     category_page_title,
+    LOCALIZED_CATEGORY_TITLES,
     category_page_h1,
     update_category_h1,
     entity_meta_description,
@@ -356,6 +357,22 @@ class CategoryPageTitleTests(unittest.TestCase):
                 }[category_id]
                 self.assertEqual(category_page_h1(item, "en"), expected_h1)
                 self.assertTrue(item.get("seo", {}).get("apply_h1_to_page", False))
+
+    def test_all_13_category_titles_are_reviewed_and_localized_for_hindi_and_bengali(self) -> None:
+        categories = json.loads(
+            (ROOT / "assets" / "data" / "categories.json").read_text(encoding="utf-8")
+        )
+        by_id = {item.get("id"): item for item in categories}
+        self.assertEqual(set(LOCALIZED_CATEGORY_TITLES), set(by_id))
+        for category_id, translations in LOCALIZED_CATEGORY_TITLES.items():
+            with self.subTest(category=category_id):
+                self.assertEqual(set(translations), {"hi", "bn"})
+                for language, expected in translations.items():
+                    title = category_page_title(by_id[category_id], language)
+                    self.assertEqual(title, expected)
+                    self.assertLessEqual(len(title), 70)
+                    self.assertIn("Souviks", title)
+                    self.assertNotEqual(title, f"{by_id[category_id]['name']} | Souviks")
 
     def test_filters_title_matches_truck_filter_search_intent(self) -> None:
         categories = json.loads(
