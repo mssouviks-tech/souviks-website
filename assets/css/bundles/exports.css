@@ -59,3 +59,8 @@
 .site-page.page-global-exports .global-sourcing-form .export-consent label{display:flex;align-items:flex-start;gap:11px;width:100%;margin:0;padding:12px 14px;border:1px solid #d1d5db;border-radius:9px;background:#f9fafb}
 .site-page.page-global-exports .global-sourcing-form .export-consent input[type="checkbox"]{display:block;flex:0 0 18px;width:18px!important;min-width:18px;max-width:18px;height:18px;min-height:18px!important;margin:3px 0 0!important;padding:0!important;box-sizing:border-box;accent-color:var(--color-primary,#d62828)}
 .site-page.page-global-exports .global-sourcing-form .export-consent label span{display:block;flex:1 1 auto;min-width:0;margin:0;line-height:1.55}
+
+/* Contextual category links on the multilingual export hub. */
+.site-page.page-global-exports .global-sourcing-card-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 0;line-height:1.5}
+.site-page.page-global-exports .global-sourcing-card-links a{color:var(--color-primary,#d62828);font-size:.9rem;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.site-page.page-global-exports .global-sourcing-card-links a:focus-visible{outline:3px solid var(--color-primary,#d62828);outline-offset:3px;border-radius:2px}
