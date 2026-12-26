@@ -5,6 +5,8 @@
 
 **Latest refresh:** See [the 25 December 2026 exact-page GSC pulse](gsc-priority-page-pulse-2026-12-25.md) for finalized 24 November–23 December page totals, query examples, device-attribution limits and current implementation decisions. It supersedes older performance snapshots for current prioritisation; historical tables below remain as dated baselines.
 
+**26 December refresh:** See [the 26 December 2026 exact-page GSC pulse](gsc-priority-page-pulse-2026-12-26.md) for all seven exact-URL totals across 27 November–24 December. The date window overlaps the 25 December pulse and differs in length; it is not a before/after test and does not establish PR impact.
+
 ## Current live GSC page-query refresh — 14 December 2026
 
 Search Console is now authenticated for `sc-domain:souviks.co.in`. Individual Web-search query exports were retrieved for each of the seven exact priority URLs.
