@@ -22,12 +22,13 @@ on:
       - "supabase/migrations/**"
       - "supabase/functions/**"
       - "supabase/config.toml"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: souviks-catalogue-pr-${{ github.event.pull_request.number }}
+  group: souviks-catalogue-pr-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:

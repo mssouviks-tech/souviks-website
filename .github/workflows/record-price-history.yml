@@ -11,8 +11,10 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
   checks: read
+  pull-requests: write
 
 concurrency:
   group: souviks-price-history-recorder
@@ -26,7 +28,7 @@ jobs:
     if: >-
       ${{ github.event_name != 'workflow_run' ||
           (github.event.workflow_run.conclusion == 'success' &&
-           github.event.workflow_run.head_commit.message != 'Record deployed catalogue price history') }}
+           !contains(github.event.workflow_run.head_commit.message, 'Record deployed catalogue price history')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -59,8 +61,11 @@ jobs:
           python3 scripts/audit/test_price_history_markup.py
           git diff --check
 
-      - name: Publish price evidence and generated prior-price fields
+      - name: Publish price evidence through a protected pull request
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           find scripts -type d -name "__pycache__" -prune -exec rm -rf {} +
@@ -74,4 +79,23 @@ jobs:
           fi
 
           git commit -m "Record deployed catalogue price history"
-          git push origin HEAD:main
+          branch="automation/price-history-${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/${branch}"
+
+          pr_url="$(gh pr create \
+            --repo "${GITHUB_REPOSITORY}" \
+            --base main \
+            --head "${branch}" \
+            --title "Record deployed catalogue price history" \
+            --body "Automated, evidence-backed daily catalogue price-history snapshot. Includes the captured public catalogue and generated prior-price fields. This change is published through a pull request; it does not bypass main branch protection.")"
+          echo "Created price-history pull request: ${pr_url}"
+
+          # GITHUB_TOKEN-created PRs do not automatically start pull_request
+          # workflows. Dispatch the existing required validations on this exact
+          # branch so their commit statuses can satisfy branch protection.
+          gh workflow run catalogue-pr-release-gate.yml --repo "${GITHUB_REPOSITORY}" --ref "${branch}"
+          gh workflow run final-regression-matrix.yml --repo "${GITHUB_REPOSITORY}" --ref "${branch}"
+          gh workflow run secret-scan.yml --repo "${GITHUB_REPOSITORY}" --ref "${branch}"
+
+          # Merge only after GitHub reports all required checks successful.
+          gh pr merge "${pr_url}" --repo "${GITHUB_REPOSITORY}" --auto --squash --delete-branch
