@@ -46,6 +46,12 @@ for (const policy of securityPolicies) {
 }
 
 assert.match(shared, /CASHFREE_CHECKOUT_ENABLED/);
+const checkoutPolicySource = shared.slice(
+  shared.indexOf("export function checkoutPolicy()"),
+  shared.indexOf("export function allowedOrigin"),
+);
+assert.match(checkoutPolicySource, /checkout_not_enabled", 409/, "Deliberately disabled checkout must return a non-5xx conflict.");
+assert.match(checkoutPolicySource, /tax_policy_not_confirmed", 503/, "Unconfirmed tax policy remains a service-unavailable state.");
 assert.match(shared, /CASHFREE_ENABLE_LIVE_CHECKOUT/);
 assert.match(shared, /CASHFREE_PRICES_INCLUDE_GST/);
 assert.doesNotMatch(shared, /CASHFREE_FREE_SHIPPING_THRESHOLD_INR/);
