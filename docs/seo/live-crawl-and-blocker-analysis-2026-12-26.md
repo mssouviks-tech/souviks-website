@@ -229,3 +229,30 @@ The generated-candidate readiness audit covered 2,280 active catalogue products 
 - [ ] Continue follow-up only when the initial no-cost outreach has had a reasonable response period.
 
 **Release boundary:** PR #291 remains open and Draft. This report records research and implementation work, not approval to merge, production release, update inventory, submit articles, or make financial commitments.
+
+## 9. Supabase runtime health and security review — 26 December 2026
+
+### Checkout health alert: intentional disabled-state response
+
+Supabase's live health advisor reported a critical Edge Function error-rate alert for `cashfree-create-order` (100% of 11 requests failing across two consecutive five-minute periods). A six-hour function-log inspection traced the 503s to the explicit `checkout_not_enabled` code path in `checkoutPolicy()`, which returns 503 when `CASHFREE_CHECKOUT_ENABLED` is not the literal `true`. It did not reach the Cashfree API or report missing/invalid Cashfree credentials.
+
+A two-hour request aggregate returned 129 POST requests, all `curl/8.18.0`, from US-based Microsoft/AWS infrastructure; all received the same guarded 503. No browser user-agent was observed in that window. The function logs confirm the code `checkout_not_enabled` and the configured user-facing fallback asks buyers to request a quotation. This is automated probing of an intentionally disabled payment path, not evidence of 129 customer checkout failures.
+
+**No change made:** leave `CASHFREE_CHECKOUT_ENABLED` off. Do not enable live or sandbox checkout as a way to clear a health alert. A separate, narrowly scoped follow-up may return a non-5xx conflict/disabled status for this deliberate feature gate, or suppress this known code in health monitoring, but that changes API semantics and is not included in the SEO PR.
+
+### SECURITY DEFINER advisory: verified access boundaries
+
+Supabase reports three public SECURITY DEFINER functions (`record_contact_intent`, `record_website_lead`, `record_website_lead_details`) and eleven SECURITY DEFINER functions executable by authenticated users. The function definitions and effective table privileges were inspected:
+
+- Staff lead reporting/update functions call `internal_analytics.is_sales_staff()`. That function requires `auth.uid()` and an approved role (`admin`, `sales` or `owner`) in JWT `app_metadata`. It does not authorize from user-editable `user_metadata`. The anonymous role cannot execute the staff functions.
+- The three public functions are the website's guest enquiry and contact-click write paths. They validate the supported event/type/reference shape; `record_website_lead` applies a 25-per-IP-per-hour limit when proxy IP headers are present, and `record_contact_intent` applies per-visitor rate and duplicate suppression.
+- `public.sales_leads`, `public.rfqs`, `public.orders`, `public.order_items`, `public.cashfree_payment_events`, `internal_analytics.contact_intent_events` and the rate-limit table have RLS enabled. The anonymous role has no table SELECT or INSERT grants on these records; the anonymous writer functions are not direct table-read access.
+
+This makes the generic SECURITY DEFINER warning **not a demonstrated staff-data exposure** in the reviewed paths. Keep the role guard, RLS and restricted table grants; retain a periodic review of public write endpoints and rate-limiting behaviour. No grant, policy or function was changed.
+
+### Remaining Supabase configuration advisories
+
+- `auth_leaked_password_protection` is disabled. Enable the leaked/compromised-password check in the Supabase Auth settings through an owner/admin-controlled change and test sign-in/reset flows. This connector exposed no safe Auth configuration toggle, and no setting was changed.
+- The remaining RLS initialization-plan advisories and duplicate permissive `product_reviews` SELECT policy reported by the linter are scoped to the `souviks_stage` schema. They are performance advisories, not the public production tables examined in this pass; schedule a separate staging-performance review rather than changing production access policies.
+
+**Operational distinction:** keep the payment feature gate off while KYC/live credentials and a controlled production test are unverified. The current 503 alert should be treated as a health-monitoring false positive for the deliberate disabled state, not as a reason to activate payment processing.
