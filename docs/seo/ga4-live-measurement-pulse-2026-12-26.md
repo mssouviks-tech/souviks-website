@@ -97,4 +97,3 @@ A second aggregate-only join queried the first-party linkage fields (no customer
 - Both existing RFQ leads have `source`, `medium`, `source_channel`, `first_touch_channel` and `last_touch_channel` set to `unknown`.
 
 This is a real attribution and click-to-lead linkage gap. It does not prove that a contact click should become a lead: only a submitted RFQ/Request-a-Part record should create a lead, and any visitor/campaign association must respect the existing consent and privacy contract. The correction should propagate the first-party visitor/UTM context into a successful persisted lead record only; do not retroactively join by approximate timestamp or customer identity.
-
