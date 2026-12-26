@@ -1,10 +1,10 @@
 # Workstream C — Authority, Partnerships and Digital PR Register
 
-**Programme:** Souviks SEO Growth Strategy 2027  
-**PR:** #291 — Draft; consolidated merge only  
-**Research and dispatch refresh:** 26 December 2026  
-**Business approval:** non-paid initial outreach approved on 25 December 2026  
-**Cash budget:** ₹0  
+**Programme:** Souviks SEO Growth Strategy 2027
+**PR:** #291 — Draft; consolidated merge only
+**Research and dispatch refresh:** 26 December 2026
+**Business approval:** non-paid initial outreach approved on 25 December 2026
+**Cash budget:** ₹0
 **Operational status:** 11 distinct organisations covered through 12 enquiry topics and 13 outgoing messages by 26 December (the total includes two separate Bengal Chamber topics and the Knorr-Bremse failed-address attempt plus reroute). The 26 December inbox check found no substantive prospect reply; the only inbound item was the Knorr-Bremse 550 5.4.1 delivery failure. The Workstream C editorial article is business-owner approved (26 December) but has not been submitted; no listing edit, membership application, event registration or paid commitment has been made.
 
 ## 1. Workstream objective
