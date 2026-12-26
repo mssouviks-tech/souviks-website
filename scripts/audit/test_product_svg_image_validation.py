@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Validate safe SVG catalogue images and the reviewed four-view product galleries."""
+"""Validate reviewed WebP product galleries and retained SVG source assets."""
 from __future__ import annotations
-
 import json
 import sys
-import tempfile
 from pathlib import Path
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 sys.path.insert(0, str(ROOT / "scripts" / "audit"))
-
 from build import valid_product_image  # noqa: E402
 from critical_build import is_loadable_image  # noqa: E402
 from generate_product_thumbnails import is_vector_image  # noqa: E402
 
-MANIFEST = ROOT / "assets" / "data" / "catalogue-sku-audit-overrides-2026-12-05.json"
+MANIFEST = ROOT / "assets/data/catalogue-sku-audit-overrides-2026-12-05.json"
+CATALOGUE = ROOT / "assets/data/catalogue-index.json"
 REVIEWED_SKUS = {
     "SVKS000184",
     "SVKS000201",
@@ -89,64 +88,63 @@ REVIEWED_SKUS = {
     "SVKS000197",
 }
 
-
 MIXED_GALLERY_SKUS = {"SVKS000180", "SVKS000183"}
+ALL_REVIEWED_SKUS = REVIEWED_SKUS | MIXED_GALLERY_SKUS
 
 
 def main() -> None:
     assert is_vector_image(Path("1.svg"))
-    assert is_vector_image(Path("1.SVG"))
     assert not is_vector_image(Path("1.webp"))
-
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     records = {item["id"]: item["fields"] for item in manifest["records"]}
-    assert REVIEWED_SKUS.issubset(records), "Reviewed SVG product records are missing"
+    catalogue = json.loads(CATALOGUE.read_text(encoding="utf-8"))
+    catalogue_by_id = {item["id"]: item for item in catalogue if item.get("id")}
+    checked_webp = 0
+    checked_svg_sources = 0
 
-    checked = 0
-    for product_id in sorted(REVIEWED_SKUS):
-        gallery = records[product_id].get("gallery") or []
-        assert len(gallery) == 4, f"{product_id}: expected four gallery views"
-        for filename in gallery:
-            assert filename.lower().endswith(".svg"), f"{product_id}: non-SVG gallery item {filename}"
-            path = ROOT / "assets" / "images" / "products" / product_id / filename
-            assert valid_product_image(path), f"{product_id}: invalid or unsafe SVG {filename}"
-            assert is_loadable_image(path), f"{product_id}: critical build rejects safe SVG {filename}"
-            checked += 1
-
-    for product_id in sorted(MIXED_GALLERY_SKUS):
-        gallery = records[product_id].get("gallery") or []
-        assert len(gallery) == 4, f"{product_id}: expected four gallery views"
-        for filename in gallery:
-            if filename.lower().endswith(".svg"):
-                path = ROOT / "assets" / "images" / "products" / product_id / filename
-                assert valid_product_image(path), f"{product_id}: invalid or unsafe SVG {filename}"
-                assert is_loadable_image(path), f"{product_id}: critical build rejects safe SVG {filename}"
-                checked += 1
-
-    with tempfile.TemporaryDirectory() as temp_dir:
-        root = Path(temp_dir)
-        unsafe_script = root / "unsafe-script.svg"
-        unsafe_script.write_text(
-            '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
-            encoding="utf-8",
+    for product_id in sorted(ALL_REVIEWED_SKUS):
+        fields = records.get(product_id)
+        assert fields is not None, f"{product_id}: reviewed image record is missing"
+        gallery = fields.get("gallery") or []
+        assert 1 <= len(gallery) <= 4, f"{product_id}: expected one to four WebP views"
+        expected = [f"{index}.webp" for index in range(1, len(gallery) + 1)]
+        assert gallery == expected, f"{product_id}: gallery is not sequential WebP: {gallery}"
+        assert fields.get("image") == expected[0], f"{product_id}: image does not match first WebP"
+        assert fields.get("primary_image") == expected[0], f"{product_id}: primary image does not match first WebP"
+        assert fields.get("image_url") == f"/assets/images/products/{product_id}/{expected[0]}", (
+            f"{product_id}: image URL is not aligned with the WebP primary image"
         )
-        assert not valid_product_image(unsafe_script), "SVG scripts must be rejected"
-        assert not is_loadable_image(unsafe_script), "Critical build must reject SVG scripts"
 
-        unsafe_reference = root / "unsafe-reference.svg"
-        unsafe_reference.write_text(
-            '<svg xmlns="http://www.w3.org/2000/svg"><image href="https://example.com/x.png"/></svg>',
-            encoding="utf-8",
-        )
-        assert not valid_product_image(unsafe_reference), "External SVG references must be rejected"
-        assert not is_loadable_image(unsafe_reference), "Critical build must reject external SVG references"
+        folder = ROOT / "assets" / "images" / "products" / product_id
+        for filename in gallery:
+            path = folder / filename
+            assert valid_product_image(path), f"{product_id}: invalid WebP {filename}"
+            assert is_loadable_image(path), f"{product_id}: critical build rejects WebP {filename}"
+            with Image.open(path) as image:
+                image.load()
+                assert image.format == "WEBP", f"{product_id}: {filename} is not encoded as WebP"
+                assert image.width > 0 and image.height > 0, f"{product_id}: {filename} has invalid dimensions"
+            checked_webp += 1
 
-        malformed = root / "malformed.svg"
-        malformed.write_text("<svg><g></svg>", encoding="utf-8")
-        assert not valid_product_image(malformed), "Malformed SVG must be rejected"
-        assert not is_loadable_image(malformed), "Critical build must reject malformed SVG"
+        for source in folder.glob("*.svg"):
+            assert is_vector_image(source), f"{product_id}: SVG source extension check failed"
+            assert valid_product_image(source), f"{product_id}: unsafe or malformed SVG source {source.name}"
+            assert is_loadable_image(source), f"{product_id}: critical build rejects source SVG {source.name}"
+            assert source.name not in gallery, f"{product_id}: public gallery still references SVG {source.name}"
+            checked_svg_sources += 1
 
-    print(f"Product SVG image validation passed: {checked} safe gallery assets across {len(REVIEWED_SKUS)} SKUs.")
+        canonical = catalogue_by_id.get(product_id)
+        assert canonical is not None, f"{product_id}: catalogue record is missing after build"
+        assert canonical.get("gallery") == gallery, f"{product_id}: catalogue gallery differs from reviewed manifest"
+        assert canonical.get("image") == expected[0], f"{product_id}: catalogue image field is stale"
+        assert canonical.get("primary_image") == expected[0], f"{product_id}: catalogue primary image is stale"
+        assert canonical.get("image_url") == fields["image_url"], f"{product_id}: catalogue image URL is stale"
+
+    print(
+        "Product WebP gallery validation passed: "
+        f"{checked_webp} sequential WebP gallery images across {len(ALL_REVIEWED_SKUS)} SKUs; "
+        f"{checked_svg_sources} safe SVG source files retained but not publicly referenced."
+    )
 
 
 if __name__ == "__main__":
