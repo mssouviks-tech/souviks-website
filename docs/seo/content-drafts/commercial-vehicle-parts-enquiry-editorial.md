@@ -1,11 +1,11 @@
 # Editorial draft — Getting a Commercial-Vehicle Parts Enquiry Right
 
-**Programme:** Souviks SEO Growth Strategy 2027 / Workstream C  
-**Status:** Business-owner approved on 26 December 2026; not submitted or published  
-**Intended readers:** Commercial-vehicle workshops, parts retailers, fleet-maintenance teams and transport operators  
-**Potential outlets:** Mobility HyperDrive, Coach Builders India, Truck Bus India (subject to editorial fit and no-fee terms)  
-**Proposed contributor:** Souvik Sadhu, Procurement Head, Souviks  
-**Editorial body length:** approximately 1,232 words, excluding source notes and internal review checklist (within the stated 800–1,500-word Coach Builders India guideline).  
+**Programme:** Souviks SEO Growth Strategy 2027 / Workstream C
+**Status:** Business-owner approved on 26 December 2026; not submitted or published
+**Intended readers:** Commercial-vehicle workshops, parts retailers, fleet-maintenance teams and transport operators
+**Potential outlets:** Mobility HyperDrive, Coach Builders India, Truck Bus India (subject to editorial fit and no-fee terms)
+**Proposed contributor:** Souvik Sadhu, Procurement Head, Souviks
+**Editorial body length:** approximately 1,232 words, excluding source notes and internal review checklist (within the stated 800–1,500-word Coach Builders India guideline).
 **Review gate:** Owner approval of the current article content/version recorded 26 December 2026. Before submission, complete Souvik Sadhu's source/terminology review, confirm the final byline and company attribution, and obtain written confirmation of the publisher's no-fee/editorial terms.
 
 ---
