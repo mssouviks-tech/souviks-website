@@ -78,6 +78,16 @@ The connected Supabase tools expose function source and database access but do n
 6. Reconcile the 60 non-impacting price-update items with the rendered selling price, GST treatment and feed currency.
 7. Confirm account-level shipping service, return policy and account health directly in Merchant Center. These settings are not exposed by the current Supermetrics data model or the source portions inspected here.
 
+## Item-level catalogue reconciliation — 26 December 2026
+
+The 364 English/IN blank-availability item IDs and 313 Hindi/IN out-of-stock item IDs were cross-matched to the current PR-branch website catalogue. All 677 rows matched current product IDs; all matched products are active, have positive selling prices and carry `In Stock` in all three website availability fields. There are 115 IDs in both groups, leaving 562 distinct affected products. This is an actual Merchant Center feed/catalogue parity discrepancy, not an orphan-ID or missing-product problem. Website state is not a physical stock count.
+
+The current product-status connection is read-only. The Supabase Edge Function has an owner-authenticated `previewExistingAvailability` and separately guarded `syncExistingAvailability` action, but no authenticated Edge Function invocation tool is exposed here. The preview and sync were not executed; no feed change was made.
+
+## Generated-candidate structured-data audit
+
+The generated candidate covers 2,280 active products and 6,840 EN/HI/BN product pages. It has 2,139 products with positive prices and explicit offer availability; 141 without positive prices/explicit offer availability; 152 products without MPN (126 have invoice and unique HSN stock-reference evidence, not manufacturer MPNs); zero GTINs; zero explicit item-condition values; and zero shipping-details or return-policy markup. The audit found zero hard structured-data errors. These are eligibility/coverage gaps, not Google disapprovals. Do not infer GTIN, item condition, MPN, freight rates or return-policy terms.
+
 ## Required corrective work
 
 1. Identify the actual owners and update paths for the English IN, Hindi IN and AUTOPARTS feeds. Reconcile by Merchant Center item ID against the website source of truth before changing availability.
