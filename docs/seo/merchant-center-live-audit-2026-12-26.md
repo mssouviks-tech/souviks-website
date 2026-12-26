@@ -120,4 +120,3 @@ The Hindi item `SVKS000910` still shows `landing_page_pending_crawl` / “Pendin
 ## Item-level feed diagnostics and product-snippet follow-up — 26 December 2026
 
 A separate contact/metadata audit discovered a malformed English Current Sensor meta description for `SVKS001325`, with the same pattern in at least nine product snippets. The canonical product record contains the correct single `part_number` and `Haulage BSIII` application; the problem is caused by the snippet-generation logic, not missing or wrong catalogue fields. A shared builder fix and EN/HI/BN regression are in progress in PR #291. Check the generated output and production recrawl after release before closing the defect.
-
