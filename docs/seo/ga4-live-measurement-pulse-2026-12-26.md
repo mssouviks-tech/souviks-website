@@ -49,3 +49,31 @@
 4. Keep separate GA4 properties separate. Do not combine same-named properties or preview/local hosts with the public production hostname.
 
 **Release status:** No production event configuration was changed by this read-only query. PR #291 remains Draft; this pulse does not validate the staged analytics changes.
+
+## First-party Supabase reconciliation — 26 December 2026
+
+A separate read-only aggregate query against the production Supabase project `kjxrfmujzdxatpgegqcs` reconciled website event instrumentation against operational records. No customer-level personal data was queried or returned.
+
+| First-party table | Total rows | Last 90 days | Observed state |
+|---|---:|---:|---|
+| `orders` | 8 | 8 | 3 paid/processing/Cashfree PAID; 5 failed/cancelled/Cashfree EXPIRED |
+| `cashfree_payment_events` | 3 | 3 | 3 SUCCESS events from provider reconciliation |
+| `rfqs` | 2 | 1 | submitted |
+| `sales_leads` | 2 | 1 | both RFQ / received; source channel unknown |
+| `internal_analytics.contact_intent_events` | 8 | 8 | phone/email contact intent; all 8 have no linked lead ID |
+| `gst_invoices` | 0 | 0 | no rows in this table |
+| `freight_quotes` | 0 | 0 | no rows in this table |
+
+All three paid orders and all three successful payment events were recorded on 21 October 2026 (UTC). The two RFQs/sales_leads records were dated 18 August and 5 October 2026. There are no later paid orders in this Supabase orders table.
+
+The first-party records prove that real paid orders occurred in the period covered by the 90-day GA4 query. GA4 nevertheless recorded zero transactions/revenue and no `purchase` event. This is a confirmed discrepancy between payment/order records and Analytics—not evidence of zero sales.
+
+The 8 phone/email contact-intent events represent click intent rather than submitted enquiries. Their `lead_id` is null. A click must not be promoted into a lead or RFQ count. The current first-party database has two submitted RFQs and two corresponding RFQ-type lead records; both sales leads have source channel `unknown`. No Request-a-Part lead type was observed in this snapshot.
+
+### Corrective interpretation
+
+- The production measurement problem is now narrowed: order/payment records exist, but GA4 purchase events are not recorded against them.
+- GA4 form submissions are not automatically equivalent to delivered/accepted enquiry records. Reconcile a successful submission against EmailJS delivery and the first-party sales-lead table.
+- Invoice and freight evidence is incomplete in the current database: the GST invoice and freight quote tables are empty. Do not assume that a paid order automatically has a stored invoice or freight quote.
+- No live order, payment, customer row, invoice or freight quote was created or changed during this analysis.
+- The fix should emit one deduplicated GA4 `purchase` event only after a server-confirmed PAID status, with the correct transaction ID and GST-exclusive value/tax split according to the established tracking contract. Validate through DebugView/Realtime using an owner-approved test path.
