@@ -1,0 +1,108 @@
+name: Required PR Validation Contexts
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: souviks-required-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  discover:
+    name: Select pull request candidate
+    runs-on: ubuntu-latest
+    outputs:
+      candidate_ref: ${{ steps.select.outputs.candidate_ref }}
+    steps:
+      - name: Capture exact PR head commit
+        id: select
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            if (!pr || pr.state !== "open" || !pr.head?.sha) {
+              throw new Error("Required PR validation was triggered without an open pull request head.");
+            }
+            core.setOutput("candidate_ref", pr.head.sha);
+            core.info("Validating exact candidate commit " + pr.head.sha);
+
+  final-regression-matrix:
+    name: Final Regression Matrix
+    needs: discover
+    uses: ./.github/workflows/final-regression-matrix.yml
+    with:
+      candidate_ref: ${{ needs.discover.outputs.candidate_ref }}
+
+  secret-scan:
+    name: Secret Scan
+    needs: discover
+    uses: ./.github/workflows/secret-scan.yml
+    with:
+      candidate_ref: ${{ needs.discover.outputs.candidate_ref }}
+    secrets: inherit
+
+  refactor-static-javascript:
+    name: JavaScript Architecture
+    needs: discover
+    uses: ./.github/workflows/refactor-static-javascript.yml
+    with:
+      candidate_ref: ${{ needs.discover.outputs.candidate_ref }}
+
+  business-accessibility-contract:
+    name: Business and Accessibility Contract
+    needs: discover
+    uses: ./.github/workflows/a45-a50-contract.yml
+    with:
+      candidate_ref: ${{ needs.discover.outputs.candidate_ref }}
+
+  complete:
+    name: Publish aggregate PR check result
+    needs:
+      - discover
+      - final-regression-matrix
+      - secret-scan
+      - refactor-static-javascript
+      - business-accessibility-contract
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify all protected-branch checks passed
+        env:
+          JOB_RESULTS: ${{ toJson(needs) }}
+          CANDIDATE_REF: ${{ needs.discover.outputs.candidate_ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+
+          results = json.loads(os.environ["JOB_RESULTS"])
+          required = (
+              "final-regression-matrix",
+              "secret-scan",
+              "refactor-static-javascript",
+              "business-accessibility-contract",
+          )
+          failed = [
+              name for name in required
+              if results.get(name, {}).get("result") != "success"
+          ]
+          if failed:
+              print(
+                  "Protected-branch validations did not pass: " + ", ".join(failed),
+                  file=sys.stderr,
+              )
+              raise SystemExit(1)
+          print(
+              "All four protected-branch validation workflows passed for "
+              + os.environ["CANDIDATE_REF"]
+          )
+          PY
