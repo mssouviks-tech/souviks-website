@@ -194,11 +194,11 @@ The two exact Google data pulls still required are:
 
 No paid Ahrefs tier or OpenSEO credits are authorised; the remaining OpenSEO credits were insufficient for a comprehensive paid link inventory.
 
-## 5. Generated Product structured-data coverage
+## 6. Generated Product structured-data coverage
 
 The generated-candidate readiness audit covered 2,280 active catalogue products and 6,840 localized product pages. It found 2,139 unique products with positive prices and explicit availability; 141 lacked a positive price/explicit offer. It found 152 active products without MPN (126 had supplier-invoice plus unique HSN stock-reference evidence, but no valid manufacturer-part-number candidate; 26 were absent from that source), zero GTINs, zero explicit item-condition values, and no Offer shipping-details or return-policy markup. The audit recorded zero hard structured-data errors. Do not infer GTIN, condition, MPN, freight rates or return-policy terms from unrelated catalogue fields.
 
-## 6. Outreach, publishers, external citations and owner-dependent gates
+## 7. Outreach, publishers, external citations and owner-dependent gates
 
 - The initial no-cost enquiries to 11 organisations, 12 topics and 13 outgoing messages remain logged. No substantive replies were present in the latest inbox reconciliation; the messages are too recent to justify non-response conclusions.
 - Coach Builders India and Mobility HyperDrive publisher policies describe submission formats and editorial/rights requirements but do not confirm that publication is free. Their prior enquiries already ask for written no-fee terms. No full article was sent.
@@ -208,7 +208,7 @@ The generated-candidate readiness audit covered 2,280 active catalogue products 
 - BharatiBiz/other directory edits remain gated on owner-controlled listing access and the production schedule correction. No edit was made.
 - Cash budget remains ₹0. No membership, event, editorial placement, listing fee, paid tool, travel, sponsorship or external commitment was made.
 
-## 7. Remaining verification checklist
+## 8. Remaining verification checklist
 
 - [ ] Confirm PR #291 generated Hindi/Bengali title tags and all 39 title groups are unique in the generated candidate. The new regression test and preview workflow must pass.
 - [ ] Re-run the same production crawl after merge/deployment and verify the 39 duplicate-title groups are gone. The current production audit predates the unreleased PR branch fix.
