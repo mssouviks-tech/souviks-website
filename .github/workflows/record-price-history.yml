@@ -96,6 +96,7 @@ jobs:
           gh workflow run catalogue-pr-release-gate.yml --repo "${GITHUB_REPOSITORY}" --ref "${branch}"
           gh workflow run final-regression-matrix.yml --repo "${GITHUB_REPOSITORY}" --ref "${branch}"
           gh workflow run secret-scan.yml --repo "${GITHUB_REPOSITORY}" --ref "${branch}"
+          gh workflow run a45-a50-contract.yml --repo "${GITHUB_REPOSITORY}" --ref "${branch}" --field "candidate_ref=${branch}"
 
           # Run the same mobile Lighthouse A/B and deployed-preview checks against
           # the exact bot-created PR head. Manual dispatch is required because
