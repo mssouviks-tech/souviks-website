@@ -118,6 +118,14 @@ Read-only aggregate queries were run against project `kjxrfmujzdxatpgegqcs`. Cus
 
 The three order rows marked paid/processing/Cashfree PAID and the three SUCCESS payment events are all dated 21 October 2026 (UTC). The five failed orders are expired/cancelled. The two RFQs/sales-leads records are dated 18 August and 5 October 2026. No later order/payment rows are present in these tables. The `CASHFREE_MODE` environment setting selects sandbox or production, but its deployed value was not exposed in this investigation; therefore the October records are not classified as live customer revenue until that mode is verified.
 
+Cashfree environment evidence checked in Gmail on 26 December:
+- 21 October 2026 14:55 UTC: Cashfree sent an email-verification-pending reminder.
+- 21 October 2026 15:00 UTC: Cashfree sent the account welcome/onboarding email.
+- 21 October 2026 15:05 UTC: Cashfree confirmed document submission and said verification would take 2–3 working days.
+- 29 October 2026 09:18 UTC: Cashfree sent a “Successful KYC Verification – Full account benefits unlocked” email.
+
+This chronology makes it more likely that the 21 October 23:05–23:23 UTC payment rows came from sandbox/test activity, because account email verification and KYC onboarding were still in progress earlier that day and KYC approval arrived eight days later. It is not conclusive: Gmail does not expose the deployed Supabase CASHFREE_MODE value, historical secret versions or the Cashfree dashboard's environment for each order. The function code defaults to sandbox when CASHFREE_MODE is absent and requires explicit production mode, production credentials and CASHFREE_ENABLE_LIVE_CHECKOUT=true for live checkout. Keep all three payment rows unclassified until that deployed setting or provider-side transaction records confirm the environment.
+
 The eight contact-intent events comprise three email/phone source groups and are not attached to a lead ID. These should not be presented as eight enquiries; they are contact-intent clicks, not verified submitted forms.
 
 ### GA4 comparison
