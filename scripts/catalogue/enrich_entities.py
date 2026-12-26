@@ -2427,6 +2427,23 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                     count=1,
                     flags=re.I,
                 )
+            if kind == "category":
+                # Keep empty taxonomy categories available for future product
+                # imports, but do not promote a zero-product page to search.
+                # Re-enable it automatically as soon as an active product is mapped.
+                robots_pattern = r'(<meta\\s+name=["\\']robots["\\']\\s+content=["\\'])[^"\\']*([\\'])'
+                robots_value = (
+                    "index,follow,max-image-preview:large"
+                    if products
+                    else "noindex,follow,max-image-preview:large"
+                )
+                page = re.sub(
+                    robots_pattern,
+                    lambda m: m.group(1) + robots_value + m.group(2),
+                    page,
+                    count=1,
+                    flags=re.I,
+                )
             if kind == "brand":
                 logo = clean(item.get("logo"))
                 if logo:
@@ -2524,6 +2541,7 @@ def sync_category_listing_pages(categories: list[dict]) -> None:
         if isinstance(category, dict)
         and category.get("active") is not False
         and clean(category.get("slug"))
+        and int(category.get("product_count") or len(category.get("products") or [])) > 0
     ]
     if not active:
         raise ValueError("Refusing to publish an empty category listing.")
