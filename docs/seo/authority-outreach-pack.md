@@ -1,6 +1,6 @@
 # Souviks SEO 2027 — Industry Authority and Outreach Pack
 
-**Status:** Research and preparation only. No organisation has been contacted, no membership application has been submitted, and no sponsorship/paid placement has been purchased.
+**Status:** Research, public-route verification and the first no-cost outreach pass are complete. By 26 December 2026, 11 distinct organisations had been approached across 12 enquiry topics and 13 outgoing email messages. Responses and several human/account-controlled actions remain pending; no membership application, listing edit, article submission, sponsorship or paid placement has been made.
 **Source:** Consolidated SEO Growth Strategy, pages 13–18 and 21.
 **Authority target:** 12–20 relevant new referring domains over six months is a proposal in the strategy; establish the existing baseline before treating it as a target.
 
@@ -246,7 +246,7 @@ Published advertising contact: bala@motorindiaonline.in / +91 9840597082
 - BharatiBiz: current page displays phone 094342 16018, email mssouvik@gmail.com and 06:00–21:00 daily, and says no website is listed. This differs from Souviks' official contact page. Confirm canonical public phone, email, hours and address before editing; do not propagate the directory's values into new citations.
 - Sunaam and Facebook: both remain first-party GSC sample sources, but Sunaam was not directly readable and Facebook link target/rel values are not exposed by the CSV. Verify through owner-controlled profiles.
 
-**Execution boundary:** no emails, phone calls, contact forms, membership applications, directory updates, event registrations, paid placements or cash commitments have been made. The business owner has approved non-paid initial outreach in principle and the current cash budget is ₹0. Souvik Sadhu, Procurement Head, is the named Souviks point of contact for this work. Any fee, travel, paid placement or other cash requirement must be declined or paused for a separate budget approval.
+**Execution boundary:** the owner-approved initial no-cost email outreach has been carried out and is logged in the dated register. As of 26 December, 11 distinct organisations had been approached through 12 enquiry topics and 13 outgoing email messages, including the Knorr-Bremse reroute and the additional Bosch and Bengal Chamber committee enquiries. No phone call, membership application, directory edit, event registration, full editorial submission, paid placement or cash commitment has been made. The owner-approved cash budget remains ₹0. Souvik Sadhu, Procurement Head, is the named Souviks point of contact for procurement/identification discussions. Any fee, travel, paid placement or other cash requirement must be declined or paused for a separate budget approval.
 
 ## 15. Owner approval — 25 December 2026
 
@@ -275,9 +275,10 @@ The BharatiBiz Souviks page currently displays an old email, phone, daily hours 
 
 ### Status and guardrails
 
-- On 26 December 2026, nine initial information/editorial-route enquiries were sent: Bengal Chamber MSME Directory, DCCI, Mobility HyperDrive, Coach Builders India, Truck Bus India, ZF Aftermarket East, Fleetguard Filters, Knorr-Bremse India and SKF India.
-- These were routing/eligibility/no-cost enquiries only. No article or editorial submission has been sent, and no directory application, listing edit, event registration, membership application or cash commitment has been made.
-- DSIA and Government ITI Durgapur remain verification-first prospects; Bosch Mobility Aftermarket India is a contact-form-only route and no form has been submitted.
+- By 26 December 2026, 11 distinct organisations had been approached across 12 separate enquiry topics and 13 outgoing email messages: Bengal Chamber MSME Directory and Expert Committees, DCCI, Mobility HyperDrive, Coach Builders India, Truck Bus India, ZF Aftermarket East, Fleetguard Filters, Knorr-Bremse India, SKF India, Government ITI Durgapur and Bosch Mobility Aftermarket India.
+- All messages were initial routing, eligibility, no-fee or public-resource enquiries only. The 26 December inbox check found no substantive prospect response; the Knorr-Bremse Pune mailbox returned 550 5.4.1 and the published general-contact reroute remains pending. No full article has been submitted, and no directory application/edit, event registration, membership application or cash commitment has been made.
+- DSIA remains phone-verification first because its public officer contact values look like placeholders. The PBSSD IMC route for Government ITI Durgapur has been emailed; the West Bengal government institute directory separately lists `itidgp@rediffmail.com` and +91-343-255-7371, which still require direct recipient/department verification.
+- Bosch Mobility Aftermarket India was contacted at `Mailbox.service2@in.bosch.com`, the address published in its official imprint; the web contact form was not submitted.
 - The dated prospect/source and dispatch register is `authority-outreach-register-2026-12-26.md`; sent messages and replies should be reconciled there before follow-up.
 - The approved cash budget remains ₹0. Any fee, travel, event, sponsorship, paid placement, paid tool or design/research cost must be paused for a separate owner decision.
 - No guaranteed links, paid dofollow placements, reciprocal ranking-link arrangements, mass directory submissions or unsupported partner/authorisation claims.
