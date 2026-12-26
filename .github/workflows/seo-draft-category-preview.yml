@@ -69,6 +69,8 @@ on:
       - "scripts/audit/test_tata_ace_page_output.py"
       - "scripts/audit/test_ashok_leyland_2516_page_output.py"
       - "scripts/audit/test_tata_intra_page_output.py"
+      - "scripts/catalogue/sync_entity_directories.py"
+      - "scripts/catalogue/sync_entity_sitemaps.py"
       - "scripts/catalogue/sync_hreflang.py"
       - "scripts/js/refresh_versions.py"
       - "assets/js/bundles/vehicle.js"
@@ -176,6 +178,12 @@ jobs:
       - name: Refresh entity pages from the final catalogue projection
         run: python3 scripts/catalogue/enrich_entities.py
 
+      - name: Synchronize public entity directories
+        run: python3 scripts/catalogue/sync_entity_directories.py
+
+      - name: Synchronize indexable entity sitemaps
+        run: python3 scripts/catalogue/sync_entity_sitemaps.py
+
       - name: Synchronize India-targeted locale alternates
         run: python3 scripts/catalogue/sync_hreflang.py
 
@@ -268,7 +276,8 @@ jobs:
             assets/data/products.json \
             assets/data/vehicles.json \
             assets/data/search.json \
-            sitemaps/products.xml \
+            sitemaps/products.xml \\
+            sitemaps/categories.xml \
             en/categories/filters.html \
             en/categories/brakes.html \
             en/categories/bearings.html \
