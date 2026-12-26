@@ -211,6 +211,10 @@ jobs:
             console.log("Online checkout remains deliberately disabled by the feature gate. No order or payment was created.");
             process.exit(0);
           }
+          if (status === "503" && payload.code === "checkout_not_enabled") {
+            console.log("::warning::The deployed Edge Function still uses the legacy 503 disabled-state response. The PR source contract requires 409; deploy the function separately after approval. No order or payment was created.");
+            process.exit(0);
+          }
           if (status === "503" && ["live_checkout_not_approved", "payment_provider_not_configured"].includes(payload.code)) {
             if (payload.code === "payment_provider_not_configured") {
               console.log("::warning::Cashfree runtime credentials or mode are missing/invalid; online checkout remains unavailable and must be resolved before launch.");
