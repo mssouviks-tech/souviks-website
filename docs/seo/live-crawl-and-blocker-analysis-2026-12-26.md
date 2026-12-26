@@ -76,6 +76,12 @@ Homepage HTML declared the root canonical, index/follow and language alternates.
 
 `robots.txt` allows search crawling, blocks temporary/draft paths and references the main sitemap. The five child sitemaps are linked from the main sitemap. This confirms crawl directives and sitemap discovery, **not** Google indexing or Google's selected canonical.
 
+### Field Core Web Vitals — PageSpeed follow-up
+
+A public PageSpeed Insights check on 26 December returned **origin-level mobile field data only**, with no URL-level field data for the sampled homepage, Filters, Tata Signa or product URLs. For the 28-day period 26 November–23 December 2026, the available origin p75 values were LCP 2.1 s, CLS 0.00, FCP 1.9 s and TTFB 1.2 s; INP was unavailable. This is origin-wide mobile evidence, not desktop field CWV and not page-template-specific measurement.
+
+The PageSpeed Insights UI's attempted desktop report did not expose desktop segmentation and referenced phone data. A direct PageSpeed Insights API call returned HTTP 429 because the connected Google project has a zero-request/day quota. Do not infer desktop field LCP/INP/CLS from that result. Desktop field CWV remains open and requires a Google-authorized PSI/CrUX export or a quota-enabled account.
+
 ### Business-hours inconsistency
 
 Live homepage LocalBusiness JSON-LD and Contact-page copy still specify:
@@ -163,19 +169,25 @@ The `price_updated`, small-image and low-image-quality rows should not be report
 
 ### Demand Gen image disapprovals — 26 December follow-up
 
-The refreshed item-level diagnostic contained four `Inappropriate image` disapprovals, all on **Demand Gen** (none on Free listings):
-- `SVKS000830` — Tata Genuine Parts 886733000041 Oil Seal Frt Hub BS3/4/6 (EN).
-- `SVKS001325` — Leyparts X7826200 Current Sensor (EN).
-- `SVKS002098` — Leyparts FMA03200 Load Sensing Valve for 10x4 (EN and HI).
+A fresh item-level extraction returned **four offer variants across three unique catalogue products**, not a single-Destination-only result. Each returned variant is repeated across five destinations: Demand Gen, Demand Gen on Discover, Free listings, Shopping ads and Video ads; all returned rows are `DISAPPROVED` for “Inappropriate image”:
+- `SVKS000830` — Tata Genuine Parts 886733000041 Oil Seal Frt Hub BS3/4/6 (`en~AUTOPARTS`).
+- `SVKS001325` — Leyparts X7826200 Current Sensor (`en~IN`).
+- `SVKS002098` — Leyparts FMA03200 Load Sensing Valve for 10x4 (`en~IN` and `hi~IN`).
 
 The live PDPs load their product galleries from:
 - `/assets/images/products/SVKS000830/1.webp` through `4.webp`;
 - `/assets/images/products/SVKS001325/1.webp` through `3.webp`;
 - `/assets/images/products/SVKS002098/1.webp` through `4.webp`.
 
-The page crawl confirms the gallery paths are present, but this research session could not retrieve the actual image binaries for visual inspection or inspect Google's image-specific policy feedback. Therefore, it is not yet possible to distinguish a disallowed overlay/mark, a mismatched image, a generated/illustrative asset issue or a false-positive classification. Do not replace all galleries or remove valid product assets based only on the generic issue code. These 11 actual WebP files remain a manual Merchant Center asset-review queue; inspect each image and Google's issue detail before changing them.
+The aggregate diagnostics query, however, reports **eight products per destination** (40 destination rows), while the item-level extraction returns four offer variants (20 destination rows) across three unique product IDs. The connected report does not reconcile these counts. Do not call the item-level list complete or report the aggregate count as unique products. Obtain the Merchant Center issue detail or a direct owner-authorized item-level export before finalizing the image queue.
 
-The Hindi item `SVKS000910` still shows `landing_page_pending_crawl` / “Pending online store check” in Free listings. Firecrawl could retrieve its public Hindi product page successfully, but that does not prove Google completed its review. Recheck after Google's next crawl; do not duplicate the product or change its availability to clear this status.
+The page crawl confirms the gallery paths are present, but this research session could not retrieve the actual WebP binaries for visual inspection or inspect Google's image-specific policy feedback. It is therefore not possible to distinguish a disallowed overlay/mark, an image mismatch, a generated/illustrative asset issue or a false-positive classification. Do not replace all galleries or remove valid assets based only on the generic issue code. The **11 gallery files** above remain a manual visual/policy-review queue.
+
+The pending-online-store query returned one Hindi/IN offer, `SVKS000910` (RKI K276 Cross Holder Flange Yoke – RSB 325). Its item-level result is repeated across five destinations, while the aggregate diagnostic also says five products per destination. Firecrawl retrieved the public Hindi PDP successfully; that does not prove Google completed its review. Keep its availability and URL unchanged while awaiting Google processing; do not duplicate the product to clear the status.
+
+### Separate product-snippet defect found during this image review
+
+The live Current Sensor PDP (`SVKS001325`) has a malformed meta description: `Leyparts Current Sensor (Part No. X7826200) (Part No. Application: Haulage BSIII...`. Repository search found the same pattern on multiple English product pages. The canonical product description and application fields are correctly stored; the defect is in the generated search-snippet path. A shared generator regression and fix are being tested in the PR; **do not consider this closed until generated EN/HI/BN PDP metadata passes on the final candidate and is recrawled after release**.
 
 ### Website source of truth and the existing API path
 
