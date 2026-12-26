@@ -126,6 +126,7 @@ jobs:
               "scripts/audit/critical_build.py",
               "scripts/audit/test_catalogue_browse_index.py",
               "scripts/audit/test_product_svg_image_validation.py",
+              "scripts/audit/convert_product_svg_galleries.py",
               "scripts/audit/test_product_gallery_reconciliation.py",
               "scripts/audit/performance_guard.py",
               "scripts/audit/optimize_static_images.py",
