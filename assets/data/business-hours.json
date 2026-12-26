@@ -1,0 +1,14 @@
+{
+  "timeZone": "Asia/Kolkata",
+  "daysOfWeek": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "opens": "07:00",
+  "closes": "19:30"
+}

@@ -89,6 +89,10 @@ on:
       - "scripts/regression/hsn-candidate-overrides.cjs"
       - "scripts/regression/gst-rate-candidate-contract.cjs"
       - "scripts/audit/site_quality.py"
+      - "scripts/audit/sync_business_hours.mjs"
+      - "scripts/audit/test_business_hours_consistency.mjs"
+      - "scripts/audit/test_local_business_schema.py"
+      - "assets/data/business-hours.json"
       - "scripts/audit/code_quality.py"
       - "eslint.config.js"
       - ".prettierrc.json"
@@ -254,6 +258,9 @@ jobs:
             python3 scripts/audit/test_tvs_girling_29068161_fitment_guard.py
             python3 scripts/audit/test_entity_category_rendered_output.py
             python3 scripts/audit/seo_contract.py
+            python3 scripts/audit/test_local_business_schema.py
+            node --check scripts/audit/sync_business_hours.mjs
+            node scripts/audit/test_business_hours_consistency.mjs
             python3 scripts/audit/site_quality.py
             python3 scripts/js/validate.py
             python3 scripts/audit/code_quality.py
@@ -298,6 +305,7 @@ jobs:
             python3 scripts/audit/prepare_mobile_listing_lcp.py
             python3 scripts/js/refresh_versions.py
             python3 scripts/catalogue/sync_root_homepage.py
+            node scripts/audit/sync_business_hours.mjs
             run_candidate_checks
           }
 
