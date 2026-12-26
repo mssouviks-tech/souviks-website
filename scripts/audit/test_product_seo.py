@@ -77,7 +77,7 @@ class ProductSeoTests(unittest.TestCase):
                 snippet = build_product_meta_description(product, language=language)
                 self.assertGreaterEqual(len(snippet), 70)
                 self.assertLessEqual(len(snippet), 158)
-                self.assertEqual(snippet.count("X7826200"), 1)
+                self.assertEqual(snippet.count("X7826200"), 1, msg=f"Unexpected duplicate part number: {snippet!r}")
                 self.assertIn("Haulage BSIII", snippet)
                 self.assertNotRegex(
                     snippet,
