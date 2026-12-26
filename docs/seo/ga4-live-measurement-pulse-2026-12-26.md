@@ -84,3 +84,17 @@ The 8 phone/email contact-intent events represent click intent rather than submi
 A separate production-host GA4 query was run for the 90-day window ending 25 December 2026. It returned 12,062 `page_view`, 10,120 `session_start`, 1,515 `view_item`, 631 `search`, 134 `form_start`, 54 `add_to_cart`, 19 `form_submit`, 17 `begin_checkout`, 28 `whatsapp_click`, 26 `request_part_click`, 6 `phone_click`, 3 `rfq_click`, and 2 `email_click` events. It returned no `purchase` event and zero transactions/revenue.
 
 This confirms the absence of purchase events in the measured GA4 window; it does not by itself establish missing production events because the three October 21 order/payment rows have not been proven to originate from production rather than sandbox mode. Verify deployed Cashfree mode before classifying them as customer transactions or treating the GA4 absence as a production conversion defect.
+
+
+## Contact-intent to RFQ/lead relationship — 26 December 2026
+
+A second aggregate-only join queried the first-party linkage fields (no customer PII):
+- 2 RFQ rows; both join to a sales-lead row through `sales_leads.rfq_id`.
+- 2 sales-lead rows; both have an RFQ ID, so there are no orphan RFQ or lead rows in this snapshot.
+- 8 contact-intent events have a visitor UUID; zero have a `lead_id`.
+- 7 distinct visitor UUIDs appear across the 8 events.
+- No sales-lead row has a `contact_intent_visitor_id` matching a contact-intent visitor event.
+- Both existing RFQ leads have `source`, `medium`, `source_channel`, `first_touch_channel` and `last_touch_channel` set to `unknown`.
+
+This is a real attribution and click-to-lead linkage gap. It does not prove that a contact click should become a lead: only a submitted RFQ/Request-a-Part record should create a lead, and any visitor/campaign association must respect the existing consent and privacy contract. The correction should propagate the first-party visitor/UTM context into a successful persisted lead record only; do not retroactively join by approximate timestamp or customer identity.
+
