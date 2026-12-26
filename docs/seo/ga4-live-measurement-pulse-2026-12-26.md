@@ -66,7 +66,7 @@ A separate read-only aggregate query against the production Supabase project `kj
 
 All three paid orders and all three successful payment events were recorded on 21 October 2026 (UTC). The two RFQs/sales_leads records were dated 18 August and 5 October 2026. There are no later paid orders in this Supabase orders table.
 
-The first-party records prove that real paid orders occurred in the period covered by the 90-day GA4 query. GA4 nevertheless recorded zero transactions/revenue and no `purchase` event. This is a confirmed discrepancy between payment/order records and Analytics—not evidence of zero sales.
+The first-party records contain three order rows marked paid/processing/Cashfree PAID and three SUCCESS payment-event rows. However, the deployed `CASHFREE_MODE` environment value was not exposed, so the records cannot yet be classified as production or sandbox. GA4 recorded zero transactions/revenue and no `purchase` event. The order/Analytics discrepancy is real, but a production purchase-measurement failure cannot be concluded until the October 21 payment environment is verified.
 
 The 8 phone/email contact-intent events represent click intent rather than submitted enquiries. Their `lead_id` is null. A click must not be promoted into a lead or RFQ count. The current first-party database has two submitted RFQs and two corresponding RFQ-type lead records; both sales leads have source channel `unknown`. No Request-a-Part lead type was observed in this snapshot.
 
@@ -77,3 +77,11 @@ The 8 phone/email contact-intent events represent click intent rather than submi
 - Invoice and freight evidence is incomplete in the current database: the GST invoice and freight quote tables are empty. Do not assume that a paid order automatically has a stored invoice or freight quote.
 - No live order, payment, customer row, invoice or freight quote was created or changed during this analysis.
 - The fix should emit one deduplicated GA4 `purchase` event only after a server-confirmed PAID status, with the correct transaction ID and GST-exclusive value/tax split according to the established tracking contract. Validate through DebugView/Realtime using an owner-approved test path.
+
+
+## 90-day follow-on event query — 27 September–25 December 2026
+
+A separate production-host GA4 query was run for the 90-day window ending 25 December 2026. It returned 12,062 `page_view`, 10,120 `session_start`, 1,515 `view_item`, 631 `search`, 134 `form_start`, 54 `add_to_cart`, 19 `form_submit`, 17 `begin_checkout`, 28 `whatsapp_click`, 26 `request_part_click`, 6 `phone_click`, 3 `rfq_click`, and 2 `email_click` events. It returned no `purchase` event and zero transactions/revenue.
+
+This confirms the absence of purchase events in the measured GA4 window; it does not by itself establish missing production events because the three October 21 order/payment rows have not been proven to originate from production rather than sandbox mode. Verify deployed Cashfree mode before classifying them as customer transactions or treating the GA4 absence as a production conversion defect.
+
