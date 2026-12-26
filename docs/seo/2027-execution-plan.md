@@ -1023,6 +1023,7 @@ This dated addendum supersedes the 25 December measurement snapshots where the d
 
 - [x] Refreshed the seven exact-URL page totals through the authenticated `sc-domain:souviks.co.in` GSC Search Analytics source for 27 November–24 December 2026.
 - [x] Added `docs/seo/gsc-priority-page-pulse-2026-12-26.md`. The pages recorded 40 clicks from 4,271 impressions in aggregate (0.94% weighted CTR). Exact page totals are preserved in that report; average positions are not averaged across different URLs.
+- [x] Added exact-URL query diagnostics for all seven pages. Filters surfaced `truck filters india aftermarket` (30 impressions, 0 clicks); Tata Ace surfaced two commercial-intent clicks for its body-parts/price-list and Ace HT price-list queries; TVS Girling's named click was on a part reference. Several pages' clicks are in the anonymised `(unknown)` query bucket. The 28-day whole-site page/device report has 738 clicks and 33,979 impressions in `(unknown),(unknown)`, so device CTR/share remains incomplete. Do not claim hidden queries or the unknown device bucket as a known keyword/device.
 - [ ] Google URL Inspection remains unavailable through the connected Supermetrics GSC reporting dataset. Current index verdict, last crawl and Google-selected canonical still require a Google-authorized URL Inspection/API or Search Console UI session.
 - [ ] Full Links-report exports (Top linking sites, Top linked pages and Top linking text) still require direct Search Console UI export. Search Analytics page/query data and its `anchor` field are not substitutes.
 
