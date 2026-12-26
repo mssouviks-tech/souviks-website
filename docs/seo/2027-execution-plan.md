@@ -1091,3 +1091,11 @@ See the full evidence and limits in [Live crawl, first-party reconciliation and 
 - [ ] Keep the editorial on hold pending source/claim review, final author/byline and company attribution, written zero-fee publisher terms and rights-cleared assets. Public editorial rules alone do not establish free placement.
 - [ ] DSIA office verification remains phone-first; the Government ITI IMC enquiry has been sent and the alternate official institutional contact should only be used after allowing the existing enquiry to be answered. Directory edits remain owner-account gated.
 - [x] Cash spend remains ₹0. No paid tool upgrade, link placement, membership, travel or listing fee has been incurred.
+
+
+### Supabase runtime health and access review — 26 December
+- [x] Traced the `cashfree-create-order` 503 health alert to the deliberate `checkout_not_enabled` guard. In the two-hour log window all 129 POSTs used `curl/8.18.0` from US-based Microsoft/AWS infrastructure and received that same 503; there was no browser user-agent in the window. The Cashfree API was not reached. Keep checkout disabled; do not change the payment flag to clear a health alert.
+- [x] Reviewed public/staff SECURITY DEFINER function definitions, `is_sales_staff()` and underlying table privileges. Staff reports use JWT `app_metadata` role checks; anon cannot execute staff functions or read/insert the underlying lead/order/click tables. Three public SECURITY DEFINER functions are guest lead/contact-click write paths with validation and rate limits; no table grants or policies were changed.
+- [ ] Enable Supabase Auth leaked-password protection through an owner/admin-controlled setting change and verify the authentication/reset paths. No setting toggle is exposed in the connected tool set.
+- [ ] Treat the `souviks_stage` RLS initialization-plan and duplicate permissive `product_reviews` SELECT findings as a separate staging performance task; do not change production RLS for these staging advisories.
+- [ ] Create a separate review for the deliberate checkout-disabled response semantics/health-alert handling if the critical alert recurs. Do not activate sandbox or production checkout to clear monitoring.
