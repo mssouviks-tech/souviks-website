@@ -1505,8 +1505,15 @@ def validate_sitemaps(records_by_kind, errors: list[str]) -> None:
             for lang in LANGUAGES for b in records_by_kind["brands"] if text(b.get("slug"))
         },
         "categories.xml": {
-            BASE + public_route("categories", lang, text(c.get("slug")))
-            for lang in LANGUAGES for c in records_by_kind["categories"] if text(c.get("slug"))
+            BASE + public_route("categories", lang, text(category.get("slug")))
+            for lang in LANGUAGES
+            for category in records_by_kind["categories"]
+            if text(category.get("slug"))
+            and text(category.get("id")) in {
+                text(product.get("category_id"))
+                for product in records_by_kind["products"]
+                if text(product.get("category_id"))
+            }
         },
         "vehicles.xml": {
             BASE + public_route("vehicles", lang, text(v.get("slug")))
@@ -1773,11 +1780,18 @@ def validate_catalogue_reference_integrity(
 
 
 
-def validate_category_counter_parity(categories: list[dict], errors: list[str]) -> None:
+def validate_category_counter_parity(categories: list[dict], products: list[dict], errors: list[str]) -> None:
     """Keep the active category master, visible listing counters and category sitemap in parity."""
+    indexed_category_ids = {
+        text(product.get("category_id"))
+        for product in products
+        if text(product.get("category_id"))
+    }
     active = [
         category for category in categories
-        if isinstance(category, dict) and category.get("active") is not False
+        if isinstance(category, dict)
+        and category.get("active") is not False
+        and text(category.get("id")) in indexed_category_ids
     ]
     expected_count = len(active)
     expected_slugs = {
@@ -2117,7 +2131,7 @@ def main() -> None:
     validate_pages_routes(errors)
     validate_robots_and_sitemap_index(errors)
     validate_sitemaps(records_by_kind, errors)
-    validate_category_counter_parity(records_by_kind["categories"], errors)
+    validate_category_counter_parity(records_by_kind["categories"], records_by_kind["products"], errors)
     validate_internal_links(errors)
 
     # The existing structured-data audit remains the detailed JSON-LD checker;
