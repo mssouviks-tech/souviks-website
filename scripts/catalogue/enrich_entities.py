@@ -1419,9 +1419,78 @@ def vehicle_page_title(name, language):
     return f"{vehicle[:vehicle_budget].rstrip()}{suffix}"
 
 
+# Reviewed localized category document/social titles. These affect only the
+# <title>, Open Graph, Twitter and CollectionPage.name values; category H1s
+# and buyer-facing copy remain separately authored and unchanged.
+LOCALIZED_CATEGORY_TITLES = {
+    "air-system": {
+        "hi": "ट्रक एयर सिस्टम पार्ट्स | Souviks",
+        "bn": "ট্রাক এয়ার সিস্টেম পার্টস | Souviks",
+    },
+    "bearings": {
+        "hi": "कमर्शियल वाहन बेयरिंग्स | Souviks",
+        "bn": "কমার্শিয়াল গাড়ির বেয়ারিংস | Souviks",
+    },
+    "brakes": {
+        "hi": "ट्रक और बस ब्रेक पार्ट्स | Souviks",
+        "bn": "ট্রাক ও বাসের ব্রেক পার্টস | Souviks",
+    },
+    "clutch-parts": {
+        "hi": "ट्रक क्लच पार्ट्स | Souviks",
+        "bn": "ট্রাক ক্লাচ পার্টস | Souviks",
+    },
+    "cooling-pump": {
+        "hi": "कूलिंग पंप पार्ट्स | Souviks",
+        "bn": "কুলিং পাম্প পার্টস | Souviks",
+    },
+    "cooling-system": {
+        "hi": "कूलिंग सिस्टम पार्ट्स | Souviks",
+        "bn": "কুলিং সিস্টেম পার্টস | Souviks",
+    },
+    "electricals": {
+        "hi": "कमर्शियल वाहन इलेक्ट्रिकल पार्ट्स | Souviks",
+        "bn": "কমার্শিয়াল গাড়ির ইলেকট্রিক্যাল পার্টস | Souviks",
+    },
+    "engine-components": {
+        "hi": "कमर्शियल वाहन इंजन पार्ट्स | Souviks",
+        "bn": "কমার্শিয়াল গাড়ির ইঞ্জিন পার্টস | Souviks",
+    },
+    "fasteners-hardware": {
+        "hi": "ट्रक फास्टनर और हार्डवेयर | Souviks",
+        "bn": "ট্রাক ফাস্টেনার ও হার্ডওয়্যার | Souviks",
+    },
+    "filters": {
+        "hi": "कमर्शियल वाहन फ़िल्टर पार्ट्स | Souviks",
+        "bn": "কমার্শিয়াল গাড়ির ফিল্টার পার্টস | Souviks",
+    },
+    "lubricants": {
+        "hi": "कमर्शियल वाहन लुब्रिकेंट्स | Souviks",
+        "bn": "কমার্শিয়াল গাড়ির লুব্রিকেন্টস | Souviks",
+    },
+    "rubber-parts": {
+        "hi": "कमर्शियल वाहन रबर पार्ट्स | Souviks",
+        "bn": "কমার্শিয়াল গাড়ির রাবার পার্টস | Souviks",
+    },
+    "suspension-steering": {
+        "hi": "ट्रक सस्पेंशन और स्टीयरिंग पार्ट्स | Souviks",
+        "bn": "ট্রাক সাসপেনশন ও স্টিয়ারিং পার্টস | Souviks",
+    },
+}
+
+
 def category_page_title(item, language):
-    """Return an explicitly approved English category title, never an unreviewed default."""
+    """Return the approved English title or a reviewed Hindi/Bengali category title."""
     lang = str(language or "").strip().lower()
+    category_id = clean(item.get("id"))
+
+    if lang in {"hi", "bn"}:
+        title = clean(LOCALIZED_CATEGORY_TITLES.get(category_id, {}).get(lang))
+        if title and len(title) > 70:
+            raise ValueError(
+                f"Localized category SEO title for {category_id!r}/{lang} exceeds 70 characters."
+            )
+        return title
+
     if lang != "en":
         return ""
 
@@ -1434,7 +1503,7 @@ def category_page_title(item, language):
         return ""
     if len(title) > 70:
         raise ValueError(
-            f"Category SEO title for {clean(item.get('id'))!r} exceeds 70 characters."
+            f"Category SEO title for {category_id!r} exceeds 70 characters."
         )
     return title
 
