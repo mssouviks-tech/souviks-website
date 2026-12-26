@@ -1013,3 +1013,47 @@ PageSpeed Insights was run on all seven exact priority URLs on both the deployed
 - [ ] Asset permissions, guide publication QA, partner confirmations, permission-based interviews/survey responses, case studies and the original India Commercial Vehicle Parts Insights Report remain future or human-dependent work. They cannot be marked complete by repository CI.
 
 **Final boundary:** PR #291 is technically validated on the exact head above and its Cloudflare branch preview is deployed. It remains Draft/open, has no requested reviewers or submitted PR reviews, and is not merged or deployed to production. The consolidated strategy runs January–June 2027; technical closeout of this PR does not mean the six-month programme is complete.
+
+
+## Live evidence and validation refresh — 26 December 2026
+
+This dated addendum supersedes the 25 December measurement snapshots where the date windows differ. It does not convert the remaining external, account-owner or qualified-review gates into completed tasks.
+
+### Search Console — seven priority landing pages
+
+- [x] Refreshed the seven exact-URL page totals through the authenticated `sc-domain:souviks.co.in` GSC Search Analytics source for 27 November–24 December 2026.
+- [x] Added `docs/seo/gsc-priority-page-pulse-2026-12-26.md`. The pages recorded 40 clicks from 4,271 impressions in aggregate (0.94% weighted CTR). Exact page totals are preserved in that report; average positions are not averaged across different URLs.
+- [ ] Google URL Inspection remains unavailable through the connected Supermetrics GSC reporting dataset. Current index verdict, last crawl and Google-selected canonical still require a Google-authorized URL Inspection/API or Search Console UI session.
+- [ ] Full Links-report exports (Top linking sites, Top linked pages and Top linking text) still require direct Search Console UI export. Search Analytics page/query data and its `anchor` field are not substitutes.
+
+### GA4 — production-host measurement
+
+- [x] Refreshed the 30-day production-host event report for 26 November–25 December 2026 on GA4 property `556058033`, filtering `www.souviks.co.in`. Added `docs/seo/ga4-live-measurement-pulse-2026-12-26.md`.
+- [x] Recorded the observed event counts and reporting limitations. The returned rows do not include `request_part_start`, `request_part_submit`, `generate_lead` or `purchase`; transactions and total revenue report zero while conversion/ecommerce-purchase fields are blank/null.
+- [ ] This is not evidence of zero business enquiries or sales. EmailJS acceptance, first-party lead records, payment-confirmed orders, invoices and GA4 DebugView/Realtime remain to be reconciled after the relevant production deployment and controlled test.
+
+### Merchant Center — live feed and diagnostics
+
+- [x] Refreshed product rows by language/feed-label/availability and destination diagnostics on Merchant Center account `5847229759`. Added `docs/seo/merchant-center-live-audit-2026-12-26.md`.
+- [x] The latest product report returned 2,101 language/feed item rows: 1,424 IN_STOCK, 313 OUT_OF_STOCK and 364 with missing availability. They are not unique catalogue SKUs. Diagnostics report missing availability (1,820 per affected destination), image-too-small warnings (2,530 per destination), 60 price-update records per destination, 20 inappropriate-image records per destination, 10 low-image-quality records per destination and five pending-crawl records per destination. Destination counts must not be summed as unique products; the diagnostics query was cached at 26 December 10:11:22 UTC.
+- [ ] The connector is read-only. Item-level ID reconciliation, feed refresh, shipping-service validation, return-policy check and account-health review must be performed in the owner-controlled Merchant Center feed/account path. No product or account setting was changed.
+
+### Draft CI correction and validation state
+
+- [x] Diagnosed the LocalBusiness NAP contract failure: the draft SEO validation job tested the checked-in homepage JSON-LD before calling the existing deterministic business-hours normalizer. Added the normalizer immediately before the NAP contract in `.github/workflows/pr-preview-performance.yml`; the first rerun on commit `f17dbaa095b5ce63fa513f24ae7054c8935c3ba6` passed the normalizer and NAP check.
+- [x] The same rerun then reached `git diff --check` and failed only because two newly added Markdown files contained intentional trailing-space hard-breaks. Removed trailing whitespace from `authority-outreach-register-2026-12-26.md` and `commercial-vehicle-parts-enquiry-editorial.md`.
+- [ ] A fresh all-checks result on the final post-documentation head is still required. Do not treat the NAP-step pass on `f17dbaa` or earlier-head green checks as proof that the final head passes.
+- [ ] The Catalogue PR Release Gate and Lighthouse remain skipped while PR #291 is Draft. These are deferred release gates, not passes.
+
+### Workstream C — article/outreach status
+
+- [x] Business-owner approval of the commercial-vehicle parts-enquiry editorial and four Knowledge Centre drafts is recorded on 26 December. This approves the copy, not its technical/source review, publication permissions or external submission.
+- [x] The first approved no-cost outreach pass is recorded: 11 distinct organisations, 12 enquiry topics and 13 outgoing messages. The Knorr-Bremse Pune mailbox returned 550 5.4.1 and a separate official general-contact reroute was sent. The most recent inbox reconciliation found no substantive prospect response; only repository workflow notifications and the previously logged delivery failure. The messages are too recent for a no-response conclusion.
+- [ ] Keep the editorial on submission hold pending source/terminology review, final byline/company attribution, written no-fee publisher terms, and asset permissions/publication QA. Publisher guidelines describe editorial formats and content requirements but do not establish that placement is free; silence on fees is not a no-fee confirmation.
+- [ ] Souvik Sadhu's claim-by-claim source review remains required within the assigned procurement/source-verification scope. Any brake, steering or suspension repair, adjustment, diagnostic or safety-performance claim that cannot be supported by exact manufacturer documentation must be removed or reviewed by a suitably qualified specialist. Procurement review is not engineering certification.
+- [ ] DSIA office/recipient verification, Government ITI Durgapur recipient/department verification, ownership of external directory listings and the first-party business-hours rollout remain external/owner-controlled gates. Do not edit BharatiBiz or other listings before account ownership is established and the corrected first-party hours are live.
+- [x] Cash budget remains ₹0. No fee, subscription, membership, sponsored placement, travel, event, tool upgrade or other cash commitment is authorised.
+
+### Release boundary
+
+PR #291 must remain open and Draft until the consolidated code checks, generated output, production journey tests, reviewer/permission decisions and release workflow are complete. No merge, production release, public article submission, Merchant Center write or paid commitment is authorised by this update. The January–June 2027 SEO programme continues beyond this PR's technical closeout.
