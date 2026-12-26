@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from enrich_entities import (  # noqa: E402
+    ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT,
     build_entity_link_indexes,
     linked_entity_card,
     render_vehicle_compatibility_buttons,
@@ -23,6 +25,73 @@ PRODUCT_LABELS = {"en": "Products", "hi": "उत्पाद", "bn": "পণ্
 
 def fail(message: str) -> None:
     raise SystemExit(f"VEHICLE PAGE LAYOUT ERROR: {message}")
+
+
+def validate_entity_bundle_assets() -> None:
+    """Verify indexed thumbnails, bundle behavior and immutable entity-page asset hashes."""
+    products_path = ROOT / "assets" / "data" / "products.json"
+    index_path = ROOT / "assets" / "data" / "catalogue-index.json"
+    products = json.loads(products_path.read_text(encoding="utf-8"))
+    catalogue_index = json.loads(index_path.read_text(encoding="utf-8"))
+    index_by_id = {
+        str(item.get("id") or "").strip(): item
+        for item in catalogue_index
+        if isinstance(item, dict) and item.get("id")
+    }
+
+    thumbnail_pattern = re.compile(
+        r"^/assets/images/product-thumbnails/[^/?#]+/[^/?#]+\.webp$",
+        flags=re.I,
+    )
+    for product in products:
+        product_id = str(product.get("id") or "").strip()
+        indexed = index_by_id.get(product_id)
+        if indexed is None:
+            fail(f"catalogue-index.json is missing product {product_id}")
+        source_thumbnail = str(product.get("card_image_url") or "").strip()
+        indexed_thumbnail = str(indexed.get("card_image_url") or "").strip()
+        if indexed_thumbnail != source_thumbnail:
+            fail(f"catalogue-index.json card_image_url differs from products.json for {product_id}")
+        if indexed_thumbnail and not thumbnail_pattern.fullmatch(indexed_thumbnail):
+            fail(f"catalogue-index.json contains an unsafe card thumbnail path for {product_id}")
+
+    bundle_routes = {
+        "vehicle.js": "vehicles",
+        "brand.js": "brands",
+        "category.js": "categories",
+    }
+
+    for bundle_name, route in bundle_routes.items():
+        bundle_path = ROOT / "assets" / "js" / "bundles" / bundle_name
+        bundle = bundle_path.read_text(encoding="utf-8").replace(r"\/", "/")
+        for required in (
+            "product?.card_image_url",
+            "assets/images/product-thumbnails/",
+            "product?.image_url",
+        ):
+            if required not in bundle:
+                fail(f"{bundle_path.relative_to(ROOT)} is missing thumbnail preference/fallback {required!r}")
+
+        expected_version = hashlib.sha256(bundle_path.read_bytes()).hexdigest()[:12]
+        asset_reference = f"/assets/js/bundles/{bundle_name}"
+
+        for language in LANGUAGES:
+            directory = ROOT / language / route
+            for page_path in sorted(directory.glob("*.html")):
+                page = page_path.read_text(encoding="utf-8")
+                if asset_reference not in page:
+                    continue
+                version_match = re.search(
+                    re.escape(asset_reference) + r"\?v=([a-f0-9]{12})",
+                    page,
+                    flags=re.I,
+                )
+                if not version_match or version_match.group(1) != expected_version:
+                    actual = version_match.group(1) if version_match else "missing"
+                    fail(
+                        f"{page_path.relative_to(ROOT)} references {bundle_name} version "
+                        f"{actual}; expected current immutable hash {expected_version}"
+                    )
 
 
 def validate_cross_entity_link_helpers() -> None:
@@ -283,6 +352,91 @@ def validate_generated_vehicle_entity_links() -> None:
                         fail(
                             f"{path.relative_to(ROOT)} is missing cross-entity link {route}/{slug}"
                         )
+
+            # Every vehicle gallery keeps its full catalogue count but renders
+            # only a bounded card preview; the View All link preserves discovery.
+            vehicle_id = str(vehicle.get("id") or "").strip()
+            vehicle_product_ids = {
+                str(value).strip()
+                for value in (vehicle.get("products") or [])
+                if str(value).strip()
+            }
+            expected_gallery_counts: dict[str, int] = {}
+            for product in products:
+                product_id = str(product.get("id") or "").strip()
+                category_id = str(product.get("category_id") or "").strip()
+                if (
+                    product_id in vehicle_product_ids
+                    and product.get("active") is not False
+                    and category_id
+                ):
+                    expected_gallery_counts[category_id] = (
+                        expected_gallery_counts.get(category_id, 0) + 1
+                    )
+
+            gallery_pattern = re.compile(
+                r"""<section\b(?=[^>]*\bclass=["'][^"']*\bentity-product-gallery\b[^"']*["'])[^>]*>[\s\S]*?</section>""",
+                flags=re.I,
+            )
+            rendered_gallery_counts: dict[str, int] = {}
+            for gallery_match in gallery_pattern.finditer(page):
+                gallery = gallery_match.group(0)
+                id_match = re.search(r"""\bid=["']([^"']+)""", gallery, flags=re.I)
+                if not id_match:
+                    fail(f"{path.relative_to(ROOT)} has a product gallery without an ID")
+                gallery_id = id_match.group(1)
+                prefix = f"vehicle-{vehicle_id}-"
+                if not gallery_id.startswith(prefix):
+                    continue
+                category_id = gallery_id[len(prefix):]
+                expected_total = expected_gallery_counts.get(category_id)
+                if expected_total is None:
+                    fail(f"{path.relative_to(ROOT)} renders an unverified gallery {gallery_id}")
+
+                count_match = re.search(
+                    r"""<span\b(?=[^>]*\bclass=["'][^"']*entity-product-gallery__count[^"']*["'])[^>]*>\s*(\d+)""",
+                    gallery,
+                    flags=re.I,
+                )
+                if not count_match or int(count_match.group(1)) != expected_total:
+                    fail(
+                        f"{path.relative_to(ROOT)} gallery {gallery_id} must retain the full "
+                        f"catalogue total {expected_total}"
+                    )
+
+                card_count = len(re.findall(
+                    r"""<article\b(?=[^>]*\bclass=["'][^"']*\bproduct-card\b[^"']*["'])[^>]*>""",
+                    gallery,
+                    flags=re.I,
+                ))
+                expected_preview = min(expected_total, ENTITY_PRODUCT_GALLERY_PREVIEW_LIMIT)
+                if card_count != expected_preview:
+                    fail(
+                        f"{path.relative_to(ROOT)} gallery {gallery_id} renders {card_count} "
+                        f"cards; expected bounded preview of {expected_preview}"
+                    )
+
+                view_all = re.search(
+                    r"""<a\b(?=[^>]*\bclass=["'][^"']*entity-product-gallery__view-all[^"']*["'])[^>]*\bhref=["']([^"']+)""",
+                    gallery,
+                    flags=re.I,
+                )
+                href = view_all.group(1) if view_all else ""
+                if (
+                    f"vehicles={vehicle_id}" not in href
+                    or f"category_id={category_id}" not in href
+                ):
+                    fail(
+                        f"{path.relative_to(ROOT)} gallery {gallery_id} is missing its "
+                        "vehicle/category-filtered View All destination"
+                    )
+                rendered_gallery_counts[category_id] = expected_total
+
+            if rendered_gallery_counts != expected_gallery_counts:
+                fail(
+                    f"{path.relative_to(ROOT)} gallery groups do not match the vehicle's "
+                    "active catalogue product categories"
+                )
         checked += 1
 
     if checked != len(LANGUAGES):
@@ -292,9 +446,23 @@ def validate_generated_vehicle_entity_links() -> None:
 def main() -> None:
     validate_cross_entity_link_helpers()
     validate_generated_vehicle_entity_links()
+    validate_entity_bundle_assets()
     vehicles_path = ROOT / "assets/data/vehicles.json"
     vehicles = json.loads(vehicles_path.read_text(encoding="utf-8"))
     by_slug = {str(item.get("slug") or "").strip(): item for item in vehicles}
+
+    # Vehicle and brand bundles may refresh stale static images from the
+    # catalogue, but must never overwrite a validated card thumbnail with the
+    # full-resolution product-detail image.
+    for bundle_name in ("vehicle.js", "brand.js", "category.js"):
+        bundle_path = ROOT / "assets/js/bundles" / bundle_name
+        bundle = bundle_path.read_text(encoding="utf-8").replace(r"\/", "/")
+        if "product?.card_image_url" not in bundle:
+            fail(f"{bundle_path.relative_to(ROOT)} must prefer card_image_url")
+        if "assets/images/product-thumbnails/" not in bundle:
+            fail(f"{bundle_path.relative_to(ROOT)} must validate thumbnail paths")
+        if "product?.image_url" not in bundle:
+            fail(f"{bundle_path.relative_to(ROOT)} must retain the original-image fallback")
 
     css = (ROOT / "assets/css/bundles/vehicle.css").read_text(encoding="utf-8")
     gallery_rule = re.search(
@@ -329,6 +497,22 @@ def main() -> None:
         directory = ROOT / language / "vehicles"
         for path in sorted(directory.glob("*.html")):
             page = path.read_text(encoding="utf-8")
+            if path.stem in {"tata-signa", "tata-lpt", "tata-ace"}:
+                hero_image = re.search(
+                    r"""<div class=["']vehicle-image["']>\s*(<img\b[^>]*>)""",
+                    page,
+                    flags=re.I,
+                )
+                hero_tag = hero_image.group(1) if hero_image else ""
+                if not (
+                    re.search(r"""\bloading=["']eager["']""", hero_tag, flags=re.I)
+                    and re.search(r"""\bfetchpriority=["']high["']""", hero_tag, flags=re.I)
+                    and re.search(r"""\bwidth=["']400["']""", hero_tag, flags=re.I)
+                    and re.search(r"""\bheight=["']300["']""", hero_tag, flags=re.I)
+                ):
+                    fail(
+                        f"{path.relative_to(ROOT)} must eager-load its above-the-fold 400x300 vehicle hero image"
+                    )
             marker = "<!-- ENTITY_CONTEXT_VEHICLE -->"
             if page.count(marker) != 1:
                 fail(f"{path.relative_to(ROOT)} must contain exactly one vehicle context marker")

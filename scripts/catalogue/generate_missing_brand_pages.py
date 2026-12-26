@@ -24,6 +24,7 @@ from enrich_entities import (  # noqa: E402
     replace_static_product_grid,
     update_meta,
     update_page_title,
+    update_collection_page_name_from_title,
 )
 
 LANGUAGES = ("en", "hi", "bn")
@@ -73,9 +74,14 @@ def find_brand_shell(directory: Path, target: Path) -> tuple[str, Path]:
 def update_brand_routes(page: str, slug: str, language: str) -> str:
     current_url = f"{SITE}/{language}/brands/{slug}"
     language_urls = {
+        # Accept the prior language-only tags while the shared sync pass
+        # normalizes copied shells to the India-targeted language-region codes.
         "en": f"{SITE}/en/brands/{slug}",
         "hi": f"{SITE}/hi/brands/{slug}",
         "bn": f"{SITE}/bn/brands/{slug}",
+        "en-IN": f"{SITE}/en/brands/{slug}",
+        "hi-IN": f"{SITE}/hi/brands/{slug}",
+        "bn-IN": f"{SITE}/bn/brands/{slug}",
         "x-default": f"{SITE}/en/brands/{slug}",
     }
 
@@ -297,6 +303,7 @@ def create_missing_brand_pages() -> int:
             page = update_page_title(page, brand_page_title(brand.get("name"), language))
             page = update_meta(page, entity_meta_description("brand", brand, products, language))
             page = update_brand_identity(page, brand, products, language)
+            page = update_collection_page_name_from_title(page)
             page = replace_static_product_grid(
                 page,
                 entity_product_galleries("brand", brand, products, language),

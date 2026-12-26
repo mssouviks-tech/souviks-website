@@ -92,7 +92,9 @@ let fleetguardPriced=0,fleetguardUnpriced=0;
 for(const [id,record] of fleetguardApprovedById){
  const p=byId.get(id),q=projected.get(id),candidate=p?.gst_rate_candidate;
  if(!p||p.brand_id!=="fleetguard"||p.active!==true||!q) throw new Error("Fleetguard SKU missing or inactive in public projection "+id);
- if(p.gst_rate_percent!==18||p.gst_cgst_rate_percent!==9||p.gst_sgst_rate_percent!==9||p.gst_igst_rate_percent!==18||candidate?.total_rate_percent!==18||candidate?.invoice_ready!==true||candidate?.accountant_approval_required!==false||candidate?.accountant_approval_status!=="approved"||candidate?.status!=="candidate_for_accountant_review") throw new Error("Fleetguard accountant-approved GST rate/readiness mismatch "+id);
+ if(p.gst_rate_percent!==18||p.gst_cgst_rate_percent!==9||p.gst_sgst_rate_percent!==9||p.gst_igst_rate_percent!==18||candidate?.total_rate_percent!==18||candidate?.invoice_ready!==true||candidate?.accountant_approval_required!==false||candidate?.accountant_approval_status!=="approved"||candidate?.status!=="candidate_for_accountant_review") throw new Error("Fleetguard canonical accountant-approved GST rate/readiness mismatch "+id);
+  const publicCandidate=q.gst_rate_candidate;
+  if(publicCandidate?.total_rate_percent!==18||publicCandidate?.invoice_ready!==true||publicCandidate?.accountant_approval_required!==false||publicCandidate?.accountant_approval_status!=="approved"||publicCandidate?.status!=="candidate_for_accountant_review") throw new Error("Fleetguard public GST candidate projection mismatch "+id);
  if(String(record.hsn_code||"")!==String(p.hsn_code||"")) throw new Error("Fleetguard supplied HSN mismatch "+id);
  const hsnOverride=fleetguardHsnById.get(id);
  if(hsnOverride&&(p.hsn_code!==hsnOverride.hsn_code||p.hsn_classification_status!==hsnOverride.hsn_classification_status||p.hsn_confidence!==hsnOverride.hsn_confidence)) throw new Error("Fleetguard accountant HSN mapping was not applied "+id);

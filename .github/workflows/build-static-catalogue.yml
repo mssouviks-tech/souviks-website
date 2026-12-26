@@ -29,6 +29,12 @@ on:
       - "bn/products/**"
       - "hi/products/**"
       - "scripts/catalogue/build.py"
+      - "scripts/catalogue/apply_product_description_overrides.py"
+      - "scripts/catalogue/apply_vehicle_compatibility_overrides.py"
+      - "scripts/audit/test_tvs_girling_29068161_fitment_guard.py"
+      - "scripts/audit/test_entity_category_rendered_output.py"
+      - "assets/data/vehicle-compatibility-overrides-2026-12-05.json"
+      - "assets/data/product-description-overrides-2026-12-19.json"
       - "scripts/catalogue/build_browse_index.py"
       - "scripts/catalogue/internal_redirects.py"
       - "scripts/catalogue/apply_product_workbook_import.py"
@@ -83,6 +89,10 @@ on:
       - "scripts/regression/hsn-candidate-overrides.cjs"
       - "scripts/regression/gst-rate-candidate-contract.cjs"
       - "scripts/audit/site_quality.py"
+      - "scripts/audit/sync_business_hours.mjs"
+      - "scripts/audit/test_business_hours_consistency.mjs"
+      - "scripts/audit/test_local_business_schema.py"
+      - "assets/data/business-hours.json"
       - "scripts/audit/code_quality.py"
       - "eslint.config.js"
       - ".prettierrc.json"
@@ -140,9 +150,13 @@ jobs:
           import py_compile
           for path in (
               "scripts/catalogue/build.py",
+              "scripts/catalogue/apply_vehicle_compatibility_overrides.py",
               "scripts/catalogue/apply_global_availability_once.py",
               "scripts/catalogue/apply_sku_audit_overrides.py",
+              "scripts/catalogue/apply_product_description_overrides.py",
               "scripts/audit/test_sku_audit_compatibility.py",
+              "scripts/audit/test_tvs_girling_29068161_fitment_guard.py",
+              "scripts/audit/test_entity_category_rendered_output.py",
               "scripts/catalogue/build_browse_index.py",
               "scripts/catalogue/internal_redirects.py",
               "scripts/catalogue/apply_product_workbook_import.py",
@@ -241,7 +255,12 @@ jobs:
             node scripts/regression/hsn-stock-reference-crosswalk.cjs
             python3 scripts/audit/test_vehicle_page_layout.py
             python3 scripts/audit/test_sku_audit_compatibility.py
+            python3 scripts/audit/test_tvs_girling_29068161_fitment_guard.py
+            python3 scripts/audit/test_entity_category_rendered_output.py
             python3 scripts/audit/seo_contract.py
+            python3 scripts/audit/test_local_business_schema.py
+            node --check scripts/audit/sync_business_hours.mjs
+            node scripts/audit/test_business_hours_consistency.mjs
             python3 scripts/audit/site_quality.py
             python3 scripts/js/validate.py
             python3 scripts/audit/code_quality.py
@@ -260,6 +279,8 @@ jobs:
             # vehicle and sitemap validation reads the canonical catalogue.
             python3 scripts/catalogue/apply_sku_audit_overrides.py
             python3 scripts/catalogue/apply_global_availability_once.py
+            python3 scripts/catalogue/apply_product_description_overrides.py
+            python3 scripts/catalogue/apply_vehicle_compatibility_overrides.py
             python3 scripts/catalogue/enrich_entities.py
             python3 scripts/catalogue/build.py
             python3 scripts/audit/build_hsn_verification_worklist.py
@@ -284,6 +305,7 @@ jobs:
             python3 scripts/audit/prepare_mobile_listing_lcp.py
             python3 scripts/js/refresh_versions.py
             python3 scripts/catalogue/sync_root_homepage.py
+            node scripts/audit/sync_business_hours.mjs
             run_candidate_checks
           }
 

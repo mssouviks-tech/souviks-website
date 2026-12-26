@@ -98,7 +98,7 @@ def positive_price(value) -> float | None:
 def request_part_url(product: dict, lang: str) -> str:
     params = {
         "product_id": clean(product.get("id")),
-        "part_number": clean(product.get("part_number") or product.get("partNumber")),
+        "part_number": "" if product.get("suppress_public_part_number") else clean(product.get("part_number") or product.get("partNumber")),
         "product_name": clean(product.get("product_name") or product.get("name")),
         "brand": clean(product.get("brand_name") or product.get("brand")),
     }
@@ -115,7 +115,7 @@ def product_card_html(product: dict, lang: str, *, eager: bool = False) -> str:
     pid = clean(product.get("id"))
     name = clean(product.get("product_name") or product.get("name"))
     brand = clean(product.get("brand_name") or product.get("brand"))
-    part = clean(product.get("part_number") or product.get("partNumber"))
+    part = "" if product.get("suppress_public_part_number") else clean(product.get("part_number") or product.get("partNumber"))
     img, width, height, image_state = first_image(product)
     image_alt = name if image_state == "catalogue" else f"Product image unavailable for {name}"
 

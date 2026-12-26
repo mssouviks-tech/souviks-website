@@ -77,7 +77,7 @@ The first export-facing release is now live; the historical 13 December baseline
 - A broad HS 8708 heading is not a SKU classification. Customs classification and country-of-origin evidence require review for each selected item.
 - Do not promise shipping, fixed transit times or DDP without a confirmed lane, importer-side responsibilities and written forwarder/broker assumptions.
 - Do not change the existing domestic request-part path or domestic checkout to make the export journey work.
-- No external outreach, paid placements, memberships, budget commitments or export shipment promises without owner approval.
+- Non-paid partnership conversations are owner-approved as of 25 December 2026; retain counterparty verification, relevance and consent controls. No paid placements, memberships, fee-bearing event registrations or other cash commitments are authorised (budget ₹0). Export shipment promises remain subject to lane, product, customs, payment and serviceability verification.
 - Every checkpoint must pass its acceptance criteria and retain test/evidence links.
 
 ## Current execution state

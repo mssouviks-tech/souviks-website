@@ -151,7 +151,7 @@ def expected_canonical(path: Path) -> str:
 
 
 def expected_hreflang(path: Path) -> dict[str, str]:
-    """Return the four expected alternate URLs for a localized static page."""
+    """Return the reciprocal hreflang cluster for domestic and global export pages."""
     relative = path.relative_to(ROOT).as_posix()
     parts = Path(relative).parts
     if relative == "index.html" or relative == "en/index.html":
@@ -164,13 +164,10 @@ def expected_hreflang(path: Path) -> dict[str, str]:
         route = "/" + "/".join(route_parts)
     else:
         return {}
-
     if route == "/exports":
-        # alternate_values() canonicalizes BCP 47 tags to lowercase before comparison.
         language_codes = {"en": "en", "bn": "bn-in", "hi": "hi-in"}
     else:
-        language_codes = {"en": "en", "bn": "bn", "hi": "hi"}
-
+        language_codes = {"en": "en-in", "bn": "bn-in", "hi": "hi-in"}
     alternates = {
         language_codes[language]: (
             BASE + "/"
@@ -732,9 +729,9 @@ def main() -> int:
             product_name = str(product_record.get("product_name") or product_record.get("name") or "")
             product_brand = str(product_record.get("brand_name") or product_record.get("brand") or "")
             product_part = str(
-                product_record.get("manufacturer_part_number")
-                or product_record.get("part_number")
+                product_record.get("part_number")
                 or product_record.get("partNumber")
+                or product_record.get("manufacturer_part_number")
                 or ""
             )
             canonical = str(

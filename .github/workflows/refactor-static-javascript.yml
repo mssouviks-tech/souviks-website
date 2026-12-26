@@ -22,8 +22,9 @@ permissions:
   contents: read
 
 concurrency:
-  # Isolate validations per PR; a push on another PR must not cancel these checks.
-  group: souviks-static-js-validate-${{ github.event.pull_request.number || github.ref }}
+  # Isolate reusable invocations by caller and PR; separate validation pipelines
+  # must not cancel one another on the same pull request.
+  group: souviks-static-js-validate-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:

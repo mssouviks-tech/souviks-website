@@ -35,8 +35,10 @@ permissions:
   pull-requests: read
   issues: read
 
+# Reusable calls from different parent workflows must not cancel one another.
+# A newer run supersedes an older run only within the same caller and PR.
 concurrency:
-  group: souviks-preview-performance-${{ github.event.pull_request.number }}
+  group: souviks-preview-performance-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -566,6 +568,9 @@ jobs:
       - name: Validate India-targeted hreflang synchronization
         run: python scripts/audit/test_hreflang_sync.py
 
+      - name: Normalize generated public business hours
+        run: node scripts/audit/sync_business_hours.mjs
+
       - name: Validate public contact and LocalBusiness NAP
         run: python scripts/audit/test_local_business_schema.py
 
@@ -726,6 +731,18 @@ jobs:
             "main=http://127.0.0.1:4173/en/brands/tata-genuine-parts.html" \
             "PR=http://127.0.0.1:4174/en/brands/tata-genuine-parts.html" \
             "PR-no-font-files=http://127.0.0.1:4174/en/brands/tata-genuine-parts.html"
+
+      - name: Capture full-page mobile visuals for all priority categories
+        run: node scripts/regression/mobile-visual-screenshots.mjs http://127.0.0.1:4174
+
+      - name: Upload priority-category mobile visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: priority-category-mobile-visual-${{ github.run_id }}
+          path: mobile-visual/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload Tata Genuine Parts layout-shift evidence
         if: always()

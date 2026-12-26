@@ -32,7 +32,18 @@ def write_sitemap(filename: str, routes: list[str]) -> None:
 
 def main() -> None:
     brands = [b for b in load("brands.json") if b.get("active") is not False and clean(b.get("slug"))]
-    categories = [c for c in load("categories.json") if c.get("active") is not False and clean(c.get("slug"))]
+    products = [p for p in load("catalogue-index.json") if p.get("active") is not False and clean(p.get("slug"))]
+    active_category_ids = {
+        clean(p.get("category_id"))
+        for p in products
+        if clean(p.get("category_id"))
+    }
+    categories = [
+        c for c in load("categories.json")
+        if c.get("active") is not False
+        and clean(c.get("slug"))
+        and clean(c.get("id")) in active_category_ids
+    ]
     vehicles = [
         v for v in load("vehicles.json")
         if v.get("active") is not False
@@ -41,7 +52,6 @@ def main() -> None:
         and v.get("entity_type") != "compatibility_application"
         and int(v.get("product_count") or len(v.get("products") or [])) > 10
     ]
-    products = [p for p in load("catalogue-index.json") if p.get("active") is not False and clean(p.get("slug"))]
 
     entity_sets = {
         "brands.xml": ("brands", brands),

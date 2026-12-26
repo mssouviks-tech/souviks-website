@@ -9,6 +9,9 @@ on:
       - 'hi/**'
       - 'bn/**'
       - 'scripts/catalogue/**'
+      - 'scripts/deployment/**'
+      - 'package.json'
+      - '.node-version'
       - 'scripts/audit/test_product_checkout_actions.py'
       - 'scripts/audit/critical_build.py'
       - 'scripts/audit/performance_guard.py'
@@ -40,8 +43,10 @@ on:
 permissions:
   contents: read
 
+# Isolate reusable calls made by different parent workflows.
+# A newer run supersedes an older run only within the same caller and PR.
 concurrency:
-  group: souviks-final-regression-${{ github.event.pull_request.number || github.ref }}
+  group: souviks-final-regression-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -87,6 +92,9 @@ jobs:
         run: |
           python3 scripts/audit/build_hsn_verification_worklist.py
           python3 scripts/audit/test_hsn_verification_worklist.py
+
+      - name: Build and validate Cloudflare Pages deployment output
+        run: npm run build:pages
 
       - name: Start local static server
         run: |
@@ -140,6 +148,9 @@ jobs:
         run: node scripts/regression/hsn-stock-reference-crosswalk.cjs
       - name: Validate product-level HSN candidate schema and evidence parity
         run: node scripts/regression/hsn-candidate-overrides.cjs
+      - name: Apply approved Fleetguard canonical GST and HSN records
+        run: python3 scripts/catalogue/apply_fleetguard_additions.py
+
       - name: Validate GST rate candidates and invoice-safety controls
         run: node scripts/regression/gst-rate-candidate-contract.cjs
 
