@@ -123,9 +123,6 @@ def convert_product(record: dict) -> tuple[int, int, int]:
     fields["image"] = output_names[0]
     fields["primary_image"] = output_names[0]
     fields["image_url"] = f"/assets/images/products/{product_id}/{output_names[0]}"
-    fields["gallery_dimensions"] = {
-        name: [image.width, image.height] for name, (_, image) in zip(output_names, unique)
-    }
     return svg_count, len(output_names), len(gallery) - len(output_names)
 
 
