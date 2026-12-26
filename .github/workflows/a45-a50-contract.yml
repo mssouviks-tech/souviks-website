@@ -36,6 +36,12 @@ on:
         description: "Exact PR candidate commit to validate."
         required: true
         type: string
+  workflow_dispatch:
+    inputs:
+      candidate_ref:
+        description: "Exact generated candidate branch or commit to validate."
+        required: true
+        type: string
 
 permissions:
   contents: read

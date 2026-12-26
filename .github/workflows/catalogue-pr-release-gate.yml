@@ -22,12 +22,13 @@ on:
       - "supabase/migrations/**"
       - "supabase/functions/**"
       - "supabase/config.toml"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: souviks-catalogue-pr-${{ github.event.pull_request.number }}
+  group: souviks-catalogue-pr-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -298,7 +299,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: vehicle-application-audit-${{ github.event.pull_request.number }}
+          name: vehicle-application-audit-${{ github.event.pull_request.number || github.run_id }}
           path: artifacts/vehicle-application-audit/
           if-no-files-found: warn
           retention-days: 14
@@ -349,7 +350,7 @@ jobs:
       - name: Upload generated catalogue candidate patch
         uses: actions/upload-artifact@v4
         with:
-          name: catalogue-candidate-${{ github.event.pull_request.head.sha }}
+          name: catalogue-candidate-${{ github.event.pull_request.head.sha || github.sha }}
           path: artifacts/catalogue-candidate.patch
           if-no-files-found: error
           retention-days: 1
@@ -357,7 +358,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: seo-review-report-pr-${{ github.event.pull_request.number }}-${{ github.run_id }}
+          name: seo-review-report-pr-${{ github.event.pull_request.number || github.run_id }}-${{ github.run_id }}
           path: seo-review-report.json
           if-no-files-found: warn
           retention-days: 14
