@@ -60,6 +60,9 @@ for (const lang of langs) {
   assert.ok(html.includes(checkoutFaq[lang]), lang + " export page must distinguish domestic checkout from export RFQ");
   assert.ok(html.includes(documentsFaq[lang]), lang + " export page must explain shipment-specific document confirmation");
   assert.ok(html.includes('class="global-sourcing-catalogue-note"'), lang + " export page must explain that catalogue browsing is product identification, not an export quote");
+  for (const category of ["clutch-parts", "brakes", "air-system", "filters", "bearings"]) {
+    assert.ok(html.includes('href="/' + lang + '/categories/' + category + '"'), lang + " export family cards must link to the localized " + category + " category");
+  }
   assert.ok(html.includes('id="exportRequirementCount"') && html.includes('aria-live="polite"'), lang + " export page must expose a live requirement character counter");
   const partsField = html.match(/<textarea\b[^>]*\bid="exportParts"[^>]*>/i)?.[0] || "";
   const notesField = html.match(/<textarea\b[^>]*\bid="exportNotes"[^>]*>/i)?.[0] || "";
@@ -132,7 +135,7 @@ const refactor = read("scripts/js/refactor.py");
 const sitemap = read("sitemaps/pages.xml");
 const finalMatrix = read("scripts/regression/final-matrix.cjs");
 const exportCss = read("assets/css/bundles/exports.css");
-const leadDetailsMigration = read("supabase/migrations/20261223150000_export_rfq_unbounded_details.sql");
+const leadDetailsMigration = read("supabase/migrations/20261225172118_export_rfq_unbounded_details.sql");
 
 assert.ok(formRuntime.includes('const leadId = "RFQ-" + Date.now()'), "export RFQ must generate a reference accepted by attribution");
 assert.ok(formRuntime.includes('window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload)'), "export RFQ must send through the existing Souviks EmailJS service/template");

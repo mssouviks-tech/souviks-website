@@ -3,8 +3,8 @@
 **Foundation period:** 14 December 2026 – 14 March 2027 (90-day build)  
 **Observation:** 15 March – 13 May 2027 (approximately 60 days)  
 **Strategy source:** International SEO.pdf, prepared 13 December 2026.  
-**Repository:** `mssouviks-tech/souviks-website`  
-**Work branch:** `feat/international-export-seo-2027-12-13`
+**Repository:** mssouviks-tech/souviks-website  
+**Current documentation branch:** docs/international-seo-live-audit-2026-12-25
 
 ## Scope lock
 
@@ -12,7 +12,7 @@
 - Kenya and Caribbean shipments are examples of existing international activity, not geographic boundaries or the complete target-market list. Bangladesh and Sri Lanka are also research cases, not the only target countries.
 - Customer-facing RFQ intake should accept destination countries globally. Every order remains subject to SKU eligibility, supplier availability, export/import compliance, payment, freight serviceability and commercial approval.
 - Website: one global export hub and global RFQ journey. Add country or language pages only where unique buyer demand, product fitment, local context and operational evidence justify them.
-**Export-page language targeting:** retain the current `/en/`, `/hi/` and `/bn/` URL prefixes; do not create `/en-IN/`, `/hi-IN/` or `/bn-IN/` paths merely to express a regional hreflang target. The export hub is intended for buyers worldwide, so its English version uses `hreflang="en"` and is the `x-default`. Its Hindi and Bengali alternatives use `hreflang="hi-IN"` and `hreflang="bn-IN"` because those translations target Indian-language audiences. Keep these alternate links reciprocal and self-referential. The domestic India-targeted SEO cluster in PR #291 is a separate content/intent cluster; do not force the export English page to `en-IN` or mix alternate URLs between clusters.
+- **Export-page language targeting:** retain the current /en/, /hi/ and /bn/ URL prefixes; do not create /en-IN/, /hi-IN/ or /bn-IN/ paths merely to express a regional hreflang target. The export hub is intended for buyers worldwide, so its English version uses hreflang="en" and is the x-default. Its Hindi and Bengali alternatives use hreflang="hi-IN" and hreflang="bn-IN" because those translations target Indian-language audiences. Keep these alternate links reciprocal and self-referential. The domestic India-targeted SEO cluster in PR #291 is a separate content/intent cluster; do not force the export English page to en-IN or mix alternate URLs between clusters.
 - The source strategy's Bangladesh/Sri Lanka-only restriction applies to its initial 90-day controlled SEO pilot, not to the long-term company ambition. Preserve its quality gates and staged execution; use the current phase to build global readiness and a global market-prioritisation pipeline.
 - Product scope: main active catalogue is primary source; eligible imported-source engine and other parts may be offered on backorder with a maximum stated sourcing lead time of up to 45 days, subject to confirmation per item.
 - Commercial model: RFQ and written quotation in INR or USD; SKU-specific MOQ; advance payment; 15-day quote validity; buyer-selectable Incoterms subject to Souviks' ability to fulfil the selected term and a named place.
@@ -33,24 +33,41 @@
 - info@souviks.co.in receives enquiries; internal Souviks team verifies fitment.
 - Keyword prioritisation delegated to the SEO workstream.
 
-## Expanded market discovery (23 December 2026)
+## Current status — 25 December 2026
 
-Initial public-company research has been completed for Kenya and selected Caribbean markets as illustrative examples only. A global trade-signal scan now adds candidate markets across Africa, the Middle East, Asia-Pacific, Europe and the Americas. Neither export statistics nor competitor presence prove Souviks-specific demand; every market will be scored before dedicated SEO investment. See `global-market-prioritisation-2026-12-23.md` and `expanded-market-research-2026-12-23.md`.
+The first export-facing release is now live; the historical 13 December baseline below records what existed before implementation and is not the current website state.
 
-## First audit findings (13 December 2026)
+- PR #299 merged the worldwide export landing page and RFQ for English, Hindi and Bengali: /en/exports, /hi/exports, /bn/exports.
+- PR #305 added homepage discovery for all three languages, corrected RFQ privacy-checkbox sizing and supplied the complete Incoterms® 2020 selector with request-only guidance.
+- A live production smoke test on 25 December confirmed that the English, Hindi and Bengali homepages each link to their matching export hub. All three export pages return HTTP 200, are index/follow and self-canonical, expose the localized RFQ and destination/parts/notes/consent fields, and present all 11 Incoterms® 2020 rules plus a “Please advise” option. This was a non-submitting HTML/mobile-user-agent check; it does not count as keyboard, screen-reader, email-delivery or visual layout approval.
+- Live production checks on 25 December confirm all three export pages return HTTP 200, are indexable, self-canonical, use reciprocal hreflang alternates, have localized WebPage/BreadcrumbList schema and appear in the live pages sitemap.
+- The current hreflang mapping is intentional: global English (en and x-default), Indian Hindi (hi-IN) and Indian Bengali (bn-IN). Do not change this to bn-BD or en-IN without a genuinely localized regional page and an approved architecture decision.
+- Live country-level desktop and mobile SERP samples were captured for Bangladesh, Sri Lanka and Kenya, plus an initial Trinidad & Tobago sample. The research is a discovery sample, not a full first-two-page competitor audit or search-volume study. See [Live technical and market audit — 25 December 2026](live-technical-and-market-audit-2026-12-25.md).
+- Current GSC and GA4 are authenticated through Supermetrics. The correct GA4 property is 556058033, measurement ID G-FDLYP5QB8V (the ID configured in the site runtime). The GSC country totals and production-host GA4 findings are all-site signals, not export page performance. Export URLs have no measurable landing-page rows in the last 28 days; no generate_lead event has yet been observed in the production-host event list.
+- Production RFQ persistence was fixed on 25 December: Supabase migration 20261225172118_export_rfq_unbounded_details removes the stale 4,000-character truncation. A 5,001-character test payload was stored and verified, then removed. The repository migration filename/specification are synchronized in PR #309.
+- The current 25 December main catalogue snapshot contains 2,295 records (2,280 active). HSN/GST coverage exists, but source verification, origin, fitment approval, packing, export price and freight fields remain incomplete. See [SKU export-readiness baseline — 25 December 2026](sku-export-readiness-baseline-2026-12-25.md).
+- PR #311 fixed the Cloudflare Pages output-directory mismatch and was merged on 26 December 2026. Its Cloudflare preview succeeded, and the root page, all three export hubs, product catalogue JSON, sitemap and OpenAPI catalogue returned HTTP 200 in the deployed preview. The build now generates `dist/` from an explicit public-file allowlist while keeping Cloudflare Functions at repository root.
+- PRs #308, #309 and #310 have been synchronized with the corrected `main` branch; none is behind `main`. New GitHub validation/security scans and Cloudflare previews have started on their updated heads. PR #310's deployed-preview Lighthouse/cache checks are now able to proceed once its preview is ready. See [Preview deployment audit — 25 December 2026](preview-deployment-audit-2026-12-25.md).
+- Two buyer-guide drafts (clutch master-cylinder identification and air-brake/pneumatic parts identification) are prepared for internal technical review only. They are not public pages; see [Content rollout drafts — 25 December 2026](content-rollout-drafts-2026-12-25.md).
+- Kenya and Caribbean remain the first markets for deeper validation because Souviks' prior shipments have been owner-confirmed; the exact Caribbean country/island names are not yet in the research record. Bangladesh and Sri Lanka remain the controlled pilot markets.
+- This is not final market validation. Mobile SERP samples exist, but full competitor reviews and country search volumes remain open. Exact shipment history, destination serviceability, approved SKU evidence, Google URL Inspection, live RFQ/email and GA4 event testing, and manual accessibility review also remain open.
+- PR #291 is domestic SEO and is not part of this international workstream.
+- No country-specific landing pages have been published. No external outreach, paid placement or new market promise has been initiated.
 
-1. The proposed `/en/exports/` hub and the initial Bangladesh/Sri Lanka country-page paths return HTTP 404 in the live-site crawler. They are not published today.
-2. `/en/request-part` returns HTTP 200 but is marked `noindex,follow`; its current fields are a domestic request form and do not collect destination country/city/port or preferred transport.
-3. `/en/business-buyers` is an indexable, domestic-focused B2B page. Reuse its factual business-buyer explanation as source material, not as an export landing page.
-4. `/en/global-sourcing` is an existing indexable page for international procurement/import coordination for eligible Indian businesses. It is not an export-to-Bangladesh/Sri-Lanka service. Preserve it and prevent export intent from being conflated with import intent.
-5. The shipping policy says online checkout is currently intended for eligible Indian delivery addresses. International requests require destination/product eligibility, documentation, freight, duties and terms to be confirmed separately.
-6. The available GSC source is an archived workbook dated 13 December 2026, not live Search Console account access. Its daily chart contains 182 dates (13 June–11 December 2026) despite a filter label saying “Last 12 months”. Country rows and query/page exports are evidence samples, not a complete demand inventory.
-7. Repository product source is `assets/data/catalogue-index.json`. The current `main` snapshot contains 2,083 records, 2,068 active. It has HSN candidates and price/image coverage, but has no populated supplier, stock-route or country-of-origin fields. Weights/dimensions are sparse. A 30-row candidate pool is provided in `sku-candidate-pool.csv`; none is yet export-ready.
+## First audit findings (13 December 2026 — historical baseline)
+
+1. The proposed /en/exports/ hub and the initial Bangladesh/Sri Lanka country-page paths returned HTTP 404 in the original live-site crawler. They had not yet been published at that date.
+2. /en/request-part returned HTTP 200 but was marked noindex,follow; its current fields were a domestic request form and did not collect destination country/city/port or preferred transport.
+3. /en/business-buyers was an indexable, domestic-focused B2B page. Reuse its factual business-buyer explanation as source material, not as an export landing page.
+4. /en/global-sourcing was an existing indexable page for international procurement/import coordination for eligible Indian businesses. It is not an export-to-Bangladesh/Sri-Lanka service. Preserve it and prevent export intent from being conflated with import intent.
+5. The shipping policy said online checkout was intended for eligible Indian delivery addresses. International requests required destination/product eligibility, documentation, freight, duties and terms to be confirmed separately.
+6. The available GSC source was an archived workbook dated 13 December 2026, not live Search Console account access. Its daily chart contained 182 dates (13 June–11 December 2026) despite a filter label saying “Last 12 months”. Country rows and query/page exports were evidence samples, not a complete demand inventory.
+7. Repository product source was assets/data/catalogue-index.json. The 13 December main snapshot contained 2,083 records, 2,068 active. It had HSN candidates and price/image coverage, but no populated supplier, stock-route or country-of-origin fields. Weights/dimensions were sparse. A 30-row candidate pool was provided in sku-candidate-pool.csv; none was export-ready on that evidence.
 
 ## Tooling and evidence sources
 
-- Use the archived GSC workbook for the baseline until the owner provides a current export or approves Search Console access. Do not assume a GSC wizard exists.
-- Use the connected website crawler (Firecrawl) for sitemap/URL inventory, live HTTP/status/robots/meta checks, content capture and page-by-page verification. Do not assume TinyFish exists.
+- Use the authenticated GSC property through Supermetrics for current organic performance; the archived 13 December workbook remains the historical baseline. The OpenSEO project's native GSC connection is not connected, but the Supermetrics reporting connection is authenticated.
+- Use the connected website crawler (Firecrawl) for sitemap/URL inventory, live HTTP/status/robots/meta checks, content capture and page-by-page verification. Use the GA4 property that matches the website's configured measurement ID and filter to the production hostname; the property also receives local and Cloudflare preview traffic.
 - Use the canonical repository catalogue for internal product selection. Public pages must not expose internal stock IDs or restricted supplier/reference mappings.
 - Use country-specific keyword/SERP research across a global candidate-market universe. Do not represent keyword seeds or national trade statistics as confirmed demand for Souviks.
 
@@ -65,14 +82,22 @@ Initial public-company research has been completed for Kenya and selected Caribb
 
 ## Current execution state
 
-- Branch created from `main`.
-- Initial read-only GSC, repository and live-site audits performed.
-- Initial 30-SKU candidate pool drafted from active catalogue records; requires owner and product/compliance validation.
-- No export pages have been created or deployed; no export PR has been opened; no external outreach or spend has started.
+- Export hub and worldwide RFQ: implemented in PR #299 and live.
+- Homepage export discovery and the complete Incoterms selector: implemented in PR #305 and live.
+- Current production technical checks: English, Hindi and Bengali page status, indexing directives, canonicals, hreflang, localized schema and sitemap inclusion verified on 25 December.
+- Current reporting: GSC and GA4 accessed through Supermetrics. Export page landing-page data has not yet appeared in GSC/GA4; GSC has small international query/country samples, recorded in the audit.
+- Production RFQ long-text persistence: fixed and tested. Remaining analytics gate is an approved end-to-end RFQ whose GA4 generate_lead event appears in the correct production property.
+- Initial 30-SKU candidate pool: still screening-only. The newer catalogue-wide baseline quantifies weight, dimensions, fitment and source-evidence coverage, but supplier/stock route, provenance/origin, packed weights/dimensions and export economics require validation.
+- No country page or public product/export-readiness claim is approved by this documentation update.
+- No external outreach or spend has been started.
 
 See:
 - [Checkpoint register](checkpoint-register.md)
 - [Evidence baseline](evidence-baseline-2026-12-13.md)
+- [Live technical and market audit — 25 December 2026](live-technical-and-market-audit-2026-12-25.md)
+- [Analytics and product query addendum — 25 December 2026](analytics-and-product-query-addendum-2026-12-25.md)
+- [SKU export-readiness baseline — 25 December 2026](sku-export-readiness-baseline-2026-12-25.md)
+- [Content rollout drafts — 25 December 2026](content-rollout-drafts-2026-12-25.md)
 - [Open decisions](open-decisions.md)
 - [SKU candidate pool](sku-candidate-pool.csv)
 - [Initial market research](market-research-initial.md)
