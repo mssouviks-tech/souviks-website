@@ -3,7 +3,7 @@
 **Programme:** Souviks SEO Growth Programme 2027
 **Property:** `sc-domain:souviks.co.in`
 **Pull request:** #291 (Draft)
-**Status:** Partial evidence review; a complete referring-domain baseline is **not established**. No outreach or paid activity has been initiated.
+**Status:** Partial evidence review; a complete referring-domain baseline is **not established**. This is a point-in-time baseline dated 20 December 2026; no outreach or paid activity had been initiated by that date. The owner-approved no-cost outreach pass began on 26 December 2026 and is logged in `authority-outreach-register-2026-12-26.md`. No paid activity has been authorised or initiated.
 
 ## 1. Executive finding
 
