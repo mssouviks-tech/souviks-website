@@ -51,10 +51,10 @@ This satisfies the exact three-field website stock-readiness assertion in the ex
 
 Fresh item-level diagnostic queries confirmed the types of rejected offers and sample landing URLs:
 
-- **Inappropriate image policy:** eight affected items per destination in the current diagnostic snapshot, disapproved for Demand Gen/Discover. Review source images and product accuracy; do not replace a correct product image with a generic or misleading illustration.
-- **Landing page pending crawl:** five affected items per destination are disapproved pending processing. One Hindi destination sample is the K276 cross-holder flange-yoke page; the live URL fetches successfully through the public crawl, which does not prove that Google's own crawler has processed it.
-- **Price updated:** 60 items per destination, but source status is `NOT_IMPACTED`. The item sample includes products with rendered live PDPs. Treat this as a feed/page parity reconciliation queue, not an active disapproval.
-- Small-image and low-image-quality findings are separate from the disapproved image-policy and pending-crawl items. The current connector reports these as `NOT_IMPACTED`; do not conflate them with disapproved offers.
+- **Inappropriate image policy:** fresh item-level extraction returned four offer variants across three unique products (`SVKS000830`, `SVKS001325`, `SVKS002098`), each repeated across Demand Gen, Demand Gen on Discover, Free listings, Shopping ads and Video ads. Every returned row was `DISAPPROVED`. The aggregate diagnostics query reports eight products per destination, which does not reconcile with the four returned variants. Treat the item-level list as incomplete until a direct Merchant Center export resolves the difference. The 11 referenced product-gallery WebP files have not yet been visually inspected.
+- **Landing page pending crawl:** the latest item-level extraction returned one Hindi/IN variant (`SVKS000910` — K276 Cross Holder Flange Yoke – RSB 325) repeated across five destinations, with “Pending online store check” / `DISAPPROVED`. The aggregate query says five products per destination. The public Hindi URL fetches successfully, but that does not prove Google has crawled or approved it.
+- **Price updated:** 60 items per destination, but source status is `NOT_IMPACTED`. The item-level sample previously returned 12 unique product IDs. Treat this as a price/feed parity reconciliation queue, not an active disapproval.
+- Small-image aggregate warnings report 1,012 per destination for Shopping/Video, but the item-level query returned 422 unique IDs. Low-image-quality aggregate warnings report 10 per destination while the item-level extraction returned one ID. Both issue groups are `NOT_IMPACTED`; reconcile their item counts before claiming the queues are complete.
 
 ### Existing owner-authenticated Google Merchant API function
 
@@ -115,3 +115,9 @@ The Hindi item `SVKS000910` still shows `landing_page_pending_crawl` / “Pendin
 6. Do not invent a flat shipping amount. Use validated packed weight, destination and the actual carrier/service configuration.
 
 **Release status:** This refresh did not edit a feed, product, shipping service, return policy or Merchant Center setting. A feed/API write must be performed through the account's actual owner-controlled mechanism after item-level reconciliation; no unsupported bulk availability change is authorised by this report.
+
+
+## Item-level feed diagnostics and product-snippet follow-up — 26 December 2026
+
+A separate contact/metadata audit discovered a malformed English Current Sensor meta description for `SVKS001325`, with the same pattern in at least nine product snippets. The canonical product record contains the correct single `part_number` and `Haulage BSIII` application; the problem is caused by the snippet-generation logic, not missing or wrong catalogue fields. A shared builder fix and EN/HI/BN regression are in progress in PR #291. Check the generated output and production recrawl after release before closing the defect.
+
