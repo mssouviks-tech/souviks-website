@@ -60,17 +60,17 @@ The four Knowledge Centre drafts were owner-approved on 25 December and reconfir
 - ZF/SACHS commercial-vehicle clutches: https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/clutches/
 - ZF commercial-vehicle steering and chassis parts: https://aftermarket.zf.com/en/aftermarket-portal/our-portfolio/trucks-trailers-buses/products/steering-chassis-parts/
 
-## 4. Narrow source-note correction for the owner-approved Workstream C article
+## 4. Workstream C editorial source note — verified
 
-The editorial draft's source note currently says the ZF Aftermarket Product Catalog supports searching by vehicle and by part reference. The current public ZF pages support a narrower statement:
+A forced live retrieval of the cited ZF Product Catalog page on 26 December confirms that the existing article source note is accurate:
 
-- ZF's Product Catalog page describes improved product search and filtering and provides a separate “Search by Vehicle” path. The page text retrieved does not expressly document part-number lookup.
-- ZF's SDM365 page describes an online spare-parts catalogue including ZF commercial-vehicle transmissions, with access for registered users.
-- Cummins' parts-catalog announcement expressly says users can search using an engine/component serial number or part number, including Fleetguard filtration solutions; the current Cummins/Fleetguard overview directs users to parts.cummins.com.
+- The ZF page displays **“Search by Part Number or Keyword”** and a separate **Type of Vehicle** selector, including **Buses & Trucks**.
+- Its description explains the catalog offers product search and filtering. The article may accurately cite this page for both part-reference search and vehicle-type search.
+- ZF's SDM365 page describes an online spare-parts catalogue covering ZF transmissions for commercial vehicles, with registered-user access.
+- Cummins' Parts catalogue describes itself as the genuine online catalog for Cummins, Holset, Fleetguard and Onan parts.
 
-**Pre-submission action:** revise the source note (not the approved article body) so that ZF is cited for its product catalog/search-by-vehicle path and SDM365 commercial-vehicle transmission catalogue, and Cummins is cited for explicit serial-/part-number lookup including Fleetguard. Do not state that the ZF public page proves part-number lookup unless the reviewer verifies that feature directly within the current catalogue.
+**Decision:** no source-note correction is required in the owner-approved article. Preserve its current body and source notes. During Souvik Sadhu's assigned source review, he should still confirm that the linked pages remain accessible and that the source supports the sentence for which it is cited. The public catalogue's search feature does not prove Souviks product-to-vehicle fitment or an OEM/authorised relationship.
 
-The article body itself is a buyer-information checklist and does not make a product-fitment or repair claim. Nonetheless, the source note must accurately represent the source. The owner-approved text remains unchanged pending review.
 
 ## 5. Remaining publication and outreach gates
 
