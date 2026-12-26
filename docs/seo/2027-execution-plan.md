@@ -1057,3 +1057,37 @@ This dated addendum supersedes the 25 December measurement snapshots where the d
 ### Release boundary
 
 PR #291 must remain open and Draft until the consolidated code checks, generated output, production journey tests, reviewer/permission decisions and release workflow are complete. No merge, production release, public article submission, Merchant Center write or paid commitment is authorised by this update. The January–June 2027 SEO programme continues beyond this PR's technical closeout.
+
+## Live crawl and first-party blocker reconciliation — 26 December 2026
+
+See the full evidence and limits in [Live crawl, first-party reconciliation and blocker analysis — 26 December 2026](live-crawl-and-blocker-analysis-2026-12-26.md). This addendum supersedes earlier statements that first-party order reconciliation and the Merchant API write-path discovery had not yet been performed.
+
+### Technical crawl and category-title correction
+- [x] OpenSEO domain crawl of production completed 50 pages and discovered 8,148 URLs; 8,098 were left beyond its page limit. It returned 39 duplicate-title warnings covering 13 category groups across English, Hindi and Bengali, plus the crawl-limit warning. No other issue category was found in the 50-page sample.
+- [x] Added reviewed Hindi/Bengali category document and social-preview titles for all 13 category groups in `scripts/catalogue/enrich_entities.py`. The change only updates document title, OGP, Twitter and CollectionPage name. It does not alter the previously approved five English category H1s or any buyer-facing category copy.
+- [x] Added regression coverage for all 13 categories, three distinct locale titles and the 70-character cap in `scripts/audit/test_entity_titles.py`.
+- [ ] The generated preview and current-head CI must pass. Re-run the production crawl after a production release to confirm that the 39 live duplicate-title findings have cleared. The live crawl findings are not cleared just because a branch contains the generator fix.
+- [x] Spot-checked canonical, robots, hreflang and JSON-LD on the homepage, contact page, priority category/vehicle pages and representative PDPs. Sitemap and robots directives were crawlable. These spot checks are not a substitute for authenticated Google URL Inspection or selected-canonical results.
+- [ ] Production hours still show Mon–Sat 07:00–19:30 and Sunday 08:00–19:00. The approved branch standard is 07:00–19:30 every day; verify after deployment before changing external business citations.
+
+### First-party orders and GA4
+- [x] Queried production Supabase operational tables using aggregate-only SQL. Eight orders are present: three paid/processing/Cashfree PAID and five failed/cancelled/Cashfree EXPIRED. Three matching payment events are SUCCESS; all paid orders/payment events are dated 21 October 2026 UTC.
+- [x] Two RFQs and two sales-lead rows are present (both RFQ type; one in the last 90 days). All eight phone/email contact-intent events have no linked lead ID. GST invoice and freight quote tables currently contain zero rows.
+- [x] Compared with the 90-day production-host GA4 report: the period overlaps the paid orders, yet GA4 records zero transactions/revenue and no `purchase` event. This is a verified measurement gap. It is not evidence of no completed orders.
+- [ ] Implement and verify the live purchase event after server-confirmed PAID status, including transaction ID, deduplication and the approved GST-excluded item value/tax split. Verify a real test path through GA4 DebugView/Realtime and reconcile with Supabase.
+- [ ] Reconcile successful Request-a-Part/email delivery to a first-party lead record; contact clicks are not leads. Validate first-party invoice/freight record creation or document where those records are maintained if separate systems are authoritative.
+
+### Merchant Center — exact item and API-path findings
+- [x] The public product JSON contains 2,280 active products, with all three website availability fields set to `In Stock`. This satisfies the Google Merchant API Edge Function's website stock-readiness guard, but does not independently prove physical stock.
+- [x] Merchant Center reporting returns 2,101 language/feed rows: English AUTOPARTS 531 in stock; English IN 408 in stock and 364 with availability missing; Hindi IN 485 in stock and 313 out of stock. The English missing-availability item-level export has 364 unique product IDs, repeated across five disapproved destinations.
+- [x] Production Supabase has an active owner-authenticated `google-merchant-api` Edge Function with read actions, a read-only `previewExistingAvailability` action and a separate guarded bulk `syncExistingAvailability` action. The sync affects all active unique feed/language/offer variants in its plan, not only the 364 offers missing availability.
+- [ ] Obtain owner-authenticated `inspect`, `auditProducts` and `previewExistingAvailability` results. Reconcile primary/supplemental data sources and active feed/language variants before considering any sync. The connected tools expose the function source but not an Edge Function invoke action or owner JWT, so the preview was not run in this pass.
+- [ ] The item-level diagnostics query returned 3 product IDs for inappropriate image while the aggregate diagnostics count reports 8 per destination; small-image item-level results also differ from the aggregate count. Resolve these report differences with a fresh owner-authorized Merchant Center item-level export.
+- [ ] Review the pending-crawl product and the disapproved image-policy items one by one. Reconcile 12 price-updated product IDs; those notices currently show `NOT_IMPACTED`.
+- [ ] Confirm feed processing, account health, shipping services and return policy directly in Merchant Center. Supermetrics reporting is read-only and does not expose those account-level settings.
+
+### Google indexing, links and external dependencies
+- [ ] OpenSEO GSC is disconnected. Supermetrics supplies Search Analytics, but not URL Inspection verdicts or the dedicated Links report tables. Connect Google Search Console in an authorised session or use the corresponding owner-authorised API; export Top linking sites/pages/text directly from Search Console.
+- [ ] Keep the editorial on hold pending source/claim review, final author/byline and company attribution, written zero-fee publisher terms and rights-cleared assets. Public editorial rules alone do not establish free placement.
+- [ ] DSIA office verification remains phone-first; the Government ITI IMC enquiry has been sent and the alternate official institutional contact should only be used after allowing the existing enquiry to be answered. Directory edits remain owner-account gated.
+- [x] Cash spend remains ₹0. No paid tool upgrade, link placement, membership, travel or listing fee has been incurred.
