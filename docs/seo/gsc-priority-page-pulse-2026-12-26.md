@@ -34,7 +34,7 @@ Separate exact-URL GSC query exports were run for each of the seven pages for 27
 | Suspension & Steering | 0 / 473 | “drag link manufacturer in india”: 8 impressions, 0 clicks, position 41.88. “steering yoke & teeth manufacturer”: 10 impressions, 0 clicks, position 34.50; supplier variant: 10 impressions, 0 clicks, position 30.60. |
 | Tata Genuine Parts | 3 / 377 | Reference 885425092829: 1 click / 11 impressions, position 7.00. Broad “tata genuine parts”: 9 impressions, 0 clicks, position 68.22. |
 | TVS Girling | 10 / 644 | Reference 29933457: 1 click / 10 impressions, position 4.00. Broad “tvs girling”: 30 impressions, 0 clicks, position 6.83. Catalogue and part-number-search variants had 2 impressions each and no clicks. |
-| Tata Signa | 13 / 652 | “tata signa parts”: 11 impressions, 0 clicks, position 12.82. “tata signa spare parts price list”: 12 impressions, 0 clicks, position 10.58. “tata signa parts catalogue”: 11 impressions, 0 clicks, position 12.82. |
+| Tata Signa | 13 / 652 | “tata signa parts”: 11 impressions, 0 clicks, position 12.82. “tata signa spare parts price list”: 12 impressions, 0 clicks, position 10.58. “tata signa parts catalogue”: 8 impressions, 0 clicks, position 18.38. |
 | Tata LPT | 4 / 353 | Named terms were sparse (544597504003c7: 2 impressions; “master cyl”: 1; “tata prima 2825.k”: 1), all with no clicks. |
 | Tata Ace | 3 / 366 | “tata ace body parts price list”: 1 click / 10 impressions, position 29.20. “tata ace ht spare parts price list”: 1 click / 4 impressions, position 11.25. “tata ace spare parts list”: 20 impressions, 0 clicks, position 34.80. |
 
