@@ -161,6 +161,22 @@ Destination diagnostics report:
 
 The `price_updated`, small-image and low-image-quality rows should not be reported as active disapprovals when the source says `NOT_IMPACTED`.
 
+### Demand Gen image disapprovals — 26 December follow-up
+
+The refreshed item-level diagnostic contained four `Inappropriate image` disapprovals, all on **Demand Gen** (none on Free listings):
+- `SVKS000830` — Tata Genuine Parts 886733000041 Oil Seal Frt Hub BS3/4/6 (EN).
+- `SVKS001325` — Leyparts X7826200 Current Sensor (EN).
+- `SVKS002098` — Leyparts FMA03200 Load Sensing Valve for 10x4 (EN and HI).
+
+The live PDPs load their product galleries from:
+- `/assets/images/products/SVKS000830/1.webp` through `4.webp`;
+- `/assets/images/products/SVKS001325/1.webp` through `3.webp`;
+- `/assets/images/products/SVKS002098/1.webp` through `4.webp`.
+
+The page crawl confirms the gallery paths are present, but this research session could not retrieve the actual image binaries for visual inspection or inspect Google's image-specific policy feedback. Therefore, it is not yet possible to distinguish a disallowed overlay/mark, a mismatched image, a generated/illustrative asset issue or a false-positive classification. Do not replace all galleries or remove valid product assets based only on the generic issue code. These 11 actual WebP files remain a manual Merchant Center asset-review queue; inspect each image and Google's issue detail before changing them.
+
+The Hindi item `SVKS000910` still shows `landing_page_pending_crawl` / “Pending online store check” in Free listings. Firecrawl could retrieve its public Hindi product page successfully, but that does not prove Google completed its review. Recheck after Google's next crawl; do not duplicate the product or change its availability to clear this status.
+
 ### Website source of truth and the existing API path
 
 The public website's `/assets/data/products.json` was retrieved and parsed. It contains 2,280 active products. Every active record has all three fields—`availability`, `availability_status` and `stock_status`—set to `In Stock`. This satisfies the stock-readiness assertion in the deployed Merchant API Edge Function; it does not prove current physical warehouse inventory.
@@ -238,7 +254,7 @@ Supabase's live health advisor reported a critical Edge Function error-rate aler
 
 A two-hour request aggregate returned 129 POST requests, all `curl/8.18.0`, from US-based Microsoft/AWS infrastructure; all received the same guarded 503. No browser user-agent was observed in that window. The function logs confirm the code `checkout_not_enabled` and the configured user-facing fallback asks buyers to request a quotation. This is automated probing of an intentionally disabled payment path, not evidence of 129 customer checkout failures.
 
-**No change made:** leave `CASHFREE_CHECKOUT_ENABLED` off. Do not enable live or sandbox checkout as a way to clear a health alert. A separate, narrowly scoped follow-up may return a non-5xx conflict/disabled status for this deliberate feature gate, or suppress this known code in health monitoring, but that changes API semantics and is not included in the SEO PR.
+**No production change made:** leave `CASHFREE_CHECKOUT_ENABLED` off. Do not enable live or sandbox checkout as a way to clear a health alert. A separate source-only Draft PR, [#320](https://github.com/mssouviks-tech/souviks-website/pull/320), now changes only this intentional `checkout_not_enabled` response from 503 to 409 Conflict, preserves the fail-closed gate and buyer message, and updates the no-order source contract. Its deployed preflight accepts the legacy live 503 with a warning until the Edge Function is separately released. PR #320 is not merged and no Edge Function was deployed.
 
 ### SECURITY DEFINER advisory: verified access boundaries
 
