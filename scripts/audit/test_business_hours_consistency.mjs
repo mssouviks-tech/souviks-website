@@ -33,7 +33,7 @@ const fixture = [
 ].join("\n");
 
 const fixtureResult = normalizeHtml(fixture, schedule);
-assert.match(fixtureResult.html, /08:30 AM/ === false ? /x/ : /07:00 AM – 07:30 PM/);
+assert.match(fixtureResult.html, /07:00 AM – 07:30 PM/);
 assert.doesNotMatch(fixtureResult.html, /08:00 AM|08:30 AM/);
 assert.equal(fixtureResult.stats.footerLists, 1);
 assert.equal(fixtureResult.stats.sundayCards, 1);

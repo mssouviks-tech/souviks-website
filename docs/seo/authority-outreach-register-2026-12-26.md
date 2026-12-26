@@ -62,11 +62,11 @@ The live official website currently publishes the following contact information:
 - WhatsApp / mobile: +91 79082 15701
 - Full postal address in Privacy Policy / structured business identity: CN-119(2), Souviks Building, Beside NH-2, Andal More, Andal, West Bengal 713321, India.
 
-**Hours discrepancy requiring website-side reconciliation:** the homepage/contact route shows Sunday 08:00–19:00, while the separate contact.html/about.html output shows Sunday 08:30–19:00. Monday–Saturday is shown as 07:00–19:30. Do not choose either Sunday value for BharatiBiz or another external directory until the canonical source is corrected and all locale pages/schema agree.
+**Business-hours owner decision — 26 December 2026:** the owner selected one schedule for every day: **Monday–Sunday, 07:00 AM–07:30 PM (Asia/Kolkata)**. This is now recorded as canonical data in `assets/data/business-hours.json`. The deployment entry point normalizes all static HTML footer blocks, the three localized Sunday contact cards and the four homepage LocalBusiness JSON-LD records from that single source. The code is staged in PR #291 and is **not live until the PR's release and deployment**. Until that rollout succeeds, the previously published Sunday hours may still appear on the production site.
 
 The Terms page identifies Souviks as the trade name of a proprietorship owned by Chandrani Sadhu. Any directory field asking for the legal proprietor/entity should be completed from the current business registration record, not inferred from the Procurement Head's outreach signature.
 
-**Correction sequence:** first reconcile the website's canonical contact/hours/address values; then confirm BharatiBiz account ownership; then edit only the owner-controlled listing and verify the public result. No external directory edit is authorised or performed by this register.
+**Correction sequence:** first complete the first-party website release and verify all seven-day visible hours and structured data; then confirm BharatiBiz account ownership; then edit only the owner-controlled listing and verify the public result. No external directory edit is authorised or performed by this register.
 
 ## 4. Outreach propositions and message rules
 
