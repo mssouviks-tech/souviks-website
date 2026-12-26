@@ -26,7 +26,7 @@ BOILERPLATE_PATTERNS = (
 )
 TAG_RE = re.compile(r"<[^>]+>")
 SPACE_RE = re.compile(r"\s+")
-SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
+SENTENCE_SPLIT_RE = re.compile(r"(?<!No)(?<=[.!?])\s+(?=[A-Z0-9])", flags=re.IGNORECASE)
 
 META_SUFFIXES = {
     "en": "Check part fitment, current price and availability with Souviks.",
@@ -396,7 +396,11 @@ def build_product_meta_description(
 
     detail_lower = detail.casefold()
     if identity and detail_lower.startswith(identity.casefold()):
-        detail = identity_lead + detail[len(identity):]
+        # The factual product description may already contain the exact
+        # "(Part No. ...)" suffix. Add it only when the description does not;
+        # duplicating it can push the real first sentence beyond the snippet cap.
+        if not part or part.casefold() not in detail_lower:
+            detail = identity_lead + detail[len(identity):]
     elif identity and identity.casefold() not in detail_lower:
         detail = f"{identity_lead}. {detail}".strip()
     elif part and part.casefold() not in detail_lower:
