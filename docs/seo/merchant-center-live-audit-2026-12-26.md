@@ -33,6 +33,49 @@ These are language/feed-label item rows, not unique catalogue SKUs. The Hindi IN
 
 Counts repeat across destinations. For example, the missing-availability figure must not be multiplied by five and reported as 9,100 unique affected products. The empty diagnostic row returned 6,354 records without an issue code or description; it is not classified as an issue.
 
+## Additional source-of-truth and API-path audit — 26 December 2026
+
+### Public website catalogue stock fields
+
+The live public `/assets/data/products.json` was retrieved and parsed after the feed snapshot. It contains **2,280 active product records**. All 2,280 have each of these fields set to `In Stock`:
+
+- `availability`
+- `availability_status`
+- `stock_status`
+
+This satisfies the exact three-field website stock-readiness assertion in the existing Google Merchant API Edge Function. It confirms the website's machine-readable state; it does not independently prove physical warehouse quantities or ability to fulfil every order.
+
+### Item-level Merchant diagnostics sampled
+
+Fresh item-level diagnostic queries confirmed the types of rejected offers and sample landing URLs:
+
+- **Inappropriate image policy:** eight affected items per destination in the current diagnostic snapshot, disapproved for Demand Gen/Discover. Review source images and product accuracy; do not replace a correct product image with a generic or misleading illustration.
+- **Landing page pending crawl:** five affected items per destination are disapproved pending processing. One Hindi destination sample is the K276 cross-holder flange-yoke page; the live URL fetches successfully through the public crawl, which does not prove that Google's own crawler has processed it.
+- **Price updated:** 60 items per destination, but source status is `NOT_IMPACTED`. The item sample includes products with rendered live PDPs. Treat this as a feed/page parity reconciliation queue, not an active disapproval.
+- Small-image and low-image-quality findings are separate from the disapproved image-policy and pending-crawl items. The current connector reports these as `NOT_IMPACTED`; do not conflate them with disapproved offers.
+
+### Existing owner-authenticated Google Merchant API function
+
+The production Supabase project contains an active Edge Function, `google-merchant-api`, version 7, with JWT verification enabled. Its source supports:
+- `inspect` and `auditProducts` for read-only Merchant Center data-source/product inspection.
+- `previewExistingAvailability` for a read-only count of unique active `offerId + contentLanguage + feedLabel` variants, current availability states and variant counts by feed/language.
+- `syncExistingAvailability` for the separate bulk supplemental-input write, which sets every active variant returned by that plan to `IN_STOCK`.
+- `previewMissingProducts` and `syncMissingProducts` for a separate English/IN feed workflow.
+
+The bulk sync is protected by an authenticated owner/admin JWT, a specific owner-email check and an explicit confirmation field. The Edge Function requires the existing API supplemental source to be present before the availability overlay is prepared. The sync will process all active variants returned by the Merchant Center product list, not merely the 364 English rows with missing availability. It may therefore affect currently in-stock, out-of-stock and unset offers across feeds/languages. **Do not run it on the strength of the aggregate report alone.**
+
+The connected Supabase tools expose function source and database access but do not expose an Edge Function invocation action or an authenticated owner JWT. The live `previewExistingAvailability` action was not run. This is the remaining access step before any availability write—not an absence of Merchant API code.
+
+### Corrective sequence
+
+1. Run the owner-authenticated `inspect` and `auditProducts` read actions, recording active/archived variants, primary and supplemental data sources, feed labels, content languages and current availability.
+2. Run `previewExistingAvailability`; compare its unique variant counts/current availability distribution with the Supermetrics feed report. Confirm the supplemental source belongs to the intended India offer scope before authorising a bulk write.
+3. If preview demonstrates that the existing offers are intended to be represented as `IN_STOCK` under the approved website policy, the owner can explicitly approve the guarded sync. Otherwise, prepare an offer-level correction list and use accurate status per variant. Do not bulk-set OOS products to In Stock when Souviks cannot fulfil them.
+4. After any approved sync, rerun `auditProducts` and Merchant diagnostics after processing. Verify the missing-availability disapprovals clear and that Hindi/English/other feed variants do not conflict.
+5. Review the eight image-policy items and five pending-crawl items individually. Correct only the image or landing URL that is actually wrong.
+6. Reconcile the 60 non-impacting price-update items with the rendered selling price, GST treatment and feed currency.
+7. Confirm account-level shipping service, return policy and account health directly in Merchant Center. These settings are not exposed by the current Supermetrics data model or the source portions inspected here.
+
 ## Required corrective work
 
 1. Identify the actual owners and update paths for the English IN, Hindi IN and AUTOPARTS feeds. Reconcile by Merchant Center item ID against the website source of truth before changing availability.
