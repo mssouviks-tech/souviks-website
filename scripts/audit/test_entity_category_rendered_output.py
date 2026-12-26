@@ -352,6 +352,43 @@ class GeneratedCategoryTitleTests(unittest.TestCase):
                     )
 
 
+    def test_empty_cooling_pump_category_is_retained_but_not_indexed_or_surfaced(self) -> None:
+        record = self.categories["cooling-pump"]
+        self.assertIs(record.get("active"), True)
+        self.assertEqual(record.get("product_count"), 0)
+        self.assertEqual(
+            sum(
+                1 for product in self.catalogue
+                if product.get("active") is not False
+                and product.get("category_id") == "cooling-pump"
+            ),
+            0,
+        )
+
+        sitemap = (ROOT / "sitemaps" / "categories.xml").read_text(encoding="utf-8")
+        for language in ("en", "hi", "bn"):
+            with self.subTest(language=language):
+                page_path = ROOT / language / "categories" / "cooling-pump.html"
+                parser = CategoryPageParser()
+                parser.feed(page_path.read_text(encoding="utf-8"))
+                self.assertIn("noindex", parser.metadata.get("robots", "").casefold())
+                self.assertIn("follow", parser.metadata.get("robots", "").casefold())
+                self.assertEqual(
+                    parser.canonical,
+                    f"https://www.souviks.co.in/{language}/categories/cooling-pump",
+                )
+                self.assertNotIn(
+                    f"https://www.souviks.co.in/{language}/categories/cooling-pump",
+                    sitemap,
+                )
+
+                listing = (ROOT / language / "categories.html").read_text(encoding="utf-8")
+                self.assertNotIn(
+                    f'href="/{language}/categories/cooling-pump"',
+                    listing,
+                )
+
+
 class EntityProductGalleryOrderingTests(unittest.TestCase):
     def test_gallery_order_matches_query_priorities_and_catalogue_coverage(self) -> None:
         def group_rows(group_id: str, group_name: str, count: int, field: str) -> list[dict]:
