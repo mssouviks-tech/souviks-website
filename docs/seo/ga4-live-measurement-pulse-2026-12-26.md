@@ -84,4 +84,3 @@ The 8 phone/email contact-intent events represent click intent rather than submi
 A separate production-host GA4 query was run for the 90-day window ending 25 December 2026. It returned 12,062 `page_view`, 10,120 `session_start`, 1,515 `view_item`, 631 `search`, 134 `form_start`, 54 `add_to_cart`, 19 `form_submit`, 17 `begin_checkout`, 28 `whatsapp_click`, 26 `request_part_click`, 6 `phone_click`, 3 `rfq_click`, and 2 `email_click` events. It returned no `purchase` event and zero transactions/revenue.
 
 This confirms the absence of purchase events in the measured GA4 window; it does not by itself establish missing production events because the three October 21 order/payment rows have not been proven to originate from production rather than sandbox mode. Verify deployed Cashfree mode before classifying them as customer transactions or treating the GA4 absence as a production conversion defect.
-
