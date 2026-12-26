@@ -55,6 +55,36 @@ class ProductSeoTests(unittest.TestCase):
         self.assertIn("Tata Prima 430", improved)
         self.assertNotIn("before ordering", improved.lower())
 
+    def test_part_number_abbreviation_does_not_split_application_snippet(self) -> None:
+        product = {
+            "id": "SVKS001325",
+            "brand_name": "Leyparts",
+            "product_name": "Current Sensor",
+            "name": "Current Sensor",
+            "part_number": "X7826200",
+            "category_name": "Electricals",
+            "subcategory_name": "Sensor",
+            "description": (
+                "Leyparts Current Sensor (Part No. X7826200) is listed in Souviks' "
+                "Sensor range within Electricals. Recorded applications: Haulage BSIII."
+            ),
+            "applications": ["Haulage BSIII"],
+            "vehicles": [],
+        }
+
+        for language in ("en", "hi", "bn"):
+            with self.subTest(language=language):
+                snippet = build_product_meta_description(product, language=language)
+                self.assertGreaterEqual(len(snippet), 70)
+                self.assertLessEqual(len(snippet), 158)
+                self.assertEqual(snippet.count("X7826200"), 1)
+                self.assertIn("Haulage BSIII", snippet)
+                self.assertNotRegex(
+                    snippet,
+                    r"\\(Part No\\.\\s*Application:",
+                )
+                self.assertNotIn("(Part No. X7826200) (Part No.", snippet)
+
     def test_brand_part_number_precedes_oem_cross_reference_in_snippet(self) -> None:
         product = {
             "id": "SVKS000347",
