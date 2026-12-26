@@ -53,8 +53,8 @@
 
 ## Authority and business profile
 
-- [Authority outreach pack](authority-outreach-pack.md) — BCC&I, DCCI, ICC and industry-prospect research; draft outreach messages; no contact or spend initiated.
-- [Authority outreach register — 26 December 2026](authority-outreach-register-2026-12-26.md) — refreshed first-wave chambers, MSME, ITI and editorial prospects; source-verified contact routes, qualification questions, BharatiBiz citation correction and the ₹0/no-contact execution boundary.
+- [Authority outreach pack](authority-outreach-pack.md) — BCC&I, DCCI, ICC and industry-prospect research, approved no-cost outreach guardrails and current execution state.
+- [Authority outreach register — 26 December 2026](authority-outreach-register-2026-12-26.md) — dated contact verification, 11-organisation/12-topic dispatch log, inbox reconciliation, BharatiBiz citation correction gates and remaining owner/third-party dependencies.
 - [Souviks industry profile draft](souviks-industry-profile-draft.md) — factual internal profile; confirm business details before external distribution.
 
 ## Working rules
