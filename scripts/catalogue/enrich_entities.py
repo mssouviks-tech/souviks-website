@@ -2431,7 +2431,7 @@ def enrich_entity_pages(kind, data, catalogue, entity_indexes):
                 # Keep empty taxonomy categories available for future product
                 # imports, but do not promote a zero-product page to search.
                 # Re-enable it automatically as soon as an active product is mapped.
-                robots_pattern = r'(<meta\\s+name=["\\']robots["\\']\\s+content=["\\'])[^"\\']*([\\'])'
+                robots_pattern = r'(<meta\s+name=["\']robots["\']\s+content=["\'])[^"\']*(["\'])'
                 robots_value = (
                     "index,follow,max-image-preview:large"
                     if products
