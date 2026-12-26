@@ -323,8 +323,30 @@ class CategoryPageTitleTests(unittest.TestCase):
             with self.subTest(category=category_id):
                 item = by_id[category_id]
                 self.assertEqual(category_page_title(item, "en"), title)
-                self.assertEqual(category_page_title(item, "hi"), "")
-                self.assertEqual(category_page_title(item, "bn"), "")
+                expected_localized = {
+                    "filters": {
+                        "hi": "कमर्शियल वाहन फ़िल्टर पार्ट्स | Souviks",
+                        "bn": "কমার্শিয়াল গাড়ির ফিল্টার পার্টস | Souviks",
+                    },
+                    "brakes": {
+                        "hi": "ट्रक और बस ब्रेक पार्ट्स | Souviks",
+                        "bn": "ট্রাক ও বাসের ব্রেক পার্টস | Souviks",
+                    },
+                    "bearings": {
+                        "hi": "कमर्शियल वाहन बेयरिंग्स | Souviks",
+                        "bn": "কমার্শিয়াল গাড়ির বেয়ারিংস | Souviks",
+                    },
+                    "clutch-parts": {
+                        "hi": "ट्रक क्लच पार्ट्स | Souviks",
+                        "bn": "ট্রাক ক্লাচ পার্টস | Souviks",
+                    },
+                    "suspension-steering": {
+                        "hi": "ट्रक सस्पेंशन और स्टीयरिंग पार्ट्स | Souviks",
+                        "bn": "ট্রাক সাসপেনশন ও স্টিয়ারিং পার্টস | Souviks",
+                    },
+                }
+                self.assertEqual(category_page_title(item, "hi"), expected_localized[category_id]["hi"])
+                self.assertEqual(category_page_title(item, "bn"), expected_localized[category_id]["bn"])
                 expected_h1 = {
                     "filters": "Commercial Vehicle Filters",
                     "brakes": "Truck & Bus Brake Components",
@@ -361,9 +383,24 @@ class CategoryPageTitleTests(unittest.TestCase):
                     "seo": {"title": title, "apply_title_to_page": True},
                 }
                 self.assertEqual(category_page_title(item, "en"), title)
-                self.assertEqual(category_page_title(item, "hi"), "")
-                self.assertEqual(category_page_title(item, "bn"), "")
+                self.assertTrue(category_page_title(item, "hi"))
+                self.assertTrue(category_page_title(item, "bn"))
                 self.assertLessEqual(len(title), 70)
+
+    def test_every_category_has_unique_localized_document_titles(self) -> None:
+        categories = json.loads(
+            (ROOT / "assets" / "data" / "categories.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(len(categories), 13)
+        for item in categories:
+            with self.subTest(category=item["id"]):
+                english = category_page_title(item, "en") or f'{item["name"]} | Souviks'
+                hindi = category_page_title(item, "hi")
+                bengali = category_page_title(item, "bn")
+                self.assertTrue(hindi)
+                self.assertTrue(bengali)
+                self.assertEqual(len({english, hindi, bengali}), 3)
+                self.assertLessEqual(max(len(english), len(hindi), len(bengali)), 70)
 
     def test_ignores_unapproved_legacy_category_titles(self) -> None:
         item = {
