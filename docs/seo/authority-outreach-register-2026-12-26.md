@@ -2,10 +2,10 @@
 
 **Programme:** Souviks SEO Growth Strategy 2027  
 **PR:** #291 — Draft; consolidated merge only  
-**Research refresh:** 26 December 2026  
+**Research and dispatch refresh:** 26 December 2026  
 **Business approval:** non-paid initial outreach approved on 25 December 2026  
 **Cash budget:** ₹0  
-**Operational status:** ten organisation-level no-cost enquiries attempted on 26 December; eleven email messages sent including one Knorr-Bremse reroute after a 550 5.4.1 rejection; internal editorial draft prepared; no listing edit, article submission, membership application, event registration or paid commitment has been made.
+**Operational status:** 11 distinct organisations covered through 12 enquiry topics and 13 outgoing messages by 26 December (the total includes two separate Bengal Chamber topics and the Knorr-Bremse failed-address attempt plus reroute). The 26 December inbox check found no substantive prospect reply; the only inbound item was the Knorr-Bremse 550 5.4.1 delivery failure. Editorial draft remains internal; no listing edit, article submission, membership application, event registration or paid commitment has been made.
 
 ## 1. Workstream objective
 
@@ -25,8 +25,9 @@ The order below reflects relevance and the ability to begin with a no-cost enqui
 | P1 | Mobility HyperDrive | Editorial submissions: editorials@mobilityhyperdrive.in; subject line “Content Submission”. | Pitch a practical, non-promotional article: “The information a workshop should provide to identify a commercial-vehicle replacement part correctly.” | Ask whether they consider unpaid editorial submissions, whether a company-affiliated procurement contributor is eligible, whether any fee/sponsored package is involved, and what disclosure/byline terms apply. No guaranteed link or placement. | Public editorial guidelines and address verified 26 Dec; no-fee editorial-route enquiry sent 26 Dec; no article submitted. |
 | P1 | Coach Builders India | coachbuildersindia@gmail.com; subject line “Submission”. | Pitch a bus/fleet-focused buyer checklist on identifying a replacement component from the vehicle variant, installed reference and clear component photographs. | Guidelines request original 800–1,500-word copy, a short bio/headshot and rights-cleared images. Confirm there is no submission or publication fee and agree any use of Souviks/company links before preparing a full article. | Public contributor guidelines and address verified 26 Dec; no-fee editorial-route enquiry sent 26 Dec; no article submitted. |
 | P2 | Truck Bus India | media@truckbusindia.com; general contact info@truckbusindia.com; +91-877-006-8416. | Ask whether the editorial desk accepts non-paid, source-led explainers or procurement-side commentary for truck and bus readers. | No detailed contributor policy or fee terms were confirmed. Ask about editorial standards, commercial disclosure, link policy and any fee before submitting material. | Public media contact verified 26 Dec; no-fee editorial-route enquiry sent 26 Dec; no article submitted. |
-| P2 | Government ITI Durgapur, Muchipara | PBSSD training-centre directory confirms Govt ITI Durgapur, Muchipara, centre code PBSSD/TC/IMCDGP/001; it masks the phone number as ending 8468. Multiple PBSSD course listings publish 9434538468 and itidgp1959@gmail.com. | Ask whether a short educational session or buyer-identification resource for relevant automotive/commercial-vehicle trainees would be useful. | Confirm the email reaches the institution/IMC contact, identify the relevant automotive training group and reviewer, and establish that any interaction is free for both parties. Do not promise a session/date or supply technical instruction. | PBSSD route rechecked 26 Dec; cautious no-cost institutional contact enquiry sent to itidgp1959@gmail.com on 26 Dec; awaiting confirmation/response. |
-| P2 | Bengal Chamber Expert Committees | bencham@bengalchamber.com. Membership information contacts: subhodip@bengalchamber.com, angana@bengalchamber.com, sambit@bengalchamber.com, tapan@bengalchamber.com. | Ask about MSME National Committee, Manufacturing, Shipping & Logistics, International Trade and Durgapur-Asansol Focus Committee relevance. | Expert Committee participation is for member organisations and has a separate eligibility process. Do not assume ordinary membership guarantees committee access. Confirm fees and eligibility before any application. | 2026–27 committee list and eligibility rule verified 26 Dec; no enquiry sent. |
+| P2 | Government ITI Durgapur, Muchipara | The PBSSD IMC course-centre listing gives `itidgp1959@gmail.com`; the separate West Bengal Technical Education Department Government ITI directory lists `itidgp@rediffmail.com` and +91-343-255-7371 for Govt Industrial Training Institute Durgapur Muchipara. | Ask whether a short educational session or buyer-identification resource for relevant automotive/commercial-vehicle trainees would be useful. | Confirm the right institution/IMC recipient and automotive training group; use the government directory route as the primary institute contact only after call/recipient verification. Any session must be no-cost, appropriately reviewed and scheduled by the institute. | Enquiry sent to the PBSSD IMC contact `itidgp1959@gmail.com` on 26 Dec; no reply in the 26 Dec inbox check. The government directory contact is verified as an official alternative route but has not yet been phoned or separately emailed. |
+| P2 | Bengal Chamber Expert Committees | The Bengal Chamber CoE-MSME contact page publishes `bencham@bengalchamber.com` and named MSME contacts. | Ask about MSME, manufacturing, shipping/logistics, international trade and Durgapur–Asansol activity; distinguish public programmes from member-only Expert Committee access. | Expert Committee participation is for member organisations and has a separate eligibility process. Confirm current eligibility, member category, annual/admission fees and event charges before any application. | No-cost information enquiry sent to `bencham@bengalchamber.com` on 26 Dec 2026; awaiting routing, eligibility and fee information. |
+| P2 | Bosch Mobility Aftermarket India | Bosch Mobility Aftermarket India's official imprint lists `Mailbox.service2@in.bosch.com` and toll-free 1800 108 1081 as its contact route. | Request routing to the correct East India aftermarket/channel team and public commercial-vehicle parts-identification resources; explore only a no-cost buyer-education exchange. | Confirm the correct business/channel team and whether any proposed activity carries a fee. Do not imply an authorised relationship or use Bosch marks/assets without permission. | Enquiry sent to the official published mailbox on 26 Dec 2026; awaiting response. |
 | P3 | Indian Chamber of Commerce (ICC) | Official membership page and membership contact route; use the current official membership contact listed on its website. | Later-stage comparison only for MSME, logistics and external-trade activity. | Confirm local/regional relevance, proprietor eligibility, written fees and measurable non-link benefits. Do not progress while any spend remains unapproved. | Retain as a later prospect; no contact made in this refresh. |
 
 ### Contact verification caveats
@@ -107,8 +108,8 @@ Before progressing any prospect:
 | 2 | Prepare the Bengal Chamber MSME Directory enquiry. | Eligibility, required evidence, cost and profile/link fields confirmed in writing. |
 | 3 | Prepare DCCI and DSIA introductions. | Correct contact and no-cost participation path confirmed; all paid options paused. |
 | 4 | Prepare short editorial enquiries for Mobility HyperDrive, Coach Builders India and Truck Bus India. | No-fee route, editorial fit and disclosure rules confirmed before any full draft is submitted. |
-| 5 | Verify the Government ITI contact by phone; ask about a no-cost educational collaboration. | Correct department/contact and learner relevance confirmed. |
-| 6 | Revisit ICC and named supplier/workshop/fleet prospects after the first-wave responses. | Prospect relevance, permission, no-cost route and measurable benefit documented. |
+| 5 | Verify the Government ITI contact by phone using the West Bengal government directory; reconcile it with the PBSSD IMC contact already emailed. | Correct institute/IMC recipient, automotive training relevance and a no-cost route confirmed. |
+| 6 | Reconcile replies from ZF, Fleetguard, Knorr-Bremse, SKF and Bosch; consider ICC or further workshop/fleet contacts only where relevant. | Correct team, written no-fee conditions, permission and a useful next step documented. |
 
 ## 7. Measurement and reporting
 
@@ -125,7 +126,7 @@ Do not count Souviks-controlled preview domains, its own social profile, unverif
 
 ## 8. Supplier / brand channel enquiries — second wave
 
-Four enquiries were sent on 26 December 2026 to official brand contact routes. The purpose is to identify the correct eastern-India channel contact, obtain approved public reference material and ask whether any no-cost educational collaboration is appropriate. These messages do not claim Souviks is an authorised distributor, stockist or partner.
+Five brand organisations were approached on 26 December 2026 through six email messages (including the Knorr-Bremse failed-address attempt and reroute). The purpose is to identify the correct eastern-India channel contact, obtain approved public reference material and ask whether any no-cost educational collaboration is appropriate. These messages do not claim Souviks is an authorised distributor, stockist or partner.
 
 | Brand / organisation | Official route verified | Enquiry sent to | Purpose | Status |
 |---|---|---|---|---|
@@ -133,10 +134,11 @@ Four enquiries were sent on 26 December 2026 to official brand contact routes. T
 | Fleetguard Filters | Fleetguard Filters Private Limited publishes marketing@fleetguard-filtrum.com on its official contact page. | marketing@fleetguard-filtrum.com | Request routing to the eastern-India channel/distributor team and current public filtration identification resources. | Sent 26 Dec 2026; awaiting response. |
 | Knorr-Bremse India — Commercial Vehicle Systems | Official India location page publishes mdoffice.pun@knorr-bremse.com; its official global contact page publishes info@knorr-bremse.com for general enquiries. | First sent to mdoffice.pun@knorr-bremse.com; rerouted to info@knorr-bremse.com after a delivery failure. | Request the appropriate commercial-vehicle aftermarket contact for eastern India and approved public air-brake identification material. | Pune mailbox returned 550 5.4.1 Access denied on 26 Dec; general official enquiry sent 26 Dec requesting forwarding; awaiting response. |
 | SKF India / SKF Direct | Official SKF India marketplace identifies itself as the official Indian SKF website, states products are supplied through authorised distributors and publishes enquiry.onlineindia@skf.com. | enquiry.onlineindia@skf.com | Ask about distributor/channel verification, prospect qualification and public commercial-vehicle bearing resources. | Sent 26 Dec 2026; awaiting response. |
+| Bosch Mobility Aftermarket India | Official Mobility Aftermarket India imprint lists `Mailbox.service2@in.bosch.com` as the contact for Bosch Mobility Aftermarket India. | Mailbox.service2@in.bosch.com | Request routing to the appropriate East India channel team, public parts-identification resources and any no-cost educational collaboration route. | Sent 26 Dec 2026; awaiting response. |
 
-### Additional brand route not yet contacted
+### Bosch route verification
 
-**Bosch Mobility Aftermarket India:** the official contact route is an online form with area-of-interest and company/contact fields; a public email address for this enquiry was not exposed on the checked page. No form was submitted.
+The official Bosch Mobility Aftermarket India imprint publishes `Mailbox.service2@in.bosch.com` and toll-free 1800 108 1081. A no-cost routing/resource enquiry was sent to the published mailbox on 26 December 2026. The public web contact form remains an alternative route, not a prerequisite; no form or paid service was used.
 
 ### Supplier-channel safeguards
 
@@ -144,22 +146,25 @@ Do not describe Souviks as authorised, appointed or exclusive unless the brand c
 
 ## 10. Outreach dispatch and follow-up log
 
-**26 December 2026 — ten organisation-level enquiries attempted (eleven messages including one reroute):**
+**26 December 2026 — 11 distinct organisations, 12 enquiry topics and 13 outgoing email messages:**
 1. Bengal Chamber MSME Business Directory — eligibility and listing terms enquiry.
-2. Durgapur Chamber of Commerce & Industry — proprietorship participation enquiry.
-3. Mobility HyperDrive — unpaid editorial-route enquiry; no article submitted.
-4. Coach Builders India — unpaid editorial-route enquiry; no article submitted.
-5. Truck Bus India — unpaid editorial-route enquiry; no article submitted.
-6. ZF Aftermarket — East India channel and public resource enquiry.
-7. Fleetguard Filters — official channel contact and filtration resource enquiry.
-8. Knorr-Bremse India — the published Pune office mailbox returned 550 5.4.1 Access denied; a separate enquiry was sent to the official general contact email requesting forwarding to the India Commercial Vehicle Systems team.
-9. SKF India — official channel and resource enquiry.
-10. Government ITI Durgapur — recipient-confirmation and no-cost educational collaboration enquiry.
+2. Bengal Chamber Expert Committees / MSME industry engagement — separate no-cost routing and membership/fee enquiry to the published CoE-MSME contact.
+3. Durgapur Chamber of Commerce & Industry — proprietorship participation enquiry.
+4. Mobility HyperDrive — unpaid editorial-route enquiry; no article submitted.
+5. Coach Builders India — unpaid editorial-route enquiry; no article submitted.
+6. Truck Bus India — unpaid editorial-route enquiry; no article submitted.
+7. ZF Aftermarket — East India channel and public resource enquiry.
+8. Fleetguard Filters — official channel contact and filtration resource enquiry.
+9. Knorr-Bremse India — the published Pune office mailbox returned 550 5.4.1 Access denied; a separate enquiry was sent to the official general contact email requesting forwarding to the India Commercial Vehicle Systems team.
+10. SKF India — official channel and resource enquiry.
+11. Government ITI Durgapur — recipient-confirmation and no-cost educational collaboration enquiry to the PBSSD IMC contact.
+12. Bosch Mobility Aftermarket India — no-cost routing and public resource enquiry to the mailbox published in the official India imprint.
 
-The initial mailbox check on 26 December 2026 found no inbound replies from the first nine recipients. The Knorr-Bremse Pune mailbox produced a delivery-failure notice (550 5.4.1 Recipient address rejected: Access denied); the reroute to the official general contact address has been sent, but no reply has yet been recorded. The Government ITI Durgapur enquiry was sent later the same day; its inbox has not yet been checked for a response. Recheck after at least five business days. Record each reply, next action and fee/permission condition before responding. Follow up only after a reasonable working-day interval; do not send repeated reminders.
+The 13-message total includes the failed Knorr-Bremse Pune attempt and the subsequent send to the published general contact address. The two newest sends were to Bosch Mobility Aftermarket India (`Mailbox.service2@in.bosch.com`, 26 Dec 2026, 08:44 UTC) and the Bengal Chamber CoE-MSME contact (`bencham@bengalchamber.com`, 26 Dec 2026, 08:44 UTC).
 
-An internal buyer-facing editorial draft is prepared at `content-drafts/commercial-vehicle-parts-enquiry-editorial.md`; it remains on HOLD pending source/owner review and confirmed no-fee publisher terms. No article has been submitted, directory registration submitted, listing corrected, membership/event application made, paid commitment accepted or public content published. DSIA remains office-phone verification first. A no-cost recipient-confirmation enquiry was sent to the PBSSD-listed Government ITI Durgapur address on 26 Dec; its response will determine whether a relevant institution/IMC collaboration route exists. Bosch remains a form-only route not yet submitted.
+**Inbox reconciliation — 26 December 2026:** no substantive response from any prospect was present. The only inbound outreach-related item was the Knorr-Bremse Pune delivery-failure notice (550 5.4.1). The general-contact reroute and all other enquiries remain awaiting response. Because the messages were only just sent, this is not evidence that recipients are unresponsive. Recheck after at least five business days; follow up only when an appropriate working-day interval has elapsed, and do not send repeated reminders.
 
+The internal buyer-facing editorial draft at `content-drafts/commercial-vehicle-parts-enquiry-editorial.md` remains on HOLD pending Souvik Sadhu's source/terminology review, owner approval of the byline and exact version, and written confirmation of unpaid publisher terms. No article has been submitted or published. No directory registration, listing edit, membership application, event registration, paid commitment or third-party asset use has occurred. DSIA still requires office-phone verification because its published individual phone numbers and personal email addresses appear to be placeholders. The Government ITI Durgapur enquiry was sent to the PBSSD IMC contact; the West Bengal government institute directory now provides a separate official email/phone route that still needs direct recipient/department verification. The Bosch form was not submitted because the official imprint supplied a published mailbox which has already been used for the routing enquiry.
 ## 11. Sources checked on 26 December 2026
 
 - DCCI contact: https://www.dcci.org.in/contact
@@ -175,6 +180,9 @@ An internal buyer-facing editorial draft is prepared at `content-drafts/commerci
 - PBSSD training institute directory: https://pbssd.gov.in/
 - PBSSD Govt ITI Durgapur centre directory: https://pbssd.gov.in/partners/centres/2c26f9a59b0ba61233e6fc0af8e47f14/1ff1de774005f8da13f42943881c655f/c4ca4238a0b923820dcc509a6f75849b/0
 - PBSSD Govt ITI Durgapur course-centre listing: https://pbssd.gov.in/course/details/33e75ff09dd601bbe69f351039152189/bfbb56bee68d99affaa64f189045d5f2/e8dfadb0fcc5fb392e86fccc2d4af7df
+- West Bengal Technical Education Department — Government ITI list (lists Govt Industrial Training Institute Durgapur Muchipara, itidgp@rediffmail.com and 0343-255-7371): https://pbssd.gov.in/institute/govt_iti
+- Bengal Chamber CoE-MSME contact (publishes bencham@bengalchamber.com and MSME contacts): https://bengalchamber.com/msme/contact.html
+- Bosch Mobility Aftermarket India imprint (publishes Mailbox.service2@in.bosch.com and 1800 108 1081): https://ap.boschaftermarket.com/in/en/imprint.html
 - BharatiBiz Souviks listing: https://www.bharatibiz.com/en/souviks-094342-16018
 - Current Souviks public identity/contact policy: https://www.souviks.co.in/en/privacy-policy
 - Souviks official contact page: https://www.souviks.co.in/en/contact
@@ -189,4 +197,4 @@ An internal buyer-facing editorial draft is prepared at `content-drafts/commerci
 - ZF Aftermarket Service Data Management: https://aftermarket.zf.com/en/aftermarket-portal/our-catalog/sdm/
 - Cummins Parts / Fleetguard catalogue: https://parts.cummins.com/ and https://www.cummins.com/en-na/eu/parts/fleetguard
 
-**Execution state:** research refresh and prioritisation complete. Ten initial no-cost enquiries were sent on 26 December 2026. No listing correction, public content publication, membership application, paid commitment or production website change has been made.
+**Execution state — 26 December 2026:** research refresh, contact verification and the approved first no-cost outreach pass are complete to the current permissible limit. Eleven distinct organisations have been approached across 12 enquiry topics and 13 outgoing messages. No substantive response has arrived yet. Public content submission/publication, citation corrections, membership/event registration and any paid commitment remain unmade. Workstream C is **not fully closed**: replies, DSIA/ITI phone verification, article source/owner review, publisher terms, listing ownership and first-party hours deployment are external or owner-controlled exit conditions. The cash budget remains ₹0.
