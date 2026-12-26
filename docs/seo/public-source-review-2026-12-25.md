@@ -4,7 +4,7 @@
 **Working PR:** #291 — Draft
 **Review date:** 25 December 2026
 **Named Souviks reviewer:** Souvik Sadhu, Procurement Head
-**Review status:** Public-source desk check and draft corrections completed. Souvik Sadhu's acknowledgement/claim-by-claim internal review remains pending. This document is not an engineering certification or a statement that Souvik has already signed off.
+**Review status:** Public-source desk check and draft corrections completed; the business owner approved the four guide articles on 25 December and reconfirmed approval on 26 December 2026. Souvik Sadhu's acknowledgement/claim-by-claim internal review remains pending. This document is not an engineering certification or a statement that Souvik has already signed off.
 
 ## Purpose and review method
 
