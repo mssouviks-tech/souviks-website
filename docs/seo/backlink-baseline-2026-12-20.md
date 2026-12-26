@@ -294,3 +294,15 @@ A fresh Domain Rating v4 lookup was run for the same four competitors plus Souvi
 This is a current free Ahrefs Domain Rating snapshot only. It is not a Google metric, not a referring-domain or backlink count, and a DR of 0.0 does not prove that a site has no backlinks. The two connected Ahrefs account links are both on the Free monthly plan with zero workspace API units; the paid Site Explorer referring-domain/backlink endpoints remain plan-restricted. No new/lost-link history, anchors, followed/nofollow inventory or competitor backlink comparison is claimed from this DR-only lookup.
 
 Retain the 20 December snapshot and its original DR values as a dated historical entry; use this 21 December DR4 lookup as the latest free metric. The first-party GSC link exports and a usable full referring-domain provider snapshot remain outstanding.
+
+
+## 3.5 Connected Google Search Console connector capability check — 26 December 2026
+
+A fresh capability check was made through the authenticated Supermetrics Google Search Console data source on 26 December 2026:
+
+- The connected property is `sc-domain:souviks.co.in`.
+- The field catalogue exposes Search Analytics and sitemap/search-appearance fields (44 total), but it does not expose a dedicated Top linking sites, Top linked pages or full Links-report export dataset.
+- The connected data source therefore remains useful for search-performance queries and sitemap reporting, but cannot close the full referring-domain/link-inventory requirement from this connector.
+- No paid endpoint, subscription upgrade or additional Ahrefs entitlement was purchased or requested. The owner-approved cash budget remains ₹0.
+
+**Next required evidence:** export the available `Top linking sites`, `Top linked pages` and (where available) `Top linking text` tables directly from the Google Search Console Links report, preserving the property and export date. Then inspect each source and target URL, ownership, destination and link attribute before classifying it. Do not treat Search Analytics' `anchor` dimension as a replacement for the Links report or as proof of a live backlink.
