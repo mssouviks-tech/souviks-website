@@ -25,13 +25,15 @@ These are language/feed-label item rows, not unique catalogue SKUs. The Hindi IN
 | Issue | Products per reported destination | Destination(s) | Reported state |
 |---|---:|---|---|
 | Missing required `availability` | 1,820 per destination | Demand Gen, Discover, Free listings, Shopping ads, Video ads | DISAPPROVED |
-| Image too small for high-resolution enforcement | 2,530 per destination | Shopping ads, Video ads | NOT_IMPACTED |
+| Image too small for high-resolution enforcement | 1,012 per destination | Shopping ads, Video ads | NOT_IMPACTED |
 | Price updated / mismatched product price | 60 per destination | Five destinations | NOT_IMPACTED |
-| Inappropriate image | 20 per destination | Demand Gen, Discover | DISAPPROVED |
+| Inappropriate image | 8 per destination | Demand Gen, Discover | DISAPPROVED |
 | Low image quality | 10 per destination | Five destinations | NOT_IMPACTED |
 | Landing page pending crawl | 5 per destination | Five destinations | DISAPPROVED |
 
 Counts repeat across destinations. For example, the missing-availability figure must not be multiplied by five and reported as 9,100 unique affected products. The empty diagnostic row returned 6,354 records without an issue code or description; it is not classified as an issue.
+
+An uncached product-status report and the item-level diagnostics query establish **364 unique product IDs** missing availability; they appear as 1,820 repeated destination rows (364 × five destinations). The item-level query also found 12 unique products with the price-updated notice (60 destination rows) and one pending-crawl product (five destination rows). For image-related groups, the item-level extraction returned fewer unique product IDs than the aggregate diagnostic metric: three unique IDs for inappropriate image (versus eight in the aggregate count), one for low image quality (versus ten), and 422 unique IDs for the small-image group (versus 1,012). These latter differences are unresolved source/report discrepancies. Treat the aggregate status as the alert and obtain a fresh Merchant Center item-level download/API response before finalising affected-image counts or marking items cleared.
 
 ## Additional source-of-truth and API-path audit — 26 December 2026
 
