@@ -26,7 +26,7 @@ BOILERPLATE_PATTERNS = (
 )
 TAG_RE = re.compile(r"<[^>]+>")
 SPACE_RE = re.compile(r"\s+")
-SENTENCE_SPLIT_RE = re.compile(r"(?<!No)(?<=[.!?])\s+(?=[A-Z0-9])", flags=re.IGNORECASE)
+SENTENCE_SPLIT_RE = re.compile(r"(?<!No\.)(?<=[.!?])\s+(?=[A-Z0-9])", flags=re.IGNORECASE)
 
 META_SUFFIXES = {
     "en": "Check part fitment, current price and availability with Souviks.",
