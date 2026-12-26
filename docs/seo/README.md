@@ -24,6 +24,9 @@
 - [Live SEO measurement pulse — refreshed 24 December 2026](live-measurement-pulse-2026-12-16.md) — ten exact-URL GSC page totals, updated query samples, GA4 event activity and privacy-minimised first-party lead/order reconciliation.
 - [GSC priority-page pulse — 17 December 2026](gsc-priority-page-pulse-2026-12-17.md) — refreshed 28-day request for seven priority URLs, updated query samples, device unknown residuals and the Suspension & Steering supplier-intent title change.
 - [Priority landing-page pulse — 25 December 2026](gsc-priority-page-pulse-2026-12-25.md) — latest finalized exact-URL Search Console totals, query samples, page-by-page content decisions and the Tata LPT fitment-count evidence note.
+- [Priority landing-page GSC pulse — 26 December 2026](gsc-priority-page-pulse-2026-12-26.md) — refreshed exact-URL totals for all seven priority pages, complete date window and interpretation limits.
+- [GA4 live measurement pulse — 26 December 2026](ga4-live-measurement-pulse-2026-12-26.md) — current production-host event sample and explicit unverified lead/purchase state.
+- [Merchant Center live audit — 26 December 2026](merchant-center-live-audit-2026-12-26.md) — current item rows by feed/language/availability plus destination-specific cached diagnostics.
 - [Organic search and conversion measurement map](organic-conversion-measurement-map.md) — production-host GA4 baseline plus 17 December Supabase lead, contact-intent and order reconciliation.
 - [Merchant Center live audit — refreshed 24 December 2026](merchant-center-live-audit-2026-12-23.md) — latest product/feed status distribution, destination-specific diagnostics and read-only connection limits.
 - [Merchant Center readiness](merchant-center-readiness.md) — 24 December generated Product/Offer audit, current structured-data gaps and authenticated reporting-only live account/feed state.
@@ -47,8 +50,8 @@
 - [Parts Identification Centre](content-drafts/parts-identification-centre.md) — proposed central part-identification resource; no route created.
 - [Vehicle Fitment Reference Centre](content-drafts/vehicle-fitment-reference-centre.md) — proposed index into existing vehicle/product records; no route created.
 - [Tata Signa Parts Identification & RFQ Checklist](content-drafts/tata-signa-parts-identification-checklist.md) — GSC-informed internal draft for workshops/fleets; not published and requires technical/owner approval.
-- [Commercial-vehicle parts enquiry editorial draft](content-drafts/commercial-vehicle-parts-enquiry-editorial.md) — buyer-facing seven-point identification checklist prepared for non-paid editorial enquiries; internal only, awaiting source/owner review and confirmation of publisher terms.
-- [Knowledge Centre drafts](content-drafts/knowledge-centre-drafts.md) — air brakes, filtration, clutch systems, suspension/steering; public manufacturer sources incorporated and Souvik Sadhu, Procurement Head, assigned for internal source/claim review. Guides remain unpublished pending review and QA.
+- [Commercial-vehicle parts enquiry editorial](content-drafts/commercial-vehicle-parts-enquiry-editorial.md) — owner-approved buyer-facing seven-point identification checklist; internal only, held pending independent source/terminology check, byline confirmation and written no-fee publisher terms.
+- [Knowledge Centre drafts](content-drafts/knowledge-centre-drafts.md) — air brakes, filtration, clutch systems, suspension/steering; public manufacturer sources incorporated and Souvik Sadhu, Procurement Head, assigned for internal source/claim review. Owner-approved drafts remain unpublished pending claim review, asset-rights checks and publication QA.
 - [Insights Report research design](insights-report-research-design.md) — research questions, sample, survey and consent controls; no interviews or survey conducted.
 
 ## Authority and business profile
