@@ -100,3 +100,18 @@ After the owner-reviewed PR is merged and deployed:
 - Compare title/description changes against CTR and average position, separating seasonality and catalogue changes.
 - Review GA4 Organic Search landing pages and key events by page.
 - Confirm the export RFQ with one approved end-to-end submission and verify CRM, mailbox and the intended GA4 lead event.
+
+
+## 7. Production metadata versus PR #291 candidate — forced live fetch
+
+On **26 December 2026 at approximately 11:21 UTC**, the four priority pages were re-fetched from origin with cache bypass. All returned HTTP 200, index/follow directives and self-canonicals. The search-result changes below remain staged on PR #291, not production.
+
+| Page | Live production title | Live description / catalogue claim | PR #291 candidate title / treatment |
+|---|---|---|---|
+| Filters | `Filters \| Souviks` | 280 active items; generic current title; current H1 is `Filters`. | `Truck Filters for Commercial Vehicles in India \| Souviks`; candidate H1 is `Commercial Vehicle Filters`. |
+| Tata Ace | `Tata Ace Spare Parts \| Souviks` | 74 active parts; vehicle-specific catalogue context. | `Tata Ace Spare Parts Catalogue \| Souviks`; catalogue-intent wording. |
+| Ashok Leyland 2516 | `Ashok Leyland 2516 Spare Parts \| Souviks` | 193 active parts; application language is still explicitly catalogue-based. | Title retained; expanded description distinguishes mapped listings and priced rows. Keep “mapped” separate from independently confirmed exact-variant fitment. |
+| Tata Genuine Parts | `Tata Genuine Parts Commercial Vehicle Parts \| Souviks` | 101 active products; current title is less natural than the candidate. | `Tata Genuine Parts for Commercial Vehicles \| Souviks`. |
+
+The live metadata and exact URL fetches match the pre-release GSC baseline in this report. The approved draft changes are not live and cannot explain or receive credit for the reporting-window rankings. Re-check the generated candidate and the same four production URLs after PR #291 is merged and deployed; then begin a fresh comparable GSC/GA4 observation window.
+
