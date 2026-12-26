@@ -13,7 +13,7 @@ This pass converted several previous unknowns into verified findings and committ
 - OpenSEO's production-domain crawl reached 50 pages and discovered 8,148 URLs. It reported 39 duplicate-title warnings (13 category groups × three locales) and one page-limit warning. It did not report other issue types within the 50-page sample.
 - The 13 duplicate-title clusters are caused by English, Hindi and Bengali category pages sharing the same unlocalized document title. PR #291 now adds reviewed Hindi/Bengali document and social titles for all 13 category groups. English title and H1 approvals remain unchanged. Regression coverage was added.
 - The 2,280 active website product records all carry all three website stock fields as `In Stock`. The Merchant Center connection still has 364 English IN offers with missing availability and 313 Hindi IN offers marked out of stock; 115 internal product IDs appear across both sets. Merchant Center is not yet consistent with the website feed state.
-- Supabase's first-party database contains three successful paid orders and three matching successful Cashfree payment events on 21 October 2026, plus five failed/expired orders. GA4 reported zero transactions/revenue and no `purchase` event across the overlapping 90-day period. This is a confirmed GA4 purchase-measurement gap, not evidence that no orders occurred.
+- Supabase has three order rows marked paid/processing/Cashfree PAID and three SUCCESS payment-event rows dated 21 October 2026, plus five failed/expired orders. The deployed Cashfree mode was not verified, so these rows are **not evidence of production revenue** yet. GA4 reported zero transactions/revenue and no `purchase` event across a 90-day period overlapping the database rows; the purchase discrepancy remains open until the Cashfree environment is verified.
 - Supabase stores two RFQs and two sales-lead records (both tagged RFQ), while all eight phone/email contact-intent events are unlinked to a lead record. There are no GST invoices or freight quotes recorded in the current tables.
 - The deployed `google-merchant-api` Edge Function is an authenticated, owner-only path to preview and sync Merchant Center product availability. Its preview is read-only; the sync is a bulk write that requires an owner session and a separate explicit confirmation. This connected toolset can inspect the code and database but does not expose an Edge Function invoke action or a valid owner JWT.
 - Live production business hours still disagree with the owner-approved schedule: the production homepage schema and Contact page say Sunday 08:00–19:00, while PR #291 normalizes all seven days to 07:00–19:30. The normalizer is staged but not deployed.
@@ -60,7 +60,7 @@ This was a real production issue, not a false positive caused by hreflang. Each 
 
 The existing title generator deliberately applied category title overrides only in English. The branch now adds separately authored Hindi and Bengali document/social titles for all 13 categories. The change updates the document `<title>`, Open Graph title, Twitter title and `CollectionPage.name`. It does **not** change page H1s, category descriptions, product counts or fitment claims. The five owner-approved English category H1/title decisions remain unchanged.
 
-Regression tests now check all 13 category IDs have distinct English/Hindi/Bengali document titles and that each title remains within the 70-character limit. The generated localized pages and rerun of the production crawl still need verification after preview generation and eventual production deployment. The original live audit must not be marked fixed until that verification is performed on the deployed site.
+Regression tests now check all 13 category IDs have distinct English/Hindi/Bengali document titles and that each title remains within the 70-character limit. On PR head `66d8f9b4bc05caeef8784c8e0e890ce4265f657a`, the generation job, all 13-category title tests, generated category output check and SEO draft validation passed. The generated-candidate regression matrix was subsequently cancelled when later documentation commits advanced the branch; rerun the complete matrix on the final head. The original live audit must not be marked fixed until a production recrawl after release verifies the deployed pages.
 
 ### Canonical, indexability, hreflang, robots and schema spot checks
 
@@ -116,7 +116,7 @@ Read-only aggregate queries were run against project `kjxrfmujzdxatpgegqcs`. Cus
 | GST invoices | 0 | 0 | No rows in this table |
 | Freight quotes | 0 | 0 | No rows in this table |
 
-The three paid orders and three successful payment events are all dated 21 October 2026 (UTC). The five failed orders are expired/cancelled. The two RFQs/sales-leads records are dated 18 August and 5 October 2026. No newer actual paid orders are present in the current orders table.
+The three order rows marked paid/processing/Cashfree PAID and the three SUCCESS payment events are all dated 21 October 2026 (UTC). The five failed orders are expired/cancelled. The two RFQs/sales-leads records are dated 18 August and 5 October 2026. No later order/payment rows are present in these tables. The `CASHFREE_MODE` environment setting selects sandbox or production, but its deployed value was not exposed in this investigation; therefore the October records are not classified as live customer revenue until that mode is verified.
 
 The eight contact-intent events comprise three email/phone source groups and are not attached to a lead ID. These should not be presented as eight enquiries; they are contact-intent clicks, not verified submitted forms.
 
@@ -124,7 +124,7 @@ The eight contact-intent events comprise three email/phone source groups and are
 
 The production GA4 property `556058033`, filtered to hostname `www.souviks.co.in`, was refreshed for 27 September–25 December 2026. The result returned 12,062 page views and 10,120 sessions, but no `purchase` event; transaction and revenue metrics were zero.
 
-This period overlaps the three paid orders in Supabase. GA4 therefore under-recorded actual purchases. The website's checkout regression tests validate event payload shape and GST treatment, but they do not establish live GA4 receipt. The remaining measurement work is to test a real production event under an authorised controlled order path and verify that the purchase event is sent only after a server-confirmed PAID state, with the correct transaction ID/value and deduplication.
+This period overlaps Supabase order rows marked paid, but their Cashfree sandbox/production mode is not yet confirmed. GA4's zero `purchase`/transaction result is verified; whether it represents a production measurement failure depends on validating that the October 21 payment records came from production. The website's checkout regression tests validate event payload shape and GST treatment, but they do not establish live GA4 receipt. Verify the Cashfree mode, then test an authorised production event and confirm that the purchase event is sent only after server-confirmed PAID state, with the correct transaction ID/value and deduplication.
 
 No production order, payment, customer record or invoice was created or modified during this audit.
 
@@ -169,6 +169,21 @@ The availability preview lists processed products, de-duplicates by offer ID + l
 
 The API function's owner-only guard is a real access boundary, not a missing technical integration. Do not remove it or expose service-account credentials to work around the lack of an invocation route.
 
+
+### Merchant Center item-to-catalogue crosswalk — 26 December
+
+A fresh product-status extraction was cross-matched case-insensitively to the current PR-branch `assets/data/products.json` by Merchant Center item ID and website product ID:
+
+| Feed status | Feed rows | Matched to website catalogue | Active + positive price + website In Stock |
+|---|---:|---:|---:|
+| English / IN / blank availability | 364 | 364 | 364 |
+| Hindi / IN / OUT_OF_STOCK | 313 | 313 | 313 |
+| Overlap between the two lists | 115 | 115 | 115 |
+| Distinct affected catalogue products | 562 | 562 | 562 |
+
+All 677 rows resolve to a current active website product and all matched records have positive selling prices plus `availability`, `availability_status` and `stock_status` set to `In Stock`. This identifies a website/merchant-feed parity problem rather than missing or inactive catalogue products. It does **not** independently verify physical stock. The existing owner-authenticated Edge Function exposes a preview and guarded availability overlay, but the connected tools do not expose an authenticated function-invocation route; no Merchant Center write was made.
+
+
 ## 5. Google indexing and backlink blockers
 
 The OpenSEO project's Search Console connection is disconnected, and URL Inspection calls return `not_connected`. Supermetrics provides Search Analytics only; it does not expose URL Inspection results or the dedicated Search Console Links report tables. Therefore the live crawl, sitemap and canonical tags cannot establish Google index verdicts, last-crawl timestamps or Google-selected canonicals.
@@ -178,6 +193,10 @@ The two exact Google data pulls still required are:
 2. Search Console Links exports for Top linking sites, Top linked pages and Top linking text. The report is sample-limited and should not be described as the complete web link graph.
 
 No paid Ahrefs tier or OpenSEO credits are authorised; the remaining OpenSEO credits were insufficient for a comprehensive paid link inventory.
+
+## 5. Generated Product structured-data coverage
+
+The generated-candidate readiness audit covered 2,280 active catalogue products and 6,840 localized product pages. It found 2,139 unique products with positive prices and explicit availability; 141 lacked a positive price/explicit offer. It found 152 active products without MPN (126 had supplier-invoice plus unique HSN stock-reference evidence, but no valid manufacturer-part-number candidate; 26 were absent from that source), zero GTINs, zero explicit item-condition values, and no Offer shipping-details or return-policy markup. The audit recorded zero hard structured-data errors. Do not infer GTIN, condition, MPN, freight rates or return-policy terms from unrelated catalogue fields.
 
 ## 6. Outreach, publishers, external citations and owner-dependent gates
 
