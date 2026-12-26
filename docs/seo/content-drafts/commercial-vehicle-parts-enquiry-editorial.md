@@ -1,12 +1,12 @@
 # Editorial draft — Getting a Commercial-Vehicle Parts Enquiry Right
 
 **Programme:** Souviks SEO Growth Strategy 2027 / Workstream C  
-**Status:** Internal editorial draft; not submitted or published  
+**Status:** Business-owner approved on 26 December 2026; not submitted or published  
 **Intended readers:** Commercial-vehicle workshops, parts retailers, fleet-maintenance teams and transport operators  
 **Potential outlets:** Mobility HyperDrive, Coach Builders India, Truck Bus India (subject to editorial fit and no-fee terms)  
 **Proposed contributor:** Souvik Sadhu, Procurement Head, Souviks  
 **Editorial body length:** approximately 1,232 words, excluding source notes and internal review checklist (within the stated 800–1,500-word Coach Builders India guideline).  
-**Review gate:** Public-source and terminology review by Souvik Sadhu; owner approval and publisher terms required before submission
+**Review gate:** Owner approval of the current article content/version recorded 26 December 2026. Before submission, complete Souvik Sadhu's source/terminology review, confirm the final byline and company attribution, and obtain written confirmation of the publisher's no-fee/editorial terms.
 
 ---
 
@@ -122,13 +122,14 @@ The source links are reference starting points. Before publication, confirm they
 
 ## Pre-submission review checklist
 
-- [ ] Souvik Sadhu checks the procurement terminology, part-reference labels, source links and buyer guidance.
-- [ ] Owner approves the final byline, company attribution and exact submitted version.
-- [ ] Each outlet confirms that the editorial route is unpaid and discloses any fee, sponsored format or commercial condition before a full submission.
+- [ ] Souvik Sadhu checks and records the procurement terminology, part-reference labels, source links and buyer guidance.
+- [x] Owner approval of the current article content/version recorded on 26 December 2026.
+- [ ] Confirm final byline, company attribution and any outlet-specific edits before submission.
+- [ ] Each outlet confirms in writing that the editorial route is unpaid and discloses any fee, sponsored format or commercial condition before a full submission.
 - [ ] Publisher confirms word count, byline/bio, image and company-link rules.
 - [ ] Any third-party logo, diagram, photograph, quotation or testimonial has written permission or a suitable licence.
 - [ ] The article is not altered into repair, installation, diagnostic or safety-performance advice without exact manufacturer documentation and suitably qualified specialist review.
 - [ ] No claim is made that Souviks is a manufacturer, authorised distributor, appointed partner or endorsed supplier.
 - [ ] Any link to Souviks is editorially relevant and subject to the publisher's policy; no followed backlink is requested or promised.
 
-**Publication status: HOLD.** This draft is intended for editorial review only. No submission or publication is authorised by this file.
+**Publication status: OWNER-APPROVED — SUBMISSION HOLD.** The article text is approved by the business owner. It has not been submitted or published. Do not submit until the source/terminology review, final byline confirmation, written no-fee publisher terms and third-party asset permissions are complete.
