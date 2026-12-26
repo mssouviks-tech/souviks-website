@@ -6,8 +6,8 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 |---|---|---|---|
 | CP-00 Scope and baseline lock | 13–23 Dec 2026 | In Progress — worldwide scope and separate workstream confirmed; shipment-level baseline still incomplete | Global supply ambition and open worldwide enquiry intake; phased SEO investment; product/backorder and compliance rules documented; actual country shipment baseline captured |
 | CP-01 Product and export readiness | 14–27 Dec | In Progress — 25 Dec catalogue baseline quantified (2,295 total / 2,280 active); supplier, origin, fitment, packing and export economics remain open | Main catalogue primary; import-source backorders separately evidenced up to 45 days; supplier, provenance, origin, fitment, HS line, packing, quote price and margin verified per item |
-| CP-02 Global market and keyword validation | 28 Dec–10 Jan | In Progress — 12 desktop and 4 mobile country queries tested on 25 Dec; full competitor and search-volume evidence incomplete | Screen markets across all regions using Souviks shipment/enquiry evidence, India-origin trade data, vehicle/product fitment, import demand, freight feasibility, compliance and keyword/SERP evidence; no fixed country cap |
-| CP-03 Global export architecture and RFQ | 11–24 Jan | In Progress — multilingual hub deployed; production long-RFQ persistence fixed on 25 Dec; internal category links proposed in PR #310; end-to-end email/analytics and manual accessibility tests remain | English/Hindi/Bengali export pages; worldwide destination intake with 249 ISO suggestions; request-only Incoterm preference; rate-limited lead record before EmailJS; same-reference retry; 3,800-character lead-summary guard; translated privacy disclosures and explicit error/pending UI states; responsive, mailbox-delivery and staff privacy/accessibility evidence |
+| CP-02 Global market and keyword validation | 28 Dec–10 Jan | In Progress — 12 desktop and 4 mobile queries on 25 Dec, plus 3 additional page-one SERPs and limited Kenya/Sri Lanka keyword metrics on 26 Dec; broader volume and competitor evidence incomplete | Screen markets across all regions using Souviks shipment/enquiry evidence, India-origin trade data, vehicle/product fitment, import demand, freight feasibility, compliance and keyword/SERP evidence; no fixed country cap |
+| CP-03 Global export architecture and RFQ | 11–24 Jan | In Progress — multilingual hub deployed; long-RFQ persistence fixed; PR #310 category links and PR #316 cache-version correction merged; end-to-end email/analytics and manual accessibility tests remain | English/Hindi/Bengali export pages; worldwide destination intake with 249 ISO suggestions; request-only Incoterm preference; rate-limited lead record before EmailJS; same-reference retry; 3,800-character lead-summary guard; translated privacy disclosures and explicit error/pending UI states; responsive, mailbox-delivery and staff privacy/accessibility evidence |
 | CP-04 Product/content rollout | 25 Jan–7 Feb | In Progress — two internal buyer-guide drafts prepared; internal technical review and publication approval pending | Only approved SKU/product data published; two expert-reviewed technical guides; unique destination context; internal links; no unsupported technical or authorisation claims |
 | CP-05 Technical SEO QA | 8–21 Feb | In Progress — live export-page crawl/metadata/sitemap checks passed; Google index and manual device/assistive QA still open | HTTP 200, indexable, self-canonical, correct sitemap, valid reciprocal hreflang only for genuinely equivalent language/region variants; avoid creating thin country clones, accurate schema, mobile RFQ, privacy/security, analytics and performance evidence |
 | CP-06 Launch readiness | Before 22 Feb | Blocked until all operational gates pass | Commercial, product, compliance, fulfilment, digital and claims gates approved |
@@ -26,7 +26,8 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [x] Confirm global scope, export commercial defaults and the separation from domestic PR #291.
 - [x] Use authenticated Google Search Console and GA4 through Supermetrics for current reporting.
 - [ ] Connect the same GSC/GA4 sources to OpenSEO only if its native SEO workflows are required.
-- [ ] Reconcile shipment/enquiry history by exact country, buyer type, product family, order value, freight mode and outcome.
+- [x] Query production website CRM in aggregate: two older generic RFQs and eight domestic India/INR orders; no export shipment ledger exists in the website database tables reviewed.
+- [ ] Reconcile source shipment/enquiry history by exact country, buyer type, product family, order value, freight mode and outcome.
 
 ## CP-03 tasks
 
@@ -36,6 +37,8 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [x] Add homepage export discovery and the 11 Incoterms® 2020 selector on PR #305.
 - [x] Verify live export pages return HTTP 200, index/follow, self-canonical, emit reciprocal language alternatives and appear in the pages sitemap.
 - [x] Apply production migration 20261225172118_export_rfq_unbounded_details and verify 5,001-character RFQ details are stored in full (25 December).
+- [x] Merge PR #310 and verify contextual product-family links on the three localized export hubs.
+- [x] Merge PR #316 to correct export JavaScript cache-version tokens.
 - [ ] Complete approved end-to-end email delivery and lead-recording tests for all language variants, with receipt verified at info@souviks.co.in.
 - [ ] Verify the GA4 generate_lead event in the correct production property after the approved RFQ test; it has not yet appeared in the last-28-day production-host event report.
 - [ ] Complete mobile visual, keyboard and screen-reader review of all three language variants and RFQ success, pending, error and retry states.
@@ -48,6 +51,8 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [x] Complete first-pass competitor discovery for Kenya and selected Caribbean markets; the Caribbean examples are not confirmed Souviks shipment countries.
 - [x] Capture 12 desktop Google SERP queries on 25 December across Bangladesh, Sri Lanka, Kenya and Trinidad & Tobago; record failed Trinidad queries and result limitations in live-technical-and-market-audit-2026-12-25.md.
 - [x] Capture four mobile SERP samples across Bangladesh, Sri Lanka and Kenya; full reproducible first-two-page competitor reviews remain open.
+- [x] Capture 3 additional page-one desktop SERP snapshots on 26 December for Kenya, Sri Lanka and Bangladesh; see live-serp-and-first-party-update-2026-12-26.md.
+- [x] Capture initial national keyword-volume estimates for six candidate terms in Kenya and Sri Lanka; keyword difficulty/CPC and broader-country coverage remain incomplete.
 - [x] Query GSC for country-specific product/vehicle search examples and record the low-volume query/page samples; do not misstate them as search volumes.
 - [ ] Identify exact Caribbean destination countries/islands from Souviks shipment records.
 - [ ] Complete full reproducible first-two-page SERP/competitor reviews for validated priority markets.
@@ -94,3 +99,11 @@ No page copy, schema or sales response may claim product availability, origin, v
 - [ ] Global country ranking and launch sequence must be evidence-led.
 - [ ] Never equate Delhivery's advertised country/territory reach with guaranteed availability for every product, mode or Incoterm.
 - [ ] Do not mass-generate country, vehicle or product pages. Each indexable country page requires unique local buyer context and a validated fulfilment proposition.
+
+## Evidence refresh — 26 December 2026
+
+- [x] Record new Kenya, Sri Lanka and Bangladesh page-one SERP samples and limited Kenya/Sri Lanka keyword metrics in [Live SERP and first-party evidence update — 26 December 2026](live-serp-and-first-party-update-2026-12-26.md).
+- [x] Confirm reporting cutoff: finalized GSC/GA4 data through 23 December predates the 25 December export-page launch; the missing export URL rows are not post-launch performance evidence.
+- [x] Confirm website CRM evidence: two historical generic RFQs and eight domestic orders, with no export shipment ledger in the queried tables.
+- [ ] Run an approved post-launch RFQ and verify the database lead, notification inbox and GA4 event before declaring the export conversion loop operational.
+- [ ] Re-run GSC/GA4 landing-page reporting after crawl/indexation and a sufficient post-launch observation period.
