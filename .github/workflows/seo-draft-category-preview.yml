@@ -276,7 +276,7 @@ jobs:
             assets/data/products.json \
             assets/data/vehicles.json \
             assets/data/search.json \
-            sitemaps/products.xml \\
+            sitemaps/products.xml \
             sitemaps/categories.xml \
             en/categories/filters.html \
             en/categories/brakes.html \
