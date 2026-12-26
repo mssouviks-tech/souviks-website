@@ -22,6 +22,35 @@
 
 Combined CTR is calculated from the summed clicks and impressions. Average positions are deliberately not averaged across different URLs.
 
+
+
+## Page-filtered query review — same 28-day window
+
+Separate exact-URL GSC query exports were run for each of the seven pages for 27 November–24 December 2026. Google returns anonymised query aggregates as “(unknown)”; those clicks cannot be attributed to a specific visible keyword. Visible query rows are samples of the named-query traffic and do not reconstruct page totals.
+
+| Page | Unknown query bucket | Useful named-query observations |
+|---|---:|---|
+| Filters | 3 clicks / 750 impressions | “truck filters india aftermarket”: 30 impressions, 0 clicks, position 15.07. “filter gasket kit”: 13 impressions, 0 clicks, position 35.38. |
+| Suspension & Steering | 0 / 473 | “drag link manufacturer in india”: 8 impressions, 0 clicks, position 41.88. “steering yoke & teeth manufacturer”: 10 impressions, 0 clicks, position 34.50; supplier variant: 10 impressions, 0 clicks, position 30.60. |
+| Tata Genuine Parts | 3 / 377 | Reference 885425092829: 1 click / 11 impressions, position 7.00. Broad “tata genuine parts”: 9 impressions, 0 clicks, position 68.22. |
+| TVS Girling | 10 / 644 | Reference 29933457: 1 click / 10 impressions, position 4.00. Broad “tvs girling”: 30 impressions, 0 clicks, position 6.83. Catalogue and part-number-search variants had 2 impressions each and no clicks. |
+| Tata Signa | 13 / 652 | “tata signa parts”: 11 impressions, 0 clicks, position 12.82. “tata signa spare parts price list”: 12 impressions, 0 clicks, position 10.58. “tata signa parts catalogue”: 11 impressions, 0 clicks, position 12.82. |
+| Tata LPT | 4 / 353 | Named terms were sparse (544597504003c7: 2 impressions; “master cyl”: 1; “tata prima 2825.k”: 1), all with no clicks. |
+| Tata Ace | 3 / 366 | “tata ace body parts price list”: 1 click / 10 impressions, position 29.20. “tata ace ht spare parts price list”: 1 click / 4 impressions, position 11.25. “tata ace spare parts list”: 20 impressions, 0 clicks, position 34.80. |
+
+### Search-intent implications
+
+- **Filters:** retain the commercial-truck filter framing. The 30-impression aftermarket query is too small to support unsupported product-wide claims.
+- **Suspension & Steering:** do not mirror “manufacturer” query wording as a claim. Souviks supplies parts; the catalogue does not verify a standalone steering-yoke product group. The low-ranking yoke queries are an intent mismatch, not a reason to invent a product claim.
+- **Tata Genuine Parts:** the visible click was on an exact reference, while broad brand queries remain weak. Make exact-reference and application navigation clear, while preserving the distinction between genuine Tata products and aftermarket items.
+- **TVS Girling:** retain the accurate brand page and product groups. It has the strongest priority-page average position; the named evidence is mostly part-number/reference-led.
+- **Tata Signa and Tata LPT:** most clicks sit in anonymised query buckets. Keep the approved model-specific page structure and do not infer a winning named search term from unknown rows.
+- **Tata Ace:** the two named clicks are on body-parts/price-list and Ace HT price-list intent. Keep variant-aware entry points and do not collapse Ace HT, Ace Mega or Super Ace into one unqualified fitment.
+
+### Device residual — refreshed 28-day view
+
+The page/device report for the same period returned a whole-site unknown/unknown bucket of **738 clicks and 33,979 impressions**. For the two priority category pages, the visible DESKTOP and MOBILE rows accounted for only 81 of 831 Filters impressions and 52 of 525 Suspension & Steering impressions. This is insufficient for reliable mobile-versus-desktop CTR comparisons; keep the device split marked incomplete.
+
 ## Current prioritisation
 
 - **Filters:** 831 impressions and 0.36% CTR; keep the approved copy limited to actual catalogue groups and avoid universal efficiency, micron-rating or replacement-interval claims.
