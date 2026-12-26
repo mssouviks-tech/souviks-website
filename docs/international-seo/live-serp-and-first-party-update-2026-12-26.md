@@ -83,3 +83,26 @@ The global launch remains blocked by operational evidence, not by the existence 
 6. Start a post-launch GSC/GA4 observation window only after Google has had time to crawl the new URLs and enough traffic has accumulated.
 
 **Publishing rule remains unchanged:** keep the worldwide export hub and translated variants. Do not create country clones or state country-specific product availability, OEM authorisation, guaranteed shipping, transit time, duties or DDP capability without current item- and lane-level evidence.
+
+
+## 7. Forced live-page verification after deployment
+
+A live-origin scrape with cache bypass (`maxAge=0`) was completed on **26 December 2026 at approximately 11:21 UTC** for all three export URLs. Each returned HTTP 200.
+
+| Locale | URL | Page title | Canonical | Document language |
+|---|---|---|---|---|
+| English | `/en/exports` | International Commercial Vehicle Spare Parts Supply \| Souviks | Self-canonical | en |
+| Hindi | `/hi/exports` | अंतरराष्ट्रीय कमर्शियल वाहन स्पेयर पार्ट्स सप्लाई \| Souviks | Self-canonical | hi |
+| Bengali | `/bn/exports` | আন্তর্জাতিক বাণিজ্যিক যানবাহনের স্পেয়ার পার্টস সরবরাহ \| Souviks | Self-canonical | bn |
+
+The live copy and contextual product-family links were present in each locale. The shared safeguards remain clear:
+- The main Souviks catalogue is the primary reference; selected products may use a separate import-source backorder route.
+- “Up to 45 days” is explicitly sourcing lead time for selected confirmed backorders, not freight transit or customs clearance.
+- Catalogue visibility and domestic catalogue/cart prices are not a stock guarantee or an international quotation.
+- Product identity, fitment, availability, supplier route and export readiness are reviewed per requested item.
+- Freight, shipping modes, named place, Incoterm, insurance, customs responsibilities, duties and transit estimates are checked per shipment; DDP is not promised as automatically available.
+- International orders are quote-led; the public page says normal online checkout is currently for eligible India delivery addresses.
+- Export documents, country-specific HS classification, certificate of origin, import licence and tax/duty treatment are not assumed unless confirmed for the shipment.
+
+The crawler can read the form markup and success-state copy, but it does **not** submit the form. This check therefore confirms page delivery, translated content and metadata only. It does not verify database persistence, email receipt, GA4 event delivery, keyboard interaction, mobile layout or screen-reader behaviour.
+
