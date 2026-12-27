@@ -104,7 +104,7 @@ for (const lang of langs) {
   for (const field of [
     "exportName", "exportCompany", "exportBuyer", "exportEmail", "exportPhone",
     "exportCountry", "exportCity", "exportPostcode", "exportCurrency",
-    "exportFreight", "exportIncoterm", "exportAvailability", "exportVehicleMake",
+    "exportFreight", "exportIncoterm", "exportAvailability", "exportCondition", "exportVehicleMake",
     "exportVehicleModel", "exportEngine", "exportNeedBy", "exportParts", "exportNotes",
     "exportConsent", "exportWebsite"
   ]) assert.ok(html.includes('id="' + field + '"'), lang + " missing RFQ field " + field);
@@ -133,6 +133,10 @@ const exportCss = read("assets/css/bundles/exports.css");
 const leadDetailsMigration = read("supabase/migrations/20261225172118_export_rfq_unbounded_details.sql");
 
 assert.ok(formRuntime.includes('const leadId = "RFQ-" + Date.now()'), "export RFQ must generate a reference accepted by attribution");
+assert.ok(formRuntime.includes('part_condition: value("exportCondition")'), "export RFQ must persist the buyer's requested parts condition");
+assert.ok(formRuntime.includes('partConditionLabels[fields.part_condition]'), "export RFQ must map the selected condition to a readable label");
+assert.ok(formRuntime.includes('"Requested parts condition: " + (partConditionLabels[fields.part_condition] || "Not specified — please advise")'), "export RFQ must include condition in the CRM requirement, email and WhatsApp recovery");
+
 assert.ok(formRuntime.includes('window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload)'), "export RFQ must send through the existing Souviks EmailJS service/template");
 assert.ok(formRuntime.includes("message: notificationMessage") && formRuntime.includes("rfq_items: \"Full parts list and notes are stored in CRM under reference \"") && formRuntime.includes("location: [fields.destination_city, fields.destination_country"), "EmailJS export payload must send a compact CRM-reference notification using the existing guest RFQ template fields");
 assert.ok(formRuntime.includes("const recordLead = window.SouviksAttribution?.recordLead") && formRuntime.includes('await recordLead(submission.leadId, "rfq_guest"'), "export RFQ must persist under the supported guest RFQ lead type before sending email");
