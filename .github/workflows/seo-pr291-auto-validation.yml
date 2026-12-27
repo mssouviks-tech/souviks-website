@@ -271,7 +271,7 @@ jobs:
                 completed_at: new Date().toISOString(),
                 output: {
                   title: checkConclusion === "success" ? "Required validation passed" : "Required validation failed",
-                  summary: `${check.name} compatibility check mirrors the ${check.job} workflow result (${jobResult || "missing"}).` 
+                  summary: `${check.name} compatibility check mirrors the ${check.job} workflow result (${jobResult || "missing"}).`
                 }
               });
             }
