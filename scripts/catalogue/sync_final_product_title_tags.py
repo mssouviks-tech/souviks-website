@@ -241,7 +241,7 @@ def update_product_json_ld(page: str, product: dict, description: str) -> str:
             product.get("manufacturer_part_number"),
             *(product.get("manufacturer_part_numbers") or []),
         ):
-            normalized = re.sub(r"\\s+", " ", str(value or "").strip())
+            normalized = re.sub(r"\s+", " ", str(value or "").strip())
             if normalized and normalized not in identifier_values:
                 identifier_values.append(normalized)
     product_id = str(product.get("id") or "").strip()
