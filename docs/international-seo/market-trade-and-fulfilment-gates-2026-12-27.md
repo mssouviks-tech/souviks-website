@@ -210,7 +210,52 @@ A missing required field means **hold for clarification**, not “assume standar
 - No public country page based only on national trade values, generic vehicle statistics or competitor presence.
 - The live multilingual hub stays global. The enquiry form must not reject a country because it is absent from a marketing shortlist.
 
-## 9. Source register
+## 9. Post-launch production measurement — 27 December 2026
+
+**Source:** Supermetrics-authenticated GA4 property 556058033, matching the configured web measurement ID G-FDLYP5QB8V. Reporting window: 21–27 December 2026 (Asia/Kolkata); the export hubs launched on 25 December, so only the final three days are post-launch.
+
+| Export page | Sessions | Page views | Engaged sessions | Event observations |
+|---|---:|---:|---:|---|
+| /en/exports | 2 | 3 | 2 | 4 form_start, 2 user_engagement and 1 scroll events |
+| /hi/exports | 0 reported | 0 reported | 0 reported | No GA4 pagePath row returned |
+| /bn/exports | 0 reported | 0 reported | 0 reported | No GA4 pagePath row returned |
+
+- The connected property returned no `generate_lead` event in the 21–27 December query; conversions were 0. The export RFQ specification says the runtime emits `generate_lead` after the lead record is confirmed. The absent event means a completed, measured export RFQ has not yet been demonstrated; it does not by itself prove that the handler is broken.
+- The English RFQ path has form-start activity but no recorded conversion. These sessions are not qualified leads.
+- Hindi and Bengali export-page sessions were not observed in this query. This is an early measurement signal, not proof that the pages are unavailable or that those markets lack demand.
+- Search Console export URL performance for 25–27 December returned no rows from a cached response timestamped 27 December 10:33 UTC. That result is not a URL Inspection result and must not be interpreted as proof of non-indexing; GSC reporting is also subject to data lag.
+- OpenSEO's native project connections remain disconnected, but Supermetrics Google Analytics and Search Console sources are authenticated. A Supermetrics trial-expiry notice says access ends the following day; preserve a dated export and renew/replace access before ongoing measurement lapses.
+
+### Conversion validation still required
+
+The production export RFQ specification states that a `generate_lead` event with lead type `export_rfq` fires after the lead record is recorded. CP-03 remains open until an owner-authorised controlled test independently verifies one CRM lead record, one notification at info@souviks.co.in, the RFQ confirmation/reference, and one corresponding `generate_lead` event in property 556058033. Do not use real buyers, issue a live quote or take payment as part of this validation.
+
+## 10. Current Kenya buyer case — dispatch and fitment evidence, 27 December 2026
+
+A review of the connected business mailbox found a direct Kenya-linked commercial-vehicle buyer interaction that is stronger evidence than country-level trade proxies:
+
+- On **16 December 2026**, a buyer using a Kenya business email domain sent customer-supplied front and side drawings for a **Tata 407 brake booster**, requested dimensional confirmation before dispatch, and said that more parts were required for the same truck.
+- On **21 December 2026**, Souviks emailed that a **brake booster and master cylinder** had been dispatched and were expected to reach the named recipient by **28 December 2026**. The buyer replied the same day, thanked Souviks for the service, said the booster and master cylinder fitment was still to be confirmed, and said a further parts list was being compiled.
+- The customer drawings visibly call out a 240 mm booster diameter; a 71.5 mm × 71.5 mm mounting-hole centre pattern on the cabin side; a 62 mm centre-to-centre measurement on the master-cylinder side; and a 133 mm side-view dimension. These are handwritten customer installation references with no formal tolerance, scale, datum scheme or OEM drawing identifier. They are not an approved engineering specification or standalone fitment proof.
+- The connected mailbox search did not locate proof of delivery, post-installation fitment result, the promised additional parts list, a commercial invoice, packing list, carrier / AWB document, customs declaration, shipping bill, Incoterm, declared value or named destination address. The dispatch email says tracking was shared with the recipient through a separate channel, but the tracking reference and carrier were not included in the thread.
+
+### Export classification of this case
+
+**Status: Kenya-linked buyer and dispatch notification evidenced; destination-country export clearance not yet evidenced.**
+
+The buyer's Kenya business email domain and commercial context support treating Kenya as an active relationship and first-priority follow-up market. However, the thread does not by itself prove the recipient's delivery address was in Kenya or establish the freight mode, customs route or completion of an export declaration. Do not count this as a fully verified Kenya export shipment until the shipping documents and delivery evidence are reconciled.
+
+### Immediate close-out actions
+
+1. Verify delivery to the named recipient against the tracking details shared separately; record the carrier and actual delivery country/address in the restricted business shipment ledger.
+2. Obtain installation feedback on the booster and master cylinder, including any discrepancy against the customer's 240 mm / 71.5 mm / 62 mm / 133 mm hand sketch. Retain the original drawing and dimensions as buyer requirements, not approved Souviks specifications.
+3. Recover the promised additional Tata 407 parts list and use it as the first customer-backed Kenya pilot enquiry. Verify each SKU's genuine source, fitment, origin, HS classification, price and supplier availability before quotation.
+4. Reconcile the shipment against the commercial invoice, packing list, transport document, export declaration / shipping bill or courier-export evidence, payment record, Incoterm, and any required AD Code/customs process. Do not infer these details from the email dispatch notice.
+5. **AD Code remains an open India-side gate:** an escalation request to Union Bank was sent on 5 December 2026 seeking an exception to the current-account tenure rule. A search of the connected mailbox through 27 December found no bank response. Obtain written status from the bank before the next dispatch requiring the relevant customs registration.
+
+This direct buyer case increases Kenya's priority for account follow-up, but does not remove the SKU-level classification, packing, freight or compliance holds in this workstream.
+
+## 11. Source register
 
 ### Trade data
 - WITS / UN Comtrade — India exports of clutches and parts, HS 870893, 2025: https://wits.worldbank.org/trade/comtrade/en/country/IND/year/2025/tradeflow/Exports/partner/ALL/product/870893

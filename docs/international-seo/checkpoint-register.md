@@ -103,6 +103,25 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Complete product-level origin, supplier route, fitment, exact HS classification, packed weight/dimensions, MOQ, export price and margin evidence before assigning export-ready status.
 - [ ] Keep CP-06 blocked until the India AD Code, product, payment/tax, carrier, buyer-importer and destination compliance gates pass.
 
+## Export readiness register and post-launch measurement — 27 December 2026
+
+- [x] Create the controlled 30-SKU export readiness register: [export-sku-readiness-register-2026-12-27.csv](export-sku-readiness-register-2026-12-27.csv). Every row remains HOLD until its product-level requirements are evidenced.
+- [x] Record 27 December GA4 evidence from configured property 556058033 / G-FDLYP5QB8V: /en/exports has 2 sessions, 3 page views, 2 engaged sessions and form_start activity in 21–27 December; no generate_lead event or conversions were returned.
+- [x] Check /hi/exports and /bn/exports in GA4: no pagePath rows were returned for the same window.
+- [x] Query GSC performance for 25–27 December; no export page rows were returned, but the response was cached and is not URL Inspection evidence.
+- [ ] Run owner-authorised production RFQ validation with CRM, mailbox and GA4 event checks; do not send a real buyer quotation or take payment.
+- [ ] Obtain GSC URL Inspection results for all three locale pages through a connected inspection source.
+- [ ] Renew/replace Supermetrics access before the trial-expiry notice interrupts ongoing reporting.
+
+## Kenya buyer evidence — 27 December 2026
+
+- [x] Recover a Kenya-linked Tata 407 buyer thread: buyer drawings for a brake booster received 16 December; Souviks' dispatch notice for booster and master cylinder sent 21 December; delivery expected by 28 December; additional parts list promised.
+- [x] Inspect both customer-supplied hand drawings: booster Ø240 mm, 71.5 × 71.5 mm cabin-side mounting centres, 62 mm master-cylinder-side centre spacing and a 133 mm side-view dimension. This is not an OEM/tolerance-controlled drawing.
+- [ ] Confirm delivery, actual consignee country/address, carrier and tracking evidence; obtain the promised additional Tata 407 parts list.
+- [ ] Obtain installation feedback on booster and master cylinder before using the drawing as fitment or technical evidence.
+- [ ] Reconcile the dispatch to invoice, packing list, transport document, export declaration/shipping bill or courier-export record, payment, Incoterm, declared value and AD Code/customs evidence. The email alone does not prove export clearance.
+- [ ] Follow up the 5 December Union Bank AD Code exception request; no bank response was found in the connected mailbox through 27 December.
+
 ## Global no-go rule
 
 No page copy, schema or sales response may claim product availability, origin, vehicle compatibility, authorisation, shipping coverage, delivery time, landed duty or DDP service unless the claim is supported by current evidence and approved. The live launch also depends on the compliance and fulfilment checks; a website being technically ready cannot override them.
