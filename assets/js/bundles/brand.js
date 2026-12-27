@@ -514,7 +514,11 @@
                 if (!id) return;
 
                 const product = byId.get(id);
-                const image = String(product?.image_url || "").trim();
+                const preferredThumbnail = String(product?.card_image_url || "").trim();
+                const thumbnail = /^\/assets\/images\/product-thumbnails\/[^/?#]+\/[^/?#]+\.webp$/i.test(preferredThumbnail)
+                    ? preferredThumbnail
+                    : "";
+                const image = thumbnail || String(product?.image_url || "").trim();
                 if (!product || !image || image.endsWith("/placeholder.webp")) return;
 
                 const img = card.querySelector(".product-image-file, .product-image img");
