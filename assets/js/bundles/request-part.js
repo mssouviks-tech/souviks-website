@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const cleanProductContext = (value, maxLength) =>
         String(value ?? "")
-            .replace(/[\\u0000-\\u001f\\u007f]/g, " ")
+            .replace(/[\u0000-\u001f\u007f]/g, " ")
             .trim()
             .slice(0, maxLength);
     if (pdpProduct) {
@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const rawValue = pdpHandoff?.[key];
         if (!field || typeof rawValue !== "string") return;
         const value = rawValue
-            .replace(/[\\u0000-\\u001f\\u007f]/g, " ")
+            .replace(/[\u0000-\u001f\u007f]/g, " ")
             .trim()
             .slice(0, maxLength);
         if (value) field.value = value;
