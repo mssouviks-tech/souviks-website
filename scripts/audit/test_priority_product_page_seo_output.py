@@ -668,8 +668,8 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 self.assertLessEqual(len(description), 158, description)
                 self.assertEqual(description.count("X7826200"), 1, description)
                 self.assertIn("Haulage BSIII", description)
-                self.assertNotRegex(description, r"\\(Part No\\.\\s*Application:")
-                self.assertNotRegex(description, r"\\(Part No\\.\\s*X7826200\\)\\s*\\(Part No\\.")
+                self.assertNotRegex(description, r"\(Part No\.\s*Application:")
+                self.assertNotRegex(description, r"\(Part No\.\s*X7826200\)\s*\(Part No\.")
                 self.assertEqual(parser.metadata.get("og:description"), description)
                 self.assertEqual(parser.metadata.get("twitter:description"), description)
 
