@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Synchronize final localized PDP titles and descriptions from canonical catalogue data."""
+"""Synchronize final localized PDP identity, application and metadata projections."""
 
 from __future__ import annotations
 
 import html
 import json
 import re
+import runpy
 import sys
 from pathlib import Path
 
@@ -14,7 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from application_display import public_applications
 from product_page_data import find_product_page_data, replace_product_page_data
-from product_seo import build_product_meta_description
+from product_seo import build_product_meta_description, build_product_schema_description
 from product_title import (
     build_product_page_title,
     seo_product_name_for_title,
@@ -33,7 +34,6 @@ SOCIAL_TAGS = (
         "twitter:title",
     ),
 )
-
 DESCRIPTION_TAGS = (
     (
         re.compile(r"""<meta\b(?=[^>]*\bname=["']description["'])[^>]*>""", re.IGNORECASE),
@@ -51,14 +51,151 @@ DESCRIPTION_TAGS = (
         "twitter:description",
     ),
 )
+JSON_LD_TAG = re.compile(
+    r'(<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>)(.*?)(</script>)',
+    re.IGNORECASE | re.DOTALL,
+)
+
+APPLICATION_LABELS = {
+    "en": ("Applications", "Applications"),
+    "hi": ("अनुप्रयोग", "अनुप्रयोग"),
+    "bn": ("প্রয়োগ", "প্রয়োগ"),
+}
+VEHICLE_LABELS = {
+    "en": ("Compatible Vehicles", "Confirm vehicle application"),
+    "hi": ("संगत वाहन", "वाहन अनुप्रयोग की पुष्टि करें"),
+    "bn": ("সামঞ্জস্যপূর্ণ গাড়ি", "গাড়ির প্রয়োগ নিশ্চিত করুন"),
+}
+DESCRIPTION_LABELS = {
+    "en": "Description",
+    "hi": "विवरण",
+    "bn": "বিবরণ",
+}
+VEHICLE_EMPTY_COPY = {
+    "en": "Confirm vehicle application before ordering.",
+    "hi": "ऑर्डर करने से पहले वाहन अनुप्रयोग की पुष्टि करें।",
+    "bn": "অর্ডার করার আগে গাড়ির প্রয়োগ নিশ্চিত করুন।",
+}
+
+
+def update_row(page: str, labels: tuple[str, ...], value: str, page_path: Path) -> str:
+    label_pattern = "|".join(re.escape(label) for label in labels)
+    pattern = re.compile(
+        r'(<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>'
+        r'\s*<strong>\s*(?:' + label_pattern + r')\s*</strong>\s*<span>)(.*?)(</span>)',
+        re.IGNORECASE | re.DOTALL,
+    )
+    updated, count = pattern.subn(
+        lambda match: match.group(1) + html.escape(value, quote=False) + match.group(3),
+        page,
+        count=1,
+    )
+    if count != 1:
+        raise SystemExit(
+            f"Expected one PDP row ({labels[0]}) in {page_path.relative_to(ROOT)}; found {count}."
+        )
+    return updated
+
+
+def update_description_card(page: str, label: str, description: str) -> str:
+    pattern = re.compile(
+        r'(<div\s+class=["\'][^"\']*\bpdp-description-card\b[^"\']*["\']>'
+        r'\s*<h3>\s*' + re.escape(label) + r'\s*</h3>\s*<p>)(.*?)(</p>)',
+        re.IGNORECASE | re.DOTALL,
+    )
+    return pattern.sub(
+        lambda match: match.group(1) + html.escape(description, quote=False) + match.group(3),
+        page,
+        count=1,
+    )
+
+
+def update_application_list(page: str, label: str, applications: list[str]) -> str:
+    items = "".join(
+        f"<li>{html.escape(item, quote=False)}</li>" for item in applications
+    ) or "<li>Confirm by part number</li>"
+    pattern = re.compile(
+        r'(<div\s+class=["\'][^"\']*\bpdp-description-card\b[^"\']*["\']>'
+        r'\s*<h3>\s*' + re.escape(label) + r'\s*</h3>\s*<ul>)(.*?)(</ul>)',
+        re.IGNORECASE | re.DOTALL,
+    )
+    return pattern.sub(lambda match: match.group(1) + items + match.group(3), page, count=1)
+
+
+def update_vehicle_grid(page: str, vehicles: list[str], language: str) -> str:
+    if vehicles:
+        markup = "".join(
+            '<span class="pdp-vehicle-button" data-vehicle-name="'
+            + html.escape(vehicle, quote=True)
+            + '">'
+            + html.escape(vehicle, quote=False)
+            + "</span>"
+            for vehicle in vehicles
+        )
+    else:
+        markup = (
+            '<span class="pdp-vehicle-empty">'
+            + html.escape(VEHICLE_EMPTY_COPY.get(language, VEHICLE_EMPTY_COPY["en"]), quote=False)
+            + "</span>"
+        )
+    pattern = re.compile(
+        r'(<div\b[^>]*class=["\'][^"\']*\bpdp-vehicle-grid\b[^"\']*["\'][^>]*>)'
+        r'.*?(</div>\s*</section>)',
+        re.IGNORECASE | re.DOTALL,
+    )
+    return pattern.sub(lambda match: match.group(1) + markup + match.group(2), page, count=1)
+
+
+def update_product_json_ld(page: str, description: str) -> str:
+    def replace_block(match: re.Match[str]) -> str:
+        try:
+            payload = json.loads(match.group(2).strip())
+        except json.JSONDecodeError:
+            return match.group(0)
+
+        changed = False
+
+        def visit(node) -> None:
+            nonlocal changed
+            if isinstance(node, dict):
+                node_type = node.get("@type")
+                if node_type == "Product" or (
+                    isinstance(node_type, list) and "Product" in node_type
+                ):
+                    node["description"] = description
+                    changed = True
+                for value in node.values():
+                    visit(value)
+            elif isinstance(node, list):
+                for value in node:
+                    visit(value)
+
+        visit(payload)
+        if not changed:
+            return match.group(0)
+        return (
+            match.group(1)
+            + "\n"
+            + json.dumps(payload, ensure_ascii=False, indent=2)
+            + "\n"
+            + match.group(3)
+        )
+
+    return JSON_LD_TAG.sub(replace_block, page)
 
 
 def main() -> None:
+    # Re-run the narrow, source-backed correction after every workbook import.
+    # The correction is idempotent and refuses unexpected product identities.
+    runpy.run_path(
+        str(ROOT / "scripts" / "catalogue" / "apply_def_product_accuracy_correction.py"),
+        run_name="__main__",
+    )
+
     catalogue_path = ROOT / "assets" / "data" / "catalogue-index.json"
     catalogue = json.loads(catalogue_path.read_text(encoding="utf-8"))
     active = [
-        item
-        for item in catalogue
+        item for item in catalogue
         if isinstance(item, dict)
         and item.get("active") is not False
         and str(item.get("id") or "").strip()
@@ -80,62 +217,75 @@ def main() -> None:
         for page_path in directory.glob("*.html"):
             page = page_path.read_text(encoding="utf-8")
             embedded = {}
-            match = find_product_page_data(page)
-            if match:
+            embedded_match = find_product_page_data(page)
+            if embedded_match:
                 try:
-                    embedded = json.loads(match.group(1))
+                    embedded = json.loads(embedded_match.group(1))
                 except json.JSONDecodeError as exc:
                     raise SystemExit(
                         f"Invalid embedded product data in {page_path.relative_to(ROOT)}: {exc}"
                     ) from exc
 
-            product_id = str(embedded.get("id") or "").strip()
-            product = by_id.get(product_id) if product_id else None
+            identifier = str(embedded.get("id") or "").strip()
+            product = by_id.get(identifier) if identifier else None
             if product is None:
                 product = by_slug.get(page_path.stem)
             if product is None:
                 continue
 
             identifier = str(product.get("id") or "").strip()
-            canonical_vehicles = product.get("vehicles") or []
+            raw_vehicles = product.get("vehicles") or []
             if identifier == "SVKS000981" and any(
                 str(vehicle).strip().casefold() == "universal"
-                for vehicle in canonical_vehicles
+                for vehicle in raw_vehicles
             ):
                 raise SystemExit(
-                    "SVKS000981 canonical master still contains Universal vehicle fitment "
-                    "after the reviewed DEF accuracy overlay."
+                    "SVKS000981 canonical master still contains Universal vehicle fitment."
                 )
+
+            applications = public_applications(product.get("applications"))
+            vehicles = [
+                str(value).strip()
+                for value in raw_vehicles
+                if str(value).strip() and str(value).strip().casefold() != "universal"
+            ]
+            if identifier == "SVKS000981":
+                required_applications = {
+                    "Diesel Exhaust Fluid (DEF)",
+                    "Selective Catalytic Reduction (SCR) exhaust-aftertreatment system",
+                }
+                if not required_applications.issubset(set(applications)):
+                    raise SystemExit(
+                        "SVKS000981 canonical applications are missing the reviewed DEF/SCR scope."
+                    )
+
             brand = str(product.get("brand_name") or product.get("brand") or "").strip()
             name = str(product.get("product_name") or product.get("name") or "").strip()
             part_number = ""
             if not product.get("suppress_public_part_number"):
                 slug = str(product.get("slug") or "").strip()
-                match = TATA_PART_NUMBER.match(slug)
+                part_match = TATA_PART_NUMBER.match(slug)
                 part_number = (
-                    match.group(1)
-                    if match
+                    part_match.group(1)
+                    if part_match
                     else str(product.get("part_number") or product.get("partNumber") or "").strip()
                 )
 
-            concise_name = seo_product_name_for_title(identifier, name)
             title = build_product_page_title(
                 brand,
                 part_number,
-                concise_name,
+                seo_product_name_for_title(identifier, name),
                 vehicle_titles.get(identifier),
             )
             description = build_product_meta_description(
-                {
-                    **product,
-                    "applications": public_applications(product.get("applications")),
-                },
+                {**product, "applications": applications, "vehicles": vehicles},
                 language=language,
             )
+            schema_description = build_product_schema_description(
+                {**product, "applications": applications, "vehicles": vehicles}
+            )
             if identifier == "SVKS000981" and "universal" in description.casefold():
-                raise SystemExit(
-                    "SVKS000981 final meta description still claims Universal fitment."
-                )
+                raise SystemExit("SVKS000981 final meta description still claims Universal fitment.")
 
             title_text = html.escape(title, quote=False)
             title_attr = html.escape(title, quote=True)
@@ -145,8 +295,7 @@ def main() -> None:
             title_matches = list(TITLE_TAG.finditer(page))
             if len(title_matches) != 1:
                 raise SystemExit(
-                    f"Expected one document title in {page_path.relative_to(ROOT)}; "
-                    f"found {len(title_matches)}."
+                    f"Expected one document title in {page_path.relative_to(ROOT)}; found {len(title_matches)}."
                 )
             page = TITLE_TAG.sub(
                 lambda _: f"<title>{title_text}</title>",
@@ -158,65 +307,99 @@ def main() -> None:
                 matches = list(pattern.finditer(page))
                 if len(matches) > 1:
                     raise SystemExit(
-                        f"Expected at most one {label} tag in {page_path.relative_to(ROOT)}; "
-                        f"found {len(matches)}."
+                        f"Expected at most one {label} tag in {page_path.relative_to(ROOT)}; found {len(matches)}."
                     )
-                if not matches:
-                    continue
-                if label == "og:title":
+                if matches:
+                    attribute = "property" if label == "og:title" else "name"
                     replacement = (
-                        '<meta\n        property="og:title"\n'
+                        f'<meta\n        {attribute}="{label}"\n'
                         f'        content="{title_attr}">'
                     )
-                else:
-                    replacement = (
-                        '<meta\n        name="twitter:title"\n'
-                        f'        content="{title_attr}">'
-                    )
-                page = pattern.sub(lambda _, value=replacement: value, page, count=1)
+                    page = pattern.sub(lambda _, value=replacement: value, page, count=1)
 
-            # The final metadata projection runs after stock-sheet imports and
-            # all PDP rebuilds. Resolve the approved per-SKU description here so
-            # an older product shell cannot retain stale fitment wording.
-            data_match = find_product_page_data(page)
-            if data_match:
-                try:
-                    embedded = json.loads(data_match.group(1))
-                except json.JSONDecodeError as exc:
-                    raise SystemExit(
-                        f"Invalid embedded product data in {page_path.relative_to(ROOT)}: {exc}"
-                    ) from exc
+            if embedded_match:
+                embedded["description"] = str(product.get("description") or "")
+                embedded["applications"] = applications
+                embedded["vehicles"] = vehicles
                 embedded["seo"] = dict(embedded.get("seo") or {})
+                embedded["seo"]["title"] = title
                 embedded["seo"]["description"] = description
                 page = replace_product_page_data(page, embedded)
 
-            for pattern, attribute, label in DESCRIPTION_TAGS:
+            description_patterns = (
+                (
+                    re.compile(r"""<meta\b(?=[^>]*\bname=["']description["'])[^>]*>""", re.IGNORECASE),
+                    "name",
+                    "description",
+                    True,
+                ),
+                (
+                    re.compile(r"""<meta\b(?=[^>]*\bproperty=["']og:description["'])[^>]*>""", re.IGNORECASE),
+                    "property",
+                    "og:description",
+                    False,
+                ),
+                (
+                    re.compile(r"""<meta\b(?=[^>]*\bname=["']twitter:description["'])[^>]*>""", re.IGNORECASE),
+                    "name",
+                    "twitter:description",
+                    False,
+                ),
+            )
+            for pattern, attribute, label, required in description_patterns:
                 matches = list(pattern.finditer(page))
-                expected = 1 if label == "description" else 0
-                if len(matches) > 1 or (label == "description" and len(matches) != 1):
+                if len(matches) > 1 or (required and len(matches) != 1):
                     raise SystemExit(
-                        f"Expected one {label} tag in {page_path.relative_to(ROOT)}; "
-                        f"found {len(matches)}."
+                        f"Expected one {label} tag in {page_path.relative_to(ROOT)}; found {len(matches)}."
                     )
-                if not matches:
-                    continue
-                replacement = (
-                    f'<meta\n        {attribute}="{label}"\n'
-                    f'        content="{description_attr}">'
-                )
-                page = pattern.sub(lambda _, value=replacement: value, page, count=1)
+                if matches:
+                    replacement = (
+                        f'<meta\n        {attribute}="{label}"\n'
+                        f'        content="{description_attr}">'
+                    )
+                    page = pattern.sub(lambda _, value=replacement: value, page, count=1)
+
+            application_labels, vehicle_fallback = (
+                APPLICATION_LABELS.get(language, APPLICATION_LABELS["en"]),
+                VEHICLE_LABELS.get(language, VEHICLE_LABELS["en"])[1],
+            )
+            application_summary = ", ".join(applications[:2]) if applications else "Confirm by part number"
+            page = update_row(
+                page,
+                (application_labels[0],),
+                application_summary,
+                page_path,
+            )
+            page = update_row(
+                page,
+                (VEHICLE_LABELS.get(language, VEHICLE_LABELS["en"])[0],),
+                ", ".join(vehicles) if vehicles else vehicle_fallback,
+                page_path,
+            )
+            page = update_description_card(
+                page,
+                DESCRIPTION_LABELS.get(language, DESCRIPTION_LABELS["en"]),
+                str(product.get("description") or ""),
+            )
+            page = update_application_list(
+                page,
+                application_labels[1],
+                applications,
+            )
+            page = update_vehicle_grid(page, vehicles, language)
+            page = update_product_json_ld(page, schema_description)
 
             if identifier == "SVKS000981" and language == "en":
                 print(f"DEF 20L meta-description verified: {description}")
+                print(f"DEF 20L title verified by final projection: {title}")
+                print("DEF 20L canonical applications: " + ", ".join(applications))
+                print("DEF 20L compatible vehicles: " + (", ".join(vehicles) or "Confirm vehicle application"))
 
             if page != original:
                 page_path.write_text(page, encoding="utf-8")
                 changed_pages += 1
 
-            if identifier == "SVKS000981" and language == "en":
-                print(f"DEF 20L title verified by final projection: {title}")
-
-    print(f"Canonical product title projection synchronized across {changed_pages} localized PDPs.")
+    print(f"Canonical product title and description projection synchronized across {changed_pages} localized PDPs.")
 
 
 if __name__ == "__main__":
