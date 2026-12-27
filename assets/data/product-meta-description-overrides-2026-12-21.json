@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-21",
+  "source": "User-confirmed distinction between Texspin Superior Grease (SVKS000556) and Premium Grease (SVKS000770). Premium 5 kg snippet states only the confirmed family and pack size; exact current reference and technical grade remain pending pack-label/invoice evidence.",
+  "overrides": {
+    "SVKS000188": {
+      "brand": "Tata Genuine Parts",
+      "part_number": "886720000003",
+      "en": "Tata Ace water pump assembly (Part No. 886720000003) for Tata Ace, Tata Magic, Tata Super Ace and Tata Venture. Check engine variant and fitment with Souviks."
+    },
+    "SVKS000286": {
+      "brand": "Fenner",
+      "part_number": "4PK-986SPV",
+      "en": "Fenner 4PK-986SPV V belt for Mahindra Bolero Pik-Up and Mahindra Bolero MaXX Pik-Up. Check current price and fitment with Souviks."
+    },
+    "SVKS000981": {
+      "brand": "Tata Genuine Parts",
+      "part_number": "886399000003",
+      "en": "Tata Genuine DEF 20 L bucket (Part No. 886399000003) is diesel exhaust fluid for SCR-equipped vehicles. Check specification and current price with Souviks."
+    },
+    "SVKS000181": {
+      "brand": "Tata Genuine Parts",
+      "part_number": "885425102829",
+      "en": "Tata Genuine Parts 885425102829 170 mm clutch cover & disc set with release bearing and bush for Tata Ace/Magic. Confirm engine/gearbox before ordering."
+    },
+    "SVKS000184": {
+      "brand": "Tata Genuine Parts",
+      "part_number": "886335000005",
+      "en": "Tata Genuine Parts 886335000005 39x8 crown wheel and pinion set for Tata Ace and Tata Ace Gold. Confirm axle ratio and variant before ordering."
+    },
+    "SVKS000458": {
+      "brand": "Tata Genuine Parts",
+      "part_number": "278609990141",
+      "en": "Tata Genuine Parts 278609990141 BS4 diesel fuel filter spin-on for Tata Ace and Tata Magic. Check fitment and current price with Souviks."
+    },
+    "SVKS000484": {
+      "brand": "TVS Girling",
+      "part_number": "29068161",
+      "en": "TVS Girling 29068161 clutch master cylinder for the clutch hydraulic system. Confirm Tata TML LPO-series vehicle and clutch actuation variant before ordering."
+    },
+    "SVKS000871": {
+      "brand": "WABCO",
+      "part_number": "300003079",
+      "en": "WABCO 300003079 Relay Valve Kit: WABCO lists a valve repair kit for the Ashok Leyland twin-cylinder 704 cc flange-mounted compressor. Verify fitment."
+    },
+    "SVKS000937": {
+      "brand": "TVS Girling",
+      "part_number": "SIAS7705",
+      "en": "TVS Girling SIAS7705 RLM48-30 main air spring for Tata Motors HDT 16-wheel use. Verify mounting, axle position and fitment."
+    },
+    "SVKS000001": {
+      "brand": "Fleetguard",
+      "part_number": "LF19662",
+      "en": "Fleetguard LF19662 filter assembly kit is a replacement for the matching filter housing. Confirm fluid circuit, element and housing reference before ordering."
+    },
+    "SVKS000461": {
+      "brand": "Tata Genuine Parts",
+      "part_number": "278803990113",
+      "en": "Tata Ace piston ring 278803990113, Tata Genuine Parts, BS3/BS4 listing. Confirm engine code and ring grade; check current price before ordering."
+    },
+    "SVKS000822": {
+      "brand": "Tata Genuine Parts",
+      "part_number": "885418032516",
+      "en": "Tata Genuine Parts 885418032516: three-filter set 9902, 9904 and 9916 for Tata Ace. Verify engine variant, housing and each element before ordering."
+    },
+    "SVKS000770": {
+      "brand": "Texspin",
+      "part_number": "TXL 3 - 5SG + 5KG",
+      "en": "Texspin Premium Grease 5 kg pack. Confirm product code, grade and equipment specification against the current pack label before ordering.",
+      "part_required_in_meta": false
+    }
+  },
+  "note": " 22 December 2026: user confirms SKU SVKS000770 is the separate Premium Grease 5 kg product, and SVKS000556 is Superior Grease. Use Premium Grease in the snippet, but do not claim TXL1-5IP+ as the current code until the current pack label/invoice is checked. Keep both PDPs distinct and self-canonical."
+}
