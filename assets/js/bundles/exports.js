@@ -148,6 +148,13 @@ document.addEventListener("DOMContentLoaded", () => {
     CFR: "CFR — Cost and Freight",
     CIF: "CIF — Cost Insurance and Freight"
   };
+  const partConditionLabels = {
+    not_specified: "Not specified — please advise",
+    new_unused: "New / unused",
+    remanufactured_reconditioned: "Remanufactured / reconditioned (subject to confirmation)",
+    used_secondhand: "Used / second-hand (subject to destination import rules)",
+    mixed_per_line: "Mixed — specify condition per line"
+  };
   const lockFields = locked => {
     form.querySelectorAll("input, select, textarea").forEach(element => {
       if (element !== honeypot) element.disabled = locked;
@@ -191,6 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Freight preference: " + (fields.freight_mode || "Please advise"),
         "Incoterm preference: " + (incotermLabels[fields.preferred_incoterm] || "Please advise") + " (subject to confirmation)",
         "Supply preference: " + fields.supply_preference,
+        "Requested parts condition: " + (partConditionLabels[fields.part_condition] || "Not specified — please advise"),
         "Vehicle / application: " + payload.vehicle,
         "Required-by date: " + (fields.need_by || "Not specified"),
         "Parts lines: " + partsLineCount,
@@ -219,6 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
         destination_postcode: value("exportPostcode"), buyer_type: buyerType,
         currency: value("exportCurrency"), freight_mode: value("exportFreight"),
         preferred_incoterm: value("exportIncoterm"), supply_preference: value("exportAvailability"),
+        part_condition: value("exportCondition"),
         need_by: value("exportNeedBy"), parts_list: cleanText(value("exportParts")),
         notes: cleanText(value("exportNotes"))
       };
@@ -232,6 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Freight preference: " + (fields.freight_mode || "Advise"),
         "Requested Incoterm: " + (incotermLabels[fields.preferred_incoterm] || "Please advise; subject to confirmation"),
         "Supply preference: " + fields.supply_preference,
+        "Requested parts condition: " + (partConditionLabels[fields.part_condition] || "Not specified — please advise"),
         "Vehicle / application: " + vehicle,
         "Required-by date: " + (fields.need_by || "Not specified"),
         "", "PARTS AND QUANTITIES", fields.parts_list, "", "ADDITIONAL NOTES",
@@ -254,6 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Freight preference: " + (fields.freight_mode || "Advise"),
         "Requested Incoterm: " + (incotermLabels[fields.preferred_incoterm] || "Please advise; subject to confirmation"),
         "Supply preference: " + fields.supply_preference,
+        "Requested parts condition: " + (partConditionLabels[fields.part_condition] || "Not specified — please advise"),
         "Vehicle / application: " + vehicle,
         "Required-by date: " + (fields.need_by || "Not specified"),
         "Parts lines: " + partsLineCount,
