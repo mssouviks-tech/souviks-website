@@ -56,7 +56,7 @@ concurrency:
 
 jobs:
   changes:
-    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.candidate_ref != '' && inputs.pr_number != '') }}
+    if: ${{ github.event_name == 'pull_request' || github.event_name == 'workflow_call' || (github.event_name == 'workflow_dispatch' && inputs.candidate_ref != '' && inputs.pr_number != '') }}
     runs-on: ubuntu-latest
     outputs:
       runtime_changed: ${{ steps.classify.outputs.runtime_changed }}
@@ -66,8 +66,8 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            if (context.eventName === "workflow_dispatch") {
-              core.info("Manual dispatch requested for a known price-history PR candidate; run the full Lighthouse comparison.");
+            if (context.eventName === "workflow_dispatch" || context.eventName === "workflow_call") {
+              core.info("Manual or reusable validation requested for an exact PR candidate; run the full Lighthouse comparison.");
               core.setOutput("runtime_changed", "true");
               return;
             }
@@ -112,7 +112,7 @@ jobs:
   lighthouse:
     needs: changes
     # Draft product-correction PRs defer Lighthouse and deployed-preview checks until final validation.
-    if: ${{ needs.changes.outputs.runtime_changed == 'true' && (github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft)) }}
+    if: ${{ needs.changes.outputs.runtime_changed == 'true' && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

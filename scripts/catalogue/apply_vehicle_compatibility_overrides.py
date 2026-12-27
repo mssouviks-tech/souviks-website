@@ -23,6 +23,13 @@ OWNER_SCOPE = (
     "retain each product record and add Tata LPT as an additional family-level catalogue application. "
     "Preserve SVKS000482's Tata 2515 and Tata 3515 applications."
 )
+# Main currently contains an incomplete intermediate projection for SVKS000482
+# (the new family label without its two pre-existing model applications). This
+# exact state is recoverable from the explicit owner-approved before/after record.
+RECOVERABLE_INCOMPLETE = {
+    "SVKS000482": ["Tata LPT"],
+}
+
 EXPECTED = {
     "SVKS000482": {
         "part_number": "29068117",
@@ -135,7 +142,10 @@ def main() -> int:
         if not isinstance(current, list):
             raise SystemExit(f"{product_id} canonical vehicle mapping must be a list.")
         current = [str(value).strip() for value in current if str(value or "").strip()]
-        if current not in (expected["before"], expected["after"]):
+        accepted_existing_mappings = [expected["before"], expected["after"]]
+        if product_id in RECOVERABLE_INCOMPLETE:
+            accepted_existing_mappings.append(RECOVERABLE_INCOMPLETE[product_id])
+        if current not in accepted_existing_mappings:
             raise SystemExit(
                 f"Refusing to overwrite unexpected canonical vehicle mappings for {product_id}: {current!r}"
             )
@@ -153,7 +163,7 @@ def main() -> int:
         if not isinstance(public_vehicles, list):
             raise SystemExit(f"{product_id} public products.json vehicle mapping must be a list.")
         public_vehicles = [str(value).strip() for value in public_vehicles if str(value or "").strip()]
-        if public_vehicles not in (expected["before"], expected["after"]):
+        if public_vehicles not in accepted_existing_mappings:
             raise SystemExit(
                 f"Refusing to overwrite unexpected products.json vehicle mappings for {product_id}: {public_vehicles!r}"
             )
@@ -171,7 +181,7 @@ def main() -> int:
         if not isinstance(search_vehicles, list):
             raise SystemExit(f"{product_id} product-search vehicle mapping must be a list.")
         search_vehicles = [str(value).strip() for value in search_vehicles if str(value or "").strip()]
-        if search_vehicles not in (expected["before"], expected["after"]):
+        if search_vehicles not in accepted_existing_mappings:
             raise SystemExit(
                 f"Refusing to overwrite unexpected search.json vehicle mappings for {product_id}: {search_vehicles!r}"
             )
