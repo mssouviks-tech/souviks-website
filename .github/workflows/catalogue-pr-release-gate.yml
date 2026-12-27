@@ -88,6 +88,9 @@ jobs:
               "scripts/catalogue/product_seo.py",
               "scripts/catalogue/product_title.py",
               "scripts/catalogue/apply_seo_catalogue_slug_corrections.py",
+              "scripts/catalogue/apply_def_product_accuracy_correction.py",
+              "scripts/catalogue/apply_product_description_overrides.py",
+              "scripts/catalogue/apply_vehicle_compatibility_overrides.py",
               "scripts/audit/test_seo_catalogue_slug_corrections.py",
               "scripts/audit/test_def_product_page_output.py",
               "scripts/audit/test_entity_category_rendered_output.py",
@@ -171,6 +174,10 @@ jobs:
           python3 scripts/catalogue/apply_leykart_catalogue_import.py
           python3 scripts/catalogue/apply_sku_audit_overrides.py
           python3 scripts/catalogue/apply_global_availability_once.py
+          python3 scripts/catalogue/apply_seo_catalogue_slug_corrections.py
+          python3 scripts/catalogue/apply_def_product_accuracy_correction.py
+          python3 scripts/catalogue/apply_product_description_overrides.py
+          python3 scripts/catalogue/apply_vehicle_compatibility_overrides.py
           python3 scripts/audit/test_product_page_json_extraction.py
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/build.py

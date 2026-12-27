@@ -151,6 +151,8 @@ jobs:
           for path in (
               "scripts/catalogue/build.py",
               "scripts/catalogue/apply_vehicle_compatibility_overrides.py",
+              "scripts/catalogue/apply_seo_catalogue_slug_corrections.py",
+              "scripts/catalogue/apply_def_product_accuracy_correction.py",
               "scripts/catalogue/apply_global_availability_once.py",
               "scripts/catalogue/apply_sku_audit_overrides.py",
               "scripts/catalogue/apply_product_description_overrides.py",
@@ -279,6 +281,8 @@ jobs:
             # vehicle and sitemap validation reads the canonical catalogue.
             python3 scripts/catalogue/apply_sku_audit_overrides.py
             python3 scripts/catalogue/apply_global_availability_once.py
+            python3 scripts/catalogue/apply_seo_catalogue_slug_corrections.py
+            python3 scripts/catalogue/apply_def_product_accuracy_correction.py
             python3 scripts/catalogue/apply_product_description_overrides.py
             python3 scripts/catalogue/apply_vehicle_compatibility_overrides.py
             python3 scripts/catalogue/enrich_entities.py
