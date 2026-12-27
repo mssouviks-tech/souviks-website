@@ -1129,3 +1129,13 @@ See the full evidence and limits in [Live crawl, first-party reconciliation and 
 - [ ] PR #324 (`fix/align-vehicle-sitemap-validation-2026-12-27`) contains the isolated correction aligning the vehicle sitemap validator with the generator's active/indexable/non-compatibility, more-than-10-product filter. Its Catalogue PR Release Gate remains in progress at the browser regression matrix (run `52095590952`); it is also behind current `main`. Do not merge until the gate completes and the branch is current.
 - [ ] The scheduled price-history recorder successfully captures the public catalogue and validates its generated candidate, but the final publication step fails because GitHub Actions is not permitted to create pull requests in repository settings. The attempted candidate used a broad `git add -A` and touched 300 files in the first compare page, including generated catalogue/brand output. Do not enable bot PR creation or auto-merge without an owner setting change and a narrowed file allowlist. No setting was changed and no price-history candidate was merged.
 - No production deployment, PR #291 merge, paid SEO purchase, publisher submission, Merchant Center bulk update or owner-only account setting change was made during this checkpoint.
+
+
+## Finalized Search Console refresh — 27 December 2026
+
+- [x] Refreshed seven approved priority landing pages using finalized GSC data for 28 November–25 December 2026; compared with the adjacent finalized 31 October–27 November window.
+- [x] Recorded 44 clicks / 4,272 impressions / 1.03% combined CTR in the current window versus 20 / 2,371 / 0.84% in the prior window. Page positions remain unaggregated. The 232-row page/query export retains anonymized `(unknown)` buckets; named queries are a sample only.
+- [x] Updated intent implications: Tata Signa and TVS Girling supplied the largest click gains; Tata Ace also improved. Filters remains low CTR with its category title fix still staged; Suspension & Steering had 514 impressions and no clicks. Do not claim manufacturer status from “manufacturer” queries.
+- [x] Confirmed the live vehicle/brand pages already carry relevant title framing; the highest-return actions are exact-reference navigation, variant-accurate internal links and post-release category CTR measurement, not wholesale title rewrites.
+- [ ] Fresh URL Inspection, Google-selected canonicals, complete GSC Links exports and CrUX field CWV remain separate open P0 tasks.
+- Evidence: `docs/seo/gsc-priority-page-pulse-2026-12-27.md`.
