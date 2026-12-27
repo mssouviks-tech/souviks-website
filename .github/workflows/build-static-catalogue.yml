@@ -126,6 +126,9 @@ on:
       - "en/about.html"
       - "hi/about.html"
       - "bn/about.html"
+      - "en/contact.html"
+      - "hi/contact.html"
+      - "bn/contact.html"
   workflow_dispatch:
 
 permissions:
