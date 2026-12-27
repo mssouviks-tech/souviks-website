@@ -156,6 +156,18 @@ def main() -> int:
         require("pdp-request-part-link" in request_detail, f"{language}: unpriced PDP lacks Request a Part")
         require("pdp-add-to-purchase-cart" not in request_detail, f"{language}: unpriced PDP can enter checkout")
 
+        suppressed = dict(BASE_PRODUCT, suppress_public_part_number=True)
+        suppressed_card = product_card_html(suppressed, language)
+        require("TEST-001" not in suppressed_card, f"{language}: suppressed stock reference leaked into product-card copy")
+        require('data-part=""' in suppressed_card, f"{language}: suppressed stock reference leaked into cart payload")
+        require("product-part-number-empty" in suppressed_card, f"{language}: suppressed reference should be shown as on request")
+
+        suppressed_unpriced = dict(suppressed)
+        suppressed_unpriced.pop("selling_price")
+        suppressed_request_card = product_card_html(suppressed_unpriced, language)
+        require("TEST-001" not in suppressed_request_card, f"{language}: suppressed reference leaked into Request a Part URL")
+        require("part_number=" not in suppressed_request_card, f"{language}: suppressed reference was serialized into Request a Part URL")
+
     verify_homepage_cards()
 
     print("Product checkout action contract passed for priced and unpriced products in en/hi/bn.")

@@ -6,7 +6,10 @@ status, ratings, reviews, compatibility, or manufacturer claims.
 from __future__ import annotations
 
 import html
+import json
 import re
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from product_title import shorten_product_name_for_title
@@ -23,7 +26,7 @@ BOILERPLATE_PATTERNS = (
 )
 TAG_RE = re.compile(r"<[^>]+>")
 SPACE_RE = re.compile(r"\s+")
-SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
+SENTENCE_SPLIT_RE = re.compile(r"(?<!No\.)(?<=[.!?])\s+(?=[A-Z0-9])", flags=re.IGNORECASE)
 
 META_SUFFIXES = {
     "en": "Check part fitment, current price and availability with Souviks.",
@@ -86,10 +89,16 @@ def product_identity(product: dict[str, Any]) -> str:
 
 
 def product_part_number(product: dict[str, Any]) -> str:
+    # Some manufacturer-backed MPNs are allowed in Product structured data
+    # while public part-number disclosure remains suppressed for the PDP.
+    if product.get("suppress_public_part_number") is True:
+        return ""
+    # The catalogue's part_number is the branded product number. The
+    # manufacturer_part_number field is often an OEM/vehicle cross-reference.
     return clean_text(
-        product.get("manufacturer_part_number")
-        or product.get("part_number")
+        product.get("part_number")
         or product.get("partNumber")
+        or product.get("manufacturer_part_number")
     )
 
 
@@ -256,6 +265,80 @@ def _shorten_identity_for_meta(identity: str, limit: int) -> str:
     return shorten_product_name_for_title(value, limit)
 
 
+@lru_cache(maxsize=1)
+def _load_product_meta_description_overrides() -> dict[str, dict[str, Any]]:
+    """Load the reviewed per-SKU metadata override manifest, if present."""
+    path = (
+        Path(__file__).resolve().parents[2]
+        / "assets"
+        / "data"
+        / "product-meta-description-overrides-2026-12-21.json"
+    )
+    if not path.is_file():
+        return {}
+
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if (
+        not isinstance(payload, dict)
+        or payload.get("schema_version") != 1
+        or not isinstance(payload.get("overrides"), dict)
+    ):
+        raise ValueError("Product meta-description override manifest has an unsupported schema.")
+
+    overrides = payload["overrides"]
+    for product_id, record in overrides.items():
+        if not isinstance(product_id, str) or not isinstance(record, dict):
+            raise ValueError("Product meta-description overrides must be keyed by SKU.")
+        if not isinstance(record.get("brand"), str) or not isinstance(record.get("part_number"), str):
+            raise ValueError(f"{product_id}: override must declare its expected brand and part number.")
+        if not any(isinstance(record.get(language), str) for language in ("en", "hi", "bn")):
+            raise ValueError(f"{product_id}: override has no supported localized description.")
+    return overrides
+
+
+def _approved_product_meta_description_override(
+    product: dict[str, Any],
+    language: str,
+    limit: int,
+) -> str | None:
+    """Return a bounded override only when its SKU, brand and part identity still match."""
+    product_id = clean_text(product.get("id"))
+    record = _load_product_meta_description_overrides().get(product_id)
+    if not record:
+        return None
+
+    brand = clean_text(product.get("brand_name") or product.get("brand"))
+    expected_brand = clean_text(record.get("brand"))
+    if brand.casefold() != expected_brand.casefold():
+        raise ValueError(f"{product_id}: meta-description override brand does not match the catalogue.")
+
+    part_number = product_part_number(product)
+    source_part_number = clean_text(product.get("part_number") or product.get("partNumber") or product.get("manufacturer_part_number"))
+    expected_part_number = clean_text(record.get("part_number"))
+    part_required_in_meta = record.get("part_required_in_meta", True) is not False
+    if source_part_number != expected_part_number:
+        raise ValueError(f"{product_id}: meta-description override part identity does not match the catalogue.")
+    if product.get("suppress_public_part_number") is True and part_required_in_meta:
+        raise ValueError(f"{product_id}: meta-description override requires a part number that is suppressed on the public page.")
+    if product.get("suppress_public_part_number") is not True and part_number != expected_part_number:
+        raise ValueError(f"{product_id}: meta-description override part identity does not match the catalogue.")
+
+    candidate = record.get(str(language or "en").lower())
+    if candidate is None:
+        return None
+    if not isinstance(candidate, str):
+        raise ValueError(f"{product_id}: localized meta-description override must be text.")
+
+    candidate = SPACE_RE.sub(" ", candidate).strip()
+    if not MIN_META_DESCRIPTION <= len(candidate) <= limit:
+        raise ValueError(f"{product_id}: meta-description override must be between 70 and {limit} characters.")
+    if part_required_in_meta and part_number and part_number.casefold() not in candidate.casefold():
+        raise ValueError(f"{product_id}: meta-description override must retain the complete public part number.")
+    if not part_required_in_meta and part_number and part_number.casefold() in candidate.casefold():
+        raise ValueError(f"{product_id}: meta-description override must not publish the suppressed part number.")
+    return candidate
+
+
 def build_product_meta_description(
     product: dict[str, Any],
     language: str = "en",
@@ -263,13 +346,37 @@ def build_product_meta_description(
 ) -> str:
     """Build a factual, useful page-specific search snippet from 70 to 158 chars."""
     limit = max(MIN_META_DESCRIPTION, min(int(max_length), MAX_META_DESCRIPTION))
+    override = _approved_product_meta_description_override(
+        product,
+        str(language or "en").lower(),
+        limit,
+    )
+    if override:
+        return override
+
     suffix = META_SUFFIXES.get(str(language or "en").lower(), META_SUFFIXES["en"])
     detail = build_product_schema_description(product)
     identity = product_identity(product)
     part = product_part_number(product)
 
     def finalize(candidate: str) -> str:
-        """Preserve a complete catalogue part number on every return path."""
+        """Preserve a complete part number and remove dangling text before it."""
+        reference = re.search(r"\s+\(Part No\.", candidate, flags=re.IGNORECASE)
+        if reference:
+            identity_fragment = candidate[: reference.start()].rstrip()
+            # A bounded snippet can hit the middle of a component list. Do not
+            # leave a conjunction/operator immediately before the part reference.
+            identity_fragment = re.sub(
+                r"(?:\b(?:and|or|with|of|for|plus)|[&+])\s*$",
+                "",
+                identity_fragment,
+                flags=re.IGNORECASE,
+            ).rstrip()
+            opening = identity_fragment.rfind("(")
+            closing = identity_fragment.rfind(")")
+            if opening > closing:
+                identity_fragment = identity_fragment[:opening].rstrip()
+            candidate = identity_fragment + candidate[reference.start():]
         if part and part.casefold() not in candidate.casefold():
             safe_identity = _part_number_safe_meta_identity(
                 identity_lead or identity or detail,
@@ -289,7 +396,11 @@ def build_product_meta_description(
 
     detail_lower = detail.casefold()
     if identity and detail_lower.startswith(identity.casefold()):
-        detail = identity_lead + detail[len(identity):]
+        # The factual product description may already contain the exact
+        # "(Part No. ...)" suffix. Add it only when the description does not;
+        # duplicating it can push the real first sentence beyond the snippet cap.
+        if not part or part.casefold() not in detail_lower:
+            detail = identity_lead + detail[len(identity):]
     elif identity and identity.casefold() not in detail_lower:
         detail = f"{identity_lead}. {detail}".strip()
     elif part and part.casefold() not in detail_lower:
@@ -433,3 +544,195 @@ def schema_availability_url(product: dict[str, Any]) -> str | None:
             if mapped:
                 return mapped
     return None
+
+ITEM_CONDITION_MAP = {
+    "new": "https://schema.org/NewCondition",
+    "new condition": "https://schema.org/NewCondition",
+    "newcondition": "https://schema.org/NewCondition",
+    "used": "https://schema.org/UsedCondition",
+    "used condition": "https://schema.org/UsedCondition",
+    "usedcondition": "https://schema.org/UsedCondition",
+    "refurbished": "https://schema.org/RefurbishedCondition",
+    "refurbished condition": "https://schema.org/RefurbishedCondition",
+    "refurbishedcondition": "https://schema.org/RefurbishedCondition",
+    "damaged": "https://schema.org/DamagedCondition",
+    "damaged condition": "https://schema.org/DamagedCondition",
+    "damagedcondition": "https://schema.org/DamagedCondition",
+}
+
+
+def schema_item_condition_url(product: dict[str, Any]) -> str | None:
+    """Map only an explicit, recognized product condition to Schema.org."""
+    for field in ("condition", "item_condition", "itemCondition"):
+        raw = clean_text(product.get(field))
+        if not raw:
+            continue
+        mapped = ITEM_CONDITION_MAP.get(raw.casefold())
+        if mapped:
+            return mapped
+        normalized = raw.rstrip("/")
+        prefix = "https://schema.org/"
+        if normalized.casefold().startswith(prefix.casefold()):
+            enum_value = normalized.rsplit("/", 1)[-1]
+            mapped = ITEM_CONDITION_MAP.get(enum_value.casefold())
+            if mapped:
+                return mapped
+    return None
+
+
+def sync_product_offer_facts_markup(
+    source_html: str,
+    product: dict[str, Any],
+    language: str = "en",
+) -> str:
+    """Render verified availability and condition consistently on the product page."""
+    lang = language if language in {"en", "hi", "bn"} else "en"
+    availability_url = schema_availability_url(product)
+    condition_url = schema_item_condition_url(product)
+
+    if availability_url == "https://schema.org/InStock":
+        stock_labels = {
+            "en": "In Stock",
+            "hi": "स्टॉक में उपलब्ध",
+            "bn": "স্টকে উপলব্ধ",
+        }
+        stock_pattern = re.compile(
+            r'(<span\b(?=[^>]*class=["\'][^"\']*\bpdp-stock\b[^"\']*["\'])[^>]*>)(.*?)(</span>)',
+            flags=re.I | re.S,
+        )
+        source_html, stock_count = stock_pattern.subn(
+            lambda match: match.group(1) + html.escape(stock_labels[lang], quote=False) + match.group(3),
+            source_html,
+            count=1,
+        )
+        if stock_count != 1:
+            raise ValueError("Could not render verified stock status in product page badge")
+
+    if condition_url:
+        condition_enum = condition_url.rsplit("/", 1)[-1]
+        condition_labels = {
+            "NewCondition": {
+                "en": ("Condition", "New"),
+                "hi": ("स्थिति", "नया"),
+                "bn": ("অবস্থা", "নতুন"),
+            },
+            "UsedCondition": {
+                "en": ("Condition", "Used"),
+                "hi": ("स्थिति", "पुराना"),
+                "bn": ("অবস্থা", "ব্যবহৃত"),
+            },
+            "RefurbishedCondition": {
+                "en": ("Condition", "Refurbished"),
+                "hi": ("स्थिति", "नवीनीकृत"),
+                "bn": ("অবস্থা", "পুনর্নবীকৃত"),
+            },
+            "DamagedCondition": {
+                "en": ("Condition", "Damaged"),
+                "hi": ("स्थिति", "क्षतिग्रस्त"),
+                "bn": ("অবস্থা", "ক্ষতিগ্রস্ত"),
+            },
+        }
+        label, value = condition_labels[condition_enum][lang]
+        row_pattern = re.compile(
+            r'<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>\s*'
+            r'<strong>\s*(?:Condition|Product Condition|स्थिति|अवस्था|অবস্থা|পণ্যের অবস্থা)\s*</strong>\s*'
+            r'<span>.*?</span>\s*</div>',
+            flags=re.I | re.S,
+        )
+        source_html = row_pattern.sub("", source_html)
+        condition_row = (
+            '<div class="pdp-row"><strong>'
+            + html.escape(label, quote=False)
+            + '</strong><span>'
+            + html.escape(value, quote=False)
+            + '</span></div>'
+        )
+        meta_pattern = re.compile(
+            r'(<div\b(?=[^>]*class=["\'][^"\']*\bpdp-meta\b[^"\']*["\'])[^>]*>.*?)'
+            r'(</div>\s*<section\b[^>]*id=["\']product-delivery-estimator["\'])',
+            flags=re.I | re.S,
+        )
+        source_html, meta_count = meta_pattern.subn(
+            lambda match: match.group(1) + condition_row + match.group(2),
+            source_html,
+            count=1,
+        )
+        if meta_count != 1:
+            raise ValueError("Could not insert verified condition into product metadata")
+    return source_html
+
+
+def sync_product_page_identity_markup(source_html: str, product: dict[str, Any]) -> str:
+    """Keep the visible PDP heading and primary-image accessibility labels on the catalogue name.
+
+    The embedded product record can already be correct while an old static
+    shell still carries a stale H1 or image alt. Do not condition this repair
+    on comparing the embedded name: synchronize the visible HTML every build.
+    """
+    name = clean_text(product.get("product_name") or product.get("name"))
+    if not name:
+        return source_html
+
+    escaped_text = html.escape(name, quote=False)
+    escaped_attr = html.escape(name, quote=True)
+
+    h1_pattern = re.compile(
+        r'(<h1\b[^>]*class=["\'][^"\']*\bpdp-title\b[^"\']*["\'][^>]*>)(.*?)(</h1>)',
+        flags=re.I | re.S,
+    )
+    source_html = h1_pattern.sub(
+        lambda match: match.group(1) + escaped_text + match.group(3),
+        source_html,
+        count=1,
+    )
+
+    image_alt_pattern = re.compile(
+        r'(<img\b(?=[^>]*\bid=["\']pdpMainImage["\'])[^>]*\balt=["\'])([^"\']*)(["\'])',
+        flags=re.I | re.S,
+    )
+    source_html = image_alt_pattern.sub(
+        lambda match: match.group(1) + escaped_attr + match.group(3),
+        source_html,
+        count=1,
+    )
+
+    main_image_label_pattern = re.compile(
+        r'(<div\b(?=[^>]*class=["\'][^"\']*\bpdp-main-image\b[^"\']*["\'])[^>]*\baria-label=["\'])([^"\']*)(["\'])',
+        flags=re.I | re.S,
+    )
+    source_html = main_image_label_pattern.sub(
+        lambda match: (
+            match.group(1)
+            + html.escape(f"Enlarge {name} image", quote=True)
+            + match.group(3)
+        ),
+        source_html,
+        count=1,
+    )
+    return source_html
+
+
+def sync_product_page_vehicle_summary_markup(
+    source_html: str,
+    vehicles: Any,
+    language: str = "en",
+) -> str:
+    """Refresh the PDP's visible Compatible Vehicles row from approved catalogue fitment."""
+    vehicle_values = values(vehicles)
+    fallback = {
+        "en": "Confirm vehicle application",
+        "hi": "वाहन अनुप्रयोग की पुष्टि करें",
+        "bn": "গাড়ির প্রয়োগ নিশ্চিত করুন",
+    }.get(str(language or "en").lower(), "Confirm vehicle application")
+    summary = ", ".join(vehicle_values) if vehicle_values else fallback
+
+    row_pattern = re.compile(
+        r'(<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>\s*'
+        r'<strong>\s*(?:Compatible Vehicles|संगत वाहन|उपयुक्त वाहन|সামঞ্জস্যপূর্ণ যানবাহন|সামঞ্জস্যপূর্ণ গাড়ি|উপযুক্ত যানবাহন|উপযুক্ত গাড়ি)\s*</strong>\s*<span>)(.*?)(</span>)',
+        flags=re.I | re.S,
+    )
+    return row_pattern.sub(
+        lambda match: match.group(1) + html.escape(summary, quote=False) + match.group(3),
+        source_html,
+        count=1,
+    )

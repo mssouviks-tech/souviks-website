@@ -408,7 +408,17 @@ def main() -> None:
         if isinstance(item, dict) and clean(item.get("id")) and item.get("active") is not False
     ]
     active_brands = active_records(brands)
-    active_categories = active_records(categories)
+    active_category_ids = {
+        clean(item.get("category_id"))
+        for item in products
+        if clean(item.get("category_id"))
+    }
+    # Keep empty taxonomy records in categories.json for future imports, but
+    # surface only categories backed by at least one active catalogue product.
+    active_categories = [
+        item for item in active_records(categories)
+        if clean(item.get("id")) in active_category_ids
+    ]
     all_active_vehicles = active_records(vehicles)
     active_vehicles = [
         item for item in all_active_vehicles

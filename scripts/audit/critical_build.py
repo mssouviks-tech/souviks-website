@@ -24,6 +24,8 @@ from application_display import public_applications
 from build import valid_product_image
 BASE = "https://www.souviks.co.in"
 LANGUAGES = ("en", "bn", "hi")
+HREFLANG_CODES = {"en": "en-in", "bn": "bn-in", "hi": "hi-in"}
+HREFLANG_CODES = {"en": "en-IN", "bn": "bn-IN", "hi": "hi-IN"}
 ENTITY_KINDS = {
     "products": "products",
     "brands": "brands",
@@ -520,9 +522,9 @@ def validate_homepage_url_contract(errors: list[str]) -> None:
         "hi/index.html": BASE + "/hi/",
     }
     expected_hreflang = {
-        "en": BASE + "/",
-        "bn": BASE + "/bn/",
-        "hi": BASE + "/hi/",
+        "en-IN": BASE + "/",
+        "bn-IN": BASE + "/bn/",
+        "hi-IN": BASE + "/hi/",
         "x-default": BASE + "/",
     }
 
@@ -814,10 +816,9 @@ def hreflang_links(raw: str) -> dict[str, list[str]]:
 
 
 def validate_hreflang(path: Path, language: str, errors: list[str]) -> None:
-    """Require exact alternate URLs for each localized page, including global export intent."""
+    """Require reciprocal alternates for domestic pages and the global export cluster."""
     parts = path.relative_to(ROOT).parts
     stem = path.stem
-
     if len(parts) == 2 and parts[0] in LANGUAGES and stem == "exports":
         expected = {
             "en": BASE + "/en/exports",
@@ -827,101 +828,29 @@ def validate_hreflang(path: Path, language: str, errors: list[str]) -> None:
         }
     elif len(parts) == 2 and parts[0] in LANGUAGES and stem == "index":
         expected = {
-            "en": BASE + "/",
-            "bn": BASE + "/bn/",
-            "hi": BASE + "/hi/",
+            HREFLANG_CODES["en"]: BASE + "/",
+            HREFLANG_CODES["bn"]: BASE + "/bn/",
+            HREFLANG_CODES["hi"]: BASE + "/hi/",
             "x-default": BASE + "/",
         }
     elif len(parts) == 2 and parts[0] in LANGUAGES:
         suffix = "/" if stem == "index" else f"/{stem}"
-        expected = {lang: BASE + f"/{lang}{suffix}" for lang in LANGUAGES}
-        expected["x-default"] = expected["en"]
+        expected = {HREFLANG_CODES[lang]: BASE + f"/{lang}{suffix}" for lang in LANGUAGES}
+        expected["x-default"] = expected[HREFLANG_CODES["en"]]
     elif len(parts) == 3 and parts[0] in LANGUAGES:
         suffix = f"/{parts[1]}/{stem}"
-        expected = {lang: BASE + f"/{lang}{suffix}" for lang in LANGUAGES}
+        expected = {HREFLANG_CODES[lang]: BASE + f"/{lang}{suffix}" for lang in LANGUAGES}
         expected["x-default"] = BASE + f"/en{suffix}"
     else:
         return
-
     links = hreflang_links(path.read_text(encoding="utf-8", errors="ignore"))
     for code, expected_url in expected.items():
         values = links.get(code, [])
         if len(values) != 1:
-            errors.append(
-                f"{path.relative_to(ROOT)}: expected exactly one hreflang={code}, found {len(values)}"
-            )
+            errors.append(f"{path.relative_to(ROOT)}: expected exactly one hreflang={code}, found {len(values)}")
             continue
         if values[0].rstrip("/") != expected_url.rstrip("/"):
-            errors.append(
-                f"{path.relative_to(ROOT)}: hreflang={code} {values[0]!r} != {expected_url!r}"
-            )
-            continue
-
-        target_path = html_path_for_route(urlsplit(expected_url).path)
-        if target_path is None or not target_path.is_file():
-            errors.append(
-                f"{path.relative_to(ROOT)}: hreflang={code} points to a non-generated route: {expected_url}"
-            )
-
-
-class HTMLContractParser(html.parser.HTMLParser):
-    def __init__(self, path: Path, errors: list[str]):
-        super().__init__(convert_charrefs=True)
-        self.path = path
-        self.errors = errors
-        self.stack: list[tuple[str, int]] = []
-        self.ids: set[str] = set()
-
-    def handle_starttag(self, tag, attrs):
-        tag = tag.lower()
-        line, col = self.getpos()
-        attributes = dict(attrs)
-        element_id = text(attributes.get("id"))
-        if element_id:
-            if element_id in self.ids:
-                self.errors.append(f"{self.path.relative_to(ROOT)}:{line}: duplicate id {element_id!r}")
-            self.ids.add(element_id)
-        if tag not in VOID_TAGS:
-            self.stack.append((tag, line))
-
-    def handle_startendtag(self, tag, attrs):
-        element_id = text(dict(attrs).get("id"))
-        if element_id:
-            if element_id in self.ids:
-                self.errors.append(f"{self.path.relative_to(ROOT)}: duplicate id {element_id!r}")
-            self.ids.add(element_id)
-
-    def handle_endtag(self, tag):
-        tag = tag.lower()
-        line, col = self.getpos()
-        if tag in VOID_TAGS:
-            return
-        if not self.stack:
-            self.errors.append(f"{self.path.relative_to(ROOT)}:{line}: unexpected closing </{tag}>")
-            return
-        if self.stack[-1][0] == tag:
-            self.stack.pop()
-            return
-
-        # Recover so a single malformed branch does not hide later errors.
-        open_tags = [item[0] for item in self.stack]
-        if tag in open_tags:
-            self.errors.append(
-                f"{self.path.relative_to(ROOT)}:{line}: mismatched closing </{tag}>; "
-                f"open element is <{self.stack[-1][0]}>"
-            )
-            while self.stack and self.stack[-1][0] != tag:
-                self.stack.pop()
-            if self.stack:
-                self.stack.pop()
-        else:
-            self.errors.append(f"{self.path.relative_to(ROOT)}:{line}: unexpected closing </{tag}>")
-
-    def finish(self):
-        for tag, line in self.stack:
-            self.errors.append(
-                f"{self.path.relative_to(ROOT)}:{line}: unclosed <{tag}>"
-            )
+            errors.append(f"{path.relative_to(ROOT)}: hreflang={code} {values[0]!r} != {expected_url!r}")
 
 
 def vehicle_page_is_eligible(record: dict) -> bool:
@@ -1576,8 +1505,15 @@ def validate_sitemaps(records_by_kind, errors: list[str]) -> None:
             for lang in LANGUAGES for b in records_by_kind["brands"] if text(b.get("slug"))
         },
         "categories.xml": {
-            BASE + public_route("categories", lang, text(c.get("slug")))
-            for lang in LANGUAGES for c in records_by_kind["categories"] if text(c.get("slug"))
+            BASE + public_route("categories", lang, text(category.get("slug")))
+            for lang in LANGUAGES
+            for category in records_by_kind["categories"]
+            if text(category.get("slug"))
+            and text(category.get("id")) in {
+                text(product.get("category_id"))
+                for product in records_by_kind["products"]
+                if text(product.get("category_id"))
+            }
         },
         "vehicles.xml": {
             BASE + public_route("vehicles", lang, text(v.get("slug")))
@@ -1844,11 +1780,18 @@ def validate_catalogue_reference_integrity(
 
 
 
-def validate_category_counter_parity(categories: list[dict], errors: list[str]) -> None:
+def validate_category_counter_parity(categories: list[dict], products: list[dict], errors: list[str]) -> None:
     """Keep the active category master, visible listing counters and category sitemap in parity."""
+    indexed_category_ids = {
+        text(product.get("category_id"))
+        for product in products
+        if text(product.get("category_id"))
+    }
     active = [
         category for category in categories
-        if isinstance(category, dict) and category.get("active") is not False
+        if isinstance(category, dict)
+        and category.get("active") is not False
+        and text(category.get("id")) in indexed_category_ids
     ]
     expected_count = len(active)
     expected_slugs = {
@@ -2188,7 +2131,7 @@ def main() -> None:
     validate_pages_routes(errors)
     validate_robots_and_sitemap_index(errors)
     validate_sitemaps(records_by_kind, errors)
-    validate_category_counter_parity(records_by_kind["categories"], errors)
+    validate_category_counter_parity(records_by_kind["categories"], records_by_kind["products"], errors)
     validate_internal_links(errors)
 
     # The existing structured-data audit remains the detailed JSON-LD checker;

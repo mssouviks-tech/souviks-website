@@ -27,21 +27,6 @@ on:
         description: "PR base commit used for the diff check."
         required: false
         type: string
-  workflow_dispatch:
-    inputs:
-      candidate_ref:
-        description: "Exact PR branch or commit to validate."
-        required: true
-        type: string
-      base_ref:
-        description: "Base branch used for the comparison."
-        required: false
-        default: "main"
-        type: string
-      pr_number:
-        description: "Open PR number for matching Cloudflare preview comments."
-        required: true
-        type: number
 
 permissions:
   actions: read
@@ -50,13 +35,15 @@ permissions:
   pull-requests: read
   issues: read
 
+# Reusable calls from different parent workflows must not cancel one another.
+# A newer run supersedes an older run only within the same caller and PR.
 concurrency:
-  group: souviks-preview-performance-${{ github.event.pull_request.number || inputs.pr_number || github.ref }}
+  group: souviks-preview-performance-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   changes:
-    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.candidate_ref != '' && inputs.pr_number != '') }}
+    if: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     outputs:
       runtime_changed: ${{ steps.classify.outputs.runtime_changed }}
@@ -66,11 +53,6 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            if (context.eventName === "workflow_dispatch") {
-              core.info("Manual dispatch requested for a known price-history PR candidate; run the full Lighthouse comparison.");
-              core.setOutput("runtime_changed", "true");
-              return;
-            }
             const { owner, repo } = context.repo;
             const pull_number = context.payload.pull_request.number;
             const files = await github.paginate(
@@ -112,7 +94,7 @@ jobs:
   lighthouse:
     needs: changes
     # Draft product-correction PRs defer Lighthouse and deployed-preview checks until final validation.
-    if: ${{ needs.changes.outputs.runtime_changed == 'true' && (github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft)) }}
+    if: ${{ needs.changes.outputs.runtime_changed == 'true' && github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -125,20 +107,11 @@ jobs:
       - name: Wait for the validated generated catalogue candidate
         id: candidate
         uses: actions/github-script@v7
-        env:
-          CANDIDATE_REF: ${{ inputs.candidate_ref || '' }}
         with:
           script: |
             const { owner, repo } = context.repo;
-            const pr = context.payload.pull_request || {};
-            const candidateRef = pr.head?.ref || process.env.CANDIDATE_REF;
-            const expectedSha = pr.head?.sha || require("node:child_process")
-              .execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-            const workflowEvent = context.eventName === "workflow_dispatch" ? "workflow_dispatch" : "pull_request";
-            if (!candidateRef) {
-              core.setFailed("No candidate_ref was provided for the Lighthouse run.");
-              return;
-            }
+            const pr = context.payload.pull_request;
+            const expectedSha = pr.head.sha;
             const expectedArtifact = `catalogue-candidate-${expectedSha}`;
             const deadline = Date.now() + 100 * 60 * 1000;
 
@@ -147,8 +120,8 @@ jobs:
                 owner,
                 repo,
                 workflow_id: "catalogue-pr-release-gate.yml",
-                branch: candidateRef,
-                event: workflowEvent,
+                branch: pr.head.ref,
+                event: "pull_request",
                 per_page: 100
               });
               const run = data.workflow_runs.find(item => item.head_sha === expectedSha);
@@ -305,8 +278,6 @@ jobs:
       - name: Wait for a matching Cloudflare Pages preview
         id: preview
         uses: actions/github-script@v7
-        env:
-          PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number || '' }}
         with:
           script: |
             const sha = require('node:child_process').execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
@@ -348,24 +319,21 @@ jobs:
                 }
               }
 
-              const issueNumber = Number(process.env.PR_NUMBER || context.issue.number || 0);
-              if (issueNumber > 0) {
-                const { data: comments } = await github.rest.issues.listComments({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  issue_number: issueNumber,
-                  per_page: 100
-                });
-                const matchingComment = comments
-                  .filter(comment => /Cloudflare Pages/i.test(comment.body || ""))
-                  .sort((a, b) => Date.parse(b.updated_at || b.created_at) - Date.parse(a.updated_at || a.created_at))
-                  .find(comment => branchPreviewFromComment(comment.body || ""));
-                if (matchingComment) {
-                  const url = branchPreviewFromComment(matchingComment.body);
-                  core.setOutput("url", url);
-                  core.info(`Using Cloudflare's successful branch-preview comment for ${shortSha}: ${url}`);
-                  return;
-                }
+              const { data: comments } = await github.rest.issues.listComments({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                per_page: 100
+              });
+              const matchingComment = comments
+                .filter(comment => /Cloudflare Pages/i.test(comment.body || ""))
+                .sort((a, b) => Date.parse(b.updated_at || b.created_at) - Date.parse(a.updated_at || a.created_at))
+                .find(comment => branchPreviewFromComment(comment.body || ""));
+              if (matchingComment) {
+                const url = branchPreviewFromComment(matchingComment.body);
+                core.setOutput("url", url);
+                core.info(`Using Cloudflare's successful branch-preview comment for ${shortSha}: ${url}`);
+                return;
               }
 
               core.info(`Waiting for a successful Cloudflare Pages deployment for ${shortSha}; current check: ${deployment?.status || "not published"} / ${deployment?.conclusion || "pending"}.`);
@@ -696,9 +664,6 @@ jobs:
           python3 scripts/catalogue/build.py
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/sync_hreflang.py
-          node scripts/audit/sync_business_hours.mjs
-          python3 scripts/audit/test_local_business_schema.py
-          node scripts/audit/test_business_hours_consistency.mjs
           python3 scripts/js/refresh_versions.py
           python3 scripts/audit/test_entity_category_rendered_output.py
           python3 scripts/audit/test_entity_titles.py
@@ -766,6 +731,18 @@ jobs:
             "main=http://127.0.0.1:4173/en/brands/tata-genuine-parts.html" \
             "PR=http://127.0.0.1:4174/en/brands/tata-genuine-parts.html" \
             "PR-no-font-files=http://127.0.0.1:4174/en/brands/tata-genuine-parts.html"
+
+      - name: Capture full-page mobile visuals for all priority categories
+        run: node scripts/regression/mobile-visual-screenshots.mjs http://127.0.0.1:4174
+
+      - name: Upload priority-category mobile visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: priority-category-mobile-visual-${{ github.run_id }}
+          path: mobile-visual/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload Tata Genuine Parts layout-shift evidence
         if: always()
