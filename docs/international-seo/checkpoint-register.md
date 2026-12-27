@@ -122,6 +122,17 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Reconcile the dispatch to invoice, packing list, transport document, export declaration/shipping bill or courier-export record, payment, Incoterm, declared value and AD Code/customs evidence. The email alone does not prove export clearance.
 - [ ] Follow up the 5 December Union Bank AD Code exception request; no bank response was found in the connected mailbox through 27 December.
 
+## India AD Code bank resolution — 27 December 2026
+
+- [x] Check ICEGATE's 13 October 2026 active INC/ADC bank list: Union Bank is listed as active/integrated.
+- [x] Check CBIC Circular 51/2026-Customs dated 1 December 2026: integrated banks can complete API-based account/IEC/PAN/AD Code verification; successful applications are auto-approved by ICEGATE. This does not override the bank's own policy or create an AD Code without bank-side issuance/mapping.
+- [x] Confirm DGoS/ICES Advisory 10/2022: multiple AD Codes and associated accounts may be registered against one IEC, with each code registered at one Customs port and made available across Customs locations.
+- [x] Confirm ECCS requires authorised couriers to enter a valid ICEGATE-registered AD Code for CBE/CSB filing; AD Code is not avoided simply by sending a parcel by courier.
+- [ ] Ask Union Bank trade-finance / AD branch to verify the existing account under the current API-linked workflow and provide the written reason / validation result for the one-year account-age restriction.
+- [ ] If Union Bank declines, compare alternative active AD banks' current-account eligibility, fees, AD Code issuance, remittance and EDPMS handling; owner approval is required before opening a second account.
+- [ ] Confirm separate ICEGATE Foreign Remittance Account (AD Code) and Refund/Incentive Account requirements with the accountant for the intended IGST-paid route.
+- [ ] Reconcile the Kenya Tata 407 dispatch to actual AWB, CBE/CSB or shipping bill, LEO / customs clearance, exporter IEC, AD Code, invoice, packing list, payment route and proof of delivery before recording a compliant export.
+
 ## Global no-go rule
 
 No page copy, schema or sales response may claim product availability, origin, vehicle compatibility, authorisation, shipping coverage, delivery time, landed duty or DDP service unless the claim is supported by current evidence and approved. The live launch also depends on the compliance and fulfilment checks; a website being technically ready cannot override them.
