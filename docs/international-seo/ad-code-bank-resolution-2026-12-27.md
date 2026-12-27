@@ -59,7 +59,37 @@ The CBIC Express Cargo Clearance System (ECCS) public guidance says authorised c
 
 **Kenya Tata 407 case implication:** the connected buyer email confirms a dispatch notification but not the carrier or customs filing route. Before this is counted as a compliant goods export, recover the AWB, invoice, courier CBE/CSB or cargo shipping bill, and confirm which exporter name/IEC/AD Code the authorised courier filed. If the carrier says a valid AD Code was used, reconcile that code and account to Souviks' IEC and bank records. If it was not Souviks' registered code, do not assume it can be retrofitted or that the shipment was cleared compliantly; have the courier, bank and Customs broker explain the actual filing path.
 
-## 5. Recommended resolution sequence
+## 5. Current FEMA export rules — effective 1 October 2026
+
+RBI Notification No. FEMA 23(R)/2026-RB, amended up to 2 November 2026, supersedes the 2015 Export of Goods & Services Regulations for transactions undertaken on or after 1 October 2026.
+
+For Souviks' goods exports:
+
+- The exporter must furnish an Export Declaration Form (EDF) specifying the full export value at the time of export. For goods exported through an EDI Customs port, the EDF is deemed to be submitted as part of the shipping bill.
+- Full export value must be realised and repatriated within **nine months from shipment** for goods. Where the export is invoiced and/or settled in INR, the period is **twelve months from shipment**. An AD may extend the period on a reasoned exporter request if satisfied.
+- The AD bank must satisfy itself about the genuineness of the export transaction and update/close the EDPMS entry when crediting export proceeds. For a shipping bill value up to ₹10 lakh, the regulation permits EDPMS closure based on an exporter declaration of full or partial realisation, subject to the AD's process.
+- When an export advance is received, the advance and export proceeds are to be routed through the same AD. A different AD may be used if the exporter intimates both the existing and new AD banks.
+- The AD is required to publish its trade-related policy and main SOP for export/import transactions. Request Union Bank's written policy / applicable circular behind the reported one-year current-account condition.
+
+This matters to pricing and cash-flow assumptions: do not use the superseded 2015 framework or a generic “one-year realisation” assumption for 2026 transactions. The standard period and the INR invoicing/settlement period differ.
+
+### Union Bank's published SOP — what it does and does not establish
+
+The bank's publicly accessible *Gist of SOP on handling of Export and Import transactions* is useful for a focused written escalation:
+
+- The document includes controls for **newly opened current accounts up to six months** in its import-remittance section (section 17.7). That is not an AD Code issuance rule and does not prove the Souviks account is eligible; it is a distinct transaction-control provision.
+- It contains a **six-month regular-customer** condition in section 14.3 for a particular regularisation case involving export shipping documents sent directly to the overseas consignee. That is not a general one-year current-account rule for AD Code registration.
+- A search of the published SOP did not locate a blanket one-year account-tenure condition for export AD Code registration. This is not conclusive proof no separate branch/internal policy exists; Union Bank should be asked to identify the exact circular/policy and the competent authority that approved it.
+
+The appropriate escalation is therefore to ask Union Bank for (a) the exact policy clause and whether it applies to issuing/mapping an AD Code or only to a specific transaction/limit, (b) the bank's API-validation outcome under the current ICEGATE integration process and the 1 December CBIC circular, and (c) whether the existing account can be supported subject to account/IEC/PAN KYC and export monitoring. Do not state that the bank is legally required to waive its internal threshold.
+
+Sources:
+- RBI, FEMA 23(R)/2026-RB, amended to 2 November 2026: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13277&Mode=0
+- RBI, FAQs on the 2026 Export and Import Regulations (issued November 2026): https://rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQSEDF20112026.pdf
+- RBI press release, 20 November 2026, confirming the Second Amendment and 1 October 2026 effective date: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64009
+- Union Bank of India, Gist of SOP on handling of Export and Import transactions: https://www.unionbankofindia.bank.in/pdf/gist-of-sop-on-handling-of-export-and-import-transactions.pdf
+
+## 6. Recommended resolution sequence
 
 | Priority | Action | Proof required | Decision |
 |---|---|---|---|
@@ -70,7 +100,7 @@ The CBIC Express Cargo Clearance System (ECCS) public guidance says authorised c
 | P0 | Reconcile the Kenya Tata 407 dispatch with the actual exporter, courier and customs filings | AWB, GST/commercial invoice, packing list, CBE/CSB or shipping bill, LEO/clearance evidence, AD Code used, proof of delivery and bank proceeds route | Record as export only after the actual filing path and destination are evidenced |
 | P1 | After the AD Code is registered, verify status at Customs in ICEGATE and test the first export with the broker before handing over cargo | ICEGATE Customs status; accepted shipping-bill/CSB filing path; bank's confirmation of remittance monitoring | Enable controlled shipment dispatch |
 
-## 6. Boundaries and no-go rules
+## 7. Boundaries and no-go rules
 
 - Do not claim the Union Bank one-year requirement is a government regulation; the evidence currently identifies it as a branch/bank policy communicated to Souviks.
 - Do not claim CBIC's API automation waives bank KYC, IEC/PAN linkage or the bank's issuance/approval of the AD Code.
