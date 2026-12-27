@@ -86,6 +86,25 @@ Official sources:
 - Union Bank Gist of Policy on Export and Import Transactions (FY 2026–27): https://www.unionbankofindia.bank.in/pdf/gist-of-policy-on-export-and-import-transactions.pdf
 - Union Bank Union Exports Scheme: https://www.unionbankofindia.bank.in/en/details/union-exports-scheme
 
+## Existing Kenya customer and live shipment — delivery proof pending
+
+The mailbox contains an active Kenya commercial-vehicle parts transaction with CMS Kenya:
+- On 16-Dec-2026, the buyer sent drawings for the Tata 407 brake booster and asked Souviks to confirm dimensions before dispatch; the buyer said further parts for the same truck would follow.
+- On 21-Dec-2026, Souviks emailed that the brake-booster shipment had been dispatched and was expected to reach the recipient, Manish, by 28-Dec-2026 at the latest. Tracking details had been shared directly with the recipient.
+- The buyer replied on 21-Dec-2026, thanked Souviks for the professional handling, hoped the booster and master cylinder would fit and restore the brakes, and said the team was compiling further part requirements.
+
+**Status as at 27-Dec-2026:** the ETA has not yet passed. The shipment is dispatched, but delivery/POD, customs entry, import-duty/tax, PVoC/CoC status, final delivered cost, proof of settlement and fitment outcome have not been located in the email thread reviewed. Do not mark Kenya shipment reconciliation as complete from a dispatch notice or tracking share alone. After the ETA, reconcile the tracking result and obtain:
+1. Recipient delivery confirmation / proof of delivery and exact receipt date.
+2. Import declaration, assessment, tax/fee and any PVoC/CoC documents from the importer.
+3. Final supplier/forwarder cost, freight/customs charges and payment/settlement proof.
+4. Fitment outcome for the Tata 407 brake booster/master cylinder and the promised follow-on parts list.
+
+This transaction is a customer-specific shipment and must not be treated as evidence that all 30 pilot SKUs are export-ready or that the same compliance route applies to every SKU.
+
+## Search-demand signal
+
+A Google Search Console November 2026 performance email received on 08-Dec-2026 reported 5 organic search clicks from Sri Lanka and 4 from Bangladesh for souviks.co.in. These are small top-of-funnel signals, not RFQs, customers or confirmed demand. Keep Sri Lanka and Bangladesh in the research queue, but use actual qualified enquiries and importer responses—not these click counts alone—to set commercial priority.
+
 ## Pilot release checklist and ownership
 
 | Work item | Responsible party | Release evidence required | Current status |
@@ -102,7 +121,7 @@ Official sources:
 | AD Code / bank | Souviks + Union Bank | Written approval/registration or formal policy-based rejection and escalation outcome | Open |
 | Controlled RFQ test | Souviks | Test enquiry through acknowledgement, technical review, quotation and follow-up | Not run |
 | GA4 lead measurement | Souviks | Verified `generate_lead` event on a controlled RFQ submission | Not verified |
-| Kenya prior shipment reconciliation | Souviks + importer/forwarder | Customs entry, delivery evidence, costs and proof of settlement reconciled | Open |
+| Kenya prior shipment reconciliation | Souviks + importer/forwarder | Tata 407 brake-booster dispatch on 21-Dec-2026; ETA 28-Dec-2026. Obtain POD, import/CoC documents, final cost/settlement and fitment outcome after ETA. | In progress — delivery evidence pending |
 
 ## Current decision
 
