@@ -20,6 +20,7 @@ assert public_applications([
     "Supplier / product-code conflict: verify source and full code before ordering.",
     "Exact-code source reconciliation (JAI Spring Price List): Source: https://example.invalid",
     "Fitment qualification (catalogue-only audit): not independently verified.",
+    "Vehicle-system qualification (TVS Girling part-number index, exact code 29068161): supplier list does not identify the specific LPO chassis/model variant.",
     "Commercial-vehicle hydraulic brake systems requiring DOT 4 brake fluid.",
 ]) == [
     "Front Suspension System",

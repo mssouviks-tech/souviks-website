@@ -31,8 +31,7 @@ EXPECTED = {
         "x": "https://x.com/mssouviks",
     },
     "hours": {
-        "monday-saturday": "07:00 AM – 07:30 PM",
-        "sunday": "08:00 AM – 07:00 PM",
+        "monday-sunday": "07:00 AM – 07:30 PM",
     },
     "postal_code": "713321",
 }
@@ -379,8 +378,8 @@ def trust_audit() -> dict[str, Any]:
         if EXPECTED["postal_code"] not in raw and path.name in {"index.html", "contact.html", "terms.html", "privacy-policy.html"}:
             value_locations["missing_postal_code"].append(str(path))
 
-        if "07:00 AM – 07:30 PM" in raw and "08:00 AM – 07:00 PM" in raw:
-            continue
+        if "08:00 AM – 07:00 PM" in raw or "08:30 AM – 07:00 PM" in raw:
+            value_locations["legacy_business_hours"].append(str(path))
 
     bad_social = {
         key: sorted(values - {EXPECTED["social"][key]})

@@ -1,1 +1,0 @@
-/* Page runtime modules are loaded directly by the page. This compatibility bundle is intentionally empty. */

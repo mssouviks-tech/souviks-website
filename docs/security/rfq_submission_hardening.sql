@@ -1,5 +1,0 @@
--- This hardening migration was applied to the production Supabase project.
--- Recorded migration version: 20261010111730 (rfq_submission_hardening).
--- Canonical, versioned SQL lives at:
---   supabase/migrations/20261010111730_rfq_submission_hardening.sql
--- Do not execute this pointer file separately; use the canonical versioned migration.

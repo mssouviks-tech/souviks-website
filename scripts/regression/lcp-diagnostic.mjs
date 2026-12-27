@@ -2,6 +2,7 @@
 import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { classifyLcpRoute, primarySelectorForRoute } from "./lcp-route-classifier.mjs";
 
 const targets = process.argv.slice(2).map((value) => {
   const split = value.indexOf("=");
@@ -11,18 +12,34 @@ const targets = process.argv.slice(2).map((value) => {
   return { label: value.slice(0, split), url: value.slice(split + 1) };
 });
 
+function calculateClsScore(entries) {
+  const shifts = (entries || [])
+    .filter((entry) => !entry.hadRecentInput && Number.isFinite(entry.value))
+    .sort((a, b) => a.startTime - b.startTime);
+  let sessionStart = null;
+  let previousTime = null;
+  let sessionScore = 0;
+  let maxScore = 0;
+  for (const shift of shifts) {
+    const startsNewSession =
+      sessionStart === null ||
+      previousTime === null ||
+      shift.startTime - previousTime > 1000 ||
+      shift.startTime - sessionStart > 5000;
+    if (startsNewSession) {
+      sessionStart = shift.startTime;
+      sessionScore = 0;
+    }
+    sessionScore += shift.value;
+    maxScore = Math.max(maxScore, sessionScore);
+    previousTime = shift.startTime;
+  }
+  return Math.round(maxScore * 1_000_000) / 1_000_000;
+}
+
 if (targets.length < 2) {
   throw new Error("Pass at least main=url and PR=url.");
 }
-
-function routeForPath(pathname) {
-  const route = pathname.replace(/\/+$/, "") || "/";
-  if (route === "/" || route.endsWith("/index.html")) return "Homepage";
-  if (/\/products\/[^/]+(?:\.html)?$/i.test(route)) return "Product detail";
-  if (/\/products(?:\.html)?$/i.test(route)) return "Product listing";
-  throw new Error(`Unsupported LCP diagnostic route: ${pathname}`);
-}
-
 
 const outputDir = path.resolve("lcp-diagnostic");
 const checkpoints = [1250, 2500, 3750, 5000, 6250];
@@ -40,7 +57,8 @@ try {
     const routeKey =
       new URL(target.url).pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") ||
       "home";
-    const routeType = routeForPath(new URL(target.url).pathname);
+    const routeType = classifyLcpRoute(new URL(target.url).pathname);
+    const primarySelector = primarySelectorForRoute(routeType);
 
     for (const repeat of [1, 2, 3]) {
       const context = await browser.newContext({
@@ -50,6 +68,9 @@ try {
         hasTouch: true,
       });
       const page = await context.newPage();
+      if (target.label.toLowerCase().includes("no-font-files")) {
+        await page.route("https://fonts.gstatic.com/**", (route) => route.abort());
+      }
       const runtimeRequests = [];
       const trackedRequests = new Map();
       const classifyRuntimeRequest = (request) => {
@@ -124,6 +145,8 @@ try {
       await page.addInitScript(() => {
         const round = (value) =>
           Number.isFinite(value) ? Math.round(value * 10) / 10 : null;
+        const roundScore = (value) =>
+          Number.isFinite(value) ? Math.round(value * 1_000_000) / 1_000_000 : null;
         const authStorageKey = "sb-kjxrfmujzdxatpgegqcs-auth-token";
         let supabaseSessionStoragePresent = false;
         let authCallbackInUrl = false;
@@ -147,11 +170,40 @@ try {
         window.__souviksLcpDiagnostics = {
           entries: [],
           longTasks: [],
+          layoutShifts: [],
+          fontEvents: [],
           startupAuthState: {
             supabaseSessionStoragePresent,
             authCallbackInUrl,
           },
         };
+
+        try {
+          document.fonts.addEventListener("loadingdone", (event) => {
+            window.__souviksLcpDiagnostics.fontEvents.push({
+              type: "loadingdone",
+              at: round(performance.now()),
+              faces: Array.from(event.fontfaces || []).map((face) => ({
+                family: face.family,
+                weight: face.weight,
+                status: face.status,
+              })),
+            });
+          });
+          document.fonts.addEventListener("loadingerror", (event) => {
+            window.__souviksLcpDiagnostics.fontEvents.push({
+              type: "loadingerror",
+              at: round(performance.now()),
+              faces: Array.from(event.fontfaces || []).map((face) => ({
+                family: face.family,
+                weight: face.weight,
+                status: face.status,
+              })),
+            });
+          });
+        } catch {
+          // Font loading events are supplemental diagnostics.
+        }
 
         try {
           new PerformanceObserver((list) => {
@@ -200,6 +252,44 @@ try {
         } catch {
           // Long-task observation is optional in older Chromium builds.
         }
+
+        try {
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) {
+              const sources = (entry.sources || []).map((source) => {
+                const node = source.node;
+                const element = node?.nodeType === Node.ELEMENT_NODE
+                  ? node
+                  : node?.parentElement || null;
+                const rect = (value) => value
+                  ? {
+                      top: round(value.top),
+                      left: round(value.left),
+                      width: round(value.width),
+                      height: round(value.height),
+                    }
+                  : null;
+                return {
+                  tagName: element?.tagName || null,
+                  id: element?.id || null,
+                  className: typeof element?.className === "string"
+                    ? element.className
+                    : null,
+                  previousRect: rect(source.previousRect),
+                  currentRect: rect(source.currentRect),
+                };
+              });
+              window.__souviksLcpDiagnostics.layoutShifts.push({
+                startTime: round(entry.startTime),
+                value: roundScore(entry.value),
+                hadRecentInput: Boolean(entry.hadRecentInput),
+                sources,
+              });
+            }
+          }).observe({ type: "layout-shift", buffered: true });
+        } catch (error) {
+          window.__souviksLcpDiagnostics.layoutShiftObserverError = String(error);
+        }
       });
 
       let responseStatus = null;
@@ -224,21 +314,10 @@ try {
             await page.waitForTimeout(checkpoint - elapsed);
           }
 
-          const snapshot = await page.evaluate(() => {
+          const snapshot = await page.evaluate(({ route, primarySelector }) => {
             const round = (value) =>
               Number.isFinite(value) ? Math.round(value * 10) / 10 : null;
-            const currentPath = location.pathname.replace(/\/+$/, "") || "/";
-            const route = currentPath === "/" || currentPath.endsWith("/index.html")
-              ? "Homepage"
-              : /\/products\/[^/]+(?:\.html)?$/i.test(currentPath)
-                ? "Product detail"
-                : "Product listing";
-            const heroSelector = route === "Homepage"
-              ? ".home-hero-image"
-              : route === "Product detail"
-                ? "#pdpMainImage"
-                : ".products-hero-media";
-            const hero = document.querySelector(heroSelector);
+            const hero = document.querySelector(primarySelector);
             const rect = hero?.getBoundingClientRect();
             const style = hero ? getComputedStyle(hero) : null;
             const resources = performance
@@ -265,6 +344,8 @@ try {
               ),
               lcpEntries:
                 window.__souviksLcpDiagnostics?.entries?.slice(-5) || [],
+              layoutShifts:
+                window.__souviksLcpDiagnostics?.layoutShifts || [],
               hero: hero
                 ? {
                     currentSrc: hero.currentSrc,
@@ -285,8 +366,19 @@ try {
                   }
                 : null,
               heroResources: resources,
+              fonts: {
+                status: document.fonts.status,
+                interLoaded: document.fonts.check('16px "Inter"'),
+                poppinsLoaded: document.fonts.check('700 48px "Poppins"'),
+                faces: Array.from(document.fonts).map((face) => ({
+                  family: face.family,
+                  weight: face.weight,
+                  status: face.status,
+                })),
+                events: window.__souviksLcpDiagnostics?.fontEvents || [],
+              },
             };
-          });
+          }, { route: routeType, primarySelector });
 
           const filename = `${target.label}-${routeKey}-r${repeat}-${checkpoint}.png`;
           await page.screenshot({
@@ -302,21 +394,10 @@ try {
 
       const final = navigationError
         ? { navigationError }
-        : await page.evaluate((requests) => {
+        : await page.evaluate(({ requests, route, primarySelector }) => {
             const round = (value) =>
               Number.isFinite(value) ? Math.round(value * 10) / 10 : null;
             const navigation = performance.getEntriesByType("navigation")[0];
-            const currentPath = location.pathname.replace(/\/+$/, "") || "/";
-            const route = currentPath === "/" || currentPath.endsWith("/index.html")
-              ? "Homepage"
-              : /\/products\/[^/]+(?:\.html)?$/i.test(currentPath)
-                ? "Product detail"
-                : "Product listing";
-            const primarySelector = route === "Homepage"
-              ? ".home-hero-image"
-              : route === "Product detail"
-                ? "#pdpMainImage"
-                : ".products-hero-media";
             const primaryElement = document.querySelector(primarySelector);
             const primaryStyle = primaryElement ? getComputedStyle(primaryElement) : null;
             const primaryRect = primaryElement?.getBoundingClientRect();
@@ -356,6 +437,10 @@ try {
                 })),
               lcpEntries:
                 window.__souviksLcpDiagnostics?.entries || [],
+              layoutShifts:
+                window.__souviksLcpDiagnostics?.layoutShifts || [],
+              layoutShiftObserverError:
+                window.__souviksLcpDiagnostics?.layoutShiftObserverError || null,
               route,
               primaryElement: primaryElement
                 ? {
@@ -411,11 +496,24 @@ try {
                 requests,
               },
               heroResources: resources,
+              fonts: {
+                status: document.fonts.status,
+                interLoaded: document.fonts.check('16px "Inter"'),
+                poppinsLoaded: document.fonts.check('700 48px "Poppins"'),
+                faces: Array.from(document.fonts).map((face) => ({
+                  family: face.family,
+                  weight: face.weight,
+                  status: face.status,
+                })),
+                events: window.__souviksLcpDiagnostics?.fontEvents || [],
+              },
             };
-          }, runtimeRequests);
+          }, { requests: runtimeRequests, route: routeType, primarySelector });
 
+      const clsScore = calculateClsScore(final.layoutShifts || []);
       const result = {
         label: target.label,
+        clsScore,
         repeat,
         routeType,
 
@@ -446,6 +544,8 @@ try {
           fcp: final.paint?.find((entry) => entry.name === "first-contentful-paint")
             ?.startTime,
           lcp: final.lcpEntries?.at(-1) || null,
+          layoutShiftCount: final.layoutShifts?.length || 0,
+          clsScore,
           runtime: final.runtime || null,
           screenshotCheckpoints: screenshots.map((item) => ({
             requested: item.checkpoint,

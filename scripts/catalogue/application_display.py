@@ -14,7 +14,7 @@ _INTERNAL_APPLICATION_NOTE_RE = re.compile(
     r"https?://"
     r"|\bsource\s*:"
     r"|\bsource[- ](?:linked|cited|backed|confirmed|reconciliation|reference)\b"
-    r"|\b(?:fitment qualification|catalogue[- ]only audit|audit note|internal note|worklist)\b"
+    r"|\b(?:fitment qualification|vehicle[- ]system qualification|catalogue[- ]only audit|audit note|internal note|worklist)\b"
     r"|\b(?:supplier\s*/\s*product[- ]code conflict|exact[- ]code source reconciliation)\b"
     r"|\b(?:application evidence|vehicle fitment evidence|fitment evidence|cross[- ]reference reconciliation)\b"
     r"|\b(?:evidence|reconciliation|reconcile|conflict(?:ing)?|discrepancy|unverified|unconfirmed)\b"
