@@ -2138,17 +2138,17 @@ def reconcile_catalogue_projections():
     
         CATALOGUE_PATH.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Re-apply approved SEO identity and application overlays after legacy
-    # stock-sheet overrides, which may carry stale slugs, descriptions or fitment.
-    # These narrow owner-approved manifests are the final public-data authority.
-    # stock-sheet/catalogue overrides above. Those source rows may carry older
-    # descriptive copy or vehicle arrays; the dated owner-approved manifests
-    # are the final public-content authority for these narrowly scoped fields.
+    # Re-apply the approved SEO slug, description and fitment overlays after
+    # legacy stock-sheet overrides; those rows can contain stale public metadata.
+    # The dated owner-approved manifests remain authoritative for these fields.
     runpy.run_path(
         str(ROOT / "scripts/catalogue/apply_seo_catalogue_slug_corrections.py"),
         run_name="__main__",
     )
     runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_product_description_overrides.py"),
+        run_name="__main__",
+    )
         str(ROOT / "scripts/catalogue/apply_product_description_overrides.py"),
         run_name="__main__",
     )
