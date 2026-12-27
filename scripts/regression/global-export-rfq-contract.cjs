@@ -71,9 +71,9 @@ for (const lang of langs) {
   assert.ok(html.includes('href="/' + lang + '/privacy-policy"'), lang + " privacy-policy link missing");
   const privacy = privacyPages[lang].toLowerCase();
   const privacyFieldEvidence = {
-    en: ["destination country or territory, city, postal code or port", "does not include the buyer's name, email address"],
-    hi: ["गंतव्य देश या क्षेत्र, शहर, पोस्टल कोड या पोर्ट", "इस event में खरीदार का नाम"],
-    bn: ["গন্তব্য দেশ বা অঞ্চল, শহর, পোস্টাল কোড বা বন্দর", "এই event-এ ক্রেতার নাম"]
+    en: ["destination country or territory, city, postal code or port", "does not include the buyer's name, email address", "requested part condition"],
+    hi: ["गंतव्य देश या क्षेत्र, शहर, पोस्टल कोड या पोर्ट", "इस event में खरीदार का नाम", "पार्ट की अनुरोधित स्थिति"],
+    bn: ["গন্তব্য দেশ বা অঞ্চল, শহর, পোস্টাল কোড বা বন্দর", "এই event-এ ক্রেতার নাম", "অনুরোধ করা পার্টের অবস্থা"]
   };
   for (const phrase of privacyFieldEvidence[lang]) {
     assert.ok(privacy.includes(phrase.toLowerCase()), lang + " privacy policy must disclose export RFQ collection and analytics minimisation");
@@ -81,6 +81,10 @@ for (const lang of langs) {
   assert.ok(privacy.includes("export_rfq") && privacy.includes("generate_lead"), lang + " privacy policy must explain the export lead analytics event");
 
   assert.ok(html.includes('id="globalExportForm"'), lang + " worldwide export form missing");
+  const conditionField = html.match(/<select\\b[^>]*\\bid="exportCondition"[^>]*>([\\s\\S]*?)<\\/select>/i)?.[0] || "";
+  for (const condition of ["not_specified", "new_unused", "remanufactured_reconditioned", "used_secondhand", "mixed_per_line"]) {
+    assert.ok(conditionField.includes('value="' + condition + '"'), lang + " missing requested part-condition choice " + condition);
+  }
   assert.ok(html.includes('name="destination_country" type="text"'), lang + " destination must accept any country name");
   const destinationLabel = {
     en: "Destination country / territory *",
