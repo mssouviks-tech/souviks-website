@@ -1,6 +1,8 @@
 name: Required PR Validation Contexts
 
 on:
+  push:
+    branches-ignore: [main]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
@@ -21,12 +23,12 @@ jobs:
       - name: Check out full PR history
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
       - name: Ensure PR base and head history are available to Gitleaks
         env:
-          BASE_REF: ${{ github.event.pull_request.base.ref }}
-          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          BASE_REF: ${{ github.event.pull_request.base.ref || 'main' }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
         run: |
           set -euo pipefail
           git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
@@ -45,7 +47,7 @@ jobs:
       - name: Check out exact PR candidate
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 1
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -74,7 +76,7 @@ jobs:
       - name: Check out exact PR candidate
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 1
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -91,7 +93,7 @@ jobs:
       - name: Check out exact PR candidate
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 1
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -217,7 +219,7 @@ jobs:
       - name: Require every protected validation
         env:
           JOB_RESULTS: ${{ toJson(needs) }}
-          CANDIDATE_REF: ${{ github.event.pull_request.head.sha }}
+          CANDIDATE_REF: ${{ github.sha }}
         shell: bash
         run: |
           set -euo pipefail
