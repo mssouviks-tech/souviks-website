@@ -79,6 +79,54 @@ VEHICLE_EMPTY_COPY = {
 }
 
 
+def strip_pdp_inquiry_field_names(source: str) -> str:
+    """Make PDP enquiry forms POST-only and remove native field serialization."""
+    aside_pattern = re.compile(
+        r"""(<aside\b[^>]*>)([\s\S]*?)(</aside\s*>)""",
+        flags=re.I,
+    )
+
+    def clean_aside(match: re.Match[str]) -> str:
+        opening, body, closing = match.groups()
+        if not re.search(
+            r"""\bclass\s*=\s*(?:"[^"]*\bpdp-inquiry\b[^"]*"|'[^']*\bpdp-inquiry\b[^']*')""",
+            opening,
+            flags=re.I,
+        ):
+            return match.group(0)
+
+        def clean_control(control_match: re.Match[str]) -> str:
+            return re.sub(
+                r"""\s+name\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)""",
+                "",
+                control_match.group(0),
+                flags=re.I,
+            )
+
+        def force_post(form_match: re.Match[str]) -> str:
+            form_opening = form_match.group(0)
+            method_pattern = r"""\bmethod\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)"""
+            if re.search(method_pattern, form_opening, flags=re.I):
+                return re.sub(method_pattern, 'method="post"', form_opening, count=1, flags=re.I)
+            return re.sub(
+                r"""\s*/?>$""",
+                lambda close: ' method="post"' + close.group(0),
+                form_opening,
+                count=1,
+            )
+
+        body = re.sub(r"""<form\b[^>]*>""", force_post, body, count=1, flags=re.I)
+        body = re.sub(
+            r"""<(?:input|textarea|select)\b[^>]*>""",
+            clean_control,
+            body,
+            flags=re.I,
+        )
+        return opening + body + closing
+
+    return aside_pattern.sub(clean_aside, source)
+
+
 def update_row(
     page: str,
     labels: tuple[str, ...],
@@ -398,6 +446,24 @@ def main() -> None:
             )
             page = update_vehicle_grid(page, vehicles, language)
             page = update_product_json_ld(page, schema_description)
+            page = strip_pdp_inquiry_field_names(page)
+
+            # Fail closed if a legacy shell still exposes enquiry fields to
+            # native GET serialization after the final localized PDP pass.
+            inquiry_asides = re.findall(
+                r"""<aside\\b[^>]*class=["'][^"']*\\bpdp-inquiry\\b[^"']*["'][^>]*>[\\s\\S]*?</aside\\s*>""",
+                page,
+                flags=re.I,
+            )
+            for inquiry in inquiry_asides:
+                if re.search(r"""<(?:input|textarea|select)\\b[^>]*\\bname\\s*="""", inquiry, flags=re.I):
+                    raise SystemExit(
+                        f"Unsafe named inquiry field remains in {page_path.relative_to(ROOT)}."
+                    )
+                if re.search(r"""<form\\b(?![^>]*\\bmethod=["']post["'])[^>]*>""", inquiry, flags=re.I):
+                    raise SystemExit(
+                        f"Non-POST inquiry form remains in {page_path.relative_to(ROOT)}."
+                    )
 
             if identifier == "SVKS000981" and language == "en":
                 print(f"DEF 20L meta-description verified: {description}")
