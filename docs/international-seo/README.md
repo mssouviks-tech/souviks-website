@@ -73,6 +73,8 @@ The first export-facing release is now live; the historical 13 December baseline
 - Confirmed that the latest website CRM evidence still contains no export shipment ledger. The owner-confirmed prior international activity must be reconciled from source shipment records; country and product performance must not be inferred from national trade totals.
 - No public export-page claims, country pages, delivery promises or DDP terms were changed by this research. See [Market trade evidence and fulfilment gates — 27 December 2026](market-trade-and-fulfilment-gates-2026-12-27.md).
 
+- Post-launch GA4 query (21–27 Dec, property 556058033 / G-FDLYP5QB8V): /en/exports recorded 2 sessions, 3 page views and 2 engaged sessions, with form_start activity; no generate_lead or conversion event was returned. /hi/exports and /bn/exports returned no pagePath rows. GSC 25–27 Dec returned no export page rows from cached data; this is not an indexing verdict. See [Market trade evidence and fulfilment gates — 27 December 2026](market-trade-and-fulfilment-gates-2026-12-27.md).
+
 ## First audit findings (13 December 2026 — historical baseline)
 
 1. The proposed /en/exports/ hub and the initial Bangladesh/Sri Lanka country-page paths returned HTTP 404 in the original live-site crawler. They had not yet been published at that date.
@@ -126,6 +128,7 @@ See:
 - [Worldwide keyword seed bank](global-keyword-seeds-2026-12-23.csv)
 - [Expanded Kenya and selected Caribbean competitor research](expanded-market-research-2026-12-23.md)
 - [Market trade evidence and fulfilment gates — 27 December 2026](market-trade-and-fulfilment-gates-2026-12-27.md)
+- [Export SKU readiness register — 27 December 2026](export-sku-readiness-register-2026-12-27.csv)
 - [Expanded keyword seed bank](expanded-keyword-seeds-2026-12-23.csv)
 - [Page content briefs](page-content-briefs.md)
 - [Export RFQ specification](export-rfq-specification.md)
