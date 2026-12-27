@@ -727,7 +727,9 @@ async function main() {
         await page.locator("#exportCurrency").selectOption("USD");
         await page.locator("#exportFreight").selectOption("sea");
         await page.locator("#exportIncoterm").selectOption("CIF");
-        await page.locator("#exportParts").fill("Fuel filter — quantity 10\nOil filter — quantity 10");
+        await page.locator("#exportCondition").selectOption("used_secondhand");
+        await page.locator("#exportParts").fill("Fuel filter — quantity 10 — used\nOil filter — quantity 10 — new");
+
         await page.locator("#exportNotes").fill("Requested term: CIF Mombasa; for review only.");
         await page.locator("#exportConsent").check();
         await page.locator("#globalExportForm button[type=submit]").click();
@@ -767,6 +769,9 @@ async function main() {
         if (firstPreflight.callOrder.join(",") !== "lead,email" || firstPreflight.attempts !== 1) {
           throw new Error("the first attempt must record the lead before one failed email notification");
         }
+        if (!JSON.stringify(firstPreflight.lead.args).includes("Requested parts condition: Used / second-hand (subject to destination import rules)")) {
+          throw new Error("CRM lead detail omitted the buyer's requested parts condition");
+        }
 
         await page.locator("#globalExportForm button[type=submit]").click();
         await page.waitForFunction(() => document.getElementById("globalExportForm")?.hidden === true, null, { timeout: 10000 });
@@ -785,12 +790,18 @@ async function main() {
         if (!String(emailCall.payload?.message || "").includes("CIF — Cost Insurance and Freight")) {
           throw new Error("export notification omitted the selected Incoterm and its full rule name");
         }
+        if (!String(emailCall.payload?.message || "").includes("Requested parts condition: Used / second-hand (subject to destination import rules)")) {
+          throw new Error("export notification omitted the buyer's requested parts condition");
+        }
         if (!String(emailCall.payload?.message || "").includes(reference)) {
           throw new Error("export notification omitted its RFQ reference");
         }
         const whatsappHref = await page.locator("#exportWhatsapp").getAttribute("href");
         if (!whatsappHref || !decodeURIComponent(whatsappHref).includes(reference)) {
           throw new Error("WhatsApp follow-up link omitted the RFQ reference");
+        }
+        if (!decodeURIComponent(whatsappHref).includes("Requested parts condition: Used / second-hand (subject to destination import rules)")) {
+          throw new Error("WhatsApp follow-up omitted the buyer's requested parts condition");
         }
         return "249 country suggestions; lead-first submission; same-reference retry; mocked EmailJS and WhatsApp confirmation verified";
       } finally {
@@ -827,7 +838,7 @@ async function main() {
       const order = [
         "exportCompany", "exportBuyer", "exportEmail", "exportPhone", "exportCountry",
         "exportCity", "exportPostcode", "exportCurrency", "exportFreight", "exportIncoterm",
-        "exportAvailability", "exportVehicleMake", "exportVehicleModel", "exportEngine",
+        "exportAvailability", "exportCondition", "exportVehicleMake", "exportVehicleModel", "exportEngine",
         "exportNeedBy", "exportParts", "exportNotes", "exportConsent",
       ];
       await page.locator("#exportName").focus();
