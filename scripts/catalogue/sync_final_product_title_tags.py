@@ -63,9 +63,9 @@ APPLICATION_LABELS = {
     "bn": (("প্রয়োগ", "অ্যাপ্লিকেশন", "ব্যবহার"), ("প্রয়োগ", "অ্যাপ্লিকেশন", "ব্যবহার")),
 }
 VEHICLE_LABELS = {
-    "en": ("Compatible Vehicles", "Confirm vehicle application"),
-    "hi": ("संगत वाहन", "वाहन अनुप्रयोग की पुष्टि करें"),
-    "bn": ("সামঞ্জস্যপূর্ণ গাড়ি", "গাড়ির প্রয়োগ নিশ্চিত করুন"),
+    "en": (("Compatible Vehicles",), "Confirm vehicle application"),
+    "hi": (("संगत वाहन", "उपयुक्त वाहन", "वाहन अनुप्रयोग"), "वाहन अनुप्रयोग की पुष्टि करें"),
+    "bn": (("সামঞ্জস্যপূর্ণ গাড়ি", "সামঞ্জস্যপূর্ণ যানবাহন", "উপযুক্ত যানবাহন"), "গাড়ির প্রয়োগ নিশ্চিত করুন"),
 }
 DESCRIPTION_LABELS = {
     "en": "Description",
@@ -381,7 +381,7 @@ def main() -> None:
             )
             page = update_row(
                 page,
-                (VEHICLE_LABELS.get(language, VEHICLE_LABELS["en"])[0],),
+                VEHICLE_LABELS.get(language, VEHICLE_LABELS["en"])[0],
                 ", ".join(vehicles) if vehicles else vehicle_fallback,
                 page_path,
                 required=identifier == "SVKS000981",
