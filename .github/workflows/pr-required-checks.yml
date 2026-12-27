@@ -1,0 +1,246 @@
+name: Required PR Validation Contexts
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: souviks-required-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    name: Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out full PR history
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Ensure PR base and head history are available to Gitleaks
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref || 'main' }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+          git cat-file -e "refs/remotes/origin/${BASE_REF}^{commit}"
+          git fetch --no-tags origin "+refs/heads/${HEAD_REF}:refs/remotes/origin/${HEAD_REF}"
+          git cat-file -e "refs/remotes/origin/${HEAD_REF}^{commit}"
+      - name: Scan for leaked credentials
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  javascript-architecture:
+    name: JavaScript Architecture
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact PR candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install JavaScript build tools
+        run: npm install --no-package-lock --no-audit --no-fund
+      - name: Refactor and validate candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/js/refactor.py
+          npm run build:js
+          python3 scripts/js/validate.py
+          npm run lint:js
+          npm run check:js
+          node scripts/regression/minified-source-contract.cjs
+          node scripts/regression/supabase-lazy-loader-contract.cjs
+          npm run format:check
+          echo "JavaScript architecture candidate validated."
+
+  business-accessibility-contract:
+    name: Business and Accessibility Contract
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact PR candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate catalogue claims, price arithmetic, policy presence and keyboard contracts
+        run: node scripts/audit/a45-a50-contract.cjs
+
+  final-regression-matrix:
+    name: Final Regression Matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out exact PR candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install project and browser test dependencies
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@latest axe-core@4.14.1
+          npx playwright install chromium
+          python3 -m pip install --user --break-system-packages Pillow
+      - name: Validate auditable multi-period price history logic
+        run: python3 scripts/audit/test_price_history.py
+      - name: Prepare checked-in static candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run build:js
+          python3 scripts/audit/test_navigation_dropdowns.py
+          python3 scripts/audit/test_product_checkout_actions.py
+      - name: Build and validate SKU-level HSN verification worklist
+        run: |
+          python3 scripts/audit/build_hsn_verification_worklist.py
+          python3 scripts/audit/test_hsn_verification_worklist.py
+      - name: Check regression harness syntax
+        run: |
+          node --check scripts/regression/final-matrix.cjs
+          node --check scripts/regression/production-browser-smoke.cjs
+          node --check scripts/regression/cashfree-checkout-contract.cjs
+          node --check scripts/regression/account-orders-contract.cjs
+          node --check scripts/regression/gst-invoice-generator-contract.cjs
+          node --check scripts/regression/hsn-ecommerce-contract.cjs
+          node --check scripts/regression/hsn-stock-reference-crosswalk.cjs
+          node --check scripts/regression/delhivery-estimate-contract.cjs
+          node --check scripts/regression/supabase-lazy-loader-contract.cjs
+          node --check scripts/regression/analytics-ecommerce-contract.cjs
+      - name: Validate RFQ and account contracts
+        run: |
+          node scripts/regression/rfq-security-contract.cjs
+          node scripts/regression/supabase-lazy-loader-contract.cjs
+          node scripts/regression/minified-source-contract.cjs
+          node scripts/regression/cashfree-checkout-contract.cjs
+          node scripts/regression/account-orders-contract.cjs
+          node scripts/regression/gst-invoice-generator-contract.cjs
+      - name: Validate HSN, tax and delivery contracts
+        run: |
+          node scripts/regression/hsn-ecommerce-contract.cjs
+          node scripts/regression/hsn-supplier-invoice-reference.cjs
+          node scripts/regression/hsn-stock-reference-crosswalk.cjs
+          node scripts/regression/hsn-candidate-overrides.cjs
+          node scripts/regression/gst-rate-candidate-contract.cjs
+          node scripts/regression/delhivery-estimate-contract.cjs
+      - name: Validate sales funnel, dashboard and analytics contracts
+        run: |
+          node scripts/regression/sales-funnel-security-contract.cjs
+          node scripts/regression/account-sales-funnel-shortcut-contract.cjs
+          node scripts/regression/dashboard-session-startup-contract.cjs
+          node scripts/regression/lead-attribution-contract.cjs
+          node scripts/regression/contact-intent-analytics-contract.cjs
+          node scripts/regression/analytics-privacy-contract.cjs
+          node scripts/regression/analytics-ecommerce-contract.cjs
+      - name: Start local static regression server
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/regression/static-server.cjs > /tmp/souviks-regression-server.log 2>&1 &
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if curl --silent --fail http://127.0.0.1:4173/en/products > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/souviks-regression-server.log
+          exit 1
+      - name: Run final regression matrix
+        env:
+          REGRESSION_BASE_URL: http://127.0.0.1:4173
+        run: node scripts/regression/final-matrix.cjs
+      - name: Upload regression results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-regression-results-${{ github.run_id }}
+          path: regression-results/final-regression-results.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Check deployed Cashfree checkout guard without creating an order
+        shell: bash
+        run: |
+          set -euo pipefail
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+          status="$(curl --silent --show-error             --connect-timeout 5 --max-time 20             --retry 2 --retry-all-errors --retry-delay 3 --retry-max-time 55             --output "$response_file" --write-out '%{http_code}'             --request POST             'https://kjxrfmujzdxatpgegqcs.supabase.co/functions/v1/cashfree-create-order'             --header 'Origin: https://www.souviks.co.in'             --header 'Content-Type: application/json'             --data '{"terms_accepted":true,"customer":{},"shipping_address":{},"items":[]}')"
+          node - "$response_file" "$status" <<'NODE'
+          const fs = require("node:fs");
+          const [file, status] = process.argv.slice(2);
+          const payload = JSON.parse(fs.readFileSync(file, "utf8"));
+          if (status === "400" && payload.code === "customer_name_required") process.exit(0);
+          if (status === "503" && ["live_checkout_not_approved", "payment_provider_not_configured", "checkout_not_enabled"].includes(payload.code)) {
+            console.log("Checkout remains safely guarded; no order or payment was created.");
+            process.exit(0);
+          }
+          console.error("Unexpected Cashfree preflight response:", status, payload.code || "unknown_error");
+          process.exit(1);
+          NODE
+      - name: Check production cache headers
+        continue-on-error: true
+        env:
+          SOUVIKS_PRODUCTION_BASE_URL: https://www.souviks.co.in
+          SOUVIKS_CACHE_AUDIT_ALLOW_CHALLENGE: "true"
+        run: node scripts/audit/production_cache_headers.mjs
+
+  complete:
+    name: Publish aggregate PR check result
+    needs:
+      - secret-scan
+      - javascript-architecture
+      - business-accessibility-contract
+      - final-regression-matrix
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every protected validation
+        env:
+          JOB_RESULTS: ${{ toJson(needs) }}
+          CANDIDATE_REF: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+
+          results = json.loads(os.environ["JOB_RESULTS"])
+          required = (
+              "secret-scan",
+              "javascript-architecture",
+              "business-accessibility-contract",
+              "final-regression-matrix",
+          )
+          failed = [
+              name for name in required
+              if results.get(name, {}).get("result") != "success"
+          ]
+          if failed:
+              print("Protected-branch validations did not pass: " + ", ".join(failed), file=sys.stderr)
+              raise SystemExit(1)
+          print("All four protected checks passed for " + os.environ["CANDIDATE_REF"])
+          PY
