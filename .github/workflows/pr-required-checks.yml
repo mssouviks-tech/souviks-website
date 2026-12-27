@@ -1,8 +1,6 @@
 name: Required PR Validation Contexts
 
 on:
-  push:
-    branches-ignore: [main]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
@@ -12,8 +10,8 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: souviks-required-pr-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: souviks-required-pr-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
 
 jobs:
   secret-scan:
