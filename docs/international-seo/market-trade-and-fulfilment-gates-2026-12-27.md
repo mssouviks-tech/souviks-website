@@ -210,7 +210,27 @@ A missing required field means **hold for clarification**, not “assume standar
 - No public country page based only on national trade values, generic vehicle statistics or competitor presence.
 - The live multilingual hub stays global. The enquiry form must not reject a country because it is absent from a marketing shortlist.
 
-## 9. Source register
+## 10. Post-launch production measurement — 27 December 2026
+
+**Source:** Supermetrics-authenticated GA4 property 556058033, matching the configured web measurement ID G-FDLYP5QB8V. Reporting window: 21–27 December 2026 (Asia/Kolkata); the export hubs launched on 25 December, so only the final three days are post-launch.
+
+| Export page | Sessions | Page views | Engaged sessions | Event observations |
+|---|---:|---:|---:|---|
+| /en/exports | 2 | 3 | 2 | 4 form_start, 2 user_engagement and 1 scroll events |
+| /hi/exports | 0 reported | 0 reported | 0 reported | No GA4 pagePath row returned |
+| /bn/exports | 0 reported | 0 reported | 0 reported | No GA4 pagePath row returned |
+
+- The connected property returned no `generate_lead` event in the 21–27 December query; conversions were 0. The export RFQ specification says the runtime emits `generate_lead` after the lead record is confirmed. The absent event means a completed, measured export RFQ has not yet been demonstrated; it does not by itself prove that the handler is broken.
+- The English RFQ path has form-start activity but no recorded conversion. These sessions are not qualified leads.
+- Hindi and Bengali export-page sessions were not observed in this query. This is an early measurement signal, not proof that the pages are unavailable or that those markets lack demand.
+- Search Console export URL performance for 25–27 December returned no rows from a cached response timestamped 27 December 10:33 UTC. That result is not a URL Inspection result and must not be interpreted as proof of non-indexing; GSC reporting is also subject to data lag.
+- OpenSEO's native project connections remain disconnected, but Supermetrics Google Analytics and Search Console sources are authenticated. A Supermetrics trial-expiry notice says access ends the following day; preserve a dated export and renew/replace access before ongoing measurement lapses.
+
+### Conversion validation still required
+
+The production export RFQ specification states that a `generate_lead` event with lead type `export_rfq` fires after the lead record is recorded. CP-03 remains open until an owner-authorised controlled test independently verifies one CRM lead record, one notification at info@souviks.co.in, the RFQ confirmation/reference, and one corresponding `generate_lead` event in property 556058033. Do not use real buyers, issue a live quote or take payment as part of this validation.
+
+## 10. Source register
 
 ### Trade data
 - WITS / UN Comtrade — India exports of clutches and parts, HS 870893, 2025: https://wits.worldbank.org/trade/comtrade/en/country/IND/year/2025/tradeflow/Exports/partner/ALL/product/870893
