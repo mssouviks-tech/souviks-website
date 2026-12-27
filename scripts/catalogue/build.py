@@ -4478,14 +4478,28 @@ def sync_product_seo_and_schema():
         for path in (root / lang / "products").glob("*.html"):
             html = path.read_text(encoding="utf-8")
             data_match = find_product_page_data(html)
-            if not data_match:
+            embedded = {}
+            if data_match:
+                try:
+                    embedded = json.loads(data_match.group(1))
+                except json.JSONDecodeError:
+                    continue
+
+            # Older PDP shells can retain valid visible/structured product data
+            # while lacking the app's embedded data marker. Resolve those pages
+            # from their canonical filename instead of silently skipping SEO sync.
+            product_id = str(embedded.get("id") or "").strip()
+            product = catalogue.get(product_id) if product_id else None
+            if product is None:
+                product = next(
+                    (
+                        item for item in catalogue.values()
+                        if str(item.get("slug") or "").strip() == path.stem
+                    ),
+                    None,
+                )
+            if product is None:
                 continue
-            try:
-                embedded = json.loads(data_match.group(1))
-            except json.JSONDecodeError:
-                continue
-    
-            product = catalogue.get(str(embedded.get("id")), embedded)
             slug = str(product.get("slug") or embedded.get("slug") or path.stem)
             url = canonical_url(lang, slug)
     
