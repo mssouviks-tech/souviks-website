@@ -5464,6 +5464,130 @@ def sync_catalogue_summary_counts() -> None:
         f"{changed_files} files updated."
     )
 
+
+def sync_final_product_title_tags() -> int:
+    """Apply canonical SEO titles after every catalogue/PDP reconciliation."""
+    import html as html_module
+    import json
+    import re
+
+    catalogue_path = ROOT / "assets" / "data" / "catalogue-index.json"
+    catalogue = json.loads(catalogue_path.read_text(encoding="utf-8"))
+    active = [
+        item for item in catalogue
+        if isinstance(item, dict) and item.get("active") is not False and item.get("id")
+    ]
+    by_id = {str(item.get("id")).strip(): item for item in active}
+    by_slug = {
+        str(item.get("slug") or "").strip(): item
+        for item in active
+        if str(item.get("slug") or "").strip()
+    }
+    title_vehicle_by_id = unique_vehicle_title_variants(active)
+
+    tata_part_pattern = re.compile(r"^tata-genuine-(\d{12})-", re.I)
+    title_pattern = re.compile(r"<title\b[^>]*>[\s\S]*?</title>", re.I)
+    social_patterns = (
+        (
+            re.compile(r"""<meta\b(?=[^>]*\bproperty=["']og:title["'])[^>]*>""", re.I),
+            "og:title",
+        ),
+        (
+            re.compile(r"""<meta\b(?=[^>]*\bname=["']twitter:title["'])[^>]*>""", re.I),
+            "twitter:title",
+        ),
+    )
+
+    changed_pages = 0
+    for language in ("en", "hi", "bn"):
+        directory = ROOT / language / "products"
+        if not directory.is_dir():
+            continue
+        for path in directory.glob("*.html"):
+            page = path.read_text(encoding="utf-8")
+            embedded = {}
+            data_match = find_product_page_data(page)
+            if data_match:
+                try:
+                    embedded = json.loads(data_match.group(1))
+                except json.JSONDecodeError as exc:
+                    raise SystemExit(
+                        f"Invalid embedded product data in {path.relative_to(ROOT)}: {exc}"
+                    ) from exc
+
+            product_id = str(embedded.get("id") or "").strip()
+            product = by_id.get(product_id) if product_id else None
+            if product is None:
+                product = by_slug.get(path.stem)
+            if product is None:
+                continue
+
+            brand = str(product.get("brand_name") or product.get("brand") or "").strip()
+            product_name = str(product.get("product_name") or product.get("name") or "").strip()
+            part = ""
+            if not product.get("suppress_public_part_number"):
+                slug = str(product.get("slug") or "").strip()
+                tata_match = tata_part_pattern.match(slug)
+                part = (
+                    tata_match.group(1)
+                    if tata_match
+                    else str(product.get("part_number") or product.get("partNumber") or "").strip()
+                )
+            identifier = str(product.get("id") or "").strip()
+            concise_name = seo_product_name_for_title(identifier, product_name)
+            title = build_product_page_title(
+                brand,
+                part,
+                concise_name,
+                title_vehicle_by_id.get(identifier),
+            )
+
+            original = page
+            title_matches = list(title_pattern.finditer(page))
+            if len(title_matches) != 1:
+                raise SystemExit(
+                    f"Expected exactly one document title in {path.relative_to(ROOT)}; "
+                    f"found {len(title_matches)}."
+                )
+            title_text = html_module.escape(title, quote=False)
+            title_attr = html_module.escape(title, quote=True)
+            page = title_pattern.sub(
+                lambda _: f"<title>{title_text}</title>",
+                page,
+                count=1,
+            )
+
+            for pattern, label in social_patterns:
+                matches = list(pattern.finditer(page))
+                if len(matches) > 1:
+                    raise SystemExit(
+                        f"Expected at most one {label} tag in {path.relative_to(ROOT)}; "
+                        f"found {len(matches)}."
+                    )
+                if matches:
+                    if label == "og:title":
+                        replacement = (
+                            '<meta\n        property="og:title"\n'
+                            f'        content="{title_attr}">'
+                        )
+                    else:
+                        replacement = (
+                            '<meta\n        name="twitter:title"\n'
+                            f'        content="{title_attr}">'
+                        )
+                    page = pattern.sub(lambda _, value=replacement: value, page, count=1)
+
+            if page != original:
+                path.write_text(page, encoding="utf-8")
+                changed_pages += 1
+
+    print(
+        f"Canonical product title projection synchronized across "
+        f"{changed_pages} localized PDPs."
+    )
+    return changed_pages
+
+
 def main() -> None:
     # Temporary checkpoint for the PDP identified by the latest release gate.
     # This pinpoints which transformation drops the embedded data assignment.
@@ -5507,9 +5631,12 @@ def main() -> None:
     checkpoint("normalize_page_config")
     runpy.run_path(str(ROOT / "scripts/catalogue/sync_rfq_module.py"), run_name="__main__")
     checkpoint("sync_rfq_module")
-    # Reconcile PDPs after the HTML synchronizers have finished.
+    # Reconcile PDPs after the HTML synchronizers have finished, then perform
+    # one final canonical title pass so legacy shells cannot retain stale SEO tags.
     reconcile_catalogue_projections()
     checkpoint("final reconcile_catalogue_projections")
+    sync_final_product_title_tags()
+    checkpoint("sync_final_product_title_tags")
     runpy.run_path(str(ROOT / "scripts/catalogue/validate.py"), run_name="__main__")
 
 
