@@ -25,6 +25,11 @@ def replace_meta_title(source: str, attribute: str, title_attr: str) -> tuple[st
         rf"""(<meta\b(?=[^>]*\b{attribute}=["'])[^>]*\bcontent=["'])[^"']*(["'][^>]*>)""",
         flags=re.I,
     )
+    return pattern.subn(
+        lambda match: match.group(1) + title_attr + match.group(2),
+        source,
+        count=1,
+    )
 
 
 def main() -> None:
