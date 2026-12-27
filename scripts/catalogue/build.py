@@ -2146,6 +2146,10 @@ def reconcile_catalogue_projections():
         run_name="__main__",
     )
     runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_def_product_accuracy_correction.py"),
+        run_name="__main__",
+    )
+    runpy.run_path(
         str(ROOT / "scripts/catalogue/apply_product_description_overrides.py"),
         run_name="__main__",
     )
