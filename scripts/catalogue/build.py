@@ -2149,9 +2149,6 @@ def reconcile_catalogue_projections():
         str(ROOT / "scripts/catalogue/apply_product_description_overrides.py"),
         run_name="__main__",
     )
-        str(ROOT / "scripts/catalogue/apply_product_description_overrides.py"),
-        run_name="__main__",
-    )
     runpy.run_path(
         str(ROOT / "scripts/catalogue/apply_vehicle_compatibility_overrides.py"),
         run_name="__main__",
