@@ -81,6 +81,14 @@ The first export-facing release is now live; the historical 13 December baseline
 - This is evidence of an active buyer relationship and a dispatch notice, not yet a verified Kenya customs export or delivery: destination address, carrier, invoice, export declaration, Incoterm, value and post-installation fitment confirmation were not present in the email thread reviewed.
 - Kenya should therefore be treated as the most actionable account follow-up market. The promised additional Tata 407 parts list and installation feedback should be used for the first customer-backed pilot, subject to SKU-level export holds. See [Market trade evidence and fulfilment gates — 27 December 2026](market-trade-and-fulfilment-gates-2026-12-27.md).
 
+## India-side AD Code resolution update — 27 December 2026
+
+- ICEGATE's 13 October 2026 active INC/ADC bank list includes Union Bank; the bank is listed as integrated, but this does not mean it has approved Souviks' account or AD Code.
+- CBIC Circular 51/2026-Customs dated 1 December 2026 sets out API-based verification of bank account, account-holder, IFSC, AD Code (where applicable) and IEC/PAN linkage for integrated banks. Union Bank should be asked to verify the existing account through this route and state the exact bank-side reason for the one-year tenure restriction.
+- CBIC/DGoS Advisory 10/2022 allows multiple AD Codes / associated accounts against one IEC and confirms registration of each AD Code at one Customs port for use across Customs locations. A second AD bank is therefore a possible contingency, subject to bank KYC, account terms, owner approval and correct proceeds routing.
+- Courier exports also have an AD Code requirement: ECCS requires an authorised courier to enter a valid ICEGATE-registered AD Code when filing CBE/CSB. The Kenya Tata 407 dispatch must therefore be reconciled to the actual courier filing and bank code before it is treated as a compliant export shipment.
+- See [AD Code bank resolution and courier gate — 27 December 2026](ad-code-bank-resolution-2026-12-27.md). No bank account, public export claim or customer shipment has been changed by this research.
+
 ## First audit findings (13 December 2026 — historical baseline)
 
 1. The proposed /en/exports/ hub and the initial Bangladesh/Sri Lanka country-page paths returned HTTP 404 in the original live-site crawler. They had not yet been published at that date.
