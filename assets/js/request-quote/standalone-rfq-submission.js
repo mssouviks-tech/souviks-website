@@ -150,6 +150,8 @@ window.RFQ.submitStandalone = async function (form) {
             );
         }
 
+        // The atomic RPC has persisted a valid RFQ; count the lead now,
+        // before the independent EmailJS notification attempt.
         window.souviksAnalytics?.trackLead("rfq");
         try {
             const cleared = await window.RFQ.clear();
