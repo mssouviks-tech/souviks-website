@@ -201,7 +201,7 @@ def main() -> None:
                 if not matches:
                     continue
                 replacement = (
-                    f'<meta\\n        {attribute}="{label}"\\n'
+                    f'<meta\n        {attribute}="{label}"\n'
                     f'        content="{description_attr}">'
                 )
                 page = pattern.sub(lambda _, value=replacement: value, page, count=1)
