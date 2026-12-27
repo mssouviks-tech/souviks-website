@@ -653,6 +653,26 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 _assert_offer_facts_match_catalogue(self, parser, path.read_text(encoding="utf-8"), slug, "en")
 
 
+
+    def test_current_sensor_meta_description_is_clean_in_every_locale(self) -> None:
+        """Guard the rendered PDP snippet against duplicate/split Part No. text."""
+        slug = "leyparts-x7826200-current-sensor"
+        for language in ("en", "hi", "bn"):
+            with self.subTest(language=language):
+                path = ROOT / language / "products" / f"{slug}.html"
+                self.assertTrue(path.is_file(), f"Missing generated Current Sensor PDP: {path}")
+                parser = ProductMetadataParser()
+                parser.feed(path.read_text(encoding="utf-8"))
+                description = parser.metadata.get("description", "").strip()
+                self.assertGreaterEqual(len(description), 70, description)
+                self.assertLessEqual(len(description), 158, description)
+                self.assertEqual(description.count("X7826200"), 1, description)
+                self.assertIn("Haulage BSIII", description)
+                self.assertNotRegex(description, r"\\(Part No\\.\\s*Application:")
+                self.assertNotRegex(description, r"\\(Part No\\.\\s*X7826200\\)\\s*\\(Part No\\.")
+                self.assertEqual(parser.metadata.get("og:description"), description)
+                self.assertEqual(parser.metadata.get("twitter:description"), description)
+
     def test_texspin_premium_and_superior_5kg_pages_are_distinct_products(self) -> None:
         pages = {
             "superior": ("txl-3-5sg-5kg-txl-3-5sg-5kg", "SVKS000556", "Superior Grease"),
