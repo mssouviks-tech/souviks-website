@@ -89,7 +89,8 @@ Official sources:
 ## Existing Kenya customer and live shipment — delivery proof pending
 
 The mailbox contains an active Kenya commercial-vehicle parts transaction with CMS Kenya:
-- On 16-Dec-2026, the buyer sent drawings for the Tata 407 brake booster and asked Souviks to confirm dimensions before dispatch; the buyer said further parts for the same truck would follow.
+- On 16-Dec-2026, the buyer sent front and side drawings for the Tata 407 brake booster and asked Souviks to confirm dimensions before dispatch; the buyer said further parts for the same truck would follow.
+- The handwritten drawing gives nominal dimensions: 240 mm booster diameter; 71.5 × 71.5 mm cabin-side mounting-hole centre spacing; 62 mm master-cylinder-side hole centre spacing; and 133 mm side-view projection. It does not specify hole diameters, threads, tolerances or pushrod stroke. These are buyer-provided reference dimensions, not a verified supplier drawing or a post-delivery fitment result.
 - On 21-Dec-2026, Souviks emailed that the brake-booster shipment had been dispatched and was expected to reach the recipient, Manish, by 28-Dec-2026 at the latest. Tracking details had been shared directly with the recipient.
 - The buyer replied on 21-Dec-2026, thanked Souviks for the professional handling, hoped the booster and master cylinder would fit and restore the brakes, and said the team was compiling further part requirements.
 
@@ -97,7 +98,8 @@ The mailbox contains an active Kenya commercial-vehicle parts transaction with C
 1. Recipient delivery confirmation / proof of delivery and exact receipt date.
 2. Import declaration, assessment, tax/fee and any PVoC/CoC documents from the importer.
 3. Final supplier/forwarder cost, freight/customs charges and payment/settlement proof.
-4. Fitment outcome for the Tata 407 brake booster/master cylinder and the promised follow-on parts list.
+4. Fitment outcome for the Tata 407 brake booster/master cylinder against the buyer's nominal drawing dimensions (240 mm booster Ø; 71.5 × 71.5 mm cabin-side mounting centres; 62 mm master-cylinder-side centres; 133 mm side-view projection), including any hole/thread/tolerance discrepancy.
+5. The promised follow-on parts list, with exact vehicle/chassis details, part photos, OEM references, quantities and required-by date.
 
 This transaction is a customer-specific shipment and must not be treated as evidence that all 30 pilot SKUs are export-ready or that the same compliance route applies to every SKU.
 
