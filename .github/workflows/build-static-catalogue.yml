@@ -150,6 +150,7 @@ jobs:
           import py_compile
           for path in (
               "scripts/catalogue/build.py",
+              "scripts/catalogue/sync_final_product_title_tags.py",
               "scripts/catalogue/apply_vehicle_compatibility_overrides.py",
               "scripts/catalogue/apply_seo_catalogue_slug_corrections.py",
               "scripts/catalogue/apply_def_product_accuracy_correction.py",
@@ -292,6 +293,7 @@ jobs:
             python3 scripts/audit/generate_product_thumbnails.py
             python3 scripts/catalogue/sync_pdp_recommendation_cards.py
             python3 scripts/catalogue/enrich_entities.py
+            python3 scripts/catalogue/sync_final_product_title_tags.py
             python3 scripts/catalogue/generate_missing_brand_pages.py
             python3 scripts/catalogue/sync_entity_directories.py
             python3 scripts/catalogue/normalize_page_config.py

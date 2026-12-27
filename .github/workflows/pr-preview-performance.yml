@@ -258,6 +258,7 @@ jobs:
           python3 scripts/catalogue/sync_navigation.py
           python3 scripts/catalogue/sync_product_cards.py
           python3 scripts/catalogue/enrich_entities.py
+          python3 scripts/catalogue/sync_final_product_title_tags.py
           python3 scripts/catalogue/generate_missing_brand_pages.py
           python3 scripts/catalogue/sync_entity_directories.py
           python3 scripts/catalogue/build_browse_index.py
@@ -710,6 +711,7 @@ jobs:
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/build.py
           python3 scripts/catalogue/enrich_entities.py
+          python3 scripts/catalogue/sync_final_product_title_tags.py
           python3 scripts/catalogue/sync_hreflang.py
           node scripts/audit/sync_business_hours.mjs
           python3 scripts/audit/test_local_business_schema.py

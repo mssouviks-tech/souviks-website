@@ -178,6 +178,9 @@ jobs:
       - name: Refresh entity pages from the final catalogue projection
         run: python3 scripts/catalogue/enrich_entities.py
 
+      - name: Synchronize final canonical product titles
+        run: python3 scripts/catalogue/sync_final_product_title_tags.py
+
       - name: Synchronize public entity directories
         run: python3 scripts/catalogue/sync_entity_directories.py
 
