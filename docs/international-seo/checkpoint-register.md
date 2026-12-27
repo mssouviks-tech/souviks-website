@@ -133,6 +133,14 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Confirm separate ICEGATE Foreign Remittance Account (AD Code) and Refund/Incentive Account requirements with the accountant for the intended IGST-paid route.
 - [ ] Reconcile the Kenya Tata 407 dispatch to actual AWB, CBE/CSB or shipping bill, LEO / customs clearance, exporter IEC, AD Code, invoice, packing list, payment route and proof of delivery before recording a compliant export.
 
+## FEMA 2026 export proceeds — 27 December 2026
+
+- [x] Recheck RBI's new FEMA 23(R)/2026-RB Regulations (effective 1 October 2026; amended 2 November 2026): EDF at export; nine-month goods realisation window; twelve months where invoiced and/or settled in INR; reasoned extension may be granted by AD.
+- [x] Confirm export advance and proceeds must route through the same AD unless the exporter intimates both the existing and new AD banks of the change.
+- [x] Review Union Bank's published Gist of SOP: the available six-month current-account control relates to import remittances, and the six-month customer relationship provision relates to a separate shipping-document regularisation case; neither establishes a blanket one-year AD Code issuance rule.
+- [ ] Ask Union Bank for the exact internal policy clause, scope, competent approval and API-validation result for the reported one-year restriction.
+- [ ] Apply the correct realisation deadline (nine months or INR case twelve months) and designated AD monitoring to every export quotation and receivable tracker, with accountant validation.
+
 ## Global no-go rule
 
 No page copy, schema or sales response may claim product availability, origin, vehicle compatibility, authorisation, shipping coverage, delivery time, landed duty or DDP service unless the claim is supported by current evidence and approved. The live launch also depends on the compliance and fulfilment checks; a website being technically ready cannot override them.
