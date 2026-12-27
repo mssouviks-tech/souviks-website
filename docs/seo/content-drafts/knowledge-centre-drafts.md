@@ -26,7 +26,7 @@ A useful way to understand the system is to group components by their role:
 - **Air treatment:** the air dryer and associated components manage moisture and contamination in the compressed-air supply. Cartridge type and system configuration must match the installed unit.
 - **Air distribution and control:** valves and control devices route or regulate air according to the vehicle's braking architecture.
 - **Brake actuation:** brake chambers/actuators convert pneumatic input into mechanical movement at the brake mechanism.
-- **Mechanical linkage:** on relevant drum-brake arrangements, an automatic or manual slack-adjuster assembly forms part of the mechanical linkage. The exact design and application must be confirmed from the axle/brake specification.
+- **Mechanical linkage:** on relevant drum-brake arrangements, an automatic slack-adjuster assembly is one documented example of the mechanical linkage. Its fitment must be confirmed against the exact axle/brake specification. The exact design and application must be confirmed from the axle/brake specification.
 - **Foundation brake and electronic systems:** drum or disc brake hardware and any ABS/EBS equipment must be treated as a matched vehicle system, not as generic interchangeable parts.
 
 ZF's public commercial-vehicle material confirms several of these component roles: its engine-driven compressors generate pressurised air for braking and air-suspension systems; its System Saver air dryers remove moisture and fine oil aerosols from the compressed-air supply; its brake-chamber range includes service and spring-brake variants for air-disc and drum-brake applications; and its automatic slack adjusters maintain running clearance between brake lining and drum while transmitting force from the brake chamber. These pages establish general component terminology, not compatibility between individual references. The exact vehicle and component manufacturer's service information remains the authority for an application.
@@ -87,7 +87,7 @@ The correct air filter should be selected using the exact engine/equipment appli
 
 ### Oil filtration
 
-Oil-filter type and design vary by engine and lubrication system. A spin-on filter, element cartridge, bypass filter or other configuration should be identified from the exact engine and filter reference. Do not infer interchangeability from thread, height or outside diameter alone.
+Oil-filter type and design vary by engine and lubrication system. Donaldson's lube-filtration overview describes oil filtration as a way to capture contaminants in the lubrication system; this does not establish a universal filter design or performance specification. A spin-on filter, element cartridge, bypass filter or other configuration should be identified from the exact engine and filter reference. Do not infer interchangeability from thread, height or outside diameter alone.
 
 ### Replacement identification checklist
 
@@ -112,6 +112,7 @@ Link to Filters and its relevant subcategories (Air Filter, Fuel Filter, Fuel Wa
 - Donaldson, **What Do Filters in Your Fuel System Do?** — public technical explanation of water separation by primary fuel filters/water separators and finer particulate filtration by secondary fuel filters: https://www.donaldson.com/en/resources/technical-articles/what-filters-do-fuel-system/
 - Donaldson, **Air Filter Efficiency Explained** — public article explaining air-filter efficiency testing and why liquid-filter micron sizing should not be transferred uncritically to engine-air filtration: https://www.donaldson.com/en/resources/technical-articles/air-filter-efficiency-explained/
 - Donaldson, **When to Change Your Air Filter** — public explanation of intake-restriction measurement and the need to follow the engine manufacturer's maximum restriction specification: https://www.donaldson.com/en/resources/technical-articles/servicing-by-restriction/
+- Donaldson, **The Importance of Lube Filtration** — public explanation of oil filtration's role in capturing contaminants in the lubrication system. Use only for the general oil-filtration statement; do not infer a universal filter configuration, efficiency or service interval: https://www.donaldson.com/en/resources/technical-articles/importance-of-lube-filtration/
 - Existing Souviks catalogue records and verified supplier/manufacturer references may be used to identify stocked product groups, but must not be substituted for an exact engine/filter application source.
 
 **Assigned reviewer:** Souvik Sadhu, Procurement Head.
