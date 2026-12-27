@@ -216,7 +216,26 @@ def update_vehicle_grid(page: str, vehicles: list[str], language: str) -> str:
     return pattern.sub(lambda match: match.group(1) + markup + match.group(2), page, count=1)
 
 
-def update_product_json_ld(page: str, description: str) -> str:
+def update_product_json_ld(page: str, product: dict, description: str) -> str:
+    """Synchronize Product JSON-LD with the public catalogue identity.
+
+    The catalogue part_number is the public product identifier. Manufacturer
+    part numbers and OEM cross-references are separate fields and must not
+    overwrite Product.mpn. Reviewed suppression records remove identifiers
+    entirely until the current product code is verified.
+    """
+    public_part_number = str(
+        product.get("part_number") or product.get("partNumber") or ""
+    ).strip()
+    suppress_identifiers = bool(
+        product.get("suppress_product_schema_identifiers")
+        or product.get("suppress_public_part_number")
+    )
+    product_id = str(product.get("id") or "").strip()
+    product_name = str(product.get("product_name") or product.get("name") or "").strip()
+    brand_name = str(product.get("brand_name") or product.get("brand") or "").strip()
+    category_name = str(product.get("category_name") or product.get("category") or "").strip()
+
     def replace_block(match: re.Match[str]) -> str:
         try:
             payload = json.loads(match.group(2).strip())
@@ -233,7 +252,28 @@ def update_product_json_ld(page: str, description: str) -> str:
                     isinstance(node_type, list) and "Product" in node_type
                 ):
                     node["description"] = description
+                    if product_id:
+                        node["sku"] = product_id
+                    if product_name:
+                        node["name"] = product_name
+                    if brand_name:
+                        node["brand"] = {"@type": "Brand", "name": brand_name}
+                    if category_name:
+                        node["category"] = category_name
+
+                    if suppress_identifiers or not public_part_number:
+                        node.pop("mpn", None)
+                        node.pop("identifier", None)
+                    else:
+                        node["mpn"] = public_part_number
+                        node["identifier"] = [
+                            {
+                                "propertyID": "part_number",
+                                "value": public_part_number,
+                            }
+                        ]
                     changed = True
+
                 for value in node.values():
                     visit(value)
             elif isinstance(node, list):
@@ -491,7 +531,7 @@ def main() -> None:
             page = sync_product_page_identity_markup(page, product)
             page = sync_product_page_vehicle_summary_markup(page, vehicles, language)
             page = sync_product_offer_facts_markup(page, product, language)
-            page = update_product_json_ld(page, schema_description)
+            page = update_product_json_ld(page, product, schema_description)
             if product.get("suppress_public_part_number"):
                 page = suppress_public_part_number_markup(page)
             page = strip_pdp_inquiry_field_names(page)
