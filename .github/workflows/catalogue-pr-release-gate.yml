@@ -103,6 +103,7 @@ jobs:
               "scripts/catalogue/application_display.py",
               "scripts/catalogue/product_seo.py",
               "scripts/catalogue/product_title.py",
+              "scripts/catalogue/sync_verified_product_titles.py",
               "scripts/catalogue/price_history_markup.py",
               "scripts/catalogue/sync_supabase_module.py",
               "scripts/audit/test_price_history_markup.py",
@@ -212,6 +213,7 @@ jobs:
           python3 scripts/audit/apply_product_image_watermarks.py
           python3 scripts/js/refresh_versions.py
           python3 scripts/catalogue/sync_root_homepage.py
+          python3 scripts/catalogue/sync_verified_product_titles.py
           node scripts/audit/sync_business_hours.mjs
 
           python3 scripts/catalogue/validate.py
