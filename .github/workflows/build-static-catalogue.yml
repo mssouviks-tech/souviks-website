@@ -61,6 +61,28 @@ on:
       - "assets/data/brands.json"
       - "assets/data/categories.json"
       - "assets/data/vehicles.json"
+      - "assets/data/product-availability-approval-2026-12-23.json"
+      - "assets/data/product-description-overrides-2026-12-19.json"
+      - "assets/data/product-meta-description-overrides-2026-12-21.json"
+      - "assets/data/product-mpn-evidence-2026-12-19.json"
+      - "assets/data/product-schema-identity-suppressions-2026-12-22.json"
+      - "assets/data/vehicle-compatibility-overrides-2026-12-05.json"
+      - "scripts/catalogue/apply_owner_approved_product_availability.py"
+      - "scripts/catalogue/apply_product_description_overrides.py"
+      - "scripts/catalogue/apply_def_product_accuracy_correction.py"
+      - "scripts/catalogue/apply_vehicle_compatibility_overrides.py"
+      - "scripts/catalogue/apply_seo_catalogue_slug_corrections.py"
+      - "scripts/catalogue/sync_hreflang.py"
+      - "scripts/audit/test_priority_product_page_seo_output.py"
+      - "scripts/audit/test_def_product_page_output.py"
+      - "scripts/audit/test_entity_category_rendered_output.py"
+      - "scripts/audit/test_entity_group_navigation.py"
+      - "scripts/audit/test_entity_localized_copy.py"
+      - "scripts/audit/test_entity_font_display_policy.py"
+      - "scripts/audit/test_hreflang_sync.py"
+      - "scripts/audit/test_seo_catalogue_slug_corrections.py"
+      - "scripts/audit/test_seo_product_slug_overrides.py"
+      - "scripts/audit/test_tvs_girling_29068161_fitment_guard.py"
       - "assets/js/**"
       - "assets/css/**"
       - "scripts/catalogue/navigation.py"
@@ -145,6 +167,22 @@ jobs:
           for path in (
               "scripts/catalogue/build.py",
               "scripts/catalogue/apply_global_availability_once.py",
+              "scripts/catalogue/apply_owner_approved_product_availability.py",
+              "scripts/catalogue/apply_product_description_overrides.py",
+              "scripts/catalogue/apply_def_product_accuracy_correction.py",
+              "scripts/catalogue/apply_vehicle_compatibility_overrides.py",
+              "scripts/catalogue/apply_seo_catalogue_slug_corrections.py",
+              "scripts/catalogue/sync_hreflang.py",
+              "scripts/audit/test_priority_product_page_seo_output.py",
+              "scripts/audit/test_def_product_page_output.py",
+              "scripts/audit/test_entity_category_rendered_output.py",
+              "scripts/audit/test_entity_group_navigation.py",
+              "scripts/audit/test_entity_localized_copy.py",
+              "scripts/audit/test_entity_font_display_policy.py",
+              "scripts/audit/test_hreflang_sync.py",
+              "scripts/audit/test_seo_catalogue_slug_corrections.py",
+              "scripts/audit/test_seo_product_slug_overrides.py",
+              "scripts/audit/test_tvs_girling_29068161_fitment_guard.py",
               "scripts/catalogue/apply_sku_audit_overrides.py",
               "scripts/audit/test_sku_audit_compatibility.py",
               "scripts/catalogue/build_browse_index.py",
@@ -239,6 +277,17 @@ jobs:
             python3 scripts/audit/test_seo_contract.py
             python3 scripts/audit/test_product_breadcrumb_home.py
             python3 scripts/audit/test_entity_titles.py
+            python3 scripts/audit/test_entity_category_rendered_output.py
+            python3 scripts/audit/test_entity_localized_copy.py
+            python3 scripts/audit/test_entity_font_display_policy.py
+            python3 scripts/audit/test_entity_group_navigation.py
+            python3 scripts/audit/test_hreflang_sync.py
+            python3 scripts/audit/test_seo_catalogue_slug_corrections.py
+            python3 scripts/audit/test_seo_product_slug_overrides.py
+            python3 scripts/audit/test_priority_product_page_seo_output.py
+            python3 scripts/audit/test_def_product_page_output.py
+            python3 scripts/audit/test_tvs_girling_29068161_fitment_guard.py
+            node scripts/regression/part-identification-contract.cjs
             python3 scripts/audit/test_hsn_verification_worklist.py
             python3 scripts/audit/test_application_public_display.py
             node scripts/regression/hsn-candidate-overrides.cjs
@@ -265,6 +314,11 @@ jobs:
             python3 scripts/audit/optimize_static_images.py
             # Apply reviewed fitment/category corrections before build-time GST,
             # vehicle and sitemap validation reads the canonical catalogue.
+            python3 scripts/catalogue/apply_seo_catalogue_slug_corrections.py
+            python3 scripts/catalogue/apply_def_product_accuracy_correction.py
+            python3 scripts/catalogue/apply_product_description_overrides.py
+            python3 scripts/catalogue/apply_vehicle_compatibility_overrides.py
+            python3 scripts/catalogue/apply_owner_approved_product_availability.py
             python3 scripts/catalogue/apply_sku_audit_overrides.py
             python3 scripts/catalogue/apply_global_availability_once.py
             python3 scripts/catalogue/enrich_entities.py
@@ -284,6 +338,7 @@ jobs:
             python3 scripts/catalogue/sync_checkout_module.py
             python3 scripts/catalogue/sync_delhivery_module.py
             python3 scripts/catalogue/sync_entity_sitemaps.py
+            python3 scripts/catalogue/sync_hreflang.py
             python3 scripts/catalogue/build_browse_index.py
             python3 scripts/js/refactor.py
             npm run build:js
