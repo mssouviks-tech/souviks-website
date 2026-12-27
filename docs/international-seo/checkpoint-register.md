@@ -122,6 +122,18 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Reconcile the dispatch to invoice, packing list, transport document, export declaration/shipping bill or courier-export record, payment, Incoterm, declared value and AD Code/customs evidence. The email alone does not prove export clearance.
 - [ ] Follow up the 5 December Union Bank AD Code exception request; no bank response was found in the connected mailbox through 27 December.
 
+## Buyer-supplied part condition and Bangladesh used-parts gate — 27 December 2026
+
+- [x] Add an optional part-condition selector to the English, Hindi and Bengali export RFQ pages: new/unused, remanufactured/reconditioned, used/second-hand, mixed per line, or not specified.
+- [x] Carry the requested condition into the complete CRM lead details, the staff email notification and WhatsApp recovery; do not transmit it to GA4.
+- [x] Update the privacy notices and browser regression tests for the new field.
+- [x] Check Bangladesh Gazette Import Policy Order 2026–2029, Appendix 1 Part A item 7: only the listed used HS 87.08 parts have the specified conditional exception; the named list includes a vacuum brake booster with brake master-pump assembly.
+- [x] Record the pre-shipment inspection, written two-year guarantee and applicable repairing/service-establishment membership conditions for that used-parts exception.
+- [ ] Capture physical condition and condition evidence per requested line; the buyer's RFQ selection is not a Souviks technical certification.
+- [ ] For any used Bangladesh part, verify that the precise item appears in the exception list, the importer's eligibility and all inspection/guarantee requirements are satisfied.
+- [ ] Hold used/reconditioned clutch parts for written C&F agent / competent-authority confirmation; they are not on the enumerated used-parts exception list.
+- [ ] Keep all 30 SKU candidates in HOLD status until their actual condition, origin, fitment, source route, customs classification and lane are evidenced.
+
 ## Global no-go rule
 
 No page copy, schema or sales response may claim product availability, origin, vehicle compatibility, authorisation, shipping coverage, delivery time, landed duty or DDP service unless the claim is supported by current evidence and approved. The live launch also depends on the compliance and fulfilment checks; a website being technically ready cannot override them.
