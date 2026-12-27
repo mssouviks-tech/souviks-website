@@ -2138,10 +2138,16 @@ def reconcile_catalogue_projections():
     
         CATALOGUE_PATH.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Re-apply approved SEO identity and application overlays after the legacy
+    # Re-apply approved SEO identity and application overlays after legacy
+    # stock-sheet overrides, which may carry stale slugs, descriptions or fitment.
+    # These narrow owner-approved manifests are the final public-data authority.
     # stock-sheet/catalogue overrides above. Those source rows may carry older
     # descriptive copy or vehicle arrays; the dated owner-approved manifests
     # are the final public-content authority for these narrowly scoped fields.
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_seo_catalogue_slug_corrections.py"),
+        run_name="__main__",
+    )
     runpy.run_path(
         str(ROOT / "scripts/catalogue/apply_product_description_overrides.py"),
         run_name="__main__",
@@ -3586,7 +3592,18 @@ def reconcile_catalogue_projections():
             else:
                 raise SystemExit(f"Multiple public Applications lists found in {path}")
 
-            html = re.sub(r'<title>[\s\S]*?</title>', lambda m: f"<title>{title_text}</title>", html, count=1, flags=re.I)
+            html, title_replacements = re.subn(
+                r'<title\b[^>]*>[\s\S]*?</title>',
+                lambda _: f"<title>{title_text}</title>",
+                html,
+                count=1,
+                flags=re.I,
+            )
+            if title_replacements != 1:
+                raise SystemExit(
+                    f"Expected exactly one document title to synchronize in {path}; "
+                    f"found {title_replacements}."
+                )
             # Replace the entire tag so legacy trailing fragments from malformed quoted titles are removed.
             html = re.sub(
                 r'<meta\b(?=[^>]*\bproperty=["\']og:title["\'])[^>]*>',
