@@ -4428,6 +4428,7 @@ def sync_product_seo_and_schema():
         if item.get("active") is not False and item.get("id")
     }
     apply_product_schema_identity_suppressions(catalogue)
+    title_vehicle_by_id = unique_vehicle_title_variants(list(catalogue.values()))
     changed = []
     
     def text(value):
@@ -4566,6 +4567,42 @@ def sync_product_seo_and_schema():
             name = text(product.get("product_name") or product.get("name"))
             part = "" if product.get("suppress_public_part_number") else text(product.get("part_number") or product.get("partNumber"))
             brand = text(product.get("brand_name") or product.get("brand"))
+
+            # This is the final PDP synchronizer in the catalogue build. Reapply
+            # the canonical title projection here as well as in the page renderer,
+            # so legacy/generated shells cannot retain an obsolete title after a
+            # successful catalogue rebuild. Keep the full product H1/identity
+            # intact; the compact override affects document/social titles only.
+            title_name = seo_product_name_for_title(text(product.get("id") or embedded.get("id")), name)
+            canonical_title = build_product_page_title(
+                brand,
+                part,
+                title_name,
+                title_vehicle_by_id.get(text(product.get("id") or embedded.get("id"))),
+            )
+            canonical_title_text = html_module.escape(canonical_title, quote=False)
+            canonical_title_attr = html_module.escape(canonical_title, quote=True)
+            html = re.sub(
+                r"<title>[\\s\\S]*?</title>",
+                lambda _: f"<title>{canonical_title_text}</title>",
+                html,
+                count=1,
+                flags=re.I,
+            )
+            html = re.sub(
+                r'<meta\\b(?=[^>]*\\bproperty=["\\']og:title["\\'])[^>]*>',
+                lambda _: f'<meta\\n        property="og:title"\\n        content="{canonical_title_attr}">',
+                html,
+                count=1,
+                flags=re.I,
+            )
+            html = re.sub(
+                r'<meta\\b(?=[^>]*\\bname=["\\']twitter:title["\\'])[^>]*>',
+                lambda _: f'<meta\\n        name="twitter:title"\\n        content="{canonical_title_attr}">',
+                html,
+                count=1,
+                flags=re.I,
+            )
 
             # Keep Product structured data aligned with the full factual page copy.
             schema_description = build_product_schema_description(product)
