@@ -5,8 +5,8 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 | Checkpoint | Target window | Current status | Acceptance / exit gate |
 |---|---|---|---|
 | CP-00 Scope and baseline lock | 13–23 Dec 2026 | In Progress — worldwide scope and separate workstream confirmed; shipment-level baseline still incomplete | Global supply ambition and open worldwide enquiry intake; phased SEO investment; product/backorder and compliance rules documented; actual country shipment baseline captured |
-| CP-01 Product and export readiness | 14–27 Dec | In Progress — 25 Dec catalogue baseline quantified (2,295 total / 2,280 active); supplier, origin, fitment, packing and export economics remain open | Main catalogue primary; import-source backorders separately evidenced up to 45 days; supplier, provenance, origin, fitment, HS line, packing, quote price and margin verified per item |
-| CP-02 Global market and keyword validation | 28 Dec–10 Jan | In Progress — 12 desktop and 4 mobile queries on 25 Dec, plus 3 additional page-one SERPs and limited Kenya/Sri Lanka keyword metrics on 26 Dec; broader volume and competitor evidence incomplete | Screen markets across all regions using Souviks shipment/enquiry evidence, India-origin trade data, vehicle/product fitment, import demand, freight feasibility, compliance and keyword/SERP evidence; no fixed country cap |
+| CP-01 Product and export readiness | 14–27 Dec | In Progress — 27 Dec main-catalogue recheck confirms all 30 existing candidates remain active/image/priced, but 17 HSNs are provisional, 13 review_required, 15 have supplier/reference HSN differences and 3 source-code conflicts; origin, supplier route, export economics and packing data remain absent | Main catalogue primary; import-source backorders separately evidenced up to 45 days; supplier, provenance, origin, fitment, HS line, packing, quote price and margin verified per item |
+| CP-02 Global market and keyword validation | 28 Dec–10 Jan | In Progress — adds 2025 WITS/UN Comtrade trade proxies for India-origin clutch/brake parts to Bangladesh, Sri Lanka and Kenya plus official destination import checks on 27 Dec; Souviks shipment ledger, exact vehicle/product fitment and full competitor/keyword evidence still incomplete | Screen markets across all regions using Souviks shipment/enquiry evidence, India-origin trade data, vehicle/product fitment, import demand, freight feasibility, compliance and keyword/SERP evidence; no fixed country cap; do not score from HS trade totals alone |
 | CP-03 Global export architecture and RFQ | 11–24 Jan | In Progress — multilingual hub deployed; long-RFQ persistence fixed; PR #310 category links and PR #316 cache-version correction merged; end-to-end email/analytics and manual accessibility tests remain | English/Hindi/Bengali export pages; worldwide destination intake with 249 ISO suggestions; request-only Incoterm preference; rate-limited lead record before EmailJS; same-reference retry; 3,800-character lead-summary guard; translated privacy disclosures and explicit error/pending UI states; responsive, mailbox-delivery and staff privacy/accessibility evidence |
 | CP-04 Product/content rollout | 25 Jan–7 Feb | In Progress — two internal buyer-guide drafts prepared; internal technical review and publication approval pending | Only approved SKU/product data published; two expert-reviewed technical guides; unique destination context; internal links; no unsupported technical or authorisation claims |
 | CP-05 Technical SEO QA | 8–21 Feb | In Progress — live export-page crawl/metadata/sitemap checks passed; Google index and manual device/assistive QA still open | HTTP 200, indexable, self-canonical, correct sitemap, valid reciprocal hreflang only for genuinely equivalent language/region variants; avoid creating thin country clones, accurate schema, mobile RFQ, privacy/security, analytics and performance evidence |
@@ -73,6 +73,8 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 
 - [x] Generate a 30-record candidate pool from active catalogue rows.
 - [x] Quantify the main-branch catalogue export-readiness baseline (2,295 records; weights, dimensions, fitment, source provenance, HSN status and pricing coverage).
+- [x] Revalidate the existing 30-row candidate pool against the current main catalogue on 27 December: 30/30 are active with image and domestic price fields; all 30 still have non-final HSN status (17 provisional, 13 review_required).
+- [x] Reconcile candidate-pool reference metadata at aggregate level: 15/30 have a supplier/reference HSN difference; 3 have conflicting source HSNs; 0/30 have a normalized country-of-origin, supplier route, export MOQ or export price; packed weight/carton dimensions remain absent.
 - [ ] Check duplicate identifiers, fitment and technical source evidence.
 - [ ] Verify supplier/stock availability, brand provenance and country of origin.
 - [ ] Reconfirm HS classification at SKU level with the customs adviser/broker.
@@ -87,6 +89,19 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Obtain business-owner content approval before publishing either guide.
 - [ ] Convert approved content into locale-specific pages only after technical/SEO review; do not publish thin country clones.
 - [ ] Add a SKU-level origin, supplier route, packing, export price/MOQ, freight and margin register; the current catalogue has no country-of-origin field and only 32 verified manufacturer-weight records.
+
+## Evidence refresh — 27 December 2026
+
+- [x] Add 2025 WITS/UN Comtrade India-export evidence for clutch-parts HS 870893 and brake-system-parts HS 870839 flows to Bangladesh, Sri Lanka and Kenya.
+- [x] Add country import/clearance checks from Bangladesh's National Trade Portal/NBR, Sri Lanka Customs, Kenya Revenue Authority and KEBS PVoC Manual v14.
+- [x] Clarify that the Delhivery One parcel order guide describes Express/Deferred Express, while Delhivery's FY2024–25 annual report separately describes partner-supported FCL/LCL ocean freight on key routes.
+- [x] Record that these are national HS trade proxies; no Souviks country score, SKU eligibility or duty quote is inferred from them.
+- [ ] Reconcile actual Souviks shipment history by exact country/island, buyer, vehicle/product family, value, mode and outcome; the website CRM tables reviewed still contain no export shipment ledger.
+- [ ] Verify Bangladesh's currently effective FY2026–27 tariff and full tax stack with the buyer's customs broker; the FY2025–26 NBR schedule is historical reference only.
+- [ ] Obtain buyer/broker confirmation of Bangladesh IRC and product-specific import controls, Sri Lanka TIN/VAT/Customs importer status and tariff/permits, and Kenya PVoC/CoC applicability for each proposed item.
+- [ ] Verify Delhivery International account activation (IEC/TAN, service agreement, seller KYC, pickup location and wallet) and obtain separate written air/sea quotes for named lanes; public network reach is not a booking guarantee.
+- [ ] Complete product-level origin, supplier route, fitment, exact HS classification, packed weight/dimensions, MOQ, export price and margin evidence before assigning export-ready status.
+- [ ] Keep CP-06 blocked until the India AD Code, product, payment/tax, carrier, buyer-importer and destination compliance gates pass.
 
 ## Global no-go rule
 
