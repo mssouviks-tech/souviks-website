@@ -224,13 +224,26 @@ def update_product_json_ld(page: str, product: dict, description: str) -> str:
     overwrite Product.mpn. Reviewed suppression records remove identifiers
     entirely until the current product code is verified.
     """
-    public_part_number = str(
-        product.get("part_number") or product.get("partNumber") or ""
-    ).strip()
-    suppress_identifiers = bool(
-        product.get("suppress_product_schema_identifiers")
-        or product.get("suppress_public_part_number")
-    )
+    if product.get("manufacturer_part_number_is_composite"):
+        schema_mpn = str(product.get("manufacturer_part_number") or "").strip()
+    else:
+        schema_mpn = str(
+            product.get("part_number")
+            or product.get("partNumber")
+            or product.get("manufacturer_part_number")
+            or ""
+        ).strip()
+    suppress_identifiers = bool(product.get("suppress_product_schema_identifiers"))
+    identifier_values = []
+    if not suppress_identifiers:
+        for value in (
+            product.get("part_number"),
+            product.get("manufacturer_part_number"),
+            *(product.get("manufacturer_part_numbers") or []),
+        ):
+            normalized = re.sub(r"\\s+", " ", str(value or "").strip())
+            if normalized and normalized not in identifier_values:
+                identifier_values.append(normalized)
     product_id = str(product.get("id") or "").strip()
     product_name = str(product.get("product_name") or product.get("name") or "").strip()
     brand_name = str(product.get("brand_name") or product.get("brand") or "").strip()
@@ -261,17 +274,21 @@ def update_product_json_ld(page: str, product: dict, description: str) -> str:
                     if category_name:
                         node["category"] = category_name
 
-                    if suppress_identifiers or not public_part_number:
+                    if suppress_identifiers:
                         node.pop("mpn", None)
                         node.pop("identifier", None)
                     else:
-                        node["mpn"] = public_part_number
-                        node["identifier"] = [
-                            {
-                                "propertyID": "part_number",
-                                "value": public_part_number,
-                            }
-                        ]
+                        if schema_mpn:
+                            node["mpn"] = schema_mpn
+                        else:
+                            node.pop("mpn", None)
+                        if identifier_values:
+                            node["identifier"] = [
+                                {"propertyID": "part_number", "value": value}
+                                for value in identifier_values
+                            ]
+                        else:
+                            node.pop("identifier", None)
                     changed = True
 
                 for value in node.values():
@@ -442,12 +459,17 @@ def main() -> None:
                 embedded["part_number"] = part_number
                 embedded["partNumber"] = part_number
                 embedded["manufacturer_part_number"] = (
-                    "" if suppress_public else str(product.get("manufacturer_part_number") or "")
+                    ""
+                    if suppress_schema_ids
+                    else str(product.get("manufacturer_part_number") or "")
                 )
                 embedded["manufacturer_part_numbers"] = (
                     []
-                    if suppress_public
+                    if suppress_schema_ids
                     else list(product.get("manufacturer_part_numbers") or [])
+                )
+                embedded["manufacturer_part_number_is_composite"] = bool(
+                    product.get("manufacturer_part_number_is_composite")
                 )
                 embedded["suppress_public_part_number"] = suppress_public
                 embedded["suppress_product_schema_identifiers"] = suppress_schema_ids
