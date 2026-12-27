@@ -62,6 +62,15 @@ The first export-facing release is now live; the historical 13 December baseline
 - The production website CRM has two older generic RFQ records and eight domestic India/INR orders in the tables reviewed; it has no export shipment ledger. Exact Caribbean destination names and export conversion rates must come from the source shipment records, not inference.
 - Supermetrics remains authenticated for GSC and GA4, but its trial-expiry notice says access ends in two days as of this snapshot. The separate OpenSEO project's native GSC and GA4 integrations are disconnected. Preserve/export the required reporting data or renew/connect the integrations before the current reporting access lapses.
 
+## Evidence refresh — 27 December 2026
+
+- Added 2025 WITS/UN Comtrade product-line evidence for India-origin exports of clutch parts (870893) and brake-system parts (870839) to Bangladesh, Sri Lanka and Kenya, plus Kenya's reported import baseline. These data are broad HS-level trade proxies, not Souviks sales, truck-only demand or SKU approvals.
+- The trade signals support deeper product-family validation in Bangladesh and Sri Lanka and reinforce the need to reconcile the owner's Kenya shipment history. No country score is assigned and Caribbean remains unranked until exact island/country shipment records are recovered.
+- Added destination-side import gates: Bangladesh importer/IRC and current tariff confirmation; Sri Lanka TIN/VAT/Customs registration and item-level tariff/permit check; Kenya clearing-agent documentation and SKU-level KEBS PVoC applicability.
+- Clarified Delhivery's account activation checklist and the distinction between its documented in-platform parcel workflow (Express / Deferred Express) and its broader partner-supported FCL/LCL ocean-freight capability. Souviks' actual account activation and each lane still require written verification.
+- Confirmed that the latest website CRM evidence still contains no export shipment ledger. The owner-confirmed prior international activity must be reconciled from source shipment records; country and product performance must not be inferred from national trade totals.
+- No public export-page claims, country pages, delivery promises or DDP terms were changed by this research. See [Market trade evidence and fulfilment gates — 27 December 2026](market-trade-and-fulfilment-gates-2026-12-27.md).
+
 ## First audit findings (13 December 2026 — historical baseline)
 
 1. The proposed /en/exports/ hub and the initial Bangladesh/Sri Lanka country-page paths returned HTTP 404 in the original live-site crawler. They had not yet been published at that date.
@@ -114,6 +123,7 @@ See:
 - [Global country market ledger template](global-market-ledger-template-2026-12-23.csv)
 - [Worldwide keyword seed bank](global-keyword-seeds-2026-12-23.csv)
 - [Expanded Kenya and selected Caribbean competitor research](expanded-market-research-2026-12-23.md)
+- [Market trade evidence and fulfilment gates — 27 December 2026](market-trade-and-fulfilment-gates-2026-12-27.md)
 - [Expanded keyword seed bank](expanded-keyword-seeds-2026-12-23.csv)
 - [Page content briefs](page-content-briefs.md)
 - [Export RFQ specification](export-rfq-specification.md)
