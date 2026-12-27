@@ -451,16 +451,24 @@ def main() -> None:
             # Fail closed if a legacy shell still exposes enquiry fields to
             # native GET serialization after the final localized PDP pass.
             inquiry_asides = re.findall(
-                r"""<aside\\b[^>]*class=["'][^"']*\\bpdp-inquiry\\b[^"']*["'][^>]*>[\\s\\S]*?</aside\\s*>""",
+                r"""<aside\b[^>]*class=["'][^"']*\bpdp-inquiry\b[^"']*["'][^>]*>[\s\S]*?</aside\s*>""",
                 page,
                 flags=re.I,
             )
             for inquiry in inquiry_asides:
-                if re.search(r"""<(?:input|textarea|select)\\b[^>]*\\bname\\s*="""", inquiry, flags=re.I):
+                if re.search(
+                    r"""<(?:input|textarea|select)\b[^>]*\bname\s*=""",
+                    inquiry,
+                    flags=re.I,
+                ):
                     raise SystemExit(
                         f"Unsafe named inquiry field remains in {page_path.relative_to(ROOT)}."
                     )
-                if re.search(r"""<form\\b(?![^>]*\\bmethod=["']post["'])[^>]*>""", inquiry, flags=re.I):
+                if re.search(
+                    r"""<form\b(?![^>]*\bmethod=["']post["'])[^>]*>""",
+                    inquiry,
+                    flags=re.I,
+                ):
                     raise SystemExit(
                         f"Non-POST inquiry form remains in {page_path.relative_to(ROOT)}."
                     )
