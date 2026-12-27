@@ -21696,9 +21696,9 @@
     "subcategory_id": "water-pump",
     "subcategory_name": "Water Pump",
     "subcategory": "Water Pump",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000151/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000151/1.webp",
     "vehicles": [
       "Tata Signa",
       "Tata Prima"
@@ -21709,10 +21709,10 @@
     "description": "The Tata Genuine Parts 573720999901 water-pump assembly circulates engine coolant through the engine and radiator circuit to maintain operating temperature. Tata's Signa 2823.K TC ISBe5.6 BS6 parts catalogue lists this exact reference, while Setco cross-references it as SWP-9031 for Tata Cummins Prima TC New BS6 and specifies a small pulley with PPS impeller. Confirm pulley offset, impeller, mounting face and engine variant before ordering.",
     "image_folder": "SVKS000151",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -21816,7 +21816,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000151/1.webp"
   },
   {
     "id": "SVKS000152",
@@ -22288,9 +22289,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000155/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000155/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -22298,10 +22299,10 @@
     "description": "The TVS Girling 6 × 10 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
     "image_folder": "SVKS000155",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -22387,7 +22388,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000155/1.webp"
   },
   {
     "id": "SVKS000156",
@@ -22412,9 +22414,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000156/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000156/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -22422,10 +22424,10 @@
     "description": "The TVS Girling 6 × 12 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
     "image_folder": "SVKS000156",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -22511,7 +22513,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000156/1.webp"
   },
   {
     "id": "SVKS000157",
@@ -22536,9 +22539,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000157/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000157/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -22546,10 +22549,10 @@
     "description": "The TVS Girling 6 × 15 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
     "image_folder": "SVKS000157",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -22665,7 +22668,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000157/1.webp"
   },
   {
     "id": "SVKS000158",
@@ -22690,9 +22694,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000158/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000158/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -22700,9 +22704,9 @@
     "description": "The TVS Girling 6 × 6 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
     "image_folder": "SVKS000158",
     "gallery": [
-      "1.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -22818,7 +22822,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000158/1.webp"
   },
   {
     "id": "SVKS000159",
@@ -22843,9 +22848,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000159/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000159/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -22853,10 +22858,10 @@
     "description": "The TVS Girling 6 × 8 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
     "image_folder": "SVKS000159",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -22972,7 +22977,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000159/1.webp"
   },
   {
     "id": "SVKS000160",
@@ -22997,9 +23003,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000160/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000160/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -23007,10 +23013,10 @@
     "description": "The Rider 6 mm PTO connector socket is a PVC pneumatic-line fitting for a matching polyurethane tube. It provides the specified connection form for routing an air line; verify tube outside diameter, insertion depth, connector profile, sealing method and pressure rating before use.",
     "image_folder": "SVKS000160",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -23121,7 +23127,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000160/1.webp"
   },
   {
     "id": "SVKS000161",
@@ -23146,9 +23153,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000161/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000161/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -23156,10 +23163,10 @@
     "description": "The Rider 6 mm PTO connector socket is a steel pneumatic-line fitting for a matching polyurethane tube. It provides the specified connection form for routing an air line; verify tube outside diameter, insertion depth, connector profile, sealing method and pressure rating before use.",
     "image_folder": "SVKS000161",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -23270,7 +23277,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000161/1.webp"
   },
   {
     "id": "SVKS000162",
@@ -23295,9 +23303,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000162/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000162/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -23305,10 +23313,10 @@
     "description": "The Rider 6 mm L-type PU connector socket is a PVC pneumatic-line fitting for a matching polyurethane tube. It provides the specified connection form for routing an air line; verify tube outside diameter, insertion depth, connector profile, sealing method and pressure rating before use.",
     "image_folder": "SVKS000162",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -23418,7 +23426,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000162/1.webp"
   },
   {
     "id": "SVKS000163",
@@ -24631,9 +24640,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000171/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000171/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -24641,10 +24650,10 @@
     "description": "The TVS Girling 8 × 10 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
     "image_folder": "SVKS000171",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -24730,7 +24739,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000171/1.webp"
   },
   {
     "id": "SVKS000172",
@@ -24755,9 +24765,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000172/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000172/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -24765,10 +24775,10 @@
     "description": "The TVS Girling 8 × 12 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
     "image_folder": "SVKS000172",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -24854,7 +24864,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000172/1.webp"
   },
   {
     "id": "SVKS000173",
@@ -24879,9 +24890,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000173/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000173/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -24889,10 +24900,10 @@
     "description": "The TVS Girling 8 × 15 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
     "image_folder": "SVKS000173",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -25008,7 +25019,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000173/1.webp"
   },
   {
     "id": "SVKS000174",
@@ -25033,9 +25045,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000174/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000174/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -25043,9 +25055,9 @@
     "description": "The TVS Girling 8 × 8 mm pneumatic union connects two compatible air-line or polyurethane-tube ends to form a continuous line. Its two nominal connection sizes are recorded in the product title; confirm tube outside diameters, end profile and working-pressure rating against the installed circuit.",
     "image_folder": "SVKS000174",
     "gallery": [
-      "1.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -25161,7 +25173,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000174/1.webp"
   },
   {
     "id": "SVKS000175",
@@ -25761,9 +25774,9 @@
     "subcategory_id": "clutch-kit",
     "subcategory_name": "Clutch Kit",
     "subcategory": "Clutch Kit",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000179/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000179/1.webp",
     "vehicles": [
       "Tata Ace",
       "Tata Magic"
@@ -25774,10 +25787,10 @@
     "description": "The Tata Genuine Parts 170 mm clutch cover and disc set is a matched assembly that transfers engine torque to the gearbox when engaged and allows gear changes when disengaged. The sprung-hub friction disc works with the pressure-plate cover to provide controlled clutch engagement for supported Tata Ace and Magic configurations. Confirm the engine variant, spline and flywheel before ordering.",
     "image_folder": "SVKS000179",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -25888,7 +25901,8 @@
     "dimensions_source": "product_dimension_specifications_manifest",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000179/1.webp"
   },
   {
     "id": "SVKS000180",
@@ -25929,7 +25943,7 @@
       "1.webp",
       "2.webp",
       "3.webp",
-      "4.svg"
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -26066,9 +26080,9 @@
     "subcategory_id": "clutch-kit",
     "subcategory_name": "Clutch Kit",
     "subcategory": "Clutch Kit",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000181/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000181/1.webp",
     "vehicles": [
       "Tata Ace",
       "Tata Magic"
@@ -26079,10 +26093,10 @@
     "description": "The Tata Genuine Parts 170 mm clutch cover and disc kit with release bearing and bush combines the main friction and release components used to engage and disengage engine power at the gearbox. The clutch disc transfers torque when engaged, while the pressure plate and release bearing support smooth clutch operation. Confirm the engine, gearbox, spline and supplied bearing/bush configuration before ordering.",
     "image_folder": "SVKS000181",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -26194,7 +26208,8 @@
     "dimensions_source": "product_dimension_specifications_manifest",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000181/1.webp"
   },
   {
     "id": "SVKS000182",
@@ -26219,9 +26234,9 @@
     "subcategory_id": "gear-shift-linkage",
     "subcategory_name": "Gear Shift Linkage",
     "subcategory": "Gear Shift Linkage",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000182/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000182/1.webp",
     "vehicles": [
       "Tata Ace"
     ],
@@ -26231,10 +26246,10 @@
     "description": "The Tata Genuine Parts 885426012829 Kit - Gear Lever Bush ACE is a replacement bush kit for the gear-shift lever and selector linkage on Tata Ace. It supports controlled movement at the lever linkage and helps reduce excess play, vibration and imprecise gear selection caused by worn bushes. Replace worn linkage bushes during gear-shift service and compare the existing bush profile and linkage arrangement before ordering.",
     "image_folder": "SVKS000182",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "discount_percent": 2,
@@ -26336,7 +26351,8 @@
     "updated_at": "2026-12-05T09:00:00+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000182/1.webp"
   },
   {
     "id": "SVKS000183",
@@ -26377,7 +26393,7 @@
       "1.webp",
       "2.webp",
       "3.webp",
-      "4.svg"
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "card_image_url": "/assets/images/product-thumbnails/SVKS000183/1.webp",
@@ -26509,9 +26525,9 @@
     "subcategory_id": "crown-wheel-pinion",
     "subcategory_name": "Crown Wheel & Pinion",
     "subcategory": "Crown Wheel & Pinion",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000184/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000184/1.webp",
     "vehicles": [
       "Tata Ace",
       "Tata Ace Gold"
@@ -26522,10 +26538,10 @@
     "description": "The Tata Genuine Parts 886335000005 ACE Crown Wheel and Pinion Set is a matched 39-tooth crown wheel and 8-tooth pinion for the rear differential and final drive. It transfers engine torque through the differential to the axle. Alternate reference 886735000005 is confirmed for OE 285035300223. Published applications are Tata Ace BS1/BS3/BS4 and Tata Ace Gold BS6-PH1/PH2; match axle family and 39x8 ratio before ordering.",
     "image_folder": "SVKS000184",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -26627,7 +26643,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000184/1.webp"
   },
   {
     "id": "SVKS000185",
@@ -26652,9 +26669,9 @@
     "subcategory_id": "filter-element",
     "subcategory_name": "Filter Element",
     "subcategory": "Filter Element",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000185/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000185/1.webp",
     "vehicles": [
       "Tata Ace",
       "Tata Magic",
@@ -26672,10 +26689,10 @@
     "description": "The Tata Genuine Parts 886409000003 fuel-filter element removes dirt and solid contaminants from diesel fuel before they reach the injection pump and injectors. The exact alternate reference 571009110105 is listed for Tata Ace, Ace Mega, Ace XL, Ace Zip, Magic, Magic Express, Magic Iris, Magic Mantra and V10 BS3/BS4 applications. Match the element profile, sealing faces and filter housing before replacement.",
     "image_folder": "SVKS000185",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -26777,7 +26794,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000185/1.webp"
   },
   {
     "id": "SVKS000186",
@@ -26802,9 +26820,9 @@
     "subcategory_id": "filter-element",
     "subcategory_name": "Filter Element",
     "subcategory": "Filter Element",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000186/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000186/1.webp",
     "vehicles": [
       "Tata Ace Gold",
       "Tata Winger",
@@ -26820,10 +26838,10 @@
     "description": "The Tata Genuine Parts fuel filter element kit is designed for the specified BS6 diesel fuel systems. The replaceable filter element helps retain contaminants in diesel before fuel reaches the injection equipment, supporting clean fuel delivery and protecting precision components. The listed cross-reference covers selected Ace Gold, Winger, Yodha, Intra V30, Nexon, Altroz and Curvv diesel applications. Confirm the engine, emission phase, filter housing and supplied seal configuration before ordering.",
     "image_folder": "SVKS000186",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -26929,7 +26947,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000186/1.webp"
   },
   {
     "id": "SVKS000187",
@@ -26954,9 +26973,9 @@
     "subcategory_id": "brake-pad",
     "subcategory_name": "Brake Pad",
     "subcategory": "Brake Pad",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000187/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000187/1.webp",
     "vehicles": [
       "Tata Ace",
       "Tata Magic"
@@ -26967,10 +26986,10 @@
     "description": "The Tata Genuine Parts 885442012829 Front Disc Brake Pad Kit is a service kit for the front disc-brake caliper on supported Tata Ace and Tata Magic variants. The friction pads press against the brake rotor to convert vehicle motion into heat and provide controlled stopping force. Tata's parts catalogue lists four pad assemblies, four anti-rattle clips and two bleed screws in this kit. Confirm the caliper type, pad outline and BS2/BS3/BS4 vehicle variant before replacement.",
     "image_folder": "SVKS000187",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -27043,7 +27062,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000187/1.webp"
   },
   {
     "id": "SVKS000188",
@@ -27068,9 +27088,9 @@
     "subcategory_id": "water-pump",
     "subcategory_name": "Water Pump",
     "subcategory": "Water Pump",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000188/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000188/1.webp",
     "vehicles": [
       "Tata Ace",
       "Tata Magic",
@@ -27083,10 +27103,10 @@
     "description": "The Tata Genuine Parts water pump assembly circulates engine coolant through the cylinder block and radiator to regulate operating temperature and help prevent overheating. Alternate reference 278820100102 is listed for Tata Ace, Ace CNG, Ace Gold, Ace Gold+, Ace HT, Ace XL, Ace XL CNG, Magic, Magic CNG, Magic HT, Super Ace and Venture applications across the stated BS1/BS2/BS3/BS4/BS6-PH1/BS6-PH2 configurations. Match the pump mounting face, pulley, impeller and engine/emission variant before ordering.",
     "image_folder": "SVKS000188",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -27188,7 +27208,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000188/1.webp"
   },
   {
     "id": "SVKS000189",
@@ -27501,9 +27522,9 @@
     "subcategory_id": "brake-pad",
     "subcategory_name": "Brake Pad",
     "subcategory": "Brake Pad",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000191/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000191/1.webp",
     "vehicles": [
       "Tata Ace"
     ],
@@ -27513,10 +27534,10 @@
     "description": "The Tata Genuine Parts 886742000003 Front Brake Pad ACE is a friction component for the front disc-brake caliper on Tata Ace. The pads clamp against the rotating brake disc to create friction and help slow the vehicle. Replace pads as a matched axle set and confirm the caliper generation, pad outline and model-year specification against the removed part before ordering. This is a disc-brake pad application, not a curved drum-brake shoe or lining.",
     "image_folder": "SVKS000191",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -27616,7 +27637,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000191/1.webp"
   },
   {
     "id": "SVKS000192",
@@ -28212,9 +28234,9 @@
     "subcategory_id": "horn",
     "subcategory_name": "Horn",
     "subcategory": "Horn",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000196/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000196/1.webp",
     "vehicles": [
       "Universal"
     ],
@@ -28224,10 +28246,10 @@
     "description": "The UnoMinda RHN 12/24V 6 Tone Siren is a universal electronic reverse-warning siren designed to provide six audible warning tones. Its dual-voltage design supports 12V and 24V vehicle electrical systems, while the trumpet-style speaker projects the warning sound clearly around the vehicle. Check the vehicle supply voltage, wiring polarity, mounting clearance and applicable road-safety requirements before installation.",
     "image_folder": "SVKS000196",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -28328,7 +28350,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000196/1.webp"
   },
   {
     "id": "SVKS000197",
@@ -28353,9 +28376,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000197/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000197/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -28363,10 +28386,10 @@
     "description": "The Rider 8 mm PTO connector socket is a PVC pneumatic-line fitting for a matching polyurethane tube. It provides the specified connection form for routing an air line; verify tube outside diameter, insertion depth, connector profile, sealing method and pressure rating before use.",
     "image_folder": "SVKS000197",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -28477,7 +28500,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000197/1.webp"
   },
   {
     "id": "SVKS000198",
@@ -28931,9 +28955,9 @@
     "subcategory_id": "brake-lining",
     "subcategory_name": "Brake Lining",
     "subcategory": "Brake Lining",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000201/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000201/1.webp",
     "vehicles": [
       "Tata Prima"
     ],
@@ -28943,10 +28967,10 @@
     "description": "The ASK AFF/BP/TTS/1 (STD) Brake Lining is a curved friction segment fitted to a compatible heavy-commercial-vehicle drum-brake shoe. It creates the friction surface that slows the brake drum when the shoe is applied. Match the arc, width, thickness, rivet-hole spacing and axle specification to the Tata Prima brake assembly.",
     "image_folder": "SVKS000201",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -29048,7 +29072,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000201/1.webp"
   },
   {
     "id": "SVKS000202",
@@ -29073,9 +29098,9 @@
     "subcategory_id": "brake-lining",
     "subcategory_name": "Brake Lining",
     "subcategory": "Brake Lining",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000202/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000202/1.webp",
     "vehicles": [
       "Tata Prima"
     ],
@@ -29085,10 +29110,10 @@
     "description": "The ASK AFF/BP/TTS/2 (STD) Brake Lining is a curved friction segment for a matching Tata Prima drum-brake shoe. It contacts the rotating brake drum when the shoe is applied, providing the friction required for controlled braking. Confirm lining profile, thickness, hole spacing and axle variant before replacement.",
     "image_folder": "SVKS000202",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -29190,7 +29215,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000202/1.webp"
   },
   {
     "id": "SVKS000203",
@@ -29215,9 +29241,9 @@
     "subcategory_id": "brake-lining",
     "subcategory_name": "Brake Lining",
     "subcategory": "Brake Lining",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000203/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000203/1.webp",
     "vehicles": [
       "Tata Prima"
     ],
@@ -29227,10 +29253,10 @@
     "description": "The ASK AFF/BP/TTS/2 (STD) Brake Lining Kit with Rivets supplies a friction lining and fixing hardware for a compatible Tata Prima drum-brake shoe. The lining provides the braking surface and the rivets secure it to the shoe. Verify the actual kit quantity, rivet specification and shoe profile before installation.",
     "image_folder": "SVKS000203",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -29302,7 +29328,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000203/1.webp"
   },
   {
     "id": "SVKS000204",
@@ -29327,9 +29354,9 @@
     "subcategory_id": "brake-lining",
     "subcategory_name": "Brake Lining",
     "subcategory": "Brake Lining",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000204/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000204/1.webp",
     "vehicles": [
       "Ashok Leyland Ecomet"
     ],
@@ -29339,10 +29366,10 @@
     "description": "The ASK AFF/NA/AL/E-Comet (STD) Brake Lining is a curved friction component for the drum-brake shoe used on the specified Ashok Leyland Ecomet application. When the shoe presses the lining against the rotating drum, friction slows the wheel. Match the lining arc, width, thickness, hole spacing and axle version before fitment.",
     "image_folder": "SVKS000204",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -29444,7 +29471,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000204/1.webp"
   },
   {
     "id": "SVKS000205",
@@ -29469,9 +29497,9 @@
     "subcategory_id": "brake-lining",
     "subcategory_name": "Brake Lining",
     "subcategory": "Brake Lining",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000205/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000205/1.webp",
     "vehicles": [
       "Tata Prima"
     ],
@@ -29481,10 +29509,10 @@
     "description": "The ASK AFF/NA/TK-PR/Prima 200 (STD) Brake Lining is a curved friction segment for the Tata Prima 200 drum-brake shoe. It provides the friction surface when the shoe contacts the rotating drum. Match the lining arc, width, thickness and rivet-hole layout to the brake-shoe and axle variant before replacement.",
     "image_folder": "SVKS000205",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -29586,7 +29614,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000205/1.webp"
   },
   {
     "id": "SVKS000206",
@@ -29611,9 +29640,9 @@
     "subcategory_id": "brake-lining",
     "subcategory_name": "Brake Lining",
     "subcategory": "Brake Lining",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000206/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000206/1.webp",
     "vehicles": [
       "Tata Prima"
     ],
@@ -29623,10 +29652,10 @@
     "description": "The ASK AFF/NA/TK-PR/TT/BS6 (STD) Brake Lining Kit is a service set for the Tata Prima BS6 drum-brake application. Its friction lining contacts the brake drum when the shoe is applied. Confirm the exact Prima axle, lining profile, thickness and supplied hardware against the original assembly.",
     "image_folder": "SVKS000206",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -29728,7 +29757,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000206/1.webp"
   },
   {
     "id": "SVKS000207",
@@ -29753,9 +29783,9 @@
     "subcategory_id": "brake-lining",
     "subcategory_name": "Brake Lining",
     "subcategory": "Brake Lining",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000207/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000207/1.webp",
     "vehicles": [
       "Tata Prima"
     ],
@@ -29765,10 +29795,10 @@
     "description": "The ASK AFF/XL/TZ/1/1 (STD) Brake Lining is a curved friction segment for the identified Tata Prima drum-brake series. It creates the friction surface between the brake shoe and drum. Verify arc, width, thickness, hole positions and axle version to ensure correct fit.",
     "image_folder": "SVKS000207",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -29870,7 +29900,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000207/1.webp"
   },
   {
     "id": "SVKS000208",
@@ -29895,9 +29926,9 @@
     "subcategory_id": "brake-lining",
     "subcategory_name": "Brake Lining",
     "subcategory": "Brake Lining",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000208/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000208/1.webp",
     "vehicles": [
       "Tata Prima"
     ],
@@ -29907,10 +29938,10 @@
     "description": "The ASK AFF/XL/TZ/1/1 (STD) Brake Lining with Rivets supplies a friction segment and fixing rivets for a compatible Tata Prima drum-brake shoe. It restores the lining surface used to generate braking friction. Match the rivet pattern, lining dimensions and axle-specific shoe before installation.",
     "image_folder": "SVKS000208",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -30013,7 +30044,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000208/1.webp"
   },
   {
     "id": "SVKS000209",
@@ -30038,9 +30070,9 @@
     "subcategory_id": "brake-lining",
     "subcategory_name": "Brake Lining",
     "subcategory": "Brake Lining",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000209/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000209/1.webp",
     "vehicles": [
       "Tata Prima"
     ],
@@ -30050,10 +30082,10 @@
     "description": "The ASK AFF/XL/TZ/2/1 (STD) Brake Lining is a curved friction segment for the identified Tata Prima drum-brake series. It provides the contact surface between the brake shoe and rotating drum. Confirm the exact lining profile, hole pattern, thickness and axle variant before supply.",
     "image_folder": "SVKS000209",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -30155,7 +30187,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000209/1.webp"
   },
   {
     "id": "SVKS000210",
@@ -30180,9 +30213,9 @@
     "subcategory_id": "brake-lining",
     "subcategory_name": "Brake Lining",
     "subcategory": "Brake Lining",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000210/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000210/1.webp",
     "vehicles": [
       "Tata Prima"
     ],
@@ -30192,10 +30225,10 @@
     "description": "The ASK AFF/XL/TZ/2/1 (STD) Brake Lining with Rivets supplies a lining and fixing rivets for a compatible Tata Prima drum-brake shoe. The friction material contacts the rotating drum to slow the wheel. Confirm supplied hardware, lining dimensions and brake-shoe variant before installation.",
     "image_folder": "SVKS000210",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -30298,7 +30331,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000210/1.webp"
   },
   {
     "id": "SVKS000211",
@@ -30323,9 +30357,9 @@
     "subcategory_id": "taper-roller-bearing",
     "subcategory_name": "Taper Roller Bearing",
     "subcategory": "Taper Roller Bearing",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000211/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000211/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -30333,10 +30367,10 @@
     "description": "The ABC 32308 taper roller bearing uses tapered rolling elements and matching raceways to support combined radial and axial loads in rotating assemblies. It is used where a compatible shaft and housing arrangement requires controlled rolling support; verify bearing dimensions, clearance and load direction before replacement.",
     "image_folder": "SVKS000211",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "discount_percent": 10,
@@ -30455,7 +30489,8 @@
     "updated_at": "2026-12-05T09:00:00+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000211/1.webp"
   },
   {
     "id": "SVKS000212",
@@ -30622,9 +30657,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000213/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000213/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -30632,10 +30667,10 @@
     "description": "The Rider 8 mm steel PTO connector socket is a pneumatic line fitting used to join a compatible air tube or hose to a matching port. Its steel construction provides a rigid connection point in an air-line installation. Confirm tube size, port thread, sealing method and fitting profile before use.",
     "image_folder": "SVKS000213",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -30746,7 +30781,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000213/1.webp"
   },
   {
     "id": "SVKS000214",
@@ -30771,9 +30807,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000214/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000214/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -30781,10 +30817,10 @@
     "description": "The Rider 8 mm PVC straight PU connector joins two compatible polyurethane air tubes in a straight line. The push-in fitting helps connect or extend a pneumatic tube run without changing its direction. Confirm tube outside diameter, connector profile, seal condition and pressure rating before installation.",
     "image_folder": "SVKS000214",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -30894,7 +30930,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000214/1.webp"
   },
   {
     "id": "SVKS000215",
@@ -30919,9 +30956,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000215/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000215/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -30929,10 +30966,10 @@
     "description": "The Rider 8 mm PVC T-type PU connector creates a branch between three compatible polyurethane air tubes in a pneumatic circuit. Its tee layout helps route compressed-air lines through a compact junction. Confirm tube outside diameter, port orientation, sealing method and pressure rating against the installed system.",
     "image_folder": "SVKS000215",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -31042,7 +31079,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000215/1.webp"
   },
   {
     "id": "SVKS000216",
@@ -31067,9 +31105,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000216/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000216/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -31077,10 +31115,10 @@
     "description": "The Rider 8 mm steel straight connector joins compatible pneumatic tubes in a straight air-line run. Its rigid push-to-connect body provides a connection point for compressed-air routing. Match tube outside diameter, port thread, sealing surface and pressure rating to the installed assembly before use.",
     "image_folder": "SVKS000216",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -31190,7 +31228,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000216/1.webp"
   },
   {
     "id": "SVKS000217",
@@ -31215,9 +31254,9 @@
     "subcategory_id": "air-line-fitting",
     "subcategory_name": "Air Line Fitting",
     "subcategory": "Air Line Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000217/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000217/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -31225,10 +31264,10 @@
     "description": "The Rider 9 mm PVC straight PU connector joins compatible polyurethane tubes in a straight pneumatic line. It provides a compact push-in connection for air-line routing where the specified tube diameter is 9 mm. Confirm tube outside diameter, seal compatibility and system pressure rating before fitting.",
     "image_folder": "SVKS000217",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -31338,7 +31377,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000217/1.webp"
   },
   {
     "id": "SVKS000218",
@@ -31365,9 +31405,9 @@
     "subcategory_id": "combination-switch",
     "subcategory_name": "Combination Switch",
     "subcategory": "Combination Switch",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000218/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000218/1.webp",
     "vehicles": [
       "Tata Ace"
     ],
@@ -31377,10 +31417,10 @@
     "description": "The Anupam combination switch is a steering-column electrical control assembly used to operate the vehicle's specified lighting and indicator functions. Its switch contacts route driver inputs to the corresponding circuits. The manufacturer lists this version for Tata Ace; compare coupler count, cable count, stalk functions and column revision before replacement.",
     "image_folder": "SVKS000218",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -31482,7 +31522,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000218/1.webp"
   },
   {
     "id": "SVKS000219",
@@ -31507,9 +31548,9 @@
     "subcategory_id": "combination-switch",
     "subcategory_name": "Combination Switch",
     "subcategory": "Combination Switch",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000219/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000219/1.webp",
     "vehicles": [
       "Tata 207 New Model",
       "Tata 407 New Model",
@@ -31525,10 +31566,10 @@
     "description": "The Anupam combination switch is a steering-column control unit for the vehicle's specified lighting and indicator circuits. It combines driver-operated switching functions in one assembly. Anupam lists this version for Tata 207 and 407 new models, Spacio, 709, 909, 1109 and Marcopolo; verify the connector and cable layout before fitment.",
     "image_folder": "SVKS000219",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -31630,7 +31671,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000219/1.webp"
   },
   {
     "id": "SVKS000220",
@@ -31655,9 +31697,9 @@
     "subcategory_id": "combination-switch",
     "subcategory_name": "Combination Switch",
     "subcategory": "Combination Switch",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000220/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000220/1.webp",
     "vehicles": [
       "Tata 1210"
     ],
@@ -31667,10 +31709,10 @@
     "description": "The Anupam metal-body combination switch is a steering-column electrical control assembly for the specified Tata 1210 configuration. It routes driver-operated inputs to the vehicle's lighting and indicator circuits. Match the switch body, connector arrangement, cable functions and steering-column revision to the original unit before installation.",
     "image_folder": "SVKS000220",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -31772,7 +31814,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000220/1.webp"
   },
   {
     "id": "SVKS000221",
@@ -31797,9 +31840,9 @@
     "subcategory_id": "combination-switch",
     "subcategory_name": "Combination Switch",
     "subcategory": "Combination Switch",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000221/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000221/1.webp",
     "vehicles": [
       "Tata 1210",
       "Tata 1612"
@@ -31810,10 +31853,10 @@
     "description": "The Anupam self-cancelling combination switch is a steering-column control assembly for the specified Tata 1210 and 1612 applications. It operates the vehicle's designated lighting and indicator circuits and returns the indicator control after a turn when matched to the correct column mechanism. Verify wiring, connector and self-cancelling arrangement before fitment.",
     "image_folder": "SVKS000221",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -31915,7 +31958,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000221/1.webp"
   },
   {
     "id": "SVKS000222",
@@ -31940,9 +31984,9 @@
     "subcategory_id": "combination-switch",
     "subcategory_name": "Combination Switch",
     "subcategory": "Combination Switch",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000222/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000222/1.webp",
     "vehicles": [
       "Eicher Canter"
     ],
@@ -31952,10 +31996,10 @@
     "description": "The Anupam combination switch is a steering-column electrical control assembly for the Eicher Canter application listed by the manufacturer. It combines the specified driver-operated lighting and indicator controls in one unit. Check connector arrangement, pinout, stalk functions and steering-column configuration against the original switch before replacement.",
     "image_folder": "SVKS000222",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -32057,7 +32101,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000222/1.webp"
   },
   {
     "id": "SVKS000223",
@@ -32082,9 +32127,9 @@
     "subcategory_id": "brake-lining",
     "subcategory_name": "Brake Lining",
     "subcategory": "Brake Lining",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000223/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000223/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -32092,10 +32137,10 @@
     "description": "The ASK AL/TP/SM/10&11 brake lining is a tapered, 12-hole friction lining for an 8-inch Leyland Girling rear-brake assembly. It provides the replaceable friction surface that contacts the brake drum under braking load. Match the lining arc, width, thickness, taper and hole pattern to the installed shoe before fitting.",
     "image_folder": "SVKS000223",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -32197,7 +32242,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000223/1.webp"
   },
   {
     "id": "SVKS000224",
@@ -32222,9 +32268,9 @@
     "subcategory_id": "drag-link",
     "subcategory_name": "Drag Link",
     "subcategory": "Drag Link",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000224/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000224/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -32232,10 +32278,10 @@
     "description": "The Alok T-3178 III drag-link end is a steering linkage joint that connects the drag link to its mating steering arm or linkage point while allowing controlled angular movement. This right-hand version uses an M30 × 1.5 housing thread and an M24 × 1.5 ball-pin thread, with a 36 mm spanner size. Check thread hand, taper and steering-link dimensions before fitting.",
     "image_folder": "SVKS000224",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -32337,7 +32383,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000224/1.webp"
   },
   {
     "id": "SVKS000225",
@@ -32368,9 +32415,9 @@
     "subcategory_id": "tie-rod-end",
     "subcategory_name": "Tie Rod End",
     "subcategory": "Tie Rod End",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000225/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000225/1.webp",
     "vehicles": [
       "Tata Ace Mega"
     ],
@@ -32380,10 +32427,10 @@
     "description": "The Alok tie-rod end pair is specified for Tata Ace Mega steering linkage and includes right-hand and left-hand sides. The threaded joints connect the steering rack or linkage to the wheel-end arms while allowing articulation through suspension travel. The listed housing threads are M18 × 1.5 RH/LH and the ball-pin thread is M12 × 1.5; confirm side, taper and OE references before fitting.",
     "image_folder": "SVKS000225",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -32485,7 +32532,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000225/1.webp"
   },
   {
     "id": "SVKS000226",
@@ -32510,9 +32558,9 @@
     "subcategory_id": "tie-rod-end",
     "subcategory_name": "Tie Rod End",
     "subcategory": "Tie Rod End",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000226/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000226/1.webp",
     "vehicles": [
       "Tata Ace HT"
     ],
@@ -32522,10 +32570,10 @@
     "description": "The Alok tie-rod end pair is specified for Tata Ace HT steering linkage and includes right-hand and left-hand ends. The joints connect the steering linkage to the wheel-end arms while allowing articulation as the suspension moves. The listed housing threads are M14 × 1.5 RH/LH and the ball-pin thread is M12 × 1.25; verify taper, length and side before fitting.",
     "image_folder": "SVKS000226",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -32627,7 +32675,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000226/1.webp"
   },
   {
     "id": "SVKS000227",
@@ -32792,9 +32841,9 @@
     "subcategory_id": "suspension-bush",
     "subcategory_name": "Suspension Bush",
     "subcategory": "Suspension Bush",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000228/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000228/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -32802,10 +32851,10 @@
     "description": "The BIR balance rod bush is a suspension pivot component fitted between mating parts of a balance-rod assembly. It helps locate the joint and control metal-to-metal movement as the suspension moves over the road. Match the bush bore, outside diameter, overall length, material and balance-rod design to the original component before ordering.",
     "image_folder": "SVKS000228",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -32905,7 +32954,8 @@
     "hsn_stock_reference_date": "2026-11-10",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000228/1.webp"
   },
   {
     "id": "SVKS000229",
@@ -32930,9 +32980,9 @@
     "subcategory_id": "engine-mount",
     "subcategory_name": "Engine Mount",
     "subcategory": "Engine Mount",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000229/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000229/1.webp",
     "vehicles": [
       "Tata Signa"
     ],
@@ -32942,10 +32992,10 @@
     "description": "The BIR rear engine mount supports the powertrain at the rear mounting point and helps isolate engine vibration from the chassis. This version is identified for Tata Signa and specifies a 16 mm mounting dimension. Check the bolt diameter, bracket geometry, mount orientation and engine/chassis variant against the removed part before installation.",
     "image_folder": "SVKS000229",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -33054,7 +33104,8 @@
     "hsn_stock_reference_date": "2026-11-10",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000229/1.webp"
   },
   {
     "id": "SVKS000230",
@@ -33079,9 +33130,9 @@
     "subcategory_id": "clutch-plate",
     "subcategory_name": "Clutch Plate",
     "subcategory": "Clutch Plate",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000230/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000230/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -33089,10 +33140,10 @@
     "description": "The BGL 15-inch aluminium fan-type clutch plate uses a wider-pad friction arrangement to transmit engine torque through the clutch when engaged and release the drive during gear changes. The friction-button layout, spline profile and plate diameter must match the pressure plate and flywheel. Confirm the original clutch specification before selecting this plate.",
     "image_folder": "SVKS000230",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -33200,7 +33251,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000230/1.webp"
   },
   {
     "id": "SVKS000231",
@@ -33225,9 +33277,9 @@
     "subcategory_id": "clutch-plate",
     "subcategory_name": "Clutch Plate",
     "subcategory": "Clutch Plate",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000231/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000231/1.webp",
     "vehicles": [],
     "featured": true,
     "active": true,
@@ -33235,10 +33287,10 @@
     "description": "The BGL 380 mm fan-type clutch plate is specified with a 1.5-inch spline and a Leyland wider-pad button arrangement. It transfers engine torque through the gearbox input shaft when clamped by the clutch cover and releases the drive when disengaged. Verify spline size, plate diameter, button thickness and cover compatibility against the installed clutch set.",
     "image_folder": "SVKS000231",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -33346,7 +33398,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000231/1.webp"
   },
   {
     "id": "SVKS000232",
@@ -33371,9 +33424,9 @@
     "subcategory_id": "pressure-plate",
     "subcategory_name": "Pressure Plate",
     "subcategory": "Pressure Plate",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000232/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000232/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -33381,10 +33434,10 @@
     "description": "The BGL 380 mm clutch cover assembly provides the clamping force that holds a compatible clutch plate against the flywheel and releases it when the clutch pedal is operated. Correct operation depends on the cover diameter, mounting pattern, release mechanism and matching clutch disc. Verify the 380 mm specification and complete cover geometry before installation.",
     "image_folder": "SVKS000232",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -33497,7 +33550,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000232/1.webp"
   },
   {
     "id": "SVKS000233",
@@ -33522,9 +33576,9 @@
     "subcategory_id": "flywheel-assembly",
     "subcategory_name": "Flywheel Assembly",
     "subcategory": "Flywheel Assembly",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000233/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000233/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -33532,10 +33586,10 @@
     "description": "The BGL GB-75 flywheel ring assembly is a 138-tooth starter ring gear component for the specified gearbox and flywheel arrangement. Its teeth provide the engagement surface for the starter pinion during engine cranking. Confirm the GB-75 application, tooth count, pitch, ring-gear dimensions and starter mesh; the part description alone does not establish a Tata LPT vehicle fitment.",
     "image_folder": "SVKS000233",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -33633,7 +33687,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000233/1.webp"
   },
   {
     "id": "SVKS000234",
@@ -33658,9 +33713,9 @@
     "subcategory_id": "flywheel-assembly",
     "subcategory_name": "Flywheel Assembly",
     "subcategory": "Flywheel Assembly",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000234/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000234/1.webp",
     "vehicles": [
       "Ashok Leyland 4019"
     ],
@@ -33670,10 +33725,10 @@
     "description": "The BGL 136-tooth Setco-type flywheel ring gear is specified for the Leyland 4019 engine application. The ring gear provides the starter-motor engagement teeth, while the sensor-compatible configuration must match the engine's pickup arrangement. Verify the 136-tooth count, ring-gear dimensions and sensor geometry before installation.",
     "image_folder": "SVKS000234",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -33771,7 +33826,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000234/1.webp"
   },
   {
     "id": "SVKS000235",
@@ -33800,9 +33856,9 @@
     "subcategory_id": "fuel-filter",
     "subcategory_name": "Fuel Filter",
     "subcategory": "Fuel Filter",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000235/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000235/1.webp",
     "vehicles": [
       "Eicher Jumbo 20.16",
       "Eicher 20.15 H BS III",
@@ -33817,10 +33873,10 @@
     "description": "The Bosch primary spin-on diesel fuel filter captures particulate contamination in the fuel supply before it reaches precision injection components. Bosch identifies base reference F 002 H24 918 / OE ID320704 for the six Eicher applications listed in its Commercial Vehicle Filters catalogue. The stored Souviks suffix 4AR-8F8 is retained exactly as recorded; compare the complete filter/carton marking and filter-head interface before ordering.",
     "image_folder": "SVKS000235",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -33922,7 +33978,8 @@
     "hsn_stock_reference_date": "2026-11-10",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000235/1.webp"
   },
   {
     "id": "SVKS000236",
@@ -33951,9 +34008,9 @@
     "subcategory_id": "fuel-filter",
     "subcategory_name": "Fuel Filter",
     "subcategory": "Fuel Filter",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000236/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000236/1.webp",
     "vehicles": [
       "Eicher Pro 3013",
       "Eicher Pro 3015 TCI BS IV"
@@ -33964,10 +34021,10 @@
     "description": "The Bosch spin-on fine fuel filter removes particulate contamination from diesel before it reaches sensitive fuel-injection components. It is listed for Eicher Pro 3013 and Pro 3015 TCI BS IV applications in Bosch's commercial-vehicle filter chart. Match the engine version, filter position, sealing face and complete part reference before replacement.",
     "image_folder": "SVKS000236",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -34045,7 +34102,8 @@
     "hsn_stock_reference_date": "2026-11-10",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000236/1.webp"
   },
   {
     "id": "SVKS000237",
@@ -34070,9 +34128,9 @@
     "subcategory_id": "fuel-filter",
     "subcategory_name": "Fuel Filter",
     "subcategory": "Fuel Filter",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000237/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000237/1.webp",
     "vehicles": [
       "Ashok Leyland MiTR",
       "Ashok Leyland Partner"
@@ -34083,10 +34141,10 @@
     "description": "The Bosch spin-on diesel fuel filter captures particulate contamination in the fuel system before it can reach precision injection equipment. Bosch's India HCV application chart lists this filter reference for Ashok Leyland MiTR and Partner diesel models. Confirm the engine, filter-head thread, sealing diameter and fuel-line configuration before installation.",
     "image_folder": "SVKS000237",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -34187,7 +34245,8 @@
     "hsn_stock_reference_date": "2026-11-10",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000237/1.webp"
   },
   {
     "id": "SVKS000238",
@@ -34215,9 +34274,9 @@
     "subcategory_id": "oil-filter",
     "subcategory_name": "Oil Filter",
     "subcategory": "Oil Filter",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000238/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000238/1.webp",
     "vehicles": [
       "Eicher 10.75",
       "Eicher E2 Plus",
@@ -34232,10 +34291,10 @@
     "description": "The Bosch bypass oil filter is a spin-on filter used in the engine lubrication circuit to remove contaminants from the bypass oil flow. Bosch's HCV application chart lists the reference for Eicher 10.75, E2 Plus, 10.90 L40, Pro 1049, Pro Series 1075 and Pro Series 1080 applications. Verify the engine and filter position before replacement.",
     "image_folder": "SVKS000238",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -34337,7 +34396,8 @@
     "hsn_stock_reference_date": "2026-11-10",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000238/1.webp"
   },
   {
     "id": "SVKS000239",
@@ -34365,9 +34425,9 @@
     "subcategory_id": "oil-filter",
     "subcategory_name": "Oil Filter",
     "subcategory": "Oil Filter",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000239/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000239/1.webp",
     "vehicles": [
       "Eicher Galaxy 30.25",
       "Eicher Galaxy 30.25 XP",
@@ -34381,10 +34441,10 @@
     "description": "The Bosch oil-filter element is a replacement filtration element for compatible Eicher engine oil-filter housings. It retains contaminants carried by circulating engine oil before they can recirculate through lubricated components. Bosch's application chart lists Eicher Galaxy 30.25, Galaxy 30.25 XP, Galaxy 33.25, Jumbo 15.16 and Jumbo 20.16; confirm the housing and engine variant.",
     "image_folder": "SVKS000239",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -34486,7 +34546,8 @@
     "hsn_stock_reference_date": "2026-11-10",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000239/1.webp"
   },
   {
     "id": "SVKS000240",
@@ -34514,9 +34575,9 @@
     "subcategory_id": "fuel-filter",
     "subcategory_name": "Fuel Filter",
     "subcategory": "Fuel Filter",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000240/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000240/1.webp",
     "vehicles": [
       "Tata 1210",
       "Tata 1612"
@@ -34527,10 +34588,10 @@
     "description": "The Bosch 1.1-litre diesel filter kit contains a cloth filter element and a coil filter element for the specified commercial-vehicle fuel-filtration assembly. The cloth and coil stages provide the matched filtration components for the 1.1-litre kit. Confirm filter housing, element length, end profile and engine variant before installation.",
     "image_folder": "SVKS000240",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -34630,7 +34691,8 @@
     "hsn_stock_reference_date": "2026-11-10",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000240/1.webp"
   },
   {
     "id": "SVKS000241",
@@ -34655,9 +34717,9 @@
     "subcategory_id": "fuel-filter",
     "subcategory_name": "Fuel Filter",
     "subcategory": "Fuel Filter",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000241/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000241/1.webp",
     "vehicles": [
       "Tata 407",
       "Tata 709",
@@ -34671,10 +34733,10 @@
     "description": "The Bosch 0.5-litre diesel filter kit is a matched cloth-and-coil element set for compatible commercial-vehicle and tractor diesel fuel systems. Bosch product references identify F 002 H27 738-4AR as a 0.5-litre filter kit for tractors, while distributor application listings also identify Tata 407, Tata 709, Mahindra Bolero and Marcopolo. Confirm the engine, filter-head arrangement and complete label before supply.",
     "image_folder": "SVKS000241",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -34774,7 +34836,8 @@
     "hsn_stock_reference_date": "2026-11-10",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000241/1.webp"
   },
   {
     "id": "SVKS000242",
@@ -35056,9 +35119,9 @@
     "subcategory_id": "wire",
     "subcategory_name": "Wire",
     "subcategory": "Wire",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000244/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000244/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -35066,10 +35129,10 @@
     "description": "Motherson 1.0 sq mm thin-wall PVC automotive cable in red, supplied as a 25 m roll. The insulated conductor is suitable for compatible low-voltage vehicle wiring and harness work where the specified wire gauge and insulation rating are required. Confirm circuit current, temperature rating and terminal compatibility before installation.",
     "image_folder": "SVKS000244",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -35167,7 +35230,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000244/1.webp"
   },
   {
     "id": "SVKS000245",
@@ -35192,9 +35256,9 @@
     "subcategory_id": "clutch-release-parts",
     "subcategory_name": "Clutch Release Parts",
     "subcategory": "Clutch Release Parts",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000245/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000245/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -35202,10 +35266,10 @@
     "description": "The MSL push-type withdrawal plate transfers force from the clutch release mechanism to the pressure-plate release assembly. It is used in a compatible push-type clutch arrangement to disengage the clutch during gear changes. Confirm plate profile, release-finger contact points, mounting geometry and clutch-cover version before fitting.",
     "image_folder": "SVKS000245",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -35306,7 +35370,8 @@
     "hsn_stock_reference_date": "2026-11-10",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000245/1.webp"
   },
   {
     "id": "SVKS000246",
@@ -35331,9 +35396,9 @@
     "subcategory_id": "clutch-release-parts",
     "subcategory_name": "Clutch Release Parts",
     "subcategory": "Clutch Release Parts",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000246/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000246/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -35341,10 +35406,10 @@
     "description": "The MSL GB-75 withdrawal plate is a clutch release component with a specified 6 mm dimension. It transfers movement from the release mechanism to the matching clutch cover so the clutch can disengage during gear changes. Confirm GB-75 gearbox application, plate thickness, contact points and clutch-cover configuration before installation.",
     "image_folder": "SVKS000246",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -35454,7 +35519,8 @@
     "hsn_stock_reference_date": "2026-11-10",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000246/1.webp"
   },
   {
     "id": "SVKS000247",
@@ -35479,9 +35545,9 @@
     "subcategory_id": "brake-pad",
     "subcategory_name": "Brake Pad",
     "subcategory": "Brake Pad",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000247/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000247/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -35489,10 +35555,10 @@
     "description": "The Compo CDP 245 disc brake pad is a friction component fitted inside a compatible brake caliper. When the caliper clamps the pads against the rotating brake disc, friction slows the wheel. Correct braking performance depends on pad shape, friction material, caliper fit and rotor compatibility; verify the exact front-brake assembly before installation.",
     "image_folder": "SVKS000247",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -35593,7 +35659,8 @@
     "hsn_stock_reference_date": "2026-11-10",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000247/1.webp"
   },
   {
     "id": "SVKS000248",
@@ -35618,9 +35685,9 @@
     "subcategory_id": "clutch-plate",
     "subcategory_name": "Clutch Plate",
     "subcategory": "Clutch Plate",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000248/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000248/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -35628,10 +35695,10 @@
     "description": "The BGL 395 mm NaviStar clutch plate provides the friction interface between the flywheel and clutch cover to transmit engine torque when engaged and release drive during gear changes. Correct selection depends on the plate diameter, hub spline, friction-face layout and matching pressure plate. Verify the 395 mm specification and clutch assembly before fitting.",
     "image_folder": "SVKS000248",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -35743,7 +35810,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000248/1.webp"
   },
   {
     "id": "SVKS000249",
@@ -35768,9 +35836,9 @@
     "subcategory_id": "bulb",
     "subcategory_name": "Bulb",
     "subcategory": "Bulb",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000249/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000249/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -35778,10 +35846,10 @@
     "description": "The Comet H1 halogen bulb is a 12 V, 100 W automotive lamp for a compatible H1 headlamp or auxiliary-light fitting. Its filament produces light when powered by the vehicle's lighting circuit. Confirm the H1 socket, supply voltage, permitted lamp wattage, wiring capacity and reflector approval before use.",
     "image_folder": "SVKS000249",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -35883,7 +35951,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000249/1.webp"
   },
   {
     "id": "SVKS000250",
@@ -35908,9 +35977,9 @@
     "subcategory_id": "coolant-pipe-fitting",
     "subcategory_name": "Coolant Pipe Fitting",
     "subcategory": "Coolant Pipe Fitting",
-    "image": "1.svg",
-    "primary_image": "1.svg",
-    "image_url": "/assets/images/products/SVKS000250/1.svg",
+    "image": "1.webp",
+    "primary_image": "1.webp",
+    "image_url": "/assets/images/products/SVKS000250/1.webp",
     "vehicles": [],
     "featured": false,
     "active": true,
@@ -35918,10 +35987,10 @@
     "description": "The Rider coolant pipe socket coupler joins compatible sections of an engine-cooling pipe or hose. It provides a connection point in the coolant circuit rather than acting as a filter or fluid-circulation component. Match the pipe outside diameter, socket depth, connection geometry, seal and temperature/pressure rating to the installed cooling system.",
     "image_folder": "SVKS000250",
     "gallery": [
-      "1.svg",
-      "2.svg",
-      "3.svg",
-      "4.svg"
+      "1.webp",
+      "2.webp",
+      "3.webp",
+      "4.webp"
     ],
     "gallery_dimensions": {},
     "applications": [
@@ -36009,7 +36078,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000250/1.webp"
   },
   {
     "id": "SVKS000251",
