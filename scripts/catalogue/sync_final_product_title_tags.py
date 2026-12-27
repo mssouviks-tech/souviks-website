@@ -78,11 +78,17 @@ VEHICLE_EMPTY_COPY = {
 }
 
 
-def update_row(page: str, labels: tuple[str, ...], value: str, page_path: Path) -> str:
+def update_row(
+    page: str,
+    labels: tuple[str, ...],
+    value: str,
+    page_path: Path,
+    required: bool = False,
+) -> str:
     label_pattern = "|".join(re.escape(label) for label in labels)
     pattern = re.compile(
-        r'(<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>'
-        r'\s*<strong>\s*(?:' + label_pattern + r')\s*</strong>\s*<span>)(.*?)(</span>)',
+        r'(<div\\b[^>]*class=["\\'][^"\\']*\\bpdp-row\\b[^"\\']*["\\'][^>]*>'
+        r'\\s*<strong>\\s*(?:' + label_pattern + r')\\s*</strong>\\s*<span>)(.*?)(</span>)',
         re.IGNORECASE | re.DOTALL,
     )
     updated, count = pattern.subn(
@@ -90,12 +96,11 @@ def update_row(page: str, labels: tuple[str, ...], value: str, page_path: Path) 
         page,
         count=1,
     )
-    if count != 1:
+    if count > 1 or (required and count != 1):
         raise SystemExit(
             f"Expected one PDP row ({labels[0]}) in {page_path.relative_to(ROOT)}; found {count}."
         )
-    return updated
-
+    return updated if count else page
 
 def update_description_card(page: str, label: str, description: str) -> str:
     pattern = re.compile(
@@ -369,12 +374,14 @@ def main() -> None:
                 (application_labels[0],),
                 application_summary,
                 page_path,
+                required=identifier == "SVKS000981",
             )
             page = update_row(
                 page,
                 (VEHICLE_LABELS.get(language, VEHICLE_LABELS["en"])[0],),
                 ", ".join(vehicles) if vehicles else vehicle_fallback,
                 page_path,
+                required=identifier == "SVKS000981",
             )
             page = update_description_card(
                 page,
