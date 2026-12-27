@@ -576,6 +576,7 @@ jobs:
           python -m py_compile \
             scripts/catalogue/enrich_entities.py \
             scripts/catalogue/product_title.py \
+            scripts/catalogue/sync_verified_product_titles.py \
             scripts/catalogue/apply_seo_catalogue_slug_corrections.py \
             scripts/audit/test_seo_catalogue_slug_corrections.py \
             scripts/audit/test_entity_titles.py \
@@ -700,6 +701,7 @@ jobs:
           python3 scripts/audit/test_local_business_schema.py
           node scripts/audit/test_business_hours_consistency.mjs
           python3 scripts/js/refresh_versions.py
+          python3 scripts/catalogue/sync_verified_product_titles.py
           python3 scripts/audit/test_entity_category_rendered_output.py
           python3 scripts/audit/test_entity_titles.py
           python3 scripts/audit/test_entity_localized_copy.py
