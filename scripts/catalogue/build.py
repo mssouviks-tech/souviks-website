@@ -3418,7 +3418,7 @@ def reconcile_catalogue_projections():
                 availability_label = {
                     "en": "In Stock",
                     "hi": "स्टॉक में उपलब्ध",
-                    "bn": "স্টকে উপলভ্য",
+                    "bn": "স্টকে উপলব্ধ",
                 }.get(lang, "In Stock")
                 html = re.sub(
                     r'(<span\b(?=[^>]*class=["\'][^"\']*\bpdp-stock\b[^"\']*["\'])[^>]*>).*?(</span>)',

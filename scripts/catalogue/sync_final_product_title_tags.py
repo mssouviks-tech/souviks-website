@@ -14,8 +14,17 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from application_display import public_applications
+from product_identity_suppressions import apply_product_schema_identity_suppressions
 from product_page_data import find_product_page_data, replace_product_page_data
-from product_seo import build_product_meta_description, build_product_schema_description
+from build import suppress_public_part_number_markup
+from product_seo import (
+    build_product_meta_description,
+    build_product_schema_description,
+    schema_availability_url,
+    sync_product_offer_facts_markup,
+    sync_product_page_identity_markup,
+    sync_product_page_vehicle_summary_markup,
+)
 from product_title import (
     build_product_page_title,
     seo_product_name_for_title,
@@ -71,6 +80,11 @@ DESCRIPTION_LABELS = {
     "en": "Description",
     "hi": "विवरण",
     "bn": "বিবরণ",
+}
+PART_NUMBER_LABELS = {
+    "en": ("Part Number",),
+    "hi": ("भाग संख्या", "पार्ट नंबर", "पार्ट न॰"),
+    "bn": ("পার্ট নম্বর", "পার্ট নং"),
 }
 VEHICLE_EMPTY_COPY = {
     "en": "Confirm vehicle application before ordering.",
@@ -257,6 +271,10 @@ def main() -> None:
         and str(item.get("id") or "").strip()
     ]
     by_id = {str(item["id"]).strip(): item for item in active}
+    # Reapply the dated, evidence-guarded suppression manifest after source
+    # imports. The raw JSON catalogue intentionally retains internal references.
+    apply_product_schema_identity_suppressions(by_id)
+    active = list(by_id.values())
     by_slug = {
         str(item.get("slug") or "").strip(): item
         for item in active
@@ -374,6 +392,25 @@ def main() -> None:
                     page = pattern.sub(lambda _, value=replacement: value, page, count=1)
 
             if embedded_match:
+                suppress_public = bool(product.get("suppress_public_part_number"))
+                suppress_schema_ids = bool(product.get("suppress_product_schema_identifiers"))
+                embedded["brand_id"] = str(product.get("brand_id") or "")
+                embedded["brand_name"] = brand
+                embedded["brand"] = brand
+                embedded["product_name"] = name
+                embedded["name"] = name
+                embedded["part_number"] = part_number
+                embedded["partNumber"] = part_number
+                embedded["manufacturer_part_number"] = (
+                    "" if suppress_public else str(product.get("manufacturer_part_number") or "")
+                )
+                embedded["manufacturer_part_numbers"] = (
+                    []
+                    if suppress_public
+                    else list(product.get("manufacturer_part_numbers") or [])
+                )
+                embedded["suppress_public_part_number"] = suppress_public
+                embedded["suppress_product_schema_identifiers"] = suppress_schema_ids
                 embedded["description"] = str(product.get("description") or "")
                 embedded["applications"] = applications
                 embedded["vehicles"] = vehicles
@@ -445,7 +482,18 @@ def main() -> None:
                 applications,
             )
             page = update_vehicle_grid(page, vehicles, language)
+            page = update_row(
+                page,
+                PART_NUMBER_LABELS.get(language, PART_NUMBER_LABELS["en"]),
+                part_number or "Available on request",
+                page_path,
+            )
+            page = sync_product_page_identity_markup(page, product)
+            page = sync_product_page_vehicle_summary_markup(page, vehicles, language)
+            page = sync_product_offer_facts_markup(page, product, language)
             page = update_product_json_ld(page, schema_description)
+            if product.get("suppress_public_part_number"):
+                page = suppress_public_part_number_markup(page)
             page = strip_pdp_inquiry_field_names(page)
 
             # Fail closed if a legacy shell still exposes enquiry fields to
