@@ -30,8 +30,9 @@ permissions:
   issues: read
 
 concurrency:
+  # Validate the newest PR #291 head; older aggregate runs become obsolete on synchronize.
   group: souviks-pr-291-auto-validation
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   discover:
