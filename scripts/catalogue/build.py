@@ -4583,22 +4583,22 @@ def sync_product_seo_and_schema():
             canonical_title_text = html_module.escape(canonical_title, quote=False)
             canonical_title_attr = html_module.escape(canonical_title, quote=True)
             html = re.sub(
-                r"<title>[\\s\\S]*?</title>",
+                r"<title>[\s\S]*?</title>",
                 lambda _: f"<title>{canonical_title_text}</title>",
                 html,
                 count=1,
                 flags=re.I,
             )
             html = re.sub(
-                r'<meta\\b(?=[^>]*\\bproperty=["\\']og:title["\\'])[^>]*>',
-                lambda _: f'<meta\\n        property="og:title"\\n        content="{canonical_title_attr}">',
+                r"""<meta\b(?=[^>]*\bproperty=["'])og:title["'][^>]*>""",
+                lambda _: f'<meta\n        property="og:title"\n        content="{canonical_title_attr}">',
                 html,
                 count=1,
                 flags=re.I,
             )
             html = re.sub(
-                r'<meta\\b(?=[^>]*\\bname=["\\']twitter:title["\\'])[^>]*>',
-                lambda _: f'<meta\\n        name="twitter:title"\\n        content="{canonical_title_attr}">',
+                r"""<meta\b(?=[^>]*\bname=["'])twitter:title["'][^>]*>""",
+                lambda _: f'<meta\n        name="twitter:title"\n        content="{canonical_title_attr}">',
                 html,
                 count=1,
                 flags=re.I,
