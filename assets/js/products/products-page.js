@@ -72,6 +72,7 @@ const SEARCH_FIELDS = [
     "brand_name",
     "brand",
     "manufacturer_part_number",
+    "manufacturer_part_numbers",
     "applications",
     "vehicles",
     "alternate_part_numbers",

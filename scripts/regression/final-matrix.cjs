@@ -13,7 +13,7 @@ const VIEWS = {
   mobile: { width: 390, height: 844, isMobile: true, mobileNavigation: true },
 };
 
-const PRODUCT_SLUG = "10-x-15-nut";
+const PRODUCT_SLUG = "69050050-slack-adjuster-front-r";
 const BRAND_SLUG = "abc";
 const CATEGORY_SLUG = "cooling-system";
 const VEHICLE_SLUG = "eicher-1110";

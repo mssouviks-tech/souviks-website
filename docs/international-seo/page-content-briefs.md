@@ -8,7 +8,7 @@
 
 > Souviks is an independent Indian sourcing partner for multi-brand commercial-vehicle replacement components, helping international parts buyers identify relevant products, verify application details and request consolidated export quotations.
 
-This is a proposed positioning statement, not permission to claim OEM authorisation, factory-direct supply, universal fitment, immediate stock or guaranteed delivery to every country. The site may invite worldwide enquiries while clearly stating that fulfilment is confirmed per item and destination. Each supporting claim must have evidence and owner approval.
+This positioning direction is owner-approved for worldwide enquiry intake (25 December 2026), not permission to claim OEM authorisation, factory-direct supply, universal fitment, immediate stock or guaranteed delivery to every country. The site may invite worldwide enquiries while clearly stating that fulfilment is confirmed per item and destination. Each supporting commercial/technical claim must have evidence.
 
 ## Page 1 — Export hub
 
@@ -51,7 +51,7 @@ Each country page must be independently researched and written. Do not duplicate
 - Ask for destination city/port and preferred transport mode.
 - Do not publish Bangladesh-specific delivery times, local duties, local currency pricing or importer-clearance promises until approved.
 
-### Country content still required from owner
+### Country content still required before any individual country page is published
 
 - Priority buyer type and destination city/port(s).
 - Target vehicle makes/models to prioritise after fitment review.

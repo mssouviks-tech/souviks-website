@@ -514,7 +514,12 @@
                 if (!id) return;
 
                 const product = byId.get(id);
-                const image = String(product?.image_url || "").trim();
+                // Keep the generated card thumbnail; only fall back to the
+                // full product image when the catalogue has no valid derivative.
+                const thumbnail = String(product?.card_image_url || "").trim();
+                const image = /^\/assets\/images\/product-thumbnails\/[^/?#]+\/[^/?#]+\.webp$/i.test(thumbnail)
+                    ? thumbnail
+                    : String(product?.image_url || "").trim();
                 if (!product || !image || image.endsWith("/placeholder.webp")) return;
 
                 const img = card.querySelector(".product-image-file, .product-image img");

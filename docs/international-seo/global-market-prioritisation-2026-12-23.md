@@ -204,3 +204,10 @@ Use qualified enquiries, quote response time, quotation-to-order rate, gross con
 3. Re-run international keyword/SERP research for the highest-scoring countries and exact product families.
 4. Build an SKU-level export-readiness layer covering main-catalogue and backorder products.
 5. Hold production launch until AD Code registration and transaction-specific compliance are confirmed.
+
+
+## Owner approval — 25 December 2026
+
+The business owner approved this worldwide export-market priority for the Souviks SEO and partnership programme. Market research, buyer discovery and non-paid partnership development may cover countries globally; Kenya and selected Caribbean markets remain illustrative examples rather than limits. The priority remains evidence-led: do not create thin country pages or promise service to a market until destination-specific vehicle/product fitment, customs, freight, payment, returns/support and commercial feasibility are verified.
+
+The business owner has also approved non-paid partnership outreach in principle. The current cash budget is ₹0. Paid memberships, sponsorships, fee-bearing events, paid placements, travel, tools or other spending require separate approval.
