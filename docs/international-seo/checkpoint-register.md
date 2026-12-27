@@ -113,6 +113,15 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Obtain GSC URL Inspection results for all three locale pages through a connected inspection source.
 - [ ] Renew/replace Supermetrics access before the trial-expiry notice interrupts ongoing reporting.
 
+## Kenya buyer evidence — 27 December 2026
+
+- [x] Recover a Kenya-linked Tata 407 buyer thread: buyer drawings for a brake booster received 16 December; Souviks' dispatch notice for booster and master cylinder sent 21 December; delivery expected by 28 December; additional parts list promised.
+- [x] Inspect both customer-supplied hand drawings: booster Ø240 mm, 71.5 × 71.5 mm cabin-side mounting centres, 62 mm master-cylinder-side centre spacing and a 133 mm side-view dimension. This is not an OEM/tolerance-controlled drawing.
+- [ ] Confirm delivery, actual consignee country/address, carrier and tracking evidence; obtain the promised additional Tata 407 parts list.
+- [ ] Obtain installation feedback on booster and master cylinder before using the drawing as fitment or technical evidence.
+- [ ] Reconcile the dispatch to invoice, packing list, transport document, export declaration/shipping bill or courier-export record, payment, Incoterm, declared value and AD Code/customs evidence. The email alone does not prove export clearance.
+- [ ] Follow up the 5 December Union Bank AD Code exception request; no bank response was found in the connected mailbox through 27 December.
+
 ## Global no-go rule
 
 No page copy, schema or sales response may claim product availability, origin, vehicle compatibility, authorisation, shipping coverage, delivery time, landed duty or DDP service unless the claim is supported by current evidence and approved. The live launch also depends on the compliance and fulfilment checks; a website being technically ready cannot override them.
