@@ -47,8 +47,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 payload
             );
 
-            await window.SouviksAttribution?.recordLead?.(payload.lead_id, "contact", payload);
-            window.souviksAnalytics?.trackLead("contact");
+            try {
+                const leadResult = await window.SouviksAttribution?.recordLead?.(payload.lead_id, "contact", payload);
+                if (leadResult?.recorded === true) {
+                    window.souviksAnalytics?.trackLead("contact");
+                } else {
+                    SouviksErrors?.log("[Souviks Contact] First-party lead recording was not confirmed:",
+                        leadResult?.reason || "no_record_confirmation", "warn");
+                }
+            } catch (recordError) {
+                SouviksErrors?.log("[Souviks Contact] First-party lead recording failed:", recordError, "warn");
+            }
             form.reset();
             setStatus(
                 status,
