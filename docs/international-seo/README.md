@@ -89,6 +89,9 @@ The first export-facing release is now live; the historical 13 December baseline
 - Courier exports also have an AD Code requirement: ECCS requires an authorised courier to enter a valid ICEGATE-registered AD Code when filing CBE/CSB. The Kenya Tata 407 dispatch must therefore be reconciled to the actual courier filing and bank code before it is treated as a compliant export shipment.
 - See [AD Code bank resolution and courier gate — 27 December 2026](ad-code-bank-resolution-2026-12-27.md). No bank account, public export claim or customer shipment has been changed by this research.
 
+- RBI FEMA 23(R)/2026-RB (effective 1 October 2026; amended through 2 November): goods-export proceeds normally have a nine-month realisation/repatriation window, or twelve months where invoiced and/or settled in INR; an AD may extend on a reasoned request. Export advances and proceeds route through the same AD unless both banks are notified of a change.
+- Union Bank's published export/import SOP search did not identify a blanket one-year account-age rule for AD Code registration. It does contain a six-month current-account control in a separate import-remittance section and a six-month regular-customer condition for a distinct export-document regularisation scenario. Neither proves the Souviks AD Code issue is resolved; request the exact bank policy clause and API validation result.
+
 ## First audit findings (13 December 2026 — historical baseline)
 
 1. The proposed /en/exports/ hub and the initial Bangladesh/Sri Lanka country-page paths returned HTTP 404 in the original live-site crawler. They had not yet been published at that date.
