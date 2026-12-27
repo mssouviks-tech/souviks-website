@@ -81,6 +81,12 @@ The first export-facing release is now live; the historical 13 December baseline
 - This is evidence of an active buyer relationship and a dispatch notice, not yet a verified Kenya customs export or delivery: destination address, carrier, invoice, export declaration, Incoterm, value and post-installation fitment confirmation were not present in the email thread reviewed.
 - Kenya should therefore be treated as the most actionable account follow-up market. The promised additional Tata 407 parts list and installation feedback should be used for the first customer-backed pilot, subject to SKU-level export holds. See [Market trade evidence and fulfilment gates — 27 December 2026](market-trade-and-fulfilment-gates-2026-12-27.md).
 
+## Bangladesh used-parts eligibility — 27 December 2026
+
+- The official Bangladesh Gazette Import Policy Order 2026–2029, Appendix 1 Part A item 7, has a narrow exception for an enumerated list of used motor-vehicle parts under HS 87.08. It includes a vacuum brake booster with brake master-pump assembly; the route is conditional on pre-shipment inspection, a written two-year guarantee and applicable importer/repair-establishment eligibility.
+- It is not blanket permission for all used 87.08 parts. Used clutch parts are not on the enumerated exception list and must be held pending written broker/authority confirmation. No Souviks catalogue item has been classified as new, remanufactured or used from this policy research.
+- The multilingual export RFQ now asks buyers for part condition (optional, default not specified), carries that buyer-supplied value into the CRM record and staff notification, and does not send it to GA4. See [Market trade evidence and fulfilment gates — 27 December 2026](market-trade-and-fulfilment-gates-2026-12-27.md).
+
 ## First audit findings (13 December 2026 — historical baseline)
 
 1. The proposed /en/exports/ hub and the initial Bangladesh/Sri Lanka country-page paths returned HTTP 404 in the original live-site crawler. They had not yet been published at that date.
