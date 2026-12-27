@@ -53,6 +53,32 @@ def write_json(path: Path, value: Any) -> None:
     )
 
 
+
+def approved_vehicle_mapping_state(
+    product_id: str,
+    current: list[str],
+    expected: dict[str, Any],
+    canonical_product: dict[str, Any],
+) -> bool:
+    """Accept the reviewed before/after state, plus one evidence-backed partial state.
+
+    SVKS000482 currently has only the owner-approved broad Tata LPT label in
+    some catalogue projections. Its canonical application evidence still names
+    Tata 2515 and Tata 3515, and the 25 December owner decision explicitly says
+    to preserve those applications while adding Tata LPT. Restore the complete
+    approved list only when that exact evidence is still present.
+    """
+    if current in (expected["before"], expected["after"]):
+        return True
+    if product_id != "SVKS000482" or current != ["Tata LPT"]:
+        return False
+    applications = canonical_product.get("applications")
+    if not isinstance(applications, list):
+        return False
+    evidence = " ".join(str(value or "") for value in applications)
+    return "Tata 2515" in evidence and "Tata 3515" in evidence
+
+
 def main() -> int:
     approval = read_json(COMPATIBILITY_PATH)
     owner_decision = approval.get("owner_decision") if isinstance(approval, dict) else None
@@ -135,7 +161,7 @@ def main() -> int:
         if not isinstance(current, list):
             raise SystemExit(f"{product_id} canonical vehicle mapping must be a list.")
         current = [str(value).strip() for value in current if str(value or "").strip()]
-        if current not in (expected["before"], expected["after"]):
+        if not approved_vehicle_mapping_state(product_id, current, expected, product):
             raise SystemExit(
                 f"Refusing to overwrite unexpected canonical vehicle mappings for {product_id}: {current!r}"
             )
@@ -153,7 +179,7 @@ def main() -> int:
         if not isinstance(public_vehicles, list):
             raise SystemExit(f"{product_id} public products.json vehicle mapping must be a list.")
         public_vehicles = [str(value).strip() for value in public_vehicles if str(value or "").strip()]
-        if public_vehicles not in (expected["before"], expected["after"]):
+        if not approved_vehicle_mapping_state(product_id, public_vehicles, expected, product):
             raise SystemExit(
                 f"Refusing to overwrite unexpected products.json vehicle mappings for {product_id}: {public_vehicles!r}"
             )
@@ -171,7 +197,7 @@ def main() -> int:
         if not isinstance(search_vehicles, list):
             raise SystemExit(f"{product_id} product-search vehicle mapping must be a list.")
         search_vehicles = [str(value).strip() for value in search_vehicles if str(value or "").strip()]
-        if search_vehicles not in (expected["before"], expected["after"]):
+        if not approved_vehicle_mapping_state(product_id, search_vehicles, expected, product):
             raise SystemExit(
                 f"Refusing to overwrite unexpected search.json vehicle mappings for {product_id}: {search_vehicles!r}"
             )
