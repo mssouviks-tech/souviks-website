@@ -57,9 +57,10 @@ JSON_LD_TAG = re.compile(
 )
 
 APPLICATION_LABELS = {
-    "en": ("Applications", "Applications"),
-    "hi": ("अनुप्रयोग", "अनुप्रयोग"),
-    "bn": ("প্রয়োগ", "প্রয়োগ"),
+    "en": (("Applications",), ("Applications",)),
+    # Accept reviewed legacy label variants in existing localized PDP shells.
+    "hi": (("अनुप्रयोग", "एप्लिकेशन", "उपयोग"), ("अनुप्रयोग", "एप्लिकेशन", "उपयोग")),
+    "bn": (("প্রয়োগ", "অ্যাপ্লিকেশন", "ব্যবহার"), ("প্রয়োগ", "অ্যাপ্লিকেশন", "ব্যবহার")),
 }
 VEHICLE_LABELS = {
     "en": ("Compatible Vehicles", "Confirm vehicle application"),
@@ -116,13 +117,14 @@ def update_description_card(page: str, label: str, description: str) -> str:
     )
 
 
-def update_application_list(page: str, label: str, applications: list[str]) -> str:
+def update_application_list(page: str, labels: tuple[str, ...], applications: list[str]) -> str:
     items = "".join(
         f"<li>{html.escape(item, quote=False)}</li>" for item in applications
     ) or "<li>Confirm by part number</li>"
+    label_pattern = "|".join(re.escape(label) for label in labels)
     pattern = re.compile(
         r'(<div\s+class=["\'][^"\']*\bpdp-description-card\b[^"\']*["\']>'
-        r'\s*<h3>\s*' + re.escape(label) + r'\s*</h3>\s*<ul>)(.*?)(</ul>)',
+        r'\s*<h3>\s*(?:' + label_pattern + r')\s*</h3>\s*<ul>)(.*?)(</ul>)',
         re.IGNORECASE | re.DOTALL,
     )
     return pattern.sub(lambda match: match.group(1) + items + match.group(3), page, count=1)
@@ -372,7 +374,7 @@ def main() -> None:
             application_summary = ", ".join(applications[:2]) if applications else "Confirm by part number"
             page = update_row(
                 page,
-                (application_labels[0],),
+                application_labels[0],
                 application_summary,
                 page_path,
                 required=identifier == "SVKS000981",
