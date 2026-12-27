@@ -55,13 +55,22 @@ These are first-pass official-source checks, not legal or tax advice. The destin
 
 | Market | Verified official checks | RFQ / quotation gate for Souviks | Status |
 |---|---|---|---|
-| Bangladesh | The Bangladesh Trade Portal identifies the Office of the Chief Controller of Imports & Exports (CCI&E) as the authority for commercial / industrial IRC procedures. The NBR FY2025–26 tariff lists 8708.30.00 (brakes) and 8708.93.00 (clutches) with a 25% statutory Customs Duty rate in that tariff edition. A current FY2026–27 total tax calculation was not verified in this research pass. | Ask the buyer to confirm its legal importing entity, current commercial IRC and nominated clearing agent. Obtain the exact destination HS 8-digit line and current FY2026–27 CD, VAT, SD, advance tax / other applicable levies from the broker before quoting landed costs. Treat any SRO/concession as buyer- and transaction-specific; do not assume it. | Importer / current tariff confirmation required |
+| Bangladesh | The current NBR operative tariff portal displays 87083000 (brakes and servo-brakes, excluding tractors) and 87089300 (clutches and parts). Its rate columns show CD 25%, SD 0%, VAT 15%, AIT 5%, RD 5% and AT 7.5%; the associated NBR duty calculator displays a total tax incidence (TTI) of 64.25% for each. The customs calculator says TTI is multiplied by assessable value to estimate duties/taxes. The public portal output does not expose a tariff-version/effective-date label in this crawl. The Import Policy Order 2026–2029 applies to goods entering Bangladesh, with the official Bangla text and later Gazettes controlling. | Obtain the buyer's exact 8-digit HS classification, commercial IRC and nominated C&F agent. Treat 64.25% only as the live portal indication at 27 Dec 2026 for those two HS codes—not a guaranteed final tax/landed-cost rate; get written broker confirmation of classification, assessable value, any current SRO/concession and the applicable tariff version before quoting. | Importer / tariff / valuation / product-specific confirmation required |
 | Sri Lanka | Sri Lanka Customs states that commercial importers should register their TIN and VAT number with Inland Revenue and then register the same with Customs. Goods must be declared; classification, transaction value, banking/payment and permits/licenses/certificates where applicable are part of clearance. The 2026 Customs import tariff and HS Finder are published by Sri Lanka Customs. | Ask for the buyer's importer identity and confirm TIN/VAT/Customs registration with its broker. Confirm the national tariff line, current duty/levies, import-control status and any product permits before agreeing a landed-price or DDP term. | Importer / SKU-level tariff confirmation required |
 | Kenya | KRA says imported goods are cleared through a customs clearing agent and lists IDF, customs entry, CoC from a PVoC agent for regulated products, ISM where applicable, and valid commercial/proforma invoices. KEBS PVoC Manual v14 (dated 9 November 2025) includes motor vehicles and motor-vehicle spare parts in its scope guidance; the applicable standard, exemptions and route must be checked for the actual item. | Ask for the importer's clearing agent and destination postal code/port. Before dispatch, broker/KEBS confirmation is required on whether the exact part is regulated, whether PVoC/CoC or another conformity route applies, and whether an exemption is available. Do not state that every spare part either needs or is exempt from CoC. | PVoC applicability and lane confirmation required |
 
-### Bangladesh tariff caution
+### Bangladesh tariff caution — live portal check, 27 December 2026
 
-The NBR schedule retrieved for FY2025–26 displays a 25% statutory Customs Duty for the listed 8708.30.00 and 8708.93.00 lines. That is **not** a complete landed-tax rate, and this pass did not verify the currently effective FY2026–27 schedule. It must not appear on a customer quote as a current total tax figure. Obtain a fresh HS-specific ruling/calculation from the importer's broker.
+The NBR operative tariff search and duty calculator currently display the following for two relevant parts headings:
+
+| Bangladesh HS code | Description | CD | SD | VAT | AIT | RD | AT | Displayed TTI |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 87083000 | Brakes and servo-brakes and parts thereof, excluding tractors | 25% | 0% | 15% | 5% | 5% | 7.5% | 64.25% |
+| 87089300 | Clutches and parts thereof | 25% | 0% | 15% | 5% | 5% | 7.5% | 64.25% |
+
+The NBR duty calculator explains that its total tax incidence is multiplied by the assessable value to calculate the total amount of duties and taxes. **64.25% is not an all-in landed cost**: it does not settle port/C&F charges, local delivery, insurance, storage, transaction-specific concessions or valuation disputes. The live web output did not expose a tariff-version/effective-date label, so record this as a dated portal observation—not a binding quote or tax ruling. Confirm the precise destination tariff code, product description, customs value, applicable SROs and current rate with the buyer's C&F agent before a proforma invoice is finalised.
+
+The earlier FY2025–26 tariff PDF is retained only as historical reference. Do not substitute its 25% CD line for the current portal's TTI, and do not apply either code to an individual Souviks SKU without SKU-specific classification review.
 
 ### Classification control
 
@@ -113,7 +122,44 @@ Operational rule:
 
 Delhivery's public claim of coverage to 220+ countries/territories is a network reach statement. It is not a lane promise for a particular SKU, service, customs route or Incoterm.
 
-## 6. Export-ready SKU and lane records — minimum fields
+## 6. Revalidation of the existing 30-SKU candidate pool — 27 December 2026
+
+The existing internal candidate pool was compared with the current main-branch `assets/data/catalogue-index.json` on 27 December. This is a data-quality screen, not a product approval or export-catalogue release.
+
+| Measure | Current result |
+|---|---:|
+| Candidate records in the existing pool | 30 |
+| Still present and active in the main catalogue | 30 / 30 |
+| Image and domestic selling-price fields present | 30 / 30 |
+| Records with a populated `vehicles` array | 28 / 30 |
+| Catalogue HSN status provisional | 17 / 30 |
+| Catalogue HSN status review_required | 13 / 30 |
+| Manufacturer weight marked verified | 7 / 30 |
+| Rough weight value in the candidate pool | 8 / 30 |
+| Catalogue manufacturer/dimension source field present | 7 / 30 |
+| Country-of-origin field populated | 0 / 30 |
+| Supplier / stock-route field populated | 0 / 30 |
+| Supplier availability confirmation field populated | 0 / 30 |
+| Export MOQ or export selling price populated | 0 / 30 |
+| Packed weight or shipping-carton dimensions populated | 0 / 30 |
+
+### HSN reconciliation blocker
+
+The current catalogue references also show:
+- 24 candidates have a unique supplier-stock HSN reference; 3 are not present in that source; 3 have conflicting source HSN codes.
+- 15 of the 30 candidates have a difference between the catalogue HSN candidate and at least one supplier-stock / supplier-invoice reference.
+- 5 candidates have no supplier-invoice match record; 3 have supplier-invoice source-code conflicts.
+- All 30 catalogue HSN classifications are still provisional or review_required. None of these values is a customs-broker-approved export classification.
+
+A supplier invoice code is evidence to reconcile, not an automatic replacement classification. The difference can reflect an old source entry, an incorrect catalogue mapping, an incomplete product description or a genuine classification issue. Do not mass-update the HSN field or quote Bangladesh TTI until the actual product, materials, function and correct destination tariff line are reviewed.
+
+### Fitment and packing limits
+
+The 28 non-empty vehicle arrays are catalogue associations only; the current main catalogue contains no fitment source URL on these 30 candidates in the fields inspected. Seven candidates have a manufacturer weight marked verified, but the manufacturer's net weight is not a packed/chargeable shipping weight. Several dimensions are product-level engineering dimensions, not carton measurements. No candidate is export-ready.
+
+**Decision:** retain all 30 as screening candidates only. First reconcile the 15 HSN-reference differences and 3 conflicting source-code cases, then verify provenance/origin, fitment evidence, supplier route, packaging and quote economics. Do not treat active status, image, domestic price or “In Stock” website status as export availability.
+
+## 7. Export-ready SKU and lane records — minimum fields
 
 Do not promote catalogue products to an “export-ready” status until every required field below is supported by current evidence.
 
@@ -143,7 +189,7 @@ Do not promote catalogue products to an “export-ready” status until every re
 
 A missing required field means **hold for clarification**, not “assume standard”.
 
-## 7. Next execution sequence
+## 8. Next execution sequence
 
 | Priority | Action | Owner / evidence | Release effect |
 |---|---|---|---|
@@ -164,7 +210,7 @@ A missing required field means **hold for clarification**, not “assume standar
 - No public country page based only on national trade values, generic vehicle statistics or competitor presence.
 - The live multilingual hub stays global. The enquiry form must not reject a country because it is absent from a marketing shortlist.
 
-## 8. Source register
+## 9. Source register
 
 ### Trade data
 - WITS / UN Comtrade — India exports of clutches and parts, HS 870893, 2025: https://wits.worldbank.org/trade/comtrade/en/country/IND/year/2025/tradeflow/Exports/partner/ALL/product/870893
@@ -173,7 +219,14 @@ A missing required field means **hold for clarification**, not “assume standar
 - WITS / UN Comtrade — India exports of clutches/parts to Kenya, HS 870893, 2025: https://wits.worldbank.org/trade/comtrade/en/country/All/year/2025/tradeflow/Exports/partner/KEN/product/870893
 
 ### Import / customs
-- Bangladesh National Board of Revenue — Customs Tariff FY2025–26 (historical tariff edition; not a verified FY2026–27 rate): https://nbr.gov.bd/uploads/budget_at_a_glance/BCT-2025-2026.pdf
+- Bangladesh NBR — operative tariff entry for HS 87083000 (brakes): https://bangladeshcustoms.gov.bd/users/search_operative_tariff?description=87083000
+- Bangladesh NBR — operative tariff entry for HS 87089300 (clutches): https://bangladeshcustoms.gov.bd/users/search_operative_tariff?description=87089300
+- Bangladesh NBR — duty calculator for HS 87083000 (displayed TTI 64.25%): https://bangladeshcustoms.gov.bd/trade_info/duty_calculator?hscode=87083000
+- Bangladesh NBR — duty calculator for HS 87089300 (displayed TTI 64.25%): https://bangladeshcustoms.gov.bd/trade_info/duty_calculator?hscode=87089300
+- Bangladesh Customs Import Export Hub (HS-specific requirements, tariff and benefits tool): https://hub.bangladeshcustoms.gov.bd/
+- Bangladesh Ministry of Commerce — Import Policy Order 2026–2029, revised official Bangla consolidation through 24 September 2026 (S.R.O. 308-Law/2026; check later Gazettes): https://www.tradefinancebd.com/search/sources/drive-c01922031720a7c8.pdf
+- Bangladesh DPP — 25 November 2026 replacement Gazette: https://www.dpp.gov.bd/upload_file/gazettes/63579_80616.pdf
+- Bangladesh National Board of Revenue — Customs Tariff FY2025–26 (historical only): https://nbr.gov.bd/uploads/budget_at_a_glance/BCT-2025-2026.pdf
 - Bangladesh National Enquiry Point / Trade Portal — current CCI&E / IRC enquiry information: https://enquiry.bangladeshtradeportal.gov.bd/enquiry/1941
 - Sri Lanka Customs — Declaration Directorate / importer registration and declarations: https://www.customs.gov.lk/about-us/directorates-and-divisions/declaration-directorate/
 - Sri Lanka Customs — 2026 import tariff and HS Finder: https://www.customs.gov.lk/customs-tariff/import-tariff/
