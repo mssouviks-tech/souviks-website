@@ -74,24 +74,24 @@ jobs:
             const { owner, repo } = context.repo;
             const pull_number = context.payload.pull_request.number;
             let files;
-let lastError;
-for (let attempt = 1; attempt <= 4; attempt += 1) {
-  try {
-    files = await github.paginate(
-      github.rest.pulls.listFiles,
-      { owner, repo, pull_number, per_page: 100 }
-    );
-    break;
-  } catch (error) {
-    lastError = error;
-    const retryable = [429, 500, 502, 503, 504].includes(error.status)
-      || /terminated|socket hang up|ECONNRESET/i.test(String(error.message || ""));
-    if (!retryable || attempt === 4) throw error;
-    core.warning(`GitHub PR file listing failed transiently (attempt ${attempt}/4, HTTP ${error.status || "network"}); retrying.`);
-    await new Promise(resolve => setTimeout(resolve, attempt * 1500));
-  }
-}
-if (!files) throw lastError || new Error("Could not retrieve PR changed files after retries.");
+            let lastError;
+            for (let attempt = 1; attempt <= 4; attempt += 1) {
+              try {
+                files = await github.paginate(
+                  github.rest.pulls.listFiles,
+                  { owner, repo, pull_number, per_page: 100 }
+                );
+                break;
+              } catch (error) {
+                lastError = error;
+                const retryable = [429, 500, 502, 503, 504].includes(error.status)
+                  || /terminated|socket hang up|ECONNRESET/i.test(String(error.message || ""));
+                if (!retryable || attempt === 4) throw error;
+                core.warning(`GitHub PR file listing failed transiently (attempt ${attempt}/4, HTTP ${error.status || "network"}); retrying.`);
+                await new Promise(resolve => setTimeout(resolve, attempt * 1500));
+              }
+            }
+            if (!files) throw lastError || new Error("Could not retrieve PR changed files after retries.");
             const runtimeData = new Set([
               "assets/data/catalogue-index.json",
               "assets/data/catalogue-browse.json",
