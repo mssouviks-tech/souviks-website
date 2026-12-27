@@ -81,7 +81,7 @@ for (const lang of langs) {
   assert.ok(privacy.includes("export_rfq") && privacy.includes("generate_lead"), lang + " privacy policy must explain the export lead analytics event");
 
   assert.ok(html.includes('id="globalExportForm"'), lang + " worldwide export form missing");
-  const conditionField = html.match(/<select\\b[^>]*\\bid="exportCondition"[^>]*>([\\s\\S]*?)<\\/select>/i)?.[0] || "";
+  const conditionField = html.match(/<select\b[^>]*\bid="exportCondition"[^>]*>([\s\S]*?)<\/select>/i)?.[0] || "";
   for (const condition of ["not_specified", "new_unused", "remanufactured_reconditioned", "used_secondhand", "mixed_per_line"]) {
     assert.ok(conditionField.includes('value="' + condition + '"'), lang + " missing requested part-condition choice " + condition);
   }
