@@ -87,8 +87,9 @@ def update_row(
 ) -> str:
     label_pattern = "|".join(re.escape(label) for label in labels)
     pattern = re.compile(
-        r'(<div\\b[^>]*class=["\\'][^"\\']*\\bpdp-row\\b[^"\\']*["\\'][^>]*>'
-        r'\\s*<strong>\\s*(?:' + label_pattern + r')\\s*</strong>\\s*<span>)(.*?)(</span>)',
+        r"""(<div\\b[^>]*class=["'][^"']*\\bpdp-row\\b[^"']*["'][^>]*>\\s*<strong>\\s*(?:"""
+        + label_pattern
+        + r""")\\s*</strong>\\s*<span>)(.*?)(</span>)""",
         re.IGNORECASE | re.DOTALL,
     )
     updated, count = pattern.subn(
