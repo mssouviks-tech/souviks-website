@@ -72,11 +72,14 @@ def approved_vehicle_mapping_state(
         return True
     if product_id != "SVKS000482" or current != ["Tata LPT"]:
         return False
-    applications = canonical_product.get("applications")
-    if not isinstance(applications, list):
-        return False
-    evidence = " ".join(str(value or "") for value in applications)
-    return "Tata 2515" in evidence and "Tata 3515" in evidence
+    # The preceding source-description override step has already verified
+    # this exact owner-approved description against the review manifest.
+    # It is the durable evidence at this point in the candidate pipeline.
+    approved_description = str(canonical_product.get("description") or "")
+    return all(
+        phrase in approved_description
+        for phrase in expected["required_description"]
+    )
 
 
 def main() -> int:
