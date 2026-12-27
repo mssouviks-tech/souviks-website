@@ -122,6 +122,25 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Reconcile the dispatch to invoice, packing list, transport document, export declaration/shipping bill or courier-export record, payment, Incoterm, declared value and AD Code/customs evidence. The email alone does not prove export clearance.
 - [ ] Follow up the 5 December Union Bank AD Code exception request; no bank response was found in the connected mailbox through 27 December.
 
+## India AD Code bank resolution — 27 December 2026
+
+- [x] Check ICEGATE's 13 October 2026 active INC/ADC bank list: Union Bank is listed as active/integrated.
+- [x] Check CBIC Circular 51/2026-Customs dated 1 December 2026: integrated banks can complete API-based account/IEC/PAN/AD Code verification; successful applications are auto-approved by ICEGATE. This does not override the bank's own policy or create an AD Code without bank-side issuance/mapping.
+- [x] Confirm DGoS/ICES Advisory 10/2022: multiple AD Codes and associated accounts may be registered against one IEC, with each code registered at one Customs port and made available across Customs locations.
+- [x] Confirm ECCS requires authorised couriers to enter a valid ICEGATE-registered AD Code for CBE/CSB filing; AD Code is not avoided simply by sending a parcel by courier.
+- [ ] Ask Union Bank trade-finance / AD branch to verify the existing account under the current API-linked workflow and provide the written reason / validation result for the one-year account-age restriction.
+- [ ] If Union Bank declines, compare alternative active AD banks' current-account eligibility, fees, AD Code issuance, remittance and EDPMS handling; owner approval is required before opening a second account.
+- [ ] Confirm separate ICEGATE Foreign Remittance Account (AD Code) and Refund/Incentive Account requirements with the accountant for the intended IGST-paid route.
+- [ ] Reconcile the Kenya Tata 407 dispatch to actual AWB, CBE/CSB or shipping bill, LEO / customs clearance, exporter IEC, AD Code, invoice, packing list, payment route and proof of delivery before recording a compliant export.
+
+## FEMA 2026 export proceeds — 27 December 2026
+
+- [x] Recheck RBI's new FEMA 23(R)/2026-RB Regulations (effective 1 October 2026; amended 2 November 2026): EDF at export; nine-month goods realisation window; twelve months where invoiced and/or settled in INR; reasoned extension may be granted by AD.
+- [x] Confirm export advance and proceeds must route through the same AD unless the exporter intimates both the existing and new AD banks of the change.
+- [x] Review Union Bank's published Gist of SOP: the available six-month current-account control relates to import remittances, and the six-month customer relationship provision relates to a separate shipping-document regularisation case; neither establishes a blanket one-year AD Code issuance rule.
+- [ ] Ask Union Bank for the exact internal policy clause, scope, competent approval and API-validation result for the reported one-year restriction.
+- [ ] Apply the correct realisation deadline (nine months or INR case twelve months) and designated AD monitoring to every export quotation and receivable tracker, with accountant validation.
+
 ## Global no-go rule
 
 No page copy, schema or sales response may claim product availability, origin, vehicle compatibility, authorisation, shipping coverage, delivery time, landed duty or DDP service unless the claim is supported by current evidence and approved. The live launch also depends on the compliance and fulfilment checks; a website being technically ready cannot override them.
