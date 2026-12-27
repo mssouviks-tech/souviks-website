@@ -16,13 +16,13 @@ from product_title import build_product_page_title, seo_product_name_for_title
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE_PATH = ROOT / "assets" / "data" / "catalogue-index.json"
 LANGUAGES = ("en", "hi", "bn")
-META_TAG_RE = re.compile(r"<meta\\b[^>]*>", flags=re.I)
-TITLE_RE = re.compile(r"<title\\b[^>]*>[\\s\\S]*?</title\\s*>", flags=re.I)
+META_TAG_RE = re.compile(r"<meta\b[^>]*>", flags=re.I)
+TITLE_RE = re.compile(r"<title\b[^>]*>[\s\S]*?</title\s*>", flags=re.I)
 
 
 def replace_meta_title(source: str, attribute: str, title_attr: str) -> tuple[str, int]:
     pattern = re.compile(
-        rf'(<meta\\b(?=[^>]*\\b{attribute}=["\\'])[^>]*\\bcontent=["\\'])[^"\\']*(["\\'][^>]*>)',
+        rf'(<meta\b(?=[^>]*\b{attribute}=["\\'])[^>]*\bcontent=["\\'])[^"\\']*(["\\'][^>]*>)',
         flags=re.I,
     )
     return pattern.subn(lambda match: match.group(1) + title_attr + match.group(2), source, count=1)
