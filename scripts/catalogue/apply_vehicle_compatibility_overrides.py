@@ -211,4 +211,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # This script is also invoked by build.py via runpy.run_path(). Do not
+    # raise SystemExit(0) from the imported build process: it would terminate
+    # the parent catalogue build before later overlays and release validation.
+    main()
