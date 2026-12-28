@@ -226,6 +226,7 @@ jobs:
           python3 scripts/audit/test_product_weight_estimates.py
           python3 scripts/audit/test_wabco_product_specs.py
           python3 scripts/audit/test_pin_product_specs.py
+          python3 scripts/audit/test_seo_contract.py
           python3 scripts/audit/critical_build.py
           python3 scripts/audit/test_legacy_product_redirects.py
           python3 scripts/audit/test_static_product_pricing.py
@@ -245,7 +246,6 @@ jobs:
           python3 scripts/audit/test_production_browser_lcp_gate.py
           python3 scripts/audit/test_seo_product_slug_overrides.py
           python3 scripts/audit/test_seo_catalogue_slug_corrections.py
-          python3 scripts/audit/test_seo_contract.py
           python3 scripts/audit/test_product_breadcrumb_home.py
           python3 scripts/audit/test_entity_titles.py
           python3 scripts/audit/test_vehicle_page_layout.py
