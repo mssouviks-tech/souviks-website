@@ -237,9 +237,20 @@ class BrandPageTitleTests(unittest.TestCase):
             if subcategory:
                 subcategory_counts[subcategory] = subcategory_counts.get(subcategory, 0) + 1
         self.assertEqual(subcategory_counts.get("clutch master cylinder"), 15)
-        self.assertEqual(subcategory_counts.get("clutch slave cylinder"), 1)
+        self.assertEqual(subcategory_counts.get("clutch slave cylinder"), 3)
         self.assertEqual(subcategory_counts.get("brake pad"), 3)
         self.assertEqual(subcategory_counts.get("air repair kit"), 14)
+        slave_cylinder_ids = {
+            product.get("id")
+            for product in tvs_products
+            if str(
+                product.get("subcategory_name") or product.get("subcategory") or ""
+            ).strip().casefold() == "clutch slave cylinder"
+        }
+        self.assertEqual(
+            slave_cylinder_ids,
+            {"SVKS000471", "SVKS000472", "SVKS000483"},
+        )
         corrected_slave = next(
             product for product in tvs_products if product.get("id") == "SVKS000483"
         )
