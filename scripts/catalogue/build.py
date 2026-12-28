@@ -4102,6 +4102,11 @@ def sync_static_product_taxonomy_and_recommendations():
         if isinstance(item, dict) and item.get("active") is not False and item.get("id")
     ]
     products_by_id = {str(item.get("id")): item for item in active_products}
+    # This function is also called by the post-thumbnail PDP recommendation
+    # synchronizer, so it must independently apply the dated suppression
+    # manifest before passing products to the shared public card renderer.
+    apply_product_schema_identity_suppressions(products_by_id)
+    active_products = list(products_by_id.values())
     categories_by_id = {
         str(item.get("id") or "").strip(): item
         for item in categories
