@@ -17,6 +17,7 @@ if CATALOGUE_SCRIPTS not in sys.path:
 
 from product_seo import schema_availability_url, schema_item_condition_url
 from sync_product_actions import render_actions, request_part_url
+from product_identity_suppressions import apply_product_schema_identity_suppressions
 
 BASE = "https://www.souviks.co.in"
 
@@ -675,41 +676,59 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 self.assertEqual(parser.metadata.get("twitter:description"), description)
 
     def test_unverified_texspin_references_are_suppressed_in_action_renderers(self) -> None:
+        products = {
+            "SVKS000769": {
+                "id": "SVKS000769",
+                "brand": "Texspin",
+                "brand_name": "Texspin",
+                "product_name": "Premium Grease 10KG TXL1-10LP",
+                "part_number": "TXL 3 - 10SG + 10KG",
+            },
+            "SVKS000770": {
+                "id": "SVKS000770",
+                "brand": "Texspin",
+                "brand_name": "Texspin",
+                "product_name": "Premium Grease 5KG Texspin",
+                "part_number": "TXL 3 - 5SG + 5KG",
+            },
+            "SVKS000556": {
+                "id": "SVKS000556",
+                "brand": "Texspin",
+                "brand_name": "Texspin",
+                "product_name": "Superior Grease",
+                "part_number": "TXL 3 - 5SG + 5KG",
+            },
+        }
+        apply_product_schema_identity_suppressions(products)
+
         for product_id, part_number in (
             ("SVKS000769", "TXL 3 - 10SG + 10KG"),
             ("SVKS000770", "TXL 3 - 5SG + 5KG"),
         ):
-            product = {
-                "id": product_id,
-                "brand": "Texspin",
-                "brand_name": "Texspin",
-                "product_name": "Premium Grease",
-                "part_number": part_number,
-                "partNumber": part_number,
-                "selling_price": 100,
-                "active": True,
-                "suppress_public_part_number": True,
-                "suppress_product_schema_identifiers": True,
-            }
-            actions = render_actions(product, "en")
-            self.assertIn('data-part=""', actions)
-            self.assertNotIn(part_number, actions)
+            with self.subTest(product_id=product_id):
+                product = {
+                    **products[product_id],
+                    "selling_price": 100,
+                    "active": True,
+                }
+                self.assertTrue(product.get("suppress_public_part_number"))
+                self.assertTrue(product.get("suppress_product_schema_identifiers"))
+                actions = render_actions(product, "en")
+                self.assertIn('data-part=""', actions)
+                self.assertNotIn(part_number, actions)
 
-            request_url = request_part_url(product, "en")
-            self.assertNotIn("part_number=", request_url)
-            self.assertNotIn(part_number.replace(" ", "%20"), request_url)
-            self.assertNotIn(part_number, request_url)
+                request_url = request_part_url(product, "en")
+                self.assertNotIn("part_number=", request_url)
+                self.assertNotIn(part_number.replace(" ", "%20"), request_url)
+                self.assertNotIn(part_number, request_url)
 
-        # A verified product must retain its ordinary part-number action.
+        # The shared 5 kg reference remains visible for the confirmed Superior SKU.
         verified = {
-            "id": "SVKS000556",
-            "brand": "Texspin",
-            "brand_name": "Texspin",
-            "product_name": "Superior Grease",
-            "part_number": "TXL 3 - 5SG + 5KG",
+            **products["SVKS000556"],
             "selling_price": 100,
             "active": True,
         }
+        self.assertFalse(verified.get("suppress_public_part_number"))
         self.assertIn('data-part="TXL 3 - 5SG + 5KG"', render_actions(verified, "en"))
 
     def test_texspin_premium_and_superior_5kg_pages_are_distinct_products(self) -> None:
