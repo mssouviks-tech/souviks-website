@@ -79,6 +79,7 @@ jobs:
           for path in (
               "scripts/catalogue/build.py",
               "scripts/catalogue/sync_product_route_projections.py",
+              "scripts/catalogue/sync_hreflang.py",
               "scripts/catalogue/sync_final_product_title_tags.py",
               "scripts/catalogue/apply_sku_audit_overrides.py",
               "scripts/catalogue/apply_global_availability_once.py",
@@ -214,6 +215,7 @@ jobs:
           python3 scripts/catalogue/sync_root_homepage.py
           node scripts/audit/sync_business_hours.mjs
           python3 scripts/catalogue/sync_product_route_projections.py
+          python3 scripts/catalogue/sync_hreflang.py
 
           python3 scripts/catalogue/validate.py
           python3 scripts/audit/catalogue_parity.py
