@@ -23,7 +23,7 @@ if CATALOGUE_SCRIPTS not in sys.path:
 from product_page_data import find_product_page_data, replace_product_page_data
 from product_identity_suppressions import apply_product_schema_identity_suppressions
 
-from application_display import public_applications
+from application_display import empty_application_fallback, public_applications
 
 from product_seo import (
     build_factual_product_description,
@@ -2875,7 +2875,7 @@ def reconcile_catalogue_projections():
             page = replace_row_value(page, ("Brand", "ब्रांड", "ব্র্যান্ড"), brand or "—")
             page = replace_row_value(page, ("Category", "श्रेणी", "विभाग", "বিভাগ", "ক্যাটাগরি"), category or "—")
             page = replace_row_value(page, ("Sub Category", "Subcategory", "उपश्रेणी", "उप-विभाग", "উপ-বিভাগ", "উপবিভাগ"), subcategory or "—")
-            page = replace_row_value(page, ("Applications", "अनुप्रयोग", "एप्लिकेशन", "उपयोग", "অ্যাপ্লিকেশন", "প্রয়োগ", "ব্যবহার"), ", ".join(applications[:2]) if applications else "Confirm by part number")
+            page = replace_row_value(page, ("Applications", "अनुप्रयोग", "एप्लिकेशन", "उपयोग", "অ্যাপ্লিকেশন", "প্রয়োগ", "ব্যবহার"), ", ".join(applications[:2]) if applications else empty_application_fallback(lang))
             page = replace_row_value(page, ("Compatible Vehicles", "संगत वाहन", "उपयुक्त वाहन", "সামঞ্জস্যপূর্ণ গাড়ি", "উপযুক্ত গাড়ি"), ", ".join(vehicles) if vehicles else "Confirm vehicle application")
 
             # Replace the visible price values in MRP-then-selling-price order.
@@ -2911,7 +2911,7 @@ def reconcile_catalogue_projections():
             )
             application_items = "".join(
                 f"<li>{html_module.escape(item, quote=False)}</li>" for item in applications
-            ) or "<li>Confirm by part number</li>"
+            ) or f"<li>{html_module.escape(empty_application_fallback(lang), quote=False)}</li>"
             page = re.sub(
                 r'(<div\s+class=["\']pdp-description-card["\']>\s*<h3>\s*(?:Applications|अनुप्रयोग|एप्लिकेशन|उपयोग|অ্যাপ্লিকেশন|প্রয়োগ|ব্যবহার)\s*</h3>\s*<ul>).*?(</ul>)',
                 lambda match: match.group(1) + application_items + match.group(2),
@@ -3525,11 +3525,7 @@ def reconcile_catalogue_projections():
             # Refresh the public Applications summary and full list from the canonical catalogue.
             # Keep the metadata row concise; all customer-facing applications remain in the detail card.
             applications = public_applications(product.get("applications"))
-            application_fallback = {
-                "en": "Confirm by part number",
-                "hi": "पार्ट नंबर से पुष्टि करें",
-                "bn": "পার্ট নম্বর দিয়ে নিশ্চিত করুন",
-            }.get(lang, "Confirm by part number")
+            application_fallback = empty_application_fallback(lang)
             application_summary = ", ".join(applications[:2]) if applications else application_fallback
             application_row_pattern = (
                 r'(<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>\s*'
