@@ -467,6 +467,73 @@ def reconcile_catalogue_projections():
         product["hsn_research_source"] = text(hsn_candidate_overrides.get("source_research_pr"))
         product["hsn_research_date"] = text(hsn_candidate_overrides.get("research_date"))
 
+    # Apply reviewed export pilot product identity, title and description corrections.
+    export_product_override_path = ROOT / "assets/data/export-pilot-product-overrides-2026-12-27.json"
+    try:
+        export_product_data = json.loads(export_product_override_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Invalid export-pilot product override file: {exc}")
+    export_product_records = export_product_data.get("records") if isinstance(export_product_data, dict) else None
+    if (export_product_data.get("schema_version") != 1 or export_product_data.get("updated_on") != "2026-12-27"
+        or not isinstance(export_product_records, list) or len(export_product_records) != export_product_data.get("record_count")):
+        raise SystemExit("Export-pilot product override manifest schema/count is invalid")
+    permitted_export_fields = {"name","product_name","description","applications","subcategory_id","subcategory_name","subcategory",
+        "manufacturer_part_number","manufacturer_part_numbers","catalogue_updated_at","updated_at"}
+    seen_export_products = set()
+    catalogue_by_id = {text(p.get("id")): p for p in catalogue if isinstance(p, dict) and text(p.get("id"))}
+    for record in export_product_records:
+        if not isinstance(record, dict) or not isinstance(record.get("fields"), dict):
+            raise SystemExit("Every export-pilot product override must have a fields object")
+        product_id, fields = text(record.get("id")), record.get("fields")
+        if not product_id or product_id in seen_export_products or not fields or set(fields) - permitted_export_fields:
+            raise SystemExit(f"Invalid export-pilot product override: {product_id!r}")
+        seen_export_products.add(product_id)
+        product = catalogue_by_id.get(product_id)
+        if product is None:
+            raise SystemExit(f"Export-pilot product override references unknown SKU: {product_id}")
+        for key, value in fields.items():
+            if key == "applications" and (not isinstance(value, list) or any(not text(v) for v in value)):
+                raise SystemExit(f"Invalid applications override for {product_id}")
+            if key == "manufacturer_part_numbers" and (not isinstance(value, list) or any(not text(v) for v in value)):
+                raise SystemExit(f"Invalid manufacturer part-number override for {product_id}")
+            product[key] = value
+
+    # Apply the approved Indian HSN values for the export pilot after the legacy
+    # research-candidate overlay; this is not a Customs or destination tariff ruling.
+    export_hsn_approval_path = ROOT / "assets/data/export-pilot-hsn-approvals-2026-12-27.json"
+    try:
+        export_hsn_approval = json.loads(export_hsn_approval_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Invalid export-pilot HSN approval file: {exc}")
+    export_hsn_records = export_hsn_approval.get("records") if isinstance(export_hsn_approval, dict) else None
+    if (export_hsn_approval.get("schema_version") != 1 or export_hsn_approval.get("approval_status") != "approved"
+        or export_hsn_approval.get("approved_on") != "2026-12-27" or not isinstance(export_hsn_records, list)
+        or len(export_hsn_records) != 30 or export_hsn_approval.get("record_count") != 30):
+        raise SystemExit("Export-pilot HSN approval has unsupported schema/date/scope")
+    seen_export_hsn = set()
+    catalogue_by_id = {text(p.get("id")): p for p in catalogue if isinstance(p, dict) and text(p.get("id"))}
+    for approval in export_hsn_records:
+        if not isinstance(approval, dict):
+            raise SystemExit("Every export-pilot HSN approval must be an object")
+        product_id, code = text(approval.get("id")), text(approval.get("hsn_code"))
+        confidence = text(approval.get("hsn_confidence"))
+        if (not product_id or product_id in seen_export_hsn or len(code) != 8 or not code.isdigit()
+            or not text(approval.get("hsn_description")) or confidence not in {"high","medium","low"}
+            or approval.get("hsn_classification_status") != "classified" or not text(approval.get("hsn_basis"))
+            or text(approval.get("hsn_reference_date")) != "2026-12-27"):
+            raise SystemExit(f"Invalid export-pilot HSN approval: {product_id!r}")
+        seen_export_hsn.add(product_id)
+        product = catalogue_by_id.get(product_id)
+        if product is None:
+            raise SystemExit(f"Export-pilot HSN approval references unknown SKU: {product_id}")
+        for key in ("hsn_code","hsn_description","hsn_confidence","hsn_classification_status","hsn_basis","hsn_review_note","hsn_reference_date"):
+            product[key] = text(approval.get(key))
+        product["hsn_research_source"] = text(export_hsn_approval.get("source"))
+        product["hsn_research_date"] = text(export_hsn_approval.get("approved_on"))
+    if len(seen_export_hsn) != 30 or catalogue_by_id.get("SVKS000290", {}).get("hsn_code") != "84212300":
+        raise SystemExit("Export-pilot HSN coverage or FF5544 code is incorrect")
+
+    # Apply auditable manual supplier-invoice matches
     # Apply auditable manual supplier-invoice matches before generating the
     # canonical catalogue projections. This overlay is idempotent: the source
     # file remains the evidence ledger, while repeated builds merge unique

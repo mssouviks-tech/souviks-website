@@ -2,7 +2,7 @@
   "schema_version": 1,
   "approved_on": "2026-12-05",
   "source": "ASK standard brake-lining technical-details workbook and current catalogue fitment audit",
-  "note": "Apply exact-source vehicle compatibility corrections. Bosch Rotating Machines, Starters and Alternators Auto Electrical Spares Manual V6.0 (2023) supports the additional model applications for SKUs SVKS000257, SVKS000259 and SVKS000260; Universal and Tractors remain compatibility-application buckets, not vehicle models. Corrected 8 December 2026: removed unsupported inherited model tags and replaced them only with the exact vehicle applications named by the cited supplier/manufacturer references; model-neutral or unresolved items retain no vehicle mapping. 19 December 2026: supplier evidence for SKU SVKS000484 (TVS Girling 29068161) identifies a Tata TML/LPO-series clutch master-cylinder assembly without a specific chassis/model or actuation configuration; the product record retains its clutch/brake hydraulic-system applications. Supplier evidence for SKU SVKS000482 (TVS Girling 29068117) identifies Tata 2515/3515. On 25 December 2026, the Souviks business owner approved adding the broader Tata LPT family label to both records while retaining their existing product identities and other model applications. This is an owner-approved family-level catalogue mapping, not a claim of fitment to every Tata LPT variant; confirm the exact series/model/year/engine and installation position before supply. The separate active SKU SVKS000119 carries the same brand part number and OE reference; these separate stock records are not merged because their catalogue pricing differs and stock-record identity needs separate review.",
+  "note": "Exact-source vehicle compatibility overrides for 30-SKU export pilot, reviewed 27-Dec-2026. Only current vehicle-master entities supported by SKU-specific evidence are shown as public compatibility chips; make/engine-only and unresolved mappings remain in application notes. Historical corrections retained from the SEO branch: Bosch Rotating Machines, Starters and Alternators Auto Electrical Spares Manual V6.0 (2023) supports additional applications for SVKS000257, SVKS000259 and SVKS000260; earlier exact-source corrections remove unsupported inherited model tags. Supplier evidence dated 19 December identifies SVKS000484 (TVS Girling 29068161) as a Tata TML/LPO-series clutch master-cylinder assembly without a specific chassis/model or actuation configuration, and identifies Tata 2515/3515 for SVKS000482 (TVS Girling 29068117). On 25 December, the Souviks business owner approved Tata LPT as an additional family-level catalogue application for both SKUs, while retaining SVKS000482's Tata 2515 and Tata 3515 applications and both product records. This does not establish fitment to every Tata LPT series, chassis or variant; confirm exact series/model/year/engine and installation position before supply. The separate active SVKS000119 stock record is not merged because its catalogue pricing differs and stock-record identity needs separate review.",
   "product_vehicle_overrides": {
     "SVKS002676": [
       "Tata 1618",
@@ -68,7 +68,9 @@
       "Tata LPT 1613"
     ],
     "SVKS000474": [
-      "Tata LPT"
+      "Tata 1510",
+      "Tata 1512",
+      "Tata LPT 1613"
     ],
     "SVKS000477": [
       "Ashok Leyland LPS 4018",
@@ -112,15 +114,67 @@
       "Tata LPK 2518"
     ],
     "SVKS001107": [],
-    "SVKS000484": [
-      "Tata LPT"
+    "SVKS000119": [
+      "Tata 2515",
+      "Tata 3515"
     ],
+    "SVKS000475": [],
+    "SVKS000478": [],
+    "SVKS000483": [
+      "Tata 1510",
+      "Tata 1512",
+      "Tata LPT 1613"
+    ],
+    "SVKS000945": [],
+    "SVKS000939": [],
+    "SVKS001020": [],
+    "SVKS001146": [],
+    "SVKS001148": [
+      "Tata 1512",
+      "Tata Prima"
+    ],
+    "SVKS000869": [],
+    "SVKS000870": [],
+    "SVKS000874": [],
+    "SVKS000875": [],
+    "SVKS000283": [],
+    "SVKS000284": [],
+    "SVKS000287": [],
+    "SVKS000289": [],
+    "SVKS000290": [
+      "Tata 3118"
+    ],
+    "SVKS000291": [],
+    "SVKS000292": [],
+    "SVKS000975": [
+      "Tata Ace",
+      "Tata 1512"
+    ],
+    "SVKS001053": [],
+    "SVKS000563": [],
+    "SVKS000225": [
+      "Tata Ace Mega"
+    ],
+    "SVKS000254": [
+      "Tata 3118",
+      "Tata Signa",
+      "Tata Prima"
+    ],
+    "SVKS000300": [
+      "Ashok Leyland U-Truck"
+    ],
+    "SVKS000335": [],
+    "SVKS000647": [],
     "SVKS000482": [
       "Tata 2515",
       "Tata 3515",
       "Tata LPT"
+    ],
+    "SVKS000484": [
+      "Tata LPT"
     ]
   },
+  "updated_on": "2026-12-27",
   "owner_decision": {
     "approved_on": "2026-12-25",
     "approver": "Souviks business owner",

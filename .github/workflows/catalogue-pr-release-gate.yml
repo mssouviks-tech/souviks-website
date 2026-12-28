@@ -292,6 +292,7 @@ jobs:
           node --check scripts/regression/account-orders-contract.cjs
           node --check scripts/regression/hsn-ecommerce-contract.cjs
           node --check scripts/regression/hsn-stock-reference-crosswalk.cjs
+          node --check scripts/regression/export-pilot-hsn-approvals.cjs
           node --check scripts/regression/supabase-lazy-loader-contract.cjs
           node --check scripts/regression/analytics-ecommerce-contract.cjs
           node scripts/regression/supabase-lazy-loader-contract.cjs
@@ -301,6 +302,7 @@ jobs:
           node scripts/regression/hsn-ecommerce-contract.cjs
           node scripts/regression/hsn-supplier-invoice-reference.cjs
           node scripts/regression/hsn-candidate-overrides.cjs
+          node scripts/regression/export-pilot-hsn-approvals.cjs
           node scripts/regression/sales-funnel-security-contract.cjs
           node scripts/regression/account-sales-funnel-shortcut-contract.cjs
           node scripts/regression/dashboard-session-startup-contract.cjs

@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "approval_status": "approved",
+  "approved_on": "2026-12-27",
+  "source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+  "description": "Internal approval of Indian eight-digit HSN codes for the 30-SKU export pilot. Not a Customs ruling, destination tariff determination, supplier stock/origin confirmation or export release.",
+  "record_count": 30,
+  "records": [
+    {
+      "id": "SVKS000119",
+      "hsn_code": "87089300",
+      "hsn_description": "Clutches and parts thereof",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000471",
+      "hsn_code": "87089300",
+      "hsn_description": "Clutches and parts thereof",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000474",
+      "hsn_code": "87089300",
+      "hsn_description": "Clutches and parts thereof",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000475",
+      "hsn_code": "87089300",
+      "hsn_description": "Clutches and parts thereof",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000477",
+      "hsn_code": "87089300",
+      "hsn_description": "Clutches and parts thereof",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000478",
+      "hsn_code": "87089300",
+      "hsn_description": "Clutches and parts thereof",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000483",
+      "hsn_code": "87089300",
+      "hsn_description": "Clutches and parts thereof",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000945",
+      "hsn_code": "84835090",
+      "hsn_description": "Other flywheels and pulleys",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000939",
+      "hsn_code": "84213990",
+      "hsn_description": "Other filtering or purifying machinery and apparatus for gases",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS001020",
+      "hsn_code": "84819090",
+      "hsn_description": "Other parts of valves",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS001146",
+      "hsn_code": "84819090",
+      "hsn_description": "Other parts of valves",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS001148",
+      "hsn_code": "84812000",
+      "hsn_description": "Valves for oleohydraulic or pneumatic transmissions",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000869",
+      "hsn_code": "40169990",
+      "hsn_description": "Other articles of vulcanised rubber",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000870",
+      "hsn_code": "84812000",
+      "hsn_description": "Valves for oleohydraulic or pneumatic transmissions",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000874",
+      "hsn_code": "40169990",
+      "hsn_description": "Other articles of vulcanised rubber",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000875",
+      "hsn_code": "84819090",
+      "hsn_description": "Other parts of valves",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000283",
+      "hsn_code": "84219900",
+      "hsn_description": "Parts of filtering or purifying machinery and apparatus",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000284",
+      "hsn_code": "84219900",
+      "hsn_description": "Parts of filtering or purifying machinery and apparatus",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000287",
+      "hsn_code": "84219900",
+      "hsn_description": "Parts of filtering or purifying machinery and apparatus",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000289",
+      "hsn_code": "84212300",
+      "hsn_description": "Oil or petrol-filters for internal combustion engines",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000290",
+      "hsn_code": "84212300",
+      "hsn_description": "Oil or petrol-filters for internal combustion engines",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000291",
+      "hsn_code": "84212300",
+      "hsn_description": "Oil or petrol-filters for internal combustion engines",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000292",
+      "hsn_code": "84212300",
+      "hsn_description": "Oil or petrol-filters for internal combustion engines",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000975",
+      "hsn_code": "84822011",
+      "hsn_description": "Tapered roller bearings (radial type), bore diameter not exceeding 50 mm",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS001053",
+      "hsn_code": "84832000",
+      "hsn_description": "Bearing housings incorporating ball or roller bearings",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000563",
+      "hsn_code": "84822090",
+      "hsn_description": "Other tapered roller bearings",
+      "hsn_confidence": "low",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000225",
+      "hsn_code": "87089400",
+      "hsn_description": "Steering wheels, steering columns and steering boxes; parts thereof",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000254",
+      "hsn_code": "87088000",
+      "hsn_description": "Suspension systems and parts thereof",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000300",
+      "hsn_code": "87088000",
+      "hsn_description": "Suspension systems and parts thereof",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    },
+    {
+      "id": "SVKS000335",
+      "hsn_code": "73209020",
+      "hsn_description": "Springpins, of iron or steel",
+      "hsn_confidence": "medium",
+      "hsn_classification_status": "classified",
+      "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+      "hsn_review_note": "",
+      "hsn_reference_date": "2026-12-27"
+    }
+  ]
+}

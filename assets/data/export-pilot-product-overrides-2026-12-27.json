@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-27",
+  "source": "Souviks technical review of exact manufacturer and brand-index evidence for the export pilot, 27 December 2026.",
+  "record_count": 26,
+  "records": [
+    {
+      "id": "SVKS000474",
+      "fields": {
+        "description": "TVS Girling 29067016 clutch master cylinder. Exact-code index lists Tata LP 1510 / 1512 / 1613; LPO 1612 / 1613 / 1618 / 1621; and LPT 2516 / 2518. Match bore, ports and mounting before ordering; Tata Ace and Intra are not supported by this reference.",
+        "applications": [
+          "Clutch Hydraulic System",
+          "Exact-code TVS Girling index, 29067016: Tata LP 1510 / LP 1512 / LP 1613; LPO 1612 / 1613 / 1618 / 1621; LPT 2516 / 2518. Confirm bore, ports and mounting."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000475",
+      "fields": {
+        "description": "TVS Girling 29067055 clutch master cylinder, indexed for Ashok Leyland U 2518 / U 2523 / U 3123 / U 3718 / U 4019 / U 4923. Existing Tata 1109 / 1210 / 1312 tags are unsupported by the exact-code index. Verify marking, bore, ports and mounting.",
+        "applications": [
+          "Clutch Hydraulic System",
+          "Exact-code evidence (TVS Girling 29067055): Ashok Leyland U 2518 / U 2523 / U 3123 / U 3718 / U 4019 / U 4923. Exact selectable U-series entities are not in current vehicle master; no public chip assigned."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000477",
+      "fields": {
+        "description": "TVS Girling 29067129 clutch master cylinder. Exact part-number index lists Ashok Leyland LPS 4018 and LPS 3516. Match bore, mounting and ports before ordering.",
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000478",
+      "fields": {
+        "description": "TVS Girling 29067429 clutch master cylinder is indexed for JanBus 12 m / Midi, specified Lynx Smart wheelbase variants and Viking 180 HP. Previous Tata 1109 / 1210 / 1312 tags are unsupported and removed. Confirm bus variant and cylinder configuration.",
+        "applications": [
+          "Clutch Hydraulic System",
+          "Exact-code TVS Girling index, 29067429: JanBus 12 m / Midi, specified Lynx Smart wheelbase variants and Viking 180 HP. No equivalent exact entities in vehicle master; no public Tata chips assigned."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000483",
+      "fields": {
+        "name": "Concentric Slave Cylinder",
+        "product_name": "Concentric Slave Cylinder",
+        "subcategory_id": "clutch-slave-cylinder",
+        "subcategory_name": "Clutch Slave Cylinder",
+        "subcategory": "Clutch Slave Cylinder",
+        "description": "TVS Girling 29068118 is a concentric clutch slave-cylinder assembly, not a master cylinder. Exact-code supplier index lists Tata LP 1510 / LP 1512 (BS II), LP 1613, LPO 1612 and LPO 1613. Verify cylinder dimensions, bellhousing and hydraulic connection.",
+        "applications": [
+          "Clutch Hydraulic System",
+          "Exact-code evidence, TVS Girling 29068118: concentric slave cylinder for Tata LP 1510 / LP 1512 (BS II) / LP 1613 / LPO 1612 / LPO 1613. Catalogue title/category corrected from master to slave cylinder."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000945",
+      "fields": {
+        "description": "Setco SF5030 is the manufacturer's 430 mm, 160-tooth flywheel for Tata 5525 BS6 LUK clutch (reference B3F20001). Former Ashok Leyland 2516 tag unsupported. Confirm flywheel face, ring gear and clutch configuration.",
+        "applications": [
+          "Clutch and Driveline System",
+          "Setco official SF5030 / B3F20001 listing: 430 mm, 160 teeth, Tata 5525 BS6 LUK clutch. Tata 5525 is not a vehicle-master entity; no public chip assigned."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000939",
+      "fields": {
+        "description": "WABCO 100304941 is a DDU-(VOSS) drying and distribution unit for TATA applications with a twin-cylinder 704 cc flange-mounted compressor. Manufacturer data: desiccant cartridge, 8.5 bar cut-out and four M22 x 1.5 ports. Make-level only; verify VOSS connections and installed DDU.",
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS001020",
+      "fields": {
+        "name": "Valve Repair Kit",
+        "product_name": "Valve Repair Kit",
+        "description": "WABCO 300003086 is a manufacturer-described “Kit: Valve” for TATA, Ashok Leyland, VECV and Swaraj Mazda twin-cylinder 704 cc flange-mounted compressor applications. Title corrected from DDU Repair Kit to Valve Repair Kit. Confirm actual kit contents and installed valve assembly; no truck model is established.",
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS001146",
+      "fields": {
+        "description": "UnoMinda MB03015008 is an SBA major repair kit with diaphragm. Listed WABCO cross-reference 300025024 / MSP 25/24 identifies the kit family but does not establish a specific Tata LPT, Ashok Leyland 2516 or Eicher Pro model. Verify installed actuator and kit contents.",
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000869",
+      "fields": {
+        "description": "WABCO 100870580 is a diaphragm for a twin-cylinder 704 cc flange-mounted compressor. Manufacturer lists TATA and Ashok Leyland make-level applications, not individual truck models. Confirm compressor series, diaphragm dimensions and material.",
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000870",
+      "fields": {
+        "description": "WABCO 300003072 is a relay-valve repair kit. WABCO lists TATA as India vehicle application; current Eicher Pro Series and broader VECV / BharatBenz claims are unsupported by this exact material. Confirm installed valve family and kit contents.",
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000874",
+      "fields": {
+        "description": "WABCO 8971200154 is a diaphragm. Current note references VECV 11.10 / 1109, but available evidence does not identify an exact chassis/model variant. Verify compressor or actuator series, diaphragm profile and installed assembly.",
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000875",
+      "fields": {
+        "name": "RG2 Relay Valve",
+        "product_name": "RG2 Relay Valve",
+        "description": "WABCO 9732980270 is an RG2 relay valve. Manufacturer supports Ashok Leyland make-level application with a twin-cylinder 704 cc flange-mounted compressor, not Ashok Leyland 2516 or Eicher Pro model tags. Verify ports, mounting and pneumatic circuit.",
+        "applications": [
+          "Pneumatic Brake System",
+          "WABCO exact 9732980270: RG2 relay valve; India application Ashok Leyland in twin-cylinder 704 cc compressor context. Two Ø8.8 mm mountings and M22 / M16 ports. Make-level only."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000283",
+      "fields": {
+        "description": "Fleetguard FF0554400 is listed by a third-party distributor as a secondary diesel filter for Tata Cummins 6B and associates it with Tata OE 278607989967. The same OE reference appears on Souviks FF5544 record SVKS000290, so confirm exact canister identity and manufacturer cross-reference before publication or fitment assignment.",
+        "applications": [
+          "Fuel Filtration System",
+          "Secondary source only: distributor associates FF0554400 with Tata Cummins 6B and OE 278607989967. This OE reference also appears on SVKS000290 / FF5544. Confirm canister and pack marking before fitment."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000284",
+      "fields": {
+        "description": "Fleetguard FS1967100 is a fuel-water separator without a drain valve for Ashok Leyland CB18 FIP CRS engine, BS IV configuration. The evidence identifies the engine/fuel system, not an exact chassis. Confirm no-drain version and installed filter head.",
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000287",
+      "fields": {
+        "name": "TC Service Kit (FF5052 + FS1275 + LF3959)",
+        "product_name": "TC Service Kit (FF5052 + FS1275 + LF3959)",
+        "description": "Fleetguard 826107400 contains FF5052 fuel filter, FS1275 fuel-water separator and LF3959 lube-oil filter. Fleetguard's 18-Jun-2018 list associates it with Cummins B-Series engine identifiers 2515 / 2516 / 3015 / 3516 / 4018 EX; these do not establish Tata 2416 chassis fitment. Confirm kit contents and engine variant.",
+        "applications": [
+          "Scheduled Engine Service",
+          "Kit contents: FF5052 fuel filter + FS1275 fuel-water separator + LF3959 lube-oil filter.",
+          "Fleetguard 18-Jun-2018 listing: Cummins B-Series engine identifiers 2515 / 2516 / 3015 / 3516 / 4018 EX; not evidence of Tata 2416 chassis fitment."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000289",
+      "fields": {
+        "name": "Fuel Filter FF5540 - Cummins B5.9 LCCR 230 HP BS III",
+        "product_name": "Fuel Filter FF5540 - Cummins B5.9 LCCR 230 HP BS III",
+        "description": "Fleetguard FF5540 is a spin-on fuel filter. Official Fleetguard equipment listing identifies Cummins B5.9 LCCR 230 HP BS III. Existing Tata 2416 / BS IV claims are not established. Match canister marking, engine variant and OE reference.",
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000290",
+      "fields": {
+        "name": "Fuel Filter FF5544 - Tata 3118 TC BS III Kit Application",
+        "product_name": "Fuel Filter FF5544 - Tata 3118 TC BS III Kit Application",
+        "description": "Fleetguard FF5544 is listed as a component of the Tata 3118 TC BS III three-piece service kit (OE 885418013118; kit 502286500). This supports kit context only, not standalone BS IV. Souviks-approved Indian HSN: 84212300. Confirm standalone filter versus kit supply.",
+        "applications": [
+          "Fuel Filtration System",
+          "Fleetguard exact FF5544 listing: component of Tata 3118 TC BS III three-piece kit (OE 885418013118; kit 502286500). Do not infer standalone BS IV fitment. Souviks-approved Indian HSN: 84212300."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000291",
+      "fields": {
+        "description": "Souviks pairs Fleetguard FF5552 with manufacturer reference FHJ01000. Fleetguard lists associate FHJ01000 with FF0555200, while FF5552 is separately identified as a CB18 CRS filter-head assembly. Part number, manufacturer reference and supplied item type conflict; hold vehicle fitment until label and invoice are reconciled.",
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000292",
+      "fields": {
+        "description": "Fleetguard FS19636 / OE F8835100 is a fuel-water separator for specified Ashok Leyland BS II / BS III applications. Fleetguard's equipment table identifies Ashok Leyland 412 TCAC (2012) and 2521 (2011), not 2516. Confirm year, engine and separator; prior 2516 tag removed.",
+        "applications": [
+          "Fuel Water Separation System",
+          "Fleetguard exact FS19636 / F8835100: Ashok Leyland 412 TCAC (2012) and 2521 (2011), BS II / BS III. No matching exact entities in vehicle master; 2516 tag removed."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS001053",
+      "fields": {
+        "description": "Texspin TX-6213WOS(2RS) is a 65 mm propeller-shaft centre-bearing assembly. Texspin's 2025–26 list identifies VECV 8035, Pro-8000, ALL-3532, 4932 and 4936. Vehicle master does not represent these exact models as selectable entities, so generic Eicher Pro Series chip removed. Verify shaft/support size.",
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000563",
+      "fields": {
+        "description": "Timken 539/532 is a tapered-roller bearing designation. Available Timken dimensional references do not establish Tata LPT fitment or a specific hub, axle or differential position for this record. Confirm full cone/cup designation, dimensions and equipment cross-reference.",
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000254",
+      "fields": {
+        "description": "JMP J1082 is a 50 mm double-pin hanger. March 2026 JMP price list names Tata 3118, 3718, Signa, 5523 and Prima series. Only current master entities Tata 3118, Signa and Prima are shown as chips. Confirm dimensions and chassis revision.",
+        "applications": [
+          "Suspension System",
+          "Leaf Spring Assembly",
+          "JMP March 2026 price list, exact J1082: Tata 3118 / 3718 / Signa / 5523 / Prima, 50 mm. Chips limited to master entities Tata 3118, Signa and Prima."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000300",
+      "fields": {
+        "name": "Double Pin Hanger U-Truck New Model 42/35 mm",
+        "product_name": "Double Pin Hanger U-Truck New Model 42/35 mm",
+        "manufacturer_part_number": "F7L07022",
+        "manufacturer_part_numbers": [
+          "F7L07022"
+        ],
+        "description": "JMP J2336 is a double-pin hanger for Ashok Leyland U-Truck new model, 42/35 mm configuration. Manufacturer cross-reference is F7L07022; previous catalogue value F7L07622 was a transcription error. Match chassis revision, pin sizes and hanger geometry.",
+        "applications": [
+          "Suspension System",
+          "Leaf Spring Assembly",
+          "JMP official listing, exact J2336: manufacturer reference F7L07022, “Double Pin Hanger Utruck NM”. Confirm 42/35 mm dimensions against revision."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000335",
+      "fields": {
+        "description": "JAI P32151D is a 32 x 151 mm spring pin. The same code appears in Souviks records SVKS000335 and SVKS000647 with conflicting former Tata / Ashok Leyland tags. Dimensions alone do not prove interchangeability. Confirm JAI drawing, pack marking, pin profile, lubrication groove and spring-eye dimensions before assigning a vehicle.",
+        "applications": [
+          "Leaf Spring Suspension System",
+          "Duplicate identity: JAI P32151D (32 x 151 mm) appears on SVKS000335 and SVKS000647. Clear model tags pending drawing/pack validation; verify profile, groove, spring-eye and axle application."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    },
+    {
+      "id": "SVKS000647",
+      "fields": {
+        "description": "JAI P32151D is a 32 x 151 mm spring pin. The same code appears in Souviks records SVKS000335 and SVKS000647 with conflicting former Tata / Ashok Leyland tags. Dimensions alone do not prove interchangeability. Confirm JAI drawing, pack marking, pin profile, lubrication groove and spring-eye dimensions before assigning a vehicle.",
+        "applications": [
+          "Front Suspension System",
+          "Duplicate identity: JAI P32151D (32 x 151 mm) also appears on SVKS000335. Clear vehicle tag pending drawing/pack validation."
+        ],
+        "catalogue_updated_at": "2026-12-27",
+        "updated_at": "2026-12-27"
+      }
+    }
+  ]
+}
