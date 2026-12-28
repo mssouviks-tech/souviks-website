@@ -243,6 +243,7 @@ jobs:
             python3 scripts/audit/test_pin_product_specs.py
             python3 scripts/audit/test_catalogue_dimension_specifications.py
             python3 scripts/audit/test_hreflang_sync.py
+            python3 scripts/audit/test_seo_contract.py
             python3 scripts/audit/critical_build.py
             python3 scripts/audit/test_legacy_product_redirects.py
             python3 scripts/audit/test_static_product_pricing.py
@@ -251,7 +252,6 @@ jobs:
             python3 scripts/audit/structured_data.py
             python3 scripts/audit/test_product_seo.py
             python3 scripts/audit/test_product_title.py
-            python3 scripts/audit/test_seo_contract.py
             python3 scripts/audit/test_product_breadcrumb_home.py
             python3 scripts/audit/test_entity_titles.py
             python3 scripts/audit/test_hsn_verification_worklist.py
