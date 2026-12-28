@@ -145,3 +145,25 @@ Current source pages:
 The official Texspin Texlube page describes the Premium Grease family and broad applications but does not publish the TXL1/TXL3 codes or the 5 kg / 10 kg part-number mapping. It therefore does not resolve the present reference collision. The dated distributor docket continues to support the historical TXL3 Superior naming pattern, but it is not current stock evidence and does not establish a Premium code.
 
 **Customer/feed risk:** the populated `SVKS000769` catalogue field must not be mistaken for a verified manufacturer MPN. The generated-page audit validates agreement between the catalogue and rendered markup; it does not independently validate the catalogue's source accuracy. Do not submit the current Premium 10 kg code as an MPN until the current pack and supplier invoice agree, and do not publish a Premium 5 kg MPN while the report identifies none.
+
+
+
+## Owner-supplied grease price and reference update — 28 December 2026
+
+The owner supplied a current Texspin Premium and Superior grease table on 28 December 2026. For Souviks' catalogue, this supersedes the unresolved TXL1/TXL3 reference assignments recorded above:
+
+| Family | Pack | Owner-supplied part reference |
+|---|---:|---|
+| Premium Grease | 5 kg | `TXL1-5IP+` |
+| Premium Grease | 10 kg | `TXL1-10IP+` |
+| Superior Grease | 1 kg | `TXL3-1SG+` |
+| Superior Grease | 2 kg | `TXL3-2SG+` |
+| Superior Grease | 3 kg | `TXL3-3SG+` |
+| Superior Grease | 5 kg | `TXL3-5SG+` |
+| Superior Grease | 7 kg | `TXL3-7SG+` |
+
+The seven active catalogue records remain separate. In particular, `SVKS000770` is Premium 5 kg and `SVKS000556` is Superior 5 kg; they must not be merged, canonicalized together or hidden. `SVKS000769` is Premium 10 kg. The public part references and Product MPN/identifier fields now use the family-specific codes above. Historical conflicting TXL3 references are removed from these records' public alternative-reference fields.
+
+The uploaded table supplies MRPs and a selling-price column. Those table selling prices imply approximately 35% off MRP. The owner separately instructed Souviks to retain each SKU's existing website discount percentage, so the production selling prices are recalculated from the new MRPs using the previously displayed percentages (37%, 15%, 20%, 25%, 46%, 13% and 19%, respectively). The source table selling prices are retained in the dated override manifest for audit, but do not replace the website selling prices.
+
+**Evidence status:** this is an owner-supplied price/reference list and an owner-approved catalogue instruction. It is sufficient to resolve Souviks' public catalogue identity and pricing fields for these SKUs. It is not represented as an independent Texspin-issued technical datasheet or physical pack-label verification. No grease chemistry, NLGI grade, performance interval or new vehicle fitment is inferred from the table.
