@@ -5541,6 +5541,14 @@ def main() -> None:
         run_name="__main__",
     )
     checkpoint("sync_product_route_projections")
+    # Product detail actions are a projection of the final embedded PDP identity.
+    # Run this after route projection so cart and enquiry references cannot lag
+    # behind owner-approved part-number overlays or final page regeneration.
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/sync_product_actions.py"),
+        run_name="__main__",
+    )
+    checkpoint("sync_product_actions")
     runpy.run_path(str(ROOT / "scripts/catalogue/validate.py"), run_name="__main__")
 
 
