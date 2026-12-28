@@ -91,10 +91,20 @@ jobs:
               "scripts/regression/lcp-diagnostic.mjs",
               "scripts/regression/lighthouse-performance-gate.py"
             ]);
+            // Only page-level HTML revisions on routes actually measured below
+            // can justify this fixed-route Lighthouse A/B. Export, legal and other
+            // unmeasured HTML pages must not trigger an unrelated product-detail TBT
+            // comparison. Shared runtime assets and the explicit runtime data set
+            // remain covered below.
+            const measuredHtmlPages = new Set([
+              "index.html",
+              "en/products.html",
+              "en/products/10-x-15-nut.html"
+            ]);
             const relevant = files
               .map(file => file.filename)
               .filter(path =>
-                /(^|\/)[^/]+\.html$/i.test(path) ||
+                measuredHtmlPages.has(path) ||
                 path.startsWith("assets/js/") ||
                 path.startsWith("assets/css/") ||
                 path.startsWith("assets/images/hero/") ||
