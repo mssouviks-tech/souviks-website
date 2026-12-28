@@ -346,6 +346,14 @@ class HreflangSynchronizationTests(unittest.TestCase):
         preview = (
             ROOT / ".github" / "workflows" / "pr-preview-performance.yml"
         ).read_text(encoding="utf-8")
+        changes_classifier = preview.split(
+            "      - name: Classify browser-visible performance changes", 1
+        )[1].split("\n  lighthouse:", 1)[0]
+        self.assertIn('if (!files) {', changes_classifier)
+        self.assertIn('core.setOutput("runtime_changed", "true");', changes_classifier)
+        self.assertIn("Running full Lighthouse validation as the safe fallback.", changes_classifier)
+        self.assertNotIn("throw lastError", changes_classifier)
+
         baseline = preview.split(
             "      - name: Build main baseline with its own catalogue pipeline", 1
         )[1].split("      - name: Start local main and PR preview servers", 1)[0]
