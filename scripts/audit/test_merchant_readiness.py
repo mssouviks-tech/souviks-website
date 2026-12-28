@@ -575,25 +575,31 @@ class MerchantReadinessTests(unittest.TestCase):
             "BOLT-1 + NUT-2",
         )
 
-    def test_reviewed_product_schema_identity_suppression_is_applied_to_merchant_audit(self) -> None:
+    def test_owner_supplied_texspin_references_are_applied_to_merchant_audit(self) -> None:
         by_id, _ = load_catalogue()
         premium_5kg = by_id["SVKS000770"]
         superior_5kg = by_id["SVKS000556"]
         premium_10kg = by_id["SVKS000769"]
 
-        self.assertTrue(premium_5kg.get("suppress_public_part_number"))
-        self.assertTrue(premium_5kg.get("suppress_product_schema_identifiers"))
-        self.assertEqual(premium_5kg.get("part_number"), "TXL 3 - 5SG + 5KG")
-        self.assertEqual(catalogue_mpn_value(premium_5kg), "")
+        # The 28 December owner-supplied reference/pricing overlay resolves the
+        # previous Premium-versus-Superior conflict. All three public references
+        # must now be distinct, unsuppressed and consistent with Product.mpn.
+        self.assertFalse(premium_5kg.get("suppress_public_part_number", False))
+        self.assertFalse(premium_5kg.get("suppress_product_schema_identifiers", False))
+        self.assertEqual(premium_5kg.get("product_name"), "Premium Grease 5KG Texspin")
+        self.assertEqual(premium_5kg.get("part_number"), "TXL1-5IP+")
+        self.assertEqual(catalogue_mpn_value(premium_5kg), "TXL1-5IP+")
 
         self.assertFalse(superior_5kg.get("suppress_public_part_number", False))
-        self.assertEqual(catalogue_mpn_value(superior_5kg), "TXL 3 - 5SG + 5KG")
+        self.assertFalse(superior_5kg.get("suppress_product_schema_identifiers", False))
+        self.assertEqual(superior_5kg.get("part_number"), "TXL3-5SG+")
+        self.assertEqual(catalogue_mpn_value(superior_5kg), "TXL3-5SG+")
 
-        self.assertTrue(premium_10kg.get("suppress_public_part_number"))
-        self.assertTrue(premium_10kg.get("suppress_product_schema_identifiers"))
-        self.assertEqual(premium_10kg.get("product_name"), "Premium Grease 10KG TXL1-10LP")
-        self.assertEqual(premium_10kg.get("part_number"), "TXL 3 - 10SG + 10KG")
-        self.assertEqual(catalogue_mpn_value(premium_10kg), "")
+        self.assertFalse(premium_10kg.get("suppress_public_part_number", False))
+        self.assertFalse(premium_10kg.get("suppress_product_schema_identifiers", False))
+        self.assertEqual(premium_10kg.get("product_name"), "Premium Grease 10KG")
+        self.assertEqual(premium_10kg.get("part_number"), "TXL1-10IP+")
+        self.assertEqual(catalogue_mpn_value(premium_10kg), "TXL1-10IP+")
 
     def test_product_schema_rejects_mpn_when_public_identity_is_suppressed(self) -> None:
         suppressed_product = dict(
@@ -723,9 +729,9 @@ class MerchantReadinessTests(unittest.TestCase):
 
         report = build_mpn_review_queue(products)
         queued = {row["product_id"]: row for row in report["items"]}
-        # SVKS000769 is also held now: its populated Premium 10 kg reference
-        # conflicts with the TXL3 Superior family in the historical supplier docket.
-        self.assertEqual(report["summary"]["active_products_missing_mpn"], 152)
+        # The 28 December owner-supplied Texspin overlay resolves the two
+        # previously held Premium references; the remaining active MPN gap is 150.
+        self.assertEqual(report["summary"]["active_products_missing_mpn"], 150)
         for product_id in held_ids:
             self.assertIn(product_id, queued)
             self.assertIsNone(queued[product_id]["mpn_candidate"], product_id)
