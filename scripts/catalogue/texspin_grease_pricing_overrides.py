@@ -196,7 +196,11 @@ def apply_texspin_grease_pricing_overrides(
             dimension_record["part_number"] = _text(record.get("part_number"))
             dimension_record["product_name"] = _text(record.get("new_product_name"))
             dimension_record["declared_net_content_source"] = "owner_supplied_texspin_grease_price_list_2026-12-28"
-            dimension_record["declared_net_content_notes"] = product_by_id[product_id]["declared_net_content_notes"]
+            dimension_record["declared_net_content_notes"] = (
+                "Declared grease fill mass only, based on the owner-supplied pack-size table. "
+                "This is not gross packaged mass or carrier billable weight; container/tin/pail "
+                "weight and outer packaging have not been added."
+            )
         dimension_path.write_text(
             json.dumps(dimension_data, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
