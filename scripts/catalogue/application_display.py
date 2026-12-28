@@ -50,3 +50,18 @@ def public_applications(value: Any) -> list[str]:
         seen.add(key)
         result.append(item)
     return result
+
+
+_EMPTY_APPLICATION_FALLBACKS = {
+    "en": "Confirm by part number",
+    "hi": "पार्ट नंबर से पुष्टि करें",
+    "bn": "পার্ট নম্বর দিয়ে নিশ্চিত করুন",
+}
+
+
+def empty_application_fallback(language: str) -> str:
+    """Return the localized public fallback when no verified application is listed."""
+    return _EMPTY_APPLICATION_FALLBACKS.get(
+        str(language or "").strip().casefold(),
+        _EMPTY_APPLICATION_FALLBACKS["en"],
+    )
