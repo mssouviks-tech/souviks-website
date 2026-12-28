@@ -87,8 +87,22 @@ def main() -> None:
         if product.get("active") is not False
         and any(str(value).strip().casefold() == "tata signa" for value in (product.get("vehicles") or []))
     ]
-    if len(products) != 96:
-        raise SystemExit(f"Expected 96 active Tata Signa products; found {len(products)}")
+    compatibility = json.loads(
+        (ROOT / "assets/data/vehicle-compatibility-overrides-2026-12-05.json").read_text(encoding="utf-8")
+    )
+    compatibility_overrides = compatibility.get("product_vehicle_overrides", {})
+    if compatibility_overrides.get("SVKS000335") != []:
+        raise SystemExit("SVKS000335 must retain its reviewed empty vehicle-compatibility override.")
+    if len(products) != 95:
+        raise SystemExit(f"Expected 95 active Tata Signa products after reviewed compatibility exclusions; found {len(products)}")
+    active_product_ids = {str(product.get("id") or "") for product in products}
+    expected_vehicle_product_ids = set(str(value) for value in (vehicle.get("products") or []))
+    if active_product_ids != expected_vehicle_product_ids:
+        raise SystemExit("Tata Signa vehicle master product IDs differ from the active catalogue compatibility mapping.")
+    if "SVKS000335" in active_product_ids:
+        raise SystemExit("SVKS000335 is explicitly excluded from Tata Signa compatibility and must not appear on its vehicle page.")
+    if vehicle.get("product_count") != len(products):
+        raise SystemExit("Tata Signa vehicle master count differs from its active catalogue compatibility mapping.")
 
     category_counts = Counter(
         str(product.get("category_id") or "").strip()
@@ -126,6 +140,8 @@ def main() -> None:
         raise SystemExit(f"Unexpected Tata Signa canonical: {parser.canonical!r}")
     if html.escape(expected_hero, quote=True) not in page:
         raise SystemExit("Generated Tata Signa first-screen copy differs from the catalogue-backed expected copy.")
+    if "SVKS000335" in page or "P32151D" in page:
+        raise SystemExit("Tata Signa page still displays a product excluded by the reviewed compatibility manifest.")
 
     expected_navigation = entity_group_navigation("vehicle", vehicle, products, "en")
     if expected_navigation not in page:
@@ -146,6 +162,14 @@ def main() -> None:
         expected_canonical = f"https://www.souviks.co.in/{language}/vehicles/tata-signa"
         if localized_parser.canonical != expected_canonical:
             raise SystemExit(f"{language} Tata Signa canonical changed unexpectedly.")
+        expected_localized_meta = entity_meta_description("vehicle", vehicle, products, language)
+        if localized_parser.meta.get("description") != expected_localized_meta:
+            raise SystemExit(f"{language} Tata Signa meta description is not synchronized with the 95-product catalogue.")
+        expected_localized_hero = localized_entity_description("vehicle", vehicle, products, language)
+        if html.escape(expected_localized_hero, quote=True) not in localized_page:
+            raise SystemExit(f"{language} Tata Signa first-screen copy is not localized or is stale.")
+        if "SVKS000335" in localized_page or "P32151D" in localized_page:
+            raise SystemExit(f"{language} Tata Signa page still displays the excluded SVKS000335 product.")
 
     print(
         "Tata Signa generated SEO output passed: "

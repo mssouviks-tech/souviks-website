@@ -207,7 +207,7 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
 
     def test_tata_signa_search_copy_reflects_pricing_coverage_and_component_groups(self) -> None:
         category_counts = (
-            ("suspension-steering", "Suspension & Steering", 55),
+            ("suspension-steering", "Suspension & Steering", 54),
             ("bearings", "Bearings", 11),
             ("electricals", "Electricals", 7),
             ("filters", "Filters", 6),
@@ -225,17 +225,17 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
                     {
                         "category_id": category_id,
                         "category_name": category_name,
-                        "selling_price": 1250 if len(products) < 94 else None,
+                        "selling_price": 1250 if len(products) < 93 else None,
                     }
                 )
 
-        self.assertEqual(len(products), 96)
-        hero = vehicle_hero_description("tata-signa", 96, 10, "Generic fallback.", products)
-        self.assertIn("96 active Tata Signa spare parts", hero)
+        self.assertEqual(len(products), 95)
+        hero = vehicle_hero_description("tata-signa", 95, 10, "Generic fallback.", products)
+        self.assertIn("95 active Tata Signa spare parts", hero)
         self.assertIn("10 catalogue categories", hero)
-        self.assertIn("Prices are displayed on 94 listings; 2 currently require a quotation.", hero)
+        self.assertIn("Prices are displayed on 93 listings; 2 currently require a quotation.", hero)
         self.assertIn(
-            "Suspension & Steering (55), Bearings (11), Electricals (7), Clutch Parts (6)",
+            "Suspension & Steering (54), Bearings (11), Electricals (7), Clutch Parts (6)",
             hero,
         )
         self.assertIn("recorded application", hero)
@@ -254,13 +254,45 @@ class LocalizedEntityDescriptionTests(unittest.TestCase):
         meta = entity_meta_description("vehicle", item, products, "en")
         self.assertEqual(
             meta,
-            "Tata Signa parts catalogue at Souviks: 96 active listings across 10 categories; "
-            "94 show prices. Confirm variant, model year, engine and axle before ordering.",
+            "Tata Signa parts catalogue at Souviks: 95 active listings across 10 categories; "
+            "93 show prices. Confirm variant, model year, engine and axle before ordering.",
         )
         self.assertLessEqual(len(meta), 158)
         self.assertNotIn("price list", meta.casefold())
 
 
+
+
+    def test_tata_signa_localized_hero_uses_corrected_95_product_coverage(self) -> None:
+        category_counts = (
+            ("suspension-steering", "Suspension & Steering", 54),
+            ("bearings", "Bearings", 11),
+            ("electricals", "Electricals", 7),
+            ("filters", "Filters", 6),
+            ("clutch-parts", "Clutch Parts", 6),
+            ("brakes", "Brakes", 4),
+            ("engine-components", "Engine Components", 3),
+            ("air-system", "Air System", 2),
+            ("cooling-system", "Cooling System", 1),
+            ("fasteners-hardware", "Fasteners & Hardware", 1),
+        )
+        products = []
+        for category_id, category_name, total in category_counts:
+            for _ in range(total):
+                products.append({
+                    "category_id": category_id,
+                    "category_name": category_name,
+                    "selling_price": 1250 if len(products) < 93 else None,
+                })
+        item = {"id": "tata-signa", "model": "Tata Signa"}
+        hindi = localized_entity_description("vehicle", item, products, "hi")
+        bengali = localized_entity_description("vehicle", item, products, "bn")
+        self.assertIn("95 सक्रिय स्पेयर पार्ट्स", hindi)
+        self.assertIn("93 लिस्टिंग पर कीमत दिखाई गई है", hindi)
+        self.assertIn("Suspension & Steering (54)", hindi)
+        self.assertIn("95টি সক্রিয় স্পেয়ার পার্ট", bengali)
+        self.assertIn("93টি লিস্টিংয়ে দাম দেখানো আছে", bengali)
+        self.assertIn("Suspension & Steering (54)", bengali)
 
     def test_tata_lpt_hero_qualifies_series_level_fitment_and_verified_groups(self) -> None:
         category_counts = (

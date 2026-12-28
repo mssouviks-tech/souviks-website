@@ -22,8 +22,8 @@
     "cutout": "/assets/images/vehicles/TATA_SIGNA/transparent-cutout.png",
     "hero": "/assets/images/vehicles/TATA_SIGNA/hero-1920x1080.webp",
     "banner": "",
-    "description": "Souviks lists 96 active Tata Signa spare parts across 10 catalogue categories. Prices are displayed on 94 listings; 2 currently require a quotation. The largest groups are Suspension & Steering (55), Bearings (11), Electricals (7), Clutch Parts (6). Check each listing's part reference and recorded application. Before ordering, share the exact Signa variant, model year, engine and axle or mounting position so fitment can be confirmed.",
-    "short_description": "Tata Signa: 96 active parts mapped across Suspension & Steering, Bearings, Electricals, Filters and more.",
+    "description": "Souviks lists 95 active Tata Signa spare parts across 10 catalogue categories. Prices are displayed on 93 listings; 2 currently require a quotation. The largest groups are Suspension & Steering (54), Bearings (11), Electricals (7), Clutch Parts (6). Check each listing's part reference and recorded application. Before ordering, share the exact Signa variant, model year, engine and axle or mounting position so fitment can be confirmed.",
+    "short_description": "Tata Signa: 95 active parts mapped across Suspension & Steering, Bearings, Electricals, Filters and more.",
     "categories": [
       {
         "id": "air-system",
@@ -155,7 +155,6 @@
       "SVKS000254",
       "SVKS000296",
       "SVKS000328",
-      "SVKS000335",
       "SVKS000366",
       "SVKS000371",
       "SVKS000380",
@@ -247,12 +246,12 @@
       "SVKS001163",
       "SVKS001164"
     ],
-    "product_count": 96,
+    "product_count": 95,
     "featured": true,
     "active": true,
     "seo": {
       "title": "Tata Signa Parts | Souviks",
-      "description": "Souviks lists 96 active Tata Signa spare parts across 10 catalogue categories. Prices are displayed on 94 listings; 2 currently require a quotation. The largest groups are Suspension & Steering (55), Bearings (11), Electricals (7), Clutch Parts (6). Check each listing's part reference and recorded application. Before ordering, share the exact Signa variant, model year, engine and axle or mounting position so fitment can be confirmed.",
+      "description": "Souviks lists 95 active Tata Signa spare parts across 10 catalogue categories. Prices are displayed on 93 listings; 2 currently require a quotation. The largest groups are Suspension & Steering (54), Bearings (11), Electricals (7), Clutch Parts (6). Check each listing's part reference and recorded application. Before ordering, share the exact Signa variant, model year, engine and axle or mounting position so fitment can be confirmed.",
       "keywords": [
         "Tata Signa",
         "commercial vehicle spare parts",

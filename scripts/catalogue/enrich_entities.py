@@ -915,6 +915,28 @@ def localized_entity_description(kind, item, products, language):
             "ভ্যারিয়েন্ট, মডেল বছর, ইঞ্জিন ও অ্যাক্সেল/মাউন্টিং অবস্থান নিশ্চিত করুন।"
         )
 
+    if kind == "vehicle" and clean(item.get("id")) == "tata-signa":
+        priced_count = count_priced_catalogue_products(products)
+        category_count = len({
+            clean(product.get("category_id") or product.get("category_name"))
+            for product in products
+            if clean(product.get("category_id") or product.get("category_name"))
+        })
+        category_summary = vehicle_category_group_summary(products, limit=4)
+        if lang == "hi":
+            return (
+                f"Souviks के कैटलॉग में Tata Signa के {count} सक्रिय स्पेयर पार्ट्स "
+                f"{category_count} श्रेणियों में सूचीबद्ध हैं। {priced_count} लिस्टिंग पर कीमत दिखाई गई है। "
+                f"प्रमुख समूह: {category_summary}। ऑर्डर से पहले सटीक Signa मॉडल, वर्ष, इंजन "
+                "और एक्सल/माउंटिंग स्थिति की पुष्टि करें।"
+            )
+        return (
+            f"Souviks-এর ক্যাটালগে Tata Signa-এর {count}টি সক্রিয় স্পেয়ার পার্ট "
+            f"{category_count}টি বিভাগে তালিকাভুক্ত রয়েছে। {priced_count}টি লিস্টিংয়ে দাম দেখানো আছে। "
+            f"প্রধান বিভাগ: {category_summary}। অর্ডারের আগে সঠিক Signa মডেল, বছর, ইঞ্জিন "
+            "ও অ্যাক্সেল/মাউন্টিং অবস্থান নিশ্চিত করুন।"
+        )
+
     if kind == "category":
         category_id = clean(item.get("id"))
         if category_id == "brakes":
