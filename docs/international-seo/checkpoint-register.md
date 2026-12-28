@@ -5,7 +5,7 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 | Checkpoint | Target window | Current status | Acceptance / exit gate |
 |---|---|---|---|
 | CP-00 Scope and baseline lock | 13–23 Dec 2026 | In Progress — worldwide scope and separate workstream confirmed; shipment-level baseline still incomplete | Global supply ambition and open worldwide enquiry intake; phased SEO investment; product/backorder and compliance rules documented; actual country shipment baseline captured |
-| CP-01 Product and export readiness | 14–27 Dec | In Progress — 27 Dec main-catalogue recheck confirms all 30 existing candidates remain active/image/priced, but 17 HSNs are provisional, 13 review_required, 15 have supplier/reference HSN differences and 3 source-code conflicts; origin, supplier route, export economics and packing data remain absent | Main catalogue primary; import-source backorders separately evidenced up to 45 days; supplier, provenance, origin, fitment, HS line, packing, quote price and margin verified per item |
+| CP-01 Product and export readiness | 14–27 Dec | In Progress — 27 Dec recheck confirms all 30 candidates active/image/priced; PR #328 records owner/accountant approval of the existing Indian eight-digit HSNs on 30/30, including FF5544 / SVKS000290 = 84212300. Supplier/reference HSN differences and source conflicts remain visible audit items; destination tariff lines, origin, supplier route, export economics and packing data remain open | Main catalogue primary; import-source backorders separately evidenced up to 45 days; supplier, provenance, origin, fitment, HS line, packing, quote price and margin verified per item |
 | CP-02 Global market and keyword validation | 28 Dec–10 Jan | In Progress — adds 2025 WITS/UN Comtrade trade proxies for India-origin clutch/brake parts to Bangladesh, Sri Lanka and Kenya plus official destination import checks on 27 Dec; Souviks shipment ledger, exact vehicle/product fitment and full competitor/keyword evidence still incomplete | Screen markets across all regions using Souviks shipment/enquiry evidence, India-origin trade data, vehicle/product fitment, import demand, freight feasibility, compliance and keyword/SERP evidence; no fixed country cap; do not score from HS trade totals alone |
 | CP-03 Global export architecture and RFQ | 11–24 Jan | In Progress — multilingual hub deployed; long-RFQ persistence fixed; PR #310 category links and PR #316 cache-version correction merged; end-to-end email/analytics and manual accessibility tests remain | English/Hindi/Bengali export pages; worldwide destination intake with 249 ISO suggestions; request-only Incoterm preference; rate-limited lead record before EmailJS; same-reference retry; 3,800-character lead-summary guard; translated privacy disclosures and explicit error/pending UI states; responsive, mailbox-delivery and staff privacy/accessibility evidence |
 | CP-04 Product/content rollout | 25 Jan–7 Feb | In Progress — two internal buyer-guide drafts prepared; internal technical review and publication approval pending | Only approved SKU/product data published; two expert-reviewed technical guides; unique destination context; internal links; no unsupported technical or authorisation claims |
@@ -73,11 +73,13 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 
 - [x] Generate a 30-record candidate pool from active catalogue rows.
 - [x] Quantify the main-branch catalogue export-readiness baseline (2,295 records; weights, dimensions, fitment, source provenance, HSN status and pricing coverage).
-- [x] Revalidate the existing 30-row candidate pool against the current main catalogue on 27 December: 30/30 are active with image and domestic price fields; all 30 still have non-final HSN status (17 provisional, 13 review_required).
+- [x] Revalidate the existing 30-row candidate pool against the current main catalogue on 27 December: 30/30 are active with image and domestic price fields.
+- [x] PR #328 records owner/accountant approval of the existing Indian eight-digit HSNs for all 30 pilot SKUs, dated 27 December 2026; FF5544 / SVKS000290 is explicitly 84212300. This is an Indian HSN approval, not a Customs ruling or destination-country tariff confirmation.
 - [x] Reconcile candidate-pool reference metadata at aggregate level: 15/30 have a supplier/reference HSN difference; 3 have conflicting source HSNs; 0/30 have a normalized country-of-origin, supplier route, export MOQ or export price; packed weight/carton dimensions remain absent.
-- [ ] Check duplicate identifiers, fitment and technical source evidence.
+- [x] Review the 30 pilot SKUs against exact-source product and vehicle-fitment evidence in PR #328; remove unsupported public vehicle chips and preserve unresolved applications as technical notes or physical/label confirmation holds.
+- [ ] Close remaining product identity/physical-marking conflicts before quoting affected SKUs.
 - [ ] Verify supplier/stock availability, brand provenance and country of origin.
-- [ ] Reconfirm HS classification at SKU level with the customs adviser/broker.
+- [x] Record owner/accountant approval of the existing Indian HSN for all 30 pilot SKUs in PR #328; [ ] obtain destination-country national tariff-line, duty and import-control confirmation from each buyer's customs broker.
 - [ ] Populate packed weight, dimensions, packaging and export quote economics.
 - [ ] Business owner and product reviewer approve the final maximum-30 pilot.
 
@@ -120,7 +122,9 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Confirm delivery, actual consignee country/address, carrier and tracking evidence; obtain the promised additional Tata 407 parts list.
 - [ ] Obtain installation feedback on booster and master cylinder before using the drawing as fitment or technical evidence.
 - [ ] Reconcile the dispatch to invoice, packing list, transport document, export declaration/shipping bill or courier-export record, payment, Incoterm, declared value and AD Code/customs evidence. The email alone does not prove export clearance.
-- [ ] Follow up the 5 December Union Bank AD Code exception request; no bank response was found in the connected mailbox through 27 December.
+- [x] Record the 5 December Union Bank AD Code exception request; the connected mailbox search through 27 December found no written bank response.
+- [x] Record owner update on 27 December: AD Code work is expected to be resolved soon.
+- [ ] Confirm AD Code issuance / ICEGATE Foreign Remittance Account registration with bank or ICEGATE evidence; until confirmed, retain the AD Code gate as pending.
 
 ## India AD Code bank resolution — 27 December 2026
 
@@ -128,7 +132,7 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [x] Check CBIC Circular 51/2026-Customs dated 1 December 2026: integrated banks can complete API-based account/IEC/PAN/AD Code verification; successful applications are auto-approved by ICEGATE. This does not override the bank's own policy or create an AD Code without bank-side issuance/mapping.
 - [x] Confirm DGoS/ICES Advisory 10/2022: multiple AD Codes and associated accounts may be registered against one IEC, with each code registered at one Customs port and made available across Customs locations.
 - [x] Confirm ECCS requires authorised couriers to enter a valid ICEGATE-registered AD Code for CBE/CSB filing; AD Code is not avoided simply by sending a parcel by courier.
-- [ ] Ask Union Bank trade-finance / AD branch to verify the existing account under the current API-linked workflow and provide the written reason / validation result for the one-year account-age restriction.
+- [ ] Obtain the bank's written response to the 5 December escalation, including the API-validation result and written reason / clause for the reported one-year account-age restriction. The owner expects the AD Code work to be resolved soon, but no issuance/registration evidence is yet on record.
 - [ ] If Union Bank declines, compare alternative active AD banks' current-account eligibility, fees, AD Code issuance, remittance and EDPMS handling; owner approval is required before opening a second account.
 - [ ] Confirm separate ICEGATE Foreign Remittance Account (AD Code) and Refund/Incentive Account requirements with the accountant for the intended IGST-paid route.
 - [ ] Reconcile the Kenya Tata 407 dispatch to actual AWB, CBE/CSB or shipping bill, LEO / customs clearance, exporter IEC, AD Code, invoice, packing list, payment route and proof of delivery before recording a compliant export.
