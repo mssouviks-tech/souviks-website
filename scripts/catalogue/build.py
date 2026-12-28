@@ -22,6 +22,7 @@ if CATALOGUE_SCRIPTS not in sys.path:
 
 from product_page_data import find_product_page_data, replace_product_page_data
 from product_identity_suppressions import apply_product_schema_identity_suppressions
+from texspin_grease_pricing_overrides import apply_texspin_grease_pricing_overrides
 
 from application_display import empty_application_fallback, public_applications
 
@@ -2395,6 +2396,11 @@ def reconcile_catalogue_projections():
     if images_quarantined:
         print(f"[catalogue images] deactivated {len(images_quarantined)} products without a valid local photo.")
         print("[catalogue images] quarantined product IDs: " + ", ".join(sorted(images_quarantined)))
+
+    # The owner-supplied TXL1 Premium / TXL3 Superior price table is
+    # authoritative for these seven active SKUs. Apply it after legacy
+    # workbook/catalogue overrides and before public products/search projections.
+    apply_texspin_grease_pricing_overrides(catalogue)
 
     apply_product_schema_identity_suppressions({
         text(product.get("id")): product for product in catalogue
