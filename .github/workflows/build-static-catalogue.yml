@@ -151,6 +151,7 @@ jobs:
           for path in (
               "scripts/catalogue/build.py",
               "scripts/catalogue/sync_final_product_title_tags.py",
+              "scripts/catalogue/sync_hreflang.py",
               "scripts/catalogue/apply_vehicle_compatibility_overrides.py",
               "scripts/catalogue/apply_seo_catalogue_slug_corrections.py",
               "scripts/catalogue/apply_def_product_accuracy_correction.py",
@@ -311,6 +312,7 @@ jobs:
             python3 scripts/audit/prepare_mobile_listing_lcp.py
             python3 scripts/js/refresh_versions.py
             python3 scripts/catalogue/sync_root_homepage.py
+            python3 scripts/catalogue/sync_hreflang.py
             node scripts/audit/sync_business_hours.mjs
             run_candidate_checks
           }
