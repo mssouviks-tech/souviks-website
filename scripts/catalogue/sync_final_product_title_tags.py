@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
-from application_display import public_applications
+from application_display import empty_application_fallback, public_applications
 from product_identity_suppressions import apply_product_schema_identity_suppressions
 from product_page_data import find_product_page_data, replace_product_page_data
 from build import suppress_public_part_number_markup
@@ -179,10 +179,10 @@ def update_description_card(page: str, label: str, description: str) -> str:
     )
 
 
-def update_application_list(page: str, labels: tuple[str, ...], applications: list[str]) -> str:
+def update_application_list(page: str, labels: tuple[str, ...], applications: list[str], language: str) -> str:
     items = "".join(
         f"<li>{html.escape(item, quote=False)}</li>" for item in applications
-    ) or "<li>Confirm by part number</li>"
+    ) or f"<li>{html.escape(empty_application_fallback(language), quote=False)}</li>"
     label_pattern = "|".join(re.escape(label) for label in labels)
     pattern = re.compile(
         r'(<div\s+class=["\'][^"\']*\bpdp-description-card\b[^"\']*["\']>'
@@ -518,7 +518,7 @@ def main() -> None:
                 APPLICATION_LABELS.get(language, APPLICATION_LABELS["en"]),
                 VEHICLE_LABELS.get(language, VEHICLE_LABELS["en"])[1],
             )
-            application_summary = ", ".join(applications[:2]) if applications else "Confirm by part number"
+            application_summary = ", ".join(applications[:2]) if applications else empty_application_fallback(language)
             page = update_row(
                 page,
                 application_labels[0],
@@ -542,6 +542,7 @@ def main() -> None:
                 page,
                 application_labels[1],
                 applications,
+                language,
             )
             page = update_vehicle_grid(page, vehicles, language)
             page = update_row(
