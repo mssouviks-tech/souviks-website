@@ -104,7 +104,7 @@ const cardNumber = (card, className) => {
 
 const catalogue = readJson("assets/data/catalogue-index.json");
 const brands = active(readJson("assets/data/brands.json"));
-const categories = active(readJson("assets/data/categories.json"));
+const categoryMaster = active(readJson("assets/data/categories.json"));
 const vehicleMaster = active(readJson("assets/data/vehicles.json"));
 const vehicles = directoryVehicles(vehicleMaster);
 const universalVehicle = vehicleMaster.find(vehicle => vehicle.id === "universal");
@@ -113,6 +113,11 @@ assert.equal(universalVehicle.entity_type, "compatibility_application", "Univers
 assert.equal(universalVehicle.indexable, false, "Universal must remain non-indexable");
 assert.ok(!vehicles.some(vehicle => vehicle.id === "universal"), "Universal must not appear among indexable vehicle-model cards");
 const products = catalogue.filter(row => row && row.id && row.active !== false);
+// The public categories directory intentionally excludes empty taxonomy entries.
+// Mirror sync_entity_directories.py: only categories referenced by an active product
+// are surfaced as cards and included in its visible/hero counters.
+const productCategoryIds = new Set(products.map(row => String(row.category_id || "").trim()).filter(Boolean));
+const categories = categoryMaster.filter(category => productCategoryIds.has(String(category.id || "").trim()));
 const productCount = products.length;
 const categoryCount = categories.length;
 const productCategoryCount = new Set(products.map(row => String(row.category_id || "").trim()).filter(Boolean)).size;
