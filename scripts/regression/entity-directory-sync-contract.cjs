@@ -149,10 +149,11 @@ for (const language of ["en", "hi", "bn"]) {
             tag.includes(attribute + '="' + value + '"') || tag.includes(attribute + "='" + value + "'");
         assert.ok(linkTags.some(tag => hasAttribute(tag, "rel", "canonical") && tag.includes(expectedUrl)),
             detailPath + " canonical must match the brand slug");
-        for (const code of ["en", "hi", "bn"]) {
+        const regionalHreflang = { en: "en-IN", hi: "hi-IN", bn: "bn-IN" };
+        for (const [code, hreflang] of Object.entries(regionalHreflang)) {
             const alternateUrl = "https://www.souviks.co.in/" + code + "/brands/" + brand.slug;
-            assert.ok(linkTags.some(tag => hasAttribute(tag, "hreflang", code) && tag.includes(alternateUrl)),
-                detailPath + " missing correct hreflang=" + code);
+            assert.ok(linkTags.some(tag => hasAttribute(tag, "hreflang", hreflang) && tag.includes(alternateUrl)),
+                detailPath + " missing correct hreflang=" + hreflang);
         }
         const defaultUrl = "https://www.souviks.co.in/en/brands/" + brand.slug;
         assert.ok(linkTags.some(tag => hasAttribute(tag, "hreflang", "x-default") && tag.includes(defaultUrl)),
