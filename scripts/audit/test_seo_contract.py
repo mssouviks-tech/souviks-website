@@ -430,9 +430,9 @@ class InternalDiscoveryTests(unittest.TestCase):
 class HreflangContractTests(unittest.TestCase):
     def test_root_homepages_share_the_expected_language_alternates(self) -> None:
         expected = {
-            "en-IN": "https://www.souviks.co.in/",
-            "bn-IN": "https://www.souviks.co.in/bn/",
-            "hi-IN": "https://www.souviks.co.in/hi/",
+            "en-in": "https://www.souviks.co.in/",
+            "bn-in": "https://www.souviks.co.in/bn/",
+            "hi-in": "https://www.souviks.co.in/hi/",
             "x-default": "https://www.souviks.co.in/",
         }
         for relative in ("index.html", "en/index.html", "bn/index.html", "hi/index.html"):
@@ -444,15 +444,15 @@ class HreflangContractTests(unittest.TestCase):
         self.assertEqual(
             product,
             {
-                "en-IN": "https://www.souviks.co.in/en/products/sample-part",
-                "bn-IN": "https://www.souviks.co.in/bn/products/sample-part",
-                "hi-IN": "https://www.souviks.co.in/hi/products/sample-part",
+                "en-in": "https://www.souviks.co.in/en/products/sample-part",
+                "bn-in": "https://www.souviks.co.in/bn/products/sample-part",
+                "hi-in": "https://www.souviks.co.in/hi/products/sample-part",
                 "x-default": "https://www.souviks.co.in/en/products/sample-part",
             },
         )
         listing = expected_hreflang(ROOT / "bn/products.html")
-        self.assertEqual(listing["bn-IN"], "https://www.souviks.co.in/bn/products")
-        self.assertEqual(listing["en-IN"], "https://www.souviks.co.in/en/products")
+        self.assertEqual(listing["bn-in"], "https://www.souviks.co.in/bn/products")
+        self.assertEqual(listing["en-in"], "https://www.souviks.co.in/en/products")
 
     def test_global_export_pages_use_global_english_and_regional_indian_language_targets(self) -> None:
         expected = {
@@ -551,8 +551,8 @@ class HreflangContractTests(unittest.TestCase):
         self.assertEqual(
             alternate_values(raw),
             {
-                "en-IN": ["https://www.souviks.co.in/en/products"],
-                "bn-IN": ["https://www.souviks.co.in/bn/products"],
+                "en-in": ["https://www.souviks.co.in/en/products"],
+                "bn-in": ["https://www.souviks.co.in/bn/products"],
             },
         )
 
@@ -562,7 +562,7 @@ class HreflangContractTests(unittest.TestCase):
             '<link rel="alternate" hreflang="en-IN" href="https://www.souviks.co.in/en/a">'
         )
         self.assertEqual(
-            alternate_values(raw)["en-IN"],
+            alternate_values(raw)["en-in"],
             [
                 "https://www.souviks.co.in/en/a",
                 "https://www.souviks.co.in/en/a",
