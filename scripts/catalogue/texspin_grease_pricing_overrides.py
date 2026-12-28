@@ -26,7 +26,7 @@ def _selling_price(mrp: int, discount_percent: int) -> int:
     return int(amount.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
-def apply_texspin_grease_pricing_overrides(catalogue: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def apply_texspin_grease_pricing_overrides(\n    catalogue: list[dict[str, Any]], *, sync_dimensions: bool = False\n) -> list[dict[str, Any]]:
     """Apply the dated owner-supplied table while preserving website discount rates.
 
     The incoming stock workbook may still contain the previous conflicting part
@@ -159,6 +159,46 @@ def apply_texspin_grease_pricing_overrides(catalogue: list[dict[str, Any]]) -> l
             "selling_price": derived_selling,
             "discount_percent": discount_int,
         })
+
+    if sync_dimensions:
+        dimension_path = ROOT / "assets" / "data" / "product-dimension-specifications.json"
+        try:
+            dimension_data = json.loads(dimension_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ValueError(f"Cannot load grease dimension manifest: {exc}") from exc
+        dimension_products = dimension_data.get("products") if isinstance(dimension_data, dict) else None
+        if not isinstance(dimension_products, list) or len(dimension_products) != dimension_data.get("records"):
+            raise ValueError("Texspin grease dimension manifest has an inconsistent product count")
+        dimension_by_id = {
+            _text(item.get("id")): item
+            for item in dimension_products
+            if isinstance(item, dict) and _text(item.get("id"))
+        }
+        for record in records:
+            product_id = _text(record.get("product_id"))
+            dimension_record = dimension_by_id.get(product_id)
+            if dimension_record is None:
+                raise ValueError(f"{product_id}: missing grease dimension-manifest record")
+            allowed_parts = {
+                _text(record.get("expected_part_number")),
+                _text(record.get("part_number")),
+            }
+            allowed_names = {
+                _text(record.get("expected_product_name")),
+                _text(record.get("new_product_name")),
+            }
+            if _text(dimension_record.get("part_number")) not in allowed_parts:
+                raise ValueError(f"{product_id}: unexpected existing dimension part reference")
+            if _text(dimension_record.get("product_name")) not in allowed_names:
+                raise ValueError(f"{product_id}: unexpected existing dimension product name")
+            dimension_record["part_number"] = _text(record.get("part_number"))
+            dimension_record["product_name"] = _text(record.get("new_product_name"))
+            dimension_record["declared_net_content_source"] = "owner_supplied_texspin_grease_price_list_2026-12-28"
+            dimension_record["declared_net_content_notes"] = product_by_id[product_id]["declared_net_content_notes"]
+        dimension_path.write_text(
+            json.dumps(dimension_data, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
 
     print(
         "Texspin grease owner-approved pricing overlay applied: "
