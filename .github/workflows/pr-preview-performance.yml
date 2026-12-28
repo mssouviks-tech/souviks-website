@@ -276,6 +276,7 @@ jobs:
           python3 scripts/audit/apply_product_image_watermarks.py
           python3 scripts/js/refresh_versions.py
           python3 scripts/catalogue/sync_root_homepage.py
+          python3 scripts/catalogue/sync_hreflang.py
           popd
 
       - name: Start local main and PR preview servers
