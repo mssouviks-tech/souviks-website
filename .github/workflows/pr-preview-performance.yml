@@ -258,6 +258,7 @@ jobs:
           python3 scripts/catalogue/sync_navigation.py
           python3 scripts/catalogue/sync_product_cards.py
           python3 scripts/catalogue/enrich_entities.py
+          python3 scripts/catalogue/sync_product_route_projections.py
           python3 scripts/catalogue/sync_final_product_title_tags.py
           python3 scripts/catalogue/generate_missing_brand_pages.py
           python3 scripts/catalogue/sync_entity_directories.py
@@ -591,6 +592,7 @@ jobs:
         run: |
           python -m py_compile \
             scripts/catalogue/enrich_entities.py \
+            scripts/catalogue/sync_product_route_projections.py \
             scripts/catalogue/product_title.py \
             scripts/catalogue/apply_seo_catalogue_slug_corrections.py \
             scripts/audit/test_seo_catalogue_slug_corrections.py \
