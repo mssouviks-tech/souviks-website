@@ -129,6 +129,19 @@ def apply_texspin_grease_pricing_overrides(catalogue: list[dict[str, Any]]) -> l
         product["discount_percent"] = discount_int
         product["discountPercent"] = discount_int
         product["description"] = _text(record.get("description"))
+        seo = product.get("seo") if isinstance(product.get("seo"), dict) else {}
+        seo["title"] = f"Texspin - {new_part} - {new_name} | Souviks"
+        seo["description"] = _text(record.get("description"))
+        seo["keywords"] = [
+            new_name,
+            new_part,
+            "commercial vehicle spare parts",
+            "truck spare parts",
+        ]
+        seo["canonical"] = (
+            f"https://www.souviks.co.in/en/products/{_text(product.get('slug'))}"
+        )
+        product["seo"] = seo
         product.pop("suppress_public_part_number", None)
         product.pop("suppress_product_schema_identifiers", None)
         product["catalogue_updated_at"] = manifest["updated_on"]
