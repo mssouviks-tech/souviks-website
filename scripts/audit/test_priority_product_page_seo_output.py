@@ -727,7 +727,7 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     self.assertIn(code, [item.get("value") for item in identifiers if isinstance(item, dict)])
 
                     product_data_match = re.search(
-                        r'window\\.SOUVIKS_PRODUCT_PAGE_DATA\\s*=\\s*(\\{.*?\\});',
+                        r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
                         html_source,
                         flags=re.S,
                     )
@@ -738,14 +738,14 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     self.assertEqual(product_data.get("manufacturer_part_numbers"), [code])
 
                     purchase_button = re.search(
-                        r'<button\\b(?=[^>]*\\bpdp-add-to-purchase-cart\\b)[^>]*>',
+                        r'<button\b(?=[^>]*\bpdp-add-to-purchase-cart\b)[^>]*>',
                         html_source,
                         flags=re.I | re.S,
                     )
                     self.assertIsNotNone(purchase_button, "Missing purchase control")
                     self.assertIn(f'data-part="{code}"', purchase_button.group(0))
                     inquiry_input = re.search(
-                        r'<input\\b(?=[^>]*\\bid=["\\']pdpInquiryPartNumber["\\'])[^>]*>',
+                        r'<input\b(?=[^>]*\bid=["\']pdpInquiryPartNumber["\'])[^>]*>',
                         html_source,
                         flags=re.I | re.S,
                     )
@@ -807,7 +807,7 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 self.assertIn(code, [item.get("value") for item in product.get("identifier", []) if isinstance(item, dict)])
 
                 product_data_match = re.search(
-                    r'window\\.SOUVIKS_PRODUCT_PAGE_DATA\\s*=\\s*(\\{.*?\\});',
+                    r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
                     html_source,
                     flags=re.S,
                 )
@@ -820,7 +820,7 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 self.assertEqual(product_data.get("manufacturer_part_numbers"), [code])
 
                 purchase_button = re.search(
-                    r'<button\\b(?=[^>]*\\bpdp-add-to-purchase-cart\\b)[^>]*>',
+                    r'<button\b(?=[^>]*\bpdp-add-to-purchase-cart\b)[^>]*>',
                     html_source,
                     flags=re.I | re.S,
                 )
@@ -828,7 +828,7 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 self.assertIn('data-id="SVKS000769"', purchase_button.group(0))
                 self.assertIn(f'data-part="{code}"', purchase_button.group(0))
                 inquiry_input = re.search(
-                    r'<input\\b(?=[^>]*\\bid=["\\']pdpInquiryPartNumber["\\'])[^>]*>',
+                    r'<input\b(?=[^>]*\bid=["\']pdpInquiryPartNumber["\'])[^>]*>',
                     html_source,
                     flags=re.I | re.S,
                 )
