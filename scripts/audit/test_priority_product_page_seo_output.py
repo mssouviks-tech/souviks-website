@@ -16,6 +16,7 @@ if CATALOGUE_SCRIPTS not in sys.path:
     sys.path.insert(0, CATALOGUE_SCRIPTS)
 
 from product_seo import schema_availability_url, schema_item_condition_url
+from sync_product_actions import render_actions, request_part_url
 
 BASE = "https://www.souviks.co.in"
 
@@ -672,6 +673,44 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 self.assertNotRegex(description, r"\(Part No\.\s*X7826200\)\s*\(Part No\.")
                 self.assertEqual(parser.metadata.get("og:description"), description)
                 self.assertEqual(parser.metadata.get("twitter:description"), description)
+
+    def test_unverified_texspin_references_are_suppressed_in_action_renderers(self) -> None:
+        for product_id, part_number in (
+            ("SVKS000769", "TXL 3 - 10SG + 10KG"),
+            ("SVKS000770", "TXL 3 - 5SG + 5KG"),
+        ):
+            product = {
+                "id": product_id,
+                "brand": "Texspin",
+                "brand_name": "Texspin",
+                "product_name": "Premium Grease",
+                "part_number": part_number,
+                "partNumber": part_number,
+                "selling_price": 100,
+                "active": True,
+                "suppress_public_part_number": True,
+                "suppress_product_schema_identifiers": True,
+            }
+            actions = render_actions(product, "en")
+            self.assertIn('data-part=""', actions)
+            self.assertNotIn(part_number, actions)
+
+            request_url = request_part_url(product, "en")
+            self.assertNotIn("part_number=", request_url)
+            self.assertNotIn(part_number.replace(" ", "%20"), request_url)
+            self.assertNotIn(part_number, request_url)
+
+        # A verified product must retain its ordinary part-number action.
+        verified = {
+            "id": "SVKS000556",
+            "brand": "Texspin",
+            "brand_name": "Texspin",
+            "product_name": "Superior Grease",
+            "part_number": "TXL 3 - 5SG + 5KG",
+            "selling_price": 100,
+            "active": True,
+        }
+        self.assertIn('data-part="TXL 3 - 5SG + 5KG"', render_actions(verified, "en"))
 
     def test_texspin_premium_and_superior_5kg_pages_are_distinct_products(self) -> None:
         pages = {
