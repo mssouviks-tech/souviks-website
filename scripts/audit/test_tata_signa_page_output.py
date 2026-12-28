@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 from enrich_entities import (  # noqa: E402
     entity_group_navigation,
     entity_meta_description,
+    localized_entity_description,
     vehicle_hero_description,
     vehicle_page_title,
 )
