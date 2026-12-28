@@ -144,6 +144,12 @@ def apply_texspin_grease_pricing_overrides(catalogue: list[dict[str, Any]]) -> l
         product["seo"] = seo
         product.pop("suppress_public_part_number", None)
         product.pop("suppress_product_schema_identifiers", None)
+        product["declared_net_content_source"] = "owner_supplied_texspin_grease_price_list_2026-12-28"
+        product["declared_net_content_notes"] = (
+            "Declared grease fill mass only, based on the owner-supplied pack-size table. "
+            "This is not gross packaged mass or carrier billable weight; container/tin/pail "
+            "weight and outer packaging have not been added."
+        )
         product["catalogue_updated_at"] = manifest["updated_on"]
 
         applied.append({
