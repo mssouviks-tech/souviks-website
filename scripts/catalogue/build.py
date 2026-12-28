@@ -1794,7 +1794,8 @@ def reconcile_catalogue_projections():
     except (OSError, json.JSONDecodeError) as exc:
         raise SystemExit(f"Invalid product MPN evidence manifest: {exc}")
     mpn_records = mpn_evidence.get("records") if isinstance(mpn_evidence, dict) else None
-    print(f"[catalogue build] MPN evidence manifest records={len(mpn_records) if isinstance(mpn_records, list) else "invalid"}", flush=True)
+    mpn_record_count = len(mpn_records) if isinstance(mpn_records, list) else -1
+    print(f"[catalogue build] MPN evidence manifest records={mpn_record_count}", flush=True)
     if (
         not isinstance(mpn_evidence, dict)
         or mpn_evidence.get("schema_version") != 1
