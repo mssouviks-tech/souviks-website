@@ -311,5 +311,52 @@ class HreflangSynchronizationTests(unittest.TestCase):
             self.assertEqual(changed_tags, 3)
             self.assertIn('hreflang="en-IN"', nested_page.read_text(encoding="utf-8"))
 
+
+    def test_release_and_publication_builds_sync_regional_hreflang_before_audits(self) -> None:
+        release = (
+            ROOT / ".github" / "workflows" / "catalogue-pr-release-gate.yml"
+        ).read_text(encoding="utf-8")
+        release_compile = release.split(
+            "      - name: Compile catalogue builders", 1
+        )[1].split("      - name: Build and validate candidate", 1)[0]
+        release_build = release.split(
+            "      - name: Build and validate candidate", 1
+        )[1]
+        self.assertIn('"scripts/catalogue/sync_hreflang.py"', release_compile)
+        self.assertLess(
+            release_build.index("python3 scripts/catalogue/sync_hreflang.py"),
+            release_build.index("python3 scripts/audit/critical_build.py"),
+        )
+
+        publisher = (
+            ROOT / ".github" / "workflows" / "build-static-catalogue.yml"
+        ).read_text(encoding="utf-8")
+        publisher_compile = publisher.split(
+            "      - name: Compile catalogue builders", 1
+        )[1].split("      - name: Require catalogue publication token", 1)[0]
+        publisher_prepare = publisher.split("          prepare_candidate() {", 1)[1].split(
+            "\\n          }", 1
+        )[0]
+        self.assertIn('"scripts/catalogue/sync_hreflang.py"', publisher_compile)
+        self.assertLess(
+            publisher_prepare.index("python3 scripts/catalogue/sync_hreflang.py"),
+            publisher_prepare.index("run_candidate_checks"),
+        )
+
+        preview = (
+            ROOT / ".github" / "workflows" / "pr-preview-performance.yml"
+        ).read_text(encoding="utf-8")
+        baseline = preview.split(
+            "      - name: Build main baseline with its own catalogue pipeline", 1
+        )[1].split("      - name: Start local main and PR preview servers", 1)[0]
+        self.assertLess(
+            baseline.index("python3 scripts/catalogue/sync_root_homepage.py"),
+            baseline.index("python3 scripts/catalogue/sync_hreflang.py"),
+        )
+        self.assertLess(
+            baseline.index("python3 scripts/catalogue/sync_hreflang.py"),
+            baseline.index("          popd"),
+        )
+
 if __name__ == "__main__":
     unittest.main()
