@@ -853,6 +853,67 @@ def validate_hreflang(path: Path, language: str, errors: list[str]) -> None:
             errors.append(f"{path.relative_to(ROOT)}: hreflang={code} {values[0]!r} != {expected_url!r}")
 
 
+
+class HTMLContractParser(html.parser.HTMLParser):
+    def __init__(self, path: Path, errors: list[str]):
+        super().__init__(convert_charrefs=True)
+        self.path = path
+        self.errors = errors
+        self.stack: list[tuple[str, int]] = []
+        self.ids: set[str] = set()
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
+        line, col = self.getpos()
+        attributes = dict(attrs)
+        element_id = text(attributes.get("id"))
+        if element_id:
+            if element_id in self.ids:
+                self.errors.append(f"{self.path.relative_to(ROOT)}:{line}: duplicate id {element_id!r}")
+            self.ids.add(element_id)
+        if tag not in VOID_TAGS:
+            self.stack.append((tag, line))
+
+    def handle_startendtag(self, tag, attrs):
+        element_id = text(dict(attrs).get("id"))
+        if element_id:
+            if element_id in self.ids:
+                self.errors.append(f"{self.path.relative_to(ROOT)}: duplicate id {element_id!r}")
+            self.ids.add(element_id)
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        line, col = self.getpos()
+        if tag in VOID_TAGS:
+            return
+        if not self.stack:
+            self.errors.append(f"{self.path.relative_to(ROOT)}:{line}: unexpected closing </{tag}>")
+            return
+        if self.stack[-1][0] == tag:
+            self.stack.pop()
+            return
+
+        # Recover so a single malformed branch does not hide later errors.
+        open_tags = [item[0] for item in self.stack]
+        if tag in open_tags:
+            self.errors.append(
+                f"{self.path.relative_to(ROOT)}:{line}: mismatched closing </{tag}>; "
+                f"open element is <{self.stack[-1][0]}>"
+            )
+            while self.stack and self.stack[-1][0] != tag:
+                self.stack.pop()
+            if self.stack:
+                self.stack.pop()
+        else:
+            self.errors.append(f"{self.path.relative_to(ROOT)}:{line}: unexpected closing </{tag}>")
+
+    def finish(self):
+        for tag, line in self.stack:
+            self.errors.append(
+                f"{self.path.relative_to(ROOT)}:{line}: unclosed <{tag}>"
+            )
+
+
 def vehicle_page_is_eligible(record: dict) -> bool:
     """Match the public vehicle detail-page and sitemap publishing threshold."""
     if (
