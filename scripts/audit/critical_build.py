@@ -520,10 +520,11 @@ def validate_homepage_url_contract(errors: list[str]) -> None:
         "bn/index.html": BASE + "/bn/",
         "hi/index.html": BASE + "/hi/",
     }
+    # hreflang_links() normalizes language keys to lowercase.
     expected_hreflang = {
-        "en-IN": BASE + "/",
-        "bn-IN": BASE + "/bn/",
-        "hi-IN": BASE + "/hi/",
+        "en-in": BASE + "/",
+        "bn-in": BASE + "/bn/",
+        "hi-in": BASE + "/hi/",
         "x-default": BASE + "/",
     }
 
