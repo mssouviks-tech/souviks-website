@@ -12,6 +12,7 @@ import json
 import re
 from pathlib import Path
 from urllib.parse import urlencode
+from product_identity_suppressions import apply_product_schema_identity_suppressions
 
 ROOT = Path(__file__).resolve().parents[2]
 LANGUAGES = ("en", "hi", "bn")
@@ -131,6 +132,10 @@ def main() -> int:
         for item in records
         if isinstance(item, dict) and item.get("id")
     }
+    # The canonical JSON deliberately retains references for internal
+    # reconciliation. Reapply the reviewed suppression manifest before
+    # generating customer-facing purchase and Request a Part controls.
+    apply_product_schema_identity_suppressions(products_by_id)
 
     updated = 0
     checked = 0
