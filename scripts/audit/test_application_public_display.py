@@ -10,7 +10,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
-from application_display import public_applications  # noqa: E402
+from application_display import empty_application_fallback, public_applications  # noqa: E402
+
+assert empty_application_fallback("en") == "Confirm by part number"
+assert empty_application_fallback("hi") == "पार्ट नंबर से पुष्टि करें"
+assert empty_application_fallback("bn") == "পার্ট নম্বর দিয়ে নিশ্চিত করুন"
+assert empty_application_fallback("unknown") == "Confirm by part number"
 
 # Internal evidence remains in the canonical catalogue but must never be part
 # of customer-facing application projections. Ordinary application names and
