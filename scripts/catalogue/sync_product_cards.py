@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 
 from product_card import product_card_html
+from product_identity_suppressions import apply_product_schema_identity_suppressions
 
 ROOT = Path(__file__).resolve().parents[2]
 LANGUAGES = ("en", "hi", "bn")
@@ -41,6 +42,10 @@ def load_products() -> list[dict]:
     ]
     if not products:
         raise ValueError("No active catalogue products found")
+    by_id = {str(item.get("id")): item for item in products}
+    # The canonical catalogue preserves unresolved references for internal use.
+    # Apply the reviewed suppression manifest before rendering public cards.
+    apply_product_schema_identity_suppressions(by_id)
     return products
 
 
