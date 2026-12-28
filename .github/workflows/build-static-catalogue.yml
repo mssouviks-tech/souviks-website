@@ -152,6 +152,7 @@ jobs:
               "scripts/catalogue/build.py",
               "scripts/catalogue/sync_final_product_title_tags.py",
               "scripts/catalogue/sync_hreflang.py",
+              "scripts/audit/test_hreflang_sync.py",
               "scripts/catalogue/apply_vehicle_compatibility_overrides.py",
               "scripts/catalogue/apply_seo_catalogue_slug_corrections.py",
               "scripts/catalogue/apply_def_product_accuracy_correction.py",
@@ -239,6 +240,7 @@ jobs:
             python3 scripts/audit/test_wabco_product_specs.py
             python3 scripts/audit/test_pin_product_specs.py
             python3 scripts/audit/test_catalogue_dimension_specifications.py
+            python3 scripts/audit/test_hreflang_sync.py
             python3 scripts/audit/critical_build.py
             python3 scripts/audit/test_legacy_product_redirects.py
             python3 scripts/audit/test_static_product_pricing.py
