@@ -541,6 +541,56 @@ class HreflangContractTests(unittest.TestCase):
 
         self.assertEqual(errors, [])
 
+    def test_critical_build_homepage_contract_uses_case_normalized_locale_codes(self) -> None:
+        alternates = {
+            "en-IN": "https://www.souviks.co.in/",
+            "bn-IN": "https://www.souviks.co.in/bn/",
+            "hi-IN": "https://www.souviks.co.in/hi/",
+            "x-default": "https://www.souviks.co.in/",
+        }
+        canonicals = {
+            "index.html": "https://www.souviks.co.in/",
+            "en/index.html": "https://www.souviks.co.in/",
+            "bn/index.html": "https://www.souviks.co.in/bn/",
+            "hi/index.html": "https://www.souviks.co.in/hi/",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            alternate_markup = "".join(
+                f'<link rel="alternate" hreflang="{code}" href="{url}">'
+                for code, url in alternates.items()
+            )
+            for relative, canonical in canonicals.items():
+                page = root / relative
+                page.parent.mkdir(parents=True, exist_ok=True)
+                metadata = ""
+                if relative == "en/index.html":
+                    metadata = (
+                        '<meta property="og:url" content="https://www.souviks.co.in/">'
+                        '<meta name="twitter:url" content="https://www.souviks.co.in/">'
+                    )
+                page.write_text(
+                    '<!doctype html><html><head>'
+                    f'<link rel="canonical" href="{canonical}">'
+                    + alternate_markup
+                    + metadata
+                    + "</head><body></body></html>",
+                    encoding="utf-8",
+                )
+
+            previous_root = critical_build.ROOT
+            previous_root_validator = critical_build.validate_root_homepage_document
+            critical_build.ROOT = root
+            critical_build.validate_root_homepage_document = lambda raw, errors: None
+            errors: list[str] = []
+            try:
+                critical_build.validate_homepage_url_contract(errors)
+            finally:
+                critical_build.ROOT = previous_root
+                critical_build.validate_root_homepage_document = previous_root_validator
+
+        self.assertEqual(errors, [])
+
     def test_alternate_parser_ignores_canonical_and_stylesheet_links(self) -> None:
         raw = (
             '<link rel="canonical" href="https://www.souviks.co.in/en/products">'
