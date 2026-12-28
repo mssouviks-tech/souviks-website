@@ -510,11 +510,11 @@ class HreflangContractTests(unittest.TestCase):
 
         self.assertEqual(errors, [])
 
-    def test_critical_build_preserves_domestic_locale_hreflang_codes(self) -> None:
+    def test_critical_build_accepts_case_normalized_domestic_locale_hreflang_codes(self) -> None:
         domestic_alternates = {
-            "en": "https://www.souviks.co.in/en/products",
-            "bn": "https://www.souviks.co.in/bn/products",
-            "hi": "https://www.souviks.co.in/hi/products",
+            "en-IN": "https://www.souviks.co.in/en/products",
+            "bn-IN": "https://www.souviks.co.in/bn/products",
+            "hi-IN": "https://www.souviks.co.in/hi/products",
             "x-default": "https://www.souviks.co.in/en/products",
         }
         with tempfile.TemporaryDirectory() as directory:
