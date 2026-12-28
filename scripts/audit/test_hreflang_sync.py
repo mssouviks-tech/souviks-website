@@ -335,7 +335,7 @@ class HreflangSynchronizationTests(unittest.TestCase):
             "      - name: Compile catalogue builders", 1
         )[1].split("      - name: Require catalogue publication token", 1)[0]
         publisher_prepare = publisher.split("          prepare_candidate() {", 1)[1].split(
-            "\\n          }\\n\\n          prepare_candidate", 1
+            "\n          }\n\n          prepare_candidate", 1
         )[0]
         self.assertIn('"scripts/catalogue/sync_hreflang.py"', publisher_compile)
         self.assertLess(
