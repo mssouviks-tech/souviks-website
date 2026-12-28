@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "catalogue"))
 
 from product_card import product_card_html  # noqa: E402
-from sync_product_actions import render_actions, replace_actions  # noqa: E402
+from sync_product_actions import render_actions, replace_actions, sync_page_actions  # noqa: E402
 
 HOME_TRACK_OPEN_RE = re.compile(
     r'''<div\b(?=[^>]*\bclass=["'][^"']*\bhome-product-track\b[^"']*["'])[^>]*>''',
@@ -144,6 +144,28 @@ def main() -> int:
         require("pdp-rfq-btn" not in page, f"{language}: page rewrite retained the RFQ control")
         require(page.count("pdp-add-to-purchase-cart") == 1, f"{language}: page rewrite did not add exactly one cart control")
 
+        # The generated PDP JSON is the final canonical page projection. Public
+        # Cart and inquiry controls must use the same reference, never stale
+        # references left in the original HTML template.
+        canonical = dict(BASE_PRODUCT, part_number="OLD-REF", partNumber="OLD-REF")
+        embedded = dict(BASE_PRODUCT, part_number="NEW-REF", partNumber="NEW-REF")
+        stale_page = (
+            'window.SOUVIKS_PRODUCT_PAGE_DATA = {"id":"SVKS_TEST_001","part_number":"NEW-REF"};'
+            '<div class="pdp-actions"><button class="pdp-rfq-btn">Add To RFQ</button></div>'
+            '<aside class="pdp-inquiry"><input id="pdpInquiryPartNumber" type="text" value="OLD-REF"></aside>'
+        )
+        synchronized = sync_page_actions(stale_page, canonical, embedded, language)
+        require('data-part="NEW-REF"' in synchronized, f"{language}: Cart payload kept a stale part reference")
+        require('id="pdpInquiryPartNumber" type="text" value="NEW-REF"' in synchronized,
+                f"{language}: inquiry form kept a stale part reference")
+
+        suppressed_embedded = dict(embedded, suppress_public_part_number=True)
+        suppressed_page = sync_page_actions(stale_page, canonical, suppressed_embedded, language)
+        require('data-part=""' in suppressed_page, f"{language}: suppressed reference leaked into Cart payload")
+        require('id="pdpInquiryPartNumber" type="text" value=""' in suppressed_page,
+                f"{language}: suppressed reference leaked into inquiry form")
+
+
         unpriced = dict(BASE_PRODUCT)
         unpriced.pop("selling_price")
         request_card = product_card_html(unpriced, language)
@@ -155,6 +177,18 @@ def main() -> int:
         request_detail = render_actions(unpriced, language)
         require("pdp-request-part-link" in request_detail, f"{language}: unpriced PDP lacks Request a Part")
         require("pdp-add-to-purchase-cart" not in request_detail, f"{language}: unpriced PDP can enter checkout")
+
+        suppressed = dict(BASE_PRODUCT, suppress_public_part_number=True)
+        suppressed_card = product_card_html(suppressed, language)
+        require("TEST-001" not in suppressed_card, f"{language}: suppressed stock reference leaked into product-card copy")
+        require('data-part=""' in suppressed_card, f"{language}: suppressed stock reference leaked into cart payload")
+        require("product-part-number-empty" in suppressed_card, f"{language}: suppressed reference should be shown as on request")
+
+        suppressed_unpriced = dict(suppressed)
+        suppressed_unpriced.pop("selling_price")
+        suppressed_request_card = product_card_html(suppressed_unpriced, language)
+        require("TEST-001" not in suppressed_request_card, f"{language}: suppressed reference leaked into Request a Part URL")
+        require("part_number=" not in suppressed_request_card, f"{language}: suppressed reference was serialized into Request a Part URL")
 
     verify_homepage_cards()
 

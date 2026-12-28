@@ -14,7 +14,7 @@ _INTERNAL_APPLICATION_NOTE_RE = re.compile(
     r"https?://"
     r"|\bsource\s*:"
     r"|\bsource[- ](?:linked|cited|backed|confirmed|reconciliation|reference)\b"
-    r"|\b(?:fitment qualification|catalogue[- ]only audit|audit note|internal note|worklist)\b"
+    r"|\b(?:fitment qualification|vehicle[- ]system qualification|catalogue[- ]only audit|audit note|internal note|worklist)\b"
     r"|\b(?:supplier\s*/\s*product[- ]code conflict|exact[- ]code source reconciliation)\b"
     r"|\b(?:application evidence|vehicle fitment evidence|fitment evidence|cross[- ]reference reconciliation)\b"
     r"|\b(?:evidence|reconciliation|reconcile|conflict(?:ing)?|discrepancy|unverified|unconfirmed)\b"
@@ -50,3 +50,18 @@ def public_applications(value: Any) -> list[str]:
         seen.add(key)
         result.append(item)
     return result
+
+
+_EMPTY_APPLICATION_FALLBACKS = {
+    "en": "Confirm by part number",
+    "hi": "पार्ट नंबर से पुष्टि करें",
+    "bn": "পার্ট নম্বর দিয়ে নিশ্চিত করুন",
+}
+
+
+def empty_application_fallback(language: str) -> str:
+    """Return the localized public fallback when no verified application is listed."""
+    return _EMPTY_APPLICATION_FALLBACKS.get(
+        str(language or "").strip().casefold(),
+        _EMPTY_APPLICATION_FALLBACKS["en"],
+    )

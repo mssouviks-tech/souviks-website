@@ -51,12 +51,12 @@ permissions:
   issues: read
 
 concurrency:
-  group: souviks-preview-performance-${{ github.event.pull_request.number || inputs.pr_number || github.ref }}
+  group: souviks-preview-performance-${{ github.workflow }}-${{ github.event.pull_request.number || inputs.pr_number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   changes:
-    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.candidate_ref != '' && inputs.pr_number != '') }}
+    if: ${{ github.event_name == 'pull_request' || github.event_name == 'workflow_call' || (github.event_name == 'workflow_dispatch' && inputs.candidate_ref != '' && inputs.pr_number != '') }}
     runs-on: ubuntu-latest
     outputs:
       runtime_changed: ${{ steps.classify.outputs.runtime_changed }}
@@ -66,17 +66,43 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            if (context.eventName === "workflow_dispatch") {
-              core.info("Manual dispatch requested for a known price-history PR candidate; run the full Lighthouse comparison.");
+            if (context.eventName === "workflow_dispatch" || context.eventName === "workflow_call") {
+              core.info("Manual or reusable validation requested for an exact PR candidate; run the full Lighthouse comparison.");
               core.setOutput("runtime_changed", "true");
               return;
             }
             const { owner, repo } = context.repo;
             const pull_number = context.payload.pull_request.number;
-            const files = await github.paginate(
-              github.rest.pulls.listFiles,
-              { owner, repo, pull_number, per_page: 100 }
-            );
+            let files;
+            let lastError;
+            for (let attempt = 1; attempt <= 4; attempt += 1) {
+              try {
+                files = await github.paginate(
+                  github.rest.pulls.listFiles,
+                  { owner, repo, pull_number, per_page: 100 }
+                );
+                break;
+              } catch (error) {
+                lastError = error;
+                const retryable = [429, 500, 502, 503, 504].includes(error.status)
+                  || /terminated|socket hang up|ECONNRESET/i.test(String(error.message || ""));
+                if (!retryable) {
+                  core.warning(`Could not classify PR file changes (HTTP ${error.status || "unknown"}). Defaulting to the full Lighthouse comparison.`);
+                  break;
+                }
+                if (attempt === 4) {
+                  core.warning(`GitHub PR file listing failed after ${attempt} attempts (HTTP ${error.status || "network"}). Defaulting to the full Lighthouse comparison.`);
+                  break;
+                }
+                core.warning(`GitHub PR file listing failed transiently (attempt ${attempt}/4, HTTP ${error.status || "network"}); retrying.`);
+                await new Promise(resolve => setTimeout(resolve, attempt * 1500));
+              }
+            }
+            if (!files) {
+              core.warning(`PR file changes could not be classified after retries: ${String(lastError?.message || "unknown error")}. Running full Lighthouse validation as the safe fallback.`);
+              core.setOutput("runtime_changed", "true");
+              return;
+            }
             const runtimeData = new Set([
               "assets/data/catalogue-index.json",
               "assets/data/catalogue-browse.json",
@@ -122,7 +148,7 @@ jobs:
   lighthouse:
     needs: changes
     # Draft product-correction PRs defer Lighthouse and deployed-preview checks until final validation.
-    if: ${{ needs.changes.outputs.runtime_changed == 'true' && (github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft)) }}
+    if: ${{ needs.changes.outputs.runtime_changed == 'true' && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -253,6 +279,8 @@ jobs:
           python3 scripts/catalogue/sync_navigation.py
           python3 scripts/catalogue/sync_product_cards.py
           python3 scripts/catalogue/enrich_entities.py
+          python3 scripts/catalogue/sync_product_route_projections.py
+          python3 scripts/catalogue/sync_final_product_title_tags.py
           python3 scripts/catalogue/generate_missing_brand_pages.py
           python3 scripts/catalogue/sync_entity_directories.py
           python3 scripts/catalogue/build_browse_index.py
@@ -269,6 +297,7 @@ jobs:
           python3 scripts/audit/apply_product_image_watermarks.py
           python3 scripts/js/refresh_versions.py
           python3 scripts/catalogue/sync_root_homepage.py
+          python3 scripts/catalogue/sync_hreflang.py
           popd
 
       - name: Start local main and PR preview servers
@@ -585,6 +614,7 @@ jobs:
         run: |
           python -m py_compile \
             scripts/catalogue/enrich_entities.py \
+            scripts/catalogue/sync_product_route_projections.py \
             scripts/catalogue/product_title.py \
             scripts/catalogue/apply_seo_catalogue_slug_corrections.py \
             scripts/audit/test_seo_catalogue_slug_corrections.py \
@@ -705,6 +735,7 @@ jobs:
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/build.py
           python3 scripts/catalogue/enrich_entities.py
+          python3 scripts/catalogue/sync_final_product_title_tags.py
           python3 scripts/catalogue/sync_hreflang.py
           node scripts/audit/sync_business_hours.mjs
           python3 scripts/audit/test_local_business_schema.py
@@ -776,6 +807,18 @@ jobs:
             "main=http://127.0.0.1:4173/en/brands/tata-genuine-parts.html" \
             "PR=http://127.0.0.1:4174/en/brands/tata-genuine-parts.html" \
             "PR-no-font-files=http://127.0.0.1:4174/en/brands/tata-genuine-parts.html"
+
+      - name: Capture full-page mobile visuals for all priority categories
+        run: node scripts/regression/mobile-visual-screenshots.mjs http://127.0.0.1:4174
+
+      - name: Upload priority-category mobile visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: priority-category-mobile-visual-${{ github.run_id }}
+          path: mobile-visual/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload Tata Genuine Parts layout-shift evidence
         if: always()

@@ -10,8 +10,9 @@ permissions:
   pull-requests: read
 
 concurrency:
+  # A newer commit supersedes validation of the previous PR head.
   group: souviks-required-pr-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   secret-scan:

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "approved_on": "2026-12-05",
   "source": "ASK standard brake-lining technical-details workbook and current catalogue fitment audit",
-  "note": "Exact-source vehicle compatibility overrides for 30-SKU export pilot, reviewed 27-Dec-2026. Only current vehicle-master entities supported by SKU-specific evidence are shown as public compatibility chips; make/engine-only and unresolved mappings remain in application notes.",
+  "note": "Exact-source vehicle compatibility overrides for 30-SKU export pilot, reviewed 27-Dec-2026. Only current vehicle-master entities supported by SKU-specific evidence are shown as public compatibility chips; make/engine-only and unresolved mappings remain in application notes. Historical corrections retained from the SEO branch: Bosch Rotating Machines, Starters and Alternators Auto Electrical Spares Manual V6.0 (2023) supports additional applications for SVKS000257, SVKS000259 and SVKS000260; earlier exact-source corrections remove unsupported inherited model tags. Supplier evidence dated 19 December identifies SVKS000484 (TVS Girling 29068161) as a Tata TML/LPO-series clutch master-cylinder assembly without a specific chassis/model or actuation configuration, and identifies Tata 2515/3515 for SVKS000482 (TVS Girling 29068117). On 25 December, the Souviks business owner approved Tata LPT as an additional family-level catalogue application for both SKUs, while retaining SVKS000482's Tata 2515 and Tata 3515 applications and both product records. This does not establish fitment to every Tata LPT series, chassis or variant; confirm exact series/model/year/engine and installation position before supply. The separate active SVKS000119 stock record is not merged because its catalogue pricing differs and stock-record identity needs separate review.",
   "product_vehicle_overrides": {
     "SVKS002676": [
       "Tata 1618",
@@ -164,7 +164,21 @@
       "Ashok Leyland U-Truck"
     ],
     "SVKS000335": [],
-    "SVKS000647": []
+    "SVKS000647": [],
+    "SVKS000482": [
+      "Tata 2515",
+      "Tata 3515",
+      "Tata LPT"
+    ],
+    "SVKS000484": [
+      "Tata LPT"
+    ]
   },
-  "updated_on": "2026-12-27"
+  "updated_on": "2026-12-27",
+  "owner_decision": {
+    "approved_on": "2026-12-25",
+    "approver": "Souviks business owner",
+    "scope": "For SVKS000482 (TVS Girling 29068117) and SVKS000484 (TVS Girling 29068161), retain each product record and add Tata LPT as an additional family-level catalogue application. Preserve SVKS000482's Tata 2515 and Tata 3515 applications.",
+    "limitation": "This owner-approved family-level catalogue mapping does not establish fitment to every Tata LPT series, chassis or variant. Confirm exact LPT model/series, year, engine and installation position against the vehicle and component before supply."
+  }
 }

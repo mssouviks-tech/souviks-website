@@ -328,7 +328,7 @@ class InternalDiscoveryTests(unittest.TestCase):
     def test_anchor_extractor_ignores_link_tags_and_non_anchor_hrefs(self) -> None:
         raw = (
             '<link rel="canonical" href="https://www.souviks.co.in/en/products">'
-            '<link rel="alternate" hreflang="bn" href="https://www.souviks.co.in/bn/products">'
+            '<link rel="alternate" hreflang="bn-IN" href="https://www.souviks.co.in/bn/products">'
             '<a href="/en/products/part">Part</a>'
             "<a href='https://www.souviks.co.in/hi/products/part'>Hindi</a>"
             '<button data-href="/en/products/other">Other</button>'
@@ -430,9 +430,9 @@ class InternalDiscoveryTests(unittest.TestCase):
 class HreflangContractTests(unittest.TestCase):
     def test_root_homepages_share_the_expected_language_alternates(self) -> None:
         expected = {
-            "en": "https://www.souviks.co.in/",
-            "bn": "https://www.souviks.co.in/bn/",
-            "hi": "https://www.souviks.co.in/hi/",
+            "en-in": "https://www.souviks.co.in/",
+            "bn-in": "https://www.souviks.co.in/bn/",
+            "hi-in": "https://www.souviks.co.in/hi/",
             "x-default": "https://www.souviks.co.in/",
         }
         for relative in ("index.html", "en/index.html", "bn/index.html", "hi/index.html"):
@@ -444,15 +444,15 @@ class HreflangContractTests(unittest.TestCase):
         self.assertEqual(
             product,
             {
-                "en": "https://www.souviks.co.in/en/products/sample-part",
-                "bn": "https://www.souviks.co.in/bn/products/sample-part",
-                "hi": "https://www.souviks.co.in/hi/products/sample-part",
+                "en-in": "https://www.souviks.co.in/en/products/sample-part",
+                "bn-in": "https://www.souviks.co.in/bn/products/sample-part",
+                "hi-in": "https://www.souviks.co.in/hi/products/sample-part",
                 "x-default": "https://www.souviks.co.in/en/products/sample-part",
             },
         )
         listing = expected_hreflang(ROOT / "bn/products.html")
-        self.assertEqual(listing["bn"], "https://www.souviks.co.in/bn/products")
-        self.assertEqual(listing["en"], "https://www.souviks.co.in/en/products")
+        self.assertEqual(listing["bn-in"], "https://www.souviks.co.in/bn/products")
+        self.assertEqual(listing["en-in"], "https://www.souviks.co.in/en/products")
 
     def test_global_export_pages_use_global_english_and_regional_indian_language_targets(self) -> None:
         expected = {
@@ -510,11 +510,11 @@ class HreflangContractTests(unittest.TestCase):
 
         self.assertEqual(errors, [])
 
-    def test_critical_build_preserves_domestic_locale_hreflang_codes(self) -> None:
+    def test_critical_build_accepts_case_normalized_domestic_locale_hreflang_codes(self) -> None:
         domestic_alternates = {
-            "en": "https://www.souviks.co.in/en/products",
-            "bn": "https://www.souviks.co.in/bn/products",
-            "hi": "https://www.souviks.co.in/hi/products",
+            "en-IN": "https://www.souviks.co.in/en/products",
+            "bn-IN": "https://www.souviks.co.in/bn/products",
+            "hi-IN": "https://www.souviks.co.in/hi/products",
             "x-default": "https://www.souviks.co.in/en/products",
         }
         with tempfile.TemporaryDirectory() as directory:
@@ -541,28 +541,78 @@ class HreflangContractTests(unittest.TestCase):
 
         self.assertEqual(errors, [])
 
+    def test_critical_build_homepage_contract_uses_case_normalized_locale_codes(self) -> None:
+        alternates = {
+            "en-IN": "https://www.souviks.co.in/",
+            "bn-IN": "https://www.souviks.co.in/bn/",
+            "hi-IN": "https://www.souviks.co.in/hi/",
+            "x-default": "https://www.souviks.co.in/",
+        }
+        canonicals = {
+            "index.html": "https://www.souviks.co.in/",
+            "en/index.html": "https://www.souviks.co.in/",
+            "bn/index.html": "https://www.souviks.co.in/bn/",
+            "hi/index.html": "https://www.souviks.co.in/hi/",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            alternate_markup = "".join(
+                f'<link rel="alternate" hreflang="{code}" href="{url}">'
+                for code, url in alternates.items()
+            )
+            for relative, canonical in canonicals.items():
+                page = root / relative
+                page.parent.mkdir(parents=True, exist_ok=True)
+                metadata = ""
+                if relative == "en/index.html":
+                    metadata = (
+                        '<meta property="og:url" content="https://www.souviks.co.in/">'
+                        '<meta name="twitter:url" content="https://www.souviks.co.in/">'
+                    )
+                page.write_text(
+                    '<!doctype html><html><head>'
+                    f'<link rel="canonical" href="{canonical}">'
+                    + alternate_markup
+                    + metadata
+                    + "</head><body></body></html>",
+                    encoding="utf-8",
+                )
+
+            previous_root = critical_build.ROOT
+            previous_root_validator = critical_build.validate_root_homepage_document
+            critical_build.ROOT = root
+            critical_build.validate_root_homepage_document = lambda raw, errors: None
+            errors: list[str] = []
+            try:
+                critical_build.validate_homepage_url_contract(errors)
+            finally:
+                critical_build.ROOT = previous_root
+                critical_build.validate_root_homepage_document = previous_root_validator
+
+        self.assertEqual(errors, [])
+
     def test_alternate_parser_ignores_canonical_and_stylesheet_links(self) -> None:
         raw = (
             '<link rel="canonical" href="https://www.souviks.co.in/en/products">'
             '<link rel="stylesheet" href="/assets/site.css">'
-            '<link rel="alternate" hreflang="en" href="https://www.souviks.co.in/en/products">'
-            '<link rel="alternate" hreflang="bn" href="https://www.souviks.co.in/bn/products">'
+            '<link rel="alternate" hreflang="en-IN" href="https://www.souviks.co.in/en/products">'
+            '<link rel="alternate" hreflang="bn-IN" href="https://www.souviks.co.in/bn/products">'
         )
         self.assertEqual(
             alternate_values(raw),
             {
-                "en": ["https://www.souviks.co.in/en/products"],
-                "bn": ["https://www.souviks.co.in/bn/products"],
+                "en-in": ["https://www.souviks.co.in/en/products"],
+                "bn-in": ["https://www.souviks.co.in/bn/products"],
             },
         )
 
     def test_alternate_parser_preserves_duplicate_values_for_validation(self) -> None:
         raw = (
-            '<link rel="alternate" hreflang="en" href="https://www.souviks.co.in/en/a">'
-            '<link rel="alternate" hreflang="en" href="https://www.souviks.co.in/en/a">'
+            '<link rel="alternate" hreflang="en-IN" href="https://www.souviks.co.in/en/a">'
+            '<link rel="alternate" hreflang="en-IN" href="https://www.souviks.co.in/en/a">'
         )
         self.assertEqual(
-            alternate_values(raw)["en"],
+            alternate_values(raw)["en-in"],
             [
                 "https://www.souviks.co.in/en/a",
                 "https://www.souviks.co.in/en/a",

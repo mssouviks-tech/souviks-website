@@ -13,6 +13,7 @@ on:
       - opened
       - synchronize
       - reopened
+      - ready_for_review
   workflow_dispatch:
     inputs:
       force_run:
@@ -29,7 +30,9 @@ permissions:
   issues: read
 
 concurrency:
+  # Validate the newest PR #291 head; older aggregate runs become obsolete on synchronize.
   group: souviks-pr-291-auto-validation
+  # Scheduled polls must not cancel a validation already running for this head.
   cancel-in-progress: false
 
 jobs:
@@ -41,6 +44,10 @@ jobs:
       candidate_ref: ${{ steps.select.outputs.candidate_ref }}
       base_ref: ${{ steps.select.outputs.base_ref }}
       check_run_id: ${{ steps.select.outputs.check_run_id }}
+      business_check_run_id: ${{ steps.select.outputs.business_check_run_id }}
+      regression_check_run_id: ${{ steps.select.outputs.regression_check_run_id }}
+      javascript_check_run_id: ${{ steps.select.outputs.javascript_check_run_id }}
+      secret_check_run_id: ${{ steps.select.outputs.secret_check_run_id }}
       should_run: ${{ steps.select.outputs.should_run }}
     steps:
       - name: Select current PR head and create aggregate check
@@ -115,6 +122,33 @@ jobs:
               }
             });
 
+            // The repository's classic branch protection still requires these four
+            // historical check-run names. The reusable workflows now publish fully
+            // qualified names, so create exact-name compatibility checks and only
+            // complete them after their corresponding real workflows have finished.
+            const requiredContexts = [
+              { key: "business_check_run_id", name: "Business and Accessibility Contract" },
+              { key: "regression_check_run_id", name: "Final Regression Matrix" },
+              { key: "javascript_check_run_id", name: "JavaScript Architecture" },
+              { key: "secret_check_run_id", name: "Secret Scan" }
+            ];
+
+            for (const context of requiredContexts) {
+              const alias = await github.rest.checks.create({
+                owner,
+                repo,
+                name: context.name,
+                head_sha: candidateSha,
+                status: "in_progress",
+                started_at: new Date().toISOString(),
+                output: {
+                  title: "Validation started",
+                  summary: `Waiting for the corresponding PR #291 validation workflow: ${context.name}.`
+                }
+              });
+              core.setOutput(context.key, String(alias.data.id));
+            }
+
             core.setOutput("candidate_ref", candidateSha);
             core.setOutput("base_ref", baseSha);
             core.setOutput("check_run_id", String(created.data.id));
@@ -179,6 +213,10 @@ jobs:
         uses: actions/github-script@v7
         env:
           CHECK_RUN_ID: ${{ needs.discover.outputs.check_run_id }}
+          BUSINESS_CHECK_RUN_ID: ${{ needs.discover.outputs.business_check_run_id }}
+          REGRESSION_CHECK_RUN_ID: ${{ needs.discover.outputs.regression_check_run_id }}
+          JAVASCRIPT_CHECK_RUN_ID: ${{ needs.discover.outputs.javascript_check_run_id }}
+          SECRET_CHECK_RUN_ID: ${{ needs.discover.outputs.secret_check_run_id }}
           CANDIDATE_REF: ${{ needs.discover.outputs.candidate_ref }}
           JOB_RESULTS: ${{ toJson(needs) }}
         with:
@@ -197,6 +235,48 @@ jobs:
             const summary = failed.length === 0
               ? `All five automated validation workflows passed for PR #291 at ${process.env.CANDIDATE_REF}.`
               : `The following validation workflows did not pass: ${failed.join(", ")}. Review their individual job logs before changing product data or attempting a release.`;
+
+            const compatibilityChecks = [
+              {
+                name: "Business and Accessibility Contract",
+                job: "business-accessibility-contract",
+                id: process.env.BUSINESS_CHECK_RUN_ID
+              },
+              {
+                name: "Final Regression Matrix",
+                job: "final-regression-matrix",
+                id: process.env.REGRESSION_CHECK_RUN_ID
+              },
+              {
+                name: "JavaScript Architecture",
+                job: "refactor-static-javascript",
+                id: process.env.JAVASCRIPT_CHECK_RUN_ID
+              },
+              {
+                name: "Secret Scan",
+                job: "secret-scan",
+                id: process.env.SECRET_CHECK_RUN_ID
+              }
+            ];
+
+            for (const check of compatibilityChecks) {
+              const jobResult = results[check.job]?.result;
+              // A missing, skipped, cancelled or failed real workflow must never
+              // be translated into a green required check.
+              const checkConclusion = jobResult === "success" ? "success" : "failure";
+              await github.rest.checks.update({
+                owner,
+                repo,
+                check_run_id: Number(check.id),
+                status: "completed",
+                conclusion: checkConclusion,
+                completed_at: new Date().toISOString(),
+                output: {
+                  title: checkConclusion === "success" ? "Required validation passed" : "Required validation failed",
+                  summary: `${check.name} compatibility check mirrors the ${check.job} workflow result (${jobResult || "missing"}).`
+                }
+              });
+            }
 
             await github.rest.checks.update({
               owner,

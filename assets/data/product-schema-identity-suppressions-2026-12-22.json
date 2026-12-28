@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-23",
+  "scope": "suppress_unverified_conflicting_product_schema_identifiers",
+  "record_count": 0,
+  "records": [],
+  "notes": "On 28 December 2026 the owner supplied the current Texspin grease price/reference table, which distinguishes Premium TXL1/IP+ from Superior TXL3/SG+. The two Premium SKUs are no longer suppressed; their product identity and MPN fields are populated from the owner-approved grease pricing overlay."
+}

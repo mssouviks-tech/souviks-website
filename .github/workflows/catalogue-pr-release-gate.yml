@@ -78,6 +78,9 @@ jobs:
           import py_compile
           for path in (
               "scripts/catalogue/build.py",
+              "scripts/catalogue/sync_product_route_projections.py",
+              "scripts/catalogue/sync_hreflang.py",
+              "scripts/catalogue/sync_final_product_title_tags.py",
               "scripts/catalogue/apply_sku_audit_overrides.py",
               "scripts/catalogue/apply_global_availability_once.py",
               "scripts/catalogue/build_browse_index.py",
@@ -87,6 +90,23 @@ jobs:
               "scripts/catalogue/application_display.py",
               "scripts/catalogue/product_seo.py",
               "scripts/catalogue/product_title.py",
+              "scripts/catalogue/texspin_grease_pricing_overrides.py",
+              "scripts/audit/test_texspin_grease_overrides.py",
+              "scripts/catalogue/apply_seo_catalogue_slug_corrections.py",
+              "scripts/catalogue/apply_def_product_accuracy_correction.py",
+              "scripts/catalogue/apply_product_description_overrides.py",
+              "scripts/catalogue/apply_vehicle_compatibility_overrides.py",
+              "scripts/audit/test_seo_catalogue_slug_corrections.py",
+              "scripts/audit/test_def_product_page_output.py",
+              "scripts/audit/test_entity_category_rendered_output.py",
+              "scripts/audit/test_entity_group_navigation.py",
+              "scripts/audit/test_entity_localized_copy.py",
+              "scripts/audit/test_pdp_inquiry_handoff.py",
+              "scripts/audit/test_hreflang_sync.py",
+              "scripts/audit/test_local_business_schema.py",
+              "scripts/audit/test_priority_product_page_seo_output.py",
+              "scripts/audit/test_production_browser_lcp_gate.py",
+              "scripts/audit/test_seo_product_slug_overrides.py",
               "scripts/catalogue/price_history_markup.py",
               "scripts/catalogue/sync_supabase_module.py",
               "scripts/audit/test_price_history_markup.py",
@@ -159,7 +179,12 @@ jobs:
           python3 scripts/catalogue/apply_leykart_catalogue_import.py
           python3 scripts/catalogue/apply_sku_audit_overrides.py
           python3 scripts/catalogue/apply_global_availability_once.py
+          python3 scripts/catalogue/apply_seo_catalogue_slug_corrections.py
+          python3 scripts/catalogue/apply_def_product_accuracy_correction.py
+          python3 scripts/catalogue/apply_product_description_overrides.py
+          python3 scripts/catalogue/apply_vehicle_compatibility_overrides.py
           python3 scripts/audit/test_product_page_json_extraction.py
+          python3 scripts/audit/test_texspin_grease_overrides.py
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/build.py
           python3 scripts/audit/test_product_svg_image_validation.py
@@ -172,6 +197,7 @@ jobs:
           python3 scripts/catalogue/sync_navigation.py
           python3 scripts/catalogue/sync_product_cards.py
           python3 scripts/catalogue/enrich_entities.py
+          python3 scripts/catalogue/sync_final_product_title_tags.py
           python3 scripts/catalogue/generate_missing_brand_pages.py
           python3 scripts/catalogue/sync_entity_directories.py
           python3 scripts/audit/vehicle_application_coverage.py --out-dir artifacts/vehicle-application-audit
@@ -190,6 +216,10 @@ jobs:
           python3 scripts/audit/apply_product_image_watermarks.py
           python3 scripts/js/refresh_versions.py
           python3 scripts/catalogue/sync_root_homepage.py
+          node scripts/audit/sync_business_hours.mjs
+          python3 scripts/catalogue/sync_product_route_projections.py
+          python3 scripts/catalogue/sync_hreflang.py
+          python3 scripts/audit/test_hreflang_sync.py
 
           python3 scripts/catalogue/validate.py
           python3 scripts/audit/catalogue_parity.py
@@ -199,6 +229,10 @@ jobs:
           python3 scripts/audit/test_product_weight_estimates.py
           python3 scripts/audit/test_wabco_product_specs.py
           python3 scripts/audit/test_pin_product_specs.py
+          python3 scripts/audit/test_seo_contract.py
+          # Re-sync PDP Cart/inquiry identities after every final HTML transform,
+          # then run the blocking site contract on the exact final markup.
+          python3 scripts/catalogue/sync_product_actions.py
           python3 scripts/audit/critical_build.py
           python3 scripts/audit/test_legacy_product_redirects.py
           python3 scripts/audit/test_static_product_pricing.py
@@ -206,7 +240,18 @@ jobs:
           python3 scripts/audit/test_navigation_dropdowns.py
           python3 scripts/audit/test_product_seo.py
           python3 scripts/audit/test_product_title.py
-          python3 scripts/audit/test_seo_contract.py
+          python3 scripts/audit/test_def_product_page_output.py
+          python3 scripts/audit/test_entity_category_rendered_output.py
+          python3 scripts/audit/test_entity_group_navigation.py
+          python3 scripts/audit/test_entity_localized_copy.py
+          python3 scripts/audit/test_pdp_inquiry_handoff.py
+          python3 scripts/audit/test_local_business_schema.py
+          node --check scripts/audit/sync_business_hours.mjs
+          node scripts/audit/test_business_hours_consistency.mjs
+          python3 scripts/audit/test_priority_product_page_seo_output.py
+          python3 scripts/audit/test_production_browser_lcp_gate.py
+          python3 scripts/audit/test_seo_product_slug_overrides.py
+          python3 scripts/audit/test_seo_catalogue_slug_corrections.py
           python3 scripts/audit/test_product_breadcrumb_home.py
           python3 scripts/audit/test_entity_titles.py
           python3 scripts/audit/test_vehicle_page_layout.py

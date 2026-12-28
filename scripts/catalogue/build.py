@@ -21,8 +21,10 @@ if CATALOGUE_SCRIPTS not in sys.path:
     sys.path.insert(0, CATALOGUE_SCRIPTS)
 
 from product_page_data import find_product_page_data, replace_product_page_data
+from product_identity_suppressions import apply_product_schema_identity_suppressions
+from texspin_grease_pricing_overrides import apply_texspin_grease_pricing_overrides
 
-from application_display import public_applications
+from application_display import empty_application_fallback, public_applications
 
 from product_seo import (
     build_factual_product_description,
@@ -30,9 +32,14 @@ from product_seo import (
     build_product_schema_description,
     is_weak_product_description,
     schema_availability_url,
+    schema_item_condition_url,
+    sync_product_offer_facts_markup,
+    sync_product_page_identity_markup,
+    sync_product_page_vehicle_summary_markup,
 )
 from product_title import (
     build_product_page_title,
+    seo_product_name_for_title,
     unique_vehicle_title_variants,
 )
 from price_history_markup import replace_pdp_pricing_block
@@ -40,6 +47,80 @@ from internal_redirects import compile_exact_redirect_rewriter
 
 BASE = "https://www.souviks.co.in"
 
+
+def strip_pdp_inquiry_field_names(source: str) -> str:
+    """Prevent PDP enquiry fields from being serialized into native GET URLs.
+
+    The enquiry handler reads these controls by their stable IDs. Removing
+    their HTML name attributes makes a fallback browser form submission unable
+    to put customer-entered values into the address bar or GA4 page location.
+    """
+    import re
+
+    aside_pattern = re.compile(
+        r'(<aside\b[^>]*>)([\s\S]*?)(</aside\s*>)',
+        flags=re.I,
+    )
+
+    def clean_aside(match: re.Match[str]) -> str:
+        opening, body, closing = match.groups()
+        if not re.search(
+            r'\bclass\s*=\s*(?:"[^"]*\bpdp-inquiry\b[^"]*"|\'[^\']*\bpdp-inquiry\b[^\']*\')',
+            opening,
+            flags=re.I,
+        ):
+            return match.group(0)
+
+        def clean_control(control_match: re.Match[str]) -> str:
+            return re.sub(
+                r'\s+name\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)',
+                "",
+                control_match.group(0),
+                flags=re.I,
+            )
+
+        def force_post(form_match: re.Match[str]) -> str:
+            form_opening = form_match.group(0)
+            method_pattern = r"""\bmethod\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)"""
+            if re.search(method_pattern, form_opening, flags=re.I):
+                return re.sub(method_pattern, 'method="post"', form_opening, count=1, flags=re.I)
+            return re.sub(
+                r"\s*/?>$",
+                lambda match: ' method="post"' + match.group(0),
+                form_opening,
+                count=1,
+            )
+
+        # Fail closed if the JavaScript handoff is unavailable: the PDP form
+        # must never serialize customer-entered fields into a native GET URL.
+        body = re.sub(r"<form\b[^>]*>", force_post, body, count=1, flags=re.I)
+
+        body = re.sub(
+            r'<(?:input|textarea|select)\b[^>]*>',
+            clean_control,
+            body,
+            flags=re.I,
+        )
+        return opening + body + closing
+
+    return aside_pattern.sub(clean_aside, source)
+
+
+def suppress_public_part_number_markup(source_html: str) -> str:
+    """Remove an unverified part reference from PDP purchase and inquiry controls."""
+    import re
+
+    def blank_attribute(match: re.Match[str]) -> str:
+        return match.group(1) + '""'
+
+    source_html = re.sub(
+        r'(<button\b(?=[^>]*\bpdp-add-to-purchase-cart\b)[^>]*\bdata-part=)(["\']).*?\2',
+        blank_attribute, source_html, flags=re.I | re.S,
+    )
+    return re.sub(
+        r'(<input\b(?=[^>]*\bid=["\']pdpInquiryPartNumber["\'])[^>]*\bvalue=)(["\']).*?\2',
+        blank_attribute, source_html, flags=re.I | re.S,
+    )
 
 def valid_product_image(path: pathlib.Path) -> bool:
     """Validate a local product image, including safe, well-formed SVG assets."""
@@ -244,6 +325,30 @@ def reconcile_catalogue_projections():
 
     # Import the versioned Fleetguard additions manifest before projections are built.
     runpy.run_path(str(ROOT / "scripts/catalogue/apply_fleetguard_additions.py"), run_name="__main__")
+
+    # Apply the dated owner-approved availability declaration to the exact active SKU snapshot.
+    # This runs after Fleetguard additions so the 2,280-ID approval must match the full catalogue.
+    # Keep this before product projection and page rendering to align GMC feed facts, Product JSON-LD and visible PDP status.
+    # This is a dated owner declaration, not a stock-quantity sync; Merchant Center still needs its source feed refreshed.
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_owner_approved_product_availability.py"),
+        run_name="__main__",
+    )
+
+    # Keep corrected factual descriptions synchronized across the canonical,
+    # public product and search projections before any pages are regenerated.
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_product_description_overrides.py"),
+        run_name="__main__",
+    )
+
+    # Apply the explicit owner-approved Tata LPT family-level mappings before
+    # regenerating product pages/search projections. The overlay validates the
+    # source-bound descriptions and preserves all existing model applications.
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_vehicle_compatibility_overrides.py"),
+        run_name="__main__",
+    )
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
 
     def text(v):
@@ -1001,6 +1106,7 @@ def reconcile_catalogue_projections():
         "SVKS000947": "texspin-tx-6638sc-clutch-release-bearing-ashok-leyland-31ton",
         "SVKS000998": "texspin-tx-6647sc-clutch-release-bearing-ashok-leyland-1616",
         "SVKS000047": "sbam495-10-inch-center-bolt-5-8-leyland-u-truck",
+        "SVKS000142": "50-mm-bell-crank-washer-6mm-thickness",
     }
 
     slug_seen = set()
@@ -1454,7 +1560,7 @@ def reconcile_catalogue_projections():
 
         if wabco_changed:
             CATALOGUE_PATH.write_text(
-                json.dumps(catalogue, ensure_ascii=False, indent=2) + "\\n",
+                json.dumps(catalogue, ensure_ascii=False, indent=2) + chr(10),
                 encoding="utf-8",
             )
 
@@ -1721,7 +1827,416 @@ def reconcile_catalogue_projections():
             current["catalogue_updated_at"] = text(override.get("updated_at")) or text(current.get("catalogue_updated_at"))
     
         CATALOGUE_PATH.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    
+
+    # Re-apply the approved SEO slug, description and fitment overlays after
+    # legacy stock-sheet overrides; those rows can contain stale public metadata.
+    # The dated owner-approved manifests remain authoritative for these fields.
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_seo_catalogue_slug_corrections.py"),
+        run_name="__main__",
+    )
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_def_product_accuracy_correction.py"),
+        run_name="__main__",
+    )
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_product_description_overrides.py"),
+        run_name="__main__",
+    )
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/apply_vehicle_compatibility_overrides.py"),
+        run_name="__main__",
+    )
+    catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+
+    # Apply source-backed manufacturer MPN evidence after the legacy stock-sheet
+    # overrides. The earlier position allowed blank imported values to erase
+    # source-verified MPNs just before the canonical product projections were built.
+    # Apply source-backed MPN evidence through a dated, idempotent overlay.
+    # Codes remain available to Product.mpn while the visible part-number row,
+    # title and meta description remain suppressed when disclosure is not approved.
+    print("[catalogue build] entering source-backed MPN evidence overlay", flush=True)
+    mpn_evidence_path = ROOT / "assets/data/product-mpn-evidence-2026-12-19.json"
+    try:
+        mpn_evidence = json.loads(mpn_evidence_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Invalid product MPN evidence manifest: {exc}")
+    mpn_records = mpn_evidence.get("records") if isinstance(mpn_evidence, dict) else None
+    mpn_record_count = len(mpn_records) if isinstance(mpn_records, list) else -1
+    print(f"[catalogue build] MPN evidence manifest records={mpn_record_count}", flush=True)
+    if (
+        not isinstance(mpn_evidence, dict)
+        or mpn_evidence.get("schema_version") != 1
+        or mpn_evidence.get("reviewed_on") not in {"2026-12-19", "2026-12-20"}
+        or mpn_evidence.get("scope") != "explicit_manufacturer_part_number_evidence"
+        or not isinstance(mpn_records, list)
+        or len(mpn_records) != mpn_evidence.get("record_count")
+    ):
+        raise SystemExit("Product MPN evidence manifest has an unsupported schema or record count")
+
+    mpn_catalogue_by_id = {
+        text(product.get("id")): product
+        for product in catalogue
+        if isinstance(product, dict) and text(product.get("id"))
+    }
+    tvs_sfl_approvals = {
+        "SVKS000067": {
+            "part_number": "M19560-0200",
+            "product_name": "16 x 1.5 x 143 bolt",
+            "catalogue_product_name": "Third Arm Bolt (Small) (1312 ONLY)",
+            "catalogue_dimensions": "M16X1.5X143",
+            "dimensions": {
+                "Nominal thread diameter": 16,
+                "Thread pitch": 1.5,
+                "Nominal bolt length": 143,
+            },
+        },
+        "SVKS000069": {
+            "part_number": "M19570-0200",
+            "product_name": "16 x 1.5 x 174 bolt",
+            "catalogue_product_name": "Third Arm Bolt (Big) (1312 ONLY)",
+            "catalogue_dimensions": "M16X1.5X174",
+            "dimensions": {
+                "Nominal thread diameter": 16,
+                "Thread pitch": 1.5,
+                "Nominal bolt length": 174,
+            },
+        },
+    }
+    seen_mpn_ids = set()
+    applied_mpn_count = 0
+    for approval in mpn_records:
+        if not isinstance(approval, dict):
+            raise SystemExit("Every product MPN evidence record must be an object")
+        product_id = text(approval.get("product_id"))
+        part_number = text(approval.get("part_number"))
+        source_type = text(approval.get("source_type"))
+        if (
+            not product_id
+            or product_id in seen_mpn_ids
+            or not part_number
+            or source_type not in {
+                "manufacturer_catalogue_visual_match",
+                "uploaded_tvs_catalogue_exact_dimension_match",
+                "sfl_standard_hex_bolt_grade_match",
+                "uploaded_sfl_catalogue_bolt_nut_pair",
+            }
+            or text(approval.get("confidence")) != "high"
+            or text(approval.get("field_to_update")) != "manufacturer_part_number"
+            or (
+                source_type != "uploaded_sfl_catalogue_bolt_nut_pair"
+                and text(approval.get("public_part_number_disclosure")) != "suppress_visible_and_meta"
+            )
+            or (
+                source_type == "uploaded_sfl_catalogue_bolt_nut_pair"
+                and text(approval.get("public_part_number_disclosure")) != "retain_existing_assembly_part_number"
+            )
+        ):
+            raise SystemExit(f"Invalid or duplicate manufacturer MPN evidence for {product_id!r}")
+        seen_mpn_ids.add(product_id)
+
+        product = mpn_catalogue_by_id.get(product_id)
+        if product is None:
+            raise SystemExit(f"MPN evidence references unknown catalogue SKU: {product_id}")
+
+        if source_type == "manufacturer_catalogue_visual_match":
+            source_urls = approval.get("source_urls")
+            if (
+                not isinstance(source_urls, list)
+                or not source_urls
+                or text(approval.get("brand_id")) != "unominda"
+                or text(approval.get("product_name")) != "Tail Lamp Signa 24V"
+                or text(approval.get("matched_side")) != "RH"
+                or text(approval.get("rated_voltage")) != "24V"
+            ):
+                raise SystemExit(f"Invalid Uno Minda MPN evidence for {product_id!r}")
+            for source_url in source_urls:
+                parsed_source = urlparse(text(source_url))
+                if parsed_source.scheme != "https" or parsed_source.hostname != "unomindakart.com":
+                    raise SystemExit(f"MPN source URL is not on the approved Uno Minda domain: {source_url!r}")
+            if (
+                product.get("active") is False
+                or text(product.get("brand_id")).casefold() != "unominda"
+                or text(product.get("product_name") or product.get("name")) != "Tail Lamp Signa 24V"
+                or text(product.get("vehicles") and ", ".join(product.get("vehicles") or [])) != "Tata Signa"
+            ):
+                raise SystemExit(f"MPN evidence identity does not match catalogue SKU: {product_id}")
+        elif source_type == "uploaded_tvs_catalogue_exact_dimension_match":
+            expected = tvs_sfl_approvals.get(product_id)
+            source_pages = approval.get("source_pages")
+            if (
+                expected is None
+                or text(approval.get("brand_id")) != "tvs-girling"
+                or text(approval.get("product_name")) != expected["product_name"]
+                or part_number != expected["part_number"]
+                or text(approval.get("source_file")) != "SFL.pdf"
+                or text(approval.get("source_file_sha256")) != "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d"
+                or source_pages != [15]
+                or text(approval.get("catalogue_product_name")) != expected["catalogue_product_name"]
+                or text(approval.get("catalogue_dimensions")) != expected["catalogue_dimensions"]
+                or text(approval.get("vehicle_application")) != "Tata 1312 only"
+            ):
+                raise SystemExit(f"Invalid TVS SFL catalogue evidence for {product_id!r}")
+            actual_dimensions = {}
+            for dimension in product.get("dimension_specs_mm") or []:
+                if not isinstance(dimension, dict):
+                    continue
+                try:
+                    actual_dimensions[text(dimension.get("name"))] = float(dimension.get("value_mm"))
+                except (TypeError, ValueError):
+                    continue
+            if any(actual_dimensions.get(name) != value for name, value in expected["dimensions"].items()):
+                raise SystemExit(f"TVS SFL dimensional evidence does not match catalogue SKU: {product_id}")
+            if (
+                product.get("active") is False
+                or text(product.get("brand_id")).casefold() != "tvs-girling"
+                or text(product.get("product_name") or product.get("name")) != expected["product_name"]
+            ):
+                raise SystemExit(f"TVS SFL evidence identity does not match catalogue SKU: {product_id}")
+        elif source_type == "sfl_standard_hex_bolt_grade_match":
+            expected = {
+                "SVKS000008": {
+                    "product_name": "10 x 1.5 x 35 bolt",
+                    "part_number": "212103035-0201",
+                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 35},
+                    "across_flats_mm": 17,
+                    "af_variant": "old",
+                },
+                "SVKS000044": {
+                    "product_name": "14 x 1.5 x 50 bolt",
+                    "part_number": "212143050-0201",
+                    "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 50},
+                    "across_flats_mm": 22,
+                    "af_variant": "old",
+                },
+                "SVKS000045": {
+                    "product_name": "14 x 1.5 x 60 bolt",
+                    "part_number": "212143060-0201",
+                    "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 60},
+                    "across_flats_mm": 22,
+                    "af_variant": "old",
+                },
+                "SVKS000046": {
+                    "product_name": "14 x 1.5 x 75 bolt",
+                    "part_number": "212143075-0200",
+                    "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 75},
+                    "across_flats_mm": 22,
+                    "af_variant": "old",
+                },
+                "SVKS000059": {
+                    "product_name": "16 x 1.5 x 100 bolt",
+                    "part_number": "212163100-0200",
+                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 100},
+                    "across_flats_mm": 24,
+                    "af_variant": "standard_24mm",
+                },
+                "SVKS000070": {
+                    "product_name": "16 x 1.5 x 50 bolt",
+                    "part_number": "212163050-0201",
+                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 50},
+                    "across_flats_mm": 24,
+                    "af_variant": "standard_24mm",
+                },
+                "SVKS000009": {
+                    "product_name": "10 x 1.5 x 45 bolt",
+                    "part_number": "212103045-0201",
+                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 45},
+                    "across_flats_mm": 17,
+                    "af_variant": "old",
+                },
+                "SVKS000010": {
+                    "product_name": "10 x 1.5 x 50 bolt",
+                    "part_number": "212103050-0200",
+                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 50},
+                    "across_flats_mm": 17,
+                    "af_variant": "old",
+                },
+                "SVKS000011": {
+                    "product_name": "10 x 1.5 x 60 bolt",
+                    "part_number": "212103060-0201",
+                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 60},
+                    "across_flats_mm": 17,
+                    "af_variant": "old",
+                },
+                "SVKS000027": {
+                    "product_name": "12 x 1.5 x 45 bolt",
+                    "part_number": "212123045-0201",
+                    "dimensions": {"Nominal thread diameter": 12, "Thread pitch": 1.5, "Nominal bolt length": 45},
+                    "across_flats_mm": 19,
+                    "af_variant": "old",
+                },
+                "SVKS000029": {
+                    "product_name": "12 x 1.5 x 50 bolt",
+                    "part_number": "212123050-0200",
+                    "dimensions": {"Nominal thread diameter": 12, "Thread pitch": 1.5, "Nominal bolt length": 50},
+                    "across_flats_mm": 19,
+                    "af_variant": "old",
+                },
+                "SVKS000032": {
+                    "product_name": "12 x 1.5 x 60 bolt",
+                    "part_number": "212123060-0201",
+                    "dimensions": {"Nominal thread diameter": 12, "Thread pitch": 1.5, "Nominal bolt length": 60},
+                    "across_flats_mm": 19,
+                    "af_variant": "old",
+                },
+                "SVKS000066": {
+                    "product_name": "16 x 1.5 x 125 bolt",
+                    "part_number": "212163125-0200",
+                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 125},
+                    "across_flats_mm": 24,
+                    "af_variant": "standard_24mm",
+                },
+                "SVKS000071": {
+                    "product_name": "16 x 1.5 x 60 bolt",
+                    "part_number": "212163060-0201",
+                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 60},
+                    "across_flats_mm": 24,
+                    "af_variant": "standard_24mm",
+                },
+                "SVKS000072": {
+                    "product_name": "16 x 1.5 x 75 bolt",
+                    "part_number": "212163075-0200",
+                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 75},
+                    "across_flats_mm": 24,
+                    "af_variant": "standard_24mm",
+                },
+            }.get(product_id)
+            source_urls = approval.get("source_urls")
+            if (
+                expected is None
+                or text(approval.get("brand_id")) != "tvs-girling"
+                or text(approval.get("product_name")) != expected["product_name"]
+                or part_number != expected["part_number"]
+                or text(approval.get("property_class")) != "8.8"
+                or text(approval.get("head_style")) != "hexagonal A/F"
+                or text(approval.get("af_variant")) != expected["af_variant"]
+                or approval.get("across_flats_mm") != expected["across_flats_mm"]
+                or text(approval.get("standard")) != "SFL standard hexagonal head bolt - 21"
+                or text(approval.get("source_catalogue_page")) != "10"
+                or not isinstance(source_urls, list)
+                or len(source_urls) < 2
+            ):
+                raise SystemExit(f"Invalid SFL standard hex-bolt grade evidence for {product_id!r}")
+            allowed_hosts = {"dsons.net", "www.dsons.net", "scribd.com", "www.scribd.com", "pssao.com"}
+            for source_url in source_urls:
+                parsed = urlparse(text(source_url))
+                if parsed.scheme != "https" or parsed.hostname not in allowed_hosts:
+                    raise SystemExit(f"Unapproved SFL standard hex-bolt evidence URL: {source_url!r}")
+            if (
+                product.get("active") is False
+                or text(product.get("brand_id")).casefold() != "tvs-girling"
+                or text(product.get("product_name") or product.get("name")) != expected["product_name"]
+                or text(product.get("part_number") or product.get("partNumber"))
+            ):
+                raise SystemExit(f"SFL standard hex-bolt evidence identity does not match catalogue SKU: {product_id}")
+            actual_dimensions = {}
+            for dimension in product.get("dimension_specs_mm") or []:
+                if not isinstance(dimension, dict):
+                    continue
+                try:
+                    actual_dimensions[text(dimension.get("name"))] = float(dimension.get("value_mm"))
+                except (TypeError, ValueError):
+                    continue
+            if any(actual_dimensions.get(name) != value for name, value in expected["dimensions"].items()):
+                raise SystemExit(f"SFL standard hex-bolt dimensions do not match catalogue SKU: {product_id}")
+        else:
+            expected = {
+                "SVKS000811": {
+                    "product_name": "Tata M20 x   2.5 x 78 Knurled Bolt & Nut",
+                    "assembly_reference": "A02309020-0200",
+                    "bolt_part_number": "M23090-0200",
+                    "nut_part_number": "M01510-0200",
+                    "dimensions": {"Nominal thread diameter": 20, "Thread pitch": 2.5, "Nominal bolt length": 78},
+                    "catalogue_dimensions": "M20X2.5X78",
+                    "catalogue_description": "Front wheel bolt - knurling; with M01510 nut",
+                    "uploaded_source_page": 11,
+                },
+                "SVKS000812": {
+                    "product_name": "M22 x 2.5   x 115 Bolt W/M85900 Nut",
+                    "assembly_reference": "A15979020-0200",
+                    "bolt_part_number": "M15970-0200",
+                    "nut_part_number": "M85900-0200",
+                    "dimensions": {"Nominal thread diameter": 22, "Thread pitch": 2.5, "Nominal bolt length": 115},
+                    "catalogue_dimensions": "M22X2.5X115",
+                    "catalogue_description": "Rear wheel bolt - knurling (oversize); bolt-and-nut assembly with M85900 nut",
+                    "uploaded_source_page": 13,
+                },
+                "SVKS000813": {
+                    "product_name": "M22 x 2.5   x 125 Hub Bolt W/Nut Knurlbolt",
+                    "assembly_reference": "A22479020-0200",
+                    "bolt_part_number": "M22470-0200",
+                    "nut_part_number": "M85900-0200",
+                    "dimensions": {"Nominal thread diameter": 22, "Thread pitch": 2.5, "Nominal bolt length": 125},
+                    "catalogue_dimensions": "M22X2.5X125",
+                    "catalogue_description": "Rear wheel bolt - knurling; bolt-and-nut assembly with M85900 nut",
+                    "uploaded_source_page": 14,
+                },
+            }.get(product_id)
+            source_url = text(approval.get("companion_source_url"))
+            parsed_source = urlparse(source_url)
+            companion_page = approval.get("companion_source_page")
+            if (
+                expected is None
+                or text(approval.get("brand_id")) != "tvs-girling"
+                or text(approval.get("product_name")) != expected["product_name"]
+                or part_number != f'{expected["bolt_part_number"]} + {expected["nut_part_number"]}'
+                or text(approval.get("bolt_part_number")) != expected["bolt_part_number"]
+                or text(approval.get("nut_part_number")) != expected["nut_part_number"]
+                or text(approval.get("assembly_reference_part_number")) != expected["assembly_reference"]
+                or text(approval.get("source_file")) != "SFL.pdf"
+                or text(approval.get("source_file_sha256")) != "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d"
+                or approval.get("source_pages") != [expected["uploaded_source_page"]]
+                or parsed_source.scheme != "https"
+                or parsed_source.hostname != "pssao.com"
+                or "SFL%20AUTO%202022%2019Oct22.pdf" not in parsed_source.path
+                or companion_page != 31
+                or text(approval.get("catalogue_dimensions")) != expected["catalogue_dimensions"]
+                or text(approval.get("catalogue_description")) != expected["catalogue_description"]
+            ):
+                raise SystemExit(f"Invalid TVS SFL bolt-and-nut component evidence for {product_id!r}")
+            actual_dimensions = {}
+            for dimension in product.get("dimension_specs_mm") or []:
+                if not isinstance(dimension, dict):
+                    continue
+                try:
+                    actual_dimensions[text(dimension.get("name"))] = float(dimension.get("value_mm"))
+                except (TypeError, ValueError):
+                    continue
+            if any(actual_dimensions.get(name) != value for name, value in expected["dimensions"].items()):
+                raise SystemExit(f"TVS SFL bolt-and-nut dimensions do not match catalogue SKU: {product_id}")
+            if (
+                product.get("active") is False
+                or text(product.get("brand_id")).casefold() != "tvs-girling"
+                or text(product.get("product_name") or product.get("name")) != expected["product_name"]
+                or text(product.get("part_number") or product.get("partNumber")) != expected["assembly_reference"]
+                or text(approval.get("catalogue_description")) == ""
+            ):
+                raise SystemExit(f"TVS SFL bolt-and-nut identity does not match catalogue SKU: {product_id}")
+            if part_number != f'{text(approval.get("bolt_part_number"))} + {text(approval.get("nut_part_number"))}':
+                raise SystemExit(f"Composite MPN components do not compose exactly for {product_id}")
+
+        existing_mpn = text(product.get("manufacturer_part_number"))
+        if existing_mpn and existing_mpn != part_number:
+            raise SystemExit(f"Conflicting manufacturer MPN already exists for {product_id}: {existing_mpn!r}")
+        if source_type == "uploaded_sfl_catalogue_bolt_nut_pair":
+            if text(product.get("part_number") or product.get("partNumber")) != text(approval.get("assembly_reference_part_number")):
+                raise SystemExit(f"Refusing to replace a changed assembly reference for composite MPN {product_id}")
+            product["manufacturer_part_number_is_composite"] = True
+        else:
+            if text(product.get("part_number") or product.get("partNumber")):
+                raise SystemExit(f"Refusing to overwrite an existing visible part number for {product_id}")
+            product["suppress_public_part_number"] = True
+
+        product["manufacturer_part_number"] = part_number
+        applied_mpn_count += 1
+
+    print(f"[catalogue build] source-backed MPN evidence applied={applied_mpn_count}", flush=True)
+    if applied_mpn_count != len(mpn_records):
+        raise SystemExit(f"MPN evidence application incomplete: {applied_mpn_count}/{len(mpn_records)}")
+    if applied_mpn_count:
+        print(f"Applied {applied_mpn_count} source-backed manufacturer MPN evidence record(s).")
+
+
     # Store the arithmetic difference between MRP and the current selling price
     # on every canonical record. This field is descriptive catalogue data only;
     # it is not a historical prior price and must never drive a public discount claim.
@@ -1949,6 +2464,15 @@ def reconcile_catalogue_projections():
         print(f"[catalogue images] deactivated {len(images_quarantined)} products without a valid local photo.")
         print("[catalogue images] quarantined product IDs: " + ", ".join(sorted(images_quarantined)))
 
+    # The owner-supplied TXL1 Premium / TXL3 Superior price table is
+    # authoritative for these seven active SKUs. Apply it after legacy
+    # workbook/catalogue overrides and before public products/search projections.
+    apply_texspin_grease_pricing_overrides(catalogue, sync_dimensions=True)
+
+    apply_product_schema_identity_suppressions({
+        text(product.get("id")): product for product in catalogue
+        if isinstance(product, dict) and text(product.get("id"))
+    })
     active = [p for p in catalogue if p.get("active") is not False and p.get("id")]
     count = len(active)
     
@@ -1960,13 +2484,16 @@ def reconcile_catalogue_projections():
         return text(p.get("part_number") or p.get("partNumber"))
     
     def product_from_catalogue(p):
-        part = part_number(p)
+        part = "" if p.get("suppress_public_part_number") else part_number(p)
         return {
             "id": text(p.get("id")),
             "slug": text(p.get("slug")),
             "part_number": part,
-            "manufacturer_part_number": text(p.get("manufacturer_part_number")),
-            "manufacturer_part_numbers": [text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else [],
+            "manufacturer_part_number": "" if (p.get("suppress_product_schema_identifiers") or p.get("suppress_public_part_number")) else text(p.get("manufacturer_part_number")),
+            "manufacturer_part_numbers": [] if (p.get("suppress_product_schema_identifiers") or p.get("suppress_public_part_number")) else ([text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else []),
+            "manufacturer_part_number_is_composite": bool(p.get("manufacturer_part_number_is_composite")),
+            "suppress_product_schema_identifiers": bool(p.get("suppress_product_schema_identifiers")),
+            "suppress_public_part_number": bool(p.get("suppress_public_part_number")),
             "alternate_part_numbers": list(p.get("alternate_part_numbers") or []),
             "oem_numbers": list(p.get("oem_numbers") or []),
             "cross_references": list(p.get("cross_references") or []),
@@ -2070,7 +2597,9 @@ def reconcile_catalogue_projections():
         }
     
     def search_from_catalogue(p):
-        part = part_number(p)
+        # Unverified/conflicting references remain in the canonical catalogue
+        # for reconciliation, but must not leak into public search fields.
+        part = "" if p.get("suppress_public_part_number") else part_number(p)
         name = text(p.get("product_name") or p.get("name"))
         brand = text(p.get("brand_name") or p.get("brand"))
         category = text(p.get("category_name") or p.get("category"))
@@ -2087,8 +2616,11 @@ def reconcile_catalogue_projections():
             "applications": public_applications(p.get("applications")),
             "vehicles": vehicles,
             "part_number": part,
-            "manufacturer_part_number": text(p.get("manufacturer_part_number")),
-            "manufacturer_part_numbers": [text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else [],
+            "manufacturer_part_number": "" if (p.get("suppress_product_schema_identifiers") or p.get("suppress_public_part_number")) else text(p.get("manufacturer_part_number")),
+            "manufacturer_part_numbers": [] if (p.get("suppress_product_schema_identifiers") or p.get("suppress_public_part_number")) else ([text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else []),
+            "manufacturer_part_number_is_composite": bool(p.get("manufacturer_part_number_is_composite")),
+            "suppress_product_schema_identifiers": bool(p.get("suppress_product_schema_identifiers")),
+            "suppress_public_part_number": bool(p.get("suppress_public_part_number")),
             "alternate_part_numbers": list(p.get("alternate_part_numbers") or []),
             "oem_numbers": list(p.get("oem_numbers") or []),
             "cross_references": list(p.get("cross_references") or []),
@@ -2154,7 +2686,9 @@ def reconcile_catalogue_projections():
     
         projection_fields = (
             "slug", "part_number", "manufacturer_part_number",
-            "manufacturer_part_numbers", "alternate_part_numbers",
+            "manufacturer_part_numbers", "manufacturer_part_number_is_composite",
+            "suppress_product_schema_identifiers", "suppress_public_part_number",
+            "alternate_part_numbers",
             "oem_numbers", "cross_references", "mrp", "selling_price", "prior_price_30d",
             "price_history_1m", "price_history_3m", "price_history_6m",
             "price_history_all_time", "price_history_since", "approx_weight_g",
@@ -2218,7 +2752,8 @@ def reconcile_catalogue_projections():
     search_fields = (
         "title", "subtitle", "keywords", "description", "applications",
         "vehicles", "part_number", "manufacturer_part_number",
-        "manufacturer_part_numbers", "alternate_part_numbers",
+        "manufacturer_part_numbers", "manufacturer_part_number_is_composite",
+        "suppress_public_part_number", "alternate_part_numbers",
         "oem_numbers", "cross_references", "slug", "image",
         "vehicle_count", "featured", "active", "availability", "availability_status", "stock_status", "approx_weight_g", "declared_net_content_g", "declared_net_content_status", "declared_net_content_source", "declared_net_content_notes", "dimensions_mm", "dimension_specs_mm", "weight_calculation_quantity", "dimensions_label", "dimensions_source", "calculated_weight_g", "weight_estimation_status", "weight_estimation_method", "weight_estimation_notes",
         "manufacturer_weight_kg", "manufacturer_weight_status",
@@ -2370,7 +2905,7 @@ def reconcile_catalogue_projections():
             brand = text(product.get("brand_name") or product.get("brand"))
             category = text(product.get("category_name") or product.get("category"))
             subcategory = text(product.get("subcategory_name") or product.get("subcategory"))
-            part = part_number(product)
+            part = "" if product.get("suppress_public_part_number") else part_number(product)
             description = text(product.get("description"))
             applications = public_applications(product.get("applications"))
             vehicles = arr(product.get("vehicles"))
@@ -2396,22 +2931,26 @@ def reconcile_catalogue_projections():
             seeded["seo"] = dict(template_data.get("seo") or {})
             seeded["seo"]["canonical"] = f"{BASE}/{lang}/products/{slug}"
             seeded["seo"]["title"] = build_product_page_title(
-                brand, part, name, title_vehicle_by_id.get(product_id)
+                brand, part, seo_product_name_for_title(product_id, name), title_vehicle_by_id.get(product_id)
             )
             seeded["seo"]["description"] = build_product_meta_description({**product, "applications": public_applications(product.get("applications"))}, language=lang)
             seeded["seo"]["keywords"] = [value for value in (name, part, "commercial vehicle spare parts", "truck spare parts") if value]
             seeded["schema"] = {}
             seeded["created_at"] = text(product.get("created_at") or template_data.get("created_at"))
             seeded["updated_at"] = text(product.get("updated_at") or product.get("catalogue_updated_at"))
-            seeded["manufacturer_part_number"] = text(product.get("manufacturer_part_number"))
-            seeded["manufacturer_part_numbers"] = list(product.get("manufacturer_part_numbers") or ([seeded["manufacturer_part_number"]] if seeded["manufacturer_part_number"] else []))
+            seeded["manufacturer_part_number"] = "" if product.get("suppress_product_schema_identifiers") else text(product.get("manufacturer_part_number"))
+            seeded["manufacturer_part_numbers"] = [] if product.get("suppress_product_schema_identifiers") else list(product.get("manufacturer_part_numbers") or ([seeded["manufacturer_part_number"]] if seeded["manufacturer_part_number"] else []))
+            seeded["suppress_product_schema_identifiers"] = bool(product.get("suppress_product_schema_identifiers"))
+            seeded["suppress_public_part_number"] = bool(product.get("suppress_public_part_number"))
 
             # Bring visible PDP identity fields across with the embedded data.
             page = replace_row_value(page, ("Part Number", "भाग संख्या", "पार्ट नंबर", "পার্ট নম্বর", "পার্ট নং"), part or "Available on request")
+            if product.get("suppress_public_part_number"):
+                page = suppress_public_part_number_markup(page)
             page = replace_row_value(page, ("Brand", "ब्रांड", "ব্র্যান্ড"), brand or "—")
             page = replace_row_value(page, ("Category", "श्रेणी", "विभाग", "বিভাগ", "ক্যাটাগরি"), category or "—")
             page = replace_row_value(page, ("Sub Category", "Subcategory", "उपश्रेणी", "उप-विभाग", "উপ-বিভাগ", "উপবিভাগ"), subcategory or "—")
-            page = replace_row_value(page, ("Applications", "अनुप्रयोग", "एप्लिकेशन", "उपयोग", "অ্যাপ্লিকেশন", "প্রয়োগ", "ব্যবহার"), ", ".join(applications[:2]) if applications else "Confirm by part number")
+            page = replace_row_value(page, ("Applications", "अनुप्रयोग", "एप्लिकेशन", "उपयोग", "অ্যাপ্লিকেশন", "প্রয়োগ", "ব্যবহার"), ", ".join(applications[:2]) if applications else empty_application_fallback(lang))
             page = replace_row_value(page, ("Compatible Vehicles", "संगत वाहन", "उपयुक्त वाहन", "সামঞ্জস্যপূর্ণ গাড়ি", "উপযুক্ত গাড়ি"), ", ".join(vehicles) if vehicles else "Confirm vehicle application")
 
             # Replace the visible price values in MRP-then-selling-price order.
@@ -2447,7 +2986,7 @@ def reconcile_catalogue_projections():
             )
             application_items = "".join(
                 f"<li>{html_module.escape(item, quote=False)}</li>" for item in applications
-            ) or "<li>Confirm by part number</li>"
+            ) or f"<li>{html_module.escape(empty_application_fallback(lang), quote=False)}</li>"
             page = re.sub(
                 r'(<div\s+class=["\']pdp-description-card["\']>\s*<h3>\s*(?:Applications|अनुप्रयोग|एप्लिकेशन|उपयोग|অ্যাপ্লিকেশন|প্রয়োগ|ব্যবহার)\s*</h3>\s*<ul>).*?(</ul>)',
                 lambda match: match.group(1) + application_items + match.group(2),
@@ -2625,11 +3164,11 @@ def reconcile_catalogue_projections():
             canonical = f"https://www.souviks.co.in/{lang}/products/{slug}"
             brand = text(product.get("brand_name") or product.get("brand"))
             name = text(product.get("product_name") or product.get("name"))
-            part = part_number(product)
+            part = "" if product.get("suppress_public_part_number") else part_number(product)
             title = build_product_page_title(
                 brand,
                 part,
-                name,
+                seo_product_name_for_title(text(product.get("id")), name),
                 title_vehicle_by_id.get(text(product.get("id"))),
             )
     
@@ -2651,6 +3190,7 @@ def reconcile_catalogue_projections():
             data["product_name"] = name
             data["name"] = name
             data["applications"] = public_applications(product.get("applications"))
+            data["vehicles"] = arr(product.get("vehicles"))
     
             data["subcategory_id"] = text(product.get("subcategory_id"))
             data["subcategory_name"] = text(product.get("subcategory_name") or product.get("subcategory"))
@@ -2660,11 +3200,14 @@ def reconcile_catalogue_projections():
             data["category"] = data["category_name"]
             data["part_number"] = part
             data["partNumber"] = part
-            data["manufacturer_part_number"] = text(product.get("manufacturer_part_number"))
-            data["manufacturer_part_numbers"] = list(
+            data["manufacturer_part_number"] = "" if product.get("suppress_product_schema_identifiers") else text(product.get("manufacturer_part_number"))
+            data["manufacturer_part_numbers"] = [] if product.get("suppress_product_schema_identifiers") else list(
                 product.get("manufacturer_part_numbers")
                 or ([data["manufacturer_part_number"]] if data["manufacturer_part_number"] else [])
             )
+            data["manufacturer_part_number_is_composite"] = bool(product.get("manufacturer_part_number_is_composite"))
+            data["suppress_product_schema_identifiers"] = bool(product.get("suppress_product_schema_identifiers"))
+            data["suppress_public_part_number"] = bool(product.get("suppress_public_part_number"))
             data["mrp"] = product.get("mrp")
             data["selling_price"] = product.get("selling_price")
             data["gst_rate_percent"] = product.get("gst_rate_percent")
@@ -2739,6 +3282,10 @@ def reconcile_catalogue_projections():
             html = replace_product_page_data(html, data)
             if old_name and old_name != name:
                 html = replace_product_name_markup(html, old_name, name)
+            html = sync_product_page_identity_markup(html, product)
+            html = sync_product_page_vehicle_summary_markup(
+                html, product.get("vehicles"), language=lang
+            )
 
             # Keep server-rendered product prices in sync with the canonical
             # catalogue. The client hydrates these fields later, but prices
@@ -2956,7 +3503,7 @@ def reconcile_catalogue_projections():
                 availability_label = {
                     "en": "In Stock",
                     "hi": "स्टॉक में उपलब्ध",
-                    "bn": "স্টকে উপলভ্য",
+                    "bn": "স্টকে উপলব্ধ",
                 }.get(lang, "In Stock")
                 html = re.sub(
                     r'(<span\b(?=[^>]*class=["\'][^"\']*\bpdp-stock\b[^"\']*["\'])[^>]*>).*?(</span>)',
@@ -2979,6 +3526,9 @@ def reconcile_catalogue_projections():
                     flags=re.I | re.S,
                 )
 
+            # Render verified availability and condition facts consistently with Product JSON-LD.
+            html = sync_product_offer_facts_markup(html, product, language=lang)
+
             part_row_pattern = (
                 r'(<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>\s*'
                 r'<strong>\s*(?:Part Number|भाग संख्या|पार्ट नंबर|পার্ট নম্বর|পার্ট নং)\s*</strong>\s*<span>).*?(</span>)'
@@ -2990,6 +3540,8 @@ def reconcile_catalogue_projections():
                 count=1,
                 flags=re.I | re.S,
             )
+            if product.get("suppress_public_part_number"):
+                html = suppress_public_part_number_markup(html)
 
             # Publish only high-confidence product HSN on the customer-facing PDP.
             # Provisional/review-required candidates remain in the catalogue and order
@@ -3048,11 +3600,7 @@ def reconcile_catalogue_projections():
             # Refresh the public Applications summary and full list from the canonical catalogue.
             # Keep the metadata row concise; all customer-facing applications remain in the detail card.
             applications = public_applications(product.get("applications"))
-            application_fallback = {
-                "en": "Confirm by part number",
-                "hi": "पार्ट नंबर से पुष्टि करें",
-                "bn": "পার্ট নম্বর দিয়ে নিশ্চিত করুন",
-            }.get(lang, "Confirm by part number")
+            application_fallback = empty_application_fallback(lang)
             application_summary = ", ".join(applications[:2]) if applications else application_fallback
             application_row_pattern = (
                 r'(<div\b[^>]*class=["\'][^"\']*\bpdp-row\b[^"\']*["\'][^>]*>\s*'
@@ -3126,7 +3674,18 @@ def reconcile_catalogue_projections():
             else:
                 raise SystemExit(f"Multiple public Applications lists found in {path}")
 
-            html = re.sub(r'<title>[\s\S]*?</title>', lambda m: f"<title>{title_text}</title>", html, count=1, flags=re.I)
+            html, title_replacements = re.subn(
+                r'<title\b[^>]*>[\s\S]*?</title>',
+                lambda _: f"<title>{title_text}</title>",
+                html,
+                count=1,
+                flags=re.I,
+            )
+            if title_replacements != 1:
+                raise SystemExit(
+                    f"Expected exactly one document title to synchronize in {path}; "
+                    f"found {title_replacements}."
+                )
             # Replace the entire tag so legacy trailing fragments from malformed quoted titles are removed.
             html = re.sub(
                 r'<meta\b(?=[^>]*\bproperty=["\']og:title["\'])[^>]*>',
@@ -3198,6 +3757,7 @@ def reconcile_catalogue_projections():
                     html, count=1, flags=re.I
                 )
     
+            html = strip_pdp_inquiry_field_names(html)
             if html != original:
                 path.write_text(html, encoding="utf-8")
                 changed.add(str(path))
@@ -3615,6 +4175,11 @@ def sync_static_product_taxonomy_and_recommendations():
         if isinstance(item, dict) and item.get("active") is not False and item.get("id")
     ]
     products_by_id = {str(item.get("id")): item for item in active_products}
+    # This function is also called by the post-thumbnail PDP recommendation
+    # synchronizer, so it must independently apply the dated suppression
+    # manifest before passing products to the shared public card renderer.
+    apply_product_schema_identity_suppressions(products_by_id)
+    active_products = list(products_by_id.values())
     categories_by_id = {
         str(item.get("id") or "").strip(): item
         for item in categories
@@ -3966,6 +4531,8 @@ def sync_product_seo_and_schema():
         for item in json.loads((root / "assets/data/catalogue-index.json").read_text(encoding="utf-8"))
         if item.get("active") is not False and item.get("id")
     }
+    apply_product_schema_identity_suppressions(catalogue)
+    title_vehicle_by_id = unique_vehicle_title_variants(list(catalogue.values()))
     changed = []
     
     def text(value):
@@ -4001,14 +4568,28 @@ def sync_product_seo_and_schema():
         for path in (root / lang / "products").glob("*.html"):
             html = path.read_text(encoding="utf-8")
             data_match = find_product_page_data(html)
-            if not data_match:
+            embedded = {}
+            if data_match:
+                try:
+                    embedded = json.loads(data_match.group(1))
+                except json.JSONDecodeError:
+                    continue
+
+            # Older PDP shells can retain valid visible/structured product data
+            # while lacking the app's embedded data marker. Resolve those pages
+            # from their canonical filename instead of silently skipping SEO sync.
+            product_id = str(embedded.get("id") or "").strip()
+            product = catalogue.get(product_id) if product_id else None
+            if product is None:
+                product = next(
+                    (
+                        item for item in catalogue.values()
+                        if str(item.get("slug") or "").strip() == path.stem
+                    ),
+                    None,
+                )
+            if product is None:
                 continue
-            try:
-                embedded = json.loads(data_match.group(1))
-            except json.JSONDecodeError:
-                continue
-    
-            product = catalogue.get(str(embedded.get("id")), embedded)
             slug = str(product.get("slug") or embedded.get("slug") or path.stem)
             url = canonical_url(lang, slug)
     
@@ -4102,8 +4683,44 @@ def sync_product_seo_and_schema():
             )
     
             name = text(product.get("product_name") or product.get("name"))
-            part = text(product.get("part_number") or product.get("partNumber"))
+            part = "" if product.get("suppress_public_part_number") else text(product.get("part_number") or product.get("partNumber"))
             brand = text(product.get("brand_name") or product.get("brand"))
+
+            # This is the final PDP synchronizer in the catalogue build. Reapply
+            # the canonical title projection here as well as in the page renderer,
+            # so legacy/generated shells cannot retain an obsolete title after a
+            # successful catalogue rebuild. Keep the full product H1/identity
+            # intact; the compact override affects document/social titles only.
+            title_name = seo_product_name_for_title(text(product.get("id") or embedded.get("id")), name)
+            canonical_title = build_product_page_title(
+                brand,
+                part,
+                title_name,
+                title_vehicle_by_id.get(text(product.get("id") or embedded.get("id"))),
+            )
+            canonical_title_text = html_module.escape(canonical_title, quote=False)
+            canonical_title_attr = html_module.escape(canonical_title, quote=True)
+            html = re.sub(
+                r"<title>[\s\S]*?</title>",
+                lambda _: f"<title>{canonical_title_text}</title>",
+                html,
+                count=1,
+                flags=re.I,
+            )
+            html = re.sub(
+                r"""<meta\b(?=[^>]*\bproperty=["'])og:title["'][^>]*>""",
+                lambda _: f'<meta\n        property="og:title"\n        content="{canonical_title_attr}">',
+                html,
+                count=1,
+                flags=re.I,
+            )
+            html = re.sub(
+                r"""<meta\b(?=[^>]*\bname=["'])twitter:title["'][^>]*>""",
+                lambda _: f'<meta\n        name="twitter:title"\n        content="{canonical_title_attr}">',
+                html,
+                count=1,
+                flags=re.I,
+            )
 
             # Keep Product structured data aligned with the full factual page copy.
             schema_description = build_product_schema_description(product)
@@ -4113,14 +4730,15 @@ def sync_product_seo_and_schema():
                 images = image_urls(product)
     
                 identifiers = []
-                for value in (
-                    product.get("part_number"),
-                    product.get("manufacturer_part_number"),
-                    *(product.get("manufacturer_part_numbers") or []),
-                ):
-                    value = str(value or "").strip()
-                    if value and not any(item["value"] == value for item in identifiers):
-                        identifiers.append({"propertyID": "part_number", "value": value})
+                if not product.get("suppress_product_schema_identifiers"):
+                    for value in (
+                        product.get("part_number"),
+                        product.get("manufacturer_part_number"),
+                        *(product.get("manufacturer_part_numbers") or []),
+                    ):
+                        value = str(value or "").strip()
+                        if value and not any(item["value"] == value for item in identifiers):
+                            identifiers.append({"propertyID": "part_number", "value": value})
     
                 product_schema = {
                     "@context": "https://schema.org",
@@ -4166,9 +4784,14 @@ def sync_product_seo_and_schema():
                         existing_properties = []
                     product_schema["additionalProperty"] = existing_properties + partial_dimension_properties
 
-                mpn = str(product.get("manufacturer_part_number") or "").strip()
-                if not mpn:
-                    mpn = str(product.get("part_number") or "").strip()
+                mpn = ""
+                if not product.get("suppress_product_schema_identifiers"):
+                    if product.get("manufacturer_part_number_is_composite"):
+                        mpn = str(product.get("manufacturer_part_number") or "").strip()
+                    else:
+                        mpn = str(product.get("part_number") or product.get("partNumber") or "").strip()
+                        if not mpn:
+                            mpn = str(product.get("manufacturer_part_number") or "").strip()
                 if mpn:
                     product_schema["mpn"] = mpn
                 if identifiers:
@@ -4193,6 +4816,9 @@ def sync_product_seo_and_schema():
                     explicit_availability = schema_availability_url(product)
                     if explicit_availability:
                         offer["availability"] = explicit_availability
+                    explicit_condition = schema_item_condition_url(product)
+                    if explicit_condition:
+                        offer["itemCondition"] = explicit_condition
                     product_schema["offers"] = offer
     
                 schema_html = (
@@ -4333,36 +4959,41 @@ def sync_product_seo_and_schema():
                         ]
                         node["additionalProperty"] = existing_properties + partial_dimension_properties
 
-                    # Refresh identifiers on legacy Product nodes too. The old
-                    # repair path updated other schema fields but left stale or
-                    # blank MPNs untouched.
-                    mpn = str(
-                        product.get("manufacturer_part_number")
-                        or product.get("part_number")
-                        or product.get("partNumber")
-                        or ""
-                    ).strip()
-                    if mpn:
-                        node["mpn"] = re.sub(r"\s+", " ", mpn)
-                    else:
+                    # Refresh identifiers on legacy Product nodes too.
+                    if product.get("suppress_product_schema_identifiers"):
                         node.pop("mpn", None)
-
-                    identifiers = []
-                    for value in (
-                        product.get("part_number"),
-                        product.get("manufacturer_part_number"),
-                        *(product.get("manufacturer_part_numbers") or []),
-                    ):
-                        value = re.sub(r"\s+", " ", str(value or "").strip())
-                        if value and value not in identifiers:
-                            identifiers.append(value)
-                    if identifiers:
-                        node["identifier"] = [
-                            {"propertyID": "part_number", "value": value}
-                            for value in identifiers
-                        ]
-                    else:
                         node.pop("identifier", None)
+                    else:
+                        if product.get("manufacturer_part_number_is_composite"):
+                            mpn = str(product.get("manufacturer_part_number") or "").strip()
+                        else:
+                            mpn = str(
+                                product.get("part_number")
+                                or product.get("partNumber")
+                                or product.get("manufacturer_part_number")
+                                or ""
+                            ).strip()
+                        if mpn:
+                            node["mpn"] = re.sub(r"\s+", " ", mpn)
+                        else:
+                            node.pop("mpn", None)
+
+                        identifiers = []
+                        for value in (
+                            product.get("part_number"),
+                            product.get("manufacturer_part_number"),
+                            *(product.get("manufacturer_part_numbers") or []),
+                        ):
+                            value = re.sub(r"\s+", " ", str(value or "").strip())
+                            if value and value not in identifiers:
+                                identifiers.append(value)
+                        if identifiers:
+                            node["identifier"] = [
+                                {"propertyID": "part_number", "value": value}
+                                for value in identifiers
+                            ]
+                        else:
+                            node.pop("identifier", None)
 
                     offers = node.get("offers") if isinstance(node.get("offers"), dict) else {}
                     offers["@type"] = "Offer"
@@ -4375,6 +5006,11 @@ def sync_product_seo_and_schema():
                         # Never retain a stock claim that is not supported by
                         # the current product catalogue record.
                         offers.pop("availability", None)
+                    explicit_condition = schema_item_condition_url(product)
+                    if explicit_condition:
+                        offers["itemCondition"] = explicit_condition
+                    else:
+                        offers.pop("itemCondition", None)
                     try:
                         numeric_price = float(product.get("selling_price"))
                     except (TypeError, ValueError):
@@ -4918,6 +5554,7 @@ def sync_catalogue_summary_counts() -> None:
         f"{changed_files} files updated."
     )
 
+
 def main() -> None:
     # Temporary checkpoint for the PDP identified by the latest release gate.
     # This pinpoints which transformation drops the embedded data assignment.
@@ -4939,7 +5576,9 @@ def main() -> None:
 
     sync_product_listing_meta_descriptions()
     checkpoint("sync_product_listing_meta_descriptions")
+    print("[catalogue build] before initial catalogue reconciliation", flush=True)
     reconcile_catalogue_projections()
+    print("[catalogue build] after initial catalogue reconciliation", flush=True)
     checkpoint("initial reconcile_catalogue_projections")
     sync_active_catalogue_counts()
     checkpoint("sync_active_catalogue_counts")
@@ -4964,6 +5603,19 @@ def main() -> None:
     # Reconcile PDPs after the HTML synchronizers have finished.
     reconcile_catalogue_projections()
     checkpoint("final reconcile_catalogue_projections")
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/sync_product_route_projections.py"),
+        run_name="__main__",
+    )
+    checkpoint("sync_product_route_projections")
+    # Product detail actions are a projection of the final embedded PDP identity.
+    # Run this after route projection so cart and enquiry references cannot lag
+    # behind owner-approved part-number overlays or final page regeneration.
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/sync_product_actions.py"),
+        run_name="__main__",
+    )
+    checkpoint("sync_product_actions")
     runpy.run_path(str(ROOT / "scripts/catalogue/validate.py"), run_name="__main__")
 
 
