@@ -32,7 +32,8 @@ permissions:
 concurrency:
   # Validate the newest PR #291 head; older aggregate runs become obsolete on synchronize.
   group: souviks-pr-291-auto-validation
-  cancel-in-progress: true
+  # Scheduled polls must not cancel a validation already running for this head.
+  cancel-in-progress: false
 
 jobs:
   discover:
