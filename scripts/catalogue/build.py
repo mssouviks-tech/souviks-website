@@ -1787,12 +1787,14 @@ def reconcile_catalogue_projections():
     # Apply source-backed MPN evidence through a dated, idempotent overlay.
     # Codes remain available to Product.mpn while the visible part-number row,
     # title and meta description remain suppressed when disclosure is not approved.
+    print("[catalogue build] entering source-backed MPN evidence overlay", flush=True)
     mpn_evidence_path = ROOT / "assets/data/product-mpn-evidence-2026-12-19.json"
     try:
         mpn_evidence = json.loads(mpn_evidence_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise SystemExit(f"Invalid product MPN evidence manifest: {exc}")
     mpn_records = mpn_evidence.get("records") if isinstance(mpn_evidence, dict) else None
+    print(f"[catalogue build] MPN evidence manifest records={len(mpn_records) if isinstance(mpn_records, list) else "invalid"}", flush=True)
     if (
         not isinstance(mpn_evidence, dict)
         or mpn_evidence.get("schema_version") != 1
@@ -2159,6 +2161,9 @@ def reconcile_catalogue_projections():
         product["manufacturer_part_number"] = part_number
         applied_mpn_count += 1
 
+    print(f"[catalogue build] source-backed MPN evidence applied={applied_mpn_count}", flush=True)
+    if applied_mpn_count != len(mpn_records):
+        raise SystemExit(f"MPN evidence application incomplete: {applied_mpn_count}/{len(mpn_records)}")
     if applied_mpn_count:
         print(f"Applied {applied_mpn_count} source-backed manufacturer MPN evidence record(s).")
 
@@ -5494,7 +5499,9 @@ def main() -> None:
 
     sync_product_listing_meta_descriptions()
     checkpoint("sync_product_listing_meta_descriptions")
+    print("[catalogue build] before initial catalogue reconciliation", flush=True)
     reconcile_catalogue_projections()
+    print("[catalogue build] after initial catalogue reconciliation", flush=True)
     checkpoint("initial reconcile_catalogue_projections")
     sync_active_catalogue_counts()
     checkpoint("sync_active_catalogue_counts")
