@@ -189,7 +189,8 @@ class BrandPageTitleTests(unittest.TestCase):
 
     def test_tvs_girling_meta_description_matches_catalogue_queries_and_range(self) -> None:
         products = (
-            [{"subcategory_name": "Clutch Master Cylinder"}] * 16
+            [{"subcategory_name": "Clutch Master Cylinder"}] * 15
+            + [{"subcategory_name": "Clutch Slave Cylinder"}]
             + [{"subcategory_name": "Brake Pad"}] * 3
             + [{"subcategory_name": "Air Repair Kit"}] * 14
             + [{}] * 96
@@ -204,7 +205,7 @@ class BrandPageTitleTests(unittest.TestCase):
         self.assertEqual(len(products), 129)
         self.assertEqual(
             snippet,
-            "TVS Girling at Souviks: 129 active parts, including 16 clutch master cylinders, "
+            "TVS Girling at Souviks: 129 active parts, including 15 clutch master cylinders, "
             "3 brake-pad kits and 14 air repair kits. Check reference and fitment.",
         )
         self.assertGreaterEqual(len(snippet), 70)
@@ -213,13 +214,37 @@ class BrandPageTitleTests(unittest.TestCase):
     def test_tvs_girling_generated_page_uses_the_verified_hero_and_meta_copy(self) -> None:
         page = (ROOT / "en" / "brands" / "tvs-girling.html").read_text(encoding="utf-8")
         hero = (
-            "Souviks lists 129 active TVS Girling products, including 16 Clutch Master Cylinder "
+            "Souviks lists 129 active TVS Girling products, including 15 Clutch Master Cylinder "
             "listings, 3 Brake Pad kit listings and 14 Air Repair Kit listings."
         )
         meta = (
-            "TVS Girling at Souviks: 129 active parts, including 16 clutch master cylinders, "
+            "TVS Girling at Souviks: 129 active parts, including 15 clutch master cylinders, "
             "3 brake-pad kits and 14 air repair kits. Check reference and fitment."
         )
+        catalogue = json.loads(
+            (ROOT / "assets" / "data" / "catalogue-index.json").read_text(encoding="utf-8")
+        )
+        tvs_products = [
+            product for product in catalogue
+            if product.get("active") is not False and product.get("brand_id") == "tvs-girling"
+        ]
+        self.assertEqual(len(tvs_products), 129)
+        subcategory_counts = {}
+        for product in tvs_products:
+            subcategory = str(
+                product.get("subcategory_name") or product.get("subcategory") or ""
+            ).strip().casefold()
+            if subcategory:
+                subcategory_counts[subcategory] = subcategory_counts.get(subcategory, 0) + 1
+        self.assertEqual(subcategory_counts.get("clutch master cylinder"), 15)
+        self.assertEqual(subcategory_counts.get("clutch slave cylinder"), 1)
+        self.assertEqual(subcategory_counts.get("brake pad"), 3)
+        self.assertEqual(subcategory_counts.get("air repair kit"), 14)
+        corrected_slave = next(
+            product for product in tvs_products if product.get("id") == "SVKS000483"
+        )
+        self.assertEqual(corrected_slave.get("product_name"), "Concentric Slave Cylinder")
+        self.assertEqual(corrected_slave.get("subcategory_name"), "Clutch Slave Cylinder")
         self.assertIn(hero, page)
         self.assertGreaterEqual(page.count(meta), 3)
         for target in (

@@ -296,6 +296,18 @@ TARGETS = {
         "required_title_terms": ("CMC Assy 29066705",),
         "forbidden_meta_part_number": "278229100111",
     },
+    "29068118-clutch-master-cylinder": {
+        "part": "29068118",
+        "brand": "TVS Girling",
+        "expected_sku": "SVKS000483",
+        "expected_schema_name": "Concentric Slave Cylinder",
+        "required_title_terms": ("Concentric Slave Cylinder",),
+        "required_visible_terms": (
+            "concentric clutch slave-cylinder assembly",
+            "Tata LP 1510",
+            "LPO 1612",
+        ),
+    },
     "lf0902800-lf9028": {
         "part": "LF9028",
         "brand": "Fleetguard",
@@ -307,7 +319,15 @@ TARGETS = {
     "wabco-300003086-ddu-repair-kit": {
         "part": "300003086",
         "brand": "WABCO",
-        "required_title_terms": ("DDU Repair Kit",),
+        "expected_sku": "SVKS001020",
+        "expected_schema_name": "Valve Repair Kit",
+        "required_title_terms": ("Valve Repair Kit",),
+        "required_visible_terms": (
+            "Kit: Valve",
+            "twin-cylinder 704 cc",
+            "flange-mounted compressor",
+            "no truck model is established",
+        ),
         "oem_reference": "885444202516",
         "forbidden_meta_part_number": "885444202516",
     },

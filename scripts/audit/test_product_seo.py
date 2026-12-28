@@ -111,12 +111,12 @@ class ProductSeoTests(unittest.TestCase):
     def test_oem_reference_remains_separate_from_brand_part_number(self) -> None:
         product = {
             "brand_name": "WABCO",
-            "product_name": "DDU Repair Kit",
+            "product_name": "Valve Repair Kit",
             "part_number": "300003086",
             "manufacturer_part_number": "885444202516",
             "manufacturer_part_numbers": ["885444202516"],
             "description": (
-                "WABCO DDU Repair Kit is catalogued under WABCO product reference "
+                "WABCO Valve Repair Kit is catalogued under WABCO product reference "
                 "300003086 and carries the vehicle/OE reference 885444202516."
             ),
         }
