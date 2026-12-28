@@ -600,6 +600,9 @@ jobs:
       - name: Validate India-targeted hreflang synchronization
         run: python scripts/audit/test_hreflang_sync.py
 
+      - name: Normalize generated public business hours
+        run: node scripts/audit/sync_business_hours.mjs
+
       - name: Validate public contact and LocalBusiness NAP
         run: python scripts/audit/test_local_business_schema.py
 
@@ -693,6 +696,9 @@ jobs:
           python3 scripts/catalogue/build.py
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/sync_hreflang.py
+          node scripts/audit/sync_business_hours.mjs
+          python3 scripts/audit/test_local_business_schema.py
+          node scripts/audit/test_business_hours_consistency.mjs
           python3 scripts/js/refresh_versions.py
           python3 scripts/audit/test_entity_category_rendered_output.py
           python3 scripts/audit/test_entity_titles.py
