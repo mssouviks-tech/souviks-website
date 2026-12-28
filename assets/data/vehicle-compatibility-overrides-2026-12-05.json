@@ -2,7 +2,7 @@
   "schema_version": 1,
   "approved_on": "2026-12-05",
   "source": "ASK standard brake-lining technical-details workbook and current catalogue fitment audit",
-  "note": "Apply exact-source vehicle compatibility corrections. Bosch Rotating Machines, Starters and Alternators Auto Electrical Spares Manual V6.0 (2023) supports the additional model applications for SKUs SVKS000257, SVKS000259 and SVKS000260; Universal and Tractors remain compatibility-application buckets, not vehicle models. Corrected 8 December 2026: removed unsupported inherited model tags and replaced them only with the exact vehicle applications named by the cited supplier/manufacturer references; model-neutral or unresolved items retain no vehicle mapping.",
+  "note": "Exact-source vehicle compatibility overrides for 30-SKU export pilot, reviewed 27-Dec-2026. Only current vehicle-master entities supported by SKU-specific evidence are shown as public compatibility chips; make/engine-only and unresolved mappings remain in application notes.",
   "product_vehicle_overrides": {
     "SVKS002676": [
       "Tata 1618",
@@ -68,7 +68,9 @@
       "Tata LPT 1613"
     ],
     "SVKS000474": [
-      "Tata LPT"
+      "Tata 1510",
+      "Tata 1512",
+      "Tata LPT 1613"
     ],
     "SVKS000477": [
       "Ashok Leyland LPS 4018",
@@ -111,6 +113,58 @@
     "SVKS000986": [
       "Tata LPK 2518"
     ],
-    "SVKS001107": []
-  }
+    "SVKS001107": [],
+    "SVKS000119": [
+      "Tata 2515",
+      "Tata 3515"
+    ],
+    "SVKS000475": [],
+    "SVKS000478": [],
+    "SVKS000483": [
+      "Tata 1510",
+      "Tata 1512",
+      "Tata LPT 1613"
+    ],
+    "SVKS000945": [],
+    "SVKS000939": [],
+    "SVKS001020": [],
+    "SVKS001146": [],
+    "SVKS001148": [
+      "Tata 1512",
+      "Tata Prima"
+    ],
+    "SVKS000869": [],
+    "SVKS000870": [],
+    "SVKS000874": [],
+    "SVKS000875": [],
+    "SVKS000283": [],
+    "SVKS000284": [],
+    "SVKS000287": [],
+    "SVKS000289": [],
+    "SVKS000290": [
+      "Tata 3118"
+    ],
+    "SVKS000291": [],
+    "SVKS000292": [],
+    "SVKS000975": [
+      "Tata Ace",
+      "Tata 1512"
+    ],
+    "SVKS001053": [],
+    "SVKS000563": [],
+    "SVKS000225": [
+      "Tata Ace Mega"
+    ],
+    "SVKS000254": [
+      "Tata 3118",
+      "Tata Signa",
+      "Tata Prima"
+    ],
+    "SVKS000300": [
+      "Ashok Leyland U-Truck"
+    ],
+    "SVKS000335": [],
+    "SVKS000647": []
+  },
+  "updated_on": "2026-12-27"
 }
