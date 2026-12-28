@@ -279,7 +279,14 @@ jobs:
           python3 scripts/catalogue/sync_navigation.py
           python3 scripts/catalogue/sync_product_cards.py
           python3 scripts/catalogue/enrich_entities.py
-          python3 scripts/catalogue/sync_product_route_projections.py
+          # The PR may introduce this newer projection synchronizer while the
+          # main baseline is still on a revision that predates the file.
+          # The baseline must use only scripts available in its own checkout.
+          if [[ -f scripts/catalogue/sync_product_route_projections.py ]]; then
+            python3 scripts/catalogue/sync_product_route_projections.py
+          else
+            echo "Skipping product route projections: this baseline revision predates the synchronizer."
+          fi
           python3 scripts/catalogue/sync_final_product_title_tags.py
           python3 scripts/catalogue/generate_missing_brand_pages.py
           python3 scripts/catalogue/sync_entity_directories.py
