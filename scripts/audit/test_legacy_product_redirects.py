@@ -138,9 +138,35 @@ def test_bulk_exact_redirect_path_boundaries() -> None:
     assert 'href="/products-old/part"' in rewritten
     assert 'href="/brands.html"' in rewritten
 
+
+def catalogue_redirect_part_number(product: dict) -> str:
+    """Return the catalogue part number represented by a legacy URL slug.
+
+    A product may also carry a separate manufacturer MPN (including a composite
+    supplier cross-reference). Legacy redirect slugs are built from part_number,
+    so that field must be preferred for URL identity validation.
+    """
+    return str(
+        product.get("part_number")
+        or product.get("partNumber")
+        or product.get("manufacturer_part_number")
+        or ""
+    )
+
+
+def test_redirect_slug_identity_prefers_catalogue_part_number() -> None:
+    product = {
+        "part_number": "A02309020-0200",
+        "partNumber": "A02309020-0200",
+        "manufacturer_part_number": "M23090-0200+M01510-0200",
+    }
+    assert catalogue_redirect_part_number(product) == "A02309020-0200"
+
+
 def main() -> None:
     test_exact_redirect_path_boundaries()
     test_bulk_exact_redirect_path_boundaries()
+    test_redirect_slug_identity_prefers_catalogue_part_number()
     manifest = load_json(MANIFEST_PATH)
     catalogue = load_json(CATALOGUE_PATH)
     assert manifest.get("schema_version") == 1, "unsupported redirect manifest schema"
@@ -208,12 +234,7 @@ def main() -> None:
             )
 
         declared_part = re.sub(r"\s+", "", str(migration.get("part_number") or "")).casefold()
-        actual_part = str(
-            product.get("manufacturer_part_number")
-            or product.get("part_number")
-            or product.get("partNumber")
-            or ""
-        )
+        actual_part = catalogue_redirect_part_number(product)
         actual_part = re.sub(r"\s+", "", actual_part).casefold()
         if declared_part and actual_part:
             assert declared_part == actual_part, (
