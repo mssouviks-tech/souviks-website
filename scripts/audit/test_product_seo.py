@@ -463,10 +463,10 @@ class ProductSeoTests(unittest.TestCase):
                     "id": "SVKS000770",
                     "brand_name": "Texspin",
                     "product_name": "Premium Grease 5KG Texspin",
-                    "part_number": "TXL 3 - 5SG + 5KG",
-                    "suppress_public_part_number": True,
+                    "part_number": "TXL1-5IP+",
+                    "manufacturer_part_number": "TXL1-5IP+",
                 },
-                "Texspin Premium Grease 5 kg pack. Confirm product code, grade and equipment specification against the current pack label before ordering.",
+                "Texspin Premium Grease 5 kg pack (Part No. TXL1-5IP+). Check the grease specification against the equipment manufacturer's requirement before ordering.",
             ),
         ]
 
