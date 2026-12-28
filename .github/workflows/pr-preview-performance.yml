@@ -86,12 +86,23 @@ jobs:
                 lastError = error;
                 const retryable = [429, 500, 502, 503, 504].includes(error.status)
                   || /terminated|socket hang up|ECONNRESET/i.test(String(error.message || ""));
-                if (!retryable || attempt === 4) throw error;
+                if (!retryable) {
+                  core.warning(`Could not classify PR file changes (HTTP ${error.status || "unknown"}). Defaulting to the full Lighthouse comparison.`);
+                  break;
+                }
+                if (attempt === 4) {
+                  core.warning(`GitHub PR file listing failed after ${attempt} attempts (HTTP ${error.status || "network"}). Defaulting to the full Lighthouse comparison.`);
+                  break;
+                }
                 core.warning(`GitHub PR file listing failed transiently (attempt ${attempt}/4, HTTP ${error.status || "network"}); retrying.`);
                 await new Promise(resolve => setTimeout(resolve, attempt * 1500));
               }
             }
-            if (!files) throw lastError || new Error("Could not retrieve PR changed files after retries.");
+            if (!files) {
+              core.warning(`PR file changes could not be classified after retries: ${String(lastError?.message || "unknown error")}. Running full Lighthouse validation as the safe fallback.`);
+              core.setOutput("runtime_changed", "true");
+              return;
+            }
             const runtimeData = new Set([
               "assets/data/catalogue-index.json",
               "assets/data/catalogue-browse.json",
