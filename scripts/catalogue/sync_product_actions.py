@@ -60,7 +60,7 @@ def positive_price(value) -> float | None:
 def request_part_url(product: dict, language: str) -> str:
     fields = {
         "product_id": clean(product.get("id")),
-        "part_number": clean(product.get("part_number") or product.get("partNumber")),
+        "part_number": "" if product.get("suppress_public_part_number") else clean(product.get("part_number") or product.get("partNumber")),
         "product_name": clean(product.get("product_name") or product.get("name")),
         "brand": clean(product.get("brand_name") or product.get("brand")),
     }
@@ -70,7 +70,7 @@ def request_part_url(product: dict, language: str) -> str:
 
 def render_actions(product: dict, language: str) -> str:
     product_id = clean(product.get("id"))
-    part = clean(product.get("part_number") or product.get("partNumber"))
+    part = "" if product.get("suppress_public_part_number") else clean(product.get("part_number") or product.get("partNumber"))
     name = clean(product.get("product_name") or product.get("name"))
     brand = clean(product.get("brand_name") or product.get("brand"))
     selling_price = positive_price(product.get("selling_price"))
