@@ -52,6 +52,23 @@ class TexspinGreasePricingTests(unittest.TestCase):
         self.assertEqual(by_id["SVKS000770"]["part_number"], "TXL1-5IP+")
         self.assertEqual(by_id["SVKS000556"]["part_number"], "TXL3-5SG+")
 
+        # The premium grease identity is confirmed by the 28 December owner-supplied
+        # price list. Keep the canonical PDP override and pricing overlay identical.
+        description_manifest = json.loads(
+            (ROOT / "assets/data/product-description-overrides-2026-12-19.json").read_text(encoding="utf-8")
+        )
+        pricing_manifest = json.loads(
+            (ROOT / "assets/data/texspin-grease-pricing-overrides-2026-12-28.json").read_text(encoding="utf-8")
+        )
+        pricing_record = next(
+            record for record in pricing_manifest["records"]
+            if record["product_id"] == "SVKS000770"
+        )
+        reviewed_description = description_manifest["product_description_overrides"]["SVKS000770"]
+        self.assertEqual(reviewed_description, pricing_record["description"])
+        self.assertIn("TXL1-5IP+", reviewed_description)
+        self.assertIn("5 kg", reviewed_description)
+
     def test_overlay_is_idempotent(self) -> None:
         catalogue = self._catalogue()
         apply_texspin_grease_pricing_overrides(catalogue)
