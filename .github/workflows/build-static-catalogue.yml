@@ -5,6 +5,9 @@ on:
     branches:
       - main
     paths:
+      - "assets/data/export-pilot-hsn-approvals-2026-12-27.json"
+      - "assets/data/export-pilot-product-overrides-2026-12-27.json"
+      - "assets/data/vehicle-compatibility-overrides-2026-12-05.json"
       - "assets/data/catalogue-index.json"
       - "assets/data/catalogue-availability-migration-2026-12-23.json"
       - "scripts/catalogue/apply_global_availability_once.py"
@@ -242,6 +245,7 @@ jobs:
             python3 scripts/audit/test_hsn_verification_worklist.py
             python3 scripts/audit/test_application_public_display.py
             node scripts/regression/hsn-candidate-overrides.cjs
+            node scripts/regression/export-pilot-hsn-approvals.cjs
             node scripts/regression/gst-rate-candidate-contract.cjs
             node scripts/regression/leykart-catalogue-import-contract.cjs
             node scripts/regression/entity-directory-sync-contract.cjs
