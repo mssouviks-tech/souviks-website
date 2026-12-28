@@ -353,384 +353,6 @@ def reconcile_catalogue_projections():
     def text(v):
         return str(v or "").strip()
 
-    # Apply source-backed MPN evidence through a dated, idempotent overlay.
-    # Codes remain available to Product.mpn while the visible part-number row,
-    # title and meta description remain suppressed when disclosure is not approved.
-    mpn_evidence_path = ROOT / "assets/data/product-mpn-evidence-2026-12-19.json"
-    try:
-        mpn_evidence = json.loads(mpn_evidence_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise SystemExit(f"Invalid product MPN evidence manifest: {exc}")
-    mpn_records = mpn_evidence.get("records") if isinstance(mpn_evidence, dict) else None
-    if (
-        not isinstance(mpn_evidence, dict)
-        or mpn_evidence.get("schema_version") != 1
-        or mpn_evidence.get("reviewed_on") not in {"2026-12-19", "2026-12-20"}
-        or mpn_evidence.get("scope") != "explicit_manufacturer_part_number_evidence"
-        or not isinstance(mpn_records, list)
-        or len(mpn_records) != mpn_evidence.get("record_count")
-    ):
-        raise SystemExit("Product MPN evidence manifest has an unsupported schema or record count")
-
-    mpn_catalogue_by_id = {
-        text(product.get("id")): product
-        for product in catalogue
-        if isinstance(product, dict) and text(product.get("id"))
-    }
-    tvs_sfl_approvals = {
-        "SVKS000067": {
-            "part_number": "M19560-0200",
-            "product_name": "16 x 1.5 x 143 bolt",
-            "catalogue_product_name": "Third Arm Bolt (Small) (1312 ONLY)",
-            "catalogue_dimensions": "M16X1.5X143",
-            "dimensions": {
-                "Nominal thread diameter": 16,
-                "Thread pitch": 1.5,
-                "Nominal bolt length": 143,
-            },
-        },
-        "SVKS000069": {
-            "part_number": "M19570-0200",
-            "product_name": "16 x 1.5 x 174 bolt",
-            "catalogue_product_name": "Third Arm Bolt (Big) (1312 ONLY)",
-            "catalogue_dimensions": "M16X1.5X174",
-            "dimensions": {
-                "Nominal thread diameter": 16,
-                "Thread pitch": 1.5,
-                "Nominal bolt length": 174,
-            },
-        },
-    }
-    seen_mpn_ids = set()
-    applied_mpn_count = 0
-    for approval in mpn_records:
-        if not isinstance(approval, dict):
-            raise SystemExit("Every product MPN evidence record must be an object")
-        product_id = text(approval.get("product_id"))
-        part_number = text(approval.get("part_number"))
-        source_type = text(approval.get("source_type"))
-        if (
-            not product_id
-            or product_id in seen_mpn_ids
-            or not part_number
-            or source_type not in {
-                "manufacturer_catalogue_visual_match",
-                "uploaded_tvs_catalogue_exact_dimension_match",
-                "sfl_standard_hex_bolt_grade_match",
-                "uploaded_sfl_catalogue_bolt_nut_pair",
-            }
-            or text(approval.get("confidence")) != "high"
-            or text(approval.get("field_to_update")) != "manufacturer_part_number"
-            or (
-                source_type != "uploaded_sfl_catalogue_bolt_nut_pair"
-                and text(approval.get("public_part_number_disclosure")) != "suppress_visible_and_meta"
-            )
-            or (
-                source_type == "uploaded_sfl_catalogue_bolt_nut_pair"
-                and text(approval.get("public_part_number_disclosure")) != "retain_existing_assembly_part_number"
-            )
-        ):
-            raise SystemExit(f"Invalid or duplicate manufacturer MPN evidence for {product_id!r}")
-        seen_mpn_ids.add(product_id)
-
-        product = mpn_catalogue_by_id.get(product_id)
-        if product is None:
-            raise SystemExit(f"MPN evidence references unknown catalogue SKU: {product_id}")
-
-        if source_type == "manufacturer_catalogue_visual_match":
-            source_urls = approval.get("source_urls")
-            if (
-                not isinstance(source_urls, list)
-                or not source_urls
-                or text(approval.get("brand_id")) != "unominda"
-                or text(approval.get("product_name")) != "Tail Lamp Signa 24V"
-                or text(approval.get("matched_side")) != "RH"
-                or text(approval.get("rated_voltage")) != "24V"
-            ):
-                raise SystemExit(f"Invalid Uno Minda MPN evidence for {product_id!r}")
-            for source_url in source_urls:
-                parsed_source = urlparse(text(source_url))
-                if parsed_source.scheme != "https" or parsed_source.hostname != "unomindakart.com":
-                    raise SystemExit(f"MPN source URL is not on the approved Uno Minda domain: {source_url!r}")
-            if (
-                product.get("active") is False
-                or text(product.get("brand_id")).casefold() != "unominda"
-                or text(product.get("product_name") or product.get("name")) != "Tail Lamp Signa 24V"
-                or text(product.get("vehicles") and ", ".join(product.get("vehicles") or [])) != "Tata Signa"
-            ):
-                raise SystemExit(f"MPN evidence identity does not match catalogue SKU: {product_id}")
-        elif source_type == "uploaded_tvs_catalogue_exact_dimension_match":
-            expected = tvs_sfl_approvals.get(product_id)
-            source_pages = approval.get("source_pages")
-            if (
-                expected is None
-                or text(approval.get("brand_id")) != "tvs-girling"
-                or text(approval.get("product_name")) != expected["product_name"]
-                or part_number != expected["part_number"]
-                or text(approval.get("source_file")) != "SFL.pdf"
-                or text(approval.get("source_file_sha256")) != "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d"
-                or source_pages != [15]
-                or text(approval.get("catalogue_product_name")) != expected["catalogue_product_name"]
-                or text(approval.get("catalogue_dimensions")) != expected["catalogue_dimensions"]
-                or text(approval.get("vehicle_application")) != "Tata 1312 only"
-            ):
-                raise SystemExit(f"Invalid TVS SFL catalogue evidence for {product_id!r}")
-            actual_dimensions = {}
-            for dimension in product.get("dimension_specs_mm") or []:
-                if not isinstance(dimension, dict):
-                    continue
-                try:
-                    actual_dimensions[text(dimension.get("name"))] = float(dimension.get("value_mm"))
-                except (TypeError, ValueError):
-                    continue
-            if any(actual_dimensions.get(name) != value for name, value in expected["dimensions"].items()):
-                raise SystemExit(f"TVS SFL dimensional evidence does not match catalogue SKU: {product_id}")
-            if (
-                product.get("active") is False
-                or text(product.get("brand_id")).casefold() != "tvs-girling"
-                or text(product.get("product_name") or product.get("name")) != expected["product_name"]
-            ):
-                raise SystemExit(f"TVS SFL evidence identity does not match catalogue SKU: {product_id}")
-        elif source_type == "sfl_standard_hex_bolt_grade_match":
-            expected = {
-                "SVKS000008": {
-                    "product_name": "10 x 1.5 x 35 bolt",
-                    "part_number": "212103035-0201",
-                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 35},
-                    "across_flats_mm": 17,
-                    "af_variant": "old",
-                },
-                "SVKS000044": {
-                    "product_name": "14 x 1.5 x 50 bolt",
-                    "part_number": "212143050-0201",
-                    "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 50},
-                    "across_flats_mm": 22,
-                    "af_variant": "old",
-                },
-                "SVKS000045": {
-                    "product_name": "14 x 1.5 x 60 bolt",
-                    "part_number": "212143060-0201",
-                    "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 60},
-                    "across_flats_mm": 22,
-                    "af_variant": "old",
-                },
-                "SVKS000046": {
-                    "product_name": "14 x 1.5 x 75 bolt",
-                    "part_number": "212143075-0200",
-                    "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 75},
-                    "across_flats_mm": 22,
-                    "af_variant": "old",
-                },
-                "SVKS000059": {
-                    "product_name": "16 x 1.5 x 100 bolt",
-                    "part_number": "212163100-0200",
-                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 100},
-                    "across_flats_mm": 24,
-                    "af_variant": "standard_24mm",
-                },
-                "SVKS000070": {
-                    "product_name": "16 x 1.5 x 50 bolt",
-                    "part_number": "212163050-0201",
-                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 50},
-                    "across_flats_mm": 24,
-                    "af_variant": "standard_24mm",
-                },
-                "SVKS000009": {
-                    "product_name": "10 x 1.5 x 45 bolt",
-                    "part_number": "212103045-0201",
-                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 45},
-                    "across_flats_mm": 17,
-                    "af_variant": "old",
-                },
-                "SVKS000010": {
-                    "product_name": "10 x 1.5 x 50 bolt",
-                    "part_number": "212103050-0200",
-                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 50},
-                    "across_flats_mm": 17,
-                    "af_variant": "old",
-                },
-                "SVKS000011": {
-                    "product_name": "10 x 1.5 x 60 bolt",
-                    "part_number": "212103060-0201",
-                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 60},
-                    "across_flats_mm": 17,
-                    "af_variant": "old",
-                },
-                "SVKS000027": {
-                    "product_name": "12 x 1.5 x 45 bolt",
-                    "part_number": "212123045-0201",
-                    "dimensions": {"Nominal thread diameter": 12, "Thread pitch": 1.5, "Nominal bolt length": 45},
-                    "across_flats_mm": 19,
-                    "af_variant": "old",
-                },
-                "SVKS000029": {
-                    "product_name": "12 x 1.5 x 50 bolt",
-                    "part_number": "212123050-0200",
-                    "dimensions": {"Nominal thread diameter": 12, "Thread pitch": 1.5, "Nominal bolt length": 50},
-                    "across_flats_mm": 19,
-                    "af_variant": "old",
-                },
-                "SVKS000032": {
-                    "product_name": "12 x 1.5 x 60 bolt",
-                    "part_number": "212123060-0201",
-                    "dimensions": {"Nominal thread diameter": 12, "Thread pitch": 1.5, "Nominal bolt length": 60},
-                    "across_flats_mm": 19,
-                    "af_variant": "old",
-                },
-                "SVKS000066": {
-                    "product_name": "16 x 1.5 x 125 bolt",
-                    "part_number": "212163125-0200",
-                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 125},
-                    "across_flats_mm": 24,
-                    "af_variant": "standard_24mm",
-                },
-                "SVKS000071": {
-                    "product_name": "16 x 1.5 x 60 bolt",
-                    "part_number": "212163060-0201",
-                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 60},
-                    "across_flats_mm": 24,
-                    "af_variant": "standard_24mm",
-                },
-                "SVKS000072": {
-                    "product_name": "16 x 1.5 x 75 bolt",
-                    "part_number": "212163075-0200",
-                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 75},
-                    "across_flats_mm": 24,
-                    "af_variant": "standard_24mm",
-                },
-            }.get(product_id)
-            source_urls = approval.get("source_urls")
-            if (
-                expected is None
-                or text(approval.get("brand_id")) != "tvs-girling"
-                or text(approval.get("product_name")) != expected["product_name"]
-                or part_number != expected["part_number"]
-                or text(approval.get("property_class")) != "8.8"
-                or text(approval.get("head_style")) != "hexagonal A/F"
-                or text(approval.get("af_variant")) != expected["af_variant"]
-                or approval.get("across_flats_mm") != expected["across_flats_mm"]
-                or text(approval.get("standard")) != "SFL standard hexagonal head bolt - 21"
-                or text(approval.get("source_catalogue_page")) != "10"
-                or not isinstance(source_urls, list)
-                or len(source_urls) < 2
-            ):
-                raise SystemExit(f"Invalid SFL standard hex-bolt grade evidence for {product_id!r}")
-            allowed_hosts = {"dsons.net", "www.dsons.net", "scribd.com", "www.scribd.com", "pssao.com"}
-            for source_url in source_urls:
-                parsed = urlparse(text(source_url))
-                if parsed.scheme != "https" or parsed.hostname not in allowed_hosts:
-                    raise SystemExit(f"Unapproved SFL standard hex-bolt evidence URL: {source_url!r}")
-            if (
-                product.get("active") is False
-                or text(product.get("brand_id")).casefold() != "tvs-girling"
-                or text(product.get("product_name") or product.get("name")) != expected["product_name"]
-                or text(product.get("part_number") or product.get("partNumber"))
-            ):
-                raise SystemExit(f"SFL standard hex-bolt evidence identity does not match catalogue SKU: {product_id}")
-            actual_dimensions = {}
-            for dimension in product.get("dimension_specs_mm") or []:
-                if not isinstance(dimension, dict):
-                    continue
-                try:
-                    actual_dimensions[text(dimension.get("name"))] = float(dimension.get("value_mm"))
-                except (TypeError, ValueError):
-                    continue
-            if any(actual_dimensions.get(name) != value for name, value in expected["dimensions"].items()):
-                raise SystemExit(f"SFL standard hex-bolt dimensions do not match catalogue SKU: {product_id}")
-        else:
-            expected = {
-                "SVKS000811": {
-                    "product_name": "Tata M20 x   2.5 x 78 Knurled Bolt & Nut",
-                    "assembly_reference": "A02309020-0200",
-                    "bolt_part_number": "M23090-0200",
-                    "nut_part_number": "M01510-0200",
-                    "dimensions": {"Nominal thread diameter": 20, "Thread pitch": 2.5, "Nominal bolt length": 78},
-                    "catalogue_dimensions": "M20X2.5X78",
-                    "catalogue_description": "Front wheel bolt - knurling; with M01510 nut",
-                    "uploaded_source_page": 11,
-                },
-                "SVKS000812": {
-                    "product_name": "M22 x 2.5   x 115 Bolt W/M85900 Nut",
-                    "assembly_reference": "A15979020-0200",
-                    "bolt_part_number": "M15970-0200",
-                    "nut_part_number": "M85900-0200",
-                    "dimensions": {"Nominal thread diameter": 22, "Thread pitch": 2.5, "Nominal bolt length": 115},
-                    "catalogue_dimensions": "M22X2.5X115",
-                    "catalogue_description": "Rear wheel bolt - knurling (oversize); bolt-and-nut assembly with M85900 nut",
-                    "uploaded_source_page": 13,
-                },
-                "SVKS000813": {
-                    "product_name": "M22 x 2.5   x 125 Hub Bolt W/Nut Knurlbolt",
-                    "assembly_reference": "A22479020-0200",
-                    "bolt_part_number": "M22470-0200",
-                    "nut_part_number": "M85900-0200",
-                    "dimensions": {"Nominal thread diameter": 22, "Thread pitch": 2.5, "Nominal bolt length": 125},
-                    "catalogue_dimensions": "M22X2.5X125",
-                    "catalogue_description": "Rear wheel bolt - knurling; bolt-and-nut assembly with M85900 nut",
-                    "uploaded_source_page": 14,
-                },
-            }.get(product_id)
-            source_url = text(approval.get("companion_source_url"))
-            parsed_source = urlparse(source_url)
-            companion_page = approval.get("companion_source_page")
-            if (
-                expected is None
-                or text(approval.get("brand_id")) != "tvs-girling"
-                or text(approval.get("product_name")) != expected["product_name"]
-                or part_number != f'{expected["bolt_part_number"]} + {expected["nut_part_number"]}'
-                or text(approval.get("bolt_part_number")) != expected["bolt_part_number"]
-                or text(approval.get("nut_part_number")) != expected["nut_part_number"]
-                or text(approval.get("assembly_reference_part_number")) != expected["assembly_reference"]
-                or text(approval.get("source_file")) != "SFL.pdf"
-                or text(approval.get("source_file_sha256")) != "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d"
-                or approval.get("source_pages") != [expected["uploaded_source_page"]]
-                or parsed_source.scheme != "https"
-                or parsed_source.hostname != "pssao.com"
-                or "SFL%20AUTO%202022%2019Oct22.pdf" not in parsed_source.path
-                or companion_page != 31
-                or text(approval.get("catalogue_dimensions")) != expected["catalogue_dimensions"]
-                or text(approval.get("catalogue_description")) != expected["catalogue_description"]
-            ):
-                raise SystemExit(f"Invalid TVS SFL bolt-and-nut component evidence for {product_id!r}")
-            actual_dimensions = {}
-            for dimension in product.get("dimension_specs_mm") or []:
-                if not isinstance(dimension, dict):
-                    continue
-                try:
-                    actual_dimensions[text(dimension.get("name"))] = float(dimension.get("value_mm"))
-                except (TypeError, ValueError):
-                    continue
-            if any(actual_dimensions.get(name) != value for name, value in expected["dimensions"].items()):
-                raise SystemExit(f"TVS SFL bolt-and-nut dimensions do not match catalogue SKU: {product_id}")
-            if (
-                product.get("active") is False
-                or text(product.get("brand_id")).casefold() != "tvs-girling"
-                or text(product.get("product_name") or product.get("name")) != expected["product_name"]
-                or text(product.get("part_number") or product.get("partNumber")) != expected["assembly_reference"]
-                or text(approval.get("catalogue_description")) == ""
-            ):
-                raise SystemExit(f"TVS SFL bolt-and-nut identity does not match catalogue SKU: {product_id}")
-            if part_number != f'{text(approval.get("bolt_part_number"))} + {text(approval.get("nut_part_number"))}':
-                raise SystemExit(f"Composite MPN components do not compose exactly for {product_id}")
-
-        existing_mpn = text(product.get("manufacturer_part_number"))
-        if existing_mpn and existing_mpn != part_number:
-            raise SystemExit(f"Conflicting manufacturer MPN already exists for {product_id}: {existing_mpn!r}")
-        if source_type == "uploaded_sfl_catalogue_bolt_nut_pair":
-            if text(product.get("part_number") or product.get("partNumber")) != text(approval.get("assembly_reference_part_number")):
-                raise SystemExit(f"Refusing to replace a changed assembly reference for composite MPN {product_id}")
-            product["manufacturer_part_number_is_composite"] = True
-        else:
-            if text(product.get("part_number") or product.get("partNumber")):
-                raise SystemExit(f"Refusing to overwrite an existing visible part number for {product_id}")
-            product["suppress_public_part_number"] = True
-
-        product["manufacturer_part_number"] = part_number
-        applied_mpn_count += 1
-
-    if applied_mpn_count:
-        print(f"Applied {applied_mpn_count} source-backed manufacturer MPN evidence record(s).")
-
     # Apply Souviks' dated verification of the 90 ASK brake-lining SKUs.
     # The image reconciliation below still validates the actual binary assets.
     ask_batch_approval_path = ROOT / "assets/data/ask-product-verification-approval-2026-12-04.json"
@@ -2158,6 +1780,388 @@ def reconcile_catalogue_projections():
         run_name="__main__",
     )
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
+
+    # Apply source-backed manufacturer MPN evidence after the legacy stock-sheet
+    # overrides. The earlier position allowed blank imported values to erase
+    # source-verified MPNs just before the canonical product projections were built.
+    # Apply source-backed MPN evidence through a dated, idempotent overlay.
+    # Codes remain available to Product.mpn while the visible part-number row,
+    # title and meta description remain suppressed when disclosure is not approved.
+    mpn_evidence_path = ROOT / "assets/data/product-mpn-evidence-2026-12-19.json"
+    try:
+        mpn_evidence = json.loads(mpn_evidence_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"Invalid product MPN evidence manifest: {exc}")
+    mpn_records = mpn_evidence.get("records") if isinstance(mpn_evidence, dict) else None
+    if (
+        not isinstance(mpn_evidence, dict)
+        or mpn_evidence.get("schema_version") != 1
+        or mpn_evidence.get("reviewed_on") not in {"2026-12-19", "2026-12-20"}
+        or mpn_evidence.get("scope") != "explicit_manufacturer_part_number_evidence"
+        or not isinstance(mpn_records, list)
+        or len(mpn_records) != mpn_evidence.get("record_count")
+    ):
+        raise SystemExit("Product MPN evidence manifest has an unsupported schema or record count")
+
+    mpn_catalogue_by_id = {
+        text(product.get("id")): product
+        for product in catalogue
+        if isinstance(product, dict) and text(product.get("id"))
+    }
+    tvs_sfl_approvals = {
+        "SVKS000067": {
+            "part_number": "M19560-0200",
+            "product_name": "16 x 1.5 x 143 bolt",
+            "catalogue_product_name": "Third Arm Bolt (Small) (1312 ONLY)",
+            "catalogue_dimensions": "M16X1.5X143",
+            "dimensions": {
+                "Nominal thread diameter": 16,
+                "Thread pitch": 1.5,
+                "Nominal bolt length": 143,
+            },
+        },
+        "SVKS000069": {
+            "part_number": "M19570-0200",
+            "product_name": "16 x 1.5 x 174 bolt",
+            "catalogue_product_name": "Third Arm Bolt (Big) (1312 ONLY)",
+            "catalogue_dimensions": "M16X1.5X174",
+            "dimensions": {
+                "Nominal thread diameter": 16,
+                "Thread pitch": 1.5,
+                "Nominal bolt length": 174,
+            },
+        },
+    }
+    seen_mpn_ids = set()
+    applied_mpn_count = 0
+    for approval in mpn_records:
+        if not isinstance(approval, dict):
+            raise SystemExit("Every product MPN evidence record must be an object")
+        product_id = text(approval.get("product_id"))
+        part_number = text(approval.get("part_number"))
+        source_type = text(approval.get("source_type"))
+        if (
+            not product_id
+            or product_id in seen_mpn_ids
+            or not part_number
+            or source_type not in {
+                "manufacturer_catalogue_visual_match",
+                "uploaded_tvs_catalogue_exact_dimension_match",
+                "sfl_standard_hex_bolt_grade_match",
+                "uploaded_sfl_catalogue_bolt_nut_pair",
+            }
+            or text(approval.get("confidence")) != "high"
+            or text(approval.get("field_to_update")) != "manufacturer_part_number"
+            or (
+                source_type != "uploaded_sfl_catalogue_bolt_nut_pair"
+                and text(approval.get("public_part_number_disclosure")) != "suppress_visible_and_meta"
+            )
+            or (
+                source_type == "uploaded_sfl_catalogue_bolt_nut_pair"
+                and text(approval.get("public_part_number_disclosure")) != "retain_existing_assembly_part_number"
+            )
+        ):
+            raise SystemExit(f"Invalid or duplicate manufacturer MPN evidence for {product_id!r}")
+        seen_mpn_ids.add(product_id)
+
+        product = mpn_catalogue_by_id.get(product_id)
+        if product is None:
+            raise SystemExit(f"MPN evidence references unknown catalogue SKU: {product_id}")
+
+        if source_type == "manufacturer_catalogue_visual_match":
+            source_urls = approval.get("source_urls")
+            if (
+                not isinstance(source_urls, list)
+                or not source_urls
+                or text(approval.get("brand_id")) != "unominda"
+                or text(approval.get("product_name")) != "Tail Lamp Signa 24V"
+                or text(approval.get("matched_side")) != "RH"
+                or text(approval.get("rated_voltage")) != "24V"
+            ):
+                raise SystemExit(f"Invalid Uno Minda MPN evidence for {product_id!r}")
+            for source_url in source_urls:
+                parsed_source = urlparse(text(source_url))
+                if parsed_source.scheme != "https" or parsed_source.hostname != "unomindakart.com":
+                    raise SystemExit(f"MPN source URL is not on the approved Uno Minda domain: {source_url!r}")
+            if (
+                product.get("active") is False
+                or text(product.get("brand_id")).casefold() != "unominda"
+                or text(product.get("product_name") or product.get("name")) != "Tail Lamp Signa 24V"
+                or text(product.get("vehicles") and ", ".join(product.get("vehicles") or [])) != "Tata Signa"
+            ):
+                raise SystemExit(f"MPN evidence identity does not match catalogue SKU: {product_id}")
+        elif source_type == "uploaded_tvs_catalogue_exact_dimension_match":
+            expected = tvs_sfl_approvals.get(product_id)
+            source_pages = approval.get("source_pages")
+            if (
+                expected is None
+                or text(approval.get("brand_id")) != "tvs-girling"
+                or text(approval.get("product_name")) != expected["product_name"]
+                or part_number != expected["part_number"]
+                or text(approval.get("source_file")) != "SFL.pdf"
+                or text(approval.get("source_file_sha256")) != "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d"
+                or source_pages != [15]
+                or text(approval.get("catalogue_product_name")) != expected["catalogue_product_name"]
+                or text(approval.get("catalogue_dimensions")) != expected["catalogue_dimensions"]
+                or text(approval.get("vehicle_application")) != "Tata 1312 only"
+            ):
+                raise SystemExit(f"Invalid TVS SFL catalogue evidence for {product_id!r}")
+            actual_dimensions = {}
+            for dimension in product.get("dimension_specs_mm") or []:
+                if not isinstance(dimension, dict):
+                    continue
+                try:
+                    actual_dimensions[text(dimension.get("name"))] = float(dimension.get("value_mm"))
+                except (TypeError, ValueError):
+                    continue
+            if any(actual_dimensions.get(name) != value for name, value in expected["dimensions"].items()):
+                raise SystemExit(f"TVS SFL dimensional evidence does not match catalogue SKU: {product_id}")
+            if (
+                product.get("active") is False
+                or text(product.get("brand_id")).casefold() != "tvs-girling"
+                or text(product.get("product_name") or product.get("name")) != expected["product_name"]
+            ):
+                raise SystemExit(f"TVS SFL evidence identity does not match catalogue SKU: {product_id}")
+        elif source_type == "sfl_standard_hex_bolt_grade_match":
+            expected = {
+                "SVKS000008": {
+                    "product_name": "10 x 1.5 x 35 bolt",
+                    "part_number": "212103035-0201",
+                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 35},
+                    "across_flats_mm": 17,
+                    "af_variant": "old",
+                },
+                "SVKS000044": {
+                    "product_name": "14 x 1.5 x 50 bolt",
+                    "part_number": "212143050-0201",
+                    "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 50},
+                    "across_flats_mm": 22,
+                    "af_variant": "old",
+                },
+                "SVKS000045": {
+                    "product_name": "14 x 1.5 x 60 bolt",
+                    "part_number": "212143060-0201",
+                    "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 60},
+                    "across_flats_mm": 22,
+                    "af_variant": "old",
+                },
+                "SVKS000046": {
+                    "product_name": "14 x 1.5 x 75 bolt",
+                    "part_number": "212143075-0200",
+                    "dimensions": {"Nominal thread diameter": 14, "Thread pitch": 1.5, "Nominal bolt length": 75},
+                    "across_flats_mm": 22,
+                    "af_variant": "old",
+                },
+                "SVKS000059": {
+                    "product_name": "16 x 1.5 x 100 bolt",
+                    "part_number": "212163100-0200",
+                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 100},
+                    "across_flats_mm": 24,
+                    "af_variant": "standard_24mm",
+                },
+                "SVKS000070": {
+                    "product_name": "16 x 1.5 x 50 bolt",
+                    "part_number": "212163050-0201",
+                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 50},
+                    "across_flats_mm": 24,
+                    "af_variant": "standard_24mm",
+                },
+                "SVKS000009": {
+                    "product_name": "10 x 1.5 x 45 bolt",
+                    "part_number": "212103045-0201",
+                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 45},
+                    "across_flats_mm": 17,
+                    "af_variant": "old",
+                },
+                "SVKS000010": {
+                    "product_name": "10 x 1.5 x 50 bolt",
+                    "part_number": "212103050-0200",
+                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 50},
+                    "across_flats_mm": 17,
+                    "af_variant": "old",
+                },
+                "SVKS000011": {
+                    "product_name": "10 x 1.5 x 60 bolt",
+                    "part_number": "212103060-0201",
+                    "dimensions": {"Nominal thread diameter": 10, "Thread pitch": 1.5, "Nominal bolt length": 60},
+                    "across_flats_mm": 17,
+                    "af_variant": "old",
+                },
+                "SVKS000027": {
+                    "product_name": "12 x 1.5 x 45 bolt",
+                    "part_number": "212123045-0201",
+                    "dimensions": {"Nominal thread diameter": 12, "Thread pitch": 1.5, "Nominal bolt length": 45},
+                    "across_flats_mm": 19,
+                    "af_variant": "old",
+                },
+                "SVKS000029": {
+                    "product_name": "12 x 1.5 x 50 bolt",
+                    "part_number": "212123050-0200",
+                    "dimensions": {"Nominal thread diameter": 12, "Thread pitch": 1.5, "Nominal bolt length": 50},
+                    "across_flats_mm": 19,
+                    "af_variant": "old",
+                },
+                "SVKS000032": {
+                    "product_name": "12 x 1.5 x 60 bolt",
+                    "part_number": "212123060-0201",
+                    "dimensions": {"Nominal thread diameter": 12, "Thread pitch": 1.5, "Nominal bolt length": 60},
+                    "across_flats_mm": 19,
+                    "af_variant": "old",
+                },
+                "SVKS000066": {
+                    "product_name": "16 x 1.5 x 125 bolt",
+                    "part_number": "212163125-0200",
+                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 125},
+                    "across_flats_mm": 24,
+                    "af_variant": "standard_24mm",
+                },
+                "SVKS000071": {
+                    "product_name": "16 x 1.5 x 60 bolt",
+                    "part_number": "212163060-0201",
+                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 60},
+                    "across_flats_mm": 24,
+                    "af_variant": "standard_24mm",
+                },
+                "SVKS000072": {
+                    "product_name": "16 x 1.5 x 75 bolt",
+                    "part_number": "212163075-0200",
+                    "dimensions": {"Nominal thread diameter": 16, "Thread pitch": 1.5, "Nominal bolt length": 75},
+                    "across_flats_mm": 24,
+                    "af_variant": "standard_24mm",
+                },
+            }.get(product_id)
+            source_urls = approval.get("source_urls")
+            if (
+                expected is None
+                or text(approval.get("brand_id")) != "tvs-girling"
+                or text(approval.get("product_name")) != expected["product_name"]
+                or part_number != expected["part_number"]
+                or text(approval.get("property_class")) != "8.8"
+                or text(approval.get("head_style")) != "hexagonal A/F"
+                or text(approval.get("af_variant")) != expected["af_variant"]
+                or approval.get("across_flats_mm") != expected["across_flats_mm"]
+                or text(approval.get("standard")) != "SFL standard hexagonal head bolt - 21"
+                or text(approval.get("source_catalogue_page")) != "10"
+                or not isinstance(source_urls, list)
+                or len(source_urls) < 2
+            ):
+                raise SystemExit(f"Invalid SFL standard hex-bolt grade evidence for {product_id!r}")
+            allowed_hosts = {"dsons.net", "www.dsons.net", "scribd.com", "www.scribd.com", "pssao.com"}
+            for source_url in source_urls:
+                parsed = urlparse(text(source_url))
+                if parsed.scheme != "https" or parsed.hostname not in allowed_hosts:
+                    raise SystemExit(f"Unapproved SFL standard hex-bolt evidence URL: {source_url!r}")
+            if (
+                product.get("active") is False
+                or text(product.get("brand_id")).casefold() != "tvs-girling"
+                or text(product.get("product_name") or product.get("name")) != expected["product_name"]
+                or text(product.get("part_number") or product.get("partNumber"))
+            ):
+                raise SystemExit(f"SFL standard hex-bolt evidence identity does not match catalogue SKU: {product_id}")
+            actual_dimensions = {}
+            for dimension in product.get("dimension_specs_mm") or []:
+                if not isinstance(dimension, dict):
+                    continue
+                try:
+                    actual_dimensions[text(dimension.get("name"))] = float(dimension.get("value_mm"))
+                except (TypeError, ValueError):
+                    continue
+            if any(actual_dimensions.get(name) != value for name, value in expected["dimensions"].items()):
+                raise SystemExit(f"SFL standard hex-bolt dimensions do not match catalogue SKU: {product_id}")
+        else:
+            expected = {
+                "SVKS000811": {
+                    "product_name": "Tata M20 x   2.5 x 78 Knurled Bolt & Nut",
+                    "assembly_reference": "A02309020-0200",
+                    "bolt_part_number": "M23090-0200",
+                    "nut_part_number": "M01510-0200",
+                    "dimensions": {"Nominal thread diameter": 20, "Thread pitch": 2.5, "Nominal bolt length": 78},
+                    "catalogue_dimensions": "M20X2.5X78",
+                    "catalogue_description": "Front wheel bolt - knurling; with M01510 nut",
+                    "uploaded_source_page": 11,
+                },
+                "SVKS000812": {
+                    "product_name": "M22 x 2.5   x 115 Bolt W/M85900 Nut",
+                    "assembly_reference": "A15979020-0200",
+                    "bolt_part_number": "M15970-0200",
+                    "nut_part_number": "M85900-0200",
+                    "dimensions": {"Nominal thread diameter": 22, "Thread pitch": 2.5, "Nominal bolt length": 115},
+                    "catalogue_dimensions": "M22X2.5X115",
+                    "catalogue_description": "Rear wheel bolt - knurling (oversize); bolt-and-nut assembly with M85900 nut",
+                    "uploaded_source_page": 13,
+                },
+                "SVKS000813": {
+                    "product_name": "M22 x 2.5   x 125 Hub Bolt W/Nut Knurlbolt",
+                    "assembly_reference": "A22479020-0200",
+                    "bolt_part_number": "M22470-0200",
+                    "nut_part_number": "M85900-0200",
+                    "dimensions": {"Nominal thread diameter": 22, "Thread pitch": 2.5, "Nominal bolt length": 125},
+                    "catalogue_dimensions": "M22X2.5X125",
+                    "catalogue_description": "Rear wheel bolt - knurling; bolt-and-nut assembly with M85900 nut",
+                    "uploaded_source_page": 14,
+                },
+            }.get(product_id)
+            source_url = text(approval.get("companion_source_url"))
+            parsed_source = urlparse(source_url)
+            companion_page = approval.get("companion_source_page")
+            if (
+                expected is None
+                or text(approval.get("brand_id")) != "tvs-girling"
+                or text(approval.get("product_name")) != expected["product_name"]
+                or part_number != f'{expected["bolt_part_number"]} + {expected["nut_part_number"]}'
+                or text(approval.get("bolt_part_number")) != expected["bolt_part_number"]
+                or text(approval.get("nut_part_number")) != expected["nut_part_number"]
+                or text(approval.get("assembly_reference_part_number")) != expected["assembly_reference"]
+                or text(approval.get("source_file")) != "SFL.pdf"
+                or text(approval.get("source_file_sha256")) != "f6af4ba895402db31f748770b9a83f40a4742aa3eb6a9b6a44a4370a9bbfd55d"
+                or approval.get("source_pages") != [expected["uploaded_source_page"]]
+                or parsed_source.scheme != "https"
+                or parsed_source.hostname != "pssao.com"
+                or "SFL%20AUTO%202022%2019Oct22.pdf" not in parsed_source.path
+                or companion_page != 31
+                or text(approval.get("catalogue_dimensions")) != expected["catalogue_dimensions"]
+                or text(approval.get("catalogue_description")) != expected["catalogue_description"]
+            ):
+                raise SystemExit(f"Invalid TVS SFL bolt-and-nut component evidence for {product_id!r}")
+            actual_dimensions = {}
+            for dimension in product.get("dimension_specs_mm") or []:
+                if not isinstance(dimension, dict):
+                    continue
+                try:
+                    actual_dimensions[text(dimension.get("name"))] = float(dimension.get("value_mm"))
+                except (TypeError, ValueError):
+                    continue
+            if any(actual_dimensions.get(name) != value for name, value in expected["dimensions"].items()):
+                raise SystemExit(f"TVS SFL bolt-and-nut dimensions do not match catalogue SKU: {product_id}")
+            if (
+                product.get("active") is False
+                or text(product.get("brand_id")).casefold() != "tvs-girling"
+                or text(product.get("product_name") or product.get("name")) != expected["product_name"]
+                or text(product.get("part_number") or product.get("partNumber")) != expected["assembly_reference"]
+                or text(approval.get("catalogue_description")) == ""
+            ):
+                raise SystemExit(f"TVS SFL bolt-and-nut identity does not match catalogue SKU: {product_id}")
+            if part_number != f'{text(approval.get("bolt_part_number"))} + {text(approval.get("nut_part_number"))}':
+                raise SystemExit(f"Composite MPN components do not compose exactly for {product_id}")
+
+        existing_mpn = text(product.get("manufacturer_part_number"))
+        if existing_mpn and existing_mpn != part_number:
+            raise SystemExit(f"Conflicting manufacturer MPN already exists for {product_id}: {existing_mpn!r}")
+        if source_type == "uploaded_sfl_catalogue_bolt_nut_pair":
+            if text(product.get("part_number") or product.get("partNumber")) != text(approval.get("assembly_reference_part_number")):
+                raise SystemExit(f"Refusing to replace a changed assembly reference for composite MPN {product_id}")
+            product["manufacturer_part_number_is_composite"] = True
+        else:
+            if text(product.get("part_number") or product.get("partNumber")):
+                raise SystemExit(f"Refusing to overwrite an existing visible part number for {product_id}")
+            product["suppress_public_part_number"] = True
+
+        product["manufacturer_part_number"] = part_number
+        applied_mpn_count += 1
+
+    if applied_mpn_count:
+        print(f"Applied {applied_mpn_count} source-backed manufacturer MPN evidence record(s).")
+
 
     # Store the arithmetic difference between MRP and the current selling price
     # on every canonical record. This field is descriptive catalogue data only;
