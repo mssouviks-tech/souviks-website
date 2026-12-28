@@ -25,7 +25,6 @@ from build import valid_product_image
 BASE = "https://www.souviks.co.in"
 LANGUAGES = ("en", "bn", "hi")
 HREFLANG_CODES = {"en": "en-in", "bn": "bn-in", "hi": "hi-in"}
-HREFLANG_CODES = {"en": "en-IN", "bn": "bn-IN", "hi": "hi-IN"}
 ENTITY_KINDS = {
     "products": "products",
     "brands": "brands",
