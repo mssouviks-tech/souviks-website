@@ -230,7 +230,7 @@ TARGETS = {
         ),
     },
     "txl-3-5sg-5kg-txl-3-5sg-5kg": {
-        "part": "TXL 3 - 5SG + 5KG",
+        "part": "TXL3-5SG+",
         "brand": "Texspin",
         "expected_sku": "SVKS000556",
         "expected_schema_name": "Superior Grease",
