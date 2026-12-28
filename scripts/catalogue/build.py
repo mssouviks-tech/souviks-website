@@ -2400,7 +2400,7 @@ def reconcile_catalogue_projections():
     # The owner-supplied TXL1 Premium / TXL3 Superior price table is
     # authoritative for these seven active SKUs. Apply it after legacy
     # workbook/catalogue overrides and before public products/search projections.
-    apply_texspin_grease_pricing_overrides(catalogue)
+    apply_texspin_grease_pricing_overrides(catalogue, sync_dimensions=True)
 
     apply_product_schema_identity_suppressions({
         text(product.get("id")): product for product in catalogue
