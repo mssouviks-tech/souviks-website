@@ -22,12 +22,18 @@ def one_record(path: Path) -> dict:
 def main() -> None:
     master = one_record(ROOT / "assets/data/catalogue-index.json")
     projection = one_record(ROOT / "assets/data/products.json")
+    search_projection = one_record(ROOT / "assets/data/search.json")
 
     for label, record in (("catalogue-index", master), ("products projection", projection)):
         if record.get("slug") != NEW_SLUG:
             raise SystemExit(f"{label}: expected slug {NEW_SLUG!r}, got {record.get('slug')!r}")
         if str(record.get("name") or "").strip() != "50 mm Bell Crank Washer 6mm Thickness":
             raise SystemExit(f"{label}: product identity does not match the approved record")
+
+    if search_projection.get("slug") != NEW_SLUG:
+        raise SystemExit(f"search projection: expected slug {NEW_SLUG!r}, got {search_projection.get('slug')!r}")
+    if search_projection.get("url") != f"/en/products/{NEW_SLUG}":
+        raise SystemExit("search projection URL does not match the canonical product slug")
 
     for language in ("en", "hi", "bn"):
         product_dir = ROOT / language / "products"
