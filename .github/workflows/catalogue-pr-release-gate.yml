@@ -230,6 +230,9 @@ jobs:
           python3 scripts/audit/test_wabco_product_specs.py
           python3 scripts/audit/test_pin_product_specs.py
           python3 scripts/audit/test_seo_contract.py
+          # Re-sync PDP Cart/inquiry identities after every final HTML transform,
+          # then run the blocking site contract on the exact final markup.
+          python3 scripts/catalogue/sync_product_actions.py
           python3 scripts/audit/critical_build.py
           python3 scripts/audit/test_legacy_product_redirects.py
           python3 scripts/audit/test_static_product_pricing.py
