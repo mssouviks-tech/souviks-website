@@ -17,7 +17,7 @@ if CATALOGUE_SCRIPTS not in sys.path:
 
 from product_seo import schema_availability_url, schema_item_condition_url
 from sync_product_actions import render_actions, request_part_url
-from product_identity_suppressions import apply_product_schema_identity_suppressions
+from texspin_grease_pricing_overrides import apply_texspin_grease_pricing_overrides
 
 BASE = "https://www.souviks.co.in"
 
@@ -675,68 +675,35 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 self.assertEqual(parser.metadata.get("og:description"), description)
                 self.assertEqual(parser.metadata.get("twitter:description"), description)
 
-    def test_unverified_texspin_references_are_suppressed_in_action_renderers(self) -> None:
-        products = {
-            "SVKS000769": {
-                "id": "SVKS000769",
-                "brand": "Texspin",
-                "brand_name": "Texspin",
-                "product_name": "Premium Grease 10KG TXL1-10LP",
-                "part_number": "TXL 3 - 10SG + 10KG",
-            },
-            "SVKS000770": {
-                "id": "SVKS000770",
-                "brand": "Texspin",
-                "brand_name": "Texspin",
-                "product_name": "Premium Grease 5KG Texspin",
-                "part_number": "TXL 3 - 5SG + 5KG",
-            },
-            "SVKS000556": {
-                "id": "SVKS000556",
-                "brand": "Texspin",
-                "brand_name": "Texspin",
-                "product_name": "Superior Grease",
-                "part_number": "TXL 3 - 5SG + 5KG",
-            },
-        }
-        apply_product_schema_identity_suppressions(products)
+    def test_owner_approved_texspin_codes_are_visible_in_pdp_actions(self) -> None:
+        catalogue = json.loads((ROOT / "assets/data/catalogue-index.json").read_text(encoding="utf-8"))
+        apply_texspin_grease_pricing_overrides(catalogue)
+        by_id = {product["id"]: product for product in catalogue}
 
-        for product_id, part_number in (
-            ("SVKS000769", "TXL 3 - 10SG + 10KG"),
-            ("SVKS000770", "TXL 3 - 5SG + 5KG"),
-        ):
+        cases = (
+            ("SVKS000769", "TXL1-10IP+", "TXL 3 - 10SG + 10KG"),
+            ("SVKS000770", "TXL1-5IP+", "TXL 3 - 5SG + 5KG"),
+            ("SVKS000556", "TXL3-5SG+", "TXL 3 - 5SG + 5KG"),
+        )
+        for product_id, code, old_reference in cases:
             with self.subTest(product_id=product_id):
-                product = {
-                    **products[product_id],
-                    "selling_price": 100,
-                    "active": True,
-                }
-                self.assertTrue(product.get("suppress_public_part_number"))
-                self.assertTrue(product.get("suppress_product_schema_identifiers"))
+                product = by_id[product_id]
+                self.assertNotIn("suppress_public_part_number", product)
+                self.assertNotIn("suppress_product_schema_identifiers", product)
                 actions = render_actions(product, "en")
-                self.assertIn('data-part=""', actions)
-                self.assertNotIn(part_number, actions)
+                self.assertIn(f'data-part="{code}"', actions)
+                self.assertNotIn(old_reference, actions)
 
                 request_url = request_part_url(product, "en")
-                self.assertNotIn("part_number=", request_url)
-                self.assertNotIn(part_number.replace(" ", "%20"), request_url)
-                self.assertNotIn(part_number, request_url)
-
-        # The shared 5 kg reference remains visible for the confirmed Superior SKU.
-        verified = {
-            **products["SVKS000556"],
-            "selling_price": 100,
-            "active": True,
-        }
-        self.assertFalse(verified.get("suppress_public_part_number"))
-        self.assertIn('data-part="TXL 3 - 5SG + 5KG"', render_actions(verified, "en"))
+                self.assertIn(f"part_number={code.replace('+', '%2B')}", request_url)
+                self.assertNotIn(old_reference.replace(" ", "%20"), request_url)
 
     def test_texspin_premium_and_superior_5kg_pages_are_distinct_products(self) -> None:
         pages = {
-            "superior": ("txl-3-5sg-5kg-txl-3-5sg-5kg", "SVKS000556", "Superior Grease"),
-            "premium": ("premium-grease-5kg-texspin", "SVKS000770", "Premium Grease 5KG Texspin"),
+            "superior": ("txl-3-5sg-5kg-txl-3-5sg-5kg", "SVKS000556", "Superior Grease", "TXL3-5SG+", "TXL 3 - 5SG + 5KG"),
+            "premium": ("premium-grease-5kg-texspin", "SVKS000770", "Premium Grease 5KG Texspin", "TXL1-5IP+", "TXL 3 - 5SG + 5KG"),
         }
-        for family, (slug, expected_sku, expected_name) in pages.items():
+        for family, (slug, expected_sku, expected_name, code, old_reference) in pages.items():
             for language in ("en", "bn", "hi"):
                 with self.subTest(family=family, language=language):
                     html_source = (ROOT / language / "products" / f"{slug}.html").read_text(encoding="utf-8")
@@ -745,35 +712,47 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                     product = _structured_product(parser)
                     title = "".join(parser.title_parts).strip()
                     description = parser.metadata.get("description", "")
+                    visible_text = " ".join(parser.visible_text_parts)
                     self.assertEqual(product.get("sku"), expected_sku)
                     self.assertEqual(product.get("name"), expected_name)
+                    self.assertEqual(product.get("mpn"), code)
+                    self.assertIn(code, title)
+                    self.assertIn(code, description)
+                    self.assertIn(code, visible_text)
+                    self.assertNotIn(old_reference, title)
+                    self.assertNotIn(old_reference, description)
+                    self.assertNotIn("Available on request", visible_text)
                     self.assertEqual(parser.canonical, f"{BASE}/{language}/products/{slug}")
-                    if family == "premium":
-                        self.assertNotIn("TXL 3 - 5SG + 5KG", title)
-                        self.assertNotIn("TXL 3 - 5SG + 5KG", description)
-                        visible_text = " ".join(parser.visible_text_parts)
-                        self.assertIn("Available on request", visible_text)
-                        product_data_match = re.search(r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});', html_source, flags=re.S)
-                        self.assertIsNotNone(product_data_match, "Missing embedded product data")
-                        product_data = json.loads(product_data_match.group(1))
-                        self.assertEqual(product_data.get("part_number"), "")
-                        self.assertEqual(product_data.get("manufacturer_part_number"), "")
-                        self.assertEqual(product_data.get("manufacturer_part_numbers"), [])
-                        purchase_button = re.search(r'<button\b(?=[^>]*\bpdp-add-to-purchase-cart\b)[^>]*>', html_source, flags=re.I | re.S)
-                        self.assertIsNotNone(purchase_button, "Missing purchase control")
-                        self.assertNotIn("TXL 3 - 5SG + 5KG", purchase_button.group(0))
-                        inquiry_input = re.search(r'<input\b(?=[^>]*\bid=["\']pdpInquiryPartNumber["\'])[^>]*>', html_source, flags=re.I | re.S)
-                        self.assertIsNotNone(inquiry_input, "Missing part-number inquiry control")
-                        self.assertNotIn("TXL 3 - 5SG + 5KG", inquiry_input.group(0))
-                    if family == "superior":
-                        self.assertEqual(product.get("mpn"), "TXL 3 - 5SG + 5KG")
-                        self.assertIn("identifier", product)
-                    else:
-                        self.assertNotIn("mpn", product)
-                        self.assertNotIn("identifier", product)
+                    identifiers = product.get("identifier", [])
+                    self.assertIn(code, [item.get("value") for item in identifiers if isinstance(item, dict)])
 
+                    product_data_match = re.search(
+                        r'window\\.SOUVIKS_PRODUCT_PAGE_DATA\\s*=\\s*(\\{.*?\\});',
+                        html_source,
+                        flags=re.S,
+                    )
+                    self.assertIsNotNone(product_data_match, "Missing embedded product data")
+                    product_data = json.loads(product_data_match.group(1))
+                    self.assertEqual(product_data.get("part_number"), code)
+                    self.assertEqual(product_data.get("manufacturer_part_number"), code)
+                    self.assertEqual(product_data.get("manufacturer_part_numbers"), [code])
 
-    def test_texspin_premium_grease_part_numbers_are_suppressed_in_lubricants_cards(self) -> None:
+                    purchase_button = re.search(
+                        r'<button\\b(?=[^>]*\\bpdp-add-to-purchase-cart\\b)[^>]*>',
+                        html_source,
+                        flags=re.I | re.S,
+                    )
+                    self.assertIsNotNone(purchase_button, "Missing purchase control")
+                    self.assertIn(f'data-part="{code}"', purchase_button.group(0))
+                    inquiry_input = re.search(
+                        r'<input\\b(?=[^>]*\\bid=["\\']pdpInquiryPartNumber["\\'])[^>]*>',
+                        html_source,
+                        flags=re.I | re.S,
+                    )
+                    self.assertIsNotNone(inquiry_input, "Missing part-number inquiry control")
+                    self.assertIn(f'value="{code}"', inquiry_input.group(0))
+
+    def test_texspin_premium_and_superior_grease_codes_are_visible_in_lubricants_cards(self) -> None:
         def card_for_sku(source: str, sku: str) -> str:
             token = f'data-id="{sku}"'
             position = source.find(token)
@@ -784,23 +763,25 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
             self.assertGreaterEqual(end, 0, f"Unclosed product-card wrapper for {sku}")
             return source[start:end + len("</article>")]
 
+        expected_codes = {
+            "SVKS000770": ("TXL1-5IP+", "TXL 3 - 5SG + 5KG"),
+            "SVKS000769": ("TXL1-10IP+", "TXL 3 - 10SG + 10KG"),
+            "SVKS000556": ("TXL3-5SG+", "TXL 3 - 5SG + 5KG"),
+        }
         for language in ("en", "bn", "hi"):
             with self.subTest(language=language):
                 source = (ROOT / language / "categories" / "lubricants.html").read_text(encoding="utf-8")
-                for sku in ("SVKS000770", "SVKS000769"):
+                for sku, (code, old_reference) in expected_codes.items():
                     with self.subTest(sku=sku):
                         card = card_for_sku(source, sku)
-                        self.assertIn('data-part=""', card)
-                        self.assertIn("product-part-number-empty", card)
-                        self.assertNotIn("TXL 3 - 5SG + 5KG", card)
-                        self.assertNotIn("TXL 3 - 10SG + 10KG", card)
-                superior = card_for_sku(source, "SVKS000556")
-                self.assertIn('data-part="TXL 3 - 5SG + 5KG"', superior)
-                self.assertIn("TXL 3 - 5SG + 5KG", superior)
+                        self.assertIn(f'data-part="{code}"', card)
+                        self.assertIn(code, card)
+                        self.assertNotIn(old_reference, card)
 
-    def test_texspin_premium_10kg_unverified_reference_is_suppressed_across_locales(self) -> None:
+    def test_texspin_premium_10kg_owner_approved_reference_is_visible_across_locales(self) -> None:
         slug = "premium-grease-10kg-txl1-10lp"
-        expected_name = "Premium Grease 10KG TXL1-10LP"
+        expected_name = "Premium Grease 10KG"
+        code = "TXL1-10IP+"
         for language in ("en", "bn", "hi"):
             with self.subTest(language=language):
                 html_source = (ROOT / language / "products" / f"{slug}.html").read_text(encoding="utf-8")
@@ -813,17 +794,20 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
 
                 self.assertEqual(product.get("sku"), "SVKS000769")
                 self.assertEqual(product.get("name"), expected_name)
+                self.assertEqual(product.get("mpn"), code)
                 self.assertEqual(parser.canonical, f"{BASE}/{language}/products/{slug}")
                 self.assertIn(expected_name.casefold(), title.casefold())
+                self.assertIn(code, title)
+                self.assertIn(code, description)
+                self.assertIn(code, visible_text)
                 self.assertNotIn("TXL 3 - 10SG + 10KG", title)
                 self.assertNotIn("TXL 3 - 10SG + 10KG", description)
                 self.assertNotIn("TXL 3 - 10SG + 10KG", visible_text)
-                self.assertIn("Available on request", visible_text)
-                self.assertNotIn("mpn", product)
-                self.assertNotIn("identifier", product)
+                self.assertNotIn("Available on request", visible_text)
+                self.assertIn(code, [item.get("value") for item in product.get("identifier", []) if isinstance(item, dict)])
 
                 product_data_match = re.search(
-                    r'window\.SOUVIKS_PRODUCT_PAGE_DATA\s*=\s*(\{.*?\});',
+                    r'window\\.SOUVIKS_PRODUCT_PAGE_DATA\\s*=\\s*(\\{.*?\\});',
                     html_source,
                     flags=re.S,
                 )
@@ -831,25 +815,25 @@ class PriorityProductSeoOutputTests(unittest.TestCase):
                 product_data = json.loads(product_data_match.group(1))
                 self.assertEqual(product_data.get("id"), "SVKS000769")
                 self.assertEqual(product_data.get("product_name"), expected_name)
-                self.assertEqual(product_data.get("part_number"), "")
-                self.assertEqual(product_data.get("manufacturer_part_number"), "")
-                self.assertEqual(product_data.get("manufacturer_part_numbers"), [])
+                self.assertEqual(product_data.get("part_number"), code)
+                self.assertEqual(product_data.get("manufacturer_part_number"), code)
+                self.assertEqual(product_data.get("manufacturer_part_numbers"), [code])
 
                 purchase_button = re.search(
-                    r'<button\b(?=[^>]*\bpdp-add-to-purchase-cart\b)[^>]*>',
+                    r'<button\\b(?=[^>]*\\bpdp-add-to-purchase-cart\\b)[^>]*>',
                     html_source,
                     flags=re.I | re.S,
                 )
                 self.assertIsNotNone(purchase_button, "Missing purchase control")
                 self.assertIn('data-id="SVKS000769"', purchase_button.group(0))
-                self.assertIn('data-part=""', purchase_button.group(0))
+                self.assertIn(f'data-part="{code}"', purchase_button.group(0))
                 inquiry_input = re.search(
-                    r'<input\b(?=[^>]*\bid=["\']pdpInquiryPartNumber["\'])[^>]*>',
+                    r'<input\\b(?=[^>]*\\bid=["\\']pdpInquiryPartNumber["\\'])[^>]*>',
                     html_source,
                     flags=re.I | re.S,
                 )
                 self.assertIsNotNone(inquiry_input, "Missing part-number inquiry control")
-                self.assertIn('value=""', inquiry_input.group(0))
+                self.assertIn(f'value="{code}"', inquiry_input.group(0))
 
     def test_emission_variant_titles_and_mpn_are_consistent_across_locales(self) -> None:
         for slug, expected in TARGETS.items():
