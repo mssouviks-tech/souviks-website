@@ -5519,6 +5519,11 @@ def main() -> None:
     # Reconcile PDPs after the HTML synchronizers have finished.
     reconcile_catalogue_projections()
     checkpoint("final reconcile_catalogue_projections")
+    runpy.run_path(
+        str(ROOT / "scripts/catalogue/sync_product_route_projections.py"),
+        run_name="__main__",
+    )
+    checkpoint("sync_product_route_projections")
     runpy.run_path(str(ROOT / "scripts/catalogue/validate.py"), run_name="__main__")
 
 
