@@ -815,7 +815,11 @@ jobs:
               "brands": sum(b.get("active") is not False for b in brands_data) * 3,
               "categories": sum(c.get("active") is not False for c in categories_data) * 3,
               "vehicles": sum(
-                  v.get("active") is not False and len(v.get("products") or []) > 5
+                  v.get("active") is not False
+                  and bool(str(v.get("slug") or "").strip())
+                  and v.get("indexable") is not False
+                  and v.get("entity_type") != "compatibility_application"
+                  and int(v.get("product_count") or len(v.get("products") or [])) > 10
                   for v in vehicles_data
               ) * 3,
           }
