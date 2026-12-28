@@ -26,7 +26,9 @@ def _selling_price(mrp: int, discount_percent: int) -> int:
     return int(amount.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
-def apply_texspin_grease_pricing_overrides(\n    catalogue: list[dict[str, Any]], *, sync_dimensions: bool = False\n) -> list[dict[str, Any]]:
+def apply_texspin_grease_pricing_overrides(
+    catalogue: list[dict[str, Any]], *, sync_dimensions: bool = False
+) -> list[dict[str, Any]]:
     """Apply the dated owner-supplied table while preserving website discount rates.
 
     The incoming stock workbook may still contain the previous conflicting part
