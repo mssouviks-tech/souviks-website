@@ -133,9 +133,37 @@ def main() -> None:
         if isinstance(product.get("selling_price"), (int, float))
         and product.get("selling_price") > 0
     )
-    if len(products) != 193 or len(category_counts) != 10 or priced_count != 191:
+    compatibility_manifest = json.loads(
+        (ROOT / "assets/data/vehicle-compatibility-overrides-2026-12-05.json").read_text(encoding="utf-8")
+    )
+    compatibility_overrides = compatibility_manifest.get("product_vehicle_overrides", {})
+    reviewed_exclusions = {
+        "SVKS000945", "SVKS001146", "SVKS000869", "SVKS000875",
+        "SVKS000284", "SVKS000291", "SVKS000292", "SVKS000647",
+    }
+    invalid_exclusions = sorted(
+        product_id for product_id in reviewed_exclusions
+        if compatibility_overrides.get(product_id) != []
+    )
+    if invalid_exclusions:
         raise SystemExit(
-            "Ashok Leyland 2516 catalogue coverage changed: "
+            "Ashok Leyland 2516 reviewed compatibility exclusions changed: "
+            + ", ".join(invalid_exclusions)
+        )
+    if reviewed_exclusions & vehicle_product_ids:
+        raise SystemExit(
+            "Explicitly excluded products remain on the Ashok Leyland 2516 vehicle page: "
+            + ", ".join(sorted(reviewed_exclusions & vehicle_product_ids))
+        )
+
+    if (
+        len(products) != 185
+        or len(category_counts) != 10
+        or priced_count != 183
+        or vehicle.get("product_count") != len(products)
+    ):
+        raise SystemExit(
+            "Ashok Leyland 2516 catalogue coverage changed after applying reviewed compatibility exclusions: "
             f"{len(products)} active listings, {len(category_counts)} categories, "
             f"{priced_count} priced listings."
         )
@@ -189,13 +217,13 @@ def main() -> None:
         if language == "en":
             if expected_navigation not in page:
                 raise SystemExit("English Ashok Leyland 2516 browse navigation is not synchronized.")
-            if "Products: 193" not in page:
+            if f"Products: {len(products)}" not in page:
                 raise SystemExit("English Ashok Leyland 2516 visible product count is stale.")
 
     print(
         "Ashok Leyland 2516 generated SEO output passed: "
         f"{len(products)} active listings, {len(category_counts)} categories, "
-        f"{priced_count} priced listings, EN/HI/BN copy and canonical/hreflang checks."
+        f"{priced_count} priced listings, reviewed compatibility exclusions, EN/HI/BN copy and canonical/hreflang checks."
     )
 
 
