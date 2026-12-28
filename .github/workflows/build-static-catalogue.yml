@@ -29,6 +29,8 @@ on:
       - "bn/products/**"
       - "hi/products/**"
       - "scripts/catalogue/build.py"
+      - "scripts/catalogue/sync_hreflang.py"
+      - "scripts/audit/test_hreflang_sync.py"
       - "scripts/catalogue/apply_product_description_overrides.py"
       - "scripts/catalogue/apply_vehicle_compatibility_overrides.py"
       - "scripts/audit/test_tvs_girling_29068161_fitment_guard.py"
