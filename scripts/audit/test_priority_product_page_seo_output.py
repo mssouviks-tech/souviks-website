@@ -237,8 +237,9 @@ TARGETS = {
         "required_title_terms": ("Superior Grease",),
         "required_description_terms": ("Superior Grease",),
         "required_visible_terms": (
-            "The Texspin TXL 3 - 5SG + 5KG Superior Grease",
-            "reduce friction and wear",
+            "Texspin Superior Grease, 5 kg pack",
+            "Product reference: TXL3-5SG+",
+            "Confirm the grease specification",
         ),
     },
     "premium-grease-5kg-texspin": {
