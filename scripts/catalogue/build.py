@@ -2524,7 +2524,9 @@ def reconcile_catalogue_projections():
         }
     
     def search_from_catalogue(p):
-        part = part_number(p)
+        # Unverified/conflicting references remain in the canonical catalogue
+        # for reconciliation, but must not leak into public search fields.
+        part = "" if p.get("suppress_public_part_number") else part_number(p)
         name = text(p.get("product_name") or p.get("name"))
         brand = text(p.get("brand_name") or p.get("brand"))
         category = text(p.get("category_name") or p.get("category"))
@@ -2541,8 +2543,8 @@ def reconcile_catalogue_projections():
             "applications": public_applications(p.get("applications")),
             "vehicles": vehicles,
             "part_number": part,
-            "manufacturer_part_number": "" if p.get("suppress_product_schema_identifiers") else text(p.get("manufacturer_part_number")),
-            "manufacturer_part_numbers": [] if p.get("suppress_product_schema_identifiers") else ([text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else []),
+            "manufacturer_part_number": "" if (p.get("suppress_product_schema_identifiers") or p.get("suppress_public_part_number")) else text(p.get("manufacturer_part_number")),
+            "manufacturer_part_numbers": [] if (p.get("suppress_product_schema_identifiers") or p.get("suppress_public_part_number")) else ([text(p.get("manufacturer_part_number"))] if text(p.get("manufacturer_part_number")) else []),
             "manufacturer_part_number_is_composite": bool(p.get("manufacturer_part_number_is_composite")),
             "suppress_product_schema_identifiers": bool(p.get("suppress_product_schema_identifiers")),
             "suppress_public_part_number": bool(p.get("suppress_public_part_number")),
