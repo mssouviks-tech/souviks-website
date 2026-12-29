@@ -382,6 +382,7 @@ async function updateShipment(input: any, user: any): Promise<Record<string, unk
     awb_number: awb || null,
     tracking_url: trackingUrl || null,
     tracking_status: trackingStatus,
+    tracking_provider: /delhivery/i.test(carrier) ? "delhivery" : "manual",
     estimated_delivery_date: eta || null,
     tracking_notes: clean(input?.tracking_notes, 1000) || null,
     tracking_updated_at: now,
@@ -389,6 +390,14 @@ async function updateShipment(input: any, user: any): Promise<Record<string, unk
     updated_at: now,
   };
   if (!existingShipment) shipmentUpdate.created_by = user.id;
+  if (!existingShipment || String(existingShipment.awb_number || "") !== awb ||
+      String(existingShipment.carrier || "") !== carrier) {
+    shipmentUpdate.tracking_last_synced_at = null;
+    shipmentUpdate.tracking_last_event_at = null;
+    shipmentUpdate.tracking_last_event_description = null;
+    shipmentUpdate.tracking_last_event_location = null;
+    shipmentUpdate.tracking_provider_status = null;
+  }
   await supabaseRest("order_shipments", "POST", { on_conflict: "order_id" }, shipmentUpdate,
     "resolution=merge-duplicates,return=minimal");
   if (trackingStatus === "delivered") {
