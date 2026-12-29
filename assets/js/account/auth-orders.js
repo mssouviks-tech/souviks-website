@@ -31,6 +31,8 @@
             estimatedDelivery: "Estimated delivery",
             carrierInvoiceButton: "Download carrier shipping invoice",
             carrierInvoiceFailed: "The carrier document could not be downloaded. Please retry.",
+            odooInvoice: "Download Souviks GST invoice",
+            odooInvoiceFailed: "The Souviks GST invoice could not be downloaded. Please retry.",
             trackingStatuses: { pending: "Pending", booked: "Booked", picked_up: "Picked up", in_transit: "In transit", out_for_delivery: "Out for delivery", delivered: "Delivered", exception: "Delivery exception", returned: "Returned" },
             productPaid: "Products paid",
             fulfillment: "Fulfilment",
@@ -68,6 +70,8 @@
             estimatedDelivery: "अनुमानित डिलीवरी",
             carrierInvoiceButton: "कूरियर शिपिंग इनवॉइस डाउनलोड करें",
             carrierInvoiceFailed: "कूरियर दस्तावेज़ डाउनलोड नहीं हो सका। फिर प्रयास करें।",
+            odooInvoice: "Souviks GST इनवॉइस डाउनलोड करें",
+            odooInvoiceFailed: "Souviks GST इनवॉइस डाउनलोड नहीं हो सका। फिर प्रयास करें।",
             trackingStatuses: { pending: "लंबित", booked: "बुक किया गया", picked_up: "पिकअप हो गया", in_transit: "रास्ते में", out_for_delivery: "डिलीवरी के लिए निकला", delivered: "डिलीवर हो गया", exception: "डिलीवरी में समस्या", returned: "वापस किया गया" },
             productPaid: "उत्पाद का भुगतान",
             fulfillment: "ऑर्डर प्राप्ति",
@@ -105,6 +109,8 @@
             estimatedDelivery: "আনুমানিক ডেলিভারি",
             carrierInvoiceButton: "কুরিয়ার শিপিং ইনভয়েস ডাউনলোড করুন",
             carrierInvoiceFailed: "কুরিয়ার ডকুমেন্ট ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।",
+            odooInvoice: "Souviks GST ইনভয়েস ডাউনলোড করুন",
+            odooInvoiceFailed: "Souviks GST ইনভয়েস ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।",
             trackingStatuses: { pending: "অপেক্ষমাণ", booked: "বুক করা হয়েছে", picked_up: "পিকআপ হয়েছে", in_transit: "পথে রয়েছে", out_for_delivery: "ডেলিভারির জন্য বেরিয়েছে", delivered: "ডেলিভারি হয়েছে", exception: "ডেলিভারিতে সমস্যা", returned: "ফেরত পাঠানো হয়েছে" },
             productPaid: "পণ্যের পেমেন্ট",
             fulfillment: "অর্ডার সংগ্রহের পদ্ধতি",
@@ -309,9 +315,34 @@
             card.appendChild(failure);
         }
         card.appendChild(renderItems(order));
-        if (order.payment_status === "paid" && order.invoice_status) {
+        if (order.payment_status === "paid" && (order.product_invoice_available || order.invoice_status)) {
             const invoiceArea = element("div", "account-order-invoice");
-            if (order.invoice_status === "issued" && order.invoice_number) {
+            if (order.product_invoice_available) {
+                if (order.product_invoice_number) {
+                    invoiceArea.appendChild(element("p", "account-order-item-meta",
+                        "GST invoice: " + order.product_invoice_number));
+                }
+                const downloadOdooInvoice = element("button", "btn btn-secondary", T.odooInvoice);
+                downloadOdooInvoice.type = "button";
+                downloadOdooInvoice.addEventListener("click", async () => {
+                    const tab = window.open("about:blank", "_blank");
+                    downloadOdooInvoice.disabled = true;
+                    try {
+                        const result = await supabaseClient.functions.invoke("freight-quote", {
+                            body: { action: "download_product_invoice", order_id: order.order_id }
+                        });
+                        if (result.error || !result.data?.ok || !result.data?.signed_url) throw new Error(T.odooInvoiceFailed);
+                        if (tab) tab.location.href = result.data.signed_url;
+                        else window.location.href = result.data.signed_url;
+                    } catch {
+                        if (tab) tab.close();
+                        setMessage(T.odooInvoiceFailed, "error");
+                    } finally {
+                        downloadOdooInvoice.disabled = false;
+                    }
+                });
+                invoiceArea.appendChild(downloadOdooInvoice);
+            } else if (order.invoice_status === "issued" && order.invoice_number) {
                 const download = element("button", "btn btn-secondary", T.invoice);
                 download.type = "button";
                 download.addEventListener("click", async () => {
