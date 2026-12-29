@@ -16,6 +16,10 @@ CREATE TABLE IF NOT EXISTS public.order_shipments (
   estimate_ocr_text text,
   estimate_detected_amount numeric(12,2)
     CHECK (estimate_detected_amount IS NULL OR estimate_detected_amount >= 0),
+  product_invoice_storage_path text,
+  product_invoice_number text,
+  product_invoice_uploaded_at timestamptz,
+  product_invoice_uploaded_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
   carrier_invoice_storage_path text,
   carrier_invoice_uploaded_at timestamptz,
   carrier_invoice_uploaded_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
@@ -28,6 +32,8 @@ CREATE TABLE IF NOT EXISTS public.order_shipments (
   CONSTRAINT order_shipments_document_paths
     CHECK (
       (estimate_storage_path IS NULL OR estimate_storage_path LIKE order_id::text || '/estimates/%')
+      AND
+      (product_invoice_storage_path IS NULL OR product_invoice_storage_path LIKE order_id::text || '/product-invoices/%')
       AND
       (carrier_invoice_storage_path IS NULL OR carrier_invoice_storage_path LIKE order_id::text || '/carrier-invoices/%')
     )
@@ -57,5 +63,7 @@ COMMENT ON TABLE public.order_shipments IS
   'Staff-managed courier AWB, tracking status, estimate screenshot and carrier invoice document metadata. Customer access is mediated by Edge Functions.';
 COMMENT ON COLUMN public.order_shipments.estimate_detected_amount IS
   'OCR candidate extracted from the uploaded estimate screenshot; staff must verify it before creating a Cashfree freight quotation.';
+COMMENT ON COLUMN public.order_shipments.product_invoice_storage_path IS
+  'Private customer-facing Odoo-issued Souviks GST invoice PDF, separate from carrier freight documents.';
 COMMENT ON COLUMN public.order_shipments.carrier_invoice_storage_path IS
   'Private original carrier shipping invoice/document. This is separate from the Souviks product GST invoice.';
