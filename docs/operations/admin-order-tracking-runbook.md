@@ -12,7 +12,8 @@
 
 ## Financial and access boundaries
 
-- The Souviks GST invoice is created in Odoo and uploaded as a **product-only** invoice. The app records its invoice number and PDF; neither the freight amount nor the carrier's document is added to or used to regenerate that GST invoice. If the app's existing native invoice generator is enabled, the uploaded Odoo invoice takes priority in the customer order UI.
+- The Souviks GST invoice is created in Odoo and uploaded as a **product-only** invoice. The app records its invoice number and PDF; neither the freight amount nor the carrier's document is added to or used to regenerate that GST invoice.
+- Before production rollout of the Odoo-upload workflow, verify that the app-side `GST_INVOICE_ISSUANCE_ENABLED` setting is **false**. Do not issue both an app-generated GST invoice and a second Odoo invoice for the same product payment. The account UI prioritises an uploaded Odoo PDF once attached, but hiding a duplicate download does not void or reverse an already-issued invoice.
 - The uploaded delivery estimate and carrier invoice are in the private `order-documents` Storage bucket. The bucket is not public; object paths are never returned by the customer order-history endpoint.
 - Table access is revoked for `anon` and `authenticated`. Edge Functions use the service role and enforce trusted staff roles for management actions. Carrier invoice downloads additionally verify that the signed-in customer owns the order.
 - The server independently checks that freight has been paid before permitting carrier-invoice upload or download. A product invoice already marked issued does not block creation of the separate freight quote.
