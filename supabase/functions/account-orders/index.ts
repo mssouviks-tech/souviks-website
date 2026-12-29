@@ -124,6 +124,7 @@ async function syncDelhiveryTracking(shipments: any[], orders: any[]): Promise<v
   await Promise.all(syncable.map(async shipmentRow => {
     const awb = String(shipmentRow.awb_number || "").trim();
     const carrierShipment = providerByAwb.get(awb);
+    if (!carrierShipment) return;
     const carrierStatus = carrierShipment?.Status && typeof carrierShipment.Status === "object"
       ? carrierShipment.Status
       : {};
