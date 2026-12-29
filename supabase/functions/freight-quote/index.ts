@@ -718,7 +718,11 @@ async function handle(req: Request, input: any): Promise<Record<string, unknown>
     const user = await verifiedUser(req);
     if (!isStaff(user)) throw new CheckoutError("staff_access_required", 403);
     if (action === "list_orders") return { ok: true, orders: await listDeliveryOrders() };
-    if (action === "list_tracking_orders") return { ok: true, orders: await listTrackingOrders() };
+    if (action === "list_tracking_orders") return {
+      ok: true,
+      native_gst_invoice_issuance_enabled: Deno.env.get("GST_INVOICE_ISSUANCE_ENABLED") === "true",
+      orders: await listTrackingOrders(),
+    };
     if (action === "create_quote") return await createQuote(req, input, user);
     if (action === "update_shipment") return await updateShipment(input, user);
     if (action === "create_document_upload") return await createDocumentUpload(input, user);
