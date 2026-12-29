@@ -170,7 +170,7 @@
     if (!rows?.length) {
       const tr = el("tr");
       const td = el("td", "No enquiries in the selected date range.", "empty-cell");
-      td.colSpan = 9;
+      td.colSpan = 10;
       tr.appendChild(td);
       funnelBody.appendChild(tr);
       return;
@@ -584,7 +584,7 @@
     if (!filtered.length) {
       const tr = el("tr");
       const td = el("td", "No orders match this search.", "empty-cell");
-      td.colSpan = 9;
+      td.colSpan = 10;
       tr.appendChild(td);
       trackingBody.appendChild(tr);
       return;
@@ -598,6 +598,10 @@
       tr.appendChild(el("td", order.freight_status ? formatINR(order.freight_amount) + " · " + pretty(order.freight_status) : "Not quoted"));
       tr.appendChild(el("td", [order.carrier, order.awb_number].filter(Boolean).join(" · ") || "Not assigned"));
       tr.appendChild(el("td", pretty(order.tracking_status || "pending")));
+      tr.appendChild(el("td", order.product_invoice_available
+        ? "Uploaded" + (order.product_invoice_number ? " · " + order.product_invoice_number : "")
+        : (order.payment_status !== "paid" ? "After product payment" :
+          (order.fulfillment_method === "delivery" && order.freight_status !== "paid" ? "After freight payment" : "Awaiting upload"))));
       tr.appendChild(el("td", order.carrier_invoice_available ? "Uploaded" :
         (order.freight_status === "paid" ? "Awaiting upload" : "After freight payment")));
       const action = el("td");
@@ -653,6 +657,21 @@
     $("#shipment-notes").value = "";
     $("#shipment-carrier-invoice").value = "";
     $("#shipment-upload-invoice").disabled = order.freight_status !== "paid";
+    $("#shipment-product-invoice-number").value = order.product_invoice_number || "";
+    $("#shipment-product-invoice").value = "";
+    const productInvoiceEligible = order.payment_status === "paid" &&
+      (order.fulfillment_method !== "delivery" || order.freight_status === "paid");
+    $("#shipment-upload-product-invoice").disabled = !productInvoiceEligible;
+    const productInvoiceStatus = $("#shipment-product-invoice-status");
+    if (productInvoiceStatus) {
+      productInvoiceStatus.textContent = order.product_invoice_available
+        ? "An Odoo GST invoice is already attached (" + (order.product_invoice_number || "number not recorded") + "). Uploading a replacement will update the customer-facing file."
+        : productInvoiceEligible
+          ? "Payments are settled. You can upload the Odoo-issued Souviks product GST invoice PDF."
+          : order.payment_status !== "paid"
+            ? "Product payment is not yet confirmed."
+            : "Wait until Cashfree verifies the separate freight payment before uploading the final order invoice.";
+    }
     if (shipmentDocumentStatus) {
       shipmentDocumentStatus.textContent = order.freight_status === "paid"
         ? (order.carrier_invoice_available ? "A carrier invoice is already attached. Uploading another will replace the customer-visible document only after this file succeeds." :
@@ -689,6 +708,44 @@
         "Tracking update failed: " + String(error?.message || error).slice(0, 220);
     } finally {
       submit.disabled = false;
+    }
+  }
+
+  async function handleProductInvoiceUpload() {
+    if (!selectedTrackingOrder) return;
+    const order = selectedTrackingOrder;
+    const productInvoiceEligible = order.payment_status === "paid" &&
+      (order.fulfillment_method !== "delivery" || order.freight_status === "paid");
+    const state = $("#shipment-product-invoice-status");
+    if (!productInvoiceEligible) {
+      if (state) state.textContent = "Invoice upload is locked until the product payment and (for delivery orders) freight payment are confirmed.";
+      return;
+    }
+    const invoiceNumber = $("#shipment-product-invoice-number").value.trim();
+    if (!invoiceNumber) {
+      if (state) state.textContent = "Enter the GST invoice number exactly as issued in Odoo.";
+      return;
+    }
+    const file = $("#shipment-product-invoice").files?.[0];
+    if (!file || file.type !== "application/pdf" || file.size < 1 || file.size > 15 * 1024 * 1024) {
+      if (state) state.textContent = "Choose the Odoo-issued GST invoice as a PDF no larger than 15 MB.";
+      return;
+    }
+    const uploadButton = $("#shipment-upload-product-invoice");
+    uploadButton.disabled = true;
+    try {
+      await uploadPrivateOrderDocument(
+        String(order.order_id),
+        "product_invoice",
+        file,
+        { invoice_number: invoiceNumber }
+      );
+      if (state) state.textContent = "Odoo GST invoice uploaded and attached. Customers can download it from Orders & Payments.";
+      await loadTrackingOrders();
+    } catch (error) {
+      if (state) state.textContent = "Souviks GST invoice upload failed: " + String(error?.message || error).slice(0, 220);
+    } finally {
+      uploadButton.disabled = !productInvoiceEligible;
     }
   }
 
@@ -941,6 +998,7 @@
       shipmentForm.hidden = true;
     });
     $("#shipment-upload-invoice")?.addEventListener("click", handleCarrierInvoiceUpload);
+    $("#shipment-upload-product-invoice")?.addEventListener("click", handleProductInvoiceUpload);
     $("#order-tracking-refresh")?.addEventListener("click", loadTrackingOrders);
     $("#order-tracking-search")?.addEventListener("input", () => renderTrackingOrders(trackingOrders));
     $("#order-tracking-export")?.addEventListener("click", exportTrackingOrders);
