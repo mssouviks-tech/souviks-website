@@ -930,7 +930,7 @@
             script.async = true;
             script.defer = true;
             script.onerror = function () { window[windowKey] = false; };
-            document.head.appendChild(script);
+            document.body.appendChild(script);
         }
     }
 
