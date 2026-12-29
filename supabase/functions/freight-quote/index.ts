@@ -326,7 +326,8 @@ async function updateShipment(input: any, user: any): Promise<Record<string, unk
   const eta = clean(input?.estimated_delivery_date, 10);
   if (eta && !/^20\d{2}-\d{2}-\d{2}$/.test(eta)) throw new CheckoutError("tracking_eta_invalid", 400);
   const now = new Date().toISOString();
-  await supabaseRest("order_shipments", "POST", { on_conflict: "order_id" }, {
+  const existingShipment = await loadShipment(orderId);
+  const shipmentUpdate: Record<string, unknown> = {
     order_id: orderId,
     carrier: carrier || null,
     awb_number: awb || null,
@@ -336,9 +337,11 @@ async function updateShipment(input: any, user: any): Promise<Record<string, unk
     tracking_notes: clean(input?.tracking_notes, 1000) || null,
     tracking_updated_at: now,
     updated_by: user.id,
-    created_by: user.id,
     updated_at: now,
-  }, "resolution=merge-duplicates,return=minimal");
+  };
+  if (!existingShipment) shipmentUpdate.created_by = user.id;
+  await supabaseRest("order_shipments", "POST", { on_conflict: "order_id" }, shipmentUpdate,
+    "resolution=merge-duplicates,return=minimal");
   if (trackingStatus === "delivered") {
     await supabaseRest("orders", "PATCH", { id: "eq." + orderId }, {
       order_status: "delivered", updated_at: now,
