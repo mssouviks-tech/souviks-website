@@ -6,17 +6,18 @@
 2. In **Delivery quotations**, choose a product-paid delivery order. Upload the carrier estimate as JPG, PNG or WebP. OCR runs in the admin's browser; it does not send the screenshot to an OCR service. The detected amount is only a candidate. Review the original screenshot, correct the amount if needed, and tick the explicit confirmation before creating the quotation.
 3. The backend creates a separate freight quote and a Cashfree payment session/link for the confirmed freight amount. The generated WhatsApp and email drafts are manual-send links: staff must review and send them. Customers with accounts can also pay from **My Account → Orders & Payments**.
 4. In **Master order & shipment register**, select a delivery order and save the courier name, AWB, HTTPS carrier tracking URL, manual status and optional estimated delivery date. The customer order section shows the AWB, last saved status, ETA and carrier tracking link. This is carrier-page tracking, not a live carrier API feed; staff updates the status here.
-5. The **carrier invoice/document** upload is enabled only after the separate freight quotation is in `paid` status. Upload the carrier shipping document (PDF/JPG/PNG/WebP). Customers can download it from their own order card through a short-lived signed URL.
-6. The register can be exported to CSV for a master order/tracking sheet.
+5. After the product payment and (for delivery orders) separate freight payment are confirmed, upload the Souviks GST invoice PDF created in Odoo and enter the invoice number. Customers see this as the product GST invoice in their own Orders & Payments section. For pickup orders, the product payment alone is sufficient.
+6. The **carrier invoice/document** upload is enabled only after the separate freight quotation is in `paid` status. Upload the original carrier shipping document (PDF/JPG/PNG/WebP). Customers can download it separately from their own order card through a short-lived signed URL.
+7. The register can be exported to CSV for a master order/tracking sheet.
 
 ## Financial and access boundaries
 
-- The Souviks GST invoice remains a **product-only** invoice. Neither the freight amount nor the carrier's document is added to or used to regenerate that GST invoice.
+- The Souviks GST invoice is created in Odoo and uploaded as a **product-only** invoice. The app records its invoice number and PDF; neither the freight amount nor the carrier's document is added to or used to regenerate that GST invoice. If the app's existing native invoice generator is enabled, the uploaded Odoo invoice takes priority in the customer order UI.
 - The uploaded delivery estimate and carrier invoice are in the private `order-documents` Storage bucket. The bucket is not public; object paths are never returned by the customer order-history endpoint.
 - Table access is revoked for `anon` and `authenticated`. Edge Functions use the service role and enforce trusted staff roles for management actions. Carrier invoice downloads additionally verify that the signed-in customer owns the order.
 - The server independently checks that freight has been paid before permitting carrier-invoice upload or download. A product invoice already marked issued does not block creation of the separate freight quote.
 - Do not treat OCR as a payment instruction. A staff member must check the amount against the uploaded original before Cashfree payment link creation. The UI permits manual entry when OCR cannot read the amount.
-- If the carrier's invoice is addressed to Souviks, ask the accountant to confirm whether and how that document may be shared or passed through to the customer. Uploading it does not change the named recipient or tax treatment.
+- The Odoo GST invoice and original carrier shipping invoice have separate upload fields and separate customer download actions. If the carrier's invoice is addressed to Souviks, ask the accountant to confirm whether and how that document may be shared or passed through to the customer. Uploading it does not change the named recipient or tax treatment.
 
 ## Deployment sequence
 
