@@ -124,7 +124,23 @@ async function syncDelhiveryTracking(shipments: any[], orders: any[]): Promise<v
   await Promise.all(syncable.map(async shipmentRow => {
     const awb = String(shipmentRow.awb_number || "").trim();
     const carrierShipment = providerByAwb.get(awb);
-    if (!carrierShipment) return;
+    if (!carrierShipment) {
+      // A successful batch can omit an unknown/unregistered waybill. Remember
+      // the check to avoid repeating the same carrier request on every page load.
+      try {
+        await supabaseRest(
+          "order_shipments",
+          "PATCH",
+          { order_id: "eq." + String(shipmentRow.order_id) },
+          { tracking_provider: "delhivery", tracking_last_synced_at: syncedAt },
+          "return=minimal",
+        );
+        shipmentRow.tracking_last_synced_at = syncedAt;
+      } catch {
+        // Preserve the stored customer-facing status.
+      }
+      return;
+    }
     const carrierStatus = carrierShipment?.Status && typeof carrierShipment.Status === "object"
       ? carrierShipment.Status
       : {};
