@@ -450,7 +450,7 @@
   function parseEstimateAmount(ocrText) {
     const lines = String(ocrText || "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
     const ranked = [];
-    const amountPattern = /(?:₹|INR\s*|Rs\.?\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)/gi;
+    const amountPattern = /(?:₹|INR\s*|Rs\.?\s*)?((?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3}|\d+)(?:\.\d{1,2})?)/gi;
     lines.forEach((line, index) => {
       if (!/(grand\s*total|total\s*payable|amount\s*payable|net\s*payable|total\s*charges|estimated\s*total|total\s*amount|total)/i.test(line)) return;
       const matches = [...line.matchAll(amountPattern)];
