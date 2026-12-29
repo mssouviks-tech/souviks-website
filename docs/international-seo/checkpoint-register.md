@@ -145,6 +145,15 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Ask Union Bank for the exact internal policy clause, scope, competent approval and API-validation result for the reported one-year restriction.
 - [ ] Apply the correct realisation deadline (nine months or INR case twelve months) and designated AD monitoring to every export quotation and receivable tracker, with accountant validation.
 
+## Product-condition policy — 28 December 2026
+
+- [x] Confirm Souviks supplies new products only; unused-labelled, remanufactured, reconditioned, repaired, used, second-hand, mixed-condition and all other non-new products are not offered, quoted or accepted.
+- [x] Remove buyer-selected condition capture from all three export RFQ locales, CRM lead details, staff email and WhatsApp recovery.
+- [x] Add a fixed new-product-only notice to all three export RFQ locales and include the new-only declaration in staff-facing RFQ records and notifications.
+- [ ] Verify supplier/manufacturer evidence that each candidate SKU is new; catalogue stock labels alone do not prove physical stock or condition.
+- [ ] Keep all 30 SKU candidates on HOLD until origin, fitment, supplier route, customs classification and named-lane evidence is complete.
+
+
 ## Global no-go rule
 
 No page copy, schema or sales response may claim product availability, origin, vehicle compatibility, authorisation, shipping coverage, delivery time, landed duty or DDP service unless the claim is supported by current evidence and approved. The live launch also depends on the compliance and fulfilment checks; a website being technically ready cannot override them.

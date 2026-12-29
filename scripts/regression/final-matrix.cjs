@@ -727,7 +727,16 @@ async function main() {
         await page.locator("#exportCurrency").selectOption("USD");
         await page.locator("#exportFreight").selectOption("sea");
         await page.locator("#exportIncoterm").selectOption("CIF");
+        const exportFormText = await page.locator("#globalExportForm").innerText();
+        if (await page.locator("#exportCondition").count()) throw new Error("export RFQ must not offer non-new product-condition choices");
+        const newProductPolicy = {
+          en: "Souviks supplies new products only.",
+          hi: "Souviks केवल नए उत्पादों की आपूर्ति करता है।",
+          bn: "Souviks শুধুমাত্র নতুন পণ্য সরবরাহ করে।"
+        }[lang];
+        if (!exportFormText.includes(newProductPolicy)) throw new Error("export RFQ omitted the localized new-products-only policy");
         await page.locator("#exportParts").fill("Fuel filter — quantity 10\nOil filter — quantity 10");
+
         await page.locator("#exportNotes").fill("Requested term: CIF Mombasa; for review only.");
         await page.locator("#exportConsent").check();
         await page.locator("#globalExportForm button[type=submit]").click();
@@ -767,6 +776,9 @@ async function main() {
         if (firstPreflight.callOrder.join(",") !== "lead,email" || firstPreflight.attempts !== 1) {
           throw new Error("the first attempt must record the lead before one failed email notification");
         }
+        if (!JSON.stringify(firstPreflight.lead.args).includes("Product condition: New products only.")) {
+          throw new Error("CRM lead detail omitted the buyer's requested parts condition");
+        }
 
         await page.locator("#globalExportForm button[type=submit]").click();
         await page.waitForFunction(() => document.getElementById("globalExportForm")?.hidden === true, null, { timeout: 10000 });
@@ -785,12 +797,18 @@ async function main() {
         if (!String(emailCall.payload?.message || "").includes("CIF — Cost Insurance and Freight")) {
           throw new Error("export notification omitted the selected Incoterm and its full rule name");
         }
+        if (!String(emailCall.payload?.message || "").includes("Product condition: New products only.")) {
+          throw new Error("export notification omitted the buyer's requested parts condition");
+        }
         if (!String(emailCall.payload?.message || "").includes(reference)) {
           throw new Error("export notification omitted its RFQ reference");
         }
         const whatsappHref = await page.locator("#exportWhatsapp").getAttribute("href");
         if (!whatsappHref || !decodeURIComponent(whatsappHref).includes(reference)) {
           throw new Error("WhatsApp follow-up link omitted the RFQ reference");
+        }
+        if (!decodeURIComponent(whatsappHref).includes("Product condition: New products only.")) {
+          throw new Error("WhatsApp follow-up omitted the buyer's requested parts condition");
         }
         return "249 country suggestions; lead-first submission; same-reference retry; mocked EmailJS and WhatsApp confirmation verified";
       } finally {
