@@ -60,7 +60,7 @@ assert.match(endpoint, /tracking_url/);
 assert.match(endpoint, /carrier_invoice_available/);
 assert.match(endpoint, /product_invoice_available/);
 assert.match(endpoint, /product_invoice_number/);
-assert.doesNotMatch(endpoint, /carrier_invoice_storage_path|estimate_storage_path/,
+assert.doesNotMatch(endpoint, /carrier_invoice_storage_path|estimate_storage_path|product_invoice_storage_path/,
   "Private Storage object paths must not be exposed by the customer order-history API.");
 assert.match(accountOrders, /trackingStatuses/);
 assert.match(accountOrders, /functions\.invoke\("freight-quote"/);
@@ -81,6 +81,8 @@ assert.match(freightQuote, /isProductInvoice/);
 assert.match(freightQuote, /product_invoice_pdf_required/);
 assert.match(freightQuote, /freight_payment_required_before_product_invoice_upload/);
 assert.match(freightQuote, /async function downloadProductInvoice/);
+assert.match(freightQuote, /String\(user\.id\) !== String\(order\.user_id\)/);
+assert.match(freightQuote, /product_invoice_uploaded_at/);
 assert.match(freightQuote, /freight_payment_required_before_invoice/);
 assert.match(freightQuote, /async function attachDocument/);
 assert.match(freightQuote, /input\?\.amount_confirmed !== true/);
