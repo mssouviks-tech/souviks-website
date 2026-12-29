@@ -254,6 +254,9 @@ async function createDocumentUpload(input: any, user: any): Promise<Record<strin
   }
   if (isEstimate && !contentType.startsWith("image/")) throw new CheckoutError("estimate_image_required", 400);
   if (isProductInvoice) {
+    if (Deno.env.get("GST_INVOICE_ISSUANCE_ENABLED") === "true") {
+      throw new CheckoutError("native_gst_invoice_issuance_enabled", 409);
+    }
     if (contentType !== "application/pdf") throw new CheckoutError("product_invoice_pdf_required", 400);
     if (order.payment_status !== "paid") throw new CheckoutError("product_payment_required_before_invoice", 409);
     if (order.fulfillment_method === "delivery") {
@@ -304,6 +307,9 @@ async function attachDocument(input: any, user: any): Promise<Record<string, unk
     return { ok: true, document_type: "estimate" };
   }
   if (documentType === "product_invoice") {
+    if (Deno.env.get("GST_INVOICE_ISSUANCE_ENABLED") === "true") {
+      throw new CheckoutError("native_gst_invoice_issuance_enabled", 409);
+    }
     if (!path.startsWith(orderId + "/product-invoices/") || !path.endsWith(".pdf")) {
       throw new CheckoutError("product_invoice_document_invalid", 400);
     }
