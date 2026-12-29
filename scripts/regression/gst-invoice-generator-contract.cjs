@@ -39,6 +39,8 @@ assert.match(invoice, /product_paid_amount/);
 assert.match(invoice, /invoice_product_payment_mismatch/);
 assert.match(invoice, /freight_included: false/);
 assert.doesNotMatch(invoice, /GST_FREIGHT_|assertFreightConfig|freight_payment_not_confirmed|freight_quotes/);
+assert.doesNotMatch(invoice, /shipping_amount|total_amount/);
+assert.match(invoice, /The carrier's original shipping invoice is shared separately/);
 assert.match(invoice, /reserve_gst_invoice/);
 assert.match(invoice, /sha256\(pdf\)/);
 assert.match(invoice, /object\/sign\/gst-invoices/);
@@ -60,6 +62,11 @@ assert.match(invoice, /freight_token/);
 assert.doesNotMatch(invoice, /freight_payment_not_confirmed/);
 assert.match(shared, /attemptGstInvoiceIssue/);
 assert.match(shared, /export async function attemptGstInvoiceIssue/);
+const freightReconcile = shared.slice(
+  shared.indexOf("export async function reconcileCashfreeFreightOrder"),
+  shared.indexOf("export async function verifyCashfreeWebhookSignature"),
+);
+assert.doesNotMatch(freightReconcile, /attemptGstInvoiceIssue/);
 assert.match(shared, /reconcileCashfreeFreightOrder/);
 assert.doesNotMatch(shared, /awaiting_freight/);
 assert.match(shared, /product_paid_amount: expectedAmount/);
