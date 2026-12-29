@@ -73,7 +73,7 @@ async function loadQuote(id: string): Promise<any> {
 }
 async function loadOrder(id: string): Promise<any> {
   const rows = await supabaseRest("orders", "GET", {
-    select: "id,order_number,gateway_order_id,user_id,customer_name,customer_email,customer_phone,subtotal,shipping_amount,total_amount,currency,payment_status,order_status,fulfillment_method,shipping_postal_code",
+    select: "id,order_number,gateway_order_id,user_id,customer_name,customer_email,customer_phone,subtotal,shipping_amount,total_amount,currency,payment_status,order_status,fulfillment_method,shipping_postal_code,shipping_country,estimated_delivery_date",
     id: "eq." + id,
     limit: "1",
   });
@@ -326,6 +326,33 @@ async function createFreightPayment(req: Request, input: any): Promise<Record<st
     order_number: order.order_number,
   };
 }
+
+function googleCustomerReviewsPayload(order: any, payment: any, quote: any): Record<string, string> | null {
+  if (order?.payment_status !== "paid" || payment?.payment_status !== "paid" ||
+      quote?.status !== "paid" || order?.fulfillment_method !== "delivery") return null;
+
+  const email = clean(order.customer_email, 254).toLowerCase();
+  const orderId = clean(order.order_number, 45);
+  const country = clean(order.shipping_country, 2).toUpperCase();
+  const estimatedDate = String(order.estimated_delivery_date || "").slice(0, 10);
+  const parsedDate = new Date(estimatedDate + "T00:00:00.000Z");
+  const today = new Date().toISOString().slice(0, 10);
+
+  if (!orderId || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      country !== "IN" || !/^\d{4}-\d{2}-\d{2}$/.test(estimatedDate) ||
+      !Number.isFinite(parsedDate.getTime()) ||
+      parsedDate.toISOString().slice(0, 10) !== estimatedDate || estimatedDate < today) {
+    return null;
+  }
+
+  return {
+    order_id: orderId,
+    email,
+    delivery_country: country,
+    estimated_delivery_date: estimatedDate,
+  };
+}
+
 async function handle(req: Request, input: any): Promise<Record<string, unknown>> {
   const action = clean(input?.action, 32);
   if (action === "list_orders" || action === "create_quote") {
@@ -344,7 +371,10 @@ async function handle(req: Request, input: any): Promise<Record<string, unknown>
     if (!quote.payment_gateway_order_id) throw new CheckoutError("freight_payment_not_started", 409);
     const result = await reconcileCashfreeFreightOrder(String(quote.payment_gateway_order_id));
     const latest = await loadQuote(quoteId);
-    return { ok: true, ...result, ...publicQuote(latest, access.order) };
+    const response: Record<string, unknown> = { ok: true, ...result, ...publicQuote(latest, access.order) };
+    const customerReviews = googleCustomerReviewsPayload(access.order, result, latest);
+    if (customerReviews) response.customer_reviews = customerReviews;
+    return response;
   }
   throw new CheckoutError("freight_action_invalid", 400);
 }
