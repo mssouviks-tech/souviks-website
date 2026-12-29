@@ -27,7 +27,7 @@
             trackingLabel: "Shipment tracking",
             trackingButton: "Track shipment",
             trackingPending: "Tracking details will appear after dispatch.",
-            trackingAutoUpdated: "Auto-updated by courier",
+            trackingAutoUpdated: "Last checked with courier",
             trackingLatestEvent: "Latest carrier update",
             trackingLocation: "Scan location",
             trackingUpdated: "Tracking updated",
@@ -70,7 +70,7 @@
             trackingLabel: "शिपमेंट ट्रैकिंग",
             trackingButton: "शिपमेंट ट्रैक करें",
             trackingPending: "डिस्पैच के बाद ट्रैकिंग विवरण दिखाई देंगे।",
-            trackingAutoUpdated: "कूरियर द्वारा स्वतः अपडेट",
+            trackingAutoUpdated: "कूरियर से अंतिम बार जाँच",
             trackingLatestEvent: "कूरियर का नवीनतम अपडेट",
             trackingLocation: "स्कैन स्थान",
             trackingUpdated: "ट्रैकिंग अपडेट",
@@ -113,7 +113,7 @@
             trackingLabel: "শিপমেন্ট ট্র্যাকিং",
             trackingButton: "শিপমেন্ট ট্র্যাক করুন",
             trackingPending: "ডিসপ্যাচের পরে ট্র্যাকিংয়ের তথ্য দেখা যাবে।",
-            trackingAutoUpdated: "কুরিয়ার থেকে স্বয়ংক্রিয় আপডেট",
+            trackingAutoUpdated: "কুরিয়ারের সঙ্গে সর্বশেষ যাচাই",
             trackingLatestEvent: "কুরিয়ারের সর্বশেষ আপডেট",
             trackingLocation: "স্ক্যানের স্থান",
             trackingUpdated: "ট্র্যাকিং আপডেট",
@@ -304,8 +304,9 @@
                     freightArea.appendChild(track);
                 }
                 if (order.tracking_last_event_description) {
-                    freightArea.appendChild(element("p", "account-order-item-meta",
-                        T.trackingLatestEvent + ": " + order.tracking_last_event_description));
+                    const eventLabel = T.trackingLatestEvent + ": " + order.tracking_last_event_description +
+                        (order.tracking_last_event_at ? " · " + dateTimeLabel(order.tracking_last_event_at) : "");
+                    freightArea.appendChild(element("p", "account-order-item-meta", eventLabel));
                 }
                 if (order.tracking_last_event_location) {
                     freightArea.appendChild(element("p", "account-order-item-meta",
