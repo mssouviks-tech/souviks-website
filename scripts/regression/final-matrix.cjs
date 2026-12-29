@@ -732,7 +732,7 @@ async function main() {
         const newProductPolicy = {
           en: "Souviks supplies new products only.",
           hi: "Souviks केवल नए उत्पादों की आपूर्ति करता है।",
-          bn: "Souviks শুধুমাত্র নতুন পণ্য সরবরাহ করে."
+          bn: "Souviks শুধুমাত্র নতুন পণ্য সরবরাহ করে।"
         }[lang];
         if (!exportFormText.includes(newProductPolicy)) throw new Error("export RFQ omitted the localized new-products-only policy");
         await page.locator("#exportParts").fill("Fuel filter — quantity 10\nOil filter — quantity 10");
