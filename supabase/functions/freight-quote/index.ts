@@ -237,7 +237,6 @@ async function createDocumentUpload(input: any, user: any): Promise<Record<strin
   const orderId = clean(input?.order_id, 60);
   if (!/^[0-9a-f-]{36}$/i.test(orderId)) throw new CheckoutError("order_id_invalid", 400);
   const order = await loadOrder(orderId);
-  if (order.fulfillment_method !== "delivery") throw new CheckoutError("delivery_order_required", 409);
   const documentType = clean(input?.document_type, 32);
   const contentType = clean(input?.content_type, 80).toLowerCase();
   const extensionByType: Record<string, string> = {
@@ -249,6 +248,9 @@ async function createDocumentUpload(input: any, user: any): Promise<Record<strin
   const isCarrierInvoice = documentType === "carrier_invoice";
   if (!isEstimate && !isProductInvoice && !isCarrierInvoice) {
     throw new CheckoutError("order_document_type_invalid", 400);
+  }
+  if ((isEstimate || isCarrierInvoice) && order.fulfillment_method !== "delivery") {
+    throw new CheckoutError("delivery_order_required", 409);
   }
   if (isEstimate && !contentType.startsWith("image/")) throw new CheckoutError("estimate_image_required", 400);
   if (isProductInvoice) {
