@@ -1001,7 +1001,10 @@
       freightQuoteForm.hidden = true;
       freightQuoteForm.dataset.estimatePath = "";
     });
-    $("#shipment-form")?.addEventListener("submit", handleShipmentSave);
+    $("#shipment-save")?.addEventListener("click", handleShipmentSave);
+    $("#shipment-product-invoice-number")?.addEventListener("keydown", event => {
+      if (event.key === "Enter") event.preventDefault();
+    });
     $("#shipment-cancel")?.addEventListener("click", () => {
       selectedTrackingOrder = null;
       shipmentForm.hidden = true;
