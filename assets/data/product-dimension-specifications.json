@@ -7384,7 +7384,7 @@
     },
     {
       "id": "SVKS000554",
-      "part_number": "TXL 3 - 2SG + 2KG",
+      "part_number": "TXL3-2SG+",
       "product_name": "Superior Grease",
       "dimensions_label": "Named component or fitment specifications (mm); not shipping-carton dimensions",
       "specs": [],
@@ -7395,7 +7395,7 @@
     },
     {
       "id": "SVKS000555",
-      "part_number": "TXL 3 - 3SG + 3KG",
+      "part_number": "TXL3-3SG+",
       "product_name": "Superior Grease",
       "dimensions_label": "Named component or fitment specifications (mm); not shipping-carton dimensions",
       "specs": [],
@@ -7406,7 +7406,7 @@
     },
     {
       "id": "SVKS000556",
-      "part_number": "TXL 3 - 5SG + 5KG",
+      "part_number": "TXL3-5SG+",
       "product_name": "Superior Grease",
       "dimensions_label": "Named component or fitment specifications (mm); not shipping-carton dimensions",
       "specs": [],
@@ -7417,7 +7417,7 @@
     },
     {
       "id": "SVKS000557",
-      "part_number": "TXL 3 - 7SG + 7KG",
+      "part_number": "TXL3-7SG+",
       "product_name": "Superior Grease",
       "dimensions_label": "Named component or fitment specifications (mm); not shipping-carton dimensions",
       "specs": [],
@@ -7428,8 +7428,8 @@
     },
     {
       "id": "SVKS000769",
-      "part_number": "TXL 3 - 10SG + 10KG",
-      "product_name": "Premium Grease 10KG TXL1-10LP",
+      "part_number": "TXL1-10IP+",
+      "product_name": "Premium Grease 10KG",
       "dimensions_label": "Named component or fitment specifications (mm); not shipping-carton dimensions",
       "specs": [],
       "declared_net_content_g": 10000,
@@ -7439,7 +7439,7 @@
     },
     {
       "id": "SVKS000770",
-      "part_number": "TXL 3 - 5SG + 5KG",
+      "part_number": "TXL1-5IP+",
       "product_name": "Premium Grease 5KG Texspin",
       "dimensions_label": "Named component or fitment specifications (mm); not shipping-carton dimensions",
       "specs": [],
@@ -7450,7 +7450,7 @@
     },
     {
       "id": "SVKS000840",
-      "part_number": "TXL 3 - 1SG + 1KG",
+      "part_number": "TXL3-1SG+",
       "product_name": "Superior Grease",
       "dimensions_label": "Named component or fitment specifications (mm); not shipping-carton dimensions",
       "specs": [],
