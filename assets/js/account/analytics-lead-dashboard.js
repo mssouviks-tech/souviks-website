@@ -24,6 +24,7 @@
   let selectedFreightOrder = null;
   let selectedTrackingOrder = null;
   let trackingOrders = [];
+  let nativeGstInvoiceIssuanceEnabled = false;
   let tesseractPromise = null;
   let lastLoadedLeads = [];
 
@@ -629,6 +630,7 @@
       if (error || !data?.ok || !Array.isArray(data.orders)) {
         throw error || new Error(data?.message || "The master order register is unavailable.");
       }
+      nativeGstInvoiceIssuanceEnabled = data.native_gst_invoice_issuance_enabled === true;
       trackingOrders = data.orders;
       renderTrackingOrders(trackingOrders);
     } catch (error) {
@@ -666,18 +668,20 @@
     $("#shipment-upload-invoice").disabled = order.freight_status !== "paid";
     $("#shipment-product-invoice-number").value = order.product_invoice_number || "";
     $("#shipment-product-invoice").value = "";
-    const productInvoiceEligible = order.payment_status === "paid" &&
+    const productInvoiceEligible = !nativeGstInvoiceIssuanceEnabled && order.payment_status === "paid" &&
       (order.fulfillment_method !== "delivery" || order.freight_status === "paid");
     $("#shipment-upload-product-invoice").disabled = !productInvoiceEligible;
     const productInvoiceStatus = $("#shipment-product-invoice-status");
     if (productInvoiceStatus) {
       productInvoiceStatus.textContent = order.product_invoice_available
         ? "An Odoo GST invoice is already attached (" + (order.product_invoice_number || "number not recorded") + "). Uploading a replacement will update the customer-facing file."
-        : productInvoiceEligible
-          ? "Payments are settled. You can upload the Odoo-issued Souviks product GST invoice PDF."
-          : order.payment_status !== "paid"
-            ? "Product payment is not yet confirmed."
-            : "Wait until Cashfree verifies the separate freight payment before uploading the final order invoice.";
+        : nativeGstInvoiceIssuanceEnabled
+          ? "Native app GST invoice issuance is enabled. Disable GST_INVOICE_ISSUANCE_ENABLED in Supabase before uploading an Odoo invoice to prevent duplicate tax invoices."
+          : productInvoiceEligible
+            ? "Payments are settled. You can upload the Odoo-issued Souviks product GST invoice PDF."
+            : order.payment_status !== "paid"
+              ? "Product payment is not yet confirmed."
+              : "Wait until Cashfree verifies the separate freight payment before uploading the final order invoice.";
     }
     if (shipmentDocumentStatus) {
       shipmentDocumentStatus.textContent = order.freight_status === "paid"
@@ -721,7 +725,7 @@
   async function handleProductInvoiceUpload() {
     if (!selectedTrackingOrder) return;
     const order = selectedTrackingOrder;
-    const productInvoiceEligible = order.payment_status === "paid" &&
+    const productInvoiceEligible = !nativeGstInvoiceIssuanceEnabled && order.payment_status === "paid" &&
       (order.fulfillment_method !== "delivery" || order.freight_status === "paid");
     const state = $("#shipment-product-invoice-status");
     if (!productInvoiceEligible) {
