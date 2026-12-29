@@ -361,7 +361,13 @@ async function updateShipment(input: any, user: any): Promise<Record<string, unk
     if (parsed.protocol !== "https:") throw new CheckoutError("tracking_url_invalid", 400);
   }
   const eta = clean(input?.estimated_delivery_date, 10);
-  if (eta && !/^20\d{2}-\d{2}-\d{2}$/.test(eta)) throw new CheckoutError("tracking_eta_invalid", 400);
+  if (eta) {
+    const parsedEta = new Date(eta + "T00:00:00.000Z");
+    if (!/^20\d{2}-\d{2}-\d{2}$/.test(eta) ||
+        !Number.isFinite(parsedEta.getTime()) || parsedEta.toISOString().slice(0, 10) !== eta) {
+      throw new CheckoutError("tracking_eta_invalid", 400);
+    }
+  }
   const now = new Date().toISOString();
   const existingShipment = await loadShipment(orderId);
   const shipmentUpdate: Record<string, unknown> = {
