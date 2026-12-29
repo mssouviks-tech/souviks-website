@@ -258,9 +258,11 @@ async function renderPdf(invoiceNumber: string, snapshot: any): Promise<Uint8Arr
       drawText(page,bold,"INVOICE TOTAL",350,startY-75,10);
       drawText(page,bold,"INR "+rupees(snapshot.invoice_total_paise),470,startY-75,10,15);
       drawText(page,font,"Reverse charge applicable: "+(snapshot.reverse_charge_applicable ? "Yes" : "No"),44,startY-75,8,80);
-      drawText(page,font,"Product invoice only. Freight/courier charges are excluded.",44,74,7,110);
-      drawText(page,font,"The carrier's original shipping invoice is shared separately.",44,60,7,110);
-      drawText(page,font,"Prices include GST. Payment reference: "+(snapshot.payment_reference || "Not supplied"),44,46,7,110);
+      drawText(page,font,"Product invoice only. Freight/courier charges are excluded.",44,88,7,110);
+      drawText(page,font,"The carrier's original shipping invoice is shared separately.",44,74,7,110);
+      drawText(page,font,"Prices include GST; tax is extracted from the GST-inclusive product price.",44,60,7,110);
+      drawText(page,font,"Payment reference: "+(snapshot.payment_reference || "Not supplied"),44,46,7,110);
+      drawText(page,font,"Issued electronically by Souviks.",44,32,7,110);
     }
     drawText(page,font,"Souviks | "+invoiceNumber+" | Page "+(index+1)+" of "+pageCount,44,24,7,100);
   }
