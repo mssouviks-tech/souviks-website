@@ -164,8 +164,8 @@
       </div>
       <div class="table-wrap" style="margin-top:14px">
         <table>
-          <thead><tr><th>Order / Date</th><th>Customer</th><th>Destination</th><th>Products payment</th><th>Freight payment</th><th>Carrier / AWB</th><th>Tracking status</th><th>Carrier invoice</th><th>Action</th></tr></thead>
-          <tbody id="order-tracking-body"><tr><td class="empty-cell" colspan="9">Loading all orders…</td></tr></tbody>
+          <thead><tr><th>Order / Date</th><th>Customer</th><th>Destination</th><th>Products payment</th><th>Freight payment</th><th>Carrier / AWB</th><th>Tracking status</th><th>Souviks GST invoice</th><th>Carrier invoice</th><th>Action</th></tr></thead>
+          <tbody id="order-tracking-body"><tr><td class="empty-cell" colspan="10">Loading all orders…</td></tr></tbody>
         </table>
       </div>
       <form id="shipment-form" hidden style="margin-top:18px">
@@ -185,6 +185,14 @@
         <div class="form-actions">
           <button id="shipment-save" class="button" type="submit">Save shipment tracking</button>
           <button id="shipment-cancel" class="button secondary" type="button">Cancel</button>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label for="shipment-product-invoice-number">Souviks GST invoice number (from Odoo)</label>
+          <input id="shipment-product-invoice-number" maxlength="40" placeholder="Enter the invoice number exactly as issued in Odoo">
+          <label for="shipment-product-invoice">Souviks GST tax invoice PDF (from Odoo)</label>
+          <input id="shipment-product-invoice" type="file" accept="application/pdf">
+          <button id="shipment-upload-product-invoice" class="button secondary" type="button" disabled>Upload Souviks GST invoice</button>
+          <p id="shipment-product-invoice-status" class="small-note" role="status" aria-live="polite">Enabled only after product payment is paid and, for delivery orders, the separate freight payment is confirmed. Customers will see the Odoo invoice in their order.</p>
         </div>
         <div class="field" style="margin-top:16px">
           <label for="shipment-carrier-invoice">Carrier shipping invoice / document (PDF, JPG, PNG or WebP)</label>
