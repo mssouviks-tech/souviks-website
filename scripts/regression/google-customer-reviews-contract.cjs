@@ -39,6 +39,7 @@ assert.match(runtime, /merchant_id:5847229759/);
 assert.match(cart, /apis\.google\.com\/js\/platform\.js\?onload=renderOptIn/);
 assert.match(runtime, /apis\.google\.com\/js\/platform\.js\?onload=renderOptIn/);
 assert.match(cart, /opt_in_style: "CENTER_DIALOG"/);
+assert.match(cart, /document\.body\.appendChild\(script\)/);
 assert.doesNotMatch(cart, /products:\s*\[/, "Do not send GTIN products until verified identifiers exist.");
 
 for (const [label, policy] of [["static headers", headers], ["middleware", middleware], ["robots handler", robots]]) {
