@@ -32,6 +32,7 @@
             carrierInvoiceButton: "Download carrier shipping invoice",
             carrierInvoiceFailed: "The carrier document could not be downloaded. Please retry.",
             odooInvoice: "Download Souviks GST invoice",
+            odooInvoiceNumber: "GST invoice number",
             odooInvoiceFailed: "The Souviks GST invoice could not be downloaded. Please retry.",
             trackingStatuses: { pending: "Pending", booked: "Booked", picked_up: "Picked up", in_transit: "In transit", out_for_delivery: "Out for delivery", delivered: "Delivered", exception: "Delivery exception", returned: "Returned" },
             productPaid: "Products paid",
@@ -71,6 +72,7 @@
             carrierInvoiceButton: "कूरियर शिपिंग इनवॉइस डाउनलोड करें",
             carrierInvoiceFailed: "कूरियर दस्तावेज़ डाउनलोड नहीं हो सका। फिर प्रयास करें।",
             odooInvoice: "Souviks GST इनवॉइस डाउनलोड करें",
+            odooInvoiceNumber: "GST इनवॉइस नंबर",
             odooInvoiceFailed: "Souviks GST इनवॉइस डाउनलोड नहीं हो सका। फिर प्रयास करें।",
             trackingStatuses: { pending: "लंबित", booked: "बुक किया गया", picked_up: "पिकअप हो गया", in_transit: "रास्ते में", out_for_delivery: "डिलीवरी के लिए निकला", delivered: "डिलीवर हो गया", exception: "डिलीवरी में समस्या", returned: "वापस किया गया" },
             productPaid: "उत्पाद का भुगतान",
@@ -110,6 +112,7 @@
             carrierInvoiceButton: "কুরিয়ার শিপিং ইনভয়েস ডাউনলোড করুন",
             carrierInvoiceFailed: "কুরিয়ার ডকুমেন্ট ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।",
             odooInvoice: "Souviks GST ইনভয়েস ডাউনলোড করুন",
+            odooInvoiceNumber: "GST ইনভয়েস নম্বর",
             odooInvoiceFailed: "Souviks GST ইনভয়েস ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।",
             trackingStatuses: { pending: "অপেক্ষমাণ", booked: "বুক করা হয়েছে", picked_up: "পিকআপ হয়েছে", in_transit: "পথে রয়েছে", out_for_delivery: "ডেলিভারির জন্য বেরিয়েছে", delivered: "ডেলিভারি হয়েছে", exception: "ডেলিভারিতে সমস্যা", returned: "ফেরত পাঠানো হয়েছে" },
             productPaid: "পণ্যের পেমেন্ট",
@@ -320,7 +323,7 @@
             if (order.product_invoice_available) {
                 if (order.product_invoice_number) {
                     invoiceArea.appendChild(element("p", "account-order-item-meta",
-                        "GST invoice: " + order.product_invoice_number));
+                        T.odooInvoiceNumber + ": " + order.product_invoice_number));
                 }
                 const downloadOdooInvoice = element("button", "btn btn-secondary", T.odooInvoice);
                 downloadOdooInvoice.type = "button";
