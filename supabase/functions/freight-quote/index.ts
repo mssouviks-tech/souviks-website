@@ -124,7 +124,7 @@ async function createDocumentDownloadUrl(path: string): Promise<string> {
   const response = await fetch(url, {
     method: "POST",
     headers: storageHeaders("application/json"),
-    body: JSON.stringify({ expiresIn: 300, download: true }),
+    body: JSON.stringify({ expiresIn: 300 }),
     signal: AbortSignal.timeout(10000),
   });
   const raw = await response.text();
@@ -135,8 +135,15 @@ async function createDocumentDownloadUrl(path: string): Promise<string> {
     console.error("[Freight quote] Private document download URL could not be created.", response.status);
     throw new CheckoutError("order_document_download_unavailable", 503);
   }
-  if (/^https:\/\//i.test(signed)) return signed;
-  return getSupabaseUrl() + (signed.startsWith("/") ? signed : "/storage/v1/" + signed);
+  if (/^https:\/\//i.test(signed)) {
+    const absolute = new URL(signed);
+    absolute.searchParams.set("download", "");
+    return absolute.toString();
+  }
+  const absolute = getSupabaseUrl() + "/storage/v1" + (signed.startsWith("/") ? signed : "/" + signed);
+  const downloadUrl = new URL(absolute);
+  downloadUrl.searchParams.set("download", "");
+  return downloadUrl.toString();
 }
 
 async function loadShipment(orderId: string): Promise<any | null> {
@@ -528,7 +535,7 @@ async function createQuote(req: Request, input: any, user: any): Promise<Record<
     "Delivery charges: " + amountText(amount),
     "Please pay using this secure link: " + paymentUrl,
     "This quotation is valid until " + new Date(validUntil).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + ".",
-    "The final GST tax invoice will be issued after the delivery payment is confirmed and before dispatch.",
+    "Delivery charges are collected separately from the Souviks product GST invoice. The carrier shipping document is shared separately after freight payment is verified.",
   ].join("\n");
   const phone = String(order.customer_phone || "").replace(/\D/g, "");
   const whatsappUrl = phone ? "https://wa.me/91" + phone.slice(-10) + "?text=" + encodeURIComponent(message) : null;
