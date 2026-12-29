@@ -36,8 +36,8 @@ At minimum, the implementation should retain:
 - recipient type (registered business or consumer), name, billing address and recipient GSTIN where applicable;
 - place of supply and state code;
 - line-item product ID, description, quantity, unit, HSN, unit price, discount, taxable value, tax rate, CGST/SGST/IGST amounts and line total;
-- shipping/freight line and its approved tax treatment;
-- invoice taxable subtotal, tax totals, rounding and final payable total;
+- invoice taxable subtotal, tax totals, rounding and final product payable total; and
+- a separate carrier-invoice reference outside the Souviks product invoice, where supplied. Freight/courier charges are not included in the Souviks product invoice.
 - credit-note/refund references where applicable; and
 - generation timestamp, template version and immutable PDF/document hash.
 
@@ -48,10 +48,10 @@ The invoice should clearly display the seller name **Chandrani Sadhu, proprietor
 1. Obtain the GST certificate and accountant-approved SKU-to-HSN/tax-rate mapping.
 2. Define B2B and B2C checkout data requirements without collecting unnecessary personal data.
 3. Implement server-side tax calculation only; never trust browser-supplied tax rates or tax amounts.
-4. Generate invoices from the verified paid/fulfilled order state using a consecutive financial-year sequence.
+4. Generate the Souviks product invoice after the goods payment is verified, using the exact product line totals and a consecutive financial-year sequence. Do not wait for freight payment or include the carrier charge.
 5. Generate and reconcile credit notes and refunds with the original invoice.
-6. Test intra-state and inter-state orders, B2B GSTIN validation, B2C orders, mixed-HSN carts, freight taxation, rounding, failed payments, duplicate webhooks, cancellations and partial/full refunds.
-7. Have the accountant sign off the invoice samples and production tax calculations before enabling invoice delivery.
+6. Test intra-state and inter-state orders, B2B GSTIN validation, B2C orders, mixed-HSN carts, rounding, failed payments, duplicate webhooks, cancellations and partial/full refunds. Confirm product invoicing is unchanged by freight quote/payment and separately verify the carrier-document sharing process.
+7. Have the accountant sign off the product invoice samples and production tax calculations before enabling invoice delivery. Separately confirm that the carrier-issued shipping invoice can be shared with the customer under the actual booking/billing arrangement.
 
 ## Primary reference
 
@@ -117,15 +117,15 @@ The code is not enabled for live invoice issuance until the following configurat
 - `GST_INVOICE_SELLER_IDENTITY_VERIFIED=true` plus the supplier legal name, trade name, GSTIN, full registered address and state code.
 - `GST_INVOICE_ELECTRONIC_ISSUANCE_APPROVED=true` after the accountant confirms the proposed electronically issued PDF process.
 - `GST_INVOICE_REVERSE_CHARGE_APPLICABLE=true|false` after the accountant confirms Souviks' policy.
-- For delivery charges: `GST_FREIGHT_APPROVAL_STATUS=approved`, `GST_FREIGHT_PRICE_INCLUDES_GST=true`, accountant-confirmed `GST_FREIGHT_SAC`, `GST_FREIGHT_RATE_PERCENT`, `GST_FREIGHT_UQC` and `GST_FREIGHT_APPROVAL_SOURCE`.
+- No freight-tax secrets are required for the Souviks product invoice: the product invoice excludes freight and is issued from the verified product payment only. If Souviks later bills freight in its own name, adds a markup or acts as the supplier/agent for the transport service, obtain separate accountant approval and implement that treatment separately.
 
-The earlier accountant green light concerned the 1,159 GST rate candidates. It is not evidence of approval for freight taxation, reverse-charge treatment, or the electronic PDF issuance format. These flags must not be enabled based on the GST-rate approval alone.
+The earlier accountant green light concerned the 1,159 GST rate candidates. It is not evidence of approval for reverse-charge treatment or the electronic PDF issuance format. These flags must not be enabled based on the GST-rate approval alone. Separately, do not treat a Delhivery invoice addressed to Souviks as automatically transferable to the customer; confirm the carrier's billing arrangement and the intended pass-through treatment with the accountant.
 
 The generator refuses to issue an invoice if even one order line lacks high-confidence classified HSN, the explicit approved GST candidate snapshot or a valid UQC. It also blocks unsupported bill-to/ship-to GSTIN state mismatches. Existing historic orders are not backfilled using later catalogue values.
 
 **Not included in this change:** credit/debit notes, refund-linked invoice adjustments, email delivery for guest orders, and cryptographic DSC signing. Issued PDFs are immutable; statutory corrections must not overwrite them. The guest download capability is retained only in the payment return session; logged-in customers can retrieve issued invoices from My Account.
 
-Before activation, run one controlled sandbox-to-PDF acceptance test, have the accountant review the rendered invoice and tax arithmetic, confirm freight and RCM configuration, then enable the production flags. Cashfree live-payment controls are not changed by this invoice implementation.
+Before activation, run one controlled sandbox-to-PDF acceptance test and have the accountant review the rendered product invoice, seller identity, tax arithmetic, reverse-charge policy and electronic-issuance process. Confirm separately that the carrier invoice is appropriately addressed/transferable for the customer. Freight payment does not gate or change the product invoice. Cashfree live-payment controls are not changed by this invoice implementation.
 
 ## Invoice layout created from the supplied example
 
@@ -137,6 +137,6 @@ A one-page A4 fillable PDF has been prepared using the supplied letterhead PDF a
 - amount in words, payment terms/mode, remarks/delivery details and authorised-signatory name; and
 - the bank details already printed in the supplied letterhead footer.
 
-The example transaction's third-party buyer, furniture items, USD amounts, 15% tax rate and dates have not been carried into the template. No GST rate is pre-filled. Freight must be added as a separate line item with the correct SAC/HSN and accountant-approved tax treatment where applicable.
+The example transaction's third-party buyer, furniture items, USD amounts, 15% tax rate and dates have not been carried into the template. No GST rate is pre-filled. Freight must be excluded from the Souviks product tax invoice. Share the original carrier-issued invoice separately when the carrier document and billing arrangement permit it.
 
-**Limitations:** PDF fields are fillable, but totals and GST are not calculated automatically. The template is a layout prototype, not a deployed invoice-generation feature. Invoice numbering, server-side tax computation, PDF generation, storage, credit notes and delivery through the order workflow remain to be implemented and accountant-tested.
+**Limitations:** PDF fields are fillable, but totals and GST are not calculated automatically. This is a legacy manual layout prototype and is not the deployed server-side invoice generator. Do not use it to add freight to a Souviks product invoice; the live generator creates a product-only invoice, while the carrier's original shipping invoice is shared separately.
