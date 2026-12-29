@@ -55,7 +55,7 @@ assert.match(checkout, /billing_state_code: billingStateCode/);
 assert.match(checkout, /shipping_state_code: fulfillmentMethod === "delivery" \? shippingStateCode : null/);
 assert.match(checkout, /gst_rate_candidate_approved: gstCandidateApproved/);
 assert.match(checkout, /unit_of_measure: unitOfMeasure/);
-assert.match(invoice, /GST_FREIGHT_APPROVAL_STATUS/);
+assert.doesNotMatch(invoice, /GST_FREIGHT_APPROVAL_STATUS/);
 assert.match(invoice, /freight_token/);
 assert.doesNotMatch(invoice, /freight_payment_not_confirmed/);
 assert.match(shared, /attemptGstInvoiceIssue/);
