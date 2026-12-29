@@ -348,8 +348,8 @@ export async function reconcileCashfreeOrder(gatewayOrderId: string): Promise<Re
   const providerOrder = await cashfreeRequest(config, "/orders/" + encodeURIComponent(gatewayOrderId));
   const providerAmount = Number(providerOrder?.order_amount);
   // The first Cashfree order always represents goods only. After the separate
-  // freight payment, orders.total_amount becomes the combined invoice total.
-  const expectedAmount = Number(order.product_paid_amount ?? order.total_amount);
+  // freight payment, orders.total_amount can become the combined order total.
+  const expectedAmount = Number(order.product_paid_amount ?? order.subtotal);
   const providerCurrency = String(providerOrder?.order_currency || "");
   const amountMatches = Number.isFinite(providerAmount) && Math.round(providerAmount * 100) === Math.round(expectedAmount * 100);
   const currencyMatches = providerCurrency === order.currency && providerCurrency === "INR";
