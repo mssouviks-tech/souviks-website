@@ -269,6 +269,7 @@ jobs:
           npm run check:js
           node scripts/regression/rfq-security-contract.cjs
           node scripts/regression/cashfree-checkout-contract.cjs
+          node scripts/regression/google-customer-reviews-contract.cjs
           node scripts/regression/delhivery-estimate-contract.cjs
           node scripts/regression/gst-rate-candidate-contract.cjs
           node scripts/regression/leykart-catalogue-import-contract.cjs
