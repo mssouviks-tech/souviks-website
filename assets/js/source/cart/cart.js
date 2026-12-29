@@ -624,6 +624,9 @@
                         customer,
                         fulfillment_method: fulfillmentMethod,
                         shipping_address: shippingAddress,
+                        estimated_delivery_date: fulfillmentMethod === "delivery"
+                            ? savedDeliveryDateForPin(shippingAddress.postal_code)
+                            : null,
                         terms_accepted: terms
                     }
                 });
@@ -836,6 +839,101 @@
         }
     }
 
+
+    function savedDeliveryDateForPin(value) {
+        const pin = String(value || "").replace(/\D/g, "").slice(0, 6);
+        if (!/^\d{6}$/.test(pin)) return null;
+        try {
+            const item = JSON.parse(localStorage.getItem("souviks_delivery_estimate_v2") || "null");
+            const checkedAt = Date.parse(item?.checkedAt || "");
+            const estimatedDate = String(item?.estimatedDate || "").trim();
+            const age = Date.now() - checkedAt;
+            const parsedDate = new Date(estimatedDate + "T00:00:00.000Z");
+            const today = new Date().toISOString().slice(0, 10);
+            const latest = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+            if (item?.destinationPin !== pin || item?.serviceable !== true ||
+                !Number.isFinite(checkedAt) || age < 0 || age > 24 * 60 * 60 * 1000 ||
+                !/^\d{4}-\d{2}-\d{2}$/.test(estimatedDate) ||
+                !Number.isFinite(parsedDate.getTime()) ||
+                parsedDate.toISOString().slice(0, 10) !== estimatedDate ||
+                estimatedDate < today || estimatedDate > latest) return null;
+            return estimatedDate;
+        } catch {
+            return null;
+        }
+    }
+
+    function renderGoogleCustomerReviewsOptIn(data) {
+        if (!data || typeof data !== "object") return;
+        const orderId = String(data.order_id || "").trim();
+        const email = String(data.email || "").trim();
+        const country = String(data.delivery_country || "").trim().toUpperCase();
+        const estimatedDate = String(data.estimated_delivery_date || "").trim();
+        const parsedDate = new Date(estimatedDate + "T00:00:00.000Z");
+        const today = new Date().toISOString().slice(0, 10);
+
+        if (!orderId || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+            country !== "IN" || !/^\d{4}-\d{2}-\d{2}$/.test(estimatedDate) ||
+            !Number.isFinite(parsedDate.getTime()) ||
+            parsedDate.toISOString().slice(0, 10) !== estimatedDate || estimatedDate < today) return;
+
+        const storageKey = "souviks_google_customer_reviews:" + orderId;
+        const windowKey = "__souviksGoogleCustomerReviews_" + orderId;
+        try {
+            if (localStorage.getItem(storageKey)) return;
+        } catch {
+            // Local storage is optional; retain the per-page guard below.
+        }
+        if (window[windowKey]) return;
+        window[windowKey] = true;
+
+        window.___gcfg = { ...(window.___gcfg || {}), ...(LANGUAGE === "en" ? { lang: "en" } : {}) };
+
+        window.renderOptIn = function () {
+            if (!window.gapi || typeof window.gapi.load !== "function") {
+                window[windowKey] = false;
+                return;
+            }
+            window.gapi.load("surveyoptin", function () {
+                try {
+                    window.gapi.surveyoptin.render({
+                        merchant_id: 5847229759,
+                        order_id: orderId,
+                        email,
+                        delivery_country: country,
+                        estimated_delivery_date: estimatedDate,
+                        opt_in_style: "CENTER_DIALOG"
+                    });
+                    try {
+                        localStorage.setItem(storageKey, new Date().toISOString());
+                    } catch {
+                        // The opt-in can still render if storage is unavailable.
+                    }
+                } catch (error) {
+                    window[windowKey] = false;
+                    if (window.SouviksErrors?.log) {
+                        window.SouviksErrors.log("Google Customer Reviews opt-in failed", error, "warn");
+                    }
+                }
+            });
+        };
+
+        if (window.gapi?.load) {
+            window.renderOptIn();
+            return;
+        }
+        let script = document.getElementById("souviks-google-customer-reviews-platform");
+        if (!script) {
+            script = document.createElement("script");
+            script.id = "souviks-google-customer-reviews-platform";
+            script.src = "https://apis.google.com/js/platform.js?onload=renderOptIn";
+            script.async = true;
+            script.defer = true;
+            script.onerror = function () { window[windowKey] = false; };
+            document.head.appendChild(script);
+        }
+    }
+
     async function bindFreightPaymentPage(root, status, reference, detail, quoteId, params) {
         const token = String(params.get("token") || "").trim();
         const returningFromPayment = params.get("freight_payment") === "1";
@@ -886,6 +984,7 @@
             });
         };
         const renderPaid = (data) => {
+            renderGoogleCustomerReviewsOptIn(data.customer_reviews);
             setStatus(status, "Delivery payment confirmed. Your order is ready for final invoice processing.", "success");
             if (detail) detail.textContent = currency(data.amount) + " " + String(data.currency || "INR");
             if (data.invoice_status === "issued" && data.gateway_order_id) {
