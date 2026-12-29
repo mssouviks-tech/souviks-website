@@ -119,7 +119,7 @@ Deno.serve(async (req: Request) => {
             limit: "20",
           }),
           supabaseRest("order_shipments", "GET", {
-            select: "order_id,carrier,awb_number,tracking_url,tracking_status,estimated_delivery_date,tracking_updated_at,carrier_invoice_uploaded_at",
+            select: "order_id,carrier,awb_number,tracking_url,tracking_status,estimated_delivery_date,tracking_updated_at,product_invoice_number,product_invoice_uploaded_at,carrier_invoice_uploaded_at",
             order_id: "in.(" + orderIds.join(",") + ")",
             limit: "20",
           }),
@@ -190,6 +190,8 @@ Deno.serve(async (req: Request) => {
       tracking_status: shipmentByOrder.get(String(order.id))?.tracking_status || null,
       estimated_delivery_date: shipmentByOrder.get(String(order.id))?.estimated_delivery_date || null,
       tracking_updated_at: shipmentByOrder.get(String(order.id))?.tracking_updated_at || null,
+      product_invoice_available: Boolean(shipmentByOrder.get(String(order.id))?.product_invoice_uploaded_at),
+      product_invoice_number: shipmentByOrder.get(String(order.id))?.product_invoice_number || null,
       carrier_invoice_available: Boolean(shipmentByOrder.get(String(order.id))?.carrier_invoice_uploaded_at),
       items: itemsByOrder.get(String(order.id)) || [],
     }));
