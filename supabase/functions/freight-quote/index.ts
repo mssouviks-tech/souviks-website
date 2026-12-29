@@ -167,7 +167,7 @@ async function loadQuoteForOrder(orderId: string): Promise<any | null> {
 async function listTrackingOrders(): Promise<any[]> {
   const orders: any[] = [];
   const pageSize = 500;
-  for (let offset = 0; offset < 10000; offset += pageSize) {
+  for (let offset = 0; offset < 100000; offset += pageSize) {
     const page = await supabaseRest("orders", "GET", {
       select: "id,order_number,created_at,customer_name,customer_email,customer_phone,shipping_city,shipping_state,shipping_postal_code,fulfillment_method,payment_status,product_paid_amount,subtotal,order_status",
       order: "created_at.desc",
@@ -360,6 +360,8 @@ async function downloadCarrierInvoice(req: Request, input: any): Promise<Record<
     throw new CheckoutError("order_access_denied", 403);
   }
   const shipment = await loadShipment(orderId);
+  const quote = await loadQuoteForOrder(orderId);
+  if (quote?.status !== "paid") throw new CheckoutError("freight_payment_required_before_invoice", 409);
   if (!shipment?.carrier_invoice_storage_path || !shipment.carrier_invoice_uploaded_at) {
     throw new CheckoutError("carrier_invoice_not_available", 404);
   }
@@ -458,6 +460,9 @@ async function createQuote(req: Request, input: any, user: any): Promise<Record<
     limit: "1",
   });
   const existingQuote = Array.isArray(existingQuotes) ? existingQuotes[0] : null;
+  if (existingQuote?.status === "paid") {
+    throw new CheckoutError("freight_payment_already_settled", 409);
+  }
   if (existingQuote?.status === "payment_pending" &&
       Date.parse(String(existingQuote.payment_session_expires_at || "")) > Date.now()) {
     throw new CheckoutError("freight_payment_session_active", 409);
