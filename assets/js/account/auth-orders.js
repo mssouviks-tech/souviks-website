@@ -441,6 +441,9 @@
                 }
                 lastRefreshAt = Date.now();
                 if (loading) loading.hidden = true;
+                // Replace the rendered snapshot only after the new response succeeds.
+                // Quiet polling must not append duplicate order cards every five minutes.
+                root.replaceChildren();
                 if (!data.orders.length) {
                     root.hidden = true;
                     if (empty) {
