@@ -24,6 +24,14 @@
             freightPay: "Review & pay delivery charges",
             freightPendingAmount: "Final delivery amount pending calculation",
             freightInvoiceSeparate: "The carrier's shipping invoice is separate from the Souviks product tax invoice and will be shared separately.",
+            trackingLabel: "Shipment tracking",
+            trackingButton: "Track shipment",
+            trackingPending: "Tracking details will appear after dispatch.",
+            trackingUpdated: "Tracking updated",
+            estimatedDelivery: "Estimated delivery",
+            carrierInvoiceButton: "Download carrier shipping invoice",
+            carrierInvoiceFailed: "The carrier document could not be downloaded. Please retry.",
+            trackingStatuses: { pending: "Pending", booked: "Booked", picked_up: "Picked up", in_transit: "In transit", out_for_delivery: "Out for delivery", delivered: "Delivered", exception: "Delivery exception", returned: "Returned" },
             productPaid: "Products paid",
             fulfillment: "Fulfilment",
             homeDelivery: "Home delivery",
@@ -53,6 +61,14 @@
             freightPay: "डिलीवरी शुल्क देखें और भुगतान करें",
             freightPendingAmount: "डिलीवरी शुल्क की गणना बाकी है",
             freightInvoiceSeparate: "कूरियर का शिपिंग इनवॉइस Souviks के उत्पाद टैक्स इनवॉइस से अलग है और अलग से साझा किया जाएगा।",
+            trackingLabel: "शिपमेंट ट्रैकिंग",
+            trackingButton: "शिपमेंट ट्रैक करें",
+            trackingPending: "डिस्पैच के बाद ट्रैकिंग विवरण दिखाई देंगे।",
+            trackingUpdated: "ट्रैकिंग अपडेट",
+            estimatedDelivery: "अनुमानित डिलीवरी",
+            carrierInvoiceButton: "कूरियर शिपिंग इनवॉइस डाउनलोड करें",
+            carrierInvoiceFailed: "कूरियर दस्तावेज़ डाउनलोड नहीं हो सका। फिर प्रयास करें।",
+            trackingStatuses: { pending: "लंबित", booked: "बुक किया गया", picked_up: "पिकअप हो गया", in_transit: "रास्ते में", out_for_delivery: "डिलीवरी के लिए निकला", delivered: "डिलीवर हो गया", exception: "डिलीवरी में समस्या", returned: "वापस किया गया" },
             productPaid: "उत्पाद का भुगतान",
             fulfillment: "ऑर्डर प्राप्ति",
             homeDelivery: "घर पर डिलीवरी",
@@ -82,6 +98,14 @@
             freightPay: "ডেলিভারি চার্জ দেখুন ও পেমেন্ট করুন",
             freightPendingAmount: "ডেলিভারি চার্জের হিসাব বাকি",
             freightInvoiceSeparate: "কুরিয়ারের শিপিং ইনভয়েস Souviks-এর পণ্য ট্যাক্স ইনভয়েস থেকে আলাদা এবং আলাদাভাবে পাঠানো হবে।",
+            trackingLabel: "শিপমেন্ট ট্র্যাকিং",
+            trackingButton: "শিপমেন্ট ট্র্যাক করুন",
+            trackingPending: "ডিসপ্যাচের পরে ট্র্যাকিংয়ের তথ্য দেখা যাবে।",
+            trackingUpdated: "ট্র্যাকিং আপডেট",
+            estimatedDelivery: "আনুমানিক ডেলিভারি",
+            carrierInvoiceButton: "কুরিয়ার শিপিং ইনভয়েস ডাউনলোড করুন",
+            carrierInvoiceFailed: "কুরিয়ার ডকুমেন্ট ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।",
+            trackingStatuses: { pending: "অপেক্ষমাণ", booked: "বুক করা হয়েছে", picked_up: "পিকআপ হয়েছে", in_transit: "পথে রয়েছে", out_for_delivery: "ডেলিভারির জন্য বেরিয়েছে", delivered: "ডেলিভারি হয়েছে", exception: "ডেলিভারিতে সমস্যা", returned: "ফেরত পাঠানো হয়েছে" },
             productPaid: "পণ্যের পেমেন্ট",
             fulfillment: "অর্ডার সংগ্রহের পদ্ধতি",
             homeDelivery: "বাড়িতে ডেলিভারি",
@@ -227,6 +251,54 @@
                 freightArea.appendChild(element("p", "account-order-item-meta", T.freightPendingAmount));
             }
             freightArea.appendChild(element("p", "account-order-item-meta", T.freightInvoiceSeparate));
+            if (order.awb_number || order.tracking_status) {
+                const tracking = element("div", "account-order-item-meta");
+                tracking.appendChild(element("strong", "", T.trackingLabel + ": "));
+                tracking.appendChild(document.createTextNode(
+                    [order.tracking_carrier, order.awb_number ? "AWB " + order.awb_number : null,
+                     T.trackingStatuses?.[order.tracking_status] || order.tracking_status]
+                        .filter(Boolean).join(" · ")
+                ));
+                if (order.estimated_delivery_date) {
+                    tracking.appendChild(document.createTextNode(" · " + T.estimatedDelivery + ": " + dateLabel(order.estimated_delivery_date)));
+                }
+                freightArea.appendChild(tracking);
+                if (order.tracking_url) {
+                    const track = element("a", "btn btn-secondary", T.trackingButton);
+                    track.href = order.tracking_url;
+                    track.target = "_blank";
+                    track.rel = "noopener noreferrer";
+                    freightArea.appendChild(track);
+                }
+                if (order.tracking_updated_at) {
+                    freightArea.appendChild(element("p", "account-order-item-meta",
+                        T.trackingUpdated + ": " + dateLabel(order.tracking_updated_at)));
+                }
+            } else {
+                freightArea.appendChild(element("p", "account-order-item-meta", T.trackingPending));
+            }
+            if (order.carrier_invoice_available) {
+                const carrierInvoice = element("button", "btn btn-secondary", T.carrierInvoiceButton);
+                carrierInvoice.type = "button";
+                carrierInvoice.addEventListener("click", async () => {
+                    const tab = window.open("about:blank", "_blank");
+                    carrierInvoice.disabled = true;
+                    try {
+                        const result = await supabaseClient.functions.invoke("freight-quote", {
+                            body: { action: "download_carrier_invoice", order_id: order.order_id }
+                        });
+                        if (result.error || !result.data?.ok || !result.data?.signed_url) throw new Error(T.carrierInvoiceFailed);
+                        if (tab) tab.location.href = result.data.signed_url;
+                        else window.location.href = result.data.signed_url;
+                    } catch {
+                        if (tab) tab.close();
+                        setMessage(T.carrierInvoiceFailed, "error");
+                    } finally {
+                        carrierInvoice.disabled = false;
+                    }
+                });
+                freightArea.appendChild(carrierInvoice);
+            }
             card.appendChild(freightArea);
         }
 
