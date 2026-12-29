@@ -60,7 +60,7 @@ ON CONFLICT (id) DO UPDATE SET
   allowed_mime_types = EXCLUDED.allowed_mime_types;
 
 COMMENT ON TABLE public.order_shipments IS
-  'Staff-managed courier AWB, tracking status, estimate screenshot and carrier invoice document metadata. Customer access is mediated by Edge Functions.';
+  'Staff-managed courier AWB, tracking status, estimate screenshot, Odoo product GST invoice and carrier invoice metadata. Customer access is mediated by Edge Functions.';
 COMMENT ON COLUMN public.order_shipments.estimate_detected_amount IS
   'OCR candidate extracted from the uploaded estimate screenshot; staff must verify it before creating a Cashfree freight quotation.';
 COMMENT ON COLUMN public.order_shipments.product_invoice_storage_path IS
