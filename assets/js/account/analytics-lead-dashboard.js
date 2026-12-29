@@ -793,7 +793,8 @@
     const headers = [
       "Order number", "Order date", "Customer", "Email", "Phone", "Destination",
       "Fulfilment", "Product payment status", "Product amount", "Freight status",
-      "Freight amount", "Carrier", "AWB", "Tracking status", "Tracking URL",
+      "Freight amount", "Souviks GST invoice number", "Souviks GST invoice uploaded",
+      "Carrier", "AWB", "Tracking status", "Tracking URL",
       "Estimated delivery date", "Carrier invoice available",
     ];
     const csvValue = value => {
@@ -805,7 +806,8 @@
       order.order_number, order.created_at, order.customer_name, order.customer_email,
       order.customer_phone, [order.postal_code, order.city, order.state].filter(Boolean).join(", "),
       order.fulfillment_method, order.payment_status, order.product_paid_amount,
-      order.freight_status, order.freight_amount, order.carrier, order.awb_number,
+      order.freight_status, order.freight_amount, order.product_invoice_number,
+      order.product_invoice_available ? "Yes" : "No", order.carrier, order.awb_number,
       order.tracking_status, order.tracking_url, order.estimated_delivery_date,
       order.carrier_invoice_available ? "Yes" : "No",
     ]);
