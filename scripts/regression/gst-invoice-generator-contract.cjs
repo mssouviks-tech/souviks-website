@@ -35,10 +35,22 @@ assert.match(invoice, /unit_of_measure_missing/);
 assert.match(invoice, /GST_INVOICE_SELLER_IDENTITY_VERIFIED/);
 assert.match(invoice, /GST_INVOICE_ELECTRONIC_ISSUANCE_APPROVED/);
 assert.match(invoice, /GST_INVOICE_REVERSE_CHARGE_APPLICABLE/);
-assert.match(invoice, /GST_FREIGHT_APPROVAL_STATUS/);
-assert.match(invoice, /GST_FREIGHT_SAC/);
-assert.match(invoice, /GST_FREIGHT_RATE_PERCENT/);
-assert.match(invoice, /GST_FREIGHT_UQC/);
+assert.match(invoice, /product_paid_amount/);
+assert.match(invoice, /invoice_product_payment_mismatch/);
+assert.match(invoice, /freight_included: false/);
+assert.doesNotMatch(invoice, /GST_FREIGHT_|assertFreightConfig|freight_payment_not_confirmed/);
+const invoiceIssuance = invoice.slice(
+  invoice.indexOf("async function issueInvoice"),
+  invoice.indexOf("async function downloadInvoice"),
+);
+assert.doesNotMatch(invoiceIssuance, /freight_quotes|shipping_amount|total_amount/);
+const financialInvoiceSnapshot = invoice.slice(
+  invoice.indexOf("function financialSnapshot"),
+  invoice.indexOf("function drawText"),
+);
+assert.doesNotMatch(financialInvoiceSnapshot, /Courier and delivery charges|freight_gross_paise/);
+assert.doesNotMatch(invoice, /shipping_amount|total_amount/);
+assert.match(invoice, /The carrier's original shipping invoice is shared separately/);
 assert.match(invoice, /reserve_gst_invoice/);
 assert.match(invoice, /sha256\(pdf\)/);
 assert.match(invoice, /object\/sign\/gst-invoices/);
@@ -55,20 +67,29 @@ assert.match(checkout, /billing_state_code: billingStateCode/);
 assert.match(checkout, /shipping_state_code: fulfillmentMethod === "delivery" \? shippingStateCode : null/);
 assert.match(checkout, /gst_rate_candidate_approved: gstCandidateApproved/);
 assert.match(checkout, /unit_of_measure: unitOfMeasure/);
-assert.match(invoice, /GST_FREIGHT_APPROVAL_STATUS/);
-assert.match(invoice, /freight_payment_not_confirmed/);
+assert.doesNotMatch(invoice, /GST_FREIGHT_APPROVAL_STATUS/);
 assert.match(invoice, /freight_token/);
+assert.doesNotMatch(invoice, /freight_payment_not_confirmed/);
 assert.match(shared, /attemptGstInvoiceIssue/);
+assert.match(shared, /export async function attemptGstInvoiceIssue/);
+const freightReconcile = shared.slice(
+  shared.indexOf("export async function reconcileCashfreeFreightOrder"),
+  shared.indexOf("export async function verifyCashfreeWebhookSignature"),
+);
+assert.doesNotMatch(freightReconcile, /attemptGstInvoiceIssue/);
 assert.match(shared, /reconcileCashfreeFreightOrder/);
-assert.match(shared, /awaiting_freight/);
-assert.match(shared, /product_paid_amount/);
-assert.match(shared, /order\.product_paid_amount \?\? order\.total_amount/);
+assert.doesNotMatch(shared, /awaiting_freight/);
+assert.match(shared, /product_paid_amount: expectedAmount/);
+assert.match(shared, /const expectedAmount = Number\(order\.product_paid_amount \?\? order\.subtotal\)/);
+assert.match(shared, /order\.product_paid_amount \?\? order\.subtotal/);
 assert.match(shared, /payment_status: "paid"/);
 assert.match(account, /user_id: "eq\." \+ userId/);
 assert.match(account, /gst_invoices/);
 assert.match(account, /freight_quotes/);
 assert.match(account, /freight_quote_id/);
 assert.match(accountUi, /freightPending/);
+assert.match(accountUi, /freightInvoiceSeparate/);
+assert.match(accountUi, /order\.product_paid_amount/);
 assert.match(accountUi, /freightPay/);
 assert.match(accountUi, /functions\.invoke\("gst-invoice"/);
 assert.match(accountUi, /order\.invoice_status === "issued"/);

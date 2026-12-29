@@ -3,6 +3,7 @@ import {
   jsonResponse,
   optionalUserId,
   reconcileCashfreeOrder,
+  attemptGstInvoiceIssue,
   supabaseRest,
 } from "../_shared/cashfree.ts";
 
@@ -15,7 +16,7 @@ function runtimeMode(): "sandbox" | "production" {
 async function loadOrders(userId: string, includeFailureReason: boolean): Promise<any[]> {
   const fields = [
     "id", "order_number", "gateway_order_id", "created_at", "currency",
-    "subtotal", "shipping_amount", "total_amount", "fulfillment_method", "payment_status",
+    "subtotal", "product_paid_amount", "shipping_amount", "total_amount", "fulfillment_method", "payment_status",
     "order_status", "cashfree_order_status", "fulfillment_method", "paid_at", "updated_at",
   ];
   if (includeFailureReason) fields.push("payment_failure_code", "payment_failure_reason");
@@ -82,13 +83,34 @@ Deno.serve(async (req: Request) => {
           limit: "1000",
         })
       : [];
-    const invoiceRows = orderIds.length
+    let invoiceRows = orderIds.length
       ? await supabaseRest("gst_invoices", "GET", {
           select: "order_id,invoice_number,invoice_status",
           order_id: "in.(" + orderIds.join(",") + ")",
           limit: "20",
         })
       : [];
+    if (Deno.env.get("GST_INVOICE_ISSUANCE_ENABLED") === "true") {
+      const issuedOrderIds = new Set(
+        (Array.isArray(invoiceRows) ? invoiceRows : [])
+          .filter(invoice => invoice.invoice_status === "issued")
+          .map(invoice => String(invoice.order_id)),
+      );
+      const retryOrders = orders
+        .filter(order => String(order.payment_status || "") === "paid" &&
+          order.gateway_order_id && !issuedOrderIds.has(String(order.id)))
+        .slice(0, 5);
+      await Promise.all(retryOrders.map(order =>
+        attemptGstInvoiceIssue(String(order.gateway_order_id)).catch(() => "pending")
+      ));
+      if (retryOrders.length) {
+        invoiceRows = await supabaseRest("gst_invoices", "GET", {
+          select: "order_id,invoice_number,invoice_status",
+          order_id: "in.(" + orderIds.join(",") + ")",
+          limit: "20",
+        });
+      }
+    }
     const freightRows = orderIds.length
       ? await supabaseRest("freight_quotes", "GET", {
           select: "id,order_id,quote_number,status,amount,valid_until,carrier,delivery_estimate",
@@ -128,6 +150,7 @@ Deno.serve(async (req: Request) => {
       created_at: order.created_at,
       currency: String(order.currency || "INR"),
       subtotal: Number(order.subtotal) || 0,
+      product_paid_amount: Number(order.product_paid_amount) || Number(order.subtotal) || 0,
       shipping_amount: Number(order.shipping_amount) || 0,
       total_amount: Number(order.total_amount) || 0,
       fulfillment_method: String(order.fulfillment_method || "delivery"),
@@ -140,9 +163,7 @@ Deno.serve(async (req: Request) => {
       payment_failure_reason: order.payment_failure_reason || null,
       invoice_status: invoicesByOrder.get(String(order.id))?.invoice_status ||
         (Deno.env.get("GST_INVOICE_ISSUANCE_ENABLED") === "true" &&
-         String(order.payment_status || "") === "paid" &&
-         (String(order.fulfillment_method || "delivery") === "pickup" ||
-          freightByOrder.get(String(order.id))?.status === "paid") ? "pending" : null),
+         String(order.payment_status || "") === "paid" ? "pending" : null),
       invoice_number: invoicesByOrder.get(String(order.id))?.invoice_number || null,
       freight_quote_id: freightByOrder.get(String(order.id))?.id || null,
       freight_quote_number: freightByOrder.get(String(order.id))?.quote_number || null,

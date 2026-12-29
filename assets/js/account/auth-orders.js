@@ -23,6 +23,7 @@
             freightPaid: "Delivery charges paid",
             freightPay: "Review & pay delivery charges",
             freightPendingAmount: "Final delivery amount pending calculation",
+            freightInvoiceSeparate: "The carrier's shipping invoice is separate from the Souviks product tax invoice and will be shared separately.",
             productPaid: "Products paid",
             fulfillment: "Fulfilment",
             homeDelivery: "Home delivery",
@@ -51,6 +52,7 @@
             freightPaid: "डिलीवरी शुल्क का भुगतान हो गया",
             freightPay: "डिलीवरी शुल्क देखें और भुगतान करें",
             freightPendingAmount: "डिलीवरी शुल्क की गणना बाकी है",
+            freightInvoiceSeparate: "कूरियर का शिपिंग इनवॉइस Souviks के उत्पाद टैक्स इनवॉइस से अलग है और अलग से साझा किया जाएगा।",
             productPaid: "उत्पाद का भुगतान",
             fulfillment: "ऑर्डर प्राप्ति",
             homeDelivery: "घर पर डिलीवरी",
@@ -79,6 +81,7 @@
             freightPaid: "ডেলিভারি চার্জ পরিশোধ হয়েছে",
             freightPay: "ডেলিভারি চার্জ দেখুন ও পেমেন্ট করুন",
             freightPendingAmount: "ডেলিভারি চার্জের হিসাব বাকি",
+            freightInvoiceSeparate: "কুরিয়ারের শিপিং ইনভয়েস Souviks-এর পণ্য ট্যাক্স ইনভয়েস থেকে আলাদা এবং আলাদাভাবে পাঠানো হবে।",
             productPaid: "পণ্যের পেমেন্ট",
             fulfillment: "অর্ডার সংগ্রহের পদ্ধতি",
             homeDelivery: "বাড়িতে ডেলিভারি",
@@ -197,10 +200,10 @@
         card.appendChild(head);
 
         const total = element("div", "account-order-total");
-        const isDeliveryAwaitingFreight = order.fulfillment_method === "delivery" &&
-            order.payment_status === "paid" && order.freight_status !== "paid";
-        total.appendChild(element("span", "", isDeliveryAwaitingFreight ? T.productPaid : T.total));
-        total.appendChild(element("strong", "", currency(order.total_amount, order.currency)));
+        const isDeliveryPaid = order.fulfillment_method === "delivery" && order.payment_status === "paid";
+        const productAmount = order.product_paid_amount ?? order.subtotal ?? order.total_amount;
+        total.appendChild(element("span", "", isDeliveryPaid ? T.productPaid : T.total));
+        total.appendChild(element("strong", "", currency(isDeliveryPaid ? productAmount : order.total_amount, order.currency)));
         card.appendChild(total);
 
         if (order.payment_status === "paid" && order.fulfillment_method === "delivery") {
@@ -223,6 +226,7 @@
                 freightArea.appendChild(element("p", "account-order-item-meta", T.freightPending));
                 freightArea.appendChild(element("p", "account-order-item-meta", T.freightPendingAmount));
             }
+            freightArea.appendChild(element("p", "account-order-item-meta", T.freightInvoiceSeparate));
             card.appendChild(freightArea);
         }
 
