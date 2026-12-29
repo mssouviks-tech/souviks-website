@@ -130,6 +130,12 @@
       <form id="freight-quote-form" hidden style="margin-top:18px">
         <h3 id="freight-selected-order">Create delivery quotation</h3>
         <div class="form-grid">
+          <div class="field span-2">
+            <label for="freight-estimate-file">Courier estimate screenshot (JPG, PNG or WebP)</label>
+            <input id="freight-estimate-file" type="file" accept="image/jpeg,image/png,image/webp" required>
+            <button id="freight-read-estimate" class="button secondary small" type="button">Read amount and upload screenshot</button>
+            <p id="freight-estimate-ocr-status" class="small-note" role="status" aria-live="polite">The screenshot is processed in this browser. OCR is a suggestion; verify the amount against the original estimate.</p>
+          </div>
           <div class="field"><label for="freight-amount">Delivery charge (INR)</label><input id="freight-amount" name="amount" type="number" min="0.01" step="0.01" required></div>
           <div class="field"><label for="freight-weight">Packed chargeable weight (grams)</label><input id="freight-weight" name="chargeable_weight_g" type="number" min="1" max="200000" step="1" required></div>
           <div class="field"><label for="freight-length">Length (cm)</label><input id="freight-length" name="length_cm" type="number" min="0.1" max="500" step="0.1"></div>
@@ -139,11 +145,53 @@
           <div class="field"><label for="freight-service">Service level</label><input id="freight-service" name="service_level" maxlength="80" placeholder="Surface / Express"></div>
           <div class="field"><label for="freight-estimate">Delivery estimate</label><input id="freight-estimate" name="delivery_estimate" maxlength="120" placeholder="e.g. 4–6 working days"></div>
           <div class="field span-2"><label for="freight-notes">Customer note (optional)</label><textarea id="freight-notes" name="quote_notes" maxlength="1000" placeholder="Packaging or delivery notes"></textarea></div>
+          <div class="field span-2"><label><input id="freight-amount-confirmed" type="checkbox" required> I have checked the amount against the uploaded courier estimate.</label></div>
         </div>
         <div class="form-actions"><button id="freight-create-quote" class="button" type="submit">Create quotation &amp; payment link</button><button id="freight-quote-cancel" class="button secondary" type="button">Cancel</button></div>
         <div id="freight-quote-status" class="notice" role="status" aria-live="polite" hidden></div>
         <div id="freight-quote-links" class="form-actions" hidden></div>
         <p class="small-note">The generated WhatsApp and email links open pre-filled customer messages. Review and send them from your connected apps. The payment link expires after 72 hours.</p>
+      </form>
+    </section>
+
+    <section class="section" id="order-tracking-section" aria-labelledby="order-tracking-heading">
+      <h2 id="order-tracking-heading">Master order &amp; shipment register</h2>
+      <p class="muted">All orders are listed here. Add or update the courier, AWB and tracking URL. The original carrier invoice upload is enabled only after the separate freight payment is verified. Customers see tracking and available carrier documents in Orders &amp; Payments.</p>
+      <div class="toolbar">
+        <div class="field search"><label for="order-tracking-search">Find order</label><input id="order-tracking-search" type="search" placeholder="Order number, customer, phone, AWB or destination"></div>
+        <button id="order-tracking-refresh" class="button secondary" type="button">Refresh register</button>
+        <button id="order-tracking-export" class="button" type="button">Export master sheet (CSV)</button>
+      </div>
+      <div class="table-wrap" style="margin-top:14px">
+        <table>
+          <thead><tr><th>Order / Date</th><th>Customer</th><th>Destination</th><th>Products payment</th><th>Freight payment</th><th>Carrier / AWB</th><th>Tracking status</th><th>Carrier invoice</th><th>Action</th></tr></thead>
+          <tbody id="order-tracking-body"><tr><td class="empty-cell" colspan="9">Loading all orders…</td></tr></tbody>
+        </table>
+      </div>
+      <form id="shipment-form" hidden style="margin-top:18px">
+        <h3 id="shipment-selected-order">Update delivery tracking</h3>
+        <div class="form-grid">
+          <div class="field"><label for="shipment-carrier">Courier / carrier</label><input id="shipment-carrier" maxlength="80" placeholder="Delhivery, Blue Dart, etc."></div>
+          <div class="field"><label for="shipment-awb">AWB / tracking number</label><input id="shipment-awb" maxlength="100" autocomplete="off"></div>
+          <div class="field span-2"><label for="shipment-tracking-url">Official carrier tracking URL (https)</label><input id="shipment-tracking-url" type="url" maxlength="500" placeholder="https://..."></div>
+          <div class="field"><label for="shipment-status">Delivery status</label>
+            <select id="shipment-status">
+              <option value="pending">Pending</option><option value="booked">Booked / label created</option><option value="picked_up">Picked up</option><option value="in_transit">In transit</option><option value="out_for_delivery">Out for delivery</option><option value="delivered">Delivered</option><option value="exception">Delivery exception</option><option value="returned">Returned</option>
+            </select>
+          </div>
+          <div class="field"><label for="shipment-eta">Estimated delivery date</label><input id="shipment-eta" type="date"></div>
+          <div class="field span-2"><label for="shipment-notes">Internal tracking note (optional)</label><textarea id="shipment-notes" maxlength="1000"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button id="shipment-save" class="button" type="submit">Save shipment tracking</button>
+          <button id="shipment-cancel" class="button secondary" type="button">Cancel</button>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label for="shipment-carrier-invoice">Carrier shipping invoice / document (PDF, JPG, PNG or WebP)</label>
+          <input id="shipment-carrier-invoice" type="file" accept="application/pdf,image/jpeg,image/png,image/webp">
+          <button id="shipment-upload-invoice" class="button secondary" type="button" disabled>Upload carrier invoice</button>
+          <p id="shipment-document-status" class="small-note" role="status" aria-live="polite">The carrier invoice can be attached after Cashfree confirms freight payment. It is separate from the Souviks product GST invoice.</p>
+        </div>
       </form>
     </section>
 
