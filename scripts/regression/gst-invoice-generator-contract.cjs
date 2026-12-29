@@ -38,7 +38,17 @@ assert.match(invoice, /GST_INVOICE_REVERSE_CHARGE_APPLICABLE/);
 assert.match(invoice, /product_paid_amount/);
 assert.match(invoice, /invoice_product_payment_mismatch/);
 assert.match(invoice, /freight_included: false/);
-assert.doesNotMatch(invoice, /GST_FREIGHT_|assertFreightConfig|freight_payment_not_confirmed|freight_quotes/);
+assert.doesNotMatch(invoice, /GST_FREIGHT_|assertFreightConfig|freight_payment_not_confirmed/);
+const invoiceIssuance = invoice.slice(
+  invoice.indexOf("async function issueInvoice"),
+  invoice.indexOf("async function downloadInvoice"),
+);
+assert.doesNotMatch(invoiceIssuance, /freight_quotes|shipping_amount|total_amount/);
+const financialInvoiceSnapshot = invoice.slice(
+  invoice.indexOf("function financialSnapshot"),
+  invoice.indexOf("function drawText"),
+);
+assert.doesNotMatch(financialInvoiceSnapshot, /Courier and delivery charges|freight_gross_paise/);
 assert.doesNotMatch(invoice, /shipping_amount|total_amount/);
 assert.match(invoice, /The carrier's original shipping invoice is shared separately/);
 assert.match(invoice, /reserve_gst_invoice/);
