@@ -304,25 +304,9 @@ export async function enforceCheckoutRateLimit(req: Request, config: CashfreeRun
   if (allowed !== true) throw new CheckoutError("checkout_rate_limited", 429);
 }
 
-async function attemptGstInvoiceIssue(gatewayOrderId: string): Promise<string> {
+export async function attemptGstInvoiceIssue(gatewayOrderId: string): Promise<string> {
   if (Deno.env.get("GST_INVOICE_ISSUANCE_ENABLED") !== "true") return "disabled";
   try {
-    const orderRows = await supabaseRest("orders", "GET", {
-      select: "id,fulfillment_method",
-      gateway_order_id: "eq." + gatewayOrderId,
-      limit: "1",
-    });
-    const order = Array.isArray(orderRows) ? orderRows[0] : null;
-    if (!order) return "pending";
-    if (order.fulfillment_method === "delivery") {
-      const freightRows = await supabaseRest("freight_quotes", "GET", {
-        select: "id,status",
-        order_id: "eq." + order.id,
-        status: "eq.paid",
-        limit: "1",
-      });
-      if (!Array.isArray(freightRows) || !freightRows.length) return "awaiting_freight";
-    }
     const key = getSupabaseServiceKey();
     const response = await fetch(getSupabaseUrl() + "/functions/v1/gst-invoice", {
       method: "POST",
@@ -336,22 +320,21 @@ async function attemptGstInvoiceIssue(gatewayOrderId: string): Promise<string> {
       signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) {
-      console.error("[Cashfree] Paid order invoice generation is pending review", response.status);
+      console.error("[Cashfree] Paid product invoice generation is pending review", response.status);
       return "pending";
     }
     const result = await response.json().catch(() => null);
     if (!result?.ok) {
-      console.error("[Cashfree] Paid order invoice is not ready", String(result?.code || "unknown").slice(0, 80));
+      console.error("[Cashfree] Paid product invoice is not ready", String(result?.code || "unknown").slice(0, 80));
       return "pending";
     }
     return result.invoice_status === "issued" ? "issued" : "pending";
   } catch {
     // Payment confirmation is authoritative; invoice retries happen on later reconciliation.
-    console.error("[Cashfree] Invoice service could not be reached after verified payment");
+    console.error("[Cashfree] Product invoice service could not be reached after verified goods payment");
     return "pending";
   }
 }
-
 export async function reconcileCashfreeOrder(gatewayOrderId: string): Promise<Record<string, unknown>> {
   const config = cashfreeConfig();
   const rows = await supabaseRest("orders", "GET", {
@@ -416,7 +399,7 @@ export async function reconcileCashfreeOrder(gatewayOrderId: string): Promise<Re
         ? (order.fulfillment_method === "delivery" ? "freight_pending" : "processing")
         : order.order_status,
       product_paid_at: order.payment_status === "paid" ? undefined : now,
-      product_paid_amount: Number(order.subtotal) || expectedAmount,
+      product_paid_amount: expectedAmount,
       cashfree_order_status: "PAID",
       cf_payment_id: paymentId || null,
       payment_failure_code: null,
@@ -619,7 +602,6 @@ export async function reconcileCashfreeFreightOrder(gatewayOrderId: string): Pro
     updated_at: now,
   }, "return=minimal");
 
-  const invoiceStatus = await attemptGstInvoiceIssue(String(order.gateway_order_id));
   return {
     order_number: order.order_number,
     payment_status: "paid",
@@ -629,7 +611,6 @@ export async function reconcileCashfreeFreightOrder(gatewayOrderId: string): Pro
     amount: expectedAmount,
     currency: "INR",
     cf_payment_id: paymentId || null,
-    invoice_status: invoiceStatus,
   };
 }
 
