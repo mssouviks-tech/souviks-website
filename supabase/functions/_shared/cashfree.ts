@@ -65,8 +65,11 @@ export function assertLiveCheckoutApproved(config: CashfreeRuntimeConfig): void 
 }
 
 export function checkoutPolicy(): CheckoutPolicy {
+  // Checkout being deliberately disabled is a feature-state conflict, not a
+  // service outage. Keep the fail-closed gate and buyer message, but do not
+  // emit a 5xx that turns automated probes into a false service-health alert.
   if (Deno.env.get("CASHFREE_CHECKOUT_ENABLED") !== "true") {
-    throw new CheckoutError("checkout_not_enabled", 503);
+    throw new CheckoutError("checkout_not_enabled", 409);
   }
   if (Deno.env.get("CASHFREE_PRICES_INCLUDE_GST") !== "true") {
     throw new CheckoutError("tax_policy_not_confirmed", 503);
