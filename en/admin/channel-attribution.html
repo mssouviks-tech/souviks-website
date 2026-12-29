@@ -120,7 +120,7 @@
 
     <section class="section" id="freight-quote-section" aria-labelledby="freight-quote-heading">
       <h2 id="freight-quote-heading">Delivery quotations</h2>
-      <p class="muted">Orders appear here after the product payment is verified. Pack the items, enter the actual chargeable weight and dimensions, then create a separate delivery payment quotation. The final GST invoice is generated only after freight payment is verified.</p>
+      <p class="muted">Orders appear here after the product payment is verified. Pack the items, enter the actual chargeable weight and dimensions, then create a separate delivery payment quotation. The Souviks product GST invoice remains based only on the product amount. Freight is collected separately, and the carrier shipping document is attached after freight payment is verified.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Order</th><th>Customer</th><th>Destination</th><th>Products paid</th><th>Order state</th><th>Action</th></tr></thead>
@@ -132,7 +132,7 @@
         <div class="form-grid">
           <div class="field span-2">
             <label for="freight-estimate-file">Courier estimate screenshot (JPG, PNG or WebP)</label>
-            <input id="freight-estimate-file" type="file" accept="image/jpeg,image/png,image/webp" required>
+            <input id="freight-estimate-file" type="file" accept="image/jpeg,image/png,image/webp">
             <button id="freight-read-estimate" class="button secondary small" type="button">Read amount and upload screenshot</button>
             <p id="freight-estimate-ocr-status" class="small-note" role="status" aria-live="polite">The screenshot is processed in this browser. OCR is a suggestion; verify the amount against the original estimate.</p>
           </div>
