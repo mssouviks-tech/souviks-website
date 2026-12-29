@@ -1050,7 +1050,7 @@
     "id": "SVKS000008",
     "slug": "10-x-15-x-35-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212103035-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -1176,13 +1176,14 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000009",
     "slug": "10-x-15-x-45-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212103045-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -1308,13 +1309,14 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000010",
     "slug": "10-x-15-x-50-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212103050-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -1466,13 +1468,14 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000011",
     "slug": "10-x-15-x-60-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212103060-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -1624,7 +1627,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000012",
@@ -3827,7 +3831,7 @@
     "id": "SVKS000027",
     "slug": "12-x-15-x-45-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212123045-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -3979,7 +3983,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000028",
@@ -4113,7 +4118,7 @@
     "id": "SVKS000029",
     "slug": "12-x-15-x-50-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212123050-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -4265,7 +4270,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000030",
@@ -4558,7 +4564,7 @@
     "id": "SVKS000032",
     "slug": "12-x-15-x-60-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212123060-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -4713,7 +4719,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000033",
@@ -6364,7 +6371,7 @@
     "id": "SVKS000044",
     "slug": "14-x-15-x-50-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212143050-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -6489,13 +6496,14 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000045",
     "slug": "14-x-15-x-60-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212143060-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -6620,13 +6628,14 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000046",
     "slug": "14-x-15-x-75-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212143075-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -6781,7 +6790,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000047",
@@ -8540,7 +8550,7 @@
     "id": "SVKS000059",
     "slug": "16-x-15-x-100-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212163100-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -8693,7 +8703,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000060",
@@ -9464,7 +9475,7 @@
     "id": "SVKS000066",
     "slug": "16-x-15-x-125-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212163125-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -9617,13 +9628,14 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000067",
     "slug": "16-x-15-x-143-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "M19560-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -9746,7 +9758,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000068",
@@ -9911,7 +9924,7 @@
     "id": "SVKS000069",
     "slug": "16-x-15-x-174-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "M19570-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -10064,13 +10077,14 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000070",
     "slug": "16-x-15-x-50-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212163050-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -10197,13 +10211,14 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000071",
     "slug": "16-x-15-x-60-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212163060-0201",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -10356,13 +10371,14 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000072",
     "slug": "16-x-15-x-75-bolt",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "212163075-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -10515,7 +10531,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000073",
@@ -17218,10 +17235,10 @@
     "hsn_code": "87089300",
     "hsn_description": "Clutches and parts thereof",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a clutch assembly, actuator, plate, cover, hydraulic cylinder, booster or dedicated clutch-service component.",
-    "hsn_review_note": "Confirm that a separately presented bearing, spring or unmounted friction material is not being supplied as a standalone good.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_dpiit_mapping": {
       "guidebook_title": "Guidebook on Mapping of Harmonized System of Nomenclature (HSN) Codes",
       "guidebook_version": "2025-12-16",
@@ -17282,7 +17299,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000120",
@@ -20477,7 +20496,7 @@
   },
   {
     "id": "SVKS000142",
-    "slug": "45-mm-bell-crank-washer-6mm-thickness",
+    "slug": "50-mm-bell-crank-washer-6mm-thickness",
     "part_number": "",
     "manufacturer_part_number": "",
     "manufacturer_part_numbers": [],
@@ -20505,7 +20524,7 @@
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-12-06T09:00:00+05:30",
-    "description": "The Harish  mm bell-crank washer provides a bearing or spacing surface at the steering bell-crank pivot, helping distribute joint load and maintain axial clearance. The catalogue lists  mm thickness; confirm nominal diameter, profile and pivot dimensions against the installed linkage before ordering.",
+    "description": "The Harish 50 mm bell-crank washer with 6 mm thickness is listed for bell-crank assembly and steering-linkage pivot spacing. Confirm inner/outer diameter, shoulder depth, material and exact linkage variant before ordering; no manufacturer part number or chassis-specific OE cross-reference is recorded.",
     "image_folder": "SVKS000142",
     "gallery": [
       "1.webp",
@@ -20517,7 +20536,7 @@
     "applications": [
       "Bell Crank Assembly",
       "Steering Linkage Pivot Spacing",
-      "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this  mm ×  mm washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
+      "Fitment qualification: no manufacturer part number or chassis-specific OE cross-reference is recorded for this washer. Confirm ID/OD, thickness, shoulder depth, material and linkage variant; no vehicle-specific fitment is asserted."
     ],
     "updated_at": "2026-12-05T09:00:00+05:30",
     "hsn_code": "73182200",
@@ -32442,10 +32461,10 @@
     "hsn_code": "87089400",
     "hsn_description": "Steering wheels, steering columns and steering boxes; parts thereof",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a dedicated steering mechanism/linkage component.",
-    "hsn_review_note": null,
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87089900",
     "hsn_supplier_invoice_codes": [
       "87089900"
@@ -32533,7 +32552,9 @@
     "availability": "In Stock",
     "availability_status": "In Stock",
     "stock_status": "In Stock",
-    "card_image_url": "/assets/images/product-thumbnails/SVKS000225/1.webp"
+    "card_image_url": "/assets/images/product-thumbnails/SVKS000225/1.webp",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000226",
@@ -36478,12 +36499,14 @@
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000254/1.webp",
     "vehicles": [
-      "Tata Signa"
+      "Tata 3118",
+      "Tata Signa",
+      "Tata Prima"
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The JMP J1082 Double Pin Hanger 50MM Hole supports or connects a leaf spring to the chassis and permits the spring end to move as the suspension flexes. Vehicle applications include Tata Signa.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "JMP J1082 is a 50 mm double-pin hanger. March 2026 JMP price list names Tata 3118, 3718, Signa, 5523 and Prima series. Only current master entities Tata 3118, Signa and Prima are shown as chips. Confirm dimensions and chassis revision.",
     "image_folder": "SVKS000254",
     "gallery": [
       "1.webp",
@@ -36496,9 +36519,9 @@
     "applications": [
       "Suspension System",
       "Leaf Spring Assembly",
-      "Vehicle fitment evidence (JMP Product Price List, March 2026, p. 3; exact JMP part-code match): Tata 3118, 3718, Signa, 5523 and Prima series. Double-pin hanger, 50 mm hole."
+      "JMP March 2026 price list, exact J1082: Tata 3118 / 3718 / Signa / 5523 / Prima, 50 mm. Chips limited to master entities Tata 3118, Signa and Prima."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "dimension_specs_mm": [
       {
         "name": "Hole diameter",
@@ -36511,10 +36534,10 @@
     "hsn_code": "87088000",
     "hsn_description": "Suspension systems and parts thereof",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a vehicle spring hanger/bracket/shackle/suspension component.",
-    "hsn_review_note": "Confirm that it is a suspension component; brake-specific hangers may be 87083000.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "",
     "hsn_supplier_invoice_codes": [
       "870899",
@@ -36614,7 +36637,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000255",
@@ -40574,13 +40599,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000283/1.webp",
-    "vehicles": [
-      "Tata LPT"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Fleetguard 278607989967 FF0554400 captures dirt and other solid contaminants from diesel fuel before they can reach precision fuel-system components. Vehicle applications include Tata LPT.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "Fleetguard FF0554400 is listed by a third-party distributor as a secondary diesel filter for Tata Cummins 6B and associates it with Tata OE 278607989967. The same OE reference appears on Souviks FF5544 record SVKS000290, so confirm exact canister identity and manufacturer cross-reference before publication or fitment assignment.",
     "image_folder": "SVKS000283",
     "gallery": [
       "1.webp",
@@ -40592,16 +40615,16 @@
     "card_image_url": "/assets/images/product-thumbnails/SVKS000283/1.webp",
     "applications": [
       "Fuel Filtration System",
-      "Cross-reference and vehicle-fitment qualification (Fleetguard official product page for FF5540): Fleetguard identifies the base reference FF5540 as a spin-on fuel filter and lists Cummins B5.9 LCCR 230 HP BS III equipment. This SKU is recorded as FF0554400, which resembles the same base reference but is not an exact string match; confirm the full canister marking and cross-reference before treating it as FF5540 or assigning a Tata model."
+      "Secondary source only: distributor associates FF0554400 with Tata Cummins 6B and OE 278607989967. This OE reference also appears on SVKS000290 / FF5544. Confirm canister and pack marking before fitment."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84219900",
     "hsn_description": "Parts of filtering or purifying machinery and apparatus",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "The catalogue record identifies a filter-related product, but its exact medium or complete/part status is unclear.",
-    "hsn_review_note": "Confirm filter medium (air, oil, fuel, hydraulic liquid or gas) and whether the supplied article is a complete unit or replacement part.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_dpiit_mapping": {
       "guidebook_title": "Guidebook on Mapping of Harmonized System of Nomenclature (HSN) Codes",
       "guidebook_version": "2025-12-16",
@@ -40658,7 +40681,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000284",
@@ -40688,13 +40713,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000284/1.webp",
-    "vehicles": [
-      "Ashok Leyland 2516"
-    ],
+    "vehicles": [],
     "featured": true,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Fleetguard FS1967100 FWS w/o DV for AL CB18 FIP CRS Engine [1338] separates water and particulate contamination from diesel fuel before the fuel continues through the fuel system. Vehicle applications include Ashok Leyland 2516.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "Fleetguard FS1967100 is a fuel-water separator without a drain valve for Ashok Leyland CB18 FIP CRS engine, BS IV configuration. The evidence identifies the engine/fuel system, not an exact chassis. Confirm no-drain version and installed filter head.",
     "image_folder": "SVKS000284",
     "gallery": [
       "1.webp",
@@ -40708,14 +40731,14 @@
       "Fuel Water Separation System",
       "Vehicle application evidence (Fleetguard HCV/LCV After Market Price List, effective 21-May-2021; exact FG part FS1967100): fuel-water separator without drain valve for Ashok Leyland CB18 FIP CRS engine, BS IV. The supplier identifies the engine/fuel-system configuration, not a complete chassis/model-year list. Confirm the no-drain version before ordering."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84219900",
     "hsn_description": "Parts of filtering or purifying machinery and apparatus",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "The product is in the filtration family, but complete-unit vs replacement-part status is not established.",
-    "hsn_review_note": "Identify filter medium, complete-unit status and whether it is a cartridge/element.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_codes": [
       "84212300",
       "87089900"
@@ -40816,7 +40839,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000285",
@@ -41113,8 +41138,8 @@
     "cross_references": [],
     "mrp": 1260,
     "selling_price": 1197,
-    "product_name": "TC Kit (FF5052 + FS1275 + LF3959)",
-    "name": "TC Kit (FF5052 + FS1275 + LF3959)",
+    "product_name": "TC Service Kit (FF5052 + FS1275 + LF3959)",
+    "name": "TC Service Kit (FF5052 + FS1275 + LF3959)",
     "partNumber": "826107400",
     "brand_id": "fleetguard",
     "brand_name": "Fleetguard",
@@ -41128,13 +41153,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000287/1.webp",
-    "vehicles": [
-      "Tata 2416"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Fleetguard 826107400 TC Kit (FF5052 + FS1275 + LF3959) captures contaminants carried by circulating engine oil before they can recirculate through lubricated components. Vehicle applications include Tata 2416.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "Fleetguard 826107400 contains FF5052 fuel filter, FS1275 fuel-water separator and LF3959 lube-oil filter. Fleetguard's 18-Jun-2018 list associates it with Cummins B-Series engine identifiers 2515 / 2516 / 3015 / 3516 / 4018 EX; these do not establish Tata 2416 chassis fitment. Confirm kit contents and engine variant.",
     "image_folder": "SVKS000287",
     "gallery": [
       "1.webp",
@@ -41145,17 +41168,18 @@
     "gallery_dimensions": {},
     "card_image_url": "/assets/images/product-thumbnails/SVKS000287/1.webp",
     "applications": [
-      "Scheduled Service Kit",
-      "Vehicle fitment reconciliation (Fleetguard After Market Price List effective 18-Jun-2018; exact FG part 826107400 / TC kit FF5052 + FS1275 + LF3959): listed under Cummins B-Series engine models 2515, 2516, 3015, 3516 and 4018 EX. The current Souviks vehicle tag is Tata 2416, which is not listed in that source. Because the reference is an older 2018 list and does not map this SKU to Tata 2416, verify the full kit/OE reference and engine before confirming that model."
+      "Scheduled Engine Service",
+      "Kit contents: FF5052 fuel filter + FS1275 fuel-water separator + LF3959 lube-oil filter.",
+      "Fleetguard 18-Jun-2018 listing: Cummins B-Series engine identifiers 2515 / 2516 / 3015 / 3516 / 4018 EX; not evidence of Tata 2416 chassis fitment."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84219900",
     "hsn_description": "Parts of filtering or purifying machinery and apparatus",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "The catalogue record identifies a filter-related product, but its exact medium or complete/part status is unclear.",
-    "hsn_review_note": "Confirm filter medium (air, oil, fuel, hydraulic liquid or gas) and whether the supplied article is a complete unit or replacement part.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "84212300",
     "hsn_supplier_invoice_codes": [
       "84212300"
@@ -41243,7 +41267,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000288",
@@ -41414,8 +41440,8 @@
     "cross_references": [],
     "mrp": 1874,
     "selling_price": 1780.3,
-    "product_name": "Fuel Filter TC B5.9 BS IV",
-    "name": "Fuel Filter TC B5.9 BS IV",
+    "product_name": "Fuel Filter FF5540 - Cummins B5.9 LCCR 230 HP BS III",
+    "name": "Fuel Filter FF5540 - Cummins B5.9 LCCR 230 HP BS III",
     "partNumber": "FF5540",
     "brand_id": "fleetguard",
     "brand_name": "Fleetguard",
@@ -41429,13 +41455,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000289/1.webp",
-    "vehicles": [
-      "Tata 2416"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Fleetguard FF5540 Fuel Filter TC B5.9 BS IV captures dirt and other solid contaminants from diesel fuel before they can reach precision fuel-system components. Vehicle applications include Tata 2416.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "Fleetguard FF5540 is a spin-on fuel filter. Official Fleetguard equipment listing identifies Cummins B5.9 LCCR 230 HP BS III. Existing Tata 2416 / BS IV claims are not established. Match canister marking, engine variant and OE reference.",
     "image_folder": "SVKS000289",
     "gallery": [
       "1.webp",
@@ -41449,14 +41473,14 @@
       "Fuel Filtration System",
       "Vehicle fitment evidence and BS-level qualification (Fleetguard official product page, exact FG part FF5540): identified as a spin-on fuel filter; equipment data lists Cummins B5.9 LCCR 230 HP BS III. The current Souviks title says “TC B5.9 BS IV” and vehicle field says Tata 2416; those specific claims are not established by the official equipment entry. Confirm the engine emission variant, housing and OE reference before publishing Tata 2416/BS IV as verified."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84212300",
     "hsn_description": "Oil or petrol-filters for internal combustion engines",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a complete engine oil/fuel filter or fuel-water separator.",
-    "hsn_review_note": "Confirm it is a complete filter unit rather than a replacement cartridge/element.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "84212300",
     "hsn_supplier_invoice_codes": [
       "84212300"
@@ -41545,7 +41569,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000290",
@@ -41560,8 +41586,8 @@
     "cross_references": [],
     "mrp": 1819,
     "selling_price": 1728.05,
-    "product_name": "Fuel Filter Tata 3118 BS 3 & 4",
-    "name": "Fuel Filter Tata 3118 BS 3 & 4",
+    "product_name": "Fuel Filter FF5544 - Tata 3118 TC BS III Kit Application",
+    "name": "Fuel Filter FF5544 - Tata 3118 TC BS III Kit Application",
     "partNumber": "FF5544",
     "brand_id": "fleetguard",
     "brand_name": "Fleetguard",
@@ -41576,12 +41602,12 @@
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000290/1.webp",
     "vehicles": [
-      "Tata LPT"
+      "Tata 3118"
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Fleetguard FF5544 Fuel Filter Tata 3118 BS 3 & 4 captures dirt and other solid contaminants from diesel fuel before they can reach precision fuel-system components. Vehicle applications include Tata LPT.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "Fleetguard FF5544 is listed as a component of the Tata 3118 TC BS III three-piece service kit (OE 885418013118; kit 502286500). This supports kit context only, not standalone BS IV. Souviks-approved Indian HSN: 84212300. Confirm standalone filter versus kit supply.",
     "image_folder": "SVKS000290",
     "gallery": [
       "1.webp",
@@ -41593,16 +41619,16 @@
     "card_image_url": "/assets/images/product-thumbnails/SVKS000290/1.webp",
     "applications": [
       "Fuel Filtration System",
-      "Vehicle fitment evidence (Fleetguard official FF5544 product listing and Fleetguard HCV/LCV After Market Price List, effective 21-May-2021; exact FG part FF5544): Fleetguard identifies Tata Cummins application, and the HCV list includes FF5544 as a component of the Tata 3118 TC BS III three-piece kit (OE 885418013118; kit FG part 502286500). This supports the specified BS III kit context only; do not infer standalone BS IV fitment from this listing."
+      "Fleetguard exact FF5544 listing: component of Tata 3118 TC BS III three-piece kit (OE 885418013118; kit 502286500). Do not infer standalone BS IV fitment. Souviks-approved Indian HSN: 84212300."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84212300",
     "hsn_description": "Oil or petrol-filters for internal combustion engines",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a complete engine oil/fuel filter or fuel-water separator.",
-    "hsn_review_note": "Confirm it is a complete filter unit rather than a replacement cartridge/element.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_codes": [
       "84212300",
       "87089900"
@@ -41704,7 +41730,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000291",
@@ -41734,14 +41762,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000291/1.webp",
-    "vehicles": [
-      "Ashok Leyland 2516",
-      "Ashok Leyland Ecomet"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Fleetguard FF5552 Fuel Filter AL CB18 FIP CRS captures dirt and other solid contaminants from diesel fuel before they can reach precision fuel-system components. Vehicle applications include Ashok Leyland 2516 and Ashok Leyland Ecomet.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "Souviks pairs Fleetguard FF5552 with manufacturer reference FHJ01000. Fleetguard lists associate FHJ01000 with FF0555200, while FF5552 is separately identified as a CB18 CRS filter-head assembly. Part number, manufacturer reference and supplied item type conflict; hold vehicle fitment until label and invoice are reconciled.",
     "image_folder": "SVKS000291",
     "gallery": [
       "1.webp",
@@ -41755,14 +41780,14 @@
       "Fuel Filtration System",
       "Application identifier conflict (Fleetguard HCV/LCV After Market Price Lists, effective 21-May-2021 and 2022): FHJ01000 is listed for the Ashok Leyland CB18 FIP CRS engine against Fleetguard filter FF0555200, while FF5552 is separately listed as the CB18 FIP CRS filter-head assembly (FG head-assembly part 502113500). This Souviks record pairs part number FF5552 with manufacturer reference FHJ01000. Do not promote the CB18 filter fitment for this identifier pair until the supplied part label and item type are reconciled."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84212300",
     "hsn_description": "Oil or petrol-filters for internal combustion engines",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a complete engine oil/fuel filter or fuel-water separator.",
-    "hsn_review_note": "Confirm it is a complete filter unit rather than a replacement cartridge/element.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "84212300",
     "hsn_supplier_invoice_codes": [
       "84212300"
@@ -41851,7 +41876,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000292",
@@ -41881,13 +41908,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000292/1.webp",
-    "vehicles": [
-      "Ashok Leyland 2516"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Fleetguard FS19636 Fuel Water Separator AL BS II & BS III separates water and particulate contamination from diesel fuel before the fuel continues through the fuel system. Vehicle applications include Ashok Leyland 2516.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "Fleetguard FS19636 / OE F8835100 is a fuel-water separator for specified Ashok Leyland BS II / BS III applications. Fleetguard's equipment table identifies Ashok Leyland 412 TCAC (2012) and 2521 (2011), not 2516. Confirm year, engine and separator; prior 2516 tag removed.",
     "image_folder": "SVKS000292",
     "gallery": [
       "1.webp",
@@ -41899,16 +41924,16 @@
     "card_image_url": "/assets/images/product-thumbnails/SVKS000292/1.webp",
     "applications": [
       "Fuel Water Separation System",
-      "Vehicle fitment evidence (Fleetguard HCV Parts Catalogue and Fleetguard FS19636 product equipment listing; exact FG part FS19636 / OE cross-reference F8835100): listed as a fuel-water separator for Ashok Leyland BS II and BS III applications. Fleetguard's equipment table specifically lists Ashok Leyland 412 TCAC (2012) and 2521 (2011). Treat these as catalogue-listed equipment associations; confirm engine variant, year and separator configuration before ordering."
+      "Fleetguard exact FS19636 / F8835100: Ashok Leyland 412 TCAC (2012) and 2521 (2011), BS II / BS III. No matching exact entities in vehicle master; 2516 tag removed."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84212300",
     "hsn_description": "Oil or petrol-filters for internal combustion engines",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a complete engine oil/fuel filter or fuel-water separator.",
-    "hsn_review_note": "Confirm it is a complete filter unit rather than a replacement cartridge/element.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87089900",
     "hsn_supplier_invoice_codes": [
       "87089900"
@@ -41996,7 +42021,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000293",
@@ -43003,17 +43030,17 @@
     "id": "SVKS000300",
     "slug": "front-hanger-trailer",
     "part_number": "J2336",
-    "manufacturer_part_number": "F7L07622",
+    "manufacturer_part_number": "F7L07022",
     "manufacturer_part_numbers": [
-      "F7L07622"
+      "F7L07022"
     ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
     "mrp": 4770.7,
     "selling_price": 4337,
-    "product_name": "Double Pin Hanger U-Truck 42/35mm",
-    "name": "Double Pin Hanger U-Truck 42/35mm",
+    "product_name": "Double Pin Hanger U-Truck New Model 42/35 mm",
+    "name": "Double Pin Hanger U-Truck New Model 42/35 mm",
     "partNumber": "J2336",
     "brand_id": "jmp",
     "brand_name": "JMP",
@@ -43032,8 +43059,8 @@
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The JMP J2336 Double Pin Hanger U-Truck 42/35mm supports or connects a leaf spring to the chassis and permits the spring end to move as the suspension flexes. Vehicle applications include Ashok Leyland U Truck.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "JMP J2336 is a double-pin hanger for Ashok Leyland U-Truck new model, 42/35 mm configuration. Manufacturer cross-reference is F7L07022; previous catalogue value F7L07622 was a transcription error. Match chassis revision, pin sizes and hanger geometry.",
     "image_folder": "SVKS000300",
     "gallery": [
       "1.webp",
@@ -43044,11 +43071,11 @@
     "gallery_dimensions": {},
     "card_image_url": "/assets/images/product-thumbnails/SVKS000300/1.webp",
     "applications": [
-      "Trailer Suspension System",
+      "Suspension System",
       "Leaf Spring Assembly",
-      "Vehicle fitment evidence (JMP Product Price List, March 2026, p. 12; exact JMP part-code match): Ashok Leyland U-Truck new model and the listed 3718 / BS6 haulage / BS6 tractor / BS6 tipper family section. Double-pin hanger; confirm chassis revision and pin dimensions."
+      "JMP official listing, exact J2336: manufacturer reference F7L07022, “Double Pin Hanger Utruck NM”. Confirm 42/35 mm dimensions against revision."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "dimension_specs_mm": [
       {
         "name": "Specified pin size (1)",
@@ -43066,10 +43093,10 @@
     "hsn_code": "87088000",
     "hsn_description": "Suspension systems and parts thereof",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a vehicle spring hanger/bracket/shackle/suspension component.",
-    "hsn_review_note": "Confirm that it is a suspension component; brake-specific hangers may be 87083000.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_dpiit_mapping": {
       "guidebook_title": "Guidebook on Mapping of Harmonized System of Nomenclature (HSN) Codes",
       "guidebook_version": "2025-12-16",
@@ -43126,7 +43153,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000301",
@@ -48202,14 +48231,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000335/1.webp",
-    "vehicles": [
-      "Tata LPT",
-      "Tata Signa"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The JAI P32151D Spring Pin 32 x 151 locates a suspension or steering joint and provides a pivot surface for the connected link, lever or spring-eye assembly. Vehicle applications include Tata LPT and Tata Signa.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "JAI P32151D is a 32 x 151 mm spring pin. The same code appears in Souviks records SVKS000335 and SVKS000647 with conflicting former Tata / Ashok Leyland tags. Dimensions alone do not prove interchangeability. Confirm JAI drawing, pack marking, pin profile, lubrication groove and spring-eye dimensions before assigning a vehicle.",
     "image_folder": "SVKS000335",
     "gallery": [
       "1.webp",
@@ -48229,18 +48255,18 @@
     "weight_estimation_status": "estimated",
     "weight_estimation_method": "Solid-cylinder steel estimate at 7,850 kg/m³; approx_weight_g adds 5% packaging allowance and rounds up to the next 50 g.",
     "weight_estimation_notes": "Estimated from nominal diameter and overall length in the product name; actual stepped features, holes, grooves and chamfers are not measured.",
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "applications": [
       "Leaf Spring Suspension System",
-      "Fitment status — part-code conflict pending resolution: JAI code P32151D (32 × 151 mm) appears in two catalogue records, one tagged Tata LPT/Tata Signa and the other Ashok Leyland 2516. The nominal dimensions do not establish interchangeability across these models. Obtain the manufacturer's drawing/pack marking and confirm spring-eye width, pin profile, lubrication groove and chassis/axle application before confirming either vehicle mapping."
+      "Duplicate identity: JAI P32151D (32 x 151 mm) appears on SVKS000335 and SVKS000647. Clear model tags pending drawing/pack validation; verify profile, groove, spring-eye and axle application."
     ],
     "hsn_code": "73209020",
     "hsn_description": "Springpins, of iron or steel",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is expressly a spring pin.",
-    "hsn_review_note": "Confirm iron/steel construction.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87089900",
     "hsn_supplier_invoice_codes": [
       "87089900"
@@ -48327,7 +48353,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000336",
@@ -67600,10 +67628,10 @@
     "hsn_code": "87089300",
     "hsn_description": "Clutches and parts thereof",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a clutch assembly, actuator, plate, cover, hydraulic cylinder, booster or dedicated clutch-service component.",
-    "hsn_review_note": "Confirm that a separately presented bearing, spring or unmounted friction material is not being supplied as a standalone good.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87089900",
     "hsn_supplier_invoice_codes": [
       "87089900"
@@ -67690,7 +67718,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000472",
@@ -68006,12 +68036,14 @@
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000474/1.webp",
     "vehicles": [
-      "Tata LPT"
+      "Tata 1510",
+      "Tata 1512",
+      "Tata LPT 1613"
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 29067016 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. Vehicle applications include Tata Ace, Tata Intra and Tata LPT.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "TVS Girling 29067016 clutch master cylinder. Exact-code index lists Tata LP 1510 / 1512 / 1613; LPO 1612 / 1613 / 1618 / 1621; and LPT 2516 / 2518. Match bore, ports and mounting before ordering; Tata Ace and Intra are not supported by this reference.",
     "image_folder": "SVKS000474",
     "gallery": [
       "1.webp",
@@ -68023,16 +68055,16 @@
     "card_image_url": "/assets/images/product-thumbnails/SVKS000474/1.webp",
     "applications": [
       "Clutch Hydraulic System",
-      "Vehicle fitment evidence (TVS Girling part-number index, exact code 29067016): clutch master-cylinder assembly for Tata LP 1510 / LP 1512 / LP 1613 / LPO 1612 / LPO 1613 / LPO 1618 / LPO 1621 / LPT 2516 / LPT 2518. The source does not establish Tata Ace, Intra or Signa fitment for this exact code; confirm the bore, ports and mounting before extending the current vehicle list."
+      "Exact-code TVS Girling index, 29067016: Tata LP 1510 / LP 1512 / LP 1613; LPO 1612 / 1613 / 1618 / 1621; LPT 2516 / 2518. Confirm bore, ports and mounting."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "87089300",
     "hsn_description": "Clutches and parts thereof",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a clutch assembly, actuator, plate, cover, hydraulic cylinder, booster or dedicated clutch-service component.",
-    "hsn_review_note": "Confirm that a separately presented bearing, spring or unmounted friction material is not being supplied as a standalone good.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87089300",
     "hsn_supplier_invoice_codes": [
       "87089300"
@@ -68119,7 +68151,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000475",
@@ -68149,15 +68183,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000475/1.webp",
-    "vehicles": [
-      "Tata 1109",
-      "Tata 1210",
-      "Tata 1312"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 29067055 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. Vehicle applications include Tata 1109, Tata 1210 and Tata 1312.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "TVS Girling 29067055 clutch master cylinder, indexed for Ashok Leyland U 2518 / U 2523 / U 3123 / U 3718 / U 4019 / U 4923. Existing Tata 1109 / 1210 / 1312 tags are unsupported by the exact-code index. Verify marking, bore, ports and mounting.",
     "image_folder": "SVKS000475",
     "gallery": [
       "1.webp",
@@ -68169,16 +68199,16 @@
     "card_image_url": "/assets/images/product-thumbnails/SVKS000475/1.webp",
     "applications": [
       "Clutch Hydraulic System",
-      "Application identifier conflict (TVS Girling part-number index, exact code 29067055): clutch master-cylinder assembly for Ashok Leyland U 2518 / U 2523 / U 3123 / U 3718 / U 4019 / U 4923. This conflicts with the current Souviks Tata 1109 / 1210 / 1312 vehicle field; reconcile the part label and master-cylinder configuration before confirming any vehicle fitment."
+      "Exact-code evidence (TVS Girling 29067055): Ashok Leyland U 2518 / U 2523 / U 3123 / U 3718 / U 4019 / U 4923. Exact selectable U-series entities are not in current vehicle master; no public chip assigned."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "87089300",
     "hsn_description": "Clutches and parts thereof",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a clutch assembly, actuator, plate, cover, hydraulic cylinder, booster or dedicated clutch-service component.",
-    "hsn_review_note": "Confirm that a separately presented bearing, spring or unmounted friction material is not being supplied as a standalone good.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87083000",
     "hsn_supplier_invoice_codes": [
       "87083000"
@@ -68265,7 +68295,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000476",
@@ -68445,8 +68477,8 @@
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 29067129 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. Vehicle applications include Tata LPT and Tata Signa.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "TVS Girling 29067129 clutch master cylinder. Exact part-number index lists Ashok Leyland LPS 4018 and LPS 3516. Match bore, mounting and ports before ordering.",
     "image_folder": "SVKS000477",
     "gallery": [
       "1.webp",
@@ -68460,14 +68492,14 @@
       "Clutch Hydraulic System",
       "Vehicle fitment conflict (TVS Girling part-number cross-reference index, exact code 29067129; cross-checked against TVS Girling 2021 brake parts list): the exact code is listed as a CMC assembly for Ashok Leyland LPS 4018 and LPS 3516. This does not support the current Tata LPT / Tata Signa vehicle tags. Verify the part marking, bore, mounting and master-cylinder connection before confirming any Tata fitment. The supplier index classifies it as a clutch master cylinder assembly; source: https://ashvinautoparts.com/tvs-girling/"
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "87089300",
     "hsn_description": "Clutches and parts thereof",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a clutch assembly, actuator, plate, cover, hydraulic cylinder, booster or dedicated clutch-service component.",
-    "hsn_review_note": "Confirm that a separately presented bearing, spring or unmounted friction material is not being supplied as a standalone good.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87089300",
     "hsn_supplier_invoice_codes": [
       "87089300"
@@ -68554,7 +68586,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000478",
@@ -68584,15 +68618,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000478/1.webp",
-    "vehicles": [
-      "Tata 1109",
-      "Tata 1210",
-      "Tata 1312"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 29067429 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. Vehicle applications include Tata 1109, Tata 1210 and Tata 1312.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "TVS Girling 29067429 clutch master cylinder is indexed for JanBus 12 m / Midi, specified Lynx Smart wheelbase variants and Viking 180 HP. Previous Tata 1109 / 1210 / 1312 tags are unsupported and removed. Confirm bus variant and cylinder configuration.",
     "image_folder": "SVKS000478",
     "gallery": [
       "1.webp",
@@ -68604,16 +68634,16 @@
     "card_image_url": "/assets/images/product-thumbnails/SVKS000478/1.webp",
     "applications": [
       "Clutch Hydraulic System",
-      "Application identifier conflict (TVS Girling part-number index, exact code 29067429): listed for Jan Bus 12 m / JanBus Midi, Lynx Smart wheelbase variants and Viking 180 HP. This does not support the current Tata 1109 / 1210 / 1312 mapping; verify the cylinder and bus configuration before confirming fitment."
+      "Exact-code TVS Girling index, 29067429: JanBus 12 m / Midi, specified Lynx Smart wheelbase variants and Viking 180 HP. No equivalent exact entities in vehicle master; no public Tata chips assigned."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "87089300",
     "hsn_description": "Clutches and parts thereof",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a clutch assembly, actuator, plate, cover, hydraulic cylinder, booster or dedicated clutch-service component.",
-    "hsn_review_note": "Confirm that a separately presented bearing, spring or unmounted friction material is not being supplied as a standalone good.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87089300",
     "hsn_supplier_invoice_codes": [
       "87089300"
@@ -68700,7 +68730,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000479",
@@ -69166,12 +69198,14 @@
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000482/1.webp",
     "vehicles": [
+      "Tata 2515",
+      "Tata 3515",
       "Tata LPT"
     ],
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 29068117 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. Vehicle applications include Tata LPT.",
+    "description": "The TVS Girling 29068117 Clutch Master Cylinder is listed for Tata 2515 and Tata 3515, with Tata LPT included as an additional family-level catalogue application. Confirm the exact LPT series, cylinder bore, port configuration and clutch actuation arrangement against the vehicle chassis before ordering.",
     "image_folder": "SVKS000482",
     "gallery": [
       "1.webp",
@@ -69305,8 +69339,8 @@
     "cross_references": [],
     "mrp": 1344,
     "selling_price": 1276.8,
-    "product_name": "Clutch Master Cylinder",
-    "name": "Clutch Master Cylinder",
+    "product_name": "Concentric Slave Cylinder",
+    "name": "Concentric Slave Cylinder",
     "partNumber": "29068118",
     "brand_id": "tvs-girling",
     "brand_name": "TVS Girling",
@@ -69314,21 +69348,21 @@
     "category_id": "clutch-parts",
     "category_name": "Clutch Parts",
     "category": "Clutch Parts",
-    "subcategory_id": "clutch-master-cylinder",
-    "subcategory_name": "Clutch Master Cylinder",
-    "subcategory": "Clutch Master Cylinder",
+    "subcategory_id": "clutch-slave-cylinder",
+    "subcategory_name": "Clutch Slave Cylinder",
+    "subcategory": "Clutch Slave Cylinder",
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000483/1.webp",
     "vehicles": [
-      "Tata 1109",
-      "Tata 1210",
-      "Tata 1312"
+      "Tata 1510",
+      "Tata 1512",
+      "Tata LPT 1613"
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 29068118 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. Vehicle applications include Tata 1109, Tata 1210 and Tata 1312.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "TVS Girling 29068118 is a concentric clutch slave-cylinder assembly, not a master cylinder. Exact-code supplier index lists Tata LP 1510 / LP 1512 (BS II), LP 1613, LPO 1612 and LPO 1613. Verify cylinder dimensions, bellhousing and hydraulic connection.",
     "image_folder": "SVKS000483",
     "gallery": [
       "1.webp",
@@ -69339,18 +69373,17 @@
     "gallery_dimensions": {},
     "card_image_url": "/assets/images/product-thumbnails/SVKS000483/1.webp",
     "applications": [
-      "Brake Hydraulic System",
       "Clutch Hydraulic System",
-      "Application identifier conflict (TVS Girling part-number index, exact code 29068118): the supplier list classifies this item as a concentric slave-cylinder assembly for Tata LP 1510 / LP 1512 (BS II) / LP 1613 / LPO 1612 / LPO 1613. The Souviks record is titled as a clutch master cylinder and currently lists Tata 1109 / 1210 / 1312; reconcile component type and installed clutch system before confirming fitment."
+      "Exact-code evidence, TVS Girling 29068118: concentric slave cylinder for Tata LP 1510 / LP 1512 (BS II) / LP 1613 / LPO 1612 / LPO 1613. Catalogue title/category corrected from master to slave cylinder."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "87089300",
     "hsn_description": "Clutches and parts thereof",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a clutch assembly, actuator, plate, cover, hydraulic cylinder, booster or dedicated clutch-service component.",
-    "hsn_review_note": "Confirm that a separately presented bearing, spring or unmounted friction material is not being supplied as a standalone good.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87089300",
     "hsn_supplier_invoice_codes": [
       "87089300"
@@ -69437,7 +69470,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000484",
@@ -69471,7 +69506,7 @@
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The TVS Girling 29068161 Clutch Master Cylinder converts clutch-pedal movement into hydraulic pressure for the clutch actuation circuit. Vehicle applications include Tata LPT.",
+    "description": "The TVS Girling 29068161 Clutch Master Cylinder is listed against the Tata LPT family as an additional family-level catalogue application. The supplier reference identifies a Tata TML LPO-series assembly but does not specify the exact chassis/model or clutch actuation configuration. Confirm the exact LPT series, existing master-cylinder reference and clutch actuation arrangement with the supplier before ordering.",
     "image_folder": "SVKS000484",
     "gallery": [
       "1.webp",
@@ -79797,17 +79832,19 @@
   {
     "id": "SVKS000554",
     "slug": "txl-3-2sg-2kg-txl-3-2sg-2kg",
-    "part_number": "TXL 3 - 2SG + 2KG",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "part_number": "TXL3-2SG+",
+    "manufacturer_part_number": "TXL3-2SG+",
+    "manufacturer_part_numbers": [
+      "TXL3-2SG+"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
-    "mrp": 1350,
-    "selling_price": 1150,
+    "mrp": 1280,
+    "selling_price": 1088,
     "product_name": "Superior Grease",
     "name": "Superior Grease",
-    "partNumber": "TXL 3 - 2SG + 2KG",
+    "partNumber": "TXL3-2SG+",
     "brand_id": "texspin",
     "brand_name": "Texspin",
     "brand": "Texspin",
@@ -79825,8 +79862,8 @@
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Texspin TXL 3 - 2SG + 2KG Superior Grease provides a semi-solid lubricant film at greased contact points to reduce friction and wear.",
+    "catalogue_updated_at": "2026-12-28",
+    "description": "Texspin Superior Grease, 2 kg pack. Product reference: TXL3-2SG+. Confirm the grease specification against the vehicle or equipment manufacturer's requirement before ordering.",
     "image_folder": "SVKS000554",
     "gallery": [
       "1.webp",
@@ -79852,8 +79889,8 @@
     "dimensions_source": "product_dimension_specifications_manifest",
     "declared_net_content_g": 2000,
     "declared_net_content_status": "catalogue_declared_content",
-    "declared_net_content_source": "part_number; Texspin TXL 3 grease code contains the matching + KG net-content declaration",
-    "declared_net_content_notes": "Declared grease fill mass only. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
+    "declared_net_content_source": "owner_supplied_texspin_grease_price_list_2026-12-28",
+    "declared_net_content_notes": "Declared grease fill mass only, based on the owner-supplied pack-size table. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
     "hsn_supplier_invoice_codes": [
       "27101990"
     ],
@@ -79940,22 +79977,36 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "manufacturer_part_number_is_composite": false,
+    "seo": {
+      "title": "Texspin - TXL3-2SG+ - Superior Grease | Souviks",
+      "description": "Texspin Superior Grease, 2 kg pack. Product reference: TXL3-2SG+. Confirm the grease specification against the vehicle or equipment manufacturer's requirement before ordering.",
+      "keywords": [
+        "Superior Grease",
+        "TXL3-2SG+",
+        "commercial vehicle spare parts",
+        "truck spare parts"
+      ],
+      "canonical": "https://www.souviks.co.in/en/products/txl-3-2sg-2kg-txl-3-2sg-2kg"
+    }
   },
   {
     "id": "SVKS000555",
     "slug": "txl-3-3sg-3kg-txl-3-3sg-3kg",
-    "part_number": "TXL 3 - 3SG + 3KG",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "part_number": "TXL3-3SG+",
+    "manufacturer_part_number": "TXL3-3SG+",
+    "manufacturer_part_numbers": [
+      "TXL3-3SG+"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
-    "mrp": 1850,
-    "selling_price": 1480,
+    "mrp": 1960,
+    "selling_price": 1568,
     "product_name": "Superior Grease",
     "name": "Superior Grease",
-    "partNumber": "TXL 3 - 3SG + 3KG",
+    "partNumber": "TXL3-3SG+",
     "brand_id": "texspin",
     "brand_name": "Texspin",
     "brand": "Texspin",
@@ -79973,8 +80024,8 @@
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Texspin TXL 3 - 3SG + 3KG Superior Grease provides a semi-solid lubricant film at greased contact points to reduce friction and wear.",
+    "catalogue_updated_at": "2026-12-28",
+    "description": "Texspin Superior Grease, 3 kg pack. Product reference: TXL3-3SG+. Confirm the grease specification against the vehicle or equipment manufacturer's requirement before ordering.",
     "image_folder": "SVKS000555",
     "gallery": [
       "1.webp",
@@ -80000,8 +80051,8 @@
     "dimensions_source": "product_dimension_specifications_manifest",
     "declared_net_content_g": 3000,
     "declared_net_content_status": "catalogue_declared_content",
-    "declared_net_content_source": "part_number; Texspin TXL 3 grease code contains the matching + KG net-content declaration",
-    "declared_net_content_notes": "Declared grease fill mass only. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
+    "declared_net_content_source": "owner_supplied_texspin_grease_price_list_2026-12-28",
+    "declared_net_content_notes": "Declared grease fill mass only, based on the owner-supplied pack-size table. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
     "hsn_supplier_invoice_codes": [
       "27101990"
     ],
@@ -80088,22 +80139,36 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "manufacturer_part_number_is_composite": false,
+    "seo": {
+      "title": "Texspin - TXL3-3SG+ - Superior Grease | Souviks",
+      "description": "Texspin Superior Grease, 3 kg pack. Product reference: TXL3-3SG+. Confirm the grease specification against the vehicle or equipment manufacturer's requirement before ordering.",
+      "keywords": [
+        "Superior Grease",
+        "TXL3-3SG+",
+        "commercial vehicle spare parts",
+        "truck spare parts"
+      ],
+      "canonical": "https://www.souviks.co.in/en/products/txl-3-3sg-3kg-txl-3-3sg-3kg"
+    }
   },
   {
     "id": "SVKS000556",
     "slug": "txl-3-5sg-5kg-txl-3-5sg-5kg",
-    "part_number": "TXL 3 - 5SG + 5KG",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "part_number": "TXL3-5SG+",
+    "manufacturer_part_number": "TXL3-5SG+",
+    "manufacturer_part_numbers": [
+      "TXL3-5SG+"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
-    "mrp": 2850,
-    "selling_price": 2150,
+    "mrp": 3120,
+    "selling_price": 2340,
     "product_name": "Superior Grease",
     "name": "Superior Grease",
-    "partNumber": "TXL 3 - 5SG + 5KG",
+    "partNumber": "TXL3-5SG+",
     "brand_id": "texspin",
     "brand_name": "Texspin",
     "brand": "Texspin",
@@ -80121,8 +80186,8 @@
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Texspin TXL 3 - 5SG + 5KG Superior Grease provides a semi-solid lubricant film at greased contact points to reduce friction and wear.",
+    "catalogue_updated_at": "2026-12-28",
+    "description": "Texspin Superior Grease, 5 kg pack. Product reference: TXL3-5SG+. Confirm the grease specification against the vehicle or equipment manufacturer's requirement before ordering.",
     "image_folder": "SVKS000556",
     "gallery": [
       "1.webp",
@@ -80148,8 +80213,8 @@
     "dimensions_source": "product_dimension_specifications_manifest",
     "declared_net_content_g": 5000,
     "declared_net_content_status": "catalogue_declared_content",
-    "declared_net_content_source": "part_number; Texspin TXL 3 grease code contains the matching + KG net-content declaration",
-    "declared_net_content_notes": "Declared grease fill mass only. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
+    "declared_net_content_source": "owner_supplied_texspin_grease_price_list_2026-12-28",
+    "declared_net_content_notes": "Declared grease fill mass only, based on the owner-supplied pack-size table. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
     "hsn_supplier_invoice_codes": [
       "27101990"
     ],
@@ -80236,22 +80301,36 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "manufacturer_part_number_is_composite": false,
+    "seo": {
+      "title": "Texspin - TXL3-5SG+ - Superior Grease | Souviks",
+      "description": "Texspin Superior Grease, 5 kg pack. Product reference: TXL3-5SG+. Confirm the grease specification against the vehicle or equipment manufacturer's requirement before ordering.",
+      "keywords": [
+        "Superior Grease",
+        "TXL3-5SG+",
+        "commercial vehicle spare parts",
+        "truck spare parts"
+      ],
+      "canonical": "https://www.souviks.co.in/en/products/txl-3-5sg-5kg-txl-3-5sg-5kg"
+    }
   },
   {
     "id": "SVKS000557",
     "slug": "txl-3-7sg-7kg-txl-3-7sg-7kg",
-    "part_number": "TXL 3 - 7SG + 7KG",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "part_number": "TXL3-7SG+",
+    "manufacturer_part_number": "TXL3-7SG+",
+    "manufacturer_part_numbers": [
+      "TXL3-7SG+"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
-    "mrp": 6878,
-    "selling_price": 3700,
+    "mrp": 4290,
+    "selling_price": 2317,
     "product_name": "Superior Grease",
     "name": "Superior Grease",
-    "partNumber": "TXL 3 - 7SG + 7KG",
+    "partNumber": "TXL3-7SG+",
     "brand_id": "texspin",
     "brand_name": "Texspin",
     "brand": "Texspin",
@@ -80269,8 +80348,8 @@
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Texspin TXL 3 - 7SG + 7KG Superior Grease provides a semi-solid lubricant film at greased contact points to reduce friction and wear.",
+    "catalogue_updated_at": "2026-12-28",
+    "description": "Texspin Superior Grease, 7 kg pack. Product reference: TXL3-7SG+. Confirm the grease specification against the vehicle or equipment manufacturer's requirement before ordering.",
     "image_folder": "SVKS000557",
     "gallery": [
       "1.webp",
@@ -80296,8 +80375,8 @@
     "dimensions_source": "product_dimension_specifications_manifest",
     "declared_net_content_g": 7000,
     "declared_net_content_status": "catalogue_declared_content",
-    "declared_net_content_source": "part_number; Texspin TXL 3 grease code contains the matching + KG net-content declaration",
-    "declared_net_content_notes": "Declared grease fill mass only. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
+    "declared_net_content_source": "owner_supplied_texspin_grease_price_list_2026-12-28",
+    "declared_net_content_notes": "Declared grease fill mass only, based on the owner-supplied pack-size table. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
     "hsn_supplier_invoice_codes": [
       "27101990"
     ],
@@ -80384,13 +80463,25 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "manufacturer_part_number_is_composite": false,
+    "seo": {
+      "title": "Texspin - TXL3-7SG+ - Superior Grease | Souviks",
+      "description": "Texspin Superior Grease, 7 kg pack. Product reference: TXL3-7SG+. Confirm the grease specification against the vehicle or equipment manufacturer's requirement before ordering.",
+      "keywords": [
+        "Superior Grease",
+        "TXL3-7SG+",
+        "commercial vehicle spare parts",
+        "truck spare parts"
+      ],
+      "canonical": "https://www.souviks.co.in/en/products/txl-3-7sg-7kg-txl-3-7sg-7kg"
+    }
   },
   {
     "id": "SVKS000558",
     "slug": "tail-lamp-signa-24v",
     "part_number": "",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "TL-67027AML",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -80524,7 +80615,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "suppress_public_part_number": true
   },
   {
     "id": "SVKS000559",
@@ -81174,13 +81266,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000563/1.webp",
-    "vehicles": [
-      "Tata LPT"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The Timken 539/532 uses tapered rollers and matching raceways to support combined radial and axial loads in rotating assemblies. Vehicle applications include Tata LPT.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "Timken 539/532 is a tapered-roller bearing designation. Available Timken dimensional references do not establish Tata LPT fitment or a specific hub, axle or differential position for this record. Confirm full cone/cup designation, dimensions and equipment cross-reference.",
     "image_folder": "SVKS000563",
     "gallery": [
       "1.webp",
@@ -81197,14 +81287,14 @@
       "Axle",
       "Differential"
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84822090",
     "hsn_description": "Other tapered roller bearings",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "A tapered roller bearing is identified, but bore/type is not established.",
-    "hsn_review_note": "Verify bore diameter and whether it is radial type; the tariff has separate bands for up to 50 mm, 50–100 mm and over 100 mm.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "dimension_specs_mm": [
       {
         "name": "Bearing bore diameter",
@@ -81315,7 +81405,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000564",
@@ -91615,13 +91707,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000647/1.webp",
-    "vehicles": [
-      "Ashok Leyland 2516"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The JAI P32151D Front Spring Pin 32x151 locates a suspension or steering joint and provides a pivot surface for the connected link, lever or spring-eye assembly. Vehicle applications include Ashok Leyland 2516.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "JAI P32151D is a 32 x 151 mm spring pin. The same code appears in Souviks records SVKS000335 and SVKS000647 with conflicting former Tata / Ashok Leyland tags. Dimensions alone do not prove interchangeability. Confirm JAI drawing, pack marking, pin profile, lubrication groove and spring-eye dimensions before assigning a vehicle.",
     "image_folder": "SVKS000647",
     "gallery": [
       "1.webp",
@@ -91641,10 +91731,10 @@
     "weight_estimation_status": "estimated",
     "weight_estimation_method": "Solid-cylinder steel estimate at 7,850 kg/m³; approx_weight_g adds 5% packaging allowance and rounds up to the next 50 g.",
     "weight_estimation_notes": "Estimated from nominal diameter and overall length in the product name; actual stepped features, holes, grooves and chamfers are not measured.",
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "applications": [
       "Front Suspension System",
-      "Fitment status — part-code conflict pending resolution: JAI code P32151D (32 × 151 mm) appears in two catalogue records, one tagged Tata LPT/Tata Signa and the other Ashok Leyland 2516. The nominal dimensions do not establish interchangeability across these models. Obtain the manufacturer's drawing/pack marking and confirm spring-eye width, pin profile, lubrication groove and chassis/axle application before confirming either vehicle mapping."
+      "Duplicate identity: JAI P32151D (32 x 151 mm) also appears on SVKS000335. Clear vehicle tag pending drawing/pack validation."
     ],
     "hsn_code": "73209020",
     "hsn_description": "Springpins, of iron or steel",
@@ -108773,17 +108863,19 @@
   {
     "id": "SVKS000769",
     "slug": "premium-grease-10kg-txl1-10lp",
-    "part_number": "TXL 3 - 10SG + 10KG",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "part_number": "TXL1-10IP+",
+    "manufacturer_part_number": "TXL1-10IP+",
+    "manufacturer_part_numbers": [
+      "TXL1-10IP+"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
-    "mrp": 6350,
-    "selling_price": 5150,
-    "product_name": "Premium Grease 10KG TXL1-10LP",
-    "name": "Premium Grease 10KG TXL1-10LP",
-    "partNumber": "TXL 3 - 10SG + 10KG",
+    "mrp": 7090,
+    "selling_price": 5743,
+    "product_name": "Premium Grease 10KG",
+    "name": "Premium Grease 10KG",
+    "partNumber": "TXL1-10IP+",
     "brand_id": "texspin",
     "brand_name": "Texspin",
     "brand": "Texspin",
@@ -108801,7 +108893,7 @@
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
+    "catalogue_updated_at": "2026-12-28",
     "image_folder": "SVKS000769",
     "gallery": [
       "1.webp",
@@ -108809,7 +108901,7 @@
       "3.webp",
       "4.webp"
     ],
-    "description": "Texspin – Premium Grease 10KG TXL1-10LP. A replacement component for the commercial-vehicle lubrication and fluid-maintenance system. Fitment/specification context: Premium Grease 10KG TXL1-10LP. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering Listed fitment: Ashok Leyland 2516.",
+    "description": "Texspin Premium Grease, 10 kg pack. Product reference: TXL1-10IP+. Confirm the grease specification against the vehicle or equipment manufacturer's requirement before ordering.",
     "gallery_dimensions": {},
     "card_image_url": "/assets/images/product-thumbnails/SVKS000769/1.webp",
     "applications": [
@@ -108828,8 +108920,8 @@
     "dimensions_source": "product_dimension_specifications_manifest",
     "declared_net_content_g": 10000,
     "declared_net_content_status": "catalogue_declared_content",
-    "declared_net_content_source": "part_number; Texspin TXL 3 grease code contains the matching + KG net-content declaration",
-    "declared_net_content_notes": "Declared grease fill mass only. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
+    "declared_net_content_source": "owner_supplied_texspin_grease_price_list_2026-12-28",
+    "declared_net_content_notes": "Declared grease fill mass only, based on the owner-supplied pack-size table. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
     "hsn_supplier_invoice_code": "27101990",
     "hsn_supplier_invoice_codes": [
       "27101990"
@@ -108916,22 +109008,36 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "manufacturer_part_number_is_composite": false,
+    "seo": {
+      "title": "Texspin - TXL1-10IP+ - Premium Grease 10KG | Souviks",
+      "description": "Texspin Premium Grease, 10 kg pack. Product reference: TXL1-10IP+. Confirm the grease specification against the vehicle or equipment manufacturer's requirement before ordering.",
+      "keywords": [
+        "Premium Grease 10KG",
+        "TXL1-10IP+",
+        "commercial vehicle spare parts",
+        "truck spare parts"
+      ],
+      "canonical": "https://www.souviks.co.in/en/products/premium-grease-10kg-txl1-10lp"
+    }
   },
   {
     "id": "SVKS000770",
     "slug": "premium-grease-5kg-texspin",
-    "part_number": "TXL 3 - 5SG + 5KG",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "part_number": "TXL1-5IP+",
+    "manufacturer_part_number": "TXL1-5IP+",
+    "manufacturer_part_numbers": [
+      "TXL1-5IP+"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
-    "mrp": 2850,
-    "selling_price": 2489,
+    "mrp": 3620,
+    "selling_price": 3149,
     "product_name": "Premium Grease 5KG Texspin",
     "name": "Premium Grease 5KG Texspin",
-    "partNumber": "TXL 3 - 5SG + 5KG",
+    "partNumber": "TXL1-5IP+",
     "brand_id": "texspin",
     "brand_name": "Texspin",
     "brand": "Texspin",
@@ -108949,8 +109055,8 @@
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "Texspin – Premium Grease 5KG Texspin. A replacement component for the commercial-vehicle lubrication and fluid-maintenance system. Fitment/specification context: Premium Grease 5KG Texspin. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering Listed fitment: Ashok Leyland 2516.",
+    "catalogue_updated_at": "2026-12-28",
+    "description": "Texspin Premium Grease, 5 kg pack. Product reference: TXL1-5IP+. Confirm the equipment manufacturer's grease specification, bearing requirements, operating conditions and compatibility with the grease already in use before application.",
     "image_folder": "SVKS000770",
     "gallery": [
       "1.webp",
@@ -108975,8 +109081,8 @@
     "dimensions_source": "product_dimension_specifications_manifest",
     "declared_net_content_g": 5000,
     "declared_net_content_status": "catalogue_declared_content",
-    "declared_net_content_source": "part_number; Texspin TXL 3 grease code contains the matching + KG net-content declaration",
-    "declared_net_content_notes": "Declared grease fill mass only. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
+    "declared_net_content_source": "owner_supplied_texspin_grease_price_list_2026-12-28",
+    "declared_net_content_notes": "Declared grease fill mass only, based on the owner-supplied pack-size table. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
     "hsn_supplier_invoice_code": "27101990",
     "hsn_supplier_invoice_codes": [
       "27101990"
@@ -109063,7 +109169,19 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "manufacturer_part_number_is_composite": false,
+    "seo": {
+      "title": "Texspin - TXL1-5IP+ - Premium Grease 5KG Texspin | Souviks",
+      "description": "Texspin Premium Grease, 5 kg pack. Product reference: TXL1-5IP+. Confirm the equipment manufacturer's grease specification, bearing requirements, operating conditions and compatibility with the grease already in use before application.",
+      "keywords": [
+        "Premium Grease 5KG Texspin",
+        "TXL1-5IP+",
+        "commercial vehicle spare parts",
+        "truck spare parts"
+      ],
+      "canonical": "https://www.souviks.co.in/en/products/premium-grease-5kg-texspin"
+    }
   },
   {
     "id": "SVKS000771",
@@ -115333,7 +115451,7 @@
     "id": "SVKS000811",
     "slug": "a02309020-0200-tata-m20-x-2-5-x-78-knurled-bolt-and-nut",
     "part_number": "A02309020-0200",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "M23090-0200 + M01510-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -115489,13 +115607,14 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "manufacturer_part_number_is_composite": true
   },
   {
     "id": "SVKS000812",
     "slug": "a15979020-0200-m22-x-2-5-x-115-bolt-w-m85900-nut",
     "part_number": "A15979020-0200",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "M15970-0200 + M85900-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -115647,13 +115766,14 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "manufacturer_part_number_is_composite": true
   },
   {
     "id": "SVKS000813",
     "slug": "a22479020-0200-m22-x-2-5-x-125-hub-bolt-w-nut-knurlbolt",
     "part_number": "A22479020-0200",
-    "manufacturer_part_number": "",
+    "manufacturer_part_number": "M22470-0200 + M85900-0200",
     "manufacturer_part_numbers": [],
     "alternate_part_numbers": [],
     "oem_numbers": [],
@@ -115809,7 +115929,8 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "manufacturer_part_number_is_composite": true
   },
   {
     "id": "SVKS000814",
@@ -117015,7 +117136,7 @@
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "Tata Genuine Parts 885418032516 – Set   of 3 filter (9902+9904+9916). A replacement component for the vehicle filtration system for air, fuel, oil, hydraulic or coolant service. Fitment/specification context: Set   of 3 filter (9902+9904+9916). Reference number(s): 885418032516. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering Listed fitment: Tata Ace.",
+    "description": "Tata Genuine Parts 885418032516 is a set of three filter items identified as 9902, 9904 and 9916. The Tata e-Dukaan Service Kit catalogue confirms these three references as the supplied set. Bosch's commercial-vehicle filter catalogue cross-references the OE number to Tata Ace Magic, Ace XL 0.7D, Ace 0.7D and Ace Gold. Verify the exact engine, model year, filter medium and housing arrangement against the original before ordering.",
     "image_folder": "SVKS000822",
     "gallery": [
       "1.webp",
@@ -119678,17 +119799,19 @@
   {
     "id": "SVKS000840",
     "slug": "texspin-txl-3-1sg-1-kg-superior-grease",
-    "part_number": "TXL 3 - 1SG + 1KG",
-    "manufacturer_part_number": "",
-    "manufacturer_part_numbers": [],
+    "part_number": "TXL3-1SG+",
+    "manufacturer_part_number": "TXL3-1SG+",
+    "manufacturer_part_numbers": [
+      "TXL3-1SG+"
+    ],
     "alternate_part_numbers": [],
     "oem_numbers": [],
     "cross_references": [],
-    "mrp": 789,
-    "selling_price": 500,
+    "mrp": 650,
+    "selling_price": 410,
     "product_name": "Superior Grease",
     "name": "Superior Grease",
-    "partNumber": "TXL 3 - 1SG + 1KG",
+    "partNumber": "TXL3-1SG+",
     "brand_id": "texspin",
     "brand_name": "Texspin",
     "brand": "Texspin",
@@ -119706,8 +119829,8 @@
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "Texspin TXL 3 - 1SG + 1KG – Superior Grease. A replacement component for the commercial-vehicle lubrication and fluid-maintenance system. Fitment/specification context: Superior Grease. Reference number(s): TXL 3 - 1SG + 1KG. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering Listed fitment: Ashok Leyland 2516.",
+    "catalogue_updated_at": "2026-12-28",
+    "description": "Texspin Superior Grease, 1 kg pack. Product reference: TXL3-1SG+. Confirm the grease specification against the vehicle or equipment manufacturer's requirement before ordering.",
     "image_folder": "SVKS000840",
     "gallery": [
       "1.webp",
@@ -119733,8 +119856,8 @@
     "dimensions_source": "product_dimension_specifications_manifest",
     "declared_net_content_g": 1000,
     "declared_net_content_status": "catalogue_declared_content",
-    "declared_net_content_source": "part_number; Texspin TXL 3 grease code contains the matching + KG net-content declaration",
-    "declared_net_content_notes": "Declared grease fill mass only. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
+    "declared_net_content_source": "owner_supplied_texspin_grease_price_list_2026-12-28",
+    "declared_net_content_notes": "Declared grease fill mass only, based on the owner-supplied pack-size table. This is not gross packaged mass or carrier billable weight; container/tin/pail weight and outer packaging have not been added.",
     "hsn_supplier_invoice_codes": [
       "27101990"
     ],
@@ -119821,7 +119944,19 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "manufacturer_part_number_is_composite": false,
+    "seo": {
+      "title": "Texspin - TXL3-1SG+ - Superior Grease | Souviks",
+      "description": "Texspin Superior Grease, 1 kg pack. Product reference: TXL3-1SG+. Confirm the grease specification against the vehicle or equipment manufacturer's requirement before ordering.",
+      "keywords": [
+        "Superior Grease",
+        "TXL3-1SG+",
+        "commercial vehicle spare parts",
+        "truck spare parts"
+      ],
+      "canonical": "https://www.souviks.co.in/en/products/texspin-txl-3-1sg-1-kg-superior-grease"
+    }
   },
   {
     "id": "SVKS000841",
@@ -123843,13 +123978,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000869/1.webp",
-    "vehicles": [
-      "Ashok Leyland 2516"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "WABCO 100870580 – Diaphragm. A replacement component for the pneumatic brake, air-suspension and compressed-air line system. Fitment/specification context: Diaphragm. Reference number(s): 100870580. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering Listed fitment: Ashok Leyland 2516.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "WABCO 100870580 is a diaphragm for a twin-cylinder 704 cc flange-mounted compressor. Manufacturer lists TATA and Ashok Leyland make-level applications, not individual truck models. Confirm compressor series, diaphragm dimensions and material.",
     "image_folder": "SVKS000869",
     "gallery": [
       "1.webp",
@@ -123867,14 +124000,14 @@
       "Vehicle fitment evidence (WABCO Customer Centre India; exact material number 100870580): diaphragm for twin-cylinder 704 cc flange-mounted compressor; vehicle application listed as TATA and Ashok Leyland. No individual truck model is stated.",
       "Manufacturer application evidence — WABCO Customer Centre exact part number 100870580 identifies a diaphragm and states Vehicle application (India): TATA, Ashok Leyland. This supports those makes at manufacturer level; it does not establish every model in the current tag list. Confirm brake-chamber series and diaphragm dimensions before supply. Source: https://www.wabco-customercentre.com/catalog/en_US/100870580"
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "40169990",
     "hsn_description": "Other articles of vulcanised rubber",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "A standalone diaphragm is identified, but precise material/application is not established.",
-    "hsn_review_note": "Confirm rubber composition; a diaphragm incorporated in a valve/compressor may classify as a part of that machine.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "40169990",
     "hsn_supplier_invoice_codes": [
       "40169990"
@@ -123961,7 +124094,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000870",
@@ -123989,13 +124124,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000870/1.webp",
-    "vehicles": [
-      "Eicher Pro Series"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "WABCO 300003072 – Relay Valve Kit. A replacement component for the pneumatic brake, air-suspension and compressed-air line system. Fitment/specification context: Relay Valve Kit. Reference number(s): 300003072. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering Listed fitment: Eicher Pro Series, Universal.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "WABCO 300003072 is a relay-valve repair kit. WABCO lists TATA as India vehicle application; current Eicher Pro Series and broader VECV / BharatBenz claims are unsupported by this exact material. Confirm installed valve family and kit contents.",
     "image_folder": "SVKS000870",
     "gallery": [
       "1.webp",
@@ -124017,14 +124150,14 @@
       "Manufacturer application evidence — WABCO Customer Centre exact part number 300003072 identifies a relay-valve repair kit and states Vehicle application (India): TATA. This conflicts with the current catalogue application note naming VECV/Bharat Benz; keep the latter unconfirmed unless a separate exact cross-reference is produced. Match relay-valve type and kit contents before supply. Source: https://www.wabco-customercentre.com/catalog/en_US/300003072",
       "Manufacturer scope correction (WABCO Customer Centre, exact material 300003072): the manufacturer lists India vehicle application TATA only. It does not identify Eicher Pro Series, VECV or Bharat Benz model fitment. The previous Eicher Pro Series tag is removed; confirm the valve family, R12 variant and repair-kit contents against the installed assembly. Source: https://www.wabco-customercentre.com/catalog/en_US/300003072"
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84812000",
     "hsn_description": "Valves for oleohydraulic or pneumatic transmissions",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a pneumatic brake control/relay valve.",
-    "hsn_review_note": null,
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87083000",
     "hsn_supplier_invoice_codes": [
       "87083000"
@@ -124111,7 +124244,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000871",
@@ -124143,7 +124278,7 @@
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "WABCO 300003079 – Relay Valve Kit. A replacement component for the pneumatic brake, air-suspension and compressed-air line system. Fitment/specification context: Relay Valve Kit. Reference number(s): 300003079. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering.",
+    "description": "The supplier invoice lists WABCO 300003079 as a Relay Valve Kit. WABCO Customer Centre identifies the same material number as “Kit: Valve”, a repair kit for the Ashok Leyland twin-cylinder 704 cc flange-mounted compressor. Confirm the kit contents and compressor configuration against the original unit before ordering; the manufacturer listing does not specify an exact truck model.",
     "image_folder": "SVKS000871",
     "gallery": [
       "1.webp",
@@ -124582,15 +124717,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000874/1.webp",
-    "vehicles": [
-      "Eicher 1110",
-      "Tata 1109",
-      "Eicher Pro Series"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-11-05T13:14:00+05:30",
-    "description": "WABCO 8971200154 – Diaphragm. A replacement component for the pneumatic brake, air-suspension and compressed-air line system. Fitment/specification context: Diaphragm. Reference number(s): 8971200154. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering Listed fitment: Eicher 1110, Tata 1109, Eicher Pro Series.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "WABCO 8971200154 is a diaphragm. Current note references VECV 11.10 / 1109, but available evidence does not identify an exact chassis/model variant. Verify compressor or actuator series, diaphragm profile and installed assembly.",
     "image_folder": "SVKS000874",
     "gallery": [
       "1.webp",
@@ -124606,14 +124737,14 @@
     "applications": [
       "VECV 11.10 / 1109 commercial vehicles."
     ],
-    "updated_at": "2026-11-05T13:14:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "40169990",
     "hsn_description": "Other articles of vulcanised rubber",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "A standalone diaphragm is identified, but precise material/application is not established.",
-    "hsn_review_note": "Confirm rubber composition; a diaphragm incorporated in a valve/compressor may classify as a part of that machine.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "40169990",
     "hsn_supplier_invoice_codes": [
       "40169990"
@@ -124700,7 +124831,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000875",
@@ -124713,8 +124846,8 @@
     "cross_references": [],
     "mrp": 3290,
     "selling_price": 3059.7,
-    "product_name": "RG2 Assy",
-    "name": "RG2 Assy",
+    "product_name": "RG2 Relay Valve",
+    "name": "RG2 Relay Valve",
     "partNumber": "9732980270",
     "brand_id": "wabco",
     "brand_name": "WABCO",
@@ -124728,14 +124861,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000875/1.webp",
-    "vehicles": [
-      "Ashok Leyland 2516",
-      "Eicher Pro Series"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "WABCO 9732980270 – RG2 Assy. A replacement component for the pneumatic brake, air-suspension and compressed-air line system. Fitment/specification context: RG2 Assy. Reference number(s): 9732980270. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering Listed fitment: Ashok Leyland 2516, Eicher Pro Series.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "WABCO 9732980270 is an RG2 relay valve. Manufacturer supports Ashok Leyland make-level application with a twin-cylinder 704 cc flange-mounted compressor, not Ashok Leyland 2516 or Eicher Pro model tags. Verify ports, mounting and pneumatic circuit.",
     "image_folder": "SVKS000875",
     "gallery": [
       "1.webp",
@@ -124755,17 +124885,17 @@
     "manufacturer_spec_notes": "",
     "approx_weight_g": 850,
     "applications": [
-      "RG2 relay-valve applications on Tata/Ashok Leyland/DICV/VECV commercial vehicles.",
-      "Vehicle fitment evidence and scope qualification (WABCO Customer Centre India, exact material number 9732980270): RG2 relay valve, listed for Ashok Leyland in the twin-cylinder 704 cc flange-mounted compressor context. The current application note's Tata, DICV and VECV makes are broader than this exact supplier entry; treat Ashok Leyland as the supplier-confirmed make and verify any other make against its own OE cross-reference."
+      "Pneumatic Brake System",
+      "WABCO exact 9732980270: RG2 relay valve; India application Ashok Leyland in twin-cylinder 704 cc compressor context. Two Ø8.8 mm mountings and M22 / M16 ports. Make-level only."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84819090",
     "hsn_description": "Other parts of valves",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "The product is in the pneumatic air-system family, but exact item type is unclear.",
-    "hsn_review_note": "Identify whether this is a valve, compressor part, filter, pipe fitting or rubber diaphragm.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87083000",
     "hsn_supplier_invoice_codes": [
       "87083000"
@@ -124852,7 +124982,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000876",
@@ -132327,7 +132459,7 @@
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "TVS Girling SIAS7705 – Air Spring for TATA HDT 16 Wheel. A replacement component for the commercial-vehicle braking system. Fitment/specification context: Air Spring for TATA HDT 16 Wheel. Reference number(s): SIAS7705. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering Listed fitment: Ashok Leyland U-Truck, Tata Signa, Tata Prima, Tata Ultra.",
+    "description": "TVS Girling SIAS7705 is an RLM48-30 main air spring. The TVS air-spring listing identifies the application as Tata Motors HDT (16 Wheel). An air spring is part of the air-suspension system. Before ordering, compare the original unit's mounting plate, axle position, bellows dimensions and fittings; verify the exact model and variant.",
     "image_folder": "SVKS000937",
     "gallery": [
       "1.webp",
@@ -132581,8 +132713,8 @@
     "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "WABCO 100304941 – Drying and Distribution Unit. A replacement component for the pneumatic brake, air-suspension and compressed-air line system. Fitment/specification context: Drying and Distribution Unit. Reference number(s): 2463 4370 0124. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "WABCO 100304941 is a DDU-(VOSS) drying and distribution unit for TATA applications with a twin-cylinder 704 cc flange-mounted compressor. Manufacturer data: desiccant cartridge, 8.5 bar cut-out and four M22 x 1.5 ports. Make-level only; verify VOSS connections and installed DDU.",
     "image_folder": "SVKS000939",
     "gallery": [
       "1.webp",
@@ -132610,14 +132742,14 @@
       "Vehicle fitment evidence (WABCO Customer Centre India catalogue, exact part number 100304941): TATA commercial vehicles; DDU-(VOSS), listed in the twin-cylinder 704 cc flange-mounted compressor context. WABCO does not name individual Tata models; confirm mounting, VOSS connections and the installed air-system configuration.",
       "WABCO Customer Centre official exact-material confirmation (100304941): identified as “DDU-(VOSS)” with India vehicle application TATA, intended for the twin-cylinder 704 cc flange-mounted compressor. The official data specifies a desiccant cartridge, 8.5 bar cut-out pressure, four M22 × 1.5 ports and −40 °C to +85 °C operating range. This confirms Tata make-level application only; verify VOSS connection layout, silencer and installed DDU model before assigning an individual truck. Source: https://www.wabco-customercentre.com/catalog/en/100304941"
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84213990",
     "hsn_description": "Other filtering or purifying machinery and apparatus for gases",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "The product is a compressed-air drying/filtering unit.",
-    "hsn_review_note": "Confirm a complete gas-drying/purifying apparatus rather than a valve/distribution assembly.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87083000",
     "hsn_supplier_invoice_codes": [
       "87083000"
@@ -132704,7 +132836,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000940",
@@ -133488,13 +133622,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000945/1.webp",
-    "vehicles": [
-      "Ashok Leyland 2516"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "Setco SF5030 – Leyland 430 dia 160 teeth. A replacement component for the clutch and driveline system. Fitment/specification context: Leyland 430 dia 160 teeth. Reference number(s): B3F20001. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "Setco SF5030 is the manufacturer's 430 mm, 160-tooth flywheel for Tata 5525 BS6 LUK clutch (reference B3F20001). Former Ashok Leyland 2516 tag unsupported. Confirm flywheel face, ring gear and clutch configuration.",
     "image_folder": "SVKS000945",
     "gallery": [
       "1.webp",
@@ -133505,17 +133637,17 @@
     "gallery_dimensions": {},
     "card_image_url": "/assets/images/product-thumbnails/SVKS000945/1.webp",
     "applications": [
-      "Clutch and driveline system",
-      "fitment/specification: Leyland 430 dia 160 teeth."
+      "Clutch and Driveline System",
+      "Setco official SF5030 / B3F20001 listing: 430 mm, 160 teeth, Tata 5525 BS6 LUK clutch. Tata 5525 is not a vehicle-master entity; no public chip assigned."
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84835090",
     "hsn_description": "Other flywheels and pulleys",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "The product is a flywheel or flywheel assembly.",
-    "hsn_review_note": "Confirm whether it is a complete flywheel or a separately presented toothed starter ring gear (84839000).",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "dimension_specs_mm": [
       {
         "name": "Associated clutch diameter",
@@ -133611,7 +133743,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000946",
@@ -137916,10 +138050,10 @@
     "hsn_code": "84822011",
     "hsn_description": "Tapered roller bearings (radial type), bore diameter not exceeding 50 mm",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "The product is a tapered roller bearing; bearing designation suggests a 20 mm bore.",
-    "hsn_review_note": "Confirm bearing-number interpretation, bore and radial construction before fixing the tariff subheading.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "dimension_specs_mm": [
       {
         "name": "Bearing bore diameter",
@@ -137997,7 +138131,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS000976",
@@ -138745,13 +138881,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS000981/1.webp",
-    "vehicles": [
-      "Universal"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
     "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "Tata Genuine Parts 886399000003 – Tata Genuine DEF 20L bucket. A replacement component for the commercial-vehicle lubrication and fluid-maintenance system. Fitment/specification context: Tata Genuine DEF 20L bucket. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering.",
+    "description": "Tata Genuine Diesel Exhaust Fluid (DEF) 20 L is a consumable for diesel vehicles equipped with Selective Catalytic Reduction (SCR) exhaust-aftertreatment systems. It is injected into the exhaust stream to support the reduction of nitrogen oxides (NOx) into nitrogen and water. Use only the DEF specification recommended by the vehicle manufacturer.",
     "image_folder": "SVKS000981",
     "gallery": [
       "1.webp",
@@ -138762,9 +138896,9 @@
     "gallery_dimensions": {},
     "card_image_url": "/assets/images/product-thumbnails/SVKS000981/1.webp",
     "applications": [
-      "Commercial-vehicle lubrication and fluid-maintenance system",
-      "fitment/specification: Tata Genuine DEF 20L bucket.",
-      "Fitment qualification (catalogue-only audit, 8 November 2026): the existing “Universal” vehicle label is not backed by a source-confirmed all-makes/all-models or chassis-specific OE reference in this record. The catalogue application scope is Commercial-vehicle lubrication and fluid-maintenance system; fitment/specification: Tata Genuine DEF 20L bucket.. Match the vehicle/OEM-specified fluid grade, viscosity, API/ACEA/BIS or brake-fluid specification and material compatibility against the installed assembly and physical part marking before supply; no vehicle-specific fitment is asserted by this note."
+      "Diesel Exhaust Fluid (DEF)",
+      "Selective Catalytic Reduction (SCR) exhaust-aftertreatment system",
+      "Fitment qualification (catalogue-only audit, 8 November 2026): the prior “Universal” vehicle label is not supported by vehicle-specific fitment evidence. Confirm the DEF specification against the vehicle manufacturer's requirements; no all-makes/all-models vehicle fitment is asserted."
     ],
     "updated_at": "2026-10-30T18:45:00+05:30",
     "hsn_code": "31021090",
@@ -144549,8 +144683,8 @@
     "cross_references": [],
     "mrp": 1870,
     "selling_price": 1149,
-    "product_name": "DDU Repair Kit",
-    "name": "DDU Repair Kit",
+    "product_name": "Valve Repair Kit",
+    "name": "Valve Repair Kit",
     "partNumber": "300003086",
     "brand_id": "wabco",
     "brand_name": "WABCO",
@@ -144567,8 +144701,8 @@
     "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "WABCO 300003086 – DDU Repair Kit. A replacement component for the pneumatic brake, air-suspension and compressed-air line system. Fitment/specification context: DDU Repair Kit. Suitable for commercial-vehicle maintenance and service replacement; verify the stated part number, dimensions and vehicle fitment before ordering.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "WABCO 300003086 is a manufacturer-described “Kit: Valve” for TATA, Ashok Leyland, VECV and Swaraj Mazda twin-cylinder 704 cc flange-mounted compressor applications. Title corrected from DDU Repair Kit to Valve Repair Kit. Confirm actual kit contents and installed valve assembly; no truck model is established.",
     "image_folder": "SVKS001020",
     "gallery": [
       "1.webp",
@@ -144591,14 +144725,14 @@
       "Vehicle fitment evidence / title reconciliation (WABCO Customer Centre India; exact material number 300003086): WABCO lists a “Kit: Valve” repair kit for TATA, Ashok Leyland, Volvo Eicher (VECV) and Swaraj Mazda, for a twin-cylinder 704 cc flange-mounted compressor. Reconcile the Souviks “DDU Repair Kit” title and internal kit contents against the supplier designation before confirming an exact truck model.",
       "WABCO Customer Centre exact-material reconciliation (300003086): WABCO describes the reference as “Kit: Valve”, with India applications TATA, Ashok Leyland, Volvo Eicher (VECV) and Swaraj Mazda, for a twin-cylinder 704 cc flange-mounted compressor. This is make/compressor-family evidence only; no individual truck model is listed. The manufacturer's product heading is not “DDU Repair Kit”, so confirm the repair-kit contents and installed DDU valve assembly before ordering. Source: https://www.wabco-customercentre.com/catalog/en_IN/300003086"
     ],
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84819090",
     "hsn_description": "Other parts of valves",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "The product is in the pneumatic air-system family, but exact item type is unclear.",
-    "hsn_review_note": "Identify whether this is a valve, compressor part, filter, pipe fitting or rubber diaphragm.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87083000",
     "hsn_supplier_invoice_codes": [
       "87083000"
@@ -144685,7 +144819,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS001021",
@@ -148580,11 +148716,9 @@
     "subcategory_id": "center-bearing",
     "subcategory_name": "Center Bearing",
     "subcategory": "Center Bearing",
-    "description": "The Texspin TX-6213WOS(2RS) Center bearing for VECV models, 65 mm diameter supports an intermediate section of the propeller shaft and helps maintain driveline alignment between the transmission and drive axle. Vehicle applications include Eicher PRO Series.",
+    "description": "Texspin TX-6213WOS(2RS) is a 65 mm propeller-shaft centre-bearing assembly. Texspin's 2025–26 list identifies VECV 8035, Pro-8000, ALL-3532, 4932 and 4936. Vehicle master does not represent these exact models as selectable entities, so generic Eicher Pro Series chip removed. Verify shaft/support size.",
     "image_folder": "SVKS001053",
-    "vehicles": [
-      "Eicher Pro Series"
-    ],
+    "vehicles": [],
     "applications": [
       "VECV 8035 / PRO-8000 / ALL-3532",
       "4932 and 4936",
@@ -148594,7 +148728,7 @@
     ],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
+    "catalogue_updated_at": "2026-12-27",
     "manufacturer_part_numbers": [
       "ID802381",
       "P0F00111"
@@ -148613,14 +148747,14 @@
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS001053/1.webp",
     "card_image_url": "/assets/images/product-thumbnails/SVKS001053/1.webp",
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84832000",
     "hsn_description": "Bearing housings incorporating ball or roller bearings",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "The product is a propeller-shaft centre-support bearing/housing assembly.",
-    "hsn_review_note": "Confirm the housing incorporates a ball/roller bearing; a standalone bearing belongs under heading 8482 and a rubber support may be classified by material.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "dimension_specs_mm": [
       {
         "name": "Specified bearing diameter",
@@ -148686,7 +148820,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS001054",
@@ -162404,15 +162540,11 @@
     "image": "1.webp",
     "primary_image": "1.webp",
     "image_url": "/assets/images/products/SVKS001146/1.webp",
-    "vehicles": [
-      "Tata LPT",
-      "Ashok Leyland 2516",
-      "Eicher Pro Series"
-    ],
+    "vehicles": [],
     "featured": false,
     "active": true,
-    "catalogue_updated_at": "2026-10-30T18:45:00+05:30",
-    "description": "The UnoMinda MB03015008 major spring brake actuator repair kit includes a diaphragm and is designed for servicing compatible commercial vehicle SBA assemblies. It supports maintenance of the actuator's pneumatic braking components.",
+    "catalogue_updated_at": "2026-12-27",
+    "description": "UnoMinda MB03015008 is an SBA major repair kit with diaphragm. Listed WABCO cross-reference 300025024 / MSP 25/24 identifies the kit family but does not establish a specific Tata LPT, Ashok Leyland 2516 or Eicher Pro model. Verify installed actuator and kit contents.",
     "image_folder": "SVKS001146",
     "gallery": [
       "1.webp",
@@ -162426,14 +162558,14 @@
       "WABCO cross-reference 300025024 / MSP 25/24."
     ],
     "card_image_url": "/assets/images/product-thumbnails/SVKS001146/1.webp",
-    "updated_at": "2026-10-30T18:45:00+05:30",
+    "updated_at": "2026-12-27",
     "hsn_code": "84819090",
     "hsn_description": "Other parts of valves",
     "hsn_confidence": "low",
-    "hsn_classification_status": "review_required",
-    "hsn_basis": "A diaphragm/cut-off-valve service kit is identified.",
-    "hsn_review_note": "Confirm valve part vs complete valve or rubber diaphragm supplied separately.",
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87083000",
     "hsn_supplier_invoice_codes": [
       "87083000"
@@ -162518,7 +162650,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS001147",
@@ -162729,10 +162863,10 @@
     "hsn_code": "84812000",
     "hsn_description": "Valves for oleohydraulic or pneumatic transmissions",
     "hsn_confidence": "medium",
-    "hsn_classification_status": "provisional",
-    "hsn_basis": "The product is a pneumatic/hydraulic control, relay, brake or drain valve.",
-    "hsn_review_note": null,
-    "hsn_reference_date": "2026-10-01",
+    "hsn_classification_status": "classified",
+    "hsn_basis": "Indian eight-digit HSN retained and approved for Souviks' export pilot by owner/accountant on 2026-12-27. This internal approval does not replace Customs/broker advice or destination-country tariff classification.",
+    "hsn_review_note": "",
+    "hsn_reference_date": "2026-12-27",
     "hsn_supplier_invoice_code": "87083000",
     "hsn_supplier_invoice_codes": [
       "87083000"
@@ -162817,7 +162951,9 @@
     "price_history_since": "2026-12-15T20:01:24+05:30",
     "availability": "In Stock",
     "availability_status": "In Stock",
-    "stock_status": "In Stock"
+    "stock_status": "In Stock",
+    "hsn_research_source": "Souviks owner/accountant approval of the existing 30-SKU Indian HSN register, confirmed 27 December 2026.",
+    "hsn_research_date": "2026-12-27"
   },
   {
     "id": "SVKS001149",
