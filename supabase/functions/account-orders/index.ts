@@ -34,7 +34,7 @@ function parseDelhiveryTimestamp(value: unknown): string | null {
   if (!raw) return null;
   // Delhivery's B2C tracking timestamps are commonly returned as local IST
   // timestamps without an explicit offset.
-  const timestampText = /(?:Z|[+-]\\d{2}:?\\d{2})$/i.test(raw)
+  const timestampText = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw)
     ? raw
     : raw.replace(" ", "T") + "+05:30";
   const parsed = new Date(timestampText);
@@ -45,20 +45,20 @@ function mapDelhiveryStatus(status: unknown, instructions: unknown): string | nu
   const value = (String(status || "") + " " + String(instructions || ""))
     .toLowerCase()
     .replace(/[_-]+/g, " ");
-  if (/\\b(delivered|delivery successful|delivered to)\\b/.test(value)) return "delivered";
-  if (/\\b(rto|returned|return to origin|returning to origin|dto)\\b/.test(value)) return "returned";
-  if (/\\b(out for delivery|out for dispatch|dispatched for delivery|ofd)\\b/.test(value)) return "out_for_delivery";
-  if (/\\b(undelivered|delivery attempt|ndr|delivery exception|consignee unavailable|address issue|refused)\\b/.test(value)) return "exception";
-  if (/\\b(picked up|pickup done|pickup complete|collected|shipment picked)\\b/.test(value)) return "picked_up";
-  if (/\\b(in transit|arrived at|reached|received at|departed|facility|hub|sort center)\\b/.test(value)) return "in_transit";
-  if (/\\b(manifest|booked|shipment created|waybill generated|order placed)\\b/.test(value)) return "booked";
+  if (/\b(delivered|delivery successful|delivered to)\b/.test(value)) return "delivered";
+  if (/\b(rto|returned|return to origin|returning to origin|dto)\b/.test(value)) return "returned";
+  if (/\b(out for delivery|out for dispatch|dispatched for delivery|ofd)\b/.test(value)) return "out_for_delivery";
+  if (/\b(undelivered|delivery attempt|ndr|delivery exception|consignee unavailable|address issue|refused)\b/.test(value)) return "exception";
+  if (/\b(picked up|pickup done|pickup complete|collected|shipment picked)\b/.test(value)) return "picked_up";
+  if (/\b(in transit|arrived at|reached|received at|departed|facility|hub|sort center)\b/.test(value)) return "in_transit";
+  if (/\b(manifest|booked|shipment created|waybill generated|order placed)\b/.test(value)) return "booked";
   return null;
 }
 
 function delhiveryEta(value: unknown): string | null {
   const raw = String(value || "").trim();
   const candidate = raw.slice(0, 10);
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(candidate)) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(candidate)) return null;
   const parsed = new Date(candidate + "T00:00:00.000Z");
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === candidate
     ? candidate
