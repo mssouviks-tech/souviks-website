@@ -46,7 +46,7 @@ Deploy the updated code and shared dependency together:
 - `cashfree-verify-order` — verifies the goods payment using Cashfree API reconciliation and the one-time checkout token.
 - `cashfree-webhook` — verifies Cashfree signatures and routes goods payments versus freight payments to the correct reconciliation path.
 - `account-orders` — exposes authenticated order and freight-quotation status.
-- `gst-invoice` — generates the final private GST PDF; delivery orders are blocked until freight payment is verified.
+- `gst-invoice` — generates the private product-only GST PDF after goods payment verification; freight is excluded and never gates or changes this invoice.
 - `freight-quote` — staff-authorized quotation creation, customer quote/payment access, separate Cashfree freight payment and verification.
 - `_shared/cashfree.ts` — shared payment and invoice reconciliation logic used by the functions above.
 
@@ -63,7 +63,7 @@ Subscribe to payment success, payment failure and user-dropped events available 
 ## 5. Two-stage customer and staff workflow
 
 1. Customer reviews the cart and pays the goods subtotal through Cashfree. The order records `shipping_amount = 0`; the review states that delivery fees will be calculated after packing.
-2. Cashfree API/webhook reconciliation verifies the goods payment. A delivery order moves to `freight_pending`; store pickup moves to normal processing and can proceed to its invoice.
+2. Cashfree API/webhook reconciliation verifies the goods payment and issues the product-only invoice. A delivery order then moves to `freight_pending`; store pickup moves to normal processing.
 3. Staff packs the delivery order and records actual chargeable weight, parcel dimensions, courier, service level, ETA and the final freight amount in **My Account → Channel Attribution & Sales Funnel → Delivery quotations**.
 4. The system creates a delivery quotation valid for 72 hours, a separate Cashfree payment link, and pre-filled WhatsApp and email message drafts. Staff must review and send those messages; the site does not automatically send them.
 5. Customer pays the separate freight amount. Cashfree webhook and API reconciliation verify the freight transaction independently of the goods payment.
@@ -85,7 +85,7 @@ Check all of the following in Sandbox:
 8. Guest token and authenticated-user access controls; expired quotes and payment links; payment retry after session expiry; and blocked quote revision while a live payment session exists.
 9. Test payment status and account-order pages in English, Hindi and Bengali on mobile and desktop.
 
-For Production preflight, store the Production credential pair without overwriting the Sandbox pair. After successful Sandbox regression, set `CASHFREE_MODE=production` while keeping `CASHFREE_ENABLE_LIVE_CHECKOUT=false`. Verify the Production webhook and tax/freight configuration. Only after explicit launch approval should you enable `CASHFREE_ENABLE_LIVE_CHECKOUT=true` and `CASHFREE_CHECKOUT_ENABLED=true`. Do not switch environments while Sandbox orders require reconciliation.
+For Production preflight, store the Production credential pair without overwriting the Sandbox pair. After successful Sandbox regression, set `CASHFREE_MODE=production` while keeping `CASHFREE_ENABLE_LIVE_CHECKOUT=false`. Verify the Production webhook and product tax configuration. Freight is handled from the original carrier invoice and is not taxed or invoiced by Souviks in this flow. Only after explicit launch approval should you enable `CASHFREE_ENABLE_LIVE_CHECKOUT=true` and `CASHFREE_CHECKOUT_ENABLED=true`. Do not switch environments while Sandbox orders require reconciliation.
 
 ## Important current scope
 
