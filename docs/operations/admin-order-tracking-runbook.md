@@ -1,0 +1,23 @@
+# Admin order tracking and separate freight documents
+
+## Workflow
+
+1. Open the existing staff Sales Operations workspace at `/en/admin/channel-attribution`. The page checks trusted Supabase `app_metadata` staff roles (`admin`, `sales`, or `owner`); a hidden URL is not the access control.
+2. In **Delivery quotations**, choose a product-paid delivery order. Upload the carrier estimate as JPG, PNG or WebP. OCR runs in the admin's browser; it does not send the screenshot to an OCR service. The detected amount is only a candidate. Review the original screenshot, correct the amount if needed, and tick the explicit confirmation before creating the quotation.
+3. The backend creates a separate freight quote and a Cashfree payment session/link for the confirmed freight amount. The generated WhatsApp and email drafts are manual-send links: staff must review and send them. Customers with accounts can also pay from **My Account → Orders & Payments**.
+4. In **Master order & shipment register**, select a delivery order and save the courier name, AWB, HTTPS carrier tracking URL, manual status and optional estimated delivery date. The customer order section shows the AWB, last saved status, ETA and carrier tracking link. This is carrier-page tracking, not a live carrier API feed; staff updates the status here.
+5. The **carrier invoice/document** upload is enabled only after the separate freight quotation is in `paid` status. Upload the carrier shipping document (PDF/JPG/PNG/WebP). Customers can download it from their own order card through a short-lived signed URL.
+6. The register can be exported to CSV for a master order/tracking sheet.
+
+## Financial and access boundaries
+
+- The Souviks GST invoice remains a **product-only** invoice. Neither the freight amount nor the carrier's document is added to or used to regenerate that GST invoice.
+- The uploaded delivery estimate and carrier invoice are in the private `order-documents` Storage bucket. The bucket is not public; object paths are never returned by the customer order-history endpoint.
+- Table access is revoked for `anon` and `authenticated`. Edge Functions use the service role and enforce trusted staff roles for management actions. Carrier invoice downloads additionally verify that the signed-in customer owns the order.
+- The server independently checks that freight has been paid before permitting carrier-invoice upload or download. A product invoice already marked issued does not block creation of the separate freight quote.
+- Do not treat OCR as a payment instruction. A staff member must check the amount against the uploaded original before Cashfree payment link creation. The UI permits manual entry when OCR cannot read the amount.
+- If the carrier's invoice is addressed to Souviks, ask the accountant to confirm whether and how that document may be shared or passed through to the customer. Uploading it does not change the named recipient or tax treatment.
+
+## Deployment sequence
+
+Apply `20261229190000_order_tracking_and_documents.sql` before deploying the updated `freight-quote` and `account-orders` Edge Functions. Deploy both functions from the same merged revision. Then validate the workflow with a non-customer test order or a controlled internal order; do not create a live customer charge as a deployment test without explicit authorization.
