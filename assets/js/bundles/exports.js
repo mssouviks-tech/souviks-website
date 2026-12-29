@@ -148,6 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
     CFR: "CFR — Cost and Freight",
     CIF: "CIF — Cost Insurance and Freight"
   };
+
   const lockFields = locked => {
     form.querySelectorAll("input, select, textarea").forEach(element => {
       if (element !== honeypot) element.disabled = locked;
@@ -191,6 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Freight preference: " + (fields.freight_mode || "Please advise"),
         "Incoterm preference: " + (incotermLabels[fields.preferred_incoterm] || "Please advise") + " (subject to confirmation)",
         "Supply preference: " + fields.supply_preference,
+        "Product condition: New products only.",
         "Vehicle / application: " + payload.vehicle,
         "Required-by date: " + (fields.need_by || "Not specified"),
         "Parts lines: " + partsLineCount,
@@ -232,6 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Freight preference: " + (fields.freight_mode || "Advise"),
         "Requested Incoterm: " + (incotermLabels[fields.preferred_incoterm] || "Please advise; subject to confirmation"),
         "Supply preference: " + fields.supply_preference,
+        "Product condition: New products only.",
         "Vehicle / application: " + vehicle,
         "Required-by date: " + (fields.need_by || "Not specified"),
         "", "PARTS AND QUANTITIES", fields.parts_list, "", "ADDITIONAL NOTES",
@@ -254,6 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Freight preference: " + (fields.freight_mode || "Advise"),
         "Requested Incoterm: " + (incotermLabels[fields.preferred_incoterm] || "Please advise; subject to confirmation"),
         "Supply preference: " + fields.supply_preference,
+        "Product condition: New products only.",
         "Vehicle / application: " + vehicle,
         "Required-by date: " + (fields.need_by || "Not specified"),
         "Parts lines: " + partsLineCount,

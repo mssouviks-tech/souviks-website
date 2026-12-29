@@ -81,6 +81,13 @@ for (const lang of langs) {
   assert.ok(privacy.includes("export_rfq") && privacy.includes("generate_lead"), lang + " privacy policy must explain the export lead analytics event");
 
   assert.ok(html.includes('id="globalExportForm"'), lang + " worldwide export form missing");
+  assert.ok(!html.includes('id="exportCondition"'), lang + " must not let buyers request non-new condition products");
+  const newProductPolicy = {
+    en: "Souviks supplies new products only.",
+    hi: "Souviks केवल नए उत्पादों की आपूर्ति करता है।",
+    bn: "Souviks শুধুমাত্র নতুন পণ্য সরবরাহ করে।"
+  };
+  assert.ok(html.includes(newProductPolicy[lang]), lang + " export RFQ must state the new-products-only policy");
   assert.ok(html.includes('name="destination_country" type="text"'), lang + " destination must accept any country name");
   const destinationLabel = {
     en: "Destination country / territory *",
@@ -138,6 +145,9 @@ const exportCss = read("assets/css/bundles/exports.css");
 const leadDetailsMigration = read("supabase/migrations/20261225172118_export_rfq_unbounded_details.sql");
 
 assert.ok(formRuntime.includes('const leadId = "RFQ-" + Date.now()'), "export RFQ must generate a reference accepted by attribution");
+assert.ok(!formRuntime.includes("exportCondition") && !formRuntime.includes("part_condition:"), "export RFQ must not collect buyer-selected product condition");
+assert.ok(formRuntime.includes('"Product condition: New products only."'), "CRM, staff email and WhatsApp recovery must state the fixed new-product-only condition");
+
 assert.ok(formRuntime.includes('window.emailjs.send("service_trsy6ll", "template_gpvlrc8", submission.payload)'), "export RFQ must send through the existing Souviks EmailJS service/template");
 assert.ok(formRuntime.includes("message: notificationMessage") && formRuntime.includes("rfq_items: \"Full parts list and notes are stored in CRM under reference \"") && formRuntime.includes("location: [fields.destination_city, fields.destination_country"), "EmailJS export payload must send a compact CRM-reference notification using the existing guest RFQ template fields");
 assert.ok(formRuntime.includes("const recordLead = window.SouviksAttribution?.recordLead") && formRuntime.includes('await recordLead(submission.leadId, "rfq_guest"'), "export RFQ must persist under the supported guest RFQ lead type before sending email");
