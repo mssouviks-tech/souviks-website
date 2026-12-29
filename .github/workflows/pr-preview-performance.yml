@@ -271,6 +271,13 @@ jobs:
           python3 scripts/catalogue/apply_leykart_catalogue_import.py
           python3 scripts/catalogue/apply_sku_audit_overrides.py
           python3 scripts/catalogue/apply_global_availability_once.py
+          # Match the production catalogue publisher's source-overlay order.
+          # These evidence-backed corrections must be applied before entity pages
+          # validate canonical descriptions and fitment.
+          python3 scripts/catalogue/apply_seo_catalogue_slug_corrections.py
+          python3 scripts/catalogue/apply_def_product_accuracy_correction.py
+          python3 scripts/catalogue/apply_product_description_overrides.py
+          python3 scripts/catalogue/apply_vehicle_compatibility_overrides.py
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/build.py
           python3 scripts/catalogue/sync_checkout_pages.py
