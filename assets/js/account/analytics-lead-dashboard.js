@@ -16,8 +16,15 @@
   const freightQuoteForm = $("#freight-quote-form");
   const freightQuoteStatus = $("#freight-quote-status");
   const freightQuoteLinks = $("#freight-quote-links");
+  const trackingBody = $("#order-tracking-body");
+  const shipmentForm = $("#shipment-form");
+  const trackingSearch = $("#order-tracking-search");
+  const shipmentDocumentStatus = $("#shipment-document-status");
   let selectedLead = null;
   let selectedFreightOrder = null;
+  let selectedTrackingOrder = null;
+  let trackingOrders = [];
+  let tesseractPromise = null;
   let lastLoadedLeads = [];
 
   function status(message, kind = "") {
@@ -294,8 +301,10 @@
     $("#freight-selected-order").textContent =
       "Delivery quotation · " + String(order.order_number || "Order");
     freightQuoteForm.dataset.orderId = String(order.order_id || "");
+    freightQuoteForm.dataset.estimatePath = String(order.estimate_storage_path || "");
     const existing = order.quote || {};
-    $("#freight-amount").value = existing.amount ? String(existing.amount) : "";
+    $("#freight-amount").value = existing.amount ? String(existing.amount) :
+      (order.estimate_detected_amount ? String(order.estimate_detected_amount) : "");
     $("#freight-weight").value = existing.chargeable_weight_g ? String(existing.chargeable_weight_g) : "";
     $("#freight-length").value = existing.package_length_cm ? String(existing.package_length_cm) : "";
     $("#freight-width").value = existing.package_width_cm ? String(existing.package_width_cm) : "";
@@ -304,6 +313,11 @@
     $("#freight-service").value = existing.service_level || "";
     $("#freight-estimate").value = existing.delivery_estimate || "";
     $("#freight-notes").value = existing.quote_notes || "";
+    $("#freight-amount-confirmed").checked = false;
+    $("#freight-estimate-file").value = "";
+    $("#freight-estimate-ocr-status").textContent = freightQuoteForm.dataset.estimatePath
+      ? "An estimate screenshot is already attached to this order. Verify the amount before creating a new payment link."
+      : "Upload the courier estimate screenshot first. The detected amount must be checked before creating a payment link.";
     if (freightQuoteStatus) {
       freightQuoteStatus.hidden = true;
       freightQuoteStatus.textContent = "";
@@ -351,9 +365,28 @@
       freightQuoteLinks.hidden = true;
       clear(freightQuoteLinks);
     }
+    if (!freightQuoteForm.dataset.estimatePath) {
+      if (freightQuoteStatus) {
+        freightQuoteStatus.hidden = false;
+        freightQuoteStatus.className = "notice error";
+        freightQuoteStatus.textContent = "Upload the courier estimate screenshot before creating the payment link.";
+      }
+      submit.disabled = false;
+      return;
+    }
+    if (!$("#freight-amount-confirmed").checked) {
+      if (freightQuoteStatus) {
+        freightQuoteStatus.hidden = false;
+        freightQuoteStatus.className = "notice error";
+        freightQuoteStatus.textContent = "Confirm that the amount matches the uploaded estimate screenshot.";
+      }
+      submit.disabled = false;
+      return;
+    }
     const body = {
       action: "create_quote",
       order_id: freightQuoteForm.dataset.orderId,
+      amount_confirmed: true,
       amount: Number($("#freight-amount").value),
       chargeable_weight_g: Number($("#freight-weight").value),
       length_cm: $("#freight-length").value || null,
@@ -398,6 +431,331 @@
     }
   }
 
+
+  async function loadTesseract() {
+    if (window.Tesseract) return window.Tesseract;
+    if (!tesseractPromise) {
+      tesseractPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+        script.async = true;
+        script.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error("OCR library did not initialize."));
+        script.onerror = () => reject(new Error("OCR library could not be loaded. Check the connection and retry."));
+        document.head.appendChild(script);
+      });
+    }
+    return await tesseractPromise;
+  }
+
+  function parseEstimateAmount(ocrText) {
+    const lines = String(ocrText || "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    const ranked = [];
+    const amountPattern = /(?:₹|INR\s*|Rs\.?\s*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)/gi;
+    lines.forEach((line, index) => {
+      if (!/(grand\s*total|total\s*payable|amount\s*payable|net\s*payable|total\s*charges|estimated\s*total|total\s*amount|total)/i.test(line)) return;
+      const matches = [...line.matchAll(amountPattern)];
+      const raw = matches.length ? matches[matches.length - 1][1] : "";
+      const amount = Number(String(raw).replace(/,/g, ""));
+      if (Number.isFinite(amount) && amount > 0 && amount <= 1000000) {
+        const lower = line.toLowerCase();
+        const score = /grand\s*total|total\s*payable|amount\s*payable|net\s*payable/.test(lower) ? 5 :
+          /total\s*charges|estimated\s*total|total\s*amount/.test(lower) ? 4 : 2;
+        ranked.push({ amount: Math.round(amount * 100) / 100, line, score, index });
+      }
+      if (!matches.length && lines[index + 1]) {
+        const next = [...lines[index + 1].matchAll(amountPattern)];
+        const rawNext = next.length ? next[next.length - 1][1] : "";
+        const nextAmount = Number(String(rawNext).replace(/,/g, ""));
+        if (Number.isFinite(nextAmount) && nextAmount > 0 && nextAmount <= 1000000) {
+          ranked.push({ amount: Math.round(nextAmount * 100) / 100, line: line + " " + lines[index + 1], score: 1, index });
+        }
+      }
+    });
+    ranked.sort((a, b) => b.score - a.score || b.index - a.index);
+    return ranked[0] || null;
+  }
+
+  async function uploadPrivateOrderDocument(orderId, documentType, file, extra = {}) {
+    const { data: upload, error: uploadError } = await supabaseClient.functions.invoke("freight-quote", {
+      body: {
+        action: "create_document_upload",
+        order_id: orderId,
+        document_type: documentType,
+        content_type: file.type,
+        file_size: file.size,
+      }
+    });
+    if (uploadError || !upload?.ok || !upload.path || !upload.token) {
+      throw uploadError || new Error(upload?.message || "A private upload URL could not be created.");
+    }
+    const { error: storageError } = await supabaseClient.storage
+      .from(upload.bucket)
+      .uploadToSignedUrl(upload.path, upload.token, file, {
+        contentType: file.type,
+        cacheControl: "3600",
+      });
+    if (storageError) throw storageError;
+    const { data: attached, error: attachError } = await supabaseClient.functions.invoke("freight-quote", {
+      body: {
+        action: "attach_document",
+        order_id: orderId,
+        document_type: documentType,
+        path: upload.path,
+        ...extra,
+      }
+    });
+    if (attachError || !attached?.ok) {
+      throw attachError || new Error(attached?.message || "The uploaded document could not be attached to the order.");
+    }
+    return upload.path;
+  }
+
+  async function handleEstimateScreenshot() {
+    if (!selectedFreightOrder || !freightQuoteForm) return;
+    const file = $("#freight-estimate-file").files?.[0];
+    const state = $("#freight-estimate-ocr-status");
+    const buttonNode = $("#freight-read-estimate");
+    if (!file) {
+      state.textContent = "Select a JPG, PNG or WebP estimate screenshot first.";
+      return;
+    }
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 10 * 1024 * 1024) {
+      state.textContent = "Choose a JPG, PNG or WebP image no larger than 10 MB.";
+      return;
+    }
+    buttonNode.disabled = true;
+    state.textContent = "Reading the screenshot locally…";
+    let ocrText = "";
+    let candidate = null;
+    let worker = null;
+    try {
+      const tesseract = await loadTesseract();
+      worker = await tesseract.createWorker("eng", 1, {
+        logger: event => {
+          if (event.status === "recognizing text" && Number.isFinite(event.progress)) {
+            state.textContent = "Reading screenshot: " + Math.round(event.progress * 100) + "%";
+          }
+        },
+      });
+      const result = await worker.recognize(file);
+      ocrText = String(result?.data?.text || "").slice(0, 4000);
+      candidate = parseEstimateAmount(ocrText);
+    } catch (error) {
+      SouviksErrors?.log("[Souviks Freight Dashboard] Estimate OCR unavailable.", error, "warn");
+      state.textContent = "OCR could not read the screenshot. The image will still be uploaded; enter and verify the amount manually.";
+    } finally {
+      if (worker) {
+        try { await worker.terminate(); } catch { /* worker cleanup only */ }
+      }
+    }
+
+    try {
+      state.textContent = "Uploading the estimate screenshot to private order storage…";
+      const path = await uploadPrivateOrderDocument(
+        String(selectedFreightOrder.order_id),
+        "estimate",
+        file,
+        { ocr_text: ocrText, detected_amount: candidate?.amount ?? null }
+      );
+      freightQuoteForm.dataset.estimatePath = path;
+      if (candidate) {
+        $("#freight-amount").value = String(candidate.amount);
+        state.textContent = "OCR detected " + formatINR(candidate.amount) + " from: “" + candidate.line.slice(0, 220) +
+          "”. Check the original screenshot and tick the confirmation box before creating the Cashfree payment link.";
+      } else {
+        state.textContent = "Screenshot uploaded. No reliable total was detected; enter the exact amount manually and verify it against the original estimate.";
+      }
+      $("#freight-amount-confirmed").checked = false;
+      await loadTrackingOrders();
+    } catch (error) {
+      state.textContent = "Estimate upload failed: " + String(error?.message || error).slice(0, 220);
+    } finally {
+      buttonNode.disabled = false;
+    }
+  }
+
+  function renderTrackingOrders(rows) {
+    if (!trackingBody) return;
+    clear(trackingBody);
+    const query = String(trackingSearch?.value || "").trim().toLowerCase();
+    const filtered = (rows || []).filter(order => !query ||
+      [order.order_number, order.customer_name, order.customer_phone, order.awb_number, order.city, order.state, order.postal_code]
+        .some(value => String(value || "").toLowerCase().includes(query)));
+    if (!filtered.length) {
+      const tr = el("tr");
+      const td = el("td", "No orders match this search.", "empty-cell");
+      td.colSpan = 9;
+      tr.appendChild(td);
+      trackingBody.appendChild(tr);
+      return;
+    }
+    for (const order of filtered) {
+      const tr = document.createElement("tr");
+      tr.appendChild(el("td", (order.order_number || "—") + " · " + formatDate(order.created_at)));
+      tr.appendChild(el("td", [order.customer_name, order.customer_phone].filter(Boolean).join(" · ") || "—"));
+      tr.appendChild(el("td", [order.postal_code, order.city, order.state].filter(Boolean).join(", ") || "—"));
+      tr.appendChild(el("td", formatINR(order.product_paid_amount) + " · " + pretty(order.payment_status)));
+      tr.appendChild(el("td", order.freight_status ? formatINR(order.freight_amount) + " · " + pretty(order.freight_status) : "Not quoted"));
+      tr.appendChild(el("td", [order.carrier, order.awb_number].filter(Boolean).join(" · ") || "Not assigned"));
+      tr.appendChild(el("td", pretty(order.tracking_status || "pending")));
+      tr.appendChild(el("td", order.carrier_invoice_available ? "Uploaded" :
+        (order.freight_status === "paid" ? "Awaiting upload" : "After freight payment")));
+      const action = el("td");
+      const edit = button("Manage", "button small", () => selectTrackingOrder(order));
+      edit.disabled = order.fulfillment_method !== "delivery";
+      action.appendChild(edit);
+      if (order.tracking_url) {
+        const link = el("a", "Track", "button secondary small");
+        link.href = order.tracking_url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.style.marginLeft = "6px";
+        action.appendChild(link);
+      }
+      tr.appendChild(action);
+      trackingBody.appendChild(tr);
+    }
+  }
+
+  async function loadTrackingOrders() {
+    if (!trackingBody || typeof supabaseClient === "undefined") return;
+    try {
+      const { data, error } = await supabaseClient.functions.invoke("freight-quote", {
+        body: { action: "list_tracking_orders" }
+      });
+      if (error || !data?.ok || !Array.isArray(data.orders)) {
+        throw error || new Error(data?.message || "The master order register is unavailable.");
+      }
+      trackingOrders = data.orders;
+      renderTrackingOrders(trackingOrders);
+    } catch (error) {
+      const tr = el("tr");
+      const td = el("td", "The master order register could not be loaded. Refresh after confirming staff permissions.", "empty-cell");
+      td.colSpan = 9;
+      tr.appendChild(td);
+      clear(trackingBody);
+      trackingBody.appendChild(tr);
+      SouviksErrors?.log("[Souviks Order Tracking] Master register could not be loaded.", error, "warn");
+    }
+  }
+
+  function selectTrackingOrder(order) {
+    selectedTrackingOrder = order;
+    if (!shipmentForm) return;
+    shipmentForm.hidden = false;
+    shipmentForm.dataset.orderId = String(order.order_id || "");
+    $("#shipment-selected-order").textContent = "Shipment tracking · " + String(order.order_number || "Order");
+    $("#shipment-carrier").value = order.carrier || "";
+    $("#shipment-awb").value = order.awb_number || "";
+    $("#shipment-tracking-url").value = order.tracking_url || "";
+    $("#shipment-status").value = order.tracking_status || "pending";
+    $("#shipment-eta").value = order.estimated_delivery_date || "";
+    $("#shipment-notes").value = "";
+    $("#shipment-carrier-invoice").value = "";
+    $("#shipment-upload-invoice").disabled = order.freight_status !== "paid";
+    if (shipmentDocumentStatus) {
+      shipmentDocumentStatus.textContent = order.freight_status === "paid"
+        ? (order.carrier_invoice_available ? "A carrier invoice is already attached. Uploading another will replace the customer-visible document only after this file succeeds." :
+          "Freight payment is verified. You may upload the carrier shipping invoice/document.")
+        : "Carrier invoice upload is locked until Cashfree confirms the separate freight payment. The product GST invoice is not affected.";
+    }
+    shipmentForm.hidden = false;
+    shipmentForm.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  async function handleShipmentSave(event) {
+    event.preventDefault();
+    if (!selectedTrackingOrder || !shipmentForm) return;
+    const submit = $("#shipment-save");
+    submit.disabled = true;
+    try {
+      const { data, error } = await supabaseClient.functions.invoke("freight-quote", {
+        body: {
+          action: "update_shipment",
+          order_id: shipmentForm.dataset.orderId,
+          carrier: $("#shipment-carrier").value.trim(),
+          awb_number: $("#shipment-awb").value.trim(),
+          tracking_url: $("#shipment-tracking-url").value.trim(),
+          tracking_status: $("#shipment-status").value,
+          estimated_delivery_date: $("#shipment-eta").value || null,
+          tracking_notes: $("#shipment-notes").value.trim() || null,
+        }
+      });
+      if (error || !data?.ok) throw error || new Error(data?.message || "Shipment tracking could not be saved.");
+      if (shipmentDocumentStatus) shipmentDocumentStatus.textContent = "Shipment tracking saved.";
+      await loadTrackingOrders();
+    } catch (error) {
+      if (shipmentDocumentStatus) shipmentDocumentStatus.textContent =
+        "Tracking update failed: " + String(error?.message || error).slice(0, 220);
+    } finally {
+      submit.disabled = false;
+    }
+  }
+
+  async function handleCarrierInvoiceUpload() {
+    if (!selectedTrackingOrder) return;
+    if (selectedTrackingOrder.freight_status !== "paid") {
+      if (shipmentDocumentStatus) shipmentDocumentStatus.textContent = "Freight payment has not been verified; invoice upload is locked.";
+      return;
+    }
+    const file = $("#shipment-carrier-invoice").files?.[0];
+    if (!file) {
+      if (shipmentDocumentStatus) shipmentDocumentStatus.textContent = "Select the carrier invoice document first.";
+      return;
+    }
+    if (!["application/pdf", "image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 15 * 1024 * 1024) {
+      if (shipmentDocumentStatus) shipmentDocumentStatus.textContent = "Choose a PDF, JPG, PNG or WebP file no larger than 15 MB.";
+      return;
+    }
+    const uploadButton = $("#shipment-upload-invoice");
+    uploadButton.disabled = true;
+    try {
+      await uploadPrivateOrderDocument(
+        String(selectedTrackingOrder.order_id),
+        "carrier_invoice",
+        file
+      );
+      if (shipmentDocumentStatus) shipmentDocumentStatus.textContent = "Carrier invoice uploaded and attached to the order. The customer can now download it from Orders & Payments.";
+      await loadTrackingOrders();
+    } catch (error) {
+      if (shipmentDocumentStatus) shipmentDocumentStatus.textContent =
+        "Carrier invoice upload failed: " + String(error?.message || error).slice(0, 220);
+    } finally {
+      uploadButton.disabled = selectedTrackingOrder?.freight_status !== "paid";
+    }
+  }
+
+  function exportTrackingOrders() {
+    const headers = [
+      "Order number", "Order date", "Customer", "Email", "Phone", "Destination",
+      "Fulfilment", "Product payment status", "Product amount", "Freight status",
+      "Freight amount", "Carrier", "AWB", "Tracking status", "Tracking URL",
+      "Estimated delivery date", "Carrier invoice available",
+    ];
+    const csvValue = value => {
+      let text = String(value ?? "");
+      if (/^[=+@-]/.test(text)) text = "'" + text;
+      return '"' + text.replace(/"/g, '""') + '"';
+    };
+    const rows = trackingOrders.map(order => [
+      order.order_number, order.created_at, order.customer_name, order.customer_email,
+      order.customer_phone, [order.postal_code, order.city, order.state].filter(Boolean).join(", "),
+      order.fulfillment_method, order.payment_status, order.product_paid_amount,
+      order.freight_status, order.freight_amount, order.carrier, order.awb_number,
+      order.tracking_status, order.tracking_url, order.estimated_delivery_date,
+      order.carrier_invoice_available ? "Yes" : "No",
+    ]);
+    const csv = [headers, ...rows].map(row => row.map(csvValue).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "souviks-order-tracking-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  }
+
   async function loadDashboard() {
     status("Loading funnel and lead records…");
     const filters = selectedFilters();
@@ -432,8 +790,8 @@
       SouviksErrors?.log("[Souviks Sales Dashboard] Contact-intent report unavailable.", intentError, "warn");
     }
     renderContactIntentAnalytics(intentSummaryResult.data || [], intentEventsResult.data || [], Boolean(intentError));
-    await loadFreightOrders();
-    status("Loaded " + leads.length + " most recent leads and refreshed the delivery quotation queue.", "success");
+    await Promise.all([loadFreightOrders(), loadTrackingOrders()]);
+    status("Loaded " + leads.length + " most recent leads and refreshed the delivery quotation queue and all-order tracking register.", "success");
   }
 
   function setDefaultDates() {
@@ -565,10 +923,27 @@
     manualForm.addEventListener("submit", handleManualLead);
     $("#outcome-form").addEventListener("submit", handleOutcome);
     freightQuoteForm?.addEventListener("submit", handleFreightQuote);
+    $("#freight-read-estimate")?.addEventListener("click", handleEstimateScreenshot);
+    $("#freight-estimate-file")?.addEventListener("change", () => {
+      $("#freight-amount-confirmed").checked = false;
+    });
+    $("#freight-amount")?.addEventListener("input", () => {
+      $("#freight-amount-confirmed").checked = false;
+    });
     $("#freight-quote-cancel")?.addEventListener("click", () => {
       selectedFreightOrder = null;
       freightQuoteForm.hidden = true;
+      freightQuoteForm.dataset.estimatePath = "";
     });
+    $("#shipment-form")?.addEventListener("submit", handleShipmentSave);
+    $("#shipment-cancel")?.addEventListener("click", () => {
+      selectedTrackingOrder = null;
+      shipmentForm.hidden = true;
+    });
+    $("#shipment-upload-invoice")?.addEventListener("click", handleCarrierInvoiceUpload);
+    $("#order-tracking-refresh")?.addEventListener("click", loadTrackingOrders);
+    $("#order-tracking-search")?.addEventListener("input", () => renderTrackingOrders(trackingOrders));
+    $("#order-tracking-export")?.addEventListener("click", exportTrackingOrders);
     $("#outcome-status").addEventListener("change", event => {
       const won = event.target.value === "won";
       $("#order-reference").required = won;
