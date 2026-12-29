@@ -200,10 +200,10 @@
         card.appendChild(head);
 
         const total = element("div", "account-order-total");
-        const isDelivery = order.fulfillment_method === "delivery";
+        const isDeliveryPaid = order.fulfillment_method === "delivery" && order.payment_status === "paid";
         const productAmount = order.product_paid_amount ?? order.subtotal ?? order.total_amount;
-        total.appendChild(element("span", "", isDelivery ? T.productPaid : T.total));
-        total.appendChild(element("strong", "", currency(isDelivery ? productAmount : order.total_amount, order.currency)));
+        total.appendChild(element("span", "", isDeliveryPaid ? T.productPaid : T.total));
+        total.appendChild(element("strong", "", currency(isDeliveryPaid ? productAmount : order.total_amount, order.currency)));
         card.appendChild(total);
 
         if (order.payment_status === "paid" && order.fulfillment_method === "delivery") {
