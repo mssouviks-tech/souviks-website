@@ -148,7 +148,7 @@ async function createDocumentDownloadUrl(path: string): Promise<string> {
 
 async function loadShipment(orderId: string): Promise<any | null> {
   const rows = await supabaseRest("order_shipments", "GET", {
-    select: "id,order_id,carrier,awb_number,tracking_url,tracking_status,estimated_delivery_date,tracking_notes,tracking_updated_at,estimate_storage_path,estimate_ocr_text,estimate_detected_amount,carrier_invoice_storage_path,carrier_invoice_uploaded_at",
+    select: "id,order_id,carrier,awb_number,tracking_url,tracking_status,estimated_delivery_date,tracking_notes,tracking_updated_at,estimate_storage_path,estimate_ocr_text,estimate_detected_amount,product_invoice_storage_path,product_invoice_number,product_invoice_uploaded_at,carrier_invoice_storage_path,carrier_invoice_uploaded_at",
     order_id: "eq." + orderId,
     limit: "1",
   });
@@ -185,7 +185,7 @@ async function listTrackingOrders(): Promise<any[]> {
     if (!ids.length) continue;
     const [shipments, quotes] = await Promise.all([
       supabaseRest("order_shipments", "GET", {
-        select: "order_id,carrier,awb_number,tracking_url,tracking_status,estimated_delivery_date,tracking_updated_at,carrier_invoice_uploaded_at,estimate_storage_path",
+        select: "order_id,carrier,awb_number,tracking_url,tracking_status,estimated_delivery_date,tracking_updated_at,product_invoice_number,product_invoice_uploaded_at,carrier_invoice_uploaded_at,estimate_storage_path",
         order_id: "in.(" + ids.join(",") + ")",
         limit: "100",
       }),
@@ -225,6 +225,8 @@ async function listTrackingOrders(): Promise<any[]> {
       estimated_delivery_date: shipment?.estimated_delivery_date || null,
       tracking_updated_at: shipment?.tracking_updated_at || null,
       estimate_uploaded: Boolean(shipment?.estimate_storage_path),
+      product_invoice_number: shipment?.product_invoice_number || null,
+      product_invoice_available: Boolean(shipment?.product_invoice_uploaded_at),
       carrier_invoice_available: Boolean(shipment?.carrier_invoice_uploaded_at),
     };
   });
@@ -243,13 +245,24 @@ async function createDocumentUpload(input: any, user: any): Promise<Record<strin
   };
   if (!extensionByType[contentType]) throw new CheckoutError("order_document_type_invalid", 400);
   const isEstimate = documentType === "estimate";
+  const isProductInvoice = documentType === "product_invoice";
   const isCarrierInvoice = documentType === "carrier_invoice";
-  if (!isEstimate && !isCarrierInvoice) throw new CheckoutError("order_document_type_invalid", 400);
+  if (!isEstimate && !isProductInvoice && !isCarrierInvoice) {
+    throw new CheckoutError("order_document_type_invalid", 400);
+  }
   if (isEstimate && !contentType.startsWith("image/")) throw new CheckoutError("estimate_image_required", 400);
+  if (isProductInvoice) {
+    if (contentType !== "application/pdf") throw new CheckoutError("product_invoice_pdf_required", 400);
+    if (order.payment_status !== "paid") throw new CheckoutError("product_payment_required_before_invoice", 409);
+    if (order.fulfillment_method === "delivery") {
+      const quote = await loadQuoteForOrder(orderId);
+      if (quote?.status !== "paid") throw new CheckoutError("freight_payment_required_before_product_invoice_upload", 409);
+    }
+  }
   if (isCarrierInvoice) {
     const quote = await loadQuoteForOrder(orderId);
     if (quote?.status !== "paid") throw new CheckoutError("freight_payment_required_before_invoice", 409);
-  } else if (order.payment_status !== "paid") {
+  } else if (isEstimate && order.payment_status !== "paid") {
     throw new CheckoutError("product_payment_required_before_estimate", 409);
   }
   const fileSize = Number(input?.file_size);
@@ -257,8 +270,8 @@ async function createDocumentUpload(input: any, user: any): Promise<Record<strin
   if (!Number.isFinite(fileSize) || fileSize < 1 || fileSize > maximum) {
     throw new CheckoutError("order_document_size_invalid", 413);
   }
-  const path = orderId + "/" + (isEstimate ? "estimates/" : "carrier-invoices/") +
-    crypto.randomUUID() + "." + extensionByType[contentType];
+  const folder = isEstimate ? "estimates/" : isProductInvoice ? "product-invoices/" : "carrier-invoices/";
+  const path = orderId + "/" + folder + crypto.randomUUID() + "." + extensionByType[contentType];
   const token = await createDocumentUploadUrl(path);
   return { ok: true, bucket: ORDER_DOCUMENT_BUCKET, path, token, content_type: contentType };
 }
@@ -287,6 +300,28 @@ async function attachDocument(input: any, user: any): Promise<Record<string, unk
       updated_at: now,
     }, "resolution=merge-duplicates,return=minimal");
     return { ok: true, document_type: "estimate" };
+  }
+  if (documentType === "product_invoice") {
+    if (!path.startsWith(orderId + "/product-invoices/") || !path.endsWith(".pdf")) {
+      throw new CheckoutError("product_invoice_document_invalid", 400);
+    }
+    const invoiceNumber = clean(input?.invoice_number, 40);
+    if (!invoiceNumber) throw new CheckoutError("product_invoice_number_required", 400);
+    if (order.payment_status !== "paid") throw new CheckoutError("product_payment_required_before_invoice", 409);
+    if (order.fulfillment_method === "delivery") {
+      const quote = await loadQuoteForOrder(orderId);
+      if (quote?.status !== "paid") throw new CheckoutError("freight_payment_required_before_product_invoice_upload", 409);
+    }
+    await supabaseRest("order_shipments", "POST", { on_conflict: "order_id" }, {
+      order_id: orderId,
+      product_invoice_storage_path: path,
+      product_invoice_number: invoiceNumber,
+      product_invoice_uploaded_at: now,
+      product_invoice_uploaded_by: user.id,
+      updated_by: user.id,
+      updated_at: now,
+    }, "resolution=merge-duplicates,return=minimal");
+    return { ok: true, document_type: "product_invoice", invoice_number: invoiceNumber };
   }
   if (documentType === "carrier_invoice") {
     if (!path.startsWith(orderId + "/carrier-invoices/")) {
@@ -352,6 +387,30 @@ async function updateShipment(input: any, user: any): Promise<Record<string, unk
     }, "return=minimal");
   }
   return { ok: true, tracking_status: trackingStatus };
+}
+
+async function downloadProductInvoice(req: Request, input: any): Promise<Record<string, unknown>> {
+  const orderId = clean(input?.order_id, 60);
+  if (!/^[0-9a-f-]{36}$/i.test(orderId)) throw new CheckoutError("order_id_invalid", 400);
+  const order = await loadOrder(orderId);
+  const user = await verifiedUser(req);
+  if (!user?.id || !order.user_id || String(user.id) !== String(order.user_id)) {
+    throw new CheckoutError("order_access_denied", 403);
+  }
+  if (order.payment_status !== "paid") throw new CheckoutError("product_payment_required_before_invoice", 409);
+  const shipment = await loadShipment(orderId);
+  if (!shipment?.product_invoice_storage_path || !shipment.product_invoice_uploaded_at) {
+    throw new CheckoutError("product_invoice_not_available", 404);
+  }
+  if (order.fulfillment_method === "delivery") {
+    const quote = await loadQuoteForOrder(orderId);
+    if (quote?.status !== "paid") throw new CheckoutError("freight_payment_required_before_product_invoice_upload", 409);
+  }
+  return {
+    ok: true,
+    invoice_number: shipment.product_invoice_number || null,
+    signed_url: await createDocumentDownloadUrl(String(shipment.product_invoice_storage_path)),
+  };
 }
 
 async function downloadCarrierInvoice(req: Request, input: any): Promise<Record<string, unknown>> {
@@ -652,6 +711,7 @@ async function handle(req: Request, input: any): Promise<Record<string, unknown>
     return await attachDocument(input, user);
   }
   if (action === "download_carrier_invoice") return await downloadCarrierInvoice(req, input);
+  if (action === "download_product_invoice") return await downloadProductInvoice(req, input);
   if (action === "get_quote" || action === "create_payment" || action === "verify_payment") {
     const quoteId = clean(input?.quote_id, 60);
     if (!/^[0-9a-f-]{36}$/i.test(quoteId)) throw new CheckoutError("freight_quote_id_invalid", 400);
