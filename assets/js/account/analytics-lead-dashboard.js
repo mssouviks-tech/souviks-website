@@ -606,7 +606,6 @@
         (order.freight_status === "paid" ? "Awaiting upload" : "After freight payment")));
       const action = el("td");
       const edit = button("Manage", "button small", () => selectTrackingOrder(order));
-      edit.disabled = order.fulfillment_method !== "delivery";
       action.appendChild(edit);
       if (order.tracking_url) {
         const link = el("a", "Track", "button secondary small");
@@ -648,7 +647,15 @@
     if (!shipmentForm) return;
     shipmentForm.hidden = false;
     shipmentForm.dataset.orderId = String(order.order_id || "");
-    $("#shipment-selected-order").textContent = "Shipment tracking · " + String(order.order_number || "Order");
+    $("#shipment-selected-order").textContent = "Order documents & shipment · " + String(order.order_number || "Order");
+    const isDelivery = order.fulfillment_method === "delivery";
+    for (const selector of ["#shipment-carrier", "#shipment-awb", "#shipment-tracking-url", "#shipment-status", "#shipment-eta", "#shipment-notes"]) {
+      const input = $(selector);
+      if (input?.parentElement) input.parentElement.hidden = !isDelivery;
+    }
+    $("#shipment-save").hidden = !isDelivery;
+    if ($("#shipment-carrier-invoice")?.parentElement) $("#shipment-carrier-invoice").parentElement.hidden = !isDelivery;
+    if ($("#shipment-upload-invoice")) $("#shipment-upload-invoice").hidden = !isDelivery;
     $("#shipment-carrier").value = order.carrier || "";
     $("#shipment-awb").value = order.awb_number || "";
     $("#shipment-tracking-url").value = order.tracking_url || "";
