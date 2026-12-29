@@ -87,20 +87,6 @@ function assertSeller(): Record<string,string> {
   }
   return seller;
 }
-function assertFreightConfig(): { sac: string; rate: number; source: string; uqc: string } {
-  if (Deno.env.get("GST_FREIGHT_APPROVAL_STATUS") !== "approved" ||
-      Deno.env.get("GST_FREIGHT_PRICE_INCLUDES_GST") !== "true") {
-    throw new CheckoutError("freight_tax_treatment_not_approved", 409);
-  }
-  const sac = clean(Deno.env.get("GST_FREIGHT_SAC"), 8);
-  const rate = Number(Deno.env.get("GST_FREIGHT_RATE_PERCENT"));
-  const source = clean(Deno.env.get("GST_FREIGHT_APPROVAL_SOURCE"), 500);
-  const uqc = clean(Deno.env.get("GST_FREIGHT_UQC"), 10);
-  if (!/^\d{6,8}$/.test(sac) || ![0,5,12,18,28].includes(rate) || !source || !/^[A-Z0-9]{1,10}$/.test(uqc)) {
-    throw new CheckoutError("freight_tax_configuration_incomplete", 409);
-  }
-  return { sac, rate, source, uqc };
-}
 function validateBuyerState(order: any): { code: string; name: string } {
   const code = clean(order.billing_state_code, 2);
   if (!INDIA_STATES[code]) throw new CheckoutError("buyer_place_of_supply_missing", 409);
@@ -164,27 +150,18 @@ function financialSnapshot(order: any, items: any[], seller: Record<string,strin
   const intraState = supplyCode === seller.state_code;
   const lines = buildLines(items, intraState);
   const grossItems = lines.reduce((n,l)=>n+l.gross_paise,0);
-  const taxable = lines.reduce((n,l)=>n+l.taxable_paise,0);
-  let freight: InvoiceLine | null = null;
-  const freightPaise = Math.round(Number(order.shipping_amount || 0) * 100);
-  if (freightPaise > 0) {
-    const config = assertFreightConfig();
-    const freightLine = addTax(freightPaise, config.rate, intraState);
-    freight = {
-      description: "Courier and delivery charges", part_number: "", hsn_code: config.sac,
-      unit_of_measure: config.uqc, quantity: 1, ...freightLine,
-    };
-  }
-  const allLines = freight ? [...lines, freight] : lines;
-  const invoiceGross = allLines.reduce((n,l)=>n+l.gross_paise,0);
-  const orderTotal = Math.round(Number(order.total_amount) * 100);
-  if (invoiceGross !== orderTotal || grossItems !== Math.round(Number(order.subtotal) * 100)) {
-    throw new CheckoutError("invoice_order_total_mismatch", 409);
+  const productPaidPaise = Math.round(Number(order.product_paid_amount ?? order.subtotal) * 100);
+  const subtotalPaise = Math.round(Number(order.subtotal) * 100);
+  if (!Number.isSafeInteger(productPaidPaise) || productPaidPaise < 1 ||
+      grossItems !== productPaidPaise || grossItems !== subtotalPaise) {
+    throw new CheckoutError("invoice_product_payment_mismatch", 409);
   }
   return {
-    version: 1, invoice_date: date.toISOString(), invoice_date_label: localDateLabel(date),
+    version: 2, invoice_date: date.toISOString(), invoice_date_label: localDateLabel(date),
     financial_year: indiaFinancialYear(date), order_number: order.order_number,
-    payment_reference: order.cf_payment_id || null, paid_at: order.paid_at || null,
+    payment_reference: order.cf_payment_id || null, paid_at: order.product_paid_at || order.paid_at || null,
+    product_paid_amount_paise: productPaidPaise,
+    freight_included: false,
     seller, buyer: {
       name: ascii(order.company || order.customer_name, 160),
       contact_name: ascii(order.customer_name, 160),
@@ -206,14 +183,13 @@ function financialSnapshot(order: any, items: any[], seller: Record<string,strin
     } : null,
     supply_type: intraState ? "intra_state" : "inter_state",
     reverse_charge_applicable: Deno.env.get("GST_INVOICE_REVERSE_CHARGE_APPLICABLE") === "true",
-    lines: allLines, items_gross_paise: grossItems,
-    taxable_paise: allLines.reduce((n,l)=>n+l.taxable_paise,0),
-    cgst_paise: allLines.reduce((n,l)=>n+l.cgst_paise,0),
-    sgst_paise: allLines.reduce((n,l)=>n+l.sgst_paise,0),
-    igst_paise: allLines.reduce((n,l)=>n+l.igst_paise,0),
-    tax_paise: allLines.reduce((n,l)=>n+l.tax_paise,0),
-    freight_gross_paise: freight?.gross_paise || 0,
-    invoice_total_paise: invoiceGross,
+    lines, items_gross_paise: grossItems,
+    taxable_paise: lines.reduce((n,l)=>n+l.taxable_paise,0),
+    cgst_paise: lines.reduce((n,l)=>n+l.cgst_paise,0),
+    sgst_paise: lines.reduce((n,l)=>n+l.sgst_paise,0),
+    igst_paise: lines.reduce((n,l)=>n+l.igst_paise,0),
+    tax_paise: lines.reduce((n,l)=>n+l.tax_paise,0),
+    invoice_total_paise: productPaidPaise,
     prices_include_gst: true,
   };
 }
@@ -282,9 +258,9 @@ async function renderPdf(invoiceNumber: string, snapshot: any): Promise<Uint8Arr
       drawText(page,bold,"INVOICE TOTAL",350,startY-75,10);
       drawText(page,bold,"INR "+rupees(snapshot.invoice_total_paise),470,startY-75,10,15);
       drawText(page,font,"Reverse charge applicable: "+(snapshot.reverse_charge_applicable ? "Yes" : "No"),44,startY-75,8,80);
-      drawText(page,font,"Prices shown include GST. Tax is extracted from the approved GST-inclusive selling price.",44,74,7,110);
-      drawText(page,font,"Payment reference: "+(snapshot.payment_reference || "Not supplied"),44,60,7,100);
-      drawText(page,font,"Issued electronically by Souviks.",44,46,7,110);
+      drawText(page,font,"Product invoice only. Freight/courier charges are excluded.",44,74,7,110);
+      drawText(page,font,"The carrier's original shipping invoice is shared separately.",44,60,7,110);
+      drawText(page,font,"Prices include GST. Payment reference: "+(snapshot.payment_reference || "Not supplied"),44,46,7,110);
     }
     drawText(page,font,"Souviks | "+invoiceNumber+" | Page "+(index+1)+" of "+pageCount,44,24,7,100);
   }
@@ -317,22 +293,11 @@ function requireInternal(req: Request): boolean {
 async function issueInvoice(gatewayOrderId: string): Promise<Record<string,unknown>> {
   const seller=assertSeller();
   const orders=await supabaseRest("orders","GET",{
-    select:"id,order_number,gateway_order_id,customer_name,customer_email,company,gst_number,billing_address_line1,billing_address_line2,billing_city,billing_state,billing_state_code,billing_postal_code,billing_country,fulfillment_method,shipping_address_line1,shipping_address_line2,shipping_city,shipping_state,shipping_state_code,shipping_postal_code,currency,subtotal,shipping_amount,total_amount,tax_included,payment_status,cf_payment_id,paid_at",
+    select:"id,order_number,gateway_order_id,customer_name,customer_email,company,gst_number,billing_address_line1,billing_address_line2,billing_city,billing_state,billing_state_code,billing_postal_code,billing_country,fulfillment_method,shipping_address_line1,shipping_address_line2,shipping_city,shipping_state,shipping_state_code,shipping_postal_code,currency,subtotal,product_paid_amount,tax_included,payment_status,cf_payment_id,paid_at,product_paid_at",
     gateway_order_id:"eq."+gatewayOrderId,limit:"1"
   });
   const order=Array.isArray(orders)?orders[0]:null;
   if(!order)throw new CheckoutError("order_not_found",404);
-  if (order.fulfillment_method === "delivery") {
-    const freightRows = await supabaseRest("freight_quotes", "GET", {
-      select: "id,status,amount",
-      order_id: "eq." + order.id,
-      status: "eq.paid",
-      limit: "1",
-    });
-    if (!Array.isArray(freightRows) || !freightRows.length) {
-      throw new CheckoutError("freight_payment_not_confirmed", 409);
-    }
-  }
   const items=await supabaseRest("order_items","GET",{
     select:"product_id,part_number,product_name,quantity,line_total,hsn_code,hsn_description,hsn_classification_status,hsn_confidence,gst_rate_percent,gst_cgst_rate_percent,gst_sgst_rate_percent,gst_igst_rate_percent,gst_rate_effective_from,gst_rate_source_reference,gst_rate_basis,gst_rate_candidate_approved,gst_rate_candidate_status,unit_of_measure",
     order_id:"eq."+order.id,order:"created_at.asc",limit:"100"
