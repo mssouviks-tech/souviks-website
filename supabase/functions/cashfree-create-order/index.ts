@@ -21,6 +21,17 @@ function money(paise: number): number {
   return Math.round(paise) / 100;
 }
 
+
+function validDeliveryEstimateDate(value: unknown): string | null {
+  const date = clean(value, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const parsed = new Date(date + "T00:00:00.000Z");
+  if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) return null;
+  const today = new Date().toISOString().slice(0, 10);
+  const latest = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+  return date >= today && date <= latest ? date : null;
+}
+
 function randomToken(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
   return Array.from(bytes).map((byte) => byte.toString(16).padStart(2, "0")).join("");
@@ -115,6 +126,9 @@ Deno.serve(async (req: Request) => {
     const shippingStateCode = fulfillmentMethod === "delivery" ? stateCodeFromName(state) : billingStateCode;
     const postalCode = fulfillmentMethod === "delivery" ? clean(address.postal_code, 6) : "";
     const country = clean(address.country || "IN", 2).toUpperCase();
+    const estimatedDeliveryDate = fulfillmentMethod === "delivery"
+      ? validDeliveryEstimateDate(input?.estimated_delivery_date)
+      : null;
 
     if (customerName.length < 2) throw new CheckoutError("customer_name_required", 400);
     if (!/^\d{10}$/.test(customerPhone)) throw new CheckoutError("valid_indian_phone_required", 400);
@@ -263,6 +277,7 @@ Deno.serve(async (req: Request) => {
       shipping_state_code: fulfillmentMethod === "delivery" ? shippingStateCode : null,
       shipping_postal_code: fulfillmentMethod === "delivery" ? postalCode : null,
       shipping_country: "IN",
+      estimated_delivery_date: estimatedDeliveryDate,
       currency: "INR",
       subtotal: subtotal,
       shipping_amount: shippingAmount,
