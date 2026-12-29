@@ -403,13 +403,22 @@ async function listDeliveryOrders(): Promise<any[]> {
   });
   if (!Array.isArray(orders) || !orders.length) return [];
   const ids = orders.map(order => String(order.id));
-  const quotes = await supabaseRest("freight_quotes", "GET", {
-    select: "id,order_id,quote_number,status,amount,chargeable_weight_g,package_length_cm,package_width_cm,package_height_cm,carrier,service_level,delivery_estimate,quote_notes,quoted_at,valid_until,payment_session_expires_at",
-    order_id: "in.(" + ids.join(",") + ")",
-    limit: "100",
-  });
+  const [quotes, shipments] = await Promise.all([
+    supabaseRest("freight_quotes", "GET", {
+      select: "id,order_id,quote_number,status,amount,chargeable_weight_g,package_length_cm,package_width_cm,package_height_cm,carrier,service_level,delivery_estimate,quote_notes,quoted_at,valid_until,payment_session_expires_at",
+      order_id: "in.(" + ids.join(",") + ")",
+      limit: "100",
+    }),
+    supabaseRest("order_shipments", "GET", {
+      select: "order_id,estimate_storage_path,estimate_detected_amount",
+      order_id: "in.(" + ids.join(",") + ")",
+      limit: "100",
+    }),
+  ]);
   const byOrder = new Map<string, any>();
+  const shipmentByOrder = new Map<string, any>();
   for (const quote of Array.isArray(quotes) ? quotes : []) byOrder.set(String(quote.order_id), quote);
+  for (const shipment of Array.isArray(shipments) ? shipments : []) shipmentByOrder.set(String(shipment.order_id), shipment);
   return orders.map(order => ({
     order_id: order.id,
     order_number: order.order_number,
@@ -423,6 +432,8 @@ async function listDeliveryOrders(): Promise<any[]> {
     paid_at: order.paid_at,
     order_status: order.order_status,
     quote: byOrder.get(String(order.id)) || null,
+    estimate_storage_path: shipmentByOrder.get(String(order.id))?.estimate_storage_path || null,
+    estimate_detected_amount: Number(shipmentByOrder.get(String(order.id))?.estimate_detected_amount) || null,
   }));
 }
 async function createQuote(req: Request, input: any, user: any): Promise<Record<string, unknown>> {
