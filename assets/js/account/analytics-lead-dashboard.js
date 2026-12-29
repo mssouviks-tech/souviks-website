@@ -634,7 +634,7 @@
     } catch (error) {
       const tr = el("tr");
       const td = el("td", "The master order register could not be loaded. Refresh after confirming staff permissions.", "empty-cell");
-      td.colSpan = 9;
+      td.colSpan = 10;
       tr.appendChild(td);
       clear(trackingBody);
       trackingBody.appendChild(tr);
