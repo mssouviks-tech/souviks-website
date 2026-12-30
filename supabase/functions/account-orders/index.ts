@@ -28,6 +28,197 @@ async function loadOrders(userId: string, includeFailureReason: boolean): Promis
   });
 }
 
+
+function parseDelhiveryTimestamp(value: unknown): string | null {
+  const raw = String(value || "").trim();
+  if (!raw) return null;
+  // Delhivery's B2C tracking timestamps are commonly returned as local IST
+  // timestamps without an explicit offset.
+  const timestampText = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw)
+    ? raw
+    : raw.replace(" ", "T") + "+05:30";
+  const parsed = new Date(timestampText);
+  return Number.isFinite(parsed.getTime()) ? parsed.toISOString() : null;
+}
+
+function mapDelhiveryStatus(status: unknown, instructions: unknown): string | null {
+  const value = (String(status || "") + " " + String(instructions || ""))
+    .toLowerCase()
+    .replace(/[_-]+/g, " ");
+  if (/\b(delivered|delivery successful|delivered to)\b/.test(value)) return "delivered";
+  if (/\b(rto|returned|return to origin|returning to origin|dto)\b/.test(value)) return "returned";
+  if (/\b(out for delivery|out for dispatch|dispatched for delivery|ofd)\b/.test(value)) return "out_for_delivery";
+  if (/\b(undelivered|delivery attempt|ndr|delivery exception|consignee unavailable|address issue|refused)\b/.test(value)) return "exception";
+  if (/\b(picked up|pickup done|pickup complete|collected|shipment picked)\b/.test(value)) return "picked_up";
+  if (/\b(in transit|arrived at|reached|received at|departed|facility|hub|sort center)\b/.test(value)) return "in_transit";
+  if (/\b(manifest|booked|shipment created|waybill generated|order placed)\b/.test(value)) return "booked";
+  return null;
+}
+
+function delhiveryEta(value: unknown): string | null {
+  const raw = String(value || "").trim();
+  const candidate = raw.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(candidate)) return null;
+  const parsed = new Date(candidate + "T00:00:00.000Z");
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === candidate
+    ? candidate
+    : null;
+}
+
+async function syncDelhiveryTracking(shipments: any[], orders: any[]): Promise<void> {
+  const token = (
+    Deno.env.get("DELHIVERY_B2C_API_TOKEN") ||
+    Deno.env.get("DELHIVERY_API_TOKEN") ||
+    ""
+  ).trim();
+  if (!token || !Array.isArray(shipments) || !shipments.length) return;
+
+  const nowMs = Date.now();
+  const syncable = shipments.filter(shipment => {
+    if (!/delhivery/i.test(String(shipment?.carrier || ""))) return false;
+    if (!/^[0-9]{8,20}$/.test(String(shipment?.awb_number || "").trim())) return false;
+    if (["delivered", "returned"].includes(String(shipment?.tracking_status || "").toLowerCase())) return false;
+    const lastSync = Date.parse(String(shipment?.tracking_last_synced_at || ""));
+    return !Number.isFinite(lastSync) || nowMs - lastSync >= 5 * 60 * 1000;
+  });
+  if (!syncable.length) return;
+
+  const waybills = [...new Set(syncable.map(row => String(row.awb_number).trim()))].slice(0, 50);
+  const url = new URL("https://track.delhivery.com/api/v1/packages/json/");
+  url.searchParams.set("waybill", waybills.join(","));
+  let payload: any;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        Authorization: "Token " + token,
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      signal: controller.signal,
+    });
+    if (!response.ok) return;
+    payload = await response.json();
+  } catch {
+    // Carrier outages, invalid credentials and network failures must not make
+    // the customer's order history unavailable.
+    return;
+  } finally {
+    clearTimeout(timeout);
+  }
+
+  const providerRows = Array.isArray(payload?.ShipmentData) ? payload.ShipmentData : [];
+  const providerByAwb = new Map<string, any>();
+  for (const row of providerRows) {
+    const shipment = row?.Shipment || row;
+    const awb = String(shipment?.AWB || shipment?.Waybill || "").trim();
+    if (awb) providerByAwb.set(awb, shipment);
+  }
+  const orderById = new Map<string, any>(
+    orders.map(order => [String(order?.id || ""), order]),
+  );
+  const syncedAt = new Date().toISOString();
+
+  await Promise.all(syncable.map(async shipmentRow => {
+    const awb = String(shipmentRow.awb_number || "").trim();
+    const carrierShipment = providerByAwb.get(awb);
+    if (!carrierShipment) {
+      // A successful batch can omit an unknown/unregistered waybill. Remember
+      // the check to avoid repeating the same carrier request on every page load.
+      try {
+        await supabaseRest(
+          "order_shipments",
+          "PATCH",
+          { order_id: "eq." + String(shipmentRow.order_id) },
+          { tracking_provider: "delhivery", tracking_last_synced_at: syncedAt },
+          "return=minimal",
+        );
+        shipmentRow.tracking_last_synced_at = syncedAt;
+      } catch {
+        // Preserve the stored customer-facing status.
+      }
+      return;
+    }
+    const carrierStatus = carrierShipment?.Status && typeof carrierShipment.Status === "object"
+      ? carrierShipment.Status
+      : {};
+    const rawStatus = String(carrierStatus.Status || "");
+    const instructions = String(carrierStatus.Instructions || "");
+    const mappedStatus = mapDelhiveryStatus(rawStatus, instructions);
+    const statusAt = parseDelhiveryTimestamp(carrierStatus.StatusDateTime);
+    const scanRows = Array.isArray(carrierShipment?.Scans) ? carrierShipment.Scans : [];
+    const latestScan = scanRows
+      .map((scan: any) => scan?.ScanDetail || scan || {})
+      .map((scan: any) => ({
+        at: parseDelhiveryTimestamp(
+          scan.ScanDateTime || scan["Scan DateTime"] || scan["SL Date"] || scan.ScanDate,
+        ),
+        description: String(scan.Instructions || scan.Scan || ""),
+        location: String(scan.Location || scan.City || ""),
+      }))
+      .filter((scan: any) => scan.at)
+      .sort((a: any, b: any) => Date.parse(b.at) - Date.parse(a.at))[0];
+
+    const eventAt = statusAt || latestScan?.at || shipmentRow.tracking_last_event_at || null;
+    const eventDescription = instructions || latestScan?.description || rawStatus;
+    const eventLocation = String(carrierStatus.StatusLocation || latestScan?.location || "");
+    const eta = delhiveryEta(
+      carrierShipment?.ExpectedDeliveryDate ||
+      carrierShipment?.["Expected Delivery Date"] ||
+      carrierShipment?.EDD,
+    );
+    const patch: Record<string, unknown> = {
+      tracking_provider: "delhivery",
+      tracking_last_synced_at: syncedAt,
+    };
+    if (rawStatus) patch.tracking_provider_status = rawStatus.slice(0, 120);
+    if (eventAt) patch.tracking_last_event_at = eventAt;
+    if (eventDescription) patch.tracking_last_event_description = eventDescription.slice(0, 240);
+    if (eventLocation) patch.tracking_last_event_location = eventLocation.slice(0, 120);
+    if (eta) patch.estimated_delivery_date = eta;
+    if (mappedStatus) {
+      patch.tracking_status = mappedStatus;
+      patch.tracking_updated_at = eventAt || syncedAt;
+    }
+
+    try {
+      await supabaseRest(
+        "order_shipments",
+        "PATCH",
+        { order_id: "eq." + String(shipmentRow.order_id) },
+        patch,
+        "return=minimal",
+      );
+      Object.assign(shipmentRow, patch);
+      if (mappedStatus) {
+        const order = orderById.get(String(shipmentRow.order_id));
+        const currentOrderStatus = String(order?.order_status || "").toLowerCase();
+        if (order && !["cancelled", "refunded"].includes(currentOrderStatus)) {
+          const nextOrderStatus = mappedStatus === "delivered"
+            ? "delivered"
+            : ["picked_up", "in_transit", "out_for_delivery"].includes(mappedStatus)
+              ? "dispatched"
+              : null;
+          if (nextOrderStatus && currentOrderStatus !== nextOrderStatus) {
+            await supabaseRest(
+              "orders",
+              "PATCH",
+              { id: "eq." + String(shipmentRow.order_id) },
+              { order_status: nextOrderStatus, updated_at: syncedAt },
+              "return=minimal",
+            );
+            order.order_status = nextOrderStatus;
+          }
+        }
+      }
+    } catch {
+      // Keep serving the most recently saved status if one shipment row fails.
+    }
+  }));
+}
+
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") {
@@ -119,12 +310,13 @@ Deno.serve(async (req: Request) => {
             limit: "20",
           }),
           supabaseRest("order_shipments", "GET", {
-            select: "order_id,carrier,awb_number,tracking_url,tracking_status,estimated_delivery_date,tracking_updated_at,product_invoice_number,product_invoice_uploaded_at,carrier_invoice_uploaded_at",
+            select: "order_id,carrier,awb_number,tracking_url,tracking_status,estimated_delivery_date,tracking_updated_at,tracking_provider,tracking_provider_status,tracking_last_synced_at,tracking_last_event_at,tracking_last_event_description,tracking_last_event_location,product_invoice_number,product_invoice_uploaded_at,carrier_invoice_uploaded_at",
             order_id: "in.(" + orderIds.join(",") + ")",
             limit: "20",
           }),
         ])
       : [[], []];
+    await syncDelhiveryTracking(Array.isArray(shipmentRows) ? shipmentRows : [], orders);
     const freightByOrder = new Map<string, any>();
     const shipmentByOrder = new Map<string, any>();
     for (const freight of Array.isArray(freightRows) ? freightRows : []) {
@@ -190,6 +382,12 @@ Deno.serve(async (req: Request) => {
       tracking_status: shipmentByOrder.get(String(order.id))?.tracking_status || null,
       estimated_delivery_date: shipmentByOrder.get(String(order.id))?.estimated_delivery_date || null,
       tracking_updated_at: shipmentByOrder.get(String(order.id))?.tracking_updated_at || null,
+      tracking_provider: shipmentByOrder.get(String(order.id))?.tracking_provider || null,
+      tracking_provider_status: shipmentByOrder.get(String(order.id))?.tracking_provider_status || null,
+      tracking_last_synced_at: shipmentByOrder.get(String(order.id))?.tracking_last_synced_at || null,
+      tracking_last_event_at: shipmentByOrder.get(String(order.id))?.tracking_last_event_at || null,
+      tracking_last_event_description: shipmentByOrder.get(String(order.id))?.tracking_last_event_description || null,
+      tracking_last_event_location: shipmentByOrder.get(String(order.id))?.tracking_last_event_location || null,
       product_invoice_available: Boolean(shipmentByOrder.get(String(order.id))?.product_invoice_uploaded_at),
       product_invoice_number: shipmentByOrder.get(String(order.id))?.product_invoice_number || null,
       carrier_invoice_available: Boolean(shipmentByOrder.get(String(order.id))?.carrier_invoice_uploaded_at),

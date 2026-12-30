@@ -27,6 +27,9 @@
             trackingLabel: "Shipment tracking",
             trackingButton: "Track shipment",
             trackingPending: "Tracking details will appear after dispatch.",
+            trackingAutoUpdated: "Last checked with courier",
+            trackingLatestEvent: "Latest carrier update",
+            trackingLocation: "Scan location",
             trackingUpdated: "Tracking updated",
             estimatedDelivery: "Estimated delivery",
             carrierInvoiceButton: "Download carrier shipping invoice",
@@ -67,6 +70,9 @@
             trackingLabel: "शिपमेंट ट्रैकिंग",
             trackingButton: "शिपमेंट ट्रैक करें",
             trackingPending: "डिस्पैच के बाद ट्रैकिंग विवरण दिखाई देंगे।",
+            trackingAutoUpdated: "कूरियर से अंतिम बार जाँच",
+            trackingLatestEvent: "कूरियर का नवीनतम अपडेट",
+            trackingLocation: "स्कैन स्थान",
             trackingUpdated: "ट्रैकिंग अपडेट",
             estimatedDelivery: "अनुमानित डिलीवरी",
             carrierInvoiceButton: "कूरियर शिपिंग इनवॉइस डाउनलोड करें",
@@ -107,6 +113,9 @@
             trackingLabel: "শিপমেন্ট ট্র্যাকিং",
             trackingButton: "শিপমেন্ট ট্র্যাক করুন",
             trackingPending: "ডিসপ্যাচের পরে ট্র্যাকিংয়ের তথ্য দেখা যাবে।",
+            trackingAutoUpdated: "কুরিয়ারের সঙ্গে সর্বশেষ যাচাই",
+            trackingLatestEvent: "কুরিয়ারের সর্বশেষ আপডেট",
+            trackingLocation: "স্ক্যানের স্থান",
             trackingUpdated: "ট্র্যাকিং আপডেট",
             estimatedDelivery: "আনুমানিক ডেলিভারি",
             carrierInvoiceButton: "কুরিয়ার শিপিং ইনভয়েস ডাউনলোড করুন",
@@ -131,6 +140,8 @@
     const status = document.getElementById("accountOrdersStatus");
     const refreshButton = document.getElementById("accountOrdersRefresh");
     let pendingRequest = null;
+    let lastRefreshAt = 0;
+    const TRACKING_AUTO_REFRESH_MS = 5 * 60 * 1000;
 
     function element(tag, className, text) {
         const node = document.createElement(tag);
@@ -161,6 +172,19 @@
             }).format(new Date(timestamp));
         } catch {
             return new Date(timestamp).toLocaleDateString();
+        }
+    }
+
+    function dateTimeLabel(value) {
+        const timestamp = Date.parse(String(value || ""));
+        if (!Number.isFinite(timestamp)) return T.unknown;
+        try {
+            return new Intl.DateTimeFormat(document.documentElement.lang || "en-IN", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            }).format(new Date(timestamp));
+        } catch {
+            return new Date(timestamp).toLocaleString();
         }
     }
 
@@ -279,9 +303,21 @@
                     track.rel = "noopener noreferrer";
                     freightArea.appendChild(track);
                 }
-                if (order.tracking_updated_at) {
+                if (order.tracking_last_event_description) {
+                    const eventLabel = T.trackingLatestEvent + ": " + order.tracking_last_event_description +
+                        (order.tracking_last_event_at ? " · " + dateTimeLabel(order.tracking_last_event_at) : "");
+                    freightArea.appendChild(element("p", "account-order-item-meta", eventLabel));
+                }
+                if (order.tracking_last_event_location) {
                     freightArea.appendChild(element("p", "account-order-item-meta",
-                        T.trackingUpdated + ": " + dateLabel(order.tracking_updated_at)));
+                        T.trackingLocation + ": " + order.tracking_last_event_location));
+                }
+                if (order.tracking_last_synced_at) {
+                    freightArea.appendChild(element("p", "account-order-item-meta",
+                        T.trackingAutoUpdated + ": " + dateTimeLabel(order.tracking_last_synced_at)));
+                } else if (order.tracking_updated_at) {
+                    freightArea.appendChild(element("p", "account-order-item-meta",
+                        T.trackingUpdated + ": " + dateTimeLabel(order.tracking_updated_at)));
                 }
             } else {
                 freightArea.appendChild(element("p", "account-order-item-meta", T.trackingPending));
@@ -374,22 +410,25 @@
         return card;
     }
 
-    async function refreshAccountOrders() {
+    async function refreshAccountOrders(options = {}) {
         if (!root) return;
         if (pendingRequest) return pendingRequest;
+        const quiet = options?.quiet === true;
 
         pendingRequest = (async () => {
-            if (loading) {
-                loading.hidden = false;
-                loading.textContent = T.loading;
-            }
-            if (empty) empty.hidden = true;
-            root.hidden = true;
-            root.replaceChildren();
-            setMessage("", "");
-            if (refreshButton) {
-                refreshButton.disabled = true;
-                refreshButton.textContent = T.loading;
+            if (!quiet) {
+                if (loading) {
+                    loading.hidden = false;
+                    loading.textContent = T.loading;
+                }
+                if (empty) empty.hidden = true;
+                root.hidden = true;
+                root.replaceChildren();
+                setMessage("", "");
+                if (refreshButton) {
+                    refreshButton.disabled = true;
+                    refreshButton.textContent = T.loading;
+                }
             }
 
             try {
@@ -400,8 +439,13 @@
                 if (error || !data?.ok || !Array.isArray(data.orders)) {
                     throw new Error("Unable to load account orders");
                 }
+                lastRefreshAt = Date.now();
                 if (loading) loading.hidden = true;
+                // Replace the rendered snapshot only after the new response succeeds.
+                // Quiet polling must not append duplicate order cards every five minutes.
+                root.replaceChildren();
                 if (!data.orders.length) {
+                    root.hidden = true;
                     if (empty) {
                         empty.replaceChildren(
                             element("p", "", T.noOrders),
@@ -415,17 +459,22 @@
                 root.hidden = false;
                 const count = document.getElementById("accountDashboardOrderCount");
                 if (count) count.textContent = String(data.orders.length);
-            } catch {
-                if (loading) loading.hidden = true;
-                setMessage(T.loadFailed, "error");
-                if (empty) empty.hidden = true;
-                const retry = element("button", "btn btn-secondary account-order-retry", T.refresh);
-                retry.type = "button";
-                retry.addEventListener("click", () => refreshAccountOrders());
-                root.replaceChildren(retry);
-                root.hidden = false;
+            } catch (error) {
+                if (!quiet) {
+                    if (loading) loading.hidden = true;
+                    setMessage(T.loadFailed, "error");
+                    if (empty) empty.hidden = true;
+                    const retry = element("button", "btn btn-secondary account-order-retry", T.refresh);
+                    retry.type = "button";
+                    retry.addEventListener("click", () => refreshAccountOrders());
+                    root.replaceChildren(retry);
+                    root.hidden = false;
+                } else if (window.SouviksErrors?.log) {
+                    window.SouviksErrors.log("[Souviks Account Orders] Quiet shipment refresh failed.", error, "warn");
+                }
             } finally {
-                if (refreshButton) {
+                lastRefreshAt = Date.now();
+                if (!quiet && refreshButton) {
                     refreshButton.disabled = false;
                     refreshButton.textContent = T.refresh;
                 }
@@ -437,4 +486,18 @@
 
     if (refreshButton) refreshButton.addEventListener("click", refreshAccountOrders);
     window.refreshAccountOrders = refreshAccountOrders;
+
+    function isOrdersViewVisible() {
+        return Boolean(root && root.isConnected && !root.hidden &&
+            document.visibilityState === "visible" && root.getClientRects().length);
+    }
+
+    function refreshTrackingWhenDue() {
+        if (!isOrdersViewVisible() || Date.now() - lastRefreshAt < TRACKING_AUTO_REFRESH_MS) return;
+        void refreshAccountOrders({ quiet: true });
+    }
+
+    window.setInterval(refreshTrackingWhenDue, TRACKING_AUTO_REFRESH_MS);
+    document.addEventListener("visibilitychange", refreshTrackingWhenDue);
+    window.addEventListener("focus", refreshTrackingWhenDue);
 })();
