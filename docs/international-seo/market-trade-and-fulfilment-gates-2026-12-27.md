@@ -297,7 +297,6 @@ This refresh supersedes the destination summary above where the earlier evidence
 - Kenya Revenue Authority — how to import and documents for clearance: https://www.kra.go.ke/individual/importing/learn-about-importation/how-to-import
 - Kenya Bureau of Standards — PVoC Manual Version 15 (19 February 2026), including automotive-parts scope, zone allocation, Free Sale Certificate, test pathway and exemptions: https://inspection.kebs.go.ke/wp-content/uploads/2026/10/PVoC-Manual-Version-15-1.pdf
 - Kenya Bureau of Standards — PVoC application / contractor information: https://inspection.kebs.go.ke/pvoc-services/
-- Kenya Bureau of Standards — PVoC exemption guidance: https://www.kebs.org/pvoc-exemptions/
 - Kenya Revenue Authority — Finance Act 2026 import documentation requirement (effective 1 September 2026; five-year retention): https://www.kra.go.ke/finance-act-2026-what-it-means-for-you?tmpl=component
 - India DGFT — IEC / annual update provisions: https://content.dgft.gov.in/Website/dgftprod/c5ccbcbf-d61e-4279-abe7-ce2c6c99d62d/FTP%20Chapter%202%20updated%20as%20on%2031032021.pdf
 - CBIC — CGST Rules, Rule 96, refund of IGST paid on exported goods: https://taxinformation.cbic.gov.in/content-page/explore-rules/1000492/1000001/export%20duty/RULES
