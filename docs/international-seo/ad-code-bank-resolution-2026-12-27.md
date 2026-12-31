@@ -49,7 +49,7 @@ CBIC Circular No. 51/2026-Customs (F.No.450/145/2023-Cus IV) introduced API-base
 - Circular text copy for reference: https://www.caalley.com/cus26/Circular-No-51-2026.pdf
 - ICEGATE registration advisories: https://www.icegate.gov.in/advisories/registration
 
-**Effect for Souviks:** Union Bank being on the active list makes an API-validation route worth testing first. The circular does not compel the bank to waive its own risk policy or create an AD Code if the required bank-side relationship is not issued/mapped. The branch must confirm the exact reason for the one-year condition and whether it can validate the existing account / exporter linkage through its connected ICEGATE process.
+**Effect for Souviks:** ICICI Bank's inclusion on the active list makes its integrated API-validation route a relevant discussion point for the January meeting. The circular does not compel ICICI to approve the account, waive its own risk policy or create an AD Code if the required bank-side relationship is not issued/mapped. ICICI must confirm whether it can validate the exact account / exporter linkage through its connected ICEGATE process.
 
 ### Multiple AD Codes and customs-port registration
 
@@ -57,7 +57,7 @@ CBIC/DGoS Advisory 10/2022 dated 14 June 2022 states that an AD Code with its as
 
 - DGoS / ICES Advisory 10/2022 (hosted by Chennai Customs): https://chennaicustoms.gov.in/wp-content/uploads/2024/12/ICES-Advisory-No-10_2022-1.pdf
 
-This is a legitimate contingency if Union Bank does not approve the existing account: Souviks may evaluate a separate account and AD Code with another authorised dealer bank, while keeping the **same IEC/proprietorship**. Before acting, obtain written confirmation from the proposed bank and the accountant/Customs broker on KYC, business-account eligibility, forex charges, designated remittance routing, EDPMS handling, account-name/PAN/IEC matching and ICEGATE registration. Do not use another company's AD Code, IEC or bank account as a workaround.
+This is a contingency if ICICI cannot support the existing account or issue/map the required AD Code: Souviks may evaluate a separate account and AD Code with another authorised dealer bank, while keeping the **same IEC/proprietorship**. Before acting, obtain written confirmation from the proposed bank and the accountant/Customs broker on KYC, business-account eligibility, forex charges, designated remittance routing, EDPMS handling, account-name/PAN/IEC matching and ICEGATE registration. Do not use another company's AD Code, IEC or bank account as a workaround.
 
 ## 3. Do not confuse ICEGATE's two bank-account categories
 
