@@ -6,7 +6,7 @@
 
 ## 1. Decision
 
-<status>HOLD — 0/30 export-approved</status>
+**Decision: HOLD — 0/30 export-approved.**
 
 All 30 pilot candidates remain **HOLD — NOT EXPORT APPROVED**. The current CSV supports an evidence-completeness assessment, not a commercial export release. The fact that a row is active, has an image, has a domestic selling price, or carries an approved Indian HSN does not establish that the goods are physically available, new, correctly fitted, origin-documented, export-priced, export-classified or serviceable to a destination.
 
