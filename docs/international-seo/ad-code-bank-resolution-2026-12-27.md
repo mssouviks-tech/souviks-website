@@ -1,19 +1,42 @@
 # AD Code — Bank Resolution and Export-Courier Gate
 
-**Evidence date:** 27 December 2026  
+**Research baseline:** 27 December 2026  
+**Status refresh:** 1 January 2027  
 **Classification:** Internal operational/compliance research. Not a legal opinion or instruction to open a new bank account.
 
-## 1. Current Souviks position
+## 1. Current Souviks position — 1 January 2027
 
-- The 5 December 2026 Union Bank escalation asked for an exception to the branch's stated one-year current-account tenure policy. The connected mailbox search through 27 December found no bank response.
-- The account's reported age at the time was approximately six months. The one-year requirement is a **Union Bank internal acceptance condition reported by the branch**, not a minimum tenure rule located in the Customs / ICEGATE materials reviewed here.
-- A valid AD Code / designated foreign-remittance bank arrangement remains unconfirmed. Do not file a shipping bill or dispatch another goods export on the assumption that an IEC and a courier booking alone satisfy the export-bank registration steps.
+- The owner confirms that discussions with Union Bank have fallen through. Treat the Union Bank route as closed for planning purposes; do not keep the old one-year-tenure exception request as an active action.
+- Souviks plans to initiate discussions with **ICICI Bank during the week beginning 4 January 2027**. This is the selected next bank route, not yet a bank approval or issued AD Code.
+- The reported Union Bank one-year current-account tenure condition was a bank/branch acceptance position, not a minimum tenure rule identified in the Customs / ICEGATE sources reviewed. Do not assume ICICI applies the same restriction, but do not assume that it waives it either.
+- ICEGATE's Active INC and ADC Bank List dated 13 October 2026 includes **ICICI Bank Limited**. This establishes that ICICI appears on the published active bank-integration list; it does not prove that a particular ICICI branch/account has approved Souviks or that an AD Code has been generated and registered.
+- ICICI's public Trade One View documentation says the dashboard can generate an AD Code letter, show trade transaction status and due dates, track pending trade compliances, and show inward remittances pending settlement. ICICI also documents export-proceeds remittance processing and availability of Bank Inward Remittance Certificates (BIRCs). These are published product capabilities, not confirmation that Souviks is eligible or already activated.
+- Bank acceptance, current-account-age eligibility, any exception, AD Code issuance, ICEGATE registration, the correct Customs location, fees, service timelines, and courier/air/sea route support remain unverified.
+- A valid AD Code / designated Foreign Remittance Account remains unconfirmed. Do not file a shipping bill or dispatch a new goods export on the assumption that an IEC and courier booking alone satisfy the export-bank registration steps.
 
 ## 2. New ICEGATE / CBIC evidence
 
-### Union Bank is listed as active for ICEGATE's INC/ADC integration
+### ICICI Bank is listed as active for ICEGATE's INC/ADC integration
 
-ICEGATE's **Active INC and ADC Bank List**, dated 13 October 2026, lists **Union Bank** in its active list (31 banks). This means it is included in ICEGATE's active bank-integration list; it does **not** mean the branch has agreed to issue an AD Code for Souviks or that the account has passed a live API check.
+ICEGATE's **Active INC and ADC Bank List**, dated 13 October 2026, lists **ICICI Bank Limited** in its active list. This makes ICICI a viable bank to approach for the bank-integrated ICEGATE route. It does **not** mean the proposed branch has agreed to onboard Souviks, that a current account is eligible, or that an AD Code has been issued or registered.
+
+- ICEGATE registration advisories and active/inactive bank lists: https://www.icegate.gov.in/advisories/registration
+- Direct ICEGATE PDF: https://www.icegate.gov.in/sites/default/files/2026-10/Active%20INC%20and%20ADC%20Bank%20List.pdf
+
+### ICICI's published trade-banking capabilities
+
+ICICI's public Digital Trade Solutions page states that Trade One View can generate an AD Code letter, display trade transaction status and due dates, track pending trade compliances, display inward remittances pending settlement, and provide transaction advice / SWIFT copies. The same page describes activation through Corporate Internet Banking or InstaBIZ and online inward-remittance settlement.
+
+ICICI's public Remittances page says inward trade remittances can be credited to a business/current account against the required documents, and exporters can request a Bank Inward Remittance Certificate (BIRC). Its general export-remittance document list includes the export invoice, shipping bill, bill of lading / airway bill and purpose code, with additional documents depending on the transaction.
+
+- ICICI Digital Trade Solutions / Trade One View: https://www.icici.bank.in/business-banking/trade-solutions/digital-trade-solutions
+- ICICI Trade Remittances: https://www.icici.bank.in/business-banking/trade-solutions/remittances
+
+**Boundary:** The public pages do not state a current-account minimum age, confirm an exception for a recently opened account, or set out the precise branch-level AD Code issuance checklist for this proprietorship. Ask ICICI to confirm these in writing before opening/moving accounts or incurring charges.
+
+### Historical Union Bank position — closed route
+
+The 5 December 2026 Union Bank escalation sought an exception to a reported one-year current-account tenure condition. The mailbox search through 27 December found no written response. The owner subsequently confirmed that discussions with Union Bank fell through. The Union Bank route is retained here as historical context only; no further Union Bank exception/API chase is planned.
 
 - ICEGATE registration advisories (includes the 13 October 2026 active/inactive bank list): https://www.icegate.gov.in/advisories/registration
 - Direct ICEGATE PDF: https://www.icegate.gov.in/sites/default/files/2026-10/Active%20INC%20and%20ADC%20Bank%20List.pdf
@@ -69,19 +92,18 @@ For Souviks' goods exports:
 - Full export value must be realised and repatriated within **nine months from shipment** for goods. Where the export is invoiced and/or settled in INR, the period is **twelve months from shipment**. An AD may extend the period on a reasoned exporter request if satisfied.
 - The AD bank must satisfy itself about the genuineness of the export transaction and update/close the EDPMS entry when crediting export proceeds. For a shipping bill value up to ₹10 lakh, the regulation permits EDPMS closure based on an exporter declaration of full or partial realisation, subject to the AD's process.
 - When an export advance is received, the advance and export proceeds are to be routed through the same AD. A different AD may be used if the exporter intimates both the existing and new AD banks.
-- The AD is required to publish its trade-related policy and main SOP for export/import transactions. Request Union Bank's written policy / applicable circular behind the reported one-year current-account condition.
+- The AD is required to publish its trade-related policy and main SOP for export/import transactions. Ask ICICI to confirm its written export-trade policy, applicable account-age criteria, and the current process for AD Code issuance / registration.
 
 This matters to pricing and cash-flow assumptions: do not use the superseded 2015 framework or a generic “one-year realisation” assumption for 2026 transactions. The standard period and the INR invoicing/settlement period differ.
 
-### Union Bank's published SOP — what it does and does not establish
+### Historical Union Bank policy note
 
-The bank's publicly accessible *Gist of SOP on handling of Export and Import transactions* is useful for a focused written escalation:
+The earlier review of Union Bank's published *Gist of SOP on handling of Export and Import transactions* found that:
+- Section 17.7 includes controls for newly opened current accounts up to six months in an import-remittance section; this is not a general AD Code issuance rule.
+- Section 14.3 contains a six-month regular-customer condition for a particular export-document regularisation case; this is not a general one-year AD Code rule.
+- The published SOP review did not locate a blanket one-year account-tenure condition for export AD Code registration.
 
-- The document includes controls for **newly opened current accounts up to six months** in its import-remittance section (section 17.7). That is not an AD Code issuance rule and does not prove the Souviks account is eligible; it is a distinct transaction-control provision.
-- It contains a **six-month regular-customer** condition in section 14.3 for a particular regularisation case involving export shipping documents sent directly to the overseas consignee. That is not a general one-year current-account rule for AD Code registration.
-- A search of the published SOP did not locate a blanket one-year account-tenure condition for export AD Code registration. This is not conclusive proof no separate branch/internal policy exists; Union Bank should be asked to identify the exact circular/policy and the competent authority that approved it.
-
-The appropriate escalation is therefore to ask Union Bank for (a) the exact policy clause and whether it applies to issuing/mapping an AD Code or only to a specific transaction/limit, (b) the bank's API-validation outcome under the current ICEGATE integration process and the 1 December CBIC circular, and (c) whether the existing account can be supported subject to account/IEC/PAN KYC and export monitoring. Do not state that the bank is legally required to waive its internal threshold.
+This analysis is retained only to avoid mischaracterising the old Union Bank discussion. It is not an active escalation item, and it does not establish ICICI's policy.
 
 Sources:
 - RBI, FEMA 23(R)/2026-RB, amended to 2 November 2026: https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13277&Mode=0
@@ -93,19 +115,45 @@ Sources:
 
 | Priority | Action | Proof required | Decision |
 |---|---|---|---|
-| P0 | Ask Union Bank's designated trade-finance / AD branch to verify the existing account under ICEGATE's current API-linked process and state the precise reason for refusing the AD Code before one year | Written branch response; bank/IFSC/account-holder/IEC/PAN mapping confirmation; any API validation error or rejection reason | Continue with Union Bank only if it will issue/map the code and support export proceeds |
-| P0 | If Union Bank's one-year rule remains firm, obtain a written checklist from 2–3 active ICEGATE-integrated AD banks before opening any new account | Written confirmation of business-current-account opening conditions, age policy (if any), AD Code issuance, charges, remittance handling and ICEGATE linkage | Compare genuine bank options; no account opening until owner approval |
-| P0 | Ask ICEGATE / Customs broker which Customs location should be selected for the first AD Code registration | Broker-confirmed port code; account class and document route | Register at one suitable port; the registered AD Code is then available across Customs locations under Advisory 10/2022 |
-| P0 | Distinguish the Foreign Remittance Account from Refund/Incentive Account and validate the bank arrangement for Souviks' IGST-paid export route | ICEGATE screenshots/status for both account categories; accountant's written route | Do not mistake refund-account setup for AD Code completion |
+| P0 | Hold the ICICI meeting with the branch trade-finance / export desk and obtain an explicit account-tenure / eligibility decision for Souviks' existing current account; ask whether a new ICICI current account is required and whether any exception is possible | Written checklist or email from the authorised trade desk; account-age rule, eligibility, required average balance, charges and approving authority | Do not open or move an account until owner has reviewed the full costs and conditions |
+| P0 | Confirm that ICICI will issue the AD Code letter for the exact IEC/PAN/account-holder profile and explain whether it is generated through Trade One View after bank-side activation | Bank-issued AD Code letter or written process steps; confirmation of exact account, IFSC, branch and IEC/PAN mapping | Treat the bank gate as open until the letter is issued and the details match |
+| P0 | Confirm the bank-integrated ICEGATE route and get support for registering the Foreign Remittance Account at the correct Customs location | ICICI trade desk confirmation; broker-confirmed Customs location / port code; ICEGATE status showing the Foreign Remittance Account and Customs status | Do not confuse an issued bank letter with completed ICEGATE registration |
+| P0 | Separately confirm the Refund/Incentive Account requirement for the chosen IGST-paid/refund route | Accountant's written route and ICEGATE account-category status, where applicable | Keep incentive/refund setup separate from AD Code completion |
+| P0 | Confirm export-proceeds operations: inward remittance credits, purpose codes, BIRC, EDPMS monitoring/closure, export advance handling, realisation due dates, FX spread, fees and escalation owner | Current ICICI tariff / service schedule; sample process or written service note; named branch / trade-ops contact | Bank route must support the whole export receivable lifecycle, not only issue a letter |
+| P0 | Confirm courier, air and sea-freight documentation and filing support, including who enters the AD Code on ECCS / shipping bill filings | Written carrier / customs-broker workflow, acceptable document checklist and named-lane confirmation | No dispatch on an assumed courier exemption or generic bank statement |
 | P0 | Reconcile the Kenya Tata 407 dispatch with the actual exporter, courier and customs filings | AWB, GST/commercial invoice, packing list, CBE/CSB or shipping bill, LEO/clearance evidence, AD Code used, proof of delivery and bank proceeds route | Record as export only after the actual filing path and destination are evidenced |
 | P1 | After the AD Code is registered, verify status at Customs in ICEGATE and test the first export with the broker before handing over cargo | ICEGATE Customs status; accepted shipping-bill/CSB filing path; bank's confirmation of remittance monitoring | Enable controlled shipment dispatch |
 
-## 7. Boundaries and no-go rules
+## 7. ICICI discussion agenda — week beginning 4 January 2027
 
-- Do not claim the Union Bank one-year requirement is a government regulation; the evidence currently identifies it as a branch/bank policy communicated to Souviks.
+Use the separate [ICICI Bank discussion checklist](icici-bank-discussion-checklist-2027-01-01.md) as the meeting sheet. The meeting should produce a written answer to each of the following, not a verbal “we can look into it”:
+
+1. **Existing current-account eligibility:** Does ICICI accept Souviks' existing current account for export AD Code issuance, and does the account age matter? If a new ICICI account is required, state the exact minimum age (if any), initial funding / average-balance requirements, account charges, and whether an exception can be approved.
+2. **Bank-side issuance:** Can the trade desk issue an AD Code letter for the existing IEC and matching PAN/account-holder details? Is Trade One View activation required, and who activates it?
+3. **ICEGATE registration:** Which bank branch, IFSC, AD Code and Customs location will appear? Is the bank's API integration currently live for this workflow? Who handles failed name/PAN/IEC or account validation?
+4. **Two ICEGATE account categories:** Confirm the Foreign Remittance Account (AD Code) process separately from the Refund/Incentive Account process for the accountant's IGST-paid/refund route.
+5. **Export proceeds:** Confirm inward remittance handling, acceptable payment references / purpose codes, BIRC issuance, EDPMS bill tracking and closure, advance-payment routing, current realisation deadlines and escalation contacts.
+6. **Modes and documents:** Confirm support for courier exports through ECCS and cargo exports by air/sea; identify any additional documents or operating restrictions for small shipments.
+7. **Commercial terms:** Obtain the current schedule for inward-remittance fees, SWIFT/intermediary deductions, FX conversion spread, BIRC / document charges, account maintenance, minimum balances and trade-platform charges.
+8. **Service ownership:** Obtain named branch and trade-operations contacts, process SLA, escalation path, and written list of documents still outstanding.
+
+### Minimum evidence to close the bank gate
+
+- An ICICI-issued AD Code letter with the correct legal exporter, IEC/PAN and bank-account/branch details.
+- ICEGATE evidence that the **Foreign Remittance Account (AD Code)** is registered and shows the correct Customs status at the selected location.
+- Separate Refund/Incentive Account evidence if required for the accountant-approved tax/refund route.
+- Written confirmation of export inward-remittance handling, BIRC availability, EDPMS monitoring and the bank's document / fee schedule.
+- Customs broker and authorised courier confirmation that the planned courier or cargo filing can use the registered AD Code and exporter details.
+
+A Trade One View feature description, a verbal assurance, or a bank-issued letter without the corresponding ICEGATE Customs registration is not enough to mark the gate passed.
+
+## 8. Boundaries and no-go rules
+
+- The Union Bank one-year condition is historical context only. Do not transfer it to ICICI or describe it as a government regulation.
 - Do not claim CBIC's API automation waives bank KYC, IEC/PAN linkage or the bank's issuance/approval of the AD Code.
-- Do not open a second current account, switch banks, incur account fees or transfer export proceeds without the owner's approval.
+- Do not open a new current account, switch banks, incur account fees, move export proceeds or change the designated AD without the owner's explicit approval and accountant review.
 - Do not use a third party's AD Code, IEC or bank account to route Souviks' goods.
 - Do not treat the Kenya buyer's dispatch email as proof of a compliant export or as an export precedent until the AWB and actual customs declaration are obtained.
 - The public export pages remain unchanged. No blanket lane, customs or DDP promise is authorised by this note.
+- ICICI is the selected next discussion route, not an approved bank arrangement. Do not claim AD Code readiness until bank issuance and ICEGATE Customs registration evidence are retained.
 
