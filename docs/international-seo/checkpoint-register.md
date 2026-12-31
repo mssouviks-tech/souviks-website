@@ -10,7 +10,7 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 | CP-03 Global export architecture and RFQ | 11–24 Jan | In Progress — multilingual hub deployed; long-RFQ persistence fixed; PR #310 category links and PR #316 cache-version correction merged; end-to-end email/analytics and manual accessibility tests remain | English/Hindi/Bengali export pages; worldwide destination intake with 249 ISO suggestions; request-only Incoterm preference; rate-limited lead record before EmailJS; same-reference retry; 3,800-character lead-summary guard; translated privacy disclosures and explicit error/pending UI states; responsive, mailbox-delivery and staff privacy/accessibility evidence |
 | CP-04 Product/content rollout | 25 Jan–7 Feb | In Progress — two internal buyer-guide drafts prepared; internal technical review and publication approval pending | Only approved SKU/product data published; two expert-reviewed technical guides; unique destination context; internal links; no unsupported technical or authorisation claims |
 | CP-05 Technical SEO QA | 8–21 Feb | In Progress — live export-page crawl/metadata/sitemap checks passed; Google index and manual device/assistive QA still open | HTTP 200, indexable, self-canonical, correct sitemap, valid reciprocal hreflang only for genuinely equivalent language/region variants; avoid creating thin country clones, accurate schema, mobile RFQ, privacy/security, analytics and performance evidence |
-| CP-06 Launch readiness | Before 22 Feb | Blocked until all operational gates pass | Commercial, product, compliance, fulfilment, digital and claims gates approved |
+| CP-06 Launch readiness | Before 22 Feb | Blocked — Union Bank route fell through; ICICI discussions are planned for the week beginning 4 Jan 2027. No AD Code issuance / ICEGATE registration evidence yet. | Commercial, product, compliance, fulfilment, digital and claims gates approved; bank-issued AD Code and active ICEGATE Foreign Remittance Account evidenced |
 | CP-07 Controlled launch | 22 Feb–14 Mar | Not Started | Launch only after CP-06; baseline scorecard by market; end-to-end RFQ traceability |
 | CP-08 Observation | 15 Mar–13 May | Not Started | Hold scope steady for ~60 days; weekly technical/indexing/RFQ failure review; monthly country, lead-quality, quotation, order and margin review |
 | CP-09 Expansion decision | After observation | Not Started | Separate Continue / Scale / Hold / Stop decision for each market using qualified enquiries, quote-to-order, contribution margin and compliance/fulfilment evidence |
@@ -122,7 +122,7 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Confirm delivery, actual consignee country/address, carrier and tracking evidence; obtain the promised additional Tata 407 parts list.
 - [ ] Obtain installation feedback on booster and master cylinder before using the drawing as fitment or technical evidence.
 - [ ] Reconcile the dispatch to invoice, packing list, transport document, export declaration/shipping bill or courier-export record, payment, Incoterm, declared value and AD Code/customs evidence. The email alone does not prove export clearance.
-- [x] Record the 5 December Union Bank AD Code exception request; the connected mailbox search through 27 December found no written bank response.
+- [x] Record the 5 December Union Bank AD Code exception request; the connected mailbox search through 27 December found no written bank response. Owner confirmed on 1 January 2027 that discussions with Union Bank fell through; this route is closed for planning.
 - [x] Record owner update on 27 December: AD Code work is expected to be resolved soon.
 - [ ] Confirm AD Code issuance / ICEGATE Foreign Remittance Account registration with bank or ICEGATE evidence; until confirmed, retain the AD Code gate as pending.
 
@@ -132,17 +132,34 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [x] Check CBIC Circular 51/2026-Customs dated 1 December 2026: integrated banks can complete API-based account/IEC/PAN/AD Code verification; successful applications are auto-approved by ICEGATE. This does not override the bank's own policy or create an AD Code without bank-side issuance/mapping.
 - [x] Confirm DGoS/ICES Advisory 10/2022: multiple AD Codes and associated accounts may be registered against one IEC, with each code registered at one Customs port and made available across Customs locations.
 - [x] Confirm ECCS requires authorised couriers to enter a valid ICEGATE-registered AD Code for CBE/CSB filing; AD Code is not avoided simply by sending a parcel by courier.
-- [ ] Obtain the bank's written response to the 5 December escalation, including the API-validation result and written reason / clause for the reported one-year account-age restriction. The owner expects the AD Code work to be resolved soon, but no issuance/registration evidence is yet on record.
-- [ ] If Union Bank declines, compare alternative active AD banks' current-account eligibility, fees, AD Code issuance, remittance and EDPMS handling; owner approval is required before opening a second account.
+- [x] Close the Union Bank escalation after the owner confirmed on 1 January 2027 that the discussion route fell through; no written response was found in the prior mailbox review.
+- [x] Select ICICI Bank as the next bank discussion route for the week beginning 4 January 2027.
+- [ ] Obtain ICICI's written decision on existing current-account eligibility, account-age restrictions / exception path, AD Code letter issuance, Trade One View activation, fees and service SLA.
+- [ ] Confirm ICICI's active bank-integration workflow and obtain the bank-issued AD Code letter plus correct account / branch / IFSC / IEC / PAN mapping.
+- [ ] Register the Foreign Remittance Account (AD Code) in ICEGATE and retain evidence of Customs status; keep Refund/Incentive Account as a separate check.
 - [ ] Confirm separate ICEGATE Foreign Remittance Account (AD Code) and Refund/Incentive Account requirements with the accountant for the intended IGST-paid route.
 - [ ] Reconcile the Kenya Tata 407 dispatch to actual AWB, CBE/CSB or shipping bill, LEO / customs clearance, exporter IEC, AD Code, invoice, packing list, payment route and proof of delivery before recording a compliant export.
+
+## ICICI Bank discussion preparation — 1 January 2027
+
+- [x] Record owner decision: Union Bank discussions fell through; ICICI is the next bank route, with talks expected during the week beginning 4 January 2027.
+- [x] Verify ICEGATE's Active INC and ADC Bank List dated 13 October 2026 includes ICICI Bank Limited. Active-list inclusion is bank-integration evidence only; it is not approval for Souviks.
+- [x] Verify ICICI's public Trade One View material says its dashboard can generate an AD Code letter, show trade status / due dates, track pending compliance and display inward remittances.
+- [x] Verify ICICI's public trade-remittance material documents inward export proceeds, BIRC requests and an indicative export-document set (invoice, shipping bill, transport document and purpose code).
+- [x] Prepare [ICICI Bank discussion checklist](icici-bank-discussion-checklist-2027-01-01.md).
+- [ ] Confirm existing account eligibility, any minimum age / exception, balance requirement, fees and whether a new account is needed.
+- [ ] Confirm bank-side issuance and ICEGATE Foreign Remittance Account registration; verify Customs status and selected port/location.
+- [ ] Confirm separate Refund/Incentive Account requirements for the accountant-approved IGST-paid/refund route.
+- [ ] Obtain written export-remittance, BIRC, EDPMS, advance-payment, courier / air / sea support and service-SLA details.
+- [ ] Do not mark CP-06 complete or dispatch a new export until AD Code and Customs registration evidence, product readiness, destination compliance and lane-specific carrier confirmation pass.
 
 ## FEMA 2026 export proceeds — 27 December 2026
 
 - [x] Recheck RBI's new FEMA 23(R)/2026-RB Regulations (effective 1 October 2026; amended 2 November 2026): EDF at export; nine-month goods realisation window; twelve months where invoiced and/or settled in INR; reasoned extension may be granted by AD.
 - [x] Confirm export advance and proceeds must route through the same AD unless the exporter intimates both the existing and new AD banks of the change.
 - [x] Review Union Bank's published Gist of SOP: the available six-month current-account control relates to import remittances, and the six-month customer relationship provision relates to a separate shipping-document regularisation case; neither establishes a blanket one-year AD Code issuance rule.
-- [ ] Ask Union Bank for the exact internal policy clause, scope, competent approval and API-validation result for the reported one-year restriction.
+- [x] Archive Union Bank's reported one-year restriction as historical only; do not treat it as a government rule or assume it applies to ICICI.
+- [ ] Ask ICICI for its current published trade-export SOP and written account-tenure / AD Code issuance criteria.
 - [ ] Apply the correct realisation deadline (nine months or INR case twelve months) and designated AD monitoring to every export quotation and receivable tracker, with accountant validation.
 
 ## Product-condition policy — 28 December 2026
