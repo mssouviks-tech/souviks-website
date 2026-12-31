@@ -62,7 +62,7 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 ## Owner confirmations received — 23 December 2026
 
 - [x] Main catalogue primary; imported-source backorder items allowed up to 45 days.
-- [x] IEC active; AD Code in process; IGST payment followed by refund.
+- [x] IEC active; as of the 23 December owner confirmation, AD Code work was in progress through the then-current bank route; that Union Bank route subsequently fell through on 1 January 2027 and ICICI is now the next discussion track. IGST payment followed by refund remains the owner's intended tax route, subject to accountant / broker confirmation.
 - [x] Delhivery intended freight provider for courier, air and sea quotes, subject to lane checks.
 - [x] INR/USD, SKU-specific MOQ, advance payment, 15-day validity, buyer-selectable feasible Incoterms.
 - [x] info@souviks.co.in receives enquiries; Souvik monitors export enquiries, initial acknowledgement target is within two hours, and internal team verifies fitment.
@@ -123,12 +123,12 @@ Statuses: **In Progress**, **Blocked**, **Pending Review**, **Passed**, **Failed
 - [ ] Obtain installation feedback on booster and master cylinder before using the drawing as fitment or technical evidence.
 - [ ] Reconcile the dispatch to invoice, packing list, transport document, export declaration/shipping bill or courier-export record, payment, Incoterm, declared value and AD Code/customs evidence. The email alone does not prove export clearance.
 - [x] Record the 5 December Union Bank AD Code exception request; the connected mailbox search through 27 December found no written bank response. Owner confirmed on 1 January 2027 that discussions with Union Bank fell through; this route is closed for planning.
-- [x] Record owner update on 27 December: AD Code work is expected to be resolved soon.
+- [x] Record owner update on 27 December: AD Code work was expected to be resolved soon at that time. Superseded by the 1 January owner update that the Union Bank discussions fell through and ICICI is the next route.
 - [ ] Confirm AD Code issuance / ICEGATE Foreign Remittance Account registration with bank or ICEGATE evidence; until confirmed, retain the AD Code gate as pending.
 
-## India AD Code bank resolution — 27 December 2026
+## Historical India AD Code / ICEGATE research — 27 December 2026
 
-- [x] Check ICEGATE's 13 October 2026 active INC/ADC bank list: Union Bank is listed as active/integrated.
+- [x] Historical check: ICEGATE's 13 October 2026 active INC/ADC bank list includes Union Bank. This does not keep Union Bank as an active Souviks route; the owner closed that route on 1 January 2027.
 - [x] Check CBIC Circular 51/2026-Customs dated 1 December 2026: integrated banks can complete API-based account/IEC/PAN/AD Code verification; successful applications are auto-approved by ICEGATE. This does not override the bank's own policy or create an AD Code without bank-side issuance/mapping.
 - [x] Confirm DGoS/ICES Advisory 10/2022: multiple AD Codes and associated accounts may be registered against one IEC, with each code registered at one Customs port and made available across Customs locations.
 - [x] Confirm ECCS requires authorised couriers to enter a valid ICEGATE-registered AD Code for CBE/CSB filing; AD Code is not avoided simply by sending a parcel by courier.
