@@ -31,6 +31,7 @@
             trackingAwaitingCarrier: "AWB not yet registered with Delhivery",
             trackingNotConfigured: "Courier tracking is not configured",
             trackingCheckFailed: "Courier status could not be refreshed. Try again later.",
+            documentsHeading: "Documents",
             trackingLatestEvent: "Latest carrier update",
             trackingLocation: "Scan location",
             trackingUpdated: "Tracking updated",
@@ -77,6 +78,7 @@
             trackingAwaitingCarrier: "AWB अभी Delhivery में दर्ज नहीं हुआ है",
             trackingNotConfigured: "कूरियर ट्रैकिंग कॉन्फ़िगर नहीं है",
             trackingCheckFailed: "कूरियर की स्थिति अपडेट नहीं हो सकी। बाद में फिर प्रयास करें।",
+            documentsHeading: "दस्तावेज़",
             trackingLatestEvent: "कूरियर का नवीनतम अपडेट",
             trackingLocation: "स्कैन स्थान",
             trackingUpdated: "ट्रैकिंग अपडेट",
@@ -123,6 +125,7 @@
             trackingAwaitingCarrier: "AWB এখনও Delhivery-তে নথিভুক্ত হয়নি",
             trackingNotConfigured: "কুরিয়ার ট্র্যাকিং কনফিগার করা নেই",
             trackingCheckFailed: "কুরিয়ারের অবস্থা আপডেট করা যায়নি। পরে আবার চেষ্টা করুন।",
+            documentsHeading: "নথিপত্র",
             trackingLatestEvent: "কুরিয়ারের সর্বশেষ আপডেট",
             trackingLocation: "স্ক্যানের স্থান",
             trackingUpdated: "ট্র্যাকিং আপডেট",
@@ -384,7 +387,7 @@
 
         if (order.payment_status === "paid" && (order.product_invoice_available || order.invoice_status)) {
             const documents = element("section", "account-order-panel");
-            documents.appendChild(element("h4", "account-order-panel-title", "Documents"));
+            documents.appendChild(element("h4", "account-order-panel-title", T.documentsHeading));
 
             if (order.product_invoice_available) {
                 if (order.product_invoice_number) {

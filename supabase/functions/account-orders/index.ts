@@ -47,11 +47,12 @@ function mapDelhiveryStatus(status: unknown, instructions: unknown): string | nu
     .replace(/[_-]+/g, " ");
   if (/\b(delivered|delivery successful|delivered to)\b/.test(value)) return "delivered";
   if (/\b(rto|returned|return to origin|returning to origin|dto)\b/.test(value)) return "returned";
-  if (/\b(out for delivery|out for dispatch|dispatched for delivery|ofd)\b/.test(value)) return "out_for_delivery";
+  if (/\b(out for delivery|out for dispatch|dispatched for delivery|dispatched|ofd)\b/.test(value)) return "out_for_delivery";
   if (/\b(undelivered|delivery attempt|ndr|delivery exception|consignee unavailable|address issue|refused)\b/.test(value)) return "exception";
   if (/\b(picked up|pickup done|pickup complete|collected|shipment picked)\b/.test(value)) return "picked_up";
   if (/\b(in transit|arrived at|reached|received at|departed|facility|hub|sort center)\b/.test(value)) return "in_transit";
-  if (/\b(manifest|booked|shipment created|waybill generated|order placed)\b/.test(value)) return "booked";
+  if (/\b(pending)\b/.test(value)) return "pending";
+  if (/\b(not picked|manifest|manifested|booked|shipment created|waybill generated|order placed)\b/.test(value)) return "booked";
   return null;
 }
 
