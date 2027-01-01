@@ -65,19 +65,59 @@ function delhiveryEta(value: unknown): string | null {
     : null;
 }
 
+async function saveTrackingSyncState(
+  shipment: any,
+  state: "not_checked" | "not_configured" | "synced" | "awb_not_found" | "provider_error",
+  message: string,
+  syncedAt?: string,
+): Promise<void> {
+  const patch: Record<string, unknown> = {
+    tracking_provider: "delhivery",
+    tracking_sync_state: state,
+    tracking_sync_message: message || null,
+  };
+  if (syncedAt) patch.tracking_last_synced_at = syncedAt;
+  try {
+    await supabaseRest(
+      "order_shipments",
+      "PATCH",
+      { order_id: "eq." + String(shipment.order_id) },
+      patch,
+      "return=minimal",
+    );
+    Object.assign(shipment, patch);
+  } catch (error) {
+    console.warn("[Delhivery tracking] Could not save shipment sync state.", {
+      state,
+      error: error instanceof Error ? error.name : "unknown",
+    });
+  }
+}
+
 async function syncDelhiveryTracking(shipments: any[], orders: any[]): Promise<void> {
+  if (!Array.isArray(shipments) || !shipments.length) return;
+  const eligible = shipments.filter(shipment =>
+    /delhivery/i.test(String(shipment?.carrier || "")) &&
+    /^[0-9]{8,20}$/.test(String(shipment?.awb_number || "").trim()) &&
+    !["delivered", "returned"].includes(String(shipment?.tracking_status || "").toLowerCase())
+  );
+  if (!eligible.length) return;
+
   const token = (
     Deno.env.get("DELHIVERY_B2C_API_TOKEN") ||
     Deno.env.get("DELHIVERY_API_TOKEN") ||
     ""
   ).trim();
-  if (!token || !Array.isArray(shipments) || !shipments.length) return;
+  if (!token) {
+    console.warn("[Delhivery tracking] API token is not configured.");
+    await Promise.all(eligible.map(shipment =>
+      saveTrackingSyncState(shipment, "not_configured", "Delhivery tracking token is not configured.")
+    ));
+    return;
+  }
 
   const nowMs = Date.now();
-  const syncable = shipments.filter(shipment => {
-    if (!/delhivery/i.test(String(shipment?.carrier || ""))) return false;
-    if (!/^[0-9]{8,20}$/.test(String(shipment?.awb_number || "").trim())) return false;
-    if (["delivered", "returned"].includes(String(shipment?.tracking_status || "").toLowerCase())) return false;
+  const syncable = eligible.filter(shipment => {
     const lastSync = Date.parse(String(shipment?.tracking_last_synced_at || ""));
     return !Number.isFinite(lastSync) || nowMs - lastSync >= 5 * 60 * 1000;
   });
@@ -88,7 +128,7 @@ async function syncDelhiveryTracking(shipments: any[], orders: any[]): Promise<v
   url.searchParams.set("waybill", waybills.join(","));
   let payload: any;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
+  const timeout = setTimeout(() => controller.abort(), 10000);
   try {
     const response = await fetch(url, {
       method: "GET",
@@ -99,23 +139,56 @@ async function syncDelhiveryTracking(shipments: any[], orders: any[]): Promise<v
       },
       signal: controller.signal,
     });
-    if (!response.ok) return;
+    if (!response.ok) {
+      console.warn("[Delhivery tracking] Provider returned a non-success response.", {
+        httpStatus: response.status,
+      });
+      await Promise.all(syncable.map(shipment =>
+        saveTrackingSyncState(
+          shipment,
+          "provider_error",
+          response.status === 401 || response.status === 403
+            ? "Delhivery rejected the tracking credentials."
+            : "Delhivery tracking request failed (HTTP " + response.status + ").",
+        )
+      ));
+      return;
+    }
     payload = await response.json();
-  } catch {
-    // Carrier outages, invalid credentials and network failures must not make
-    // the customer's order history unavailable.
+  } catch (error) {
+    console.warn("[Delhivery tracking] Provider request failed.", {
+      error: error instanceof Error ? error.name : "unknown",
+    });
+    await Promise.all(syncable.map(shipment =>
+      saveTrackingSyncState(shipment, "provider_error", "Delhivery could not be reached.")
+    ));
     return;
   } finally {
     clearTimeout(timeout);
   }
 
-  const providerRows = Array.isArray(payload?.ShipmentData) ? payload.ShipmentData : [];
+  const providerRows = payload?.ShipmentData ?? payload?.shipmentData ??
+    payload?.data?.ShipmentData ?? payload?.data?.shipmentData;
+  if (!Array.isArray(providerRows)) {
+    console.warn("[Delhivery tracking] Provider response had an unexpected shape.", {
+      topLevelKeys: payload && typeof payload === "object" ? Object.keys(payload).slice(0, 12) : [],
+    });
+    await Promise.all(syncable.map(shipment =>
+      saveTrackingSyncState(shipment, "provider_error", "Delhivery returned an unrecognised tracking response.")
+    ));
+    return;
+  }
+
   const providerByAwb = new Map<string, any>();
   for (const row of providerRows) {
-    const shipment = row?.Shipment || row;
-    const awb = String(shipment?.AWB || shipment?.Waybill || "").trim();
+    const shipment = row?.Shipment || row?.shipment || row;
+    const awb = String(
+      shipment?.AWB || shipment?.Waybill || shipment?.awb || shipment?.waybill ||
+      row?.AWB || row?.Waybill || "",
+    ).trim();
     if (awb) providerByAwb.set(awb, shipment);
   }
+
   const orderById = new Map<string, any>(
     orders.map(order => [String(order?.id || ""), order]),
   );
@@ -125,52 +198,67 @@ async function syncDelhiveryTracking(shipments: any[], orders: any[]): Promise<v
     const awb = String(shipmentRow.awb_number || "").trim();
     const carrierShipment = providerByAwb.get(awb);
     if (!carrierShipment) {
-      // A successful batch can omit an unknown/unregistered waybill. Remember
-      // the check to avoid repeating the same carrier request on every page load.
-      try {
-        await supabaseRest(
-          "order_shipments",
-          "PATCH",
-          { order_id: "eq." + String(shipmentRow.order_id) },
-          { tracking_provider: "delhivery", tracking_last_synced_at: syncedAt },
-          "return=minimal",
-        );
-        shipmentRow.tracking_last_synced_at = syncedAt;
-      } catch {
-        // Preserve the stored customer-facing status.
-      }
+      await saveTrackingSyncState(
+        shipmentRow,
+        "awb_not_found",
+        "Delhivery has not returned this AWB. It may not be registered or scanned yet.",
+        syncedAt,
+      );
       return;
     }
-    const carrierStatus = carrierShipment?.Status && typeof carrierShipment.Status === "object"
-      ? carrierShipment.Status
-      : {};
-    const rawStatus = String(carrierStatus.Status || "");
-    const instructions = String(carrierStatus.Instructions || "");
-    const mappedStatus = mapDelhiveryStatus(rawStatus, instructions);
-    const statusAt = parseDelhiveryTimestamp(carrierStatus.StatusDateTime);
-    const scanRows = Array.isArray(carrierShipment?.Scans) ? carrierShipment.Scans : [];
+
+    const statusValue = carrierShipment?.Status ?? carrierShipment?.status;
+    const carrierStatus = statusValue && typeof statusValue === "object" ? statusValue : {};
+    const rawStatus = String(
+      typeof statusValue === "string"
+        ? statusValue
+        : carrierStatus.Status || carrierStatus.status || "",
+    );
+    const instructions = String(
+      carrierStatus.Instructions || carrierStatus.instructions ||
+      carrierShipment?.Instructions || carrierShipment?.instructions || "",
+    );
+    const statusText = (rawStatus + " " + instructions).toLowerCase();
+    const isUnknownAwb = /not found|invalid (awb|waybill)|unknown waybill|does not exist/.test(statusText);
+    const mappedStatus = isUnknownAwb ? null : mapDelhiveryStatus(rawStatus, instructions);
+    const statusAt = parseDelhiveryTimestamp(
+      carrierStatus.StatusDateTime || carrierStatus.statusDateTime ||
+      carrierStatus.status_datetime,
+    );
+    const scanRows = Array.isArray(carrierShipment?.Scans)
+      ? carrierShipment.Scans
+      : Array.isArray(carrierShipment?.scans) ? carrierShipment.scans : [];
     const latestScan = scanRows
-      .map((scan: any) => scan?.ScanDetail || scan || {})
+      .map((scan: any) => scan?.ScanDetail || scan?.scanDetail || scan || {})
       .map((scan: any) => ({
         at: parseDelhiveryTimestamp(
-          scan.ScanDateTime || scan["Scan DateTime"] || scan["SL Date"] || scan.ScanDate,
+          scan.ScanDateTime || scan["Scan DateTime"] || scan["SL Date"] ||
+          scan.ScanDate || scan.scanDateTime || scan.scanDate,
         ),
-        description: String(scan.Instructions || scan.Scan || ""),
-        location: String(scan.Location || scan.City || ""),
+        description: String(scan.Instructions || scan.Scan || scan.instructions || scan.scan || ""),
+        location: String(scan.Location || scan.City || scan.location || scan.city || ""),
       }))
       .filter((scan: any) => scan.at)
       .sort((a: any, b: any) => Date.parse(b.at) - Date.parse(a.at))[0];
 
     const eventAt = statusAt || latestScan?.at || shipmentRow.tracking_last_event_at || null;
     const eventDescription = instructions || latestScan?.description || rawStatus;
-    const eventLocation = String(carrierStatus.StatusLocation || latestScan?.location || "");
+    const eventLocation = String(
+      carrierStatus.StatusLocation || carrierStatus.statusLocation ||
+      latestScan?.location || "",
+    );
     const eta = delhiveryEta(
       carrierShipment?.ExpectedDeliveryDate ||
       carrierShipment?.["Expected Delivery Date"] ||
-      carrierShipment?.EDD,
+      carrierShipment?.EDD || carrierShipment?.expectedDeliveryDate,
     );
+    const nextSyncState = isUnknownAwb ? "awb_not_found" : "synced";
     const patch: Record<string, unknown> = {
       tracking_provider: "delhivery",
+      tracking_sync_state: nextSyncState,
+      tracking_sync_message: isUnknownAwb
+        ? "Delhivery has not registered this AWB."
+        : null,
       tracking_last_synced_at: syncedAt,
     };
     if (rawStatus) patch.tracking_provider_status = rawStatus.slice(0, 120);
@@ -213,8 +301,10 @@ async function syncDelhiveryTracking(shipments: any[], orders: any[]): Promise<v
           }
         }
       }
-    } catch {
-      // Keep serving the most recently saved status if one shipment row fails.
+    } catch (error) {
+      console.warn("[Delhivery tracking] Could not persist carrier status.", {
+        error: error instanceof Error ? error.name : "unknown",
+      });
     }
   }));
 }
@@ -310,7 +400,7 @@ Deno.serve(async (req: Request) => {
             limit: "20",
           }),
           supabaseRest("order_shipments", "GET", {
-            select: "order_id,carrier,awb_number,tracking_url,tracking_status,estimated_delivery_date,tracking_updated_at,tracking_provider,tracking_provider_status,tracking_last_synced_at,tracking_last_event_at,tracking_last_event_description,tracking_last_event_location,product_invoice_number,product_invoice_uploaded_at,carrier_invoice_uploaded_at",
+            select: "order_id,carrier,awb_number,tracking_url,tracking_status,estimated_delivery_date,tracking_updated_at,tracking_provider,tracking_provider_status,tracking_sync_state,tracking_sync_message,tracking_last_synced_at,tracking_last_event_at,tracking_last_event_description,tracking_last_event_location,product_invoice_number,product_invoice_uploaded_at,carrier_invoice_uploaded_at",
             order_id: "in.(" + orderIds.join(",") + ")",
             limit: "20",
           }),
@@ -384,6 +474,8 @@ Deno.serve(async (req: Request) => {
       tracking_updated_at: shipmentByOrder.get(String(order.id))?.tracking_updated_at || null,
       tracking_provider: shipmentByOrder.get(String(order.id))?.tracking_provider || null,
       tracking_provider_status: shipmentByOrder.get(String(order.id))?.tracking_provider_status || null,
+      tracking_sync_state: shipmentByOrder.get(String(order.id))?.tracking_sync_state || "not_checked",
+      tracking_sync_message: shipmentByOrder.get(String(order.id))?.tracking_sync_message || null,
       tracking_last_synced_at: shipmentByOrder.get(String(order.id))?.tracking_last_synced_at || null,
       tracking_last_event_at: shipmentByOrder.get(String(order.id))?.tracking_last_event_at || null,
       tracking_last_event_description: shipmentByOrder.get(String(order.id))?.tracking_last_event_description || null,

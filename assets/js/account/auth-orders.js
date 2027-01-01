@@ -28,6 +28,9 @@
             trackingButton: "Track shipment",
             trackingPending: "Tracking details will appear after dispatch.",
             trackingAutoUpdated: "Last checked with courier",
+            trackingAwaitingCarrier: "AWB not yet registered with Delhivery",
+            trackingNotConfigured: "Courier tracking is not configured",
+            trackingCheckFailed: "Courier status could not be refreshed. Try again later.",
             trackingLatestEvent: "Latest carrier update",
             trackingLocation: "Scan location",
             trackingUpdated: "Tracking updated",
@@ -71,6 +74,9 @@
             trackingButton: "शिपमेंट ट्रैक करें",
             trackingPending: "डिस्पैच के बाद ट्रैकिंग विवरण दिखाई देंगे।",
             trackingAutoUpdated: "कूरियर से अंतिम बार जाँच",
+            trackingAwaitingCarrier: "AWB अभी Delhivery में दर्ज नहीं हुआ है",
+            trackingNotConfigured: "कूरियर ट्रैकिंग कॉन्फ़िगर नहीं है",
+            trackingCheckFailed: "कूरियर की स्थिति अपडेट नहीं हो सकी। बाद में फिर प्रयास करें।",
             trackingLatestEvent: "कूरियर का नवीनतम अपडेट",
             trackingLocation: "स्कैन स्थान",
             trackingUpdated: "ट्रैकिंग अपडेट",
@@ -114,6 +120,9 @@
             trackingButton: "শিপমেন্ট ট্র্যাক করুন",
             trackingPending: "ডিসপ্যাচের পরে ট্র্যাকিংয়ের তথ্য দেখা যাবে।",
             trackingAutoUpdated: "কুরিয়ারের সঙ্গে সর্বশেষ যাচাই",
+            trackingAwaitingCarrier: "AWB এখনও Delhivery-তে নথিভুক্ত হয়নি",
+            trackingNotConfigured: "কুরিয়ার ট্র্যাকিং কনফিগার করা নেই",
+            trackingCheckFailed: "কুরিয়ারের অবস্থা আপডেট করা যায়নি। পরে আবার চেষ্টা করুন।",
             trackingLatestEvent: "কুরিয়ারের সর্বশেষ আপডেট",
             trackingLocation: "স্ক্যানের স্থান",
             trackingUpdated: "ট্র্যাকিং আপডেট",
@@ -240,36 +249,49 @@
     }
 
     function renderOrder(order) {
-        const card = element("article", "account-order-card");
-        const head = element("div", "account-order-head");
-        const identity = element("div", "account-order-identity");
-        identity.appendChild(element("span", "account-order-kicker", T.order));
-        identity.appendChild(element("h3", "account-order-number", order.order_number || T.unknown));
-        identity.appendChild(element("p", "account-order-date", T.placed + ": " + dateLabel(order.created_at)));
-        const fulfilmentLabel = order.fulfillment_method === "pickup" ? T.storePickup : T.homeDelivery;
-        identity.appendChild(element("p", "account-order-method", T.fulfillment + ": " + fulfilmentLabel));
-        head.appendChild(identity);
+        const card = element("details", "account-order-card");
+        const isDeliveryPaid = order.fulfillment_method === "delivery" && order.payment_status === "paid";
+        const amount = isDeliveryPaid
+            ? (order.product_paid_amount ?? order.subtotal ?? order.total_amount)
+            : order.total_amount;
 
-        const badges = element("div", "account-order-badges");
+        const summary = element("summary", "account-order-summary");
+        const identity = element("div", "account-order-summary-identity");
+        identity.appendChild(element("span", "account-order-kicker", T.order));
+        identity.appendChild(element("strong", "account-order-number", order.order_number || T.unknown));
+        identity.appendChild(element("span", "account-order-date", T.placed + ": " + dateLabel(order.created_at)));
+
+        const badges = element("div", "account-order-badges account-order-summary-badges");
         badges.appendChild(statusBadge(order.payment_status, T.paymentStates, "account-order-payment"));
         badges.appendChild(statusBadge(order.order_status, T.orderStates, "account-order-fulfillment"));
-        head.appendChild(badges);
-        card.appendChild(head);
 
-        const total = element("div", "account-order-total");
-        const isDeliveryPaid = order.fulfillment_method === "delivery" && order.payment_status === "paid";
-        const productAmount = order.product_paid_amount ?? order.subtotal ?? order.total_amount;
-        total.appendChild(element("span", "", isDeliveryPaid ? T.productPaid : T.total));
-        total.appendChild(element("strong", "", currency(isDeliveryPaid ? productAmount : order.total_amount, order.currency)));
-        card.appendChild(total);
+        const total = element("div", "account-order-summary-total");
+        total.appendChild(element("span", "account-order-item-meta", isDeliveryPaid ? T.productPaid : T.total));
+        total.appendChild(element("strong", "", currency(amount, order.currency)));
+
+        summary.append(identity, badges, total, element("span", "account-order-chevron", "⌄"));
+        card.appendChild(summary);
+
+        const body = element("div", "account-order-body");
+        const fulfilmentLabel = order.fulfillment_method === "pickup" ? T.storePickup : T.homeDelivery;
+        body.appendChild(element("p", "account-order-fulfilment", T.fulfillment + ": " + fulfilmentLabel));
+
+        if (order.payment_status === "failed" && order.payment_failure_reason) {
+            const failure = element("p", "account-order-failure-reason");
+            failure.appendChild(element("strong", "", T.failureReason + ": "));
+            failure.appendChild(document.createTextNode(String(order.payment_failure_reason)));
+            body.appendChild(failure);
+        }
 
         if (order.payment_status === "paid" && order.fulfillment_method === "delivery") {
-            const freightArea = element("div", "account-order-invoice");
+            const delivery = element("section", "account-order-panel");
+            delivery.appendChild(element("h4", "account-order-panel-title", T.trackingLabel));
+
             if (order.freight_status === "paid") {
-                freightArea.appendChild(element("p", "account-order-item-meta",
+                delivery.appendChild(element("p", "account-order-panel-copy",
                     T.freightPaid + ": " + currency(order.freight_amount, order.currency)));
             } else if (order.freight_status === "quoted" || order.freight_status === "payment_pending") {
-                freightArea.appendChild(element("p", "account-order-item-meta",
+                delivery.appendChild(element("p", "account-order-panel-copy",
                     T.freightQuoted + ": " + currency(order.freight_amount, order.currency) +
                     (order.freight_valid_until ? " · " + dateLabel(order.freight_valid_until) : "")));
                 const payFreight = element("button", "btn btn-secondary", T.freightPay);
@@ -278,50 +300,63 @@
                     window.location.href = "/en/payment-status?freight_quote_id=" +
                         encodeURIComponent(String(order.freight_quote_id || ""));
                 });
-                freightArea.appendChild(payFreight);
+                delivery.appendChild(payFreight);
             } else {
-                freightArea.appendChild(element("p", "account-order-item-meta", T.freightPending));
-                freightArea.appendChild(element("p", "account-order-item-meta", T.freightPendingAmount));
+                delivery.appendChild(element("p", "account-order-panel-copy", T.freightPending));
+                delivery.appendChild(element("p", "account-order-item-meta", T.freightPendingAmount));
             }
-            freightArea.appendChild(element("p", "account-order-item-meta", T.freightInvoiceSeparate));
+
             if (order.awb_number || order.tracking_status) {
-                const tracking = element("div", "account-order-item-meta");
-                tracking.appendChild(element("strong", "", T.trackingLabel + ": "));
-                tracking.appendChild(document.createTextNode(
-                    [order.tracking_carrier, order.awb_number ? "AWB " + order.awb_number : null,
-                     T.trackingStatuses?.[order.tracking_status] || order.tracking_status]
-                        .filter(Boolean).join(" · ")
-                ));
+                const trackingState = normalizedStatus(order.tracking_sync_state);
+                const isDelhivery = normalizedStatus(order.tracking_provider) === "delhivery";
+                let statusText = T.trackingStatuses?.[normalizedStatus(order.tracking_status)] ||
+                    (order.tracking_status ? String(order.tracking_status).replace(/_/g, " ") : T.trackingPending);
+
+                if (isDelhivery && trackingState === "awb_not_found") statusText = T.trackingAwaitingCarrier;
+                else if (isDelhivery && trackingState === "not_configured") statusText = T.trackingNotConfigured;
+                else if (isDelhivery && trackingState === "provider_error") statusText = T.trackingCheckFailed;
+                else if (isDelhivery && trackingState === "not_checked") statusText = T.trackingPending;
+
+                const tracking = element("div", "account-order-tracking-row");
+                tracking.appendChild(element("strong", "", statusText));
+                const awbMeta = [
+                    order.tracking_carrier,
+                    order.awb_number ? "AWB " + order.awb_number : null
+                ].filter(Boolean).join(" · ");
+                if (awbMeta) tracking.appendChild(element("span", "account-order-item-meta", awbMeta));
+                delivery.appendChild(tracking);
+
                 if (order.estimated_delivery_date) {
-                    tracking.appendChild(document.createTextNode(" · " + T.estimatedDelivery + ": " + dateLabel(order.estimated_delivery_date)));
-                }
-                freightArea.appendChild(tracking);
-                if (order.tracking_url) {
-                    const track = element("a", "btn btn-secondary", T.trackingButton);
-                    track.href = order.tracking_url;
-                    track.target = "_blank";
-                    track.rel = "noopener noreferrer";
-                    freightArea.appendChild(track);
+                    delivery.appendChild(element("p", "account-order-item-meta",
+                        T.estimatedDelivery + ": " + dateLabel(order.estimated_delivery_date)));
                 }
                 if (order.tracking_last_event_description) {
                     const eventLabel = T.trackingLatestEvent + ": " + order.tracking_last_event_description +
                         (order.tracking_last_event_at ? " · " + dateTimeLabel(order.tracking_last_event_at) : "");
-                    freightArea.appendChild(element("p", "account-order-item-meta", eventLabel));
+                    delivery.appendChild(element("p", "account-order-item-meta", eventLabel));
                 }
                 if (order.tracking_last_event_location) {
-                    freightArea.appendChild(element("p", "account-order-item-meta",
+                    delivery.appendChild(element("p", "account-order-item-meta",
                         T.trackingLocation + ": " + order.tracking_last_event_location));
                 }
                 if (order.tracking_last_synced_at) {
-                    freightArea.appendChild(element("p", "account-order-item-meta",
+                    delivery.appendChild(element("p", "account-order-last-checked",
                         T.trackingAutoUpdated + ": " + dateTimeLabel(order.tracking_last_synced_at)));
-                } else if (order.tracking_updated_at) {
-                    freightArea.appendChild(element("p", "account-order-item-meta",
+                } else if (order.tracking_updated_at && !isDelhivery) {
+                    delivery.appendChild(element("p", "account-order-item-meta",
                         T.trackingUpdated + ": " + dateTimeLabel(order.tracking_updated_at)));
                 }
+                if (order.tracking_url) {
+                    const track = element("a", "btn btn-secondary account-order-track-link", T.trackingButton);
+                    track.href = order.tracking_url;
+                    track.target = "_blank";
+                    track.rel = "noopener noreferrer";
+                    delivery.appendChild(track);
+                }
             } else {
-                freightArea.appendChild(element("p", "account-order-item-meta", T.trackingPending));
+                delivery.appendChild(element("p", "account-order-panel-copy", T.trackingPending));
             }
+
             if (order.carrier_invoice_available) {
                 const carrierInvoice = element("button", "btn btn-secondary", T.carrierInvoiceButton);
                 carrierInvoice.type = "button";
@@ -342,23 +377,18 @@
                         carrierInvoice.disabled = false;
                     }
                 });
-                freightArea.appendChild(carrierInvoice);
+                delivery.appendChild(carrierInvoice);
             }
-            card.appendChild(freightArea);
+            body.appendChild(delivery);
         }
 
-        if (order.payment_status === "failed" && order.payment_failure_reason) {
-            const failure = element("p", "account-order-failure-reason");
-            failure.appendChild(element("strong", "", T.failureReason + ": "));
-            failure.appendChild(document.createTextNode(String(order.payment_failure_reason)));
-            card.appendChild(failure);
-        }
-        card.appendChild(renderItems(order));
         if (order.payment_status === "paid" && (order.product_invoice_available || order.invoice_status)) {
-            const invoiceArea = element("div", "account-order-invoice");
+            const documents = element("section", "account-order-panel");
+            documents.appendChild(element("h4", "account-order-panel-title", "Documents"));
+
             if (order.product_invoice_available) {
                 if (order.product_invoice_number) {
-                    invoiceArea.appendChild(element("p", "account-order-item-meta",
+                    documents.appendChild(element("p", "account-order-panel-copy",
                         T.odooInvoiceNumber + ": " + order.product_invoice_number));
                 }
                 const downloadOdooInvoice = element("button", "btn btn-secondary", T.odooInvoice);
@@ -380,7 +410,7 @@
                         downloadOdooInvoice.disabled = false;
                     }
                 });
-                invoiceArea.appendChild(downloadOdooInvoice);
+                documents.appendChild(downloadOdooInvoice);
             } else if (order.invoice_status === "issued" && order.invoice_number) {
                 const download = element("button", "btn btn-secondary", T.invoice);
                 download.type = "button";
@@ -401,12 +431,15 @@
                         download.disabled = false;
                     }
                 });
-                invoiceArea.appendChild(download);
+                documents.appendChild(download);
             } else {
-                invoiceArea.appendChild(element("p", "account-order-item-meta", T.invoicePending));
+                documents.appendChild(element("p", "account-order-panel-copy", T.invoicePending));
             }
-            card.appendChild(invoiceArea);
+            body.appendChild(documents);
         }
+
+        body.appendChild(renderItems(order));
+        card.appendChild(body);
         return card;
     }
 
@@ -487,17 +520,31 @@
     if (refreshButton) refreshButton.addEventListener("click", refreshAccountOrders);
     window.refreshAccountOrders = refreshAccountOrders;
 
+    const ordersView = root?.closest('.account-view[data-account-view="orders"]');
+
     function isOrdersViewVisible() {
-        return Boolean(root && root.isConnected && !root.hidden &&
+        return Boolean(ordersView && !ordersView.hidden && root && root.isConnected &&
             document.visibilityState === "visible" && root.getClientRects().length);
     }
 
-    function refreshTrackingWhenDue() {
-        if (!isOrdersViewVisible() || Date.now() - lastRefreshAt < TRACKING_AUTO_REFRESH_MS) return;
+    function refreshTrackingWhenDue(force = false) {
+        if (!isOrdersViewVisible()) return;
+        if (!force && Date.now() - lastRefreshAt < TRACKING_AUTO_REFRESH_MS) return;
         void refreshAccountOrders({ quiet: true });
     }
 
+    // The account navigation hides/shows the Orders view without reloading the
+    // page. Observe that transition so returning to Orders triggers a fresh check.
+    if (ordersView && typeof MutationObserver !== "undefined") {
+        const ordersViewObserver = new MutationObserver(() => {
+            if (isOrdersViewVisible() && Date.now() - lastRefreshAt >= 30 * 1000) {
+                refreshTrackingWhenDue(true);
+            }
+        });
+        ordersViewObserver.observe(ordersView, { attributes: true, attributeFilter: ["hidden", "class", "style"] });
+    }
+
     window.setInterval(refreshTrackingWhenDue, TRACKING_AUTO_REFRESH_MS);
-    document.addEventListener("visibilitychange", refreshTrackingWhenDue);
-    window.addEventListener("focus", refreshTrackingWhenDue);
+    document.addEventListener("visibilitychange", () => refreshTrackingWhenDue());
+    window.addEventListener("focus", () => refreshTrackingWhenDue());
 })();
