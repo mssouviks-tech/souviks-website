@@ -13,6 +13,7 @@ alter table public.order_shipments
         'not_checked',
         'not_configured',
         'synced',
+        'awaiting_scan',
         'awb_not_found',
         'provider_error'
     ));
@@ -21,8 +22,8 @@ alter table public.order_shipments
 -- shipment row. Mark those rows explicitly instead of implying that "in transit"
 -- was a confirmed carrier scan.
 update public.order_shipments
-set tracking_sync_state = 'awb_not_found',
-    tracking_sync_message = 'Delhivery has not returned this AWB. It may not be registered or scanned yet.'
+set tracking_sync_state = 'awaiting_scan',
+    tracking_sync_message = 'The previous carrier check returned no scan details. Awaiting the first confirmed carrier update.'
 where tracking_provider = 'delhivery'
   and tracking_last_synced_at is not null
   and tracking_provider_status is null

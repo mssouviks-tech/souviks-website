@@ -29,6 +29,7 @@
             trackingPending: "Tracking details will appear after dispatch.",
             trackingAutoUpdated: "Last checked with courier",
             trackingAwaitingCarrier: "AWB not yet registered with Delhivery",
+            trackingAwaitingScan: "Waiting for the first Delhivery scan",
             trackingNotConfigured: "Courier tracking is not configured",
             trackingCheckFailed: "Courier status could not be refreshed. Try again later.",
             documentsHeading: "Documents",
@@ -76,6 +77,7 @@
             trackingPending: "डिस्पैच के बाद ट्रैकिंग विवरण दिखाई देंगे।",
             trackingAutoUpdated: "कूरियर से अंतिम बार जाँच",
             trackingAwaitingCarrier: "AWB अभी Delhivery में दर्ज नहीं हुआ है",
+            trackingAwaitingScan: "Delhivery के पहले स्कैन की प्रतीक्षा है",
             trackingNotConfigured: "कूरियर ट्रैकिंग कॉन्फ़िगर नहीं है",
             trackingCheckFailed: "कूरियर की स्थिति अपडेट नहीं हो सकी। बाद में फिर प्रयास करें।",
             documentsHeading: "दस्तावेज़",
@@ -123,6 +125,7 @@
             trackingPending: "ডিসপ্যাচের পরে ট্র্যাকিংয়ের তথ্য দেখা যাবে।",
             trackingAutoUpdated: "কুরিয়ারের সঙ্গে সর্বশেষ যাচাই",
             trackingAwaitingCarrier: "AWB এখনও Delhivery-তে নথিভুক্ত হয়নি",
+            trackingAwaitingScan: "Delhivery-র প্রথম স্ক্যানের অপেক্ষায়",
             trackingNotConfigured: "কুরিয়ার ট্র্যাকিং কনফিগার করা নেই",
             trackingCheckFailed: "কুরিয়ারের অবস্থা আপডেট করা যায়নি। পরে আবার চেষ্টা করুন।",
             documentsHeading: "নথিপত্র",
@@ -316,6 +319,7 @@
                     (order.tracking_status ? String(order.tracking_status).replace(/_/g, " ") : T.trackingPending);
 
                 if (isDelhivery && trackingState === "awb_not_found") statusText = T.trackingAwaitingCarrier;
+                else if (isDelhivery && trackingState === "awaiting_scan") statusText = T.trackingAwaitingScan;
                 else if (isDelhivery && trackingState === "not_configured") statusText = T.trackingNotConfigured;
                 else if (isDelhivery && trackingState === "provider_error") statusText = T.trackingCheckFailed;
                 else if (isDelhivery && trackingState === "not_checked") statusText = T.trackingPending;

@@ -68,7 +68,7 @@ function delhiveryEta(value: unknown): string | null {
 
 async function saveTrackingSyncState(
   shipment: any,
-  state: "not_checked" | "not_configured" | "synced" | "awb_not_found" | "provider_error",
+  state: "not_checked" | "not_configured" | "synced" | "awaiting_scan" | "awb_not_found" | "provider_error",
   message: string,
   syncedAt?: string,
 ): Promise<void> {
@@ -253,13 +253,16 @@ async function syncDelhiveryTracking(shipments: any[], orders: any[]): Promise<v
       carrierShipment?.["Expected Delivery Date"] ||
       carrierShipment?.EDD || carrierShipment?.expectedDeliveryDate,
     );
-    const nextSyncState = isUnknownAwb ? "awb_not_found" : "synced";
+    const hasCarrierScan = Boolean(rawStatus || instructions || latestScan);
+    const nextSyncState = isUnknownAwb
+      ? "awb_not_found"
+      : hasCarrierScan ? "synced" : "awaiting_scan";
     const patch: Record<string, unknown> = {
       tracking_provider: "delhivery",
       tracking_sync_state: nextSyncState,
       tracking_sync_message: isUnknownAwb
         ? "Delhivery has not registered this AWB."
-        : null,
+        : hasCarrierScan ? null : "Delhivery has returned the AWB but no scan event yet.",
       tracking_last_synced_at: syncedAt,
     };
     if (rawStatus) patch.tracking_provider_status = rawStatus.slice(0, 120);
