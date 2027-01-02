@@ -156,7 +156,7 @@ def apply_jai_toyo_pricing_overrides(catalogue: list[dict[str, Any]]) -> list[di
 
     print(
         "JAI/Toyo source-price overlay applied: "
-        f"{sum(_brand(x['brand']) == 'jai' for x in records)} JAI + "
+        f"{sum(_brand(x['expected_brand']) == 'jai' for x in records)} JAI + "
         f"{sum(_brand(x['brand']) == 'toyo' for x in records)} Toyo; "
         f"{len(excluded)} held; website discounts preserved."
     )
