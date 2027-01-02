@@ -50,21 +50,12 @@ def apply_jai_toyo_pricing_overrides(catalogue: list[dict[str, Any]]) -> list[di
         or manifest.get("updated_on") != "2027-01-02"
         or not isinstance(records, list)
         or not isinstance(excluded, list)
-        or len(records) != manifest.get("record_count") != 52
+        or len(records) != 52
+        or len(excluded) != 54
+        or manifest.get("record_count") != 52
+        or manifest.get("excluded_count") != 54
     ):
-        # Explicit checks below retain clarity for all count fields.
-        if (
-            not isinstance(manifest, dict)
-            or manifest.get("schema_version") != 1
-            or manifest.get("updated_on") != "2027-01-02"
-            or not isinstance(records, list)
-            or not isinstance(excluded, list)
-            or len(records) != 52
-            or len(excluded) != 54
-            or manifest.get("record_count") != 52
-            or manifest.get("excluded_count") != 54
-        ):
-            raise ValueError("JAI/Toyo pricing manifest has an unsupported schema or record count")
+        raise ValueError("JAI/Toyo pricing manifest has an unsupported schema or record count")
 
     sources = manifest.get("source_documents")
     source_by_id = {
