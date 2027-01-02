@@ -187,7 +187,6 @@ jobs:
           python3 scripts/catalogue/apply_vehicle_compatibility_overrides.py
           python3 scripts/audit/test_product_page_json_extraction.py
           python3 scripts/audit/test_texspin_grease_overrides.py
-          python3 scripts/audit/test_jai_toyo_pricing_overrides.py
           python3 scripts/catalogue/enrich_entities.py
           python3 scripts/catalogue/build.py
           python3 scripts/audit/test_product_svg_image_validation.py
@@ -239,6 +238,7 @@ jobs:
           python3 scripts/audit/critical_build.py
           python3 scripts/audit/test_legacy_product_redirects.py
           python3 scripts/audit/test_static_product_pricing.py
+          python3 scripts/audit/test_jai_toyo_pricing_overrides.py
             python3 scripts/audit/test_product_checkout_actions.py
           python3 scripts/audit/test_navigation_dropdowns.py
           python3 scripts/audit/test_product_seo.py

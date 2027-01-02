@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "updated_on": "2027-01-02",
-  "pricing_rule": "Use each matching source-list variant rate as website selling_price. Preserve the existing website discount_percent. Recalculate whole-rupee MRP as selling_price * 100 / (100 - discount_percent), rounded to nearest rupee using ROUND_HALF_UP.",
+  "pricing_rule": "For each mapped JAI/Toyo leaf or spring listing, use its matching supplier code and leaf-position column as website selling_price. Preserve the existing website discount_percent. Recalculate whole-rupee MRP as selling_price * 100 / (100 - discount_percent), rounded with ROUND_HALF_UP. The JAI scope is all 54 website listings in the Leaf Spring subcategory; the other 46 JAI listings are spring pins and suspension bush products and remain unchanged.",
   "catalogue_coverage_counts": {
     "JAI": 100,
     "Toyo": 6
   },
-  "record_count": 52,
-  "excluded_count": 54,
+  "record_count": 60,
+  "excluded_count": 46,
   "source_documents": [
     {
       "id": "jai",
@@ -172,6 +172,22 @@
       "match_notes": "Exact source code and corresponding product/leaf column."
     },
     {
+      "product_id": "SVKS000593",
+      "expected_brand": "JAI",
+      "expected_part_number": "6481",
+      "expected_product_name": "Ace Dicor High GVW Front - Main Leaf",
+      "source_document_id": "jai",
+      "source_effective_date": "2026-09-21",
+      "source_code": "6481",
+      "source_column": "MAIN",
+      "source_selling_price": 1080,
+      "website_discount_percent": 7,
+      "expected_new_mrp": 1161,
+      "source_page": 5,
+      "source_description": "6481 (60x8) MEGA FRONT (NON PB)",
+      "match_notes": "Exact JAI code 6481 and Main column. Website product title differs from supplier description; this is a price-code match, not independent confirmation of fitment wording."
+    },
+    {
       "product_id": "SVKS000594",
       "expected_brand": "JAI",
       "expected_part_number": "0661N",
@@ -250,6 +266,22 @@
       "source_page": 1,
       "source_description": "2731 (70x28) 2515 PARAB FRONT",
       "match_notes": "Exact source code and corresponding product/leaf column."
+    },
+    {
+      "product_id": "SVKS000599",
+      "expected_brand": "JAI",
+      "expected_part_number": "7032",
+      "expected_product_name": "Ace Dicor / Mega Rear - Main Leaf",
+      "source_document_id": "jai",
+      "source_effective_date": "2026-09-21",
+      "source_code": "7032",
+      "source_column": "MAIN",
+      "source_selling_price": 1680,
+      "website_discount_percent": 7,
+      "expected_new_mrp": 1806,
+      "source_page": 5,
+      "source_description": "7032 (60x14) ACE XL REAR SUPER BUSH",
+      "match_notes": "Exact JAI code 7032 and Main column. Website title uses Ace Dicor/Mega wording; preserve listing title and apply the source-code rate only."
     },
     {
       "product_id": "SVKS000600",
@@ -364,6 +396,22 @@
       "match_notes": "Exact source code and corresponding product/leaf column."
     },
     {
+      "product_id": "SVKS000609",
+      "expected_brand": "JAI",
+      "expected_part_number": "0904E",
+      "expected_product_name": "Cabin Spring 8 LVS - Assembly",
+      "source_document_id": "jai",
+      "source_effective_date": "2026-09-21",
+      "source_code": "0904E",
+      "source_column": "MAIN",
+      "source_selling_price": 540,
+      "website_discount_percent": 7,
+      "expected_new_mrp": 581,
+      "source_page": 2,
+      "source_description": "0904E (45x6) TC CABIN",
+      "match_notes": "Exact JAI code 0904E, assembly/Main rate. The source names TC Cabin; retain the website product title without changing fitment claims."
+    },
+    {
       "product_id": "SVKS000610",
       "expected_brand": "JAI",
       "expected_part_number": "0661N",
@@ -394,6 +442,38 @@
       "source_page": 3,
       "source_description": "0642 PICKUP REAR",
       "match_notes": "Exact source code and corresponding product/leaf column."
+    },
+    {
+      "product_id": "SVKS000615",
+      "expected_brand": "JAI",
+      "expected_part_number": "7032",
+      "expected_product_name": "Ace Dicor / Mega Rear - AUX-A",
+      "source_document_id": "jai",
+      "source_effective_date": "2026-09-21",
+      "source_code": "7032",
+      "source_column": "AUX-A",
+      "source_selling_price": 980,
+      "website_discount_percent": 7,
+      "expected_new_mrp": 1054,
+      "source_page": 5,
+      "source_description": "7032 (60x14) ACE XL REAR SUPER BUSH",
+      "match_notes": "Exact JAI code 7032 and AUX-A column. Website title uses Ace Dicor/Mega wording; preserve listing title and apply the source-code rate only."
+    },
+    {
+      "product_id": "SVKS000709",
+      "expected_brand": "JAI",
+      "expected_part_number": "1287101",
+      "expected_product_name": "TML LPT 4923\\_Forza FR   Para M/L AML",
+      "source_document_id": "jai",
+      "source_effective_date": "2026-09-21",
+      "source_code": "12871",
+      "source_column": "MAIN",
+      "source_selling_price": 8350,
+      "website_discount_percent": 7,
+      "expected_new_mrp": 8978,
+      "source_page": 8,
+      "source_description": "12871 (90x) FORZA 4923/4825 FRONT PB",
+      "match_notes": "Website sub-reference 1287101 identifies the Forza 4923/4825 front main-leaf variant."
     },
     {
       "product_id": "SVKS000884",
@@ -556,6 +636,54 @@
       "match_notes": "Exact source code and corresponding product/leaf column."
     },
     {
+      "product_id": "SVKS000894",
+      "expected_brand": "JAI",
+      "expected_part_number": "0152",
+      "expected_product_name": "ARMADA NEW (FR) - 2nd Leaf",
+      "source_document_id": "jai",
+      "source_effective_date": "2026-09-21",
+      "source_code": "0151",
+      "source_column": "2ND",
+      "source_selling_price": 610,
+      "website_discount_percent": 13,
+      "expected_new_mrp": 701,
+      "source_page": 3,
+      "source_description": "0151 (63x5) ARMADA FRONT N/M",
+      "match_notes": "Website stock code 0152 represents the second leaf of the JAI 0151 Armada Front N/M stack; rate mapped by 2ND leaf position, not as supplier code 0152 rear."
+    },
+    {
+      "product_id": "SVKS000895",
+      "expected_brand": "JAI",
+      "expected_part_number": "0153",
+      "expected_product_name": "ARMADA NEW (FR) - 3rd Leaf",
+      "source_document_id": "jai",
+      "source_effective_date": "2026-09-21",
+      "source_code": "0151",
+      "source_column": "3RD",
+      "source_selling_price": 420,
+      "website_discount_percent": 13,
+      "expected_new_mrp": 483,
+      "source_page": 3,
+      "source_description": "0151 (63x5) ARMADA FRONT N/M",
+      "match_notes": "Website stock code 0153 represents the third leaf of the JAI 0151 Armada Front N/M stack; rate mapped by 3RD leaf position."
+    },
+    {
+      "product_id": "SVKS000896",
+      "expected_brand": "JAI",
+      "expected_part_number": "0154",
+      "expected_product_name": "ARMADA NEW (FR) - AUX-A",
+      "source_document_id": "jai",
+      "source_effective_date": "2026-09-21",
+      "source_code": "0151",
+      "source_column": "AUX-A",
+      "source_selling_price": 450,
+      "website_discount_percent": 13,
+      "expected_new_mrp": 517,
+      "source_page": 3,
+      "source_description": "0151 (63x5) ARMADA FRONT N/M",
+      "match_notes": "Website stock code 0154 represents AUX-A of the JAI 0151 Armada Front N/M stack; rate mapped by AUX-A leaf position."
+    },
+    {
       "product_id": "SVKS000897",
       "expected_brand": "JAI",
       "expected_part_number": "3322",
@@ -618,6 +746,22 @@
       "source_page": 5,
       "source_description": "14032 (60x9) INTRA V30 REAR",
       "match_notes": "Exact source code and corresponding product/leaf column."
+    },
+    {
+      "product_id": "SVKS000901",
+      "expected_brand": "JAI",
+      "expected_part_number": "6481",
+      "expected_product_name": "Ace Dicor High GVW Front - AUX-B",
+      "source_document_id": "jai",
+      "source_effective_date": "2026-09-21",
+      "source_code": "6481",
+      "source_column": "AUX-B",
+      "source_selling_price": 650,
+      "website_discount_percent": 13,
+      "expected_new_mrp": 747,
+      "source_page": 5,
+      "source_description": "6481 (60x8) MEGA FRONT (NON PB)",
+      "match_notes": "Exact JAI code 6481 and AUX-B column. Website product title differs from supplier description; this is a price-code match, not independent confirmation of fitment wording."
     },
     {
       "product_id": "SVKS000902",
@@ -748,22 +892,6 @@
       "match_notes": "Website sub-reference 233202N maps to JAI code 2332N second leaf."
     },
     {
-      "product_id": "SVKS000709",
-      "expected_brand": "JAI",
-      "expected_part_number": "1287101",
-      "expected_product_name": "TML LPT 4923\\_Forza FR   Para M/L AML",
-      "source_document_id": "jai",
-      "source_effective_date": "2026-09-21",
-      "source_code": "12871",
-      "source_column": "MAIN",
-      "source_selling_price": 8350,
-      "website_discount_percent": 7,
-      "expected_new_mrp": 8978,
-      "source_page": 8,
-      "source_description": "12871 (90x) FORZA 4923/4825 FRONT PB",
-      "match_notes": "Website sub-reference 1287101 identifies the Forza 4923/4825 front main-leaf variant."
-    },
-    {
       "product_id": "SVKS000878",
       "expected_brand": "Toyo",
       "expected_part_number": "208",
@@ -881,34 +1009,6 @@
       "expected_part_number": "P52148",
       "expected_product_name": "Spring Pin 52 x 148 mm",
       "reason": "The supplied JAI price list does not contain an item-specific spring-pin price."
-    },
-    {
-      "product_id": "SVKS000593",
-      "expected_brand": "JAI",
-      "expected_part_number": "6481",
-      "expected_product_name": "Ace Dicor High GVW Front - Main Leaf",
-      "reason": "JAI code 6481 describes Mega Front (Non-PB), but this website listing is Ace Dicor High GVW Front; held for vehicle/variant confirmation."
-    },
-    {
-      "product_id": "SVKS000599",
-      "expected_brand": "JAI",
-      "expected_part_number": "7032",
-      "expected_product_name": "Ace Dicor / Mega Rear - Main Leaf",
-      "reason": "JAI code 7032 describes Ace XL Rear Super Bush, but this website listing is Ace Dicor/Mega Rear Main Leaf."
-    },
-    {
-      "product_id": "SVKS000609",
-      "expected_brand": "JAI",
-      "expected_part_number": "0904E",
-      "expected_product_name": "Cabin Spring 8 LVS - Assembly",
-      "reason": "JAI code 0904E is TC Cabin (45x6); the website listing is Cabin Spring 8 LVS Assembly. Assembly equivalence is not explicit."
-    },
-    {
-      "product_id": "SVKS000615",
-      "expected_brand": "JAI",
-      "expected_part_number": "7032",
-      "expected_product_name": "Ace Dicor / Mega Rear - AUX-A",
-      "reason": "JAI code 7032 describes Ace XL Rear Super Bush, but this website listing is Ace Dicor/Mega Rear AUX-A leaf."
     },
     {
       "product_id": "SVKS000629",
@@ -1210,34 +1310,13 @@
       "expected_part_number": "BS4923TAAP",
       "expected_product_name": "BS4923TAAP- Aluminium Bronze Lever   Bush Set Tata Signa",
       "reason": "The supplied JAI price list does not contain a price for this aluminium-bronze bush set."
-    },
-    {
-      "product_id": "SVKS000894",
-      "expected_brand": "JAI",
-      "expected_part_number": "0152",
-      "expected_product_name": "ARMADA NEW (FR) - 2nd Leaf",
-      "reason": "The website listing is an ARMADA front second leaf, but source code 0152 is ARMADA Rear N/M."
-    },
-    {
-      "product_id": "SVKS000895",
-      "expected_brand": "JAI",
-      "expected_part_number": "0153",
-      "expected_product_name": "ARMADA NEW (FR) - 3rd Leaf",
-      "reason": "The JAI source list does not contain supplier code 0153 for this Armada front third leaf."
-    },
-    {
-      "product_id": "SVKS000896",
-      "expected_brand": "JAI",
-      "expected_part_number": "0154",
-      "expected_product_name": "ARMADA NEW (FR) - AUX-A",
-      "reason": "The JAI source list does not contain supplier code 0154 for this Armada front AUX-A leaf."
-    },
-    {
-      "product_id": "SVKS000901",
-      "expected_brand": "JAI",
-      "expected_part_number": "6481",
-      "expected_product_name": "Ace Dicor High GVW Front - AUX-B",
-      "reason": "JAI code 6481 describes Mega Front (Non-PB), but this website listing is Ace Dicor High GVW Front AUX-B."
     }
-  ]
+  ],
+  "pricing_scope_counts": {
+    "JAI_leaf_spring_listings": 54,
+    "JAI_leaf_spring_listings_priced": 54,
+    "JAI_non_leaf_listings_held": 46,
+    "Toyo_listings_priced": 6,
+    "total_price_updates": 60
+  }
 }

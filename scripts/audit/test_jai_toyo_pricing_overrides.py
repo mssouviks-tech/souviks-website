@@ -23,15 +23,32 @@ class JaiToyoPricingTests(unittest.TestCase):
 
     def test_manifest_covers_all_brand_listings(self):
         manifest = self._json("assets/data/jai-toyo-pricing-overrides-2027-01-02.json")
-        self.assertEqual(manifest["record_count"], 52)
-        self.assertEqual(manifest["excluded_count"], 54)
+        self.assertEqual(manifest["record_count"], 60)
+        self.assertEqual(manifest["excluded_count"], 46)
         self.assertEqual(manifest["catalogue_coverage_counts"], {"JAI": 100, "Toyo": 6})
         self.assertEqual({x["id"] for x in manifest["source_documents"]}, {"jai", "toyo"})
         included = {x["product_id"] for x in manifest["records"]}
         held = {x["product_id"] for x in manifest["excluded"]}
-        self.assertEqual(len(included), 52)
-        self.assertEqual(len(held), 54)
+        self.assertEqual(len(included), 60)
+        self.assertEqual(len(held), 46)
         self.assertFalse(included & held)
+
+        jai_leaf_ids = {
+            row["id"] for row in self._json("assets/data/catalogue-index.json")
+            if str(row.get("brand_name") or row.get("brand") or "").casefold() == "jai"
+            and str(row.get("subcategory_name") or row.get("subcategory") or "").casefold() == "leaf spring"
+        }
+        priced_jai_ids = {
+            item["product_id"] for item in manifest["records"]
+            if item["expected_brand"].casefold() == "jai"
+        }
+        self.assertEqual(len(jai_leaf_ids), 54)
+        self.assertEqual(priced_jai_ids, jai_leaf_ids)
+        self.assertEqual(
+            sum(item["expected_brand"].casefold() == "jai" for item in manifest["excluded"]),
+            46,
+        )
+        self.assertTrue(all(item.get("source_code") and item.get("source_column") for item in manifest["records"]))
 
     def test_supplier_rates_become_selling_prices_and_discount_is_preserved(self):
         manifest = self._json("assets/data/jai-toyo-pricing-overrides-2027-01-02.json")

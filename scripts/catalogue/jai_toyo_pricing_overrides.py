@@ -50,10 +50,10 @@ def apply_jai_toyo_pricing_overrides(catalogue: list[dict[str, Any]]) -> list[di
         or manifest.get("updated_on") != "2027-01-02"
         or not isinstance(records, list)
         or not isinstance(excluded, list)
-        or len(records) != 52
-        or len(excluded) != 54
-        or manifest.get("record_count") != 52
-        or manifest.get("excluded_count") != 54
+        or len(records) != 60
+        or len(excluded) != 46
+        or manifest.get("record_count") != 60
+        or manifest.get("excluded_count") != 46
     ):
         raise ValueError("JAI/Toyo pricing manifest has an unsupported schema or record count")
 
@@ -81,6 +81,27 @@ def apply_jai_toyo_pricing_overrides(catalogue: list[dict[str, Any]]) -> list[di
     }
     if dict(brand_counts) != expected_counts:
         raise ValueError(f"JAI/Toyo catalogue coverage changed: {dict(brand_counts)}")
+
+    jai_leaf_ids = {
+        _text(p.get("id")) for p in catalogue if isinstance(p, dict)
+        and _brand(p.get("brand_name") or p.get("brand")) == "jai"
+        and _text(p.get("subcategory_name") or p.get("subcategory")).casefold() == "leaf spring"
+    }
+    priced_jai_ids = {
+        _text(r.get("product_id")) for r in records
+        if _brand(r.get("expected_brand")) == "jai"
+    }
+    excluded_jai_leaf_ids = {
+        _text(r.get("product_id")) for r in excluded
+        if _brand(r.get("expected_brand")) == "jai"
+        and _text(by_id.get(_text(r.get("product_id")), {}).get("subcategory_name")
+                  or by_id.get(_text(r.get("product_id")), {}).get("subcategory")).casefold() == "leaf spring"
+    }
+    if len(jai_leaf_ids) != 54 or priced_jai_ids != jai_leaf_ids or excluded_jai_leaf_ids:
+        raise ValueError(
+            "All 54 JAI Leaf Spring catalogue listings must be priced from the SPD JAI list. "
+            f"catalogue={len(jai_leaf_ids)}, priced={len(priced_jai_ids)}, excluded_leaf={sorted(excluded_jai_leaf_ids)}"
+        )
 
     included_ids = [_text(r.get("product_id")) for r in records]
     held_ids = [_text(r.get("product_id")) for r in excluded]
@@ -124,6 +145,8 @@ def apply_jai_toyo_pricing_overrides(catalogue: list[dict[str, Any]]) -> list[di
         source = source_by_id.get(_text(record.get("source_document_id")))
         if not source or _text(source.get("effective_date")) != _text(record.get("source_effective_date")):
             raise ValueError(f"{product_id}: source document/date mismatch")
+        if not _text(record.get("source_code")) or not _text(record.get("source_column")):
+            raise ValueError(f"{product_id}: source code and leaf-position column are required")
 
         product["selling_price"] = selling
         product["mrp"] = expected_mrp
