@@ -124,6 +124,14 @@ The first export-facing release is now live; the historical 13 December baseline
 - No external outreach, paid placements, memberships, budget commitments or export shipment promises without owner approval.
 - Every checkpoint must pass its acceptance criteria and retain test/evidence links.
 
+## India-side bank route update — 1 January 2027
+
+- The owner confirmed that discussions with Union Bank fell through. ICICI Bank is the selected next route, with talks planned for the week beginning 4 January 2027.
+- ICEGATE's 13 October 2026 Active INC and ADC Bank List includes ICICI Bank Limited. ICICI's public Trade One View documentation describes AD Code-letter generation and trade-compliance tracking; its remittance page describes export inward-remittance processing and BIRC availability.
+- These public capabilities make ICICI a suitable next bank to approach, but do not prove account eligibility, an account-age waiver, AD Code issuance or ICEGATE Customs registration for Souviks.
+- The AD Code gate remains open. Do not release an export shipment or describe Souviks as export-bank ready until the bank-issued letter, ICEGATE Foreign Remittance Account and Customs status are evidenced, and the accountant / broker confirm the selected remittance and refund route.
+- The agenda and evidence checklist are in [ICICI Bank discussion checklist — 1 January 2027](icici-bank-discussion-checklist-2027-01-01.md). Detailed bank-route research is in [AD Code bank resolution and courier gate](ad-code-bank-resolution-2026-12-27.md).
+
 ## Current execution state
 
 - Export hub and worldwide RFQ: implemented in PR #299 and live.
