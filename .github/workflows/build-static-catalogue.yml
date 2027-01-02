@@ -31,6 +31,9 @@ on:
       - "en/products/**"
       - "bn/products/**"
       - "hi/products/**"
+      - "assets/data/jai-toyo-pricing-overrides-2027-01-02.json"
+      - "scripts/catalogue/jai_toyo_pricing_overrides.py"
+      - "scripts/audit/test_jai_toyo_pricing_overrides.py"
       - "scripts/catalogue/build.py"
       - "scripts/catalogue/sync_hreflang.py"
       - "scripts/audit/test_hreflang_sync.py"
@@ -154,6 +157,8 @@ jobs:
           python3 - <<'PY'
           import py_compile
           for path in (
+              "scripts/catalogue/jai_toyo_pricing_overrides.py",
+              "scripts/audit/test_jai_toyo_pricing_overrides.py",
               "scripts/catalogue/build.py",
               "scripts/catalogue/sync_final_product_title_tags.py",
               "scripts/catalogue/sync_hreflang.py",
@@ -250,6 +255,7 @@ jobs:
             python3 scripts/audit/critical_build.py
             python3 scripts/audit/test_legacy_product_redirects.py
             python3 scripts/audit/test_static_product_pricing.py
+            python3 scripts/audit/test_jai_toyo_pricing_overrides.py
             python3 scripts/audit/test_product_checkout_actions.py
             python3 scripts/audit/test_navigation_dropdowns.py
             python3 scripts/audit/structured_data.py
